@@ -2,13 +2,19 @@
 branches: {
   }
 fileChange:
-  /Bootstrap.DataAccess:
-    newFile: !uuid 'a9b07e4cbedebc1d6bbb3487adc2b82a4d11d5a2'
-    oldFile: !uuid '6e292f3f8b5ebf37a5dbaf6c58f0143b0fc84c81'
-  /Bootstrap.DataAccess/TerminalHelper.cs:
-    newFile: !uuid '1eb2d4b555dd2f4c37f088cec04dd30b0dada73a'
-    oldFile: !uuid 'b01f28a1e08966336e0eca87c27e254b6280417d'
-gitCommitId: !uuid '7290d4a43f72edd96824fcf831d76bbcd6209b0f'
+  /Bootstrap.DataAccessTests:
+    newFile: !uuid '20cf9d2f6c98e43d5b9c4b510bb5ca795d0c3feb'
+    oldFile: !uuid '323139df13a4623d05bf238070f9305f284fce20'
+  /Bootstrap.DataAccessTests/App.config:
+    newFile: !uuid 'df96ee28aa469e0c07eb8c167723223e3ee1e997'
+    oldFile: null
+  /Bootstrap.DataAccessTests/Bootstrap.DataAccessTests.csproj:
+    newFile: !uuid '571211e15c27b05c9e5a8aedf62bdf88a398dffd'
+    oldFile: !uuid 'da9e81a69b8cf7b02178d6f8ded5a45b9909794f'
+  /Bootstrap.DataAccessTests/MenuTests.cs:
+    newFile: !uuid 'dfd350b285e8b9c89d758741f3beadf005f07909'
+    oldFile: !uuid '5499c3494cb453b8f16d10f9cbe7f4a8911bfdb7'
+gitCommitId: !uuid '9f9913c1557920bb2bcdc895c76bfd2398d35df1'
 renames: {
   }
-revisionId: 3
+revisionId: 4
