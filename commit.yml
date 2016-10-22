@@ -2,16 +2,43 @@
 branches: {
   }
 fileChange:
-  /Bootstrap.DataAccessTests:
-    newFile: !uuid '9dcf963e7b36a9659483524e0c0b7c2ad138ffc6'
-    oldFile: !uuid '9750fd8bcc5661fd585868c233bc7c9e3ec4e996'
-  /Bootstrap.DataAccessTests/Bootstrap.DataAccessTests.csproj:
-    newFile: !uuid '063f696cf7897610ab3fe65a7e386ea74b1b59c6'
-    oldFile: !uuid '648748a34b5d1b0e090e96c12c8e4071c209f43d'
-  /Bootstrap.DataAccessTests/GroupHelperTests.cs:
-    newFile: !uuid '3afec8b6b66279d23d4531902c977c8932bd9dd3'
+  /Bootstrap.Admin:
+    newFile: !uuid '39dc7d685975f5c2017c96ebba659c348318c400'
+    oldFile: !uuid '7b6cf3034d71d4c5b7291d81605cfe5a191f4828'
+  /Bootstrap.Admin/Web.config:
+    newFile: !uuid 'ca963fbab6327cb35f34cd710555522407daf787'
+    oldFile: !uuid '4091d0af3b4ae9b36d1e8add064a4a0c63038c37'
+  /Bootstrap.DataAccess:
+    newFile: !uuid 'e4809cc9f50112484b5658724809c8c884738739'
+    oldFile: !uuid 'e7f12cc3124324df0910a3fc70e52c2f87582688'
+  /Bootstrap.DataAccess/Bootstrap.DataAccess.csproj:
+    newFile: !uuid '37529f81f1aeec9b6a29f8661c790dec95617eb7'
+    oldFile: !uuid '883ff9d69157db85675c5ceada7b1f76f4059dd7'
+  /Bootstrap.DataAccess/User.cs:
+    newFile: !uuid '1d0360394418c36fd53894cae5dd5689e2ead78a'
     oldFile: null
-gitCommitId: !uuid 'e5cba6bf5031cb9efb7adff3c17d74932bb562ea'
+  /Bootstrap.DataAccess/UserHelper.cs:
+    newFile: !uuid '0807a949355172190c569f5e5d03231455c55241'
+    oldFile: null
+  /Bootstrap.DataAccessTests:
+    newFile: !uuid '1e7727d56762488680f4baac1127a7f9e8bcd997'
+    oldFile: !uuid '9dcf963e7b36a9659483524e0c0b7c2ad138ffc6'
+  /Bootstrap.DataAccessTests/Bootstrap.DataAccessTests.csproj:
+    newFile: !uuid 'aaa90f160f7a3902783e27917fea08974b68578f'
+    oldFile: !uuid '063f696cf7897610ab3fe65a7e386ea74b1b59c6'
+  /Bootstrap.DataAccessTests/UserHelperTests.cs:
+    newFile: !uuid '1fd8760aed4cb6b30e402a9812724c05d0fcc37c'
+    oldFile: null
+  /BootstrapAdmin.sln:
+    newFile: !uuid '7903d1af2b0d053f99d8fbf4f056a179ef302142'
+    oldFile: !uuid 'ca1616e34f708838f79c7ff72aa2dbd861a82206'
+  /DatabaseScripts:
+    newFile: !uuid 'c247d0697ba3d06a062cf733476a70db35dde21e'
+    oldFile: !uuid 'dfd9a594259b2816e663359cd9509de42ea509f0'
+  /DatabaseScripts/ExtendedChecker.sql:
+    newFile: !uuid 'a108aca50bbcc7b0acd72f748687cb48b782c8e4'
+    oldFile: null
+gitCommitId: !uuid '23be34d753c8c661650a887b615f48a9c0ac5fa1'
 renames: {
   }
-revisionId: 7
+revisionId: 8
