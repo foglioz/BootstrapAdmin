@@ -2,25 +2,16 @@
 branches: {
   }
 fileChange:
-  /Bootstrap.Admin:
-    newFile: !uuid '7b6cf3034d71d4c5b7291d81605cfe5a191f4828'
-    oldFile: !uuid 'b7b2fc7a7e2b2fa78150fd19d7f0d3d12dceb660'
-  /Bootstrap.Admin/Web.config:
-    newFile: !uuid '4091d0af3b4ae9b36d1e8add064a4a0c63038c37'
-    oldFile: !uuid '9466a92ad69fdb95da145943aa81b89c8a2b7b91'
-  /Bootstrap.DataAccess:
-    newFile: !uuid 'e7f12cc3124324df0910a3fc70e52c2f87582688'
-    oldFile: !uuid 'a9b07e4cbedebc1d6bbb3487adc2b82a4d11d5a2'
-  /Bootstrap.DataAccess/Bootstrap.DataAccess.csproj:
-    newFile: !uuid '883ff9d69157db85675c5ceada7b1f76f4059dd7'
-    oldFile: !uuid '69bd8958185d331c384c8a53b08a17a814bb4740'
-  /Bootstrap.DataAccess/Group.cs:
-    newFile: !uuid '28f2c33ec4196da9fc160f95fd0c7c6d37ac1111'
+  /Bootstrap.DataAccessTests:
+    newFile: !uuid '9dcf963e7b36a9659483524e0c0b7c2ad138ffc6'
+    oldFile: !uuid '9750fd8bcc5661fd585868c233bc7c9e3ec4e996'
+  /Bootstrap.DataAccessTests/Bootstrap.DataAccessTests.csproj:
+    newFile: !uuid '063f696cf7897610ab3fe65a7e386ea74b1b59c6'
+    oldFile: !uuid '648748a34b5d1b0e090e96c12c8e4071c209f43d'
+  /Bootstrap.DataAccessTests/GroupHelperTests.cs:
+    newFile: !uuid '3afec8b6b66279d23d4531902c977c8932bd9dd3'
     oldFile: null
-  /Bootstrap.DataAccess/GroupHelper.cs:
-    newFile: !uuid '9d9debd5c1ac747097c11326cbc340dba4e5f64b'
-    oldFile: null
-gitCommitId: !uuid '56c4b26258d7a081991b89aae4ac670de201d931'
+gitCommitId: !uuid 'e5cba6bf5031cb9efb7adff3c17d74932bb562ea'
 renames: {
   }
-revisionId: 6
+revisionId: 7
