@@ -3,75 +3,18 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid '518fea4ef7f5fdf1d0e178e4bb180de05766db94'
-    oldFile: !uuid 'bec8a10f1b6cbc79eab9d0ba5b8840655179ab69'
-  /Bootstrap.Admin/Bootstrap.Admin.csproj:
-    newFile: !uuid 'b0fd867369b63776362ca7317f5edd13df091e8b'
-    oldFile: !uuid '02593e57aadd216bae5e035d614eddfe0cdcaf36'
+    newFile: !uuid 'da4b10c398e55ab953d28b993a1aa4b42d36b6d1'
+    oldFile: !uuid '518fea4ef7f5fdf1d0e178e4bb180de05766db94'
   /Bootstrap.Admin/Content:
-    newFile: !uuid '019e74e0d1a114b1630244b6c1de13793c749396'
-    oldFile: !uuid '38ce94665c4c147d291764f7da718ad637e61fca'
-  /Bootstrap.Admin/Content/css:
-    newFile: !uuid 'df59d5f60ee9e65205f50a3203c7133715bf5b4a'
-    oldFile: !uuid '559c7d9545181e587e58dda47e091d50738c6ced'
-  /Bootstrap.Admin/Content/css/fa.css:
-    newFile: !uuid 'b91b535e80796dba8b2f49a2b3ec140dc50c75ae'
-    oldFile: null
-  /Bootstrap.Admin/Content/css/font-awesome.css:
-    newFile: !uuid 'a0b879fa0006d7ad46c994024196228753d678b3'
-    oldFile: !uuid '048cff973981e8dd4ed8e73c4ca532ffcf02e1e8'
-  /Bootstrap.Admin/Content/css/font-awesome.min.css:
-    newFile: !uuid '9b27f8ea8f8da544b622a801c4a47f73e3865929'
-    oldFile: null
-  /Bootstrap.Admin/Content/fonts:
-    newFile: !uuid 'a6c512fa33c6d187c015ba52f71ed5b9d96f4edf'
-    oldFile: !uuid '2b698fabe8ffdae98e3d890e0db6f661a21f481a'
-  /Bootstrap.Admin/Content/fonts/FontAwesome.otf:
-    newFile: !uuid 'd4de13e832d567ff29c5b4e9561b8c370348cc9c'
-    oldFile: null
-  /Bootstrap.Admin/Content/fonts/fontawesome-webfont.eot:
-    newFile: !uuid 'c7b00d2ba8896fd29de846b19f89fcf0d56ad152'
-    oldFile: null
-  /Bootstrap.Admin/Content/fonts/fontawesome-webfont.svg:
-    newFile: !uuid '8b66187fe067c3aa389ce8c98108f349ceae159c'
-    oldFile: null
-  /Bootstrap.Admin/Content/fonts/fontawesome-webfont.ttf:
-    newFile: !uuid 'f221e50a2ef60738ba30932d834530cdfe55cb3e'
-    oldFile: !uuid 'e89738de5eaf8fca33a2f2cdc5cb4929caa62b71'
-  /Bootstrap.Admin/Content/fonts/fontawesome-webfont.woff:
-    newFile: !uuid '6e7483cf61b490c08ed644d6ef802c69472eb247'
-    oldFile: !uuid '8c1748aab7a790d510fb3f42a8a8971d96efa79d'
-  /Bootstrap.Admin/Content/fonts/fontawesome-webfont.woff2:
-    newFile: !uuid '7eb74fd127ee5eddf3b95fee6a20dc1684b0963b'
-    oldFile: null
-  /Bootstrap.Admin/Controllers:
-    newFile: !uuid 'a2244a14172eac0fb180c69ea97c7399b8b29c24'
-    oldFile: !uuid '3b902542f8a0b3f46e90057102cbe63ca7abba60'
-  /Bootstrap.Admin/Controllers/AdminController.cs:
-    newFile: !uuid '0013c7a865b3e028c18d1691b7642209d3ef7b66'
-    oldFile: !uuid 'ce319f1d5be669de0902b7512f79acc394458d73'
-  /Bootstrap.Admin/Views:
-    newFile: !uuid 'eae69e0b0e4eec74f47e7623175ce7f40c57d2d5'
-    oldFile: !uuid 'ca1e556af3bc8b82bfa764dde9b07a8f84a0831c'
-  /Bootstrap.Admin/Views/Admin:
-    newFile: !uuid '05bba9a8e90f44197be6996fd663605bc8218fe7'
-    oldFile: !uuid 'bcb283f3ee5c8002515b5a4fee9d72874d59111c'
-  /Bootstrap.Admin/Views/Admin/FAIcon.cshtml:
-    newFile: !uuid '0318aea118ce5f044081ab1821c8a7063ad24099'
-    oldFile: null
-  /Bootstrap.Admin/Views/Shared:
-    newFile: !uuid 'fe38367713828f263bd68210f59dde7551e8ed72'
-    oldFile: !uuid '2678a9d70d02149d1adffa99cadbe4158b6ae9c4'
-  /Bootstrap.Admin/Views/Shared/AwesomeIcon.cshtml:
-    newFile: !uuid '54c660b9534d11bc17f71ad04ea7503ce522409a'
-    oldFile: null
-  /DatabaseScripts:
-    newFile: !uuid '1f895fdb56aca319445373c195f420bcf1ad4475'
-    oldFile: !uuid 'fc240655a609e51a97ef0513356c9081a5bce14a'
-  /DatabaseScripts/Install.sql:
-    newFile: !uuid 'e1f528488f0b4db7da6bf0143ab7ee32394ea1b5'
-    oldFile: !uuid '511d10bc28487d94e656f5f01c303caa60149fd4'
-gitCommitId: !uuid 'b09e0796e05ad046a8d3822ab19fa6e8aa029c07'
+    newFile: !uuid '951f636dfbd2bea0b030b8e3bd162ff1f6535ecf'
+    oldFile: !uuid '019e74e0d1a114b1630244b6c1de13793c749396'
+  /Bootstrap.Admin/Content/js:
+    newFile: !uuid 'c6fc6dcfa68fff4d6885375192d5486693fa0cc4'
+    oldFile: !uuid '6fc1a211f4feb0e3797ef9f2b1956dbffa9243e7'
+  /Bootstrap.Admin/Content/js/common-scripts.js:
+    newFile: !uuid '8e517573caee8142e96ef57f902e02f5d1653d25'
+    oldFile: !uuid 'd13bab5f8ead1f43dc972a35bd64c5247af20708'
+gitCommitId: !uuid 'd095c5a3f63806f5c364dadc28ab3aff5f94ae5e'
 renames: {
   }
-revisionId: 18
+revisionId: 19
