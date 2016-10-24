@@ -3,15 +3,33 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid '05f036ae7c558e8c885fb6e2fa9afb81ae897e6b'
-    oldFile: !uuid 'da4b10c398e55ab953d28b993a1aa4b42d36b6d1'
-  /Bootstrap.Admin/Scripts:
-    newFile: !uuid '4a1841dc5baab0e23f40b1f0d03d0dc2dfecac6a'
-    oldFile: !uuid 'cad73b3644ca785e01c54dd4295ba0dbdc7cb449'
-  /Bootstrap.Admin/Scripts/Users.js:
-    newFile: !uuid '37379c58a9cc0d176991e4d25ccdb7ce450bd420'
-    oldFile: !uuid '1c4ea5711351073162c1a9a430d478d3ec50413a'
-gitCommitId: !uuid '8b86852e8156964143af6690bbb857c19428b806'
+    newFile: !uuid '2f9a983f2d55bc240fce305b5ac1b1cd96edd3aa'
+    oldFile: !uuid '05f036ae7c558e8c885fb6e2fa9afb81ae897e6b'
+  /Bootstrap.Admin/Content:
+    newFile: !uuid 'aeae053979e30a778ba121710ad6e57a3f8bed21'
+    oldFile: !uuid '951f636dfbd2bea0b030b8e3bd162ff1f6535ecf'
+  /Bootstrap.Admin/Content/css:
+    newFile: !uuid '2cfb05c9d051c909f53e95937677fd33eb954530'
+    oldFile: !uuid 'df59d5f60ee9e65205f50a3203c7133715bf5b4a'
+  /Bootstrap.Admin/Content/css/site.css:
+    newFile: !uuid '9e3e5ccb9bfd9b44821deb0434e8f0c8cdd0f48b'
+    oldFile: !uuid 'ae052d34dfab708143fd98663acfe6ba860afe26'
+  /Bootstrap.Admin/Views:
+    newFile: !uuid '7b2813599751dae625fe90470f160ea4aceedb28'
+    oldFile: !uuid 'eae69e0b0e4eec74f47e7623175ce7f40c57d2d5'
+  /Bootstrap.Admin/Views/Admin:
+    newFile: !uuid '1d3521b0de326bef92eb942421ad62576fcabdda'
+    oldFile: !uuid '05bba9a8e90f44197be6996fd663605bc8218fe7'
+  /Bootstrap.Admin/Views/Admin/Users.cshtml:
+    newFile: !uuid 'dacd79eb3c03b824f0644bad90f273263250dbd2'
+    oldFile: !uuid 'd284a4c43da5b5f685d560fca604eaf51769cb7f'
+  /Bootstrap.Admin/Views/Shared:
+    newFile: !uuid 'b3d7c344806398b5b6d0cb90fdda21de965ecff7'
+    oldFile: !uuid 'fe38367713828f263bd68210f59dde7551e8ed72'
+  /Bootstrap.Admin/Views/Shared/_Default.cshtml:
+    newFile: !uuid 'e0d7deae8190df6d555e7866f0f941950c63c30a'
+    oldFile: !uuid '0b457f71948d1dfb4c567d6cc96a42790f80197d'
+gitCommitId: !uuid '0511485b93df2ffe55a987a8ea147ec2eb423497'
 renames: {
   }
-revisionId: 20
+revisionId: 21
