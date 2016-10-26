@@ -3,30 +3,18 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid '342bab944864d6d02e50a203ea84c1a424a400c7'
-    oldFile: !uuid 'db54a6907d4fd19477e84df201b7d790ee13f2ab'
-  /Bootstrap.Admin/Content:
-    newFile: !uuid '9765666eedd4082c4899403e092914952954e3b1'
-    oldFile: !uuid 'd1545007262823fc0d8decea8af280035c7e09de'
-  /Bootstrap.Admin/Content/css:
-    newFile: !uuid '223c58bd98e641d5be96eae26386446acfdd5321'
-    oldFile: !uuid '6c59b7c8900a2660801e0752f6f2b6e6f7351fc2'
-  /Bootstrap.Admin/Content/css/admin.css:
-    newFile: !uuid 'd43c2d3fcdb71f05557e6abbca6fd2336af86291'
-    oldFile: !uuid 'eeb267b5958601c6de7e5126944f52ebf04560bd'
-  /Bootstrap.Admin/Content/css/site-responsive.css:
-    newFile: !uuid '093d1066d9beb3aac38df051e58a0652a979d0e1'
-    oldFile: !uuid 'e7fbc3b7b08156e0af321d549cf4f13e3e23d46b'
+    newFile: !uuid 'eb15150eeb03507c2b15831ce48f8c6d379c9f08'
+    oldFile: !uuid '342bab944864d6d02e50a203ea84c1a424a400c7'
   /Bootstrap.Admin/Views:
-    newFile: !uuid 'dc9a7033dcf3e49470f2d8047f468ad0a8eee830'
-    oldFile: !uuid 'bd3c4ef4b749084ea59f1195406f158bb986d7dc'
+    newFile: !uuid '692c94c65b3462e8639d2a315e6fab7482e591bf'
+    oldFile: !uuid 'dc9a7033dcf3e49470f2d8047f468ad0a8eee830'
   /Bootstrap.Admin/Views/Shared:
-    newFile: !uuid '6d0807ee9adcb41ba3bd3cb2099e0a7f403e9c93'
-    oldFile: !uuid 'd5992d060de601bb5efd67c8159caf42d865a968'
-  /Bootstrap.Admin/Views/Shared/Header.cshtml:
-    newFile: !uuid 'f66259ba3f2a5459d53455471a18abee13997b0e'
-    oldFile: !uuid 'e28f5347bf5ba1b73c8b5acd3f4f0c56a879754a'
-gitCommitId: !uuid '2356cfb7bf6b575c57142171c26daec2b24f911f'
+    newFile: !uuid '94335c259662f4fa81fc7c71cdc887e1901f9d37'
+    oldFile: !uuid '6d0807ee9adcb41ba3bd3cb2099e0a7f403e9c93'
+  /Bootstrap.Admin/Views/Shared/_Admin.cshtml:
+    newFile: !uuid '508378cc4d8323293a5bdcd1c1b01eb79d23cb12'
+    oldFile: !uuid '8f24745c035aa888ede926a2bd286b1f3461a65f'
+gitCommitId: !uuid '313a90b9bb6fea841cd573cb1b3a3888c4ca47fb'
 renames: {
   }
-revisionId: 42
+revisionId: 43
