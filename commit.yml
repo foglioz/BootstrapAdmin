@@ -2,34 +2,19 @@
 branches: {
   }
 fileChange:
-  /Bootstrap.Admin:
-    newFile: !uuid '1765d131eaadac732e871e1ded83418898d18af3'
-    oldFile: !uuid '7a32fdc73809a7448b5c8cb57a1ba97b140d9c1c'
-  /Bootstrap.Admin/Web.config:
-    newFile: !uuid 'bd047db9314a39fe33f9e858c3d9a7c8a777f8f8'
-    oldFile: !uuid '902add1e429975f190f5a094ef2f95cac6510fa9'
   /Bootstrap.DataAccess:
-    newFile: !uuid '8a64739b77e6bcc3847cf2defb3192ce5a199397'
-    oldFile: !uuid 'b830538311592c57ec6583c8b758cec0b99e96e2'
-  /Bootstrap.DataAccess/Dict.cs:
-    newFile: !uuid '7df76a2e329a86ad00c93dde925bceb95951966e'
-    oldFile: null
-  /Bootstrap.DataAccess/DictHelper.cs:
-    newFile: !uuid '05e76379d41e7c25a1353718e360247c219b25dc'
-    oldFile: null
+    newFile: !uuid '6fa2ea308d1af87e7cf8a8f79ff9853b1cb07ccf'
+    oldFile: !uuid '8a64739b77e6bcc3847cf2defb3192ce5a199397'
+  /Bootstrap.DataAccess/Bootstrap.DataAccess.csproj:
+    newFile: !uuid '44f09ccf628f7972ae2d702359d9e5ffb0c3ef02'
+    oldFile: !uuid '3362029f50cb283f34fc3b491a9e9532404949fd'
   /Bootstrap.DataAccessTests:
-    newFile: !uuid '3675a7ef8fbbf8add2b5d556584fbb4d61ed6159'
-    oldFile: !uuid '1c14d9714dcacc0e502c7399c48860d6f905526e'
-  /Bootstrap.DataAccessTests/DictHelperTests.cs:
-    newFile: !uuid '93783d0911456e2f99f876d8d1e4626f4f1380f0'
-    oldFile: null
-  /DatabaseScripts:
-    newFile: !uuid '361bda8c20e1ae95e5cdd4ffc67fcc227356066c'
-    oldFile: !uuid '4ceee48fa1fafa061687431540f8c771c9d1d9fa'
-  /DatabaseScripts/Install.sql:
-    newFile: !uuid '6db08bbd75bb104e895bcfab53ef78e1e2e994e5'
-    oldFile: !uuid 'e0ff9bd0b31890c652f9a71b6489c2a601b5a4e1'
-gitCommitId: !uuid 'bed26d405e300f3956b6d060640adb82aadc173a'
+    newFile: !uuid '7957cfe11c91cd9bd618e9cc945ba3845210d2b8'
+    oldFile: !uuid '3675a7ef8fbbf8add2b5d556584fbb4d61ed6159'
+  /Bootstrap.DataAccessTests/Bootstrap.DataAccessTests.csproj:
+    newFile: !uuid '8e1742bb4ca90175d1c628d069ff9e7287138721'
+    oldFile: !uuid '8858e0f6a997324bdc3a5054c50564bd3313323f'
+gitCommitId: !uuid '43c21d1a82149288534086936bc0fb32dff3a1ea'
 renames: {
   }
-revisionId: 54
+revisionId: 55
