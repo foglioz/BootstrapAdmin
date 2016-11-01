@@ -2,28 +2,28 @@
 branches: {
   }
 fileChange:
-  /Bootstrap.Admin:
-    newFile: !uuid '155fbc163d0a8de79c32c5b25fa55b813983cf5c'
-    oldFile: !uuid '763ed6f44db2ff4dabb000fca9d9367de1da2bc5'
-  /Bootstrap.Admin/Bootstrap.Admin.csproj:
-    newFile: !uuid 'f3c065836ea75ae57adc8bdbb45217319142e6ae'
-    oldFile: !uuid '6e350850a95b864d0203e4aa98d1e252a48a1ae3'
-  /Bootstrap.Admin/Content:
-    newFile: !uuid '342705ec8f47eceba8c2de01a19b455ca62b97f3'
-    oldFile: !uuid '26634778c80ae0fb61b8a46e61ee52941ab82619'
-  /Bootstrap.Admin/Content/js:
-    newFile: !uuid '0554e18c153f92b3d40183af7cb2cbec139690c2'
-    oldFile: !uuid '5bcb645c0ac223a316505be7789b215b46dda570'
-  /Bootstrap.Admin/Content/js/_references.js:
+  /BootstrapAdmin.sln:
+    newFile: !uuid '89d5383287084cebb4c680d79195e9d0aed776ba'
+    oldFile: !uuid 'c5fd0e698bdfe5ab9c6091d39002eebbda533b2e'
+  /DatabaseScripts:
+    newFile: !uuid '2b9420604d930038fb7f6fbd8256cd0ad64e8349'
+    oldFile: !uuid 'c63d69ce9c138dc5736f4a552596efce0f8af008'
+  /DatabaseScripts/ExtendedChecker.sql:
     newFile: null
-    oldFile: !uuid 'dd7836dc682bfc9668e6fb0bbbf32a09ab2bd7af'
-  /Bootstrap.Admin/Scripts:
-    newFile: !uuid '1bf61bc555c28bd3fcf1ce983cb93f4141ffed70'
-    oldFile: !uuid '76ea7f3538824983c7d490d02a49cba115592109'
-  /Bootstrap.Admin/Scripts/_references.js:
-    newFile: !uuid '83a38bdfb031e153769fbdbc13af4bedae08e3cd'
+    oldFile: !uuid 'a108aca50bbcc7b0acd72f748687cb48b782c8e4'
+  /DatabaseScripts/Init.sql:
+    newFile: null
+    oldFile: !uuid '984807c240c252655872c2773f022a0d5eac90fd'
+  /DatabaseScripts/InitData.sql:
+    newFile: !uuid 'cefe9b18ef04b0ba9c4f5c3bfebd85de85ad7661'
     oldFile: null
-gitCommitId: !uuid '593106543454ba813b4438fa9286c96e78dc99e5'
-renames: {
-  }
-revisionId: 79
+  /DatabaseScripts/Proc_StartTerminal.sql:
+    newFile: null
+    oldFile: !uuid '56738b03917bb448449130d50c0b84cc94faac2f'
+  /DatabaseScripts/Proc_StopTerminal.sql:
+    newFile: null
+    oldFile: !uuid 'cb927c088009da307864cd8f41a379b3b919e74a'
+gitCommitId: !uuid '9f299d6d014a0b7e04d1859ba7ff248cad154db4'
+renames:
+  /DatabaseScripts/InitData.sql: /DatabaseScripts/Init.sql
+revisionId: 80
