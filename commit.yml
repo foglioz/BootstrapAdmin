@@ -2,28 +2,28 @@
 branches: {
   }
 fileChange:
-  /BootstrapAdmin.sln:
-    newFile: !uuid '89d5383287084cebb4c680d79195e9d0aed776ba'
-    oldFile: !uuid 'c5fd0e698bdfe5ab9c6091d39002eebbda533b2e'
-  /DatabaseScripts:
-    newFile: !uuid '2b9420604d930038fb7f6fbd8256cd0ad64e8349'
-    oldFile: !uuid 'c63d69ce9c138dc5736f4a552596efce0f8af008'
-  /DatabaseScripts/ExtendedChecker.sql:
-    newFile: null
-    oldFile: !uuid 'a108aca50bbcc7b0acd72f748687cb48b782c8e4'
-  /DatabaseScripts/Init.sql:
-    newFile: null
-    oldFile: !uuid '984807c240c252655872c2773f022a0d5eac90fd'
-  /DatabaseScripts/InitData.sql:
-    newFile: !uuid 'cefe9b18ef04b0ba9c4f5c3bfebd85de85ad7661'
-    oldFile: null
-  /DatabaseScripts/Proc_StartTerminal.sql:
-    newFile: null
-    oldFile: !uuid '56738b03917bb448449130d50c0b84cc94faac2f'
-  /DatabaseScripts/Proc_StopTerminal.sql:
-    newFile: null
-    oldFile: !uuid 'cb927c088009da307864cd8f41a379b3b919e74a'
-gitCommitId: !uuid '9f299d6d014a0b7e04d1859ba7ff248cad154db4'
-renames:
-  /DatabaseScripts/InitData.sql: /DatabaseScripts/Init.sql
-revisionId: 80
+  /Bootstrap.Admin:
+    newFile: !uuid '85e9e085429ebda0cd78700e0c4ee3398b944472'
+    oldFile: !uuid '155fbc163d0a8de79c32c5b25fa55b813983cf5c'
+  /Bootstrap.Admin/App_Start:
+    newFile: !uuid 'd4f246a109f78884d12e2df2a2f43da34c018759'
+    oldFile: !uuid '9e05b9d63451192a985fb88add564713369a0bc1'
+  /Bootstrap.Admin/App_Start/BAAuthorizeAttribute.cs:
+    newFile: !uuid '0ca72d1aa72e5cd9495f89277af11baa3ca3bf73'
+    oldFile: !uuid '094db468b4bd8cbf883082f870312e86d661c4b7'
+  /Bootstrap.Admin/Controllers:
+    newFile: !uuid '7c8499dc236e8462c605d085d3d49054d32b0ba1'
+    oldFile: !uuid '15bd26740c68aa3cdd8555015561897098aef0b3'
+  /Bootstrap.Admin/Controllers/HomeController.cs:
+    newFile: !uuid '555f0a830a22c91be689ce6c893e2a29c13f78b5'
+    oldFile: !uuid 'db1e6cc85f5c6188490b23f8628a5f563b7b93bc'
+  /Bootstrap.DataAccess:
+    newFile: !uuid '2e4d9b1b1eaf83980c1b26937bf4a4cf4bc50253'
+    oldFile: !uuid '92ff740ef7d47f8c89e8e971b80ef144a3dd81df'
+  /Bootstrap.DataAccess/User.cs:
+    newFile: !uuid 'a754d025eccd95aec018fc462e3a7a21b62c44b2'
+    oldFile: !uuid '1dc44c5b7101e8eb8a86e6660bf1cff6a292ca8c'
+gitCommitId: !uuid '476bc45a76403887ccc346f9166a8606ac4b2391'
+renames: {
+  }
+revisionId: 81
