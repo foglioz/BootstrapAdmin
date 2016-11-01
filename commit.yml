@@ -2,19 +2,16 @@
 branches: {
   }
 fileChange:
-  /Bootstrap.DataAccess:
-    newFile: !uuid 'e9f15781d93663728b76de941c8958c84b8f31ab'
-    oldFile: !uuid '5a973e3ea99ce22ba0d2ea75d565123e344ec891'
-  /Bootstrap.DataAccess/LogHelper.cs:
-    newFile: !uuid '0226b135f37f6f88c0158e2125258e49842b47fb'
-    oldFile: !uuid 'bb3286b3696ccdda33f979522135ddc60b120da0'
-  /Bootstrap.DataAccessTests:
-    newFile: !uuid 'a001dd8af408117623b572fcdf19efa342895461'
-    oldFile: !uuid '18cd2ca32a7dc545c7732079f190891e37d4262a'
-  /Bootstrap.DataAccessTests/LogHelperTests.cs:
-    newFile: !uuid 'ed60a475c762f2e61f7d8af01f137b1843598961'
-    oldFile: !uuid '6340614c1108257d2458630ab26e0a1b43bc9c25'
-gitCommitId: !uuid 'd9c2d38575d8cfce02f32bec2b462260692c4bf6'
+  /DatabaseScripts:
+    newFile: !uuid '19458c1174674c71de431d393ddabd739d022d14'
+    oldFile: !uuid 'da5ebbf96de525d407c937d7712a7d53ee0d18b8'
+  /DatabaseScripts/InitData.sql:
+    newFile: !uuid '6d84ce010897bd89ac28aac1a8d42bcd1c5ccf57'
+    oldFile: !uuid 'beea232beb1a3ff21f551e06a29ba803aada5703'
+  /DatabaseScripts/Install.sql:
+    newFile: !uuid '9ceabfe41829436e474086e06e8dda040d3ba4e3'
+    oldFile: !uuid '9f4486ee6471b76a413e6c39ecc12e42d76a944f'
+gitCommitId: !uuid '1a73d406e9c2578efa7eb0201bd0d45f0d9e53e0'
 renames: {
   }
-revisionId: 92
+revisionId: 93
