@@ -2,13 +2,28 @@
 branches: {
   }
 fileChange:
-  /DatabaseScripts:
-    newFile: !uuid 'e75de5d549f34bb9d770f3abd77b501b8b9bb744'
-    oldFile: !uuid 'ef85361a4286eb5798250d783d1719c2d7d8e900'
-  /DatabaseScripts/InitData.sql:
-    newFile: !uuid '39fe34ed28cc34c63d2f9b84ff2bef98d1f5e70f'
-    oldFile: !uuid '7ddec183ee97b85d05ba77cba071413078a46acf'
-gitCommitId: !uuid 'cb3b1780596633b5b67fa9eb6a365a05341c57d6'
+  /Bootstrap.Admin:
+    newFile: !uuid '74b448182ef599f93f225b1fa4593c44a28d515b'
+    oldFile: !uuid '958bf7c487afbc86d25d1eeb1f360697c73a09ff'
+  /Bootstrap.Admin/Models:
+    newFile: !uuid '02d1cfb911199f38fa06396a5445d4513327cf22'
+    oldFile: !uuid 'be2ec088b1166317c9c2331161f328eee3462009'
+  /Bootstrap.Admin/Models/QueryDictOption.cs:
+    newFile: !uuid '702f97560398027f047b6dfc6e837261088971e5'
+    oldFile: !uuid 'e98b5500936407a103cab4ae199f28e701689e92'
+  /Bootstrap.DataAccess:
+    newFile: !uuid 'e6e49244de85f889c066f17c33450192f54fda3a'
+    oldFile: !uuid '9fe327e92556f93180671cce019f79a3dc4963b0'
+  /Bootstrap.DataAccess/DictHelper.cs:
+    newFile: !uuid 'd4fe18d7f43ff98014f62975f85905cad4a83b62'
+    oldFile: !uuid 'c6845e146085b1a21224b00437a4b8c5908d26ac'
+  /Bootstrap.DataAccessTests:
+    newFile: !uuid '74b3fcbcddb409f026bcf523d1e6f4f9ebbaa32f'
+    oldFile: !uuid '45cd4c459280b6164923a898afc191843979bcbd'
+  /Bootstrap.DataAccessTests/DictHelperTests.cs:
+    newFile: !uuid '9a61b28598a582f78938b8f6d5aab8f43b3853d2'
+    oldFile: !uuid 'ed91315201e90858880c6107f3ec9b91edf6f68a'
+gitCommitId: !uuid 'be81d04f3336373d5e8d6503be7c77dcd489afa4'
 renames: {
   }
-revisionId: 116
+revisionId: 117
