@@ -2,25 +2,28 @@
 branches: {
   }
 fileChange:
-  /Bootstrap.DataAccess:
-    newFile: !uuid '4ff8b21eaaa020401e05a60b0cc905c8b5839ed9'
-    oldFile: !uuid '267c2542955b6de13b55e53e2a5ac71d061074b0'
-  /Bootstrap.DataAccess/GroupHelper.cs:
-    newFile: !uuid 'd3c0ed6394a3a19642b8d990669fbec6619b4f16'
-    oldFile: !uuid 'dee1b0c84d2a071e32a600b6c11a9633a0cff225'
-  /Bootstrap.DataAccess/MenuHelper.cs:
-    newFile: !uuid '53082ed78d3f0888b4c7a7cb47332a8970a9f639'
-    oldFile: !uuid '3b441533caf0d240b51425d6ddd1189e4cccb7b9'
-  /Bootstrap.DataAccess/RoleHelper.cs:
-    newFile: !uuid '290ecebb827abe0729436b9743d3910a2e02513b'
-    oldFile: !uuid '4ea35963dcc5e3d8378f34a597573116b8311367'
-  /DatabaseScripts:
-    newFile: !uuid 'a796db4d2a0e5e3634b19c9dfa4405b5e453dd92'
-    oldFile: !uuid '34602a557361fb59dcf42f204acb490d5fe3e793'
-  /DatabaseScripts/Procedures.sql:
-    newFile: !uuid '37a29d3ba4826219d958fb497a017ac52f1e1856'
-    oldFile: !uuid '130a8e149c0ba9af623060d9215e624b455a686f'
-gitCommitId: !uuid '3135ff24f02995208348f602d5cfc089f657ca1c'
+  /Bootstrap.Admin:
+    newFile: !uuid '0b23f551f5ef2d853e0545ea616f67420c29bc02'
+    oldFile: !uuid '78abba6d2bd633e11fecb79fb4b59a86464c95d8'
+  /Bootstrap.Admin/Content:
+    newFile: !uuid '0123613117226836b146836665241c7c5a6007f6'
+    oldFile: !uuid 'cbd28f4f2d78ff4d2c7f9bffc5bb3274ec0b4e56'
+  /Bootstrap.Admin/Content/css:
+    newFile: !uuid '4b00a6d4d7672aaadf460be3b46109ce78b8b029'
+    oldFile: !uuid 'bb5c5f3962948d59a632ef97e2bb1fce53945ab0'
+  /Bootstrap.Admin/Content/css/site.css:
+    newFile: !uuid '537bd1010e42ae51eccb7c101363a5c5b8222c56'
+    oldFile: !uuid '2a95dd6d6ee0f1f7c294b2dfc0b1d6afbd323a7d'
+  /Bootstrap.Admin/Views:
+    newFile: !uuid '04f50cd6ca0e7bd90551ec6894aec06f7af57c90'
+    oldFile: !uuid '58435ea6a437362b75d9cdb52e8cfa74d34909bf'
+  /Bootstrap.Admin/Views/Shared:
+    newFile: !uuid '0899cbb5afffaada7eddc1dbeab414794040f3e7'
+    oldFile: !uuid '9cdca6b067fa932c8c2b06dbba7a58f5d9bd6616'
+  /Bootstrap.Admin/Views/Shared/Header.cshtml:
+    newFile: !uuid '0cbabaf17665313e22b94ee3c746137f46e9eacc'
+    oldFile: !uuid 'ed5aecfadc8721273f9c0ac609d295952cdcc2d2'
+gitCommitId: !uuid 'e85a76b7ca461e6156bf45c26b5f576fbb3b081e'
 renames: {
   }
-revisionId: 151
+revisionId: 152
