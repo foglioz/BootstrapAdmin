@@ -3,24 +3,24 @@ branches: {
   }
 fileChange:
   /Bootstrap.DataAccess:
-    newFile: !uuid '267c2542955b6de13b55e53e2a5ac71d061074b0'
-    oldFile: !uuid '1ce99a236223b474ab335b4c801d221f9725082c'
-  /Bootstrap.DataAccess/UserHelper.cs:
-    newFile: !uuid 'b7772961f743eaa23504ba79282be0372194c459'
-    oldFile: !uuid '63abee47ca5232ebbf8a0ed22c643e97fbb83bb0'
-  /BootstrapAdmin.sln:
-    newFile: !uuid 'c8d6e3f89b2416d34cc0e74e489ca6127bdf096e'
-    oldFile: !uuid '89d5383287084cebb4c680d79195e9d0aed776ba'
+    newFile: !uuid '4ff8b21eaaa020401e05a60b0cc905c8b5839ed9'
+    oldFile: !uuid '267c2542955b6de13b55e53e2a5ac71d061074b0'
+  /Bootstrap.DataAccess/GroupHelper.cs:
+    newFile: !uuid 'd3c0ed6394a3a19642b8d990669fbec6619b4f16'
+    oldFile: !uuid 'dee1b0c84d2a071e32a600b6c11a9633a0cff225'
+  /Bootstrap.DataAccess/MenuHelper.cs:
+    newFile: !uuid '53082ed78d3f0888b4c7a7cb47332a8970a9f639'
+    oldFile: !uuid '3b441533caf0d240b51425d6ddd1189e4cccb7b9'
+  /Bootstrap.DataAccess/RoleHelper.cs:
+    newFile: !uuid '290ecebb827abe0729436b9743d3910a2e02513b'
+    oldFile: !uuid '4ea35963dcc5e3d8378f34a597573116b8311367'
   /DatabaseScripts:
-    newFile: !uuid '34602a557361fb59dcf42f204acb490d5fe3e793'
-    oldFile: !uuid 'f7d8bf94fab7c720ee70db2f258357ec11f06bf7'
-  /DatabaseScripts/Install.sql:
-    newFile: !uuid 'e3bed1852416e717635125567d1a0e902ecee802'
-    oldFile: !uuid '1d693c3a180c236e7e27286fc26a9982ae98975b'
+    newFile: !uuid 'a796db4d2a0e5e3634b19c9dfa4405b5e453dd92'
+    oldFile: !uuid '34602a557361fb59dcf42f204acb490d5fe3e793'
   /DatabaseScripts/Procedures.sql:
-    newFile: !uuid '130a8e149c0ba9af623060d9215e624b455a686f'
-    oldFile: null
-gitCommitId: !uuid '61c49e46090698e9b9f83bd8229f2dc791d6aeb2'
+    newFile: !uuid '37a29d3ba4826219d958fb497a017ac52f1e1856'
+    oldFile: !uuid '130a8e149c0ba9af623060d9215e624b455a686f'
+gitCommitId: !uuid '3135ff24f02995208348f602d5cfc089f657ca1c'
 renames: {
   }
-revisionId: 150
+revisionId: 151
