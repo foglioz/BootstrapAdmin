@@ -3,33 +3,15 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid '7b69d9e0d28e12d9d978352db686b86ddf372b13'
-    oldFile: !uuid 'ae5b66dbb7e282e6a0b615d7e7b35580f25d0cf0'
+    newFile: !uuid '11c6e96e97e29eaea8f603a85d59a587008f1d5c'
+    oldFile: !uuid '7b69d9e0d28e12d9d978352db686b86ddf372b13'
   /Bootstrap.Admin/Scripts:
-    newFile: !uuid 'ac7b8b1557ce56c2165d9f2ca7d21b814ff60985'
-    oldFile: !uuid '8678dd7fbe606f25b4e156045926af8c322cb8a2'
+    newFile: !uuid 'd2b3948311e79a3828066f735da12f29c1e15c25'
+    oldFile: !uuid 'ac7b8b1557ce56c2165d9f2ca7d21b814ff60985'
   /Bootstrap.Admin/Scripts/Menus.js:
-    newFile: !uuid '76e03d5d2bfd17ef7a9b925afc03b1662c2fc86e'
-    oldFile: !uuid '644eaf5266be09ede49e71dfe047306d2eca266c'
-  /Bootstrap.Admin/Views:
-    newFile: !uuid 'e1ca328140cd5388b7f50276461d8b3c1a666321'
-    oldFile: !uuid '14961185dbd5ee1764ebfa41014f1200dcae5fac'
-  /Bootstrap.Admin/Views/Admin:
-    newFile: !uuid '84a6815a56db81d4ec8b59e0d9e37586f9f5d7bd'
-    oldFile: !uuid 'cd11b68c93b8b21673f6230c33d4f7173ca46c4f'
-  /Bootstrap.Admin/Views/Admin/Menus.cshtml:
-    newFile: !uuid '0b7a018420cf40522be714cac1709bd9fc06c803'
-    oldFile: !uuid '83174697457c105dde7c742b02c0b6a3e7540d15'
-  /Bootstrap.Admin/Views/Shared:
-    newFile: !uuid '02b7bf8653d33bbfdf135b0b9b7748e231ee7937'
-    oldFile: !uuid 'd252ea8cea8b62b24509dad9db6ce618ae911c83'
-  /Bootstrap.Admin/Views/Shared/SubMenuTree.cshtml:
-    newFile: !uuid '41197291bba360f43b6bc8b2e4c5067838f8dc84'
-    oldFile: !uuid '708647334132e6ab4de933040d235a295d268960'
-  /Bootstrap.Admin/Views/web.config:
-    newFile: !uuid '948f5bdae26e586b0a6cdb9ef52c0d5a4d347973'
-    oldFile: !uuid '93645133342aef4409d78458d0e6d4eeb9e1b8f8'
-gitCommitId: !uuid '7e549ddc56d216b4118f60aea9a753cd58427bc4'
+    newFile: !uuid '1744fe190d82a5545b3e83741afa378e87f6df29'
+    oldFile: !uuid '76e03d5d2bfd17ef7a9b925afc03b1662c2fc86e'
+gitCommitId: !uuid '73c24f0bb908ae62ed0596bbe2ac519b2efe8785'
 renames: {
   }
-revisionId: 171
+revisionId: 172
