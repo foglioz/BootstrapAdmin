@@ -3,30 +3,18 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid '03a9223067d1f15160e8c2c4170e4facbac7be1a'
-    oldFile: !uuid '0cc45588f348ee1ff6a04b41a8a16bb4a7455076'
-  /Bootstrap.Admin/Content:
-    newFile: !uuid '0959397462a3e979bc247618e892791d7ae1de98'
-    oldFile: !uuid '7112adbe96e969a481701f322c009bcb47003764'
-  /Bootstrap.Admin/Content/css:
-    newFile: !uuid '59a1f90a592e43507842e665b2fd2f28022ea7f3'
-    oldFile: !uuid 'e61f295f514aeeabcf0791a6192c6d352cb21f5f'
-  /Bootstrap.Admin/Content/css/admin-responsive.css:
-    newFile: !uuid '3d9f5441603ae302ff61417271d12e5478b0b4e9'
-    oldFile: !uuid '63f2fc6b6e51f51061a08da72220f675e7f01fed'
-  /Bootstrap.Admin/Content/css/fa.css:
-    newFile: !uuid 'b7f28c0711fe3fd022d1570413311f82b3c7e8d0'
-    oldFile: !uuid 'abedff234c05ca124874f6595a345720435c1f43'
+    newFile: !uuid '22aa860bb464f51886d870894e2a2d3a338c160c'
+    oldFile: !uuid '03a9223067d1f15160e8c2c4170e4facbac7be1a'
   /Bootstrap.Admin/Views:
-    newFile: !uuid 'ba8392689e6d70eb006fe1d0d7d5be16deeee98d'
-    oldFile: !uuid '38a9a5e2982f589e4579ae41cfbf85f81e9eb7da'
-  /Bootstrap.Admin/Views/Shared:
-    newFile: !uuid 'ea18a1c9f023704fcca752aa0d14558489837692'
-    oldFile: !uuid 'e42ab030cb7db5e0da8577bdad08d4b2920e4cbe'
-  /Bootstrap.Admin/Views/Shared/MenuTree.cshtml:
-    newFile: !uuid '69ccea180cba8daee75fc8434dca0c8d16fd0d88'
-    oldFile: !uuid 'bf28262970725fcddced11f0c5c6e05dd591ae28'
-gitCommitId: !uuid '2b321dbe20bf0c0adddf171a3367416134ab3799'
+    newFile: !uuid '3a386c32144c2410e5141fc522b6557121596932'
+    oldFile: !uuid 'ba8392689e6d70eb006fe1d0d7d5be16deeee98d'
+  /Bootstrap.Admin/Views/Admin:
+    newFile: !uuid '7f82f1cea8e1aba40560ad26e4192a35d2e0aed2'
+    oldFile: !uuid 'c156f1390192fa8f07b3edd6f74bcc5409874537'
+  /Bootstrap.Admin/Views/Admin/Logs.cshtml:
+    newFile: !uuid '419f6481dfe241cc2e7f2139f34ad4becb983f19'
+    oldFile: !uuid '2bb2b0a6a3dc08e96ad024e82b80a0ea0055efd5'
+gitCommitId: !uuid '8a0a74f12148163a30b2604df20bb96e51194965'
 renames: {
   }
-revisionId: 184
+revisionId: 185
