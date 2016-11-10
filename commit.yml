@@ -3,12 +3,12 @@ branches: {
   }
 fileChange:
   /DatabaseScripts:
-    newFile: !uuid '4ade276e2a6218c080f643cbfd35fa94f08c2e8a'
-    oldFile: !uuid 'c49dcec6d358c005e232511f03ad7e513618007d'
-  /DatabaseScripts/InitData.sql:
-    newFile: !uuid 'd57ed2cf506ee1f22d38762542e2177250a92f21'
-    oldFile: !uuid '38275aae2d61178922c3f9e10f13e2b9696c6390'
-gitCommitId: !uuid '7f6f9ab863860e62c8a7560e27367775270dfdb7'
+    newFile: !uuid '9b6881cf74d4376581d7d88bc4ca1e387f4cd563'
+    oldFile: !uuid '4ade276e2a6218c080f643cbfd35fa94f08c2e8a'
+  /DatabaseScripts/Procedures.sql:
+    newFile: !uuid 'c5414188457c89c557cca8592abe40fa5f1faa79'
+    oldFile: !uuid 'dfb21d45015c180a3b68186896c623d5a9ed3921'
+gitCommitId: !uuid 'e51ea2c04df6fc9e65adf6c9001c2820f29726da'
 renames: {
   }
-revisionId: 200
+revisionId: 201
