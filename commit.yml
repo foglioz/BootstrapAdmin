@@ -3,54 +3,24 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid 'f19c6bc52c47f69b7a18355996df96d43aa187ee'
-    oldFile: !uuid 'a338805a3e7c4aee9c92fd52d2993d45d0cfe3de'
-  /Bootstrap.Admin/Bootstrap.Admin.csproj:
-    newFile: !uuid '8248ae1e66095d545d9b87b0c3a33a2323ba1972'
-    oldFile: !uuid 'd41df598b8c262505414cc84dfae25073300e917'
+    newFile: !uuid '4808d88656c54642d306719f99dce74ccceb3957'
+    oldFile: !uuid 'f19c6bc52c47f69b7a18355996df96d43aa187ee'
   /Bootstrap.Admin/Content:
-    newFile: !uuid '9ca22e74ede7132186dd9028d8e6c71c9ae7da25'
-    oldFile: !uuid 'bc9a8419bb0a06c47253606bfb2dae185dba655e'
-  /Bootstrap.Admin/Content/css:
-    newFile: !uuid '75946d7b8eacee9c124efa275808a0f97037fc5b'
-    oldFile: !uuid '1c49ade936dd0f32d5adaec41220682b4805dbd3'
-  /Bootstrap.Admin/Content/css/admin-responsive.css:
-    newFile: !uuid '8513057392790e00384b296f7bca161fc3317526'
-    oldFile: !uuid 'fa562ec64e80def35abed240dcc152c3ce96cdf2'
-  /Bootstrap.Admin/Content/css/admin.css:
-    newFile: !uuid '455c56bfb373205ad77bbebab5c93f4552c95d4d'
-    oldFile: !uuid '01278ba65e21919f4665bc9a0ef3025248ad1a95'
-  /Bootstrap.Admin/Content/css/bootstrap-datetimepicker.css:
-    newFile: !uuid 'e574fcd0aa348c2c002958c892139d5d536175ce'
-    oldFile: null
+    newFile: !uuid '91e29612d4a144fa38fc71afc2e2fab87bc9cf24'
+    oldFile: !uuid '9ca22e74ede7132186dd9028d8e6c71c9ae7da25'
   /Bootstrap.Admin/Content/js:
-    newFile: !uuid '30719bc14cdfd0929985297090465a88266f0ef6'
-    oldFile: !uuid 'eed4b5abe45928e126653531a74259c5ddc9ee58'
-  /Bootstrap.Admin/Content/js/bootstrap-datetimepicker.js:
-    newFile: !uuid 'b912fa8d567f569072a7ec5d1cd576bc54709666'
-    oldFile: null
+    newFile: !uuid '2d938b3bd828cec90cae4dde7bf85929e24e4273'
+    oldFile: !uuid '30719bc14cdfd0929985297090465a88266f0ef6'
   /Bootstrap.Admin/Content/js/common-scripts.js:
-    newFile: !uuid '1e526fc1cdfcece8578bac89339526e7f70c81ab'
-    oldFile: !uuid 'ce48540ce4adb6f04e5f90895a1dc1ed7ac3e1e1'
-  /Bootstrap.Admin/Content/js/moment-with-locales.js:
-    newFile: !uuid '202450ae3dcce609dd955220e4132af08dbb0ad2'
-    oldFile: null
+    newFile: !uuid 'ce48540ce4adb6f04e5f90895a1dc1ed7ac3e1e1'
+    oldFile: !uuid '1e526fc1cdfcece8578bac89339526e7f70c81ab'
   /Bootstrap.Admin/Scripts:
-    newFile: !uuid '23b33f282329c817766b7447fff5a9a77f7283da'
-    oldFile: !uuid '79dd033c4790553baa45b549ca6de3e7b276a162'
-  /Bootstrap.Admin/Scripts/_references.js:
-    newFile: !uuid '0626874a8664acf9e56ff63ec3e3e4872e5c6d7e'
-    oldFile: !uuid 'd10a5a9b7f2cdea13f3276a9e32cfd93ff799084'
-  /Bootstrap.Admin/Views:
-    newFile: !uuid 'c22e10acb9478f6d48ecc7ad62f23b47803f6a63'
-    oldFile: !uuid '30fcc7f3d7097b102c59cf876ab0bdee682df012'
-  /Bootstrap.Admin/Views/Admin:
-    newFile: !uuid 'f80eaf42f48591c332e41cb9b7ded9cf8991463c'
-    oldFile: !uuid '786e2722daf77ae047e80ecf7654400d0f7ac3d7'
-  /Bootstrap.Admin/Views/Admin/Logs.cshtml:
-    newFile: !uuid '436f38cef5c6bc1a5303e3bba0267422c50f1ed7'
-    oldFile: !uuid '419f6481dfe241cc2e7f2139f34ad4becb983f19'
-gitCommitId: !uuid '8493655686557cdcb31172ea33c3c763f2aa218a'
+    newFile: !uuid '74c9ee6044841bd537d34dc61cb394d157f11277'
+    oldFile: !uuid '23b33f282329c817766b7447fff5a9a77f7283da'
+  /Bootstrap.Admin/Scripts/Logs.js:
+    newFile: !uuid 'c550d367103974a7d18c020e8c64b457f8e4fd8a'
+    oldFile: !uuid '50cb0f2b6cfab0e7dffdf45f3b1c356e77cf2010'
+gitCommitId: !uuid '51532ef7827f0c04bc21525704dba32f57c654a6'
 renames: {
   }
-revisionId: 210
+revisionId: 211
