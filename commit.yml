@@ -2,22 +2,13 @@
 branches: {
   }
 fileChange:
-  /Bootstrap.Admin:
-    newFile: !uuid 'a94654c49a321bdc29ec3ea7f5324cc9cc3d1dda'
-    oldFile: !uuid '1e80ea94d851b899f53bc4c216f8559f4217b1a7'
-  /Bootstrap.Admin/Content:
-    newFile: !uuid '0a191b854a9d8d943248043b31a2a3e4e6e586af'
-    oldFile: !uuid '02fc43a42851a0ab6940ee16a99e251b6032865e'
-  /Bootstrap.Admin/Content/css:
-    newFile: !uuid 'bee6ab8ad532b3c11de0b4e32daafaacb249f783'
-    oldFile: !uuid '6c110841711788a0edd4a6341f7dfc71231f4c1b'
-  /Bootstrap.Admin/Content/css/tasks.css:
-    newFile: !uuid '0dabd81fd461e986e83ada826573a758ee8911c7'
-    oldFile: !uuid '8cdc54430bbe764c11587e69d7242693696fdc7f'
-  /Bootstrap.Admin/Web.config:
-    newFile: !uuid 'f86288681ea26e77a37accf4f57c88d74233376f'
-    oldFile: !uuid '40d6c54747fe1fe64566789469e3edb3f722f6d5'
-gitCommitId: !uuid 'b0e083b04488ad0d0fd52313a0741fd20745f12a'
+  /DatabaseScripts:
+    newFile: !uuid 'ba88cdbab98e579da03581ceea7b6e3811bbc123'
+    oldFile: !uuid '459505d29731b66ec4550c6a56452683180eae1e'
+  /DatabaseScripts/InitData.sql:
+    newFile: !uuid '3e928bdcc27a506dd36bb3ded5178515b50ea5c4'
+    oldFile: !uuid '47a5ec00afb55d5e5675dc66f410b9ebce81f0b0'
+gitCommitId: !uuid '4e2a5f3e476584d5ec6dc3727beae03bfde6746a'
 renames: {
   }
-revisionId: 254
+revisionId: 255
