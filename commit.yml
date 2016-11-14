@@ -3,30 +3,36 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid '81a6ceaafb8ee1bbd4791d047e445629f3988e5d'
-    oldFile: !uuid '2e0f80e2683b069187d7825f840e3976f6af9581'
+    newFile: !uuid '6ca3c0670e4c1a27e05f6cb1f144f2e40d81abdc'
+    oldFile: !uuid '81a6ceaafb8ee1bbd4791d047e445629f3988e5d'
   /Bootstrap.Admin/Content:
-    newFile: !uuid '22e0215c77650228aeef2f2418ef415d1c3d104c'
-    oldFile: !uuid '7dd0d2f628ad6c2e7d9219994754f2ea04154a6b'
-  /Bootstrap.Admin/Content/js:
-    newFile: !uuid '9e7ea4f5ac35ed4228ce7ea428fd3f79f09fbc3e'
-    oldFile: !uuid '231843f567c208f4a09cd92a45e3a0cc623d39be'
-  /Bootstrap.Admin/Content/js/framework.js:
-    newFile: !uuid '99ef379bf99396d96e06cb0a76d9259d4bb90263'
-    oldFile: !uuid 'b1a083ab65178a0d6a877cf45075fe108fc571c9'
+    newFile: !uuid '63cd6d535c9e08da3adb0da1bd5446d2ff964b6b'
+    oldFile: !uuid '22e0215c77650228aeef2f2418ef415d1c3d104c'
+  /Bootstrap.Admin/Content/css:
+    newFile: !uuid 'f94e246ceb27d6bb761b403a21827d1839309df7'
+    oldFile: !uuid 'fe036d006a4a73bcb8b7cb86b36fac42e43d7726'
+  /Bootstrap.Admin/Content/css/jquery.nestable.css:
+    newFile: !uuid 'ba524c88ef988b211bd9b04fc6c6c9c2931016fa'
+    oldFile: !uuid 'c3e2947339f3f4cd936110cff938ccf9a94b216f'
   /Bootstrap.Admin/Scripts:
-    newFile: !uuid 'e1efdab318d4cb6e9fb31a37f7e0493cc26586a8'
-    oldFile: !uuid 'cec74bee34d08c9bb04d55123e7879ef3d4a789f'
+    newFile: !uuid '00082a1361530c805db696cace7bf6eed1a25a09'
+    oldFile: !uuid 'e1efdab318d4cb6e9fb31a37f7e0493cc26586a8'
+  /Bootstrap.Admin/Scripts/Menus.js:
+    newFile: !uuid '9d39159b264da26d8c149d73ed7cd9dab05a859c'
+    oldFile: !uuid '00703b81b3cf11014cf1bfa5f295b54650d9b1c2'
   /Bootstrap.Admin/Scripts/Roles.js:
-    newFile: !uuid 'd8ca23dd9cddfb9f8415baee0c084eb0c47ff861'
-    oldFile: !uuid '75ba52bc3cf3a6de073eb86b16c9cff97f542b5f'
-  /Bootstrap.DataAccess:
-    newFile: !uuid 'e055dda2e19833fe6ac189fce84cae0f85fb71d2'
-    oldFile: !uuid 'f9f510469033c8ef334eb00caffd84a2883dc6de'
-  /Bootstrap.DataAccess/MenuHelper.cs:
-    newFile: !uuid 'a3ff16e6b4eed54097ffefec56c636463e3e9779'
-    oldFile: !uuid '85f6ef5361f1529d907dcbb3fc5feb1e09209bb0'
-gitCommitId: !uuid 'b1ecea999991bbabab40d53a0fbf08ed3271bb4c'
+    newFile: !uuid '4fd977044b85584b6fe43267801ae84b2081966d'
+    oldFile: !uuid 'd8ca23dd9cddfb9f8415baee0c084eb0c47ff861'
+  /Bootstrap.Admin/Views:
+    newFile: !uuid '6491d0d736ac72b06acac0f22c72e6f3070a66f4'
+    oldFile: !uuid '622c0a633dd78a67c7e78c03bb1597bbb0ce079f'
+  /Bootstrap.Admin/Views/Shared:
+    newFile: !uuid '25c2fbe8822c546ce3f8c276229ad3c3cb6eaf1d'
+    oldFile: !uuid '363cb3a3c69d36e198f0a5b7b349ab6725439f76'
+  /Bootstrap.Admin/Views/Shared/SubMenuTree.cshtml:
+    newFile: !uuid 'cdca5f6f47aa5dfd409e598c8c3d6d754e49511a'
+    oldFile: !uuid '41197291bba360f43b6bc8b2e4c5067838f8dc84'
+gitCommitId: !uuid 'ce33674edd9bda7b23603476e328db79faf2a839'
 renames: {
   }
-revisionId: 261
+revisionId: 262
