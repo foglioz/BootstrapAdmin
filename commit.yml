@@ -2,37 +2,22 @@
 branches: {
   }
 fileChange:
-  /Bootstrap.Admin:
-    newFile: !uuid 'c7935efac19878e64ed533e862fffffa59224e31'
-    oldFile: !uuid '8c478f0b78b5d16beadab147e17c0d7189e22201'
-  /Bootstrap.Admin/Content:
-    newFile: !uuid 'bbcf99866dcd3f1193855546be19309191038bb0'
-    oldFile: !uuid '863e48aabc349a7f3da09ccca8bf8cca40ea1d80'
-  /Bootstrap.Admin/Content/js:
-    newFile: !uuid '9cd0ee91b789092039ff057afee04ed1b2084de4'
-    oldFile: !uuid 'e6bd628ab528960b619084e81511d4ac359a9c9a'
-  /Bootstrap.Admin/Content/js/framework.js:
-    newFile: !uuid 'b8b97ba21f32039abf8cb81c888180b45f0e9c52'
-    oldFile: !uuid 'c0daf630b51b7f3c6345e00767f33a0674f595e0'
-  /Bootstrap.Admin/Controllers:
-    newFile: !uuid '90cda30273f86dc3b3c6ac07eaa933de2df80e2c'
-    oldFile: !uuid '0fc35831b39ea6b1ca18e26c7a07e01707cd7032'
-  /Bootstrap.Admin/Controllers/MenusController.cs:
-    newFile: !uuid 'ca79f3f93a282b5131b49b07644f43e3b12d8109'
-    oldFile: !uuid '873d34e29723cdbe8cb775af71ecbd2aaf123d25'
-  /Bootstrap.Admin/Scripts:
-    newFile: !uuid '56041846c67a8e36d951d1f82094259f0823467b'
-    oldFile: !uuid 'db351e3b488caf679c2d91f97cd15569a49429d9'
-  /Bootstrap.Admin/Scripts/Menus.js:
-    newFile: !uuid 'df744d2e7c84e6be19df3a476d61d598c5e5bd6b'
-    oldFile: !uuid '0ac11f15b362409c7df495d85bda8e522379926e'
   /Bootstrap.DataAccess:
-    newFile: !uuid 'fa1d98b14ca2c7f987606896a408ccae3ade88e0'
-    oldFile: !uuid 'b7916ab621e142200447226d8b86861ee894dcb6'
-  /Bootstrap.DataAccess/MenuHelper.cs:
-    newFile: !uuid 'bf8ca03c2ea448fd92a3f79d9a8c3e88db128ebd'
-    oldFile: !uuid 'a3ff16e6b4eed54097ffefec56c636463e3e9779'
-gitCommitId: !uuid '270d70b538cf9ed4a3f3570ca1040bd2d80fd631'
+    newFile: !uuid 'f5a044c32b1b3d95059440da3237f92fde932acb'
+    oldFile: !uuid 'fa1d98b14ca2c7f987606896a408ccae3ade88e0'
+  /Bootstrap.DataAccess/Message.cs:
+    newFile: !uuid 'afb65bafebcbe9f41f4bcae54cb593d5e8a66166'
+    oldFile: !uuid '2209b75463d132e1ee81b49a79b66ba60a1f9d6e'
+  /Bootstrap.DataAccess/MessageHelper.cs:
+    newFile: !uuid '9e2baa2c18cb922f52527508c199a8a05499530c'
+    oldFile: !uuid 'c50f79fbcc432a750fe7c71bea24017711199de5'
+  /DatabaseScripts:
+    newFile: !uuid '794678e1d3eb2cd4278ceb17e6df594b74285817'
+    oldFile: !uuid '1e4300fad9598990e92017965e869c422f09a21a'
+  /DatabaseScripts/Install.sql:
+    newFile: !uuid '173a871c6f087bca52971f7ac714e6f5558c1945'
+    oldFile: !uuid 'e596d8deaa912f469d363c247096f3bbe2624dcd'
+gitCommitId: !uuid 'd191da612c2a2eef70c257e0331450dfc3e77e33'
 renames: {
   }
-revisionId: 271
+revisionId: 272
