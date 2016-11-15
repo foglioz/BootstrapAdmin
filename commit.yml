@@ -3,18 +3,36 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid '8c478f0b78b5d16beadab147e17c0d7189e22201'
-    oldFile: !uuid 'cbde32746a5bf12cec268aa33cf7c45c786e55bf'
+    newFile: !uuid 'c7935efac19878e64ed533e862fffffa59224e31'
+    oldFile: !uuid '8c478f0b78b5d16beadab147e17c0d7189e22201'
   /Bootstrap.Admin/Content:
-    newFile: !uuid '863e48aabc349a7f3da09ccca8bf8cca40ea1d80'
-    oldFile: !uuid 'd753cb89cd3268564f0ef77ac580c1de60484b71'
-  /Bootstrap.Admin/Content/css:
-    newFile: !uuid '6a8ce411b1d9d8d361734b446158f4e019cf85c3'
-    oldFile: !uuid 'ea2b3ca8fc031e5733e6613d567e88d99c4cd422'
-  /Bootstrap.Admin/Content/css/fa.css:
-    newFile: !uuid '73e11629c00fa47469769e6aa2b3f418cde11fbe'
-    oldFile: !uuid 'a639cd34deaf309fe4a3883bf4516111b7202d98'
-gitCommitId: !uuid '3ae6630f409dad87d98d3c59c6c3614d6507abd2'
+    newFile: !uuid 'bbcf99866dcd3f1193855546be19309191038bb0'
+    oldFile: !uuid '863e48aabc349a7f3da09ccca8bf8cca40ea1d80'
+  /Bootstrap.Admin/Content/js:
+    newFile: !uuid '9cd0ee91b789092039ff057afee04ed1b2084de4'
+    oldFile: !uuid 'e6bd628ab528960b619084e81511d4ac359a9c9a'
+  /Bootstrap.Admin/Content/js/framework.js:
+    newFile: !uuid 'b8b97ba21f32039abf8cb81c888180b45f0e9c52'
+    oldFile: !uuid 'c0daf630b51b7f3c6345e00767f33a0674f595e0'
+  /Bootstrap.Admin/Controllers:
+    newFile: !uuid '90cda30273f86dc3b3c6ac07eaa933de2df80e2c'
+    oldFile: !uuid '0fc35831b39ea6b1ca18e26c7a07e01707cd7032'
+  /Bootstrap.Admin/Controllers/MenusController.cs:
+    newFile: !uuid 'ca79f3f93a282b5131b49b07644f43e3b12d8109'
+    oldFile: !uuid '873d34e29723cdbe8cb775af71ecbd2aaf123d25'
+  /Bootstrap.Admin/Scripts:
+    newFile: !uuid '56041846c67a8e36d951d1f82094259f0823467b'
+    oldFile: !uuid 'db351e3b488caf679c2d91f97cd15569a49429d9'
+  /Bootstrap.Admin/Scripts/Menus.js:
+    newFile: !uuid 'df744d2e7c84e6be19df3a476d61d598c5e5bd6b'
+    oldFile: !uuid '0ac11f15b362409c7df495d85bda8e522379926e'
+  /Bootstrap.DataAccess:
+    newFile: !uuid 'fa1d98b14ca2c7f987606896a408ccae3ade88e0'
+    oldFile: !uuid 'b7916ab621e142200447226d8b86861ee894dcb6'
+  /Bootstrap.DataAccess/MenuHelper.cs:
+    newFile: !uuid 'bf8ca03c2ea448fd92a3f79d9a8c3e88db128ebd'
+    oldFile: !uuid 'a3ff16e6b4eed54097ffefec56c636463e3e9779'
+gitCommitId: !uuid '270d70b538cf9ed4a3f3570ca1040bd2d80fd631'
 renames: {
   }
-revisionId: 270
+revisionId: 271
