@@ -3,30 +3,18 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid 'cf0478ad1557eb440cf99ca9f180c3b871bb237e'
-    oldFile: !uuid 'fe6d530c73536777e2794a5b21e14395fc34cdc9'
-  /Bootstrap.Admin/Controllers:
-    newFile: !uuid '1825875df61454807d7872cd3efa6aa4eaf46d40'
-    oldFile: !uuid '73b37585006f6149fb26f675d9ddbe93e06ee7da'
-  /Bootstrap.Admin/Controllers/ProfilesController.cs:
-    newFile: !uuid '12ab1c78e3df23a41cfc38da1b7f1ca2b55937c1'
-    oldFile: !uuid '08328812cbd48eea27fdb47c24c89375b602d825'
-  /Bootstrap.Admin/Scripts:
-    newFile: !uuid 'da563f767e7ce80bd6d51a37f7a6c12b8b4103f6'
-    oldFile: !uuid '7d061b00983b9bd40b55e6b8668f9f1feea30202'
-  /Bootstrap.Admin/Scripts/Profiles.js:
-    newFile: !uuid '23993fbbbdc2ed5dd57f6bd974127f467769a5cf'
-    oldFile: !uuid '1f3b96f20d85c9fa6515884abbec9c6964afe678'
-  /Bootstrap.Admin/Views:
-    newFile: !uuid '0b7b874ae151e2263f95a9982dffedbdb5a280a0'
-    oldFile: !uuid '5adb0bc235a28021b427e6b72ab003cb7023b095'
-  /Bootstrap.Admin/Views/Admin:
-    newFile: !uuid 'faeb93ddd57a85b55f537b268a00d5b30d03db0b'
-    oldFile: !uuid '075553c00c50500eec330cec9d08f63aaa08f39d'
-  /Bootstrap.Admin/Views/Admin/Profiles.cshtml:
-    newFile: !uuid 'f9ffff26810a9cd29fd175bfd8da089e77fd1228'
-    oldFile: !uuid '54f9cd2f1f427c5a62e8815c22433768f56a1870'
-gitCommitId: !uuid '5392423fef02a181d9335acd85b866bb1306227e'
+    newFile: !uuid '235de3d3932956d672148129b57d286cb95e35d7'
+    oldFile: !uuid 'cf0478ad1557eb440cf99ca9f180c3b871bb237e'
+  /Bootstrap.Admin/Content:
+    newFile: !uuid 'a7d41d7e82cc3dbfd50a26e58be9d8d901ca2911'
+    oldFile: !uuid 'b164e2d7f3dfd3fcac47262fafefa80483371b95'
+  /Bootstrap.Admin/Content/js:
+    newFile: !uuid 'f26e0fc69756febd4822d1a0e6088d3a2c3827db'
+    oldFile: !uuid '9fe8dbfe27f2e3b1c10622b8f2e14f206bc2c692'
+  /Bootstrap.Admin/Content/js/Longbow.Common.js:
+    newFile: !uuid '99459d20115d25f8ee4d3160f9c651230e3334cd'
+    oldFile: !uuid '1b18abc7ab383937cc9580195bf4b9b55fd22414'
+gitCommitId: !uuid '1c41e82d604005e32d122310cdf2714f02116dd8'
 renames: {
   }
-revisionId: 301
+revisionId: 302
