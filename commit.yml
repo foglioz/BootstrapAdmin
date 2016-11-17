@@ -3,15 +3,15 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid 'a6cf1a947270d1cc7b3b59a606034b46b52fe733'
-    oldFile: !uuid '934bda1e7f0c1193180fb58a94efe696585dd690'
-  /Bootstrap.Admin/Scripts:
-    newFile: !uuid '0003f67a72aab604f64530a5cd7cd02da8b08efe'
-    oldFile: !uuid 'da563f767e7ce80bd6d51a37f7a6c12b8b4103f6'
-  /Bootstrap.Admin/Scripts/Users.js:
-    newFile: !uuid 'e3e83c7240550591ebfaa0a58bbd9b30a87b9389'
-    oldFile: !uuid '2afcfd8059348520e2128c28b12da8a2c2c22f68'
-gitCommitId: !uuid 'ae0be5afb1f35060a5405c3406b6c28175ba4618'
+    newFile: !uuid 'c20c5578f933c474d8fee52a4e79b029ae1a6b85'
+    oldFile: !uuid 'a6cf1a947270d1cc7b3b59a606034b46b52fe733'
+  /Bootstrap.Admin/App_Start:
+    newFile: !uuid '38885e30a7f7cadd88b58171e99fddc760e9bb5f'
+    oldFile: !uuid '7524f75caec06ca8e550f017f83eb91c249a5ea6'
+  /Bootstrap.Admin/App_Start/BAAPIAuthorizaAttribute.cs:
+    newFile: !uuid '71696b6dcd893976f9a3d1e849be2dd2c592394d'
+    oldFile: !uuid '58e4e658a661fe1cd6c0354ff428ba979d2ad2ac'
+gitCommitId: !uuid '038c84e332b2a005b9deb5e74df14537602de993'
 renames: {
   }
-revisionId: 305
+revisionId: 306
