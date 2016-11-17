@@ -3,42 +3,15 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid 'b17291398aad776756a724d51c94e2d1be28552e'
-    oldFile: !uuid 'd1e441827485c5880f7d394327c6913b8a0c7544'
-  /Bootstrap.Admin/Bootstrap.Admin.csproj:
-    newFile: !uuid '85e7ad8b17b6b5b2bd3e945438cebf46ee4a2373'
-    oldFile: !uuid '7611442bc0ee45e15b470d28eb874adf1ea9eccd'
-  /Bootstrap.Admin/Content:
-    newFile: !uuid '5f95bda7fd152dad9ceb43492efcecf4503b08d7'
-    oldFile: !uuid 'e99b24587ca8f190e18e85a43d9f0e44060f568b'
-  /Bootstrap.Admin/Content/js:
-    newFile: !uuid '8825ea4bb023606ab2fadd01b3eca5d513709ffe'
-    oldFile: !uuid '53cc60f9fafc4cb0f0d590ef2434ef9f02daea3a'
-  /Bootstrap.Admin/Content/js/fileinput.zh.js:
-    newFile: !uuid 'f6a2f8b60d9ca2dc96bb0e412d84df019edd9da5'
-    oldFile: null
-  /Bootstrap.Admin/Content/js/zh.js:
-    newFile: null
-    oldFile: !uuid '75161cd82d91dab8dec6ce3dc03a98d54ccc1462'
-  /Bootstrap.Admin/Scripts:
-    newFile: !uuid '0833c789c9ef962c31abf4994e293cc611754891'
-    oldFile: !uuid '7741905c62bfa53d1c7afd3d2b7c5d85ee5e54be'
-  /Bootstrap.Admin/Scripts/Infos.js:
-    newFile: !uuid 'ccd6ece851107e03fb181e414db9f81f2c840cd2'
-    oldFile: !uuid '1734b555d89f00a6aa8946763a327b3379514aed'
-  /Bootstrap.Admin/Scripts/_references.js:
-    newFile: !uuid '10236e9d632e08c870828a5f203a69ce45c292d1'
-    oldFile: !uuid 'e21f3ee6ffeeeaa6ceac36f5cc4d28a054d26f9c'
-  /Bootstrap.Admin/Views:
-    newFile: !uuid '9a67c1acba2e37e190f012c5322a8fa6e140bd29'
-    oldFile: !uuid 'cb2f6f6b1e17d12d609d4c32f786baf9c658d769'
-  /Bootstrap.Admin/Views/Admin:
-    newFile: !uuid 'd7ed300333fab4a26fcc8ea6415518a8b7a9644b'
-    oldFile: !uuid 'd4c074670c83937f480b0e4c9a56792f40ae283b'
-  /Bootstrap.Admin/Views/Admin/Infos.cshtml:
-    newFile: !uuid 'b91902e753fef85aaad95d2937340fca70001032'
-    oldFile: !uuid 'c61ef658449901a228e79e075382a44ef50a13e4'
-gitCommitId: !uuid 'b4451da75d0420030b059284efe04b224372989c'
-renames:
-  /Bootstrap.Admin/Content/js/fileinput.zh.js: /Bootstrap.Admin/Content/js/zh.js
-revisionId: 296
+    newFile: !uuid '361bfe30b98ca4259be8b911b71f04a955bda347'
+    oldFile: !uuid 'b17291398aad776756a724d51c94e2d1be28552e'
+  /Bootstrap.Admin/App_Start:
+    newFile: !uuid 'fb42b1d7aefedcfe354672e425d311e48b438c53'
+    oldFile: !uuid '2478a75d62f0a462bd3c5987618d6f2f64725b36'
+  /Bootstrap.Admin/App_Start/BAAuthorizeAttribute.cs:
+    newFile: !uuid '3c0a47bcef98c4a44390e8c309e584521659b649'
+    oldFile: !uuid '3c41228c9b4be92b2dc77db9da1dd3d4078410ab'
+gitCommitId: !uuid '9a7b407ecb5eba48a263ff1afacade83be1076cc'
+renames: {
+  }
+revisionId: 297
