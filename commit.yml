@@ -3,45 +3,24 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid 'b221d178e06bb5caea648f85fdb7517cab3367c3'
-    oldFile: !uuid 'a97f61221a786d5e74ce0c791e2c085cee6b9a6b'
-  /Bootstrap.Admin/Bootstrap.Admin.csproj:
-    newFile: !uuid '72def0ffbbaee7bd2ef5928ce873b89c1b1d5c85'
-    oldFile: !uuid 'cd440b690bb82b9bd0c1aa30a3fa3607806c21d7'
+    newFile: !uuid '8f1cc064f6c35fa96f243b1e6d6bbb94637819a4'
+    oldFile: !uuid 'b221d178e06bb5caea648f85fdb7517cab3367c3'
   /Bootstrap.Admin/Content:
-    newFile: !uuid '92468fa1d85bfdf7e78cf75f11fc0327cb8ba5d7'
-    oldFile: !uuid '0cdc9e8b8f17615106a2a14fb433d0e5aa417907'
-  /Bootstrap.Admin/Content/html:
-    newFile: !uuid '963abc70b92c95e7c49173235e0c3b47417202ab'
-    oldFile: !uuid 'feb5d27b9f9ed6b5e9075a7f55964d1475f710ff'
-  /Bootstrap.Admin/Content/html/DeviceTest.htm:
-    newFile: !uuid 'df416388bba10283ab331e4838b8464c0ed86b6f'
-    oldFile: null
-  /Bootstrap.Admin/Controllers:
-    newFile: !uuid 'bc8092cbd98b878f4882e91c276a6313db22cc50'
-    oldFile: !uuid 'f5c5aa504fe054f0186a8769f673bb1dc1dd9cb3'
-  /Bootstrap.Admin/Controllers/AdminController.cs:
-    newFile: !uuid '42025512590ff3201a9786a6891e7bc890ba845b'
-    oldFile: !uuid '5d16ff5091b540e89257a33e45eb0f367550c815'
-  /Bootstrap.Admin/DeviceTest.htm:
-    newFile: null
-    oldFile: !uuid 'a7bde50d82e4c6db9a8eaf7cf43d482cf1698587'
-  /Bootstrap.Admin/Views:
-    newFile: !uuid '99dca37dacfa78f41f9cb640f332b57aa8e8201d'
-    oldFile: !uuid '3c4c17de224d866e559bd2ba62c154283b185ae0'
-  /Bootstrap.Admin/Views/Admin:
-    newFile: !uuid '513681e608fe6aa69ed0ff389c545b39afecb3f9'
-    oldFile: !uuid 'f343990f387a37f947857f200c107fb6937fc7ae'
-  /Bootstrap.Admin/Views/Admin/Mobile.cshtml:
-    newFile: !uuid '6e413823cd1261099da2a716bce3481fee0bef99'
-    oldFile: null
-  /DatabaseScripts:
-    newFile: !uuid '2bc80ec348e339943c4f1338abe0d73d7fb12642'
-    oldFile: !uuid '0d70b7a5a0da780bd1ce063b69a301106b07f5fe'
-  /DatabaseScripts/InitData.sql:
-    newFile: !uuid 'ed0a00b066506ec0f3fcbef4b100bac4687d6d0a'
-    oldFile: !uuid '9847b7de2fef322e654190a2db2aad2b3d092c8a'
-gitCommitId: !uuid '453df714046728e3fc1a31aa95937a5d7c57d4ec'
-renames:
-  /Bootstrap.Admin/Content/html/DeviceTest.htm: /Bootstrap.Admin/DeviceTest.htm
-revisionId: 344
+    newFile: !uuid '6c018a3dcdf23853da3b9883db3d0109c60a0238'
+    oldFile: !uuid '92468fa1d85bfdf7e78cf75f11fc0327cb8ba5d7'
+  /Bootstrap.Admin/Content/js:
+    newFile: !uuid '7db6fe3ffd58f3cd4c9e34523eaef6bb7796a02d'
+    oldFile: !uuid 'b10dba741a30bd5a0f97d4a90d020ea12e578f5a'
+  /Bootstrap.Admin/Content/js/common-scripts.js:
+    newFile: !uuid '16353fb59074ddc6887d607005131eb026526cee'
+    oldFile: !uuid 'afe6c8861482fe87c8378e351eed8e699d3b794d'
+  /Bootstrap.Admin/Scripts:
+    newFile: !uuid 'edf391adedcd8a3dfaab980f7284caa3d60048ab'
+    oldFile: !uuid '344e811eed8e81c51efbd39553a710dfd247a08b'
+  /Bootstrap.Admin/Scripts/Content.js:
+    newFile: !uuid 'd03dcafd73abe7cd0d968d481c6aff5a8a280a36'
+    oldFile: !uuid '04ba0aa36cb093eb5b05de7aed07e022c3e4b1cf'
+gitCommitId: !uuid '702912d1c8b663de5bea8701f9e682450adece3c'
+renames: {
+  }
+revisionId: 345
