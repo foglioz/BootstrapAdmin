@@ -2,19 +2,82 @@
 branches: {
   }
 fileChange:
-  /Bootstrap.Admin:
-    newFile: !uuid '3bc9c7b2fea70381901b123d447fb18d7e3e46a7'
-    oldFile: !uuid '6879e430990e08a639eddf5166d65a189c95a974'
-  /Bootstrap.Admin/Content:
-    newFile: !uuid '08499010505020c3d5784247d09c467276c2a55c'
-    oldFile: !uuid '3e0e2de2981343d2bf70e4f5589d24502c09c7f6'
-  /Bootstrap.Admin/Content/js:
-    newFile: !uuid 'b399740215647efb768ec8f85097c60b2b83567a'
-    oldFile: !uuid '225274804d609052668e819a12ce2872ff82fa8b'
-  /Bootstrap.Admin/Content/js/common-scripts.js:
-    newFile: !uuid 'cff1c0d154303834391ce1f3ab60496fa483519f'
-    oldFile: !uuid 'd3213f45e3f0957570f2e752d21d75bef3038c6b'
-gitCommitId: !uuid '8e6694c021370d2ba70713a1360c7e910568e94f'
+  /Bootstrap.Client:
+    newFile: !uuid '774f299933d0071346b0dcfc207c5504ed642bfb'
+    oldFile: null
+  /Bootstrap.Client/App_Start:
+    newFile: !uuid '53f8fc5d35baed606bae6cdd34205746cae040fb'
+    oldFile: null
+  /Bootstrap.Client/App_Start/RouteConfig.cs:
+    newFile: !uuid '75f0e39bd59f33d706ff20ee3d0305c654abc72f'
+    oldFile: null
+  /Bootstrap.Client/App_Start/WebApiConfig.cs:
+    newFile: !uuid '4ed179ca1b981a8f560a314487f451549dc00c2f'
+    oldFile: null
+  /Bootstrap.Client/Bootstrap.Client.csproj:
+    newFile: !uuid 'd6044d8d318c957fad05b1b4e4bfa138d624ba62'
+    oldFile: null
+  /Bootstrap.Client/Controllers:
+    newFile: !uuid '9d942fbb47f9c0688c6669d5ee0d0c8c66187ab4'
+    oldFile: null
+  /Bootstrap.Client/Controllers/HomeController.cs:
+    newFile: !uuid '826b9d4a495ca007f8440ef201a069ab5a80a964'
+    oldFile: null
+  /Bootstrap.Client/Controllers/TestController.cs:
+    newFile: !uuid 'ded619ab2cf3ffe64adf75126b1610f2a6532ca1'
+    oldFile: null
+  /Bootstrap.Client/Global.asax:
+    newFile: !uuid 'c031226ec573172280cf45f4e8ec814c739eb871'
+    oldFile: null
+  /Bootstrap.Client/Global.asax.cs:
+    newFile: !uuid 'fda192bca41c594c63c503dfd64031f85687c72c'
+    oldFile: null
+  /Bootstrap.Client/Login:
+    newFile: !uuid '6e9e6b3c09f3a82e5ccdaba4a88d39836079dc3f'
+    oldFile: null
+  /Bootstrap.Client/Login/Login.html:
+    newFile: !uuid '20f9d73dc3a17e010ddc83d7db060b3eee321ff8'
+    oldFile: null
+  /Bootstrap.Client/Properties:
+    newFile: !uuid 'ad2b344e29f3a125db080b7019be86f56fa13034'
+    oldFile: null
+  /Bootstrap.Client/Properties/AssemblyInfo.cs:
+    newFile: !uuid '019d878b0764361adb339e8433d58b85d24f4602'
+    oldFile: null
+  /Bootstrap.Client/Views:
+    newFile: !uuid 'b57d8a4f25bdd288f1fdceafcba0ae302f65950b'
+    oldFile: null
+  /Bootstrap.Client/Views/Home:
+    newFile: !uuid '1fe0aaab297da8638527af16d2502b18b2332615'
+    oldFile: null
+  /Bootstrap.Client/Views/Home/Index.cshtml:
+    newFile: !uuid 'f2572dbcb1d6d4b87ee9323fd6ea481ad88ef293'
+    oldFile: null
+  /Bootstrap.Client/Views/Shared:
+    newFile: !uuid '1c2b10baee96b98ad9329b50b7e010ee0c384115'
+    oldFile: null
+  /Bootstrap.Client/Views/Shared/_Layout.cshtml:
+    newFile: !uuid '085e13ad02b3ceb163fb48c9ad1486811f9d0512'
+    oldFile: null
+  /Bootstrap.Client/Views/web.config:
+    newFile: !uuid 'c377c2f36061a583467ffb5a0ce4a914253240b9'
+    oldFile: null
+  /Bootstrap.Client/Web.Debug.config:
+    newFile: !uuid '24f336cd6e27961854ebbf69b273a66551785cfb'
+    oldFile: null
+  /Bootstrap.Client/Web.Release.config:
+    newFile: !uuid 'a6579812d9c25118057b5b5ccde1518a8932d846'
+    oldFile: null
+  /Bootstrap.Client/Web.config:
+    newFile: !uuid 'dfe4d08e00e4bfd768f6a3ad65cc8621b9eb0a0b'
+    oldFile: null
+  /Bootstrap.Client/packages.config:
+    newFile: !uuid '776c2fc01cb40a68c610a39710842d9bca521783'
+    oldFile: null
+  /BootstrapAdmin.sln:
+    newFile: !uuid 'd2cb8ca8a346a3e427ed9a8bd7f6b32dfa46405b'
+    oldFile: !uuid 'c8d6e3f89b2416d34cc0e74e489ca6127bdf096e'
+gitCommitId: !uuid '1e6c0b6e83c1b9770d17d13f0966f15b72a6ed9d'
 renames: {
   }
-revisionId: 356
+revisionId: 357
