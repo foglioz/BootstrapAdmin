@@ -3,15 +3,75 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid 'f2bdadf4fcd0a4453777e2e0c545548847516d3c'
-    oldFile: !uuid '7c4f49b9846f39d999a33f7d4138b7f604d43514'
+    newFile: !uuid '013b11e67e9969be60354c69532876584ad917c3'
+    oldFile: !uuid 'f2bdadf4fcd0a4453777e2e0c545548847516d3c'
+  /Bootstrap.Admin/Bootstrap.Admin.csproj:
+    newFile: !uuid '6b52662451092887d3a94b2bb8e24045d02a7954'
+    oldFile: !uuid '64dae381c28e02cf960eb00a65a45e5d59f9b3e0'
+  /Bootstrap.Admin/Content:
+    newFile: !uuid 'cdea59b445e1569d2976105c8871b0771af7f106'
+    oldFile: !uuid 'f55f18ebe799d4553de97fa361c91e4abae0988c'
+  /Bootstrap.Admin/Content/css:
+    newFile: !uuid '0fbe5d600950e5d2730cc1ee9435b55aed89f90b'
+    oldFile: !uuid '1e78bfed5a942066e3bfe69ded27ac6962a0f626'
+  /Bootstrap.Admin/Content/css/bootstrap-datetimepicker.css:
+    newFile: !uuid '2202d9c4544b69c823570250fbd5569479f4e451'
+    oldFile: !uuid 'e574fcd0aa348c2c002958c892139d5d536175ce'
+  /Bootstrap.Admin/Content/css/bootstrap-datetimepicker.min.css:
+    newFile: !uuid 'd0f3dff667a61e6f8da68eab1955c80361db8184'
+    oldFile: null
+  /Bootstrap.Admin/Content/js:
+    newFile: !uuid '8a4f06948425b19030c7101bfc4b5776a2421fbb'
+    oldFile: !uuid '5a387345a5bf8fa43701351e1ca2e1e0cbd5c076'
+  /Bootstrap.Admin/Content/js/bootstrap-datetimepicker.js:
+    newFile: !uuid 'f25644620b5e69848a8af22a30c98ba2492a24af'
+    oldFile: !uuid 'b912fa8d567f569072a7ec5d1cd576bc54709666'
+  /Bootstrap.Admin/Content/js/bootstrap-datetimepicker.min.js:
+    newFile: !uuid '00fd8d32ef526c2818638ff3ead61158ff38ff40'
+    oldFile: null
+  /Bootstrap.Admin/Content/js/bootstrap-datetimepicker.zh-CN.js:
+    newFile: !uuid '418fb30710c451cf9901fd6722ee81bb5a39f9b3'
+    oldFile: null
+  /Bootstrap.Admin/Content/js/framework.js:
+    newFile: !uuid '9f5d0ba6ce1e4716eb9c1767767d82eb1c600661'
+    oldFile: !uuid '3cc571c4dd81a6b52bef84dfcdd022c59c9b30da'
+  /Bootstrap.Admin/Content/js/moment-with-locales.js:
+    newFile: null
+    oldFile: !uuid '202450ae3dcce609dd955220e4132af08dbb0ad2'
+  /Bootstrap.Admin/Models:
+    newFile: !uuid '5d5f66b9f07e7152ddd920afda6a8bd458862f84'
+    oldFile: !uuid '6c4e74dd3fe18a4f263da958e3a7cfaf5ef02cf4'
+  /Bootstrap.Admin/Models/QueryExceptionOption.cs:
+    newFile: !uuid '2f857031c2ef256b0f57a6bc6ec60963a1d9cf5c'
+    oldFile: !uuid 'bf1776b24f477ac65ff0e096fdc496c0cf555dc4'
+  /Bootstrap.Admin/Models/QueryLogOption.cs:
+    newFile: !uuid 'f9525e800e598b9f1480f6056b6a7a2a97c3b443'
+    oldFile: !uuid 'cd3e8c24fb343c66df0cdb2323ef07258a48d07d'
   /Bootstrap.Admin/Scripts:
-    newFile: !uuid 'c0cbf1964a532e2f57e405f0b281b32dc683c92a'
-    oldFile: !uuid 'e65f9950334ed4926a3828de82407401ac443026'
-  /Bootstrap.Admin/Scripts/Profiles.js:
-    newFile: !uuid '13c8a876104dcac8edece59df6151cf77933cdfe'
-    oldFile: !uuid 'd3e4423f94ce68d56ba6b5e63d9d78eb49c23743'
-gitCommitId: !uuid 'bb47d57f87cefcbf67a5646c92146c69fcbf4374'
+    newFile: !uuid 'cf2023a0a24605ccd2f2b0703c0ec0837ac180b4'
+    oldFile: !uuid 'c0cbf1964a532e2f57e405f0b281b32dc683c92a'
+  /Bootstrap.Admin/Scripts/Exceptions.js:
+    newFile: !uuid '672e4f08cdb73ea523f6e84758978eb1919a9867'
+    oldFile: !uuid '8b2f791031f8aa5d42473a58d1006b28b88a7a8c'
+  /Bootstrap.Admin/Scripts/Logs.js:
+    newFile: !uuid 'e006cd87934b2615562d3d43b565e4a23843f939'
+    oldFile: !uuid 'd14bf94276b8e503dadbbed18d6b62ac1abaf027'
+  /Bootstrap.Admin/Scripts/_references.js:
+    newFile: !uuid '8cf7b06845d5336fe8da9fe9a3984762568333c6'
+    oldFile: !uuid 'e97ae6ce0b207e94e918e82584f56cf6ea590f4d'
+  /Bootstrap.Admin/Views:
+    newFile: !uuid '48a770b729759b7682c4a493a22586c39d33aa4f'
+    oldFile: !uuid '912c94d8821dd5299fcace051b90f961ef4a5ba3'
+  /Bootstrap.Admin/Views/Admin:
+    newFile: !uuid '23d04f5f77b4ac76eeb00237eef22adec403c46f'
+    oldFile: !uuid '9f51ab8727a4a703149be97b091832b40353dbad'
+  /Bootstrap.Admin/Views/Admin/Exceptions.cshtml:
+    newFile: !uuid '186566fdec923d1d1a1f167ea84d8f5c148c8a68'
+    oldFile: !uuid 'e9467f63d6cddc68fef089b712f16cfb8bada141'
+  /Bootstrap.Admin/Views/Admin/Logs.cshtml:
+    newFile: !uuid '8d0af14ce1e7ce0896a37f2e65ef03284367df42'
+    oldFile: !uuid '436f38cef5c6bc1a5303e3bba0267422c50f1ed7'
+gitCommitId: !uuid '35ece506f062d3454ead022e2c9cfdb4d294b133'
 renames: {
   }
-revisionId: 386
+revisionId: 387
