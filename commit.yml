@@ -3,15 +3,21 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid 'ad286ea703b838ccf2843eca0f771f81fbf0b0ca'
-    oldFile: !uuid '5e2864755eb0b10208dfce135698951530fb9ea5'
+    newFile: !uuid '05eec9d8bf446c49af89057f377ee9f96dc195f2'
+    oldFile: !uuid 'ad286ea703b838ccf2843eca0f771f81fbf0b0ca'
+  /Bootstrap.Admin/App_Start:
+    newFile: !uuid '03c8958a4ccd02fb73f2437c60eca9dfa7352c62'
+    oldFile: !uuid '27a142b82ab0d640eea1bb9daa57bc74c630ce42'
+  /Bootstrap.Admin/App_Start/BAAPIAuthorizaAttribute.cs:
+    newFile: !uuid 'a11a6fcb8f84e12f1064008de3eb3426cb9e1d37'
+    oldFile: !uuid '71696b6dcd893976f9a3d1e849be2dd2c592394d'
   /Bootstrap.Admin/Controllers:
-    newFile: !uuid '1a523d331cc9267a6725fac22087deef48a9e0ca'
-    oldFile: !uuid '94947bac4b7b3caea1a0c73148b26b78bdfdf039'
-  /Bootstrap.Admin/Controllers/HomeController.cs:
-    newFile: !uuid '0bca0473ad0a674c2799f9fabe27e4ef5822163d'
-    oldFile: !uuid '756311d4093bd92edfb7c68f927e1659125f5c5d'
-gitCommitId: !uuid 'cccf42c357b64afeba34e17e81597950b70c826b'
+    newFile: !uuid '8f90c348ccf8e8fa174ae47ff1e5a4dfa833a1f1'
+    oldFile: !uuid '1a523d331cc9267a6725fac22087deef48a9e0ca'
+  /Bootstrap.Admin/Controllers/LoginController.cs:
+    newFile: !uuid '00f0002c353db5b29e178e162a9d93d1289e5cdc'
+    oldFile: !uuid '5040952a070d3c685d95fe939ce76b98574620c6'
+gitCommitId: !uuid '682b14d40654ed29b0b36f433916e37b5e30b080'
 renames: {
   }
-revisionId: 390
+revisionId: 391
