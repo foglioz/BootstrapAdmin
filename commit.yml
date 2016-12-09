@@ -3,18 +3,69 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid 'b546a844fce64a7449fde796e5749016f6c1ceea'
-    oldFile: !uuid '16816c3429e19e30a97cd5438107421eeb6528ad'
+    newFile: !uuid 'fedecc547186165e8e58206a2cc2a08d7f21b748'
+    oldFile: !uuid 'b546a844fce64a7449fde796e5749016f6c1ceea'
+  /Bootstrap.Admin/Content:
+    newFile: !uuid '719bdbc0ee4282e23668c046b343963f0b576c11'
+    oldFile: !uuid '4e1365aa8f9853ee79845521e0f0718f3809d6b5'
+  /Bootstrap.Admin/Content/css:
+    newFile: !uuid 'de8e7aa2c1e7fc2281327fa335c67b8bf9e09c02'
+    oldFile: !uuid '0fbe5d600950e5d2730cc1ee9435b55aed89f90b'
+  /Bootstrap.Admin/Content/css/blue.css:
+    newFile: !uuid '0028b0f22e12fc2a0b737ea2d7c5ba8b005d2e6d'
+    oldFile: !uuid '08dacfb28e1d9132cb26c9c04064014028209842'
+  /Bootstrap.Admin/Content/css/site.css:
+    newFile: !uuid '0b4707106f29bf8d3dde53a48e04b6242b1bb022'
+    oldFile: !uuid 'a6f3bc38d1ffa253084cbe273ce2645d358a8691'
+  /Bootstrap.Admin/Content/js:
+    newFile: !uuid '88c692584329bdc5d506f52bdbd3f9f753b8172f'
+    oldFile: !uuid '8a4f06948425b19030c7101bfc4b5776a2421fbb'
+  /Bootstrap.Admin/Content/js/Longbow.Common.js:
+    newFile: !uuid 'e20051f4eb51e45602c2c99429f52ffdc4533362'
+    oldFile: !uuid 'ed3973a64b665476fe3fcfe28c0582c375febaae'
+  /Bootstrap.Admin/Content/js/framework.js:
+    newFile: !uuid 'a06ab19072fae8c5a785cb7574cd1227839f9ca6'
+    oldFile: !uuid '9f5d0ba6ce1e4716eb9c1767767d82eb1c600661'
+  /Bootstrap.Admin/Controllers:
+    newFile: !uuid 'ce34a8a2e377279c01fb5057b61ef05ee1aefef5'
+    oldFile: !uuid 'a2cef4152a6908b61bd8faa497a2f167d52e3e78'
+  /Bootstrap.Admin/Controllers/DictsController.cs:
+    newFile: !uuid 'ddc8da592902a3a22e81e86d80beba672b51311c'
+    oldFile: !uuid '8adc909c3a2261ce973b0ce6185409de08aaeab0'
+  /Bootstrap.Admin/Scripts:
+    newFile: !uuid 'e751aaff447247bbeb3c29a347f1d25bce616d67'
+    oldFile: !uuid 'cf2023a0a24605ccd2f2b0703c0ec0837ac180b4'
+  /Bootstrap.Admin/Scripts/Dicts.js:
+    newFile: !uuid '53903083aed2481932fa96e26299a53bea8dc88c'
+    oldFile: !uuid 'ca264c43ac39aadb7c1ce020ccda59743c283b3c'
+  /Bootstrap.Admin/Scripts/Profiles.js:
+    newFile: !uuid '42ee2583ad7e03e4c9d04ad99e90d87897dd1619'
+    oldFile: !uuid '13c8a876104dcac8edece59df6151cf77933cdfe'
   /Bootstrap.Admin/Views:
-    newFile: !uuid '1da05606a7114112828c191ad1be67ca44f2a6de'
-    oldFile: !uuid '209579ef3025cedffc7c31ee885f2ac4722291f4'
+    newFile: !uuid '5ee00956ad326bd730fbcfcfd3ae26d60c952e0e'
+    oldFile: !uuid '1da05606a7114112828c191ad1be67ca44f2a6de'
   /Bootstrap.Admin/Views/Admin:
-    newFile: !uuid '7ab9e6ca437cc866f1ce92f4564206aad9cfbe01'
-    oldFile: !uuid 'b64f0d114d45214fd788edb9be68f53eb39e261e'
-  /Bootstrap.Admin/Views/Admin/Dicts.cshtml:
-    newFile: !uuid '189702daf0f91ae99cfcabcbe0979a30e259b234'
-    oldFile: !uuid '1fb8308c09c04878fade184b9a224934422d6339'
-gitCommitId: !uuid '896a10674986f0bc654bf1f7815a423d1086fa60'
+    newFile: !uuid '72ec68bab4ffb50d0b5a9296c1eb82541054f997'
+    oldFile: !uuid '7ab9e6ca437cc866f1ce92f4564206aad9cfbe01'
+  /Bootstrap.Admin/Views/Admin/Profiles.cshtml:
+    newFile: !uuid '2bcb2b139fea7b2b5b796343a7a8519a6ed49263'
+    oldFile: !uuid '48adc320b9304f2b5f182b51b9d981ff95d67857'
+  /Bootstrap.DataAccess:
+    newFile: !uuid 'a4091769b4a13963c13e605c03ac636fb93e0e52'
+    oldFile: !uuid '4275d5c5a837c0749cad5c7f7405cd1e6629ce23'
+  /Bootstrap.DataAccess/Dict.cs:
+    newFile: !uuid '621c054a6143b9672866e93640041a88f19773a4'
+    oldFile: !uuid '8dc39a4325ef09f6f0ae1d6fe8b81db9b24d66ff'
+  /Bootstrap.DataAccess/DictHelper.cs:
+    newFile: !uuid 'ab50bb023f95c6e729ab750568d7902efe1ae5d7'
+    oldFile: !uuid '6f076f9fa9200b9ff222384850d749439d5fabd2'
+  /DatabaseScripts:
+    newFile: !uuid '99cfea7adbfb70d04577b782d6580063b5c1ef23'
+    oldFile: !uuid 'd10af7cb639d714a61619e2b0e5c87633b1c217c'
+  /DatabaseScripts/InitData.sql:
+    newFile: !uuid '4bf62726580ae7daed860dbb6124019644b529ad'
+    oldFile: !uuid 'cdd16bd73c514abcdd7ff3308ac333a19cbddf1c'
+gitCommitId: !uuid '5a17768d9841b0f611cf590bcb5af32e6f5ea4e2'
 renames: {
   }
-revisionId: 398
+revisionId: 399
