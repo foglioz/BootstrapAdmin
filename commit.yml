@@ -3,30 +3,18 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid 'c3f8baedc91bac1d8d9c64c05301232ec73c70bf'
-    oldFile: !uuid '76e748734b20018b186189a444278476ae056900'
+    newFile: !uuid '969ff445065f10afeb87cd9a2f740c8d98ae874a'
+    oldFile: !uuid 'c3f8baedc91bac1d8d9c64c05301232ec73c70bf'
   /Bootstrap.Admin/Content:
-    newFile: !uuid '12105d81aa7b979add93da40202295c3ad763427'
-    oldFile: !uuid '2bd9726a7dfbc3d29b7910da7bc22f7061ef7b9b'
+    newFile: !uuid '299d957f18d6fa8ced63a94a363643c5ea552213'
+    oldFile: !uuid '12105d81aa7b979add93da40202295c3ad763427'
   /Bootstrap.Admin/Content/js:
-    newFile: !uuid '1047fcc28a7de6a58ad80a628055cfef712894cb'
-    oldFile: !uuid '235e1f287489591ad0b63e418906d6bff5230fff'
-  /Bootstrap.Admin/Content/js/Longbow.Common.js:
-    newFile: !uuid '8e914849616a0302573f25090aaaadc7d760c7b0'
-    oldFile: !uuid '5d1761288a7c2519d2e2715abc1c341762df3a7a'
-  /Bootstrap.Admin/Scripts:
-    newFile: !uuid '7f00b249b4553db6235f34c3a3bb1ec1b6e4fe18'
-    oldFile: !uuid '8f107dd553b2f3840c31c1e6e87b1128e72887c5'
-  /Bootstrap.Admin/Scripts/Profiles.js:
-    newFile: !uuid 'da752439b13b44a2b033a1e178304a6ef3ef9bd6'
-    oldFile: !uuid '42ee2583ad7e03e4c9d04ad99e90d87897dd1619'
-  /Bootstrap.DataAccess:
-    newFile: !uuid 'a7226fa3cbb6170febfa06aaf9ecb9b754b109b0'
-    oldFile: !uuid '91aa0f4149e8a77bdcd12a7e196373738ed1e987'
-  /Bootstrap.DataAccess/DictHelper.cs:
-    newFile: !uuid 'f5b8e5b4b5b2eef8409115f3441a7a083c184d1e'
-    oldFile: !uuid 'ab50bb023f95c6e729ab750568d7902efe1ae5d7'
-gitCommitId: !uuid '9dd7283cb2c5709cb10d7c4d6c82a24599e17b03'
+    newFile: !uuid 'dce7b73fc2fe8f2361819abc2e5c1d8993ba66f9'
+    oldFile: !uuid '1047fcc28a7de6a58ad80a628055cfef712894cb'
+  /Bootstrap.Admin/Content/js/common-scripts.js:
+    newFile: !uuid '5524bf56dcd64ba914f05cc0ae92a38937267bea'
+    oldFile: !uuid 'f2ac0f08e3fda6e901f8455f2e67560c582c71dd'
+gitCommitId: !uuid '6b672d3a69db69e2796208988409bc4906020b52'
 renames: {
   }
-revisionId: 416
+revisionId: 417
