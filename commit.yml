@@ -3,18 +3,15 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid '486048b347f6b3085e2148c3e223f9992fe808d3'
-    oldFile: !uuid '96d887cbc1a44ffdd5d188b19329cdbea21ecfa9'
-  /Bootstrap.Admin/Content:
-    newFile: !uuid '03631e7a05c1064e2c5cba8f2845f56b68f3df3f'
-    oldFile: !uuid '7b297e75a19430b9000bb3811021472aa45a4d01'
-  /Bootstrap.Admin/Content/css:
-    newFile: !uuid '99f1eecb5fc860530b418a50e107c8285d6b1ccd'
-    oldFile: !uuid '757cc5def21b9ff6860dc146ca9e152481952f4f'
-  /Bootstrap.Admin/Content/css/admin.css:
-    newFile: !uuid 'b4298c57a63607424efc36084f1f614e51bf5060'
-    oldFile: !uuid '86f098a9ae2ff6b57788d80be9a6dbd3248c9a52'
-gitCommitId: !uuid '28d91d56e960f708d3653f94225a391bd88e8b9f'
+    newFile: !uuid 'fcdead67103b266ceb67231cc781e89b3c4d8116'
+    oldFile: !uuid '486048b347f6b3085e2148c3e223f9992fe808d3'
+  /Bootstrap.Admin/Controllers:
+    newFile: !uuid 'd83120ed1cd4043d35ed399231252d78efede3d0'
+    oldFile: !uuid '887eee3da152b5fbbe83bfdb5ea30519390ffb22'
+  /Bootstrap.Admin/Controllers/LoginController.cs:
+    newFile: !uuid '0b7ee2fcc6a0b0029823992bcec07637d98ea013'
+    oldFile: !uuid '00f0002c353db5b29e178e162a9d93d1289e5cdc'
+gitCommitId: !uuid 'febcaf0662a5e33ec7a6a10c6b247b1210fa02ed'
 renames: {
   }
-revisionId: 437
+revisionId: 438
