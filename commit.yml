@@ -3,12 +3,48 @@ branches: {
   }
 fileChange:
   /Bootstrap.Client:
-    newFile: !uuid '2688ac938089c7e6852ccb5a2320866424ca719c'
-    oldFile: !uuid '19e3d7ac1447f1f25a538cfa2c64748be2eacb70'
-  /Bootstrap.Client/Web.config:
-    newFile: !uuid 'ad30bcb0ed9ce9d1d7b1c5da392f1c85612aac52'
-    oldFile: !uuid 'dfe4d08e00e4bfd768f6a3ad65cc8621b9eb0a0b'
-gitCommitId: !uuid '0178964e879a15f62f327f609ebdbd7a992ea51e'
+    newFile: !uuid 'ca77a41f93949d0b5ddbbebec6e5d12fb450c5dc'
+    oldFile: !uuid '2688ac938089c7e6852ccb5a2320866424ca719c'
+  /Bootstrap.Client/Bootstrap.Client.csproj:
+    newFile: !uuid '757fc992655bffa43c9c61981bfe626354c70a25'
+    oldFile: !uuid 'ef75d71d61d2eb38049f1780ca4353958cca0d33'
+  /Bootstrap.Client/Content:
+    newFile: !uuid '2dfc4fea70242dc57a419e1f02e30f05d3227947'
+    oldFile: null
+  /Bootstrap.Client/Content/css:
+    newFile: !uuid '9dd5f3490065914cd2c598710d01a7c8cfcd01b0'
+    oldFile: null
+  /Bootstrap.Client/Content/css/api.css:
+    newFile: !uuid '60f442c863ca937524b4e52f3934293b92e8275b'
+    oldFile: null
+  /Bootstrap.Client/Content/css/bootstrap-theme.css:
+    newFile: !uuid '31d8882661324aedb8693f8bb7322c4af8374ae0'
+    oldFile: null
+  /Bootstrap.Client/Content/css/bootstrap.css:
+    newFile: !uuid '6167622cecfb5c0f04156363565e3d4109fc55c5'
+    oldFile: null
+  /Bootstrap.Client/Content/html:
+    newFile: !uuid '5b58cb1e655fe48d7902198505b1eebab2774e0f'
+    oldFile: null
+  /Bootstrap.Client/Content/html/api.html:
+    newFile: !uuid '8d575117d0d9acd019aa3a540da2d10866c8316e'
+    oldFile: null
+  /Bootstrap.Client/Content/js:
+    newFile: !uuid '86c85e6ba60e0a97121905f47a2be2f242d9ce25'
+    oldFile: null
+  /Bootstrap.Client/Content/js/bootstrap.js:
+    newFile: !uuid '68f6306acc404de983c50d773ec60c0cea3a9198'
+    oldFile: null
+  /Bootstrap.Client/Content/js/jquery-1.10.2.js:
+    newFile: !uuid 'd3e121b8602e2bfbed5d2b1fa960d09b8e7bf153'
+    oldFile: null
+  /Bootstrap.Client/Scripts:
+    newFile: !uuid '123897fdc76c3fca9c54629450ad97cc9cad1843'
+    oldFile: null
+  /Bootstrap.Client/Scripts/apidoc.js:
+    newFile: !uuid '2e351eb1cbbe5c2cb09e14affcd04fb4130e0f57'
+    oldFile: null
+gitCommitId: !uuid '548923b750cd18323e8e7bf5e310e78b467c5c27'
 renames: {
   }
-revisionId: 451
+revisionId: 452
