@@ -3,12 +3,12 @@ branches: {
   }
 fileChange:
   /Bootstrap.DataAccess:
-    newFile: !uuid '3c773e1bee7c8e0fb1ddca8231dbfcb27e29fc12'
-    oldFile: !uuid '88ce9eef357a1ddefa1111654305890ac10b4bd9'
-  /Bootstrap.DataAccess/GroupHelper.cs:
-    newFile: !uuid '62aea9c099eaf5f01cc2c48137e5a9c6586b7510'
-    oldFile: !uuid '985ba9b2ef2a4f3f0ef22aca12e657f25380df45'
-gitCommitId: !uuid '89c494549ac9619ef80d331921850cde5e663a42'
+    newFile: !uuid '8c24995bc9a030c7122bf6dae035d46ad84daea0'
+    oldFile: !uuid '3c773e1bee7c8e0fb1ddca8231dbfcb27e29fc12'
+  /Bootstrap.DataAccess/RoleHelper.cs:
+    newFile: !uuid 'bdf57fcd34f668c6d65fade945dcc56cf1641ee3'
+    oldFile: !uuid '562a968749d27b17e079054d935fbb97e6ca4865'
+gitCommitId: !uuid 'ffd7c1e1f3fe0ac102a9b7c768f015181095dcc8'
 renames: {
   }
-revisionId: 463
+revisionId: 464
