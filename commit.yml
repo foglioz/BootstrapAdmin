@@ -3,54 +3,18 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid 'e64131d556ee415f225542fcb69bc551f84b54b9'
-    oldFile: !uuid '68f37fab87ecaeb31b2143752b23153f1584f9d8'
+    newFile: !uuid 'de21884fa02cbef5f77bf4c6f4829515bff70d3b'
+    oldFile: !uuid 'e64131d556ee415f225542fcb69bc551f84b54b9'
   /Bootstrap.Admin/Content:
-    newFile: !uuid 'e48aab283735159e2df7e03e82943a7a5411f79e'
-    oldFile: !uuid 'bee44e2056050893fe514e1178aa9a00677b8532'
-  /Bootstrap.Admin/Content/css:
-    newFile: !uuid 'db7a1df430433736109bf0b31976d53a60459fd5'
-    oldFile: !uuid '927d31bff505088356a1901c73ae4de05b382823'
-  /Bootstrap.Admin/Content/css/font-awesome.css:
-    newFile: !uuid 'ee906a8196d0fbd581c27a9d5615db4c250860f2'
-    oldFile: !uuid 'a0b879fa0006d7ad46c994024196228753d678b3'
-  /Bootstrap.Admin/Content/css/font-awesome.min.css:
-    newFile: !uuid '540440ce89f2a408aa699b65100e18f15e0f09ca'
-    oldFile: !uuid '9b27f8ea8f8da544b622a801c4a47f73e3865929'
-  /Bootstrap.Admin/Content/fonts:
-    newFile: !uuid 'd76d30e315a255608983606ac943604fa38a2422'
-    oldFile: !uuid 'a6c512fa33c6d187c015ba52f71ed5b9d96f4edf'
-  /Bootstrap.Admin/Content/fonts/FontAwesome.otf:
-    newFile: !uuid '401ec0f36e4f73b8efa40bd6f604fe80d286db70'
-    oldFile: !uuid 'd4de13e832d567ff29c5b4e9561b8c370348cc9c'
-  /Bootstrap.Admin/Content/fonts/fontawesome-webfont.eot:
-    newFile: !uuid 'e9f60ca953f93e35eab4108bd414bc02ddcf3928'
-    oldFile: !uuid 'c7b00d2ba8896fd29de846b19f89fcf0d56ad152'
-  /Bootstrap.Admin/Content/fonts/fontawesome-webfont.svg:
-    newFile: !uuid '855c845e538b65548118279537a04eab2ec6ef0d'
-    oldFile: !uuid '8b66187fe067c3aa389ce8c98108f349ceae159c'
-  /Bootstrap.Admin/Content/fonts/fontawesome-webfont.ttf:
-    newFile: !uuid '35acda2fa1196aad98c2adf4378a7611dd713aa3'
-    oldFile: !uuid 'f221e50a2ef60738ba30932d834530cdfe55cb3e'
-  /Bootstrap.Admin/Content/fonts/fontawesome-webfont.woff:
-    newFile: !uuid '400014a4b06eee3d0c0d54402a47ab2601b2862b'
-    oldFile: !uuid '6e7483cf61b490c08ed644d6ef802c69472eb247'
-  /Bootstrap.Admin/Content/fonts/fontawesome-webfont.woff2:
-    newFile: !uuid '4d13fc60404b91e398a37200c4a77b645cfd9586'
-    oldFile: !uuid '7eb74fd127ee5eddf3b95fee6a20dc1684b0963b'
-  /Bootstrap.Admin/Views:
-    newFile: !uuid '73ee2151b2c7bd21d4829c49a3c09f4f555ffd4b'
-    oldFile: !uuid 'aea55e944f4716cde58457ee7b73523185980310'
-  /Bootstrap.Admin/Views/Shared:
-    newFile: !uuid 'd972f1c860ee45a8b57d3a61a4d2db42ac020e58'
-    oldFile: !uuid '0a3dac1370b05e2414674414ad665b81ac7364cf'
-  /Bootstrap.Admin/Views/Shared/AwesomeIcon.cshtml:
-    newFile: !uuid 'd31755e8e6be57195679af716d73f3f4ba518b0c'
-    oldFile: !uuid 'b1c4920a3e376b8082d12dc760aea9a706eedcc5'
-  /Bootstrap.Admin/Views/Shared/IconView.cshtml:
-    newFile: !uuid '8ece15182172d219649a75c6b090d474a6f43d71'
-    oldFile: !uuid 'a712d8280192fd8c03bcaecf4fca34335aa178bd'
-gitCommitId: !uuid '431bf4b3ed9cd801df41e02913ea094f3e236c16'
+    newFile: !uuid '50bd3ed87f6d6458548273783bc3bda48aa07439'
+    oldFile: !uuid 'e48aab283735159e2df7e03e82943a7a5411f79e'
+  /Bootstrap.Admin/Content/js:
+    newFile: !uuid '110ac8b78133f642493ca5e7b803c9f96e22c12b'
+    oldFile: !uuid '216b470a1e787e481e05c66038427b56af256248'
+  /Bootstrap.Admin/Content/js/longbow.dataentity.js:
+    newFile: !uuid 'eaed6648f5891ef43536d721a04b5276fedebc3b'
+    oldFile: !uuid '3b950b94895af0fd04cc31c555c6a92bde8e0a0f'
+gitCommitId: !uuid '08c803b8729323b7490b3c34e274996ab34bed1c'
 renames: {
   }
-revisionId: 537
+revisionId: 538
