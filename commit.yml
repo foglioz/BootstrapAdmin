@@ -3,15 +3,27 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid 'bf6e07a11342bfce606edfcf73ca05d5097b4664'
-    oldFile: !uuid 'e386c44708ea7d709f5d23a5acec9f5c53b3feef'
+    newFile: !uuid '34eb0ce6862c1a3971a0f60ad24c43d117eb53d9'
+    oldFile: !uuid 'bf6e07a11342bfce606edfcf73ca05d5097b4664'
+  /Bootstrap.Admin/Bootstrap.Admin.csproj:
+    newFile: !uuid 'cc0c813df60bb85e082069d30935e9c62c2e1cc7'
+    oldFile: !uuid '38dfd55dd74d7e7b020a2ef8a4395eda9a47d605'
   /Bootstrap.Admin/Content:
-    newFile: !uuid 'c8eb8f1278cb6ced43532027a5123c36ca084fc3'
-    oldFile: !uuid '98e7a5949fd65387d86bffc744d827d9ecb903f9'
-  /Bootstrap.Admin/Content/site.css:
-    newFile: !uuid '0f0ba77af5db54054e0e90e0330409fec2ab293a'
-    oldFile: !uuid '89b8221dd7247ef8fd11770c612f21cba08b09ca'
-gitCommitId: !uuid '541b4783730553fe306ed6d47920064822d66bf6'
+    newFile: !uuid '170c0992e08bed982ac0b5c94ddf763253ad4cbb'
+    oldFile: !uuid 'c8eb8f1278cb6ced43532027a5123c36ca084fc3'
+  /Bootstrap.Admin/Content/images:
+    newFile: !uuid 'f7ff877bac51a121feea994daf89ecb87a148981'
+    oldFile: !uuid '21ffc43f229823c2ba24d1b3388b6f080eca718c'
+  /Bootstrap.Admin/Content/images/glyphicons-halflings-white.png:
+    newFile: null
+    oldFile: !uuid '3bf6484a29d8da269f9bc874b25493a45fae3bae'
+  /Bootstrap.Admin/Content/images/glyphicons-halflings.png:
+    newFile: null
+    oldFile: !uuid '79bc568c21395d5a5ceab62fadb04457094b2ac7'
+  /Bootstrap.Admin/Content/images/search-icon.png:
+    newFile: null
+    oldFile: !uuid 'b9fbd830e91f37cdad4e920f6e3f80e852a4bce6'
+gitCommitId: !uuid '53b79a6c854779ac974d34c28da93f00f0cf0484'
 renames: {
   }
-revisionId: 546
+revisionId: 547
