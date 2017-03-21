@@ -3,15 +3,15 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid 'fa686e50c859735f798f4c5dbe868e33e3b36da7'
-    oldFile: !uuid 'f96fb06acfd3424344fe6deced812a0f6e99ee69'
-  /Bootstrap.Admin/Scripts:
-    newFile: !uuid '149f3d1b300658820693b6b8e86f35abf4e39b75'
-    oldFile: !uuid '2b4b476fc57b768d93258f9aed7478b7f566fb8d'
-  /Bootstrap.Admin/Scripts/Longbow.Common.js:
-    newFile: !uuid '1faf5cecc863b2c6e196ba4cb31bf0a9dcc3d7ea'
-    oldFile: !uuid 'a761ee243f43b13c44792136eab708cce2c666b1'
-gitCommitId: !uuid 'a92fc2d603a386408740fac3ca6c15f3c4f98d5c'
+    newFile: !uuid 'e9b927e3d786211d2c1936f3af308cd2688005c7'
+    oldFile: !uuid 'fa686e50c859735f798f4c5dbe868e33e3b36da7'
+  /Bootstrap.Admin/Content:
+    newFile: !uuid '08ea34074c855dcb9c6d5d03269a8c1c1a6f632c'
+    oldFile: !uuid 'a3399f5af15e9df11a6564cea60f79f62dccabe3'
+  /Bootstrap.Admin/Content/login.css:
+    newFile: !uuid '942ff15dcb241a908c23dbb5b2a390d201c417ce'
+    oldFile: !uuid '89978f53a478263337d73033908d65a3148ad983'
+gitCommitId: !uuid '041edfaf85b0adc219e4e450bd7f2cc3d731c7e6'
 renames: {
   }
-revisionId: 550
+revisionId: 551
