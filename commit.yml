@@ -2,13 +2,19 @@
 branches: {
   }
 fileChange:
-  /Bootstrap.DataAccess:
-    newFile: !uuid 'd5e3aab528d2d56d03ad83f6b1846501a5f425fb'
-    oldFile: !uuid 'bd547446c2a6eccec9a0438230c969d652a2cc8f'
-  /Bootstrap.DataAccess/CacheCleanUtility.cs:
-    newFile: !uuid '855faecad2f6fe93d438f3d00f9aee78d8634e5a'
-    oldFile: !uuid '9a5c61c37e323d99e75a1fa27da1603cdc4976d2'
-gitCommitId: !uuid 'f90b952244ce8bcb52dedf28f13ad1af2809abd9'
+  /Bootstrap.Admin:
+    newFile: !uuid '35746d9c98d1e612dc02f5e2ae09506a028f5e83'
+    oldFile: !uuid 'abca88503d08284cb1d53ac2fab84beb738f7edb'
+  /Bootstrap.Admin/Views:
+    newFile: !uuid 'a5e790e3e42e4dab135fd5a57ec0e0c52ea5e9ed'
+    oldFile: !uuid '121a243738f7398ed39af31c8efc947447132fb6'
+  /Bootstrap.Admin/Views/Shared:
+    newFile: !uuid '6c78ff7f3e87e04b790d37bf6eb21ed8747d5ab9'
+    oldFile: !uuid '602e536c5196dc140c93c0454210503f8adedce5'
+  /Bootstrap.Admin/Views/Shared/NavigatorConfig.cshtml:
+    newFile: !uuid 'ed88f7e836ce58a36b0fb5152c330f4779fc5da7'
+    oldFile: !uuid '5d73bf3b0b471b6a234b23f1f0ac50680677ef67'
+gitCommitId: !uuid 'cd05195854fc405c737369d4ee78ea04b13f3c9b'
 renames: {
   }
-revisionId: 570
+revisionId: 571
