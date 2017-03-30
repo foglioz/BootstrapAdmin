@@ -3,30 +3,18 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid '5684ecd2d6ae2efb632786ab567d38fce6178c46'
-    oldFile: !uuid 'b09d5d5c5342a669f4a2c984c845d3689cd44336'
-  /Bootstrap.Admin/Content:
-    newFile: !uuid '1f46f1895d60a0609b431687cc4e23a2580982d6'
-    oldFile: !uuid '8814bf95b1bf953976504ff55ec8cd16be29c412'
-  /Bootstrap.Admin/Content/admin-responsive.css:
-    newFile: !uuid '82afa8c065a9dcb3189e35c9395d7c829331044d'
-    oldFile: !uuid '45e9a18a6d46cbb60889ff088b4f9a724dc55a99'
-  /Bootstrap.Admin/Scripts:
-    newFile: !uuid '5ab6b72f9b5a0cbc103ee4b0df93a138c16ca568'
-    oldFile: !uuid '0635b9c8806597239aca9b16b54294415420d2c8'
-  /Bootstrap.Admin/Scripts/Menus.js:
-    newFile: !uuid 'cd33ce5cd8df45447293dd6980efbbae28f4520f'
-    oldFile: !uuid 'c92646f02fdd89e9c1c89fb4a8faf04840e08c33'
+    newFile: !uuid '54d6df08d5a0598ebe82a6c1b05248bb497ac26b'
+    oldFile: !uuid '5684ecd2d6ae2efb632786ab567d38fce6178c46'
   /Bootstrap.Admin/Views:
-    newFile: !uuid 'ed9a4cfa85ef436e4a708873f5c48f696665074f'
-    oldFile: !uuid '27fa1dce681ec593408b4d43f151a0910f936ddf'
-  /Bootstrap.Admin/Views/Admin:
-    newFile: !uuid '9d58890ff9484c3c0a71f995afc9dc20286209a8'
-    oldFile: !uuid 'cf2245174ef7ddc36d7c692e23c5864a23436a27'
-  /Bootstrap.Admin/Views/Admin/Menus.cshtml:
-    newFile: !uuid '975a139ff9cf6e69bcea5ab0a1cfd9905fe132ce'
-    oldFile: !uuid '4ae87e29975150d5edd62c9ed0176250da5e1710'
-gitCommitId: !uuid '2e5a18de257b2beb4b1c9eaa91d7876a5b30ca6e'
+    newFile: !uuid '10013044363bc4693139a0ecc55337b55fc33cb6'
+    oldFile: !uuid 'ed9a4cfa85ef436e4a708873f5c48f696665074f'
+  /Bootstrap.Admin/Views/Shared:
+    newFile: !uuid '76c40b790e72879e83cb3349f9ab4d4e5fea25f6'
+    oldFile: !uuid 'fb0538a1c0120ae6383f4d7ea3d3c110d48b45ab'
+  /Bootstrap.Admin/Views/Shared/AwesomeIcon.cshtml:
+    newFile: !uuid '4751442a6eef6f396ba001c1f49605c1d655555d'
+    oldFile: !uuid 'd31755e8e6be57195679af716d73f3f4ba518b0c'
+gitCommitId: !uuid '90f38694297432713c73b599be99e4395bda3ee4'
 renames: {
   }
-revisionId: 578
+revisionId: 579
