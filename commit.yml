@@ -3,15 +3,21 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid '73366e94ef51c4f4c3825a83307c701a491e9d8b'
-    oldFile: !uuid '533102b85d834592c34da1e8c87501fc8034593f'
+    newFile: !uuid '7ca545ceba403127c82d5af4d303feaf75df4318'
+    oldFile: !uuid '73366e94ef51c4f4c3825a83307c701a491e9d8b'
   /Bootstrap.Admin/Controllers:
-    newFile: !uuid '82987554d1ebe9053eb317107dfffc5c86cd5ffd'
-    oldFile: !uuid 'eed27caad2979ec5c09197394d80548231c9cb6a'
-  /Bootstrap.Admin/Controllers/AdminController.cs:
-    newFile: !uuid '44c0697bba9f61440ab4f7d0cd6aca2000f90e3a'
-    oldFile: !uuid 'e4569670f360b199933039a6e301e4cd62504bc7'
-gitCommitId: !uuid '403cce5c1ffd4ab2bf0a845364250b4e966fc480'
+    newFile: !uuid '482e938a37379f33ee5103eacabe0a357189f4e3'
+    oldFile: !uuid '82987554d1ebe9053eb317107dfffc5c86cd5ffd'
+  /Bootstrap.Admin/Controllers/DictsController.cs:
+    newFile: !uuid 'c9d20177c75252d192aa9f4f29f2a388eb650bf8'
+    oldFile: !uuid '6aca510a0a4c94de02313a45c498dde711fe71be'
+  /Bootstrap.DataAccess:
+    newFile: !uuid '5651a1e1c77ca06691fbe9f8deabf78f74979dec'
+    oldFile: !uuid 'd5e3aab528d2d56d03ad83f6b1846501a5f425fb'
+  /Bootstrap.DataAccess/DictHelper.cs:
+    newFile: !uuid '33b3ce27ea46399037cc84a70d84f21d895b5aff'
+    oldFile: !uuid '0d3f4cb70d2426e189c1fc907957c0804a037150'
+gitCommitId: !uuid '7d577571a181319171586369b757208ffb62b2be'
 renames: {
   }
-revisionId: 583
+revisionId: 584
