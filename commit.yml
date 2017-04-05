@@ -3,15 +3,12 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid '18be3d23763ec8846f4f5fd45ec24567da80eb0e'
-    oldFile: !uuid 'f8101f1f30398053bc33e847616640777348778e'
-  /Bootstrap.Admin/Scripts:
-    newFile: !uuid 'edb4a0f1ba9526a7b70a61e1d618f39dbcddd7f5'
-    oldFile: !uuid '4f75ef07a67e1c3b6a120c79a5a4c4bc63083507'
-  /Bootstrap.Admin/Scripts/Settings.js:
-    newFile: !uuid '189691edc51f07bc2d5b469980b2791ac06c3236'
-    oldFile: !uuid '924da310c851e460d9bbf4a6b4ff0a476eb1377a'
-gitCommitId: !uuid 'a6e179c726a38eca9dc529f4ff7534c6c8a2abc7'
+    newFile: !uuid '0f4b6ba74510ef3ce0320d4cae6dbe2a498b8a14'
+    oldFile: !uuid '18be3d23763ec8846f4f5fd45ec24567da80eb0e'
+  /Bootstrap.Admin/Web.config:
+    newFile: !uuid 'd0e06a26f6d44c36dd86324d038b4feb2b4b1cda'
+    oldFile: !uuid '7b6d6e265a74993be9934cc7dba57013059f6cb9'
+gitCommitId: !uuid 'ba08d6ceaca5a0db1d31dba6da6f0a9e6ab3d4bf'
 renames: {
   }
-revisionId: 599
+revisionId: 600
