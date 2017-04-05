@@ -3,15 +3,15 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid 'c94c1a09052075309ed85b2435f1b247a4053b43'
-    oldFile: !uuid 'e9eff9ffe9160bafb347c4d9f6c215c414435067'
-  /Bootstrap.Admin/Scripts:
-    newFile: !uuid 'cbe511211243bf16e72c20c9a10ce905fb3dbcf4'
-    oldFile: !uuid '7621e465d74f08d29935cd3e83e3431603909ef4'
-  /Bootstrap.Admin/Scripts/apidoc.js:
-    newFile: !uuid 'a15913042d28262e43ab49959c396177a5e0d9c8'
-    oldFile: !uuid 'c4e4dbcfb877fea7d20dcc572355cddfb2735a95'
-gitCommitId: !uuid '7f7ecead88df6f120e1a5031339eda7398bdf765'
+    newFile: !uuid '786519693e52fa76de092401815aa4d392aef06d'
+    oldFile: !uuid 'c94c1a09052075309ed85b2435f1b247a4053b43'
+  /Bootstrap.Admin/App_Start:
+    newFile: !uuid 'd2598d278dc86c7884b725890e2153f1276002e9'
+    oldFile: !uuid 'e94c0bcf27644f271f019033ecbdbb5e3f8aaa7d'
+  /Bootstrap.Admin/App_Start/DBPublisher.cs:
+    newFile: !uuid 'ad11873733245914afc9beb3791cdc68b6beae27'
+    oldFile: !uuid '1d3d265a226ad0378fd828ac9b655f046977db58'
+gitCommitId: !uuid '6101a65620a1e4c4366ba5855c980b0c8dde213e'
 renames: {
   }
-revisionId: 596
+revisionId: 597
