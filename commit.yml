@@ -3,27 +3,63 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid '17672053e90f9a371df698bf55005344ce4cf4b2'
-    oldFile: !uuid '02cfe662442d01b14443d3ecec599aaef6aaac5a'
+    newFile: !uuid 'f8e368ba26803fa7e95a025edff117b78c738dc1'
+    oldFile: !uuid '17672053e90f9a371df698bf55005344ce4cf4b2'
   /Bootstrap.Admin/App_Start:
-    newFile: !uuid '9998439ec3d7972afc26166ab98b9f5ccbb70772'
-    oldFile: !uuid 'd2598d278dc86c7884b725890e2153f1276002e9'
+    newFile: !uuid '8b37e5b2d88b1aa706643200ee50e8b53cd1072f'
+    oldFile: !uuid '9998439ec3d7972afc26166ab98b9f5ccbb70772'
   /Bootstrap.Admin/App_Start/DBPublisher.cs:
-    newFile: !uuid 'd4ee6bda512c6cbc65fb608630cac6cdb45e7134'
-    oldFile: !uuid 'ad11873733245914afc9beb3791cdc68b6beae27'
+    newFile: !uuid '4d679091c6f847f1167f26556a0952f49ec790bb'
+    oldFile: !uuid 'd4ee6bda512c6cbc65fb608630cac6cdb45e7134'
+  /Bootstrap.Admin/Bootstrap.Admin.csproj:
+    newFile: !uuid 'dae3d193b04ac328524961872266e38385135d74'
+    oldFile: !uuid '1073e941c432d73837bff8bb7284639c598d6fba'
+  /Bootstrap.Admin/Content:
+    newFile: !uuid 'dd229754729238b7949de1be8657a22ea451d9b8'
+    oldFile: !uuid 'f35c602365dcc1507496b00d4c095f9ad90d2c11'
+  /Bootstrap.Admin/Content/toastr.css:
+    newFile: !uuid '76f7f572e6528e2767919233524f52748fa7992c'
+    oldFile: null
+  /Bootstrap.Admin/Content/toastr.min.css:
+    newFile: !uuid '064afd07183e0ce8a587d8d0608bacb484e34793'
+    oldFile: null
+  /Bootstrap.Admin/Controllers:
+    newFile: !uuid 'aee446c0b7aba5c372e51710e1538dc6ee453d23'
+    oldFile: !uuid '8fbd20764dddfc4e9345303ac6d5c5b62405ed64'
+  /Bootstrap.Admin/Controllers/WSController.cs:
+    newFile: !uuid '391b4f585f25900ab2c2369491ddf9cc55eec165'
+    oldFile: null
+  /Bootstrap.Admin/Scripts:
+    newFile: !uuid 'e38eb57be4182b383e8b4c6a5492f3f83c62adf1'
+    oldFile: !uuid 'edb5a41097cfbf9107ac82acf372b7dc29d70b20'
+  /Bootstrap.Admin/Scripts/common-scripts.js:
+    newFile: !uuid '0e7bfaa2a36bd432dd1b310978f36322c895fcf2'
+    oldFile: !uuid '9f902f91fcc2b1de30e436f6284a84c9fdef5e1d'
+  /Bootstrap.Admin/Scripts/toastr.js.map:
+    newFile: !uuid '07b5237f9f2ab9aca9d26cccba1d9b1403db498a'
+    oldFile: null
+  /Bootstrap.Admin/Scripts/toastr.min.js:
+    newFile: !uuid '7c0c07c2a6d9e5703795e94f60822dc5280855eb'
+    oldFile: null
+  /Bootstrap.Admin/Views:
+    newFile: !uuid 'b5ea323a461a3f78705f47ee40ffaa9ed45f88b7'
+    oldFile: !uuid 'e86552c6dd5875d888a2f66908ee8105561ec1df'
+  /Bootstrap.Admin/Views/Shared:
+    newFile: !uuid 'd35be8171f467cb66ae9089a5d17a44131518cea'
+    oldFile: !uuid '43d66573bf6db2952f55580b905f75bfb20420bc'
+  /Bootstrap.Admin/Views/Shared/_Admin.cshtml:
+    newFile: !uuid '3e820d2e7690a2f841777bbf59681401b566b2e8'
+    oldFile: !uuid 'e0e8c514669e080dce6ed07cabb5e157325dca25'
   /Bootstrap.DataAccess:
-    newFile: !uuid 'f4d1a4b323de9313d133d0fe4057d55ec41cba10'
-    oldFile: !uuid '8f9ca95e923f756567bc659683ac534293d21e5f'
-  /Bootstrap.DataAccess/ExceptionHelper.cs:
-    newFile: !uuid 'ccd803a6e059015ac767007059ae34e23ee51423'
-    oldFile: !uuid '4438933257bbb263e7001a0fef8f736dd5237a1b'
-  /DatabaseScripts:
-    newFile: !uuid '0232f721ee1edb7228f505f20a25f22ace8379f4'
-    oldFile: !uuid '3e990e167ddad492287751cacdb000372d8a04cf'
-  /DatabaseScripts/Install.sql:
-    newFile: !uuid 'b83ea8af005511ebf623f285b90d843e3729f83f'
-    oldFile: !uuid 'dd7c4db3c59235363a72850d4581deab67fdbe03'
-gitCommitId: !uuid '6ab660724c4d9d2b0e2ecb9351fd929ffb4da538'
+    newFile: !uuid 'd88596d0d4ae3bf0049f85ad728a55827d1f9745'
+    oldFile: !uuid 'f4d1a4b323de9313d133d0fe4057d55ec41cba10'
+  /Bootstrap.DataAccess/Bootstrap.DataAccess.csproj:
+    newFile: !uuid '872d78db6f25769b69c50f1807e0d7db6ec2b504'
+    oldFile: !uuid 'c2573654ff25374e633dfad877bc267c1c97e065'
+  /Bootstrap.DataAccess/NotificationHelper.cs:
+    newFile: !uuid 'e14a9017ee9ebd185c10c7696ae5b6a7dade213a'
+    oldFile: !uuid 'ea7be8050f1c4027ac6d062fd36b3df70e73b485'
+gitCommitId: !uuid 'ad634d3a80ddde2a0d73d14cfd0b2ce559bee976'
 renames: {
   }
-revisionId: 604
+revisionId: 605
