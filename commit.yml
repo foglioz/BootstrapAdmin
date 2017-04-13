@@ -2,16 +2,16 @@
 branches: {
   }
 fileChange:
-  /Bootstrap.Admin:
-    newFile: !uuid 'fbbd5210899a8a1a4fc98b64ee0b2e34600f4a57'
-    oldFile: !uuid 'f426ea1361fc1fca1785a956bc2d0d44ce07d464'
-  /Bootstrap.Admin/Scripts:
-    newFile: !uuid 'bb141511284d678c0a66d8729782941e27d9f428'
-    oldFile: !uuid 'ef4dc3e31d20441c355f6a4cae0d71a650f5a260'
-  /Bootstrap.Admin/Scripts/Roles.js:
-    newFile: !uuid '557951e22377bf26525a9cd6a91c533c66922e71'
-    oldFile: !uuid '2d812f885f4a5e1ffb3e595c5f0b475ebe6937c3'
-gitCommitId: !uuid '37cf2565d888c8022e579b0fc7b49aefca0e0603'
+  /Bootstrap.DataAccess:
+    newFile: !uuid '2e1aba7985e2311c6f784dfad5009299fb8f5e0c'
+    oldFile: !uuid 'cee33f7e579dc180a71647cb0e3228c1711388f8'
+  /Bootstrap.DataAccess/CacheCleanUtility.cs:
+    newFile: !uuid 'bfb27688c90ee34acdeadf475bd0b0568d9522b2'
+    oldFile: !uuid 'ab6cb2eba10eb1ea4e6dba8712e096ccbe65e34d'
+  /Bootstrap.DataAccess/MenuHelper.cs:
+    newFile: !uuid '129bef2e52daaba3e7c279ae8fd63386a1c8728f'
+    oldFile: !uuid '8f3adbac4eceff3b3bc2d01b64d6f96c438cfa17'
+gitCommitId: !uuid '7af6ab8c403ee08aae5faf4108824961e2965c55'
 renames: {
   }
-revisionId: 617
+revisionId: 618
