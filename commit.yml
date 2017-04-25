@@ -3,30 +3,24 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid 'f160f60746934ad3157c04e8484c7935793768e4'
-    oldFile: !uuid 'ae95da8a9e47f1b1792230606b689133e6e47ecf'
+    newFile: !uuid 'dfd0ce2583adfc5977c102e21e2acbf289346d44'
+    oldFile: !uuid 'f160f60746934ad3157c04e8484c7935793768e4'
   /Bootstrap.Admin/Content:
-    newFile: !uuid 'bbea27c68e71cd8396eb367708624b9412a341e7'
-    oldFile: !uuid '0cf47772d1d5207852cc4647b6df3a7031326288'
-  /Bootstrap.Admin/Content/admin-responsive.css:
-    newFile: !uuid '5a80b6cfebf621b96c97583ad14d04551f34876a'
-    oldFile: !uuid 'e0d800e819ddde911c469b379102fa547c6631a9'
-  /Bootstrap.Admin/Content/admin.css:
-    newFile: !uuid 'b06f98230dd370342e266fa226e3754f24306030'
-    oldFile: !uuid '4f548866ea45b3dfff1a0fbc215f95c61bbdb652'
+    newFile: !uuid '75725d6613d05bea7e6e6cae0918540299740245'
+    oldFile: !uuid 'bbea27c68e71cd8396eb367708624b9412a341e7'
   /Bootstrap.Admin/Content/fa.css:
-    newFile: !uuid 'd320715b86fe7b94328613cc2220a017ec302227'
-    oldFile: !uuid '93835265785d03a66bd103da2dcc1f3d2f860143'
+    newFile: !uuid 'ef59fb49c59db682aa364a5788ee926ddd54d3c5'
+    oldFile: !uuid 'd320715b86fe7b94328613cc2220a017ec302227'
   /Bootstrap.Admin/Views:
-    newFile: !uuid '34874e514f2ddf5376035be3067e80d855188074'
-    oldFile: !uuid '7527b985acf39083a3b32ff6caae31fc5ead679b'
-  /Bootstrap.Admin/Views/Shared:
-    newFile: !uuid 'a8e304f30c9401e6e1e78c318acfc09b9303aa68'
-    oldFile: !uuid 'ab3dc544a4b36280514f2469ec231027adf67db7'
-  /Bootstrap.Admin/Views/Shared/MenuTree.cshtml:
-    newFile: !uuid '0a5f6216f329333c14ab06c1d4ef3d9824648df2'
-    oldFile: !uuid '48f0f44ffafbc123a6a4582d9d92129e6ab68203'
-gitCommitId: !uuid '44c80659af03c1e8068bdbdafdb3a344459906c8'
+    newFile: !uuid '0b3aafc40632ee62564b9790804487f752027696'
+    oldFile: !uuid '34874e514f2ddf5376035be3067e80d855188074'
+  /Bootstrap.Admin/Views/Admin:
+    newFile: !uuid '3a7156eee05edc59174ef404d2237e0434112e21'
+    oldFile: !uuid '1ed0306abcc8ede6c829fa09ab3ecbec5e36febd'
+  /Bootstrap.Admin/Views/Admin/Exceptions.cshtml:
+    newFile: !uuid 'd86c0c0aab251d37e3bb9aadff5336a8f06883a2'
+    oldFile: !uuid '2b7b866e856f21d239f14c98920a691c96623140'
+gitCommitId: !uuid '2d2ba572eb1cd9a2977174d67fed8fabce506646'
 renames: {
   }
-revisionId: 628
+revisionId: 629
