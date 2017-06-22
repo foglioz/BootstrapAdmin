@@ -2,19 +2,13 @@
 branches: {
   }
 fileChange:
-  /Bootstrap.Admin:
-    newFile: !uuid '5f5e0244ca620c3c2999493a39e9c66870482f79'
-    oldFile: !uuid '9fa8d11f5e3e9536d23043b445faa912ac966b08'
-  /Bootstrap.Admin/Views:
-    newFile: !uuid '32e1b3705561058cd5bbd505fb84cbfdc112a7e0'
-    oldFile: !uuid '9153411d7501682a2728b903d07693ff730de017'
-  /Bootstrap.Admin/Views/Admin:
-    newFile: !uuid 'f5c81a8e1ebcd245df895f314f33ca766f38c9ad'
-    oldFile: !uuid 'd87106fc09baa9e9ea7f16f05ce5e3944b692505'
-  /Bootstrap.Admin/Views/Admin/Profiles.cshtml:
-    newFile: !uuid '5c77c5c821b3df580901bdc629f04857d2c678a3'
-    oldFile: !uuid 'b301d604b5c4c07d1042e3f1b938a860354fde26'
-gitCommitId: !uuid 'f3ed60179a52244c9f85909fe3d20e528cbe8b5e'
+  /Bootstrap.DataAccess:
+    newFile: !uuid '29728c73cc8c97b2805e22ef0f9bc60a6e2ce9d3'
+    oldFile: !uuid 'd876733c55401c9cc0d02d7b54d2abcd66ddcbb1'
+  /Bootstrap.DataAccess/DictHelper.cs:
+    newFile: !uuid '8ba654d954d1a6fc65fbc1166ea7122bd6989b28'
+    oldFile: !uuid '152f6d427d7cf437946a9f8770d9fffc9dc1edcf'
+gitCommitId: !uuid '2531ab76b05a8ab4ef3ea620a5c369a96178bc33'
 renames: {
   }
-revisionId: 645
+revisionId: 646
