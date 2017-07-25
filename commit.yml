@@ -2,13 +2,16 @@
 branches: {
   }
 fileChange:
-  /Bootstrap.DataAccess:
-    newFile: !uuid '29728c73cc8c97b2805e22ef0f9bc60a6e2ce9d3'
-    oldFile: !uuid 'd876733c55401c9cc0d02d7b54d2abcd66ddcbb1'
-  /Bootstrap.DataAccess/DictHelper.cs:
-    newFile: !uuid '8ba654d954d1a6fc65fbc1166ea7122bd6989b28'
-    oldFile: !uuid '152f6d427d7cf437946a9f8770d9fffc9dc1edcf'
-gitCommitId: !uuid '2531ab76b05a8ab4ef3ea620a5c369a96178bc33'
+  /Bootstrap.Admin:
+    newFile: !uuid 'a1860b74fdc5e0caf44771ed97828fd523a23012'
+    oldFile: !uuid '5f5e0244ca620c3c2999493a39e9c66870482f79'
+  /Bootstrap.Admin/Models:
+    newFile: !uuid '18c8c135ad35cd6568bf54006fd3520560648197'
+    oldFile: !uuid 'd1b09bd6a54dcdba939db0b569ca4bc234152579'
+  /Bootstrap.Admin/Models/NavigatorBarModel.cs:
+    newFile: !uuid '05e6aaf55c68ab95841d504891df82b7fdf7c6d9'
+    oldFile: !uuid 'c9d1e8c78a7174042da5853d1079309bd4975a56'
+gitCommitId: !uuid 'accabd7cc0245388b3ce69c11b32a412211af158'
 renames: {
   }
-revisionId: 646
+revisionId: 647
