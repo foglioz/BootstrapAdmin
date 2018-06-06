@@ -2,13 +2,1390 @@
 branches: {
   }
 fileChange:
+  /Bootstrap.Admin:
+    newFile: !uuid '28c19b1d40d87abc6df1e57c0db31579331c9c61'
+    oldFile: !uuid '862415e8356be89712f2b6c26bf60fdd4079b6a4'
+  /Bootstrap.Admin/App_Data:
+    newFile: null
+    oldFile: !uuid '0b75ce9600d7c3c8cc1321351cc2143d94985a7a'
+  /Bootstrap.Admin/App_Data/ErrorLog:
+    newFile: null
+    oldFile: !uuid '92e3ad4cced997304596197922bf443ecb5ebc32'
+  /Bootstrap.Admin/App_Data/ErrorLog/Readme.txt:
+    newFile: null
+    oldFile: !uuid 'a9148b073206e5e84579cb870e9ccfcfb9ab058f'
+  /Bootstrap.Admin/App_Start:
+    newFile: null
+    oldFile: !uuid 'c9e25f7fbff9d01fe6e34f088482673698c217af'
+  /Bootstrap.Admin/App_Start/DBPublisher.cs:
+    newFile: null
+    oldFile: !uuid 'd8223da0fe02b07b9b8b9c5d3778cbf167fd5349'
+  /Bootstrap.Admin/App_Start/FilterConfig.cs:
+    newFile: null
+    oldFile: !uuid '7d8f6f2adc77111f1d2fa2b7480bcb1e25a433ac'
+  /Bootstrap.Admin/App_Start/RouteConfig.cs:
+    newFile: null
+    oldFile: !uuid '74f852e90581eb7e18c01f2e8c97032a45211961'
+  /Bootstrap.Admin/App_Start/WebApiConfig.cs:
+    newFile: null
+    oldFile: !uuid '1ea890632d25f08bc1c16cf324af56f5535e8d4d'
+  /Bootstrap.Admin/Bootstrap.Admin.csproj:
+    newFile: !uuid '5285124de4a3adc4a071934b23fa673c8793c437'
+    oldFile: !uuid '7de5b837da30f4c150282a8963089c052d2f2ba9'
+  /Bootstrap.Admin/Content:
+    newFile: null
+    oldFile: !uuid '083c00d70ce6eec16720441827f45c6c1bc0f7d8'
+  /Bootstrap.Admin/Content/IE8.css:
+    newFile: null
+    oldFile: !uuid 'c0c6e392461541b182deb9bc7241c4ff222bdf50'
+  /Bootstrap.Admin/Content/admin-responsive.css:
+    newFile: null
+    oldFile: !uuid '19b820c8605e0717268be4c1cabcf3e16cb03468'
+  /Bootstrap.Admin/Content/admin.css:
+    newFile: null
+    oldFile: !uuid '4b15ea590b92c8d95ed38b57a3555b680dc8759a'
+  /Bootstrap.Admin/Content/api.css:
+    newFile: null
+    oldFile: !uuid '60f442c863ca937524b4e52f3934293b92e8275b'
+  /Bootstrap.Admin/Content/blue.css:
+    newFile: null
+    oldFile: !uuid '5f282702bb03ef11d7184d19c80927b47f919764'
+  /Bootstrap.Admin/Content/bootstrap-datetimepicker.css:
+    newFile: null
+    oldFile: !uuid '2202d9c4544b69c823570250fbd5569479f4e451'
+  /Bootstrap.Admin/Content/bootstrap-datetimepicker.min.css:
+    newFile: null
+    oldFile: !uuid 'd0f3dff667a61e6f8da68eab1955c80361db8184'
+  /Bootstrap.Admin/Content/bootstrap-table.css:
+    newFile: null
+    oldFile: !uuid 'f3ef85855aa55248319cc279fe8c1b9eed5da326'
+  /Bootstrap.Admin/Content/bootstrap-table.min.css:
+    newFile: null
+    oldFile: !uuid 'd72d065580a9ef298dc77b810f436c3e63854b73'
+  /Bootstrap.Admin/Content/bootstrap-theme.css:
+    newFile: null
+    oldFile: !uuid '31d8882661324aedb8693f8bb7322c4af8374ae0'
+  /Bootstrap.Admin/Content/bootstrap-theme.css.map:
+    newFile: null
+    oldFile: !uuid 'd876f60fb4fd2a1c421a4813ef080ac97b670465'
+  /Bootstrap.Admin/Content/bootstrap-theme.min.css:
+    newFile: null
+    oldFile: !uuid '5e39401957d87d5d810f3d05ab05aca5febd7b5d'
+  /Bootstrap.Admin/Content/bootstrap-theme.min.css.map:
+    newFile: null
+    oldFile: !uuid '94813e9006074c2ce411b02c4014be94b5bb6039'
+  /Bootstrap.Admin/Content/bootstrap.css:
+    newFile: null
+    oldFile: !uuid '6167622cecfb5c0f04156363565e3d4109fc55c5'
+  /Bootstrap.Admin/Content/bootstrap.css.map:
+    newFile: null
+    oldFile: !uuid 'f010c82d113c25336f5ae7df32ce5de0caaddbd2'
+  /Bootstrap.Admin/Content/bootstrap.min.css:
+    newFile: null
+    oldFile: !uuid 'ed3905e0e0c91d4ed7d8aa14412dffeb038745ff'
+  /Bootstrap.Admin/Content/bootstrap.min.css.map:
+    newFile: null
+    oldFile: !uuid '6c7fa40b98db056a6d36faf96c77ef85d4a68bba'
+  /Bootstrap.Admin/Content/fa.css:
+    newFile: null
+    oldFile: !uuid 'ef59fb49c59db682aa364a5788ee926ddd54d3c5'
+  /Bootstrap.Admin/Content/fileinput.css:
+    newFile: null
+    oldFile: !uuid '824620b926ea440fad7c5ba79a63ea399d479c64'
+  /Bootstrap.Admin/Content/fileinput.min.css:
+    newFile: null
+    oldFile: !uuid '1285825487cb0184b9326e6ba2af73f003250dfb'
+  /Bootstrap.Admin/Content/font-awesome.css:
+    newFile: null
+    oldFile: !uuid 'ee906a8196d0fbd581c27a9d5615db4c250860f2'
+  /Bootstrap.Admin/Content/font-awesome.min.css:
+    newFile: null
+    oldFile: !uuid '540440ce89f2a408aa699b65100e18f15e0f09ca'
+  /Bootstrap.Admin/Content/html:
+    newFile: null
+    oldFile: !uuid '498d094ea4765dca16233cd7d66bd29237eb1d35'
+  /Bootstrap.Admin/Content/html/RegResult.html:
+    newFile: null
+    oldFile: !uuid '163f051acf66c22dd6eaf41c51cbf70b61105b77'
+  /Bootstrap.Admin/Content/html/api.html:
+    newFile: null
+    oldFile: !uuid '1f91773d9ebe6b536215388ed5d19f8752a5355d'
+  /Bootstrap.Admin/Content/images:
+    newFile: null
+    oldFile: !uuid '7499c71d5688a632d0367c55edb364f8b8b413ed'
+  /Bootstrap.Admin/Content/images/bg.jpg:
+    newFile: null
+    oldFile: !uuid '5ca81d7b0413032fce84bb82e4fa3acdd3650228'
+  /Bootstrap.Admin/Content/images/bg2.jpg:
+    newFile: null
+    oldFile: !uuid '802276b9b95f726ec130471018a1931cc18a37fc'
+  /Bootstrap.Admin/Content/images/bg3.png:
+    newFile: null
+    oldFile: !uuid '44b4238eaf3eb5030be684536ed6f4269f81606f'
+  /Bootstrap.Admin/Content/images/bg4.jpg:
+    newFile: null
+    oldFile: !uuid '5d6863eb0314e57599b91551dd90a59176981ee8'
+  /Bootstrap.Admin/Content/images/error.png:
+    newFile: null
+    oldFile: !uuid '427f899c0a5e679a0b8e3324977fb3dcb83b3cb8'
+  /Bootstrap.Admin/Content/images/error_icon.png:
+    newFile: null
+    oldFile: !uuid '195757c47d554c657e0de486271f1fa1eb651862'
+  /Bootstrap.Admin/Content/images/loading-sm.gif:
+    newFile: null
+    oldFile: !uuid '44e3b7a0f702aa1d301468b1d6c1d74d45dfdfa4'
+  /Bootstrap.Admin/Content/images/loading.gif:
+    newFile: null
+    oldFile: !uuid '0ea146c0253f2e500ca022050f4353be456e6d4d'
+  /Bootstrap.Admin/Content/images/lock-bg.jpg:
+    newFile: null
+    oldFile: !uuid '2faface01f806d2a74d0de8cef12cbb0181eeca1'
+  /Bootstrap.Admin/Content/images/logo.jpg:
+    newFile: null
+    oldFile: !uuid 'b58b81d27aa939d6b2ff2c48533d684d38a5d69d'
+  /Bootstrap.Admin/Content/images/logo1.jpg:
+    newFile: null
+    oldFile: !uuid '212a3941bbdf4073007b2dc6f5b167d46e4c9fdd'
+  /Bootstrap.Admin/Content/images/logo2.jpg:
+    newFile: null
+    oldFile: !uuid '1a0abc802e6845d072e5296d08061613a89cdd44'
+  /Bootstrap.Admin/Content/images/logo3.jpg:
+    newFile: null
+    oldFile: !uuid 'b593e9ce5ac46de65c351422a31e16a78977aa30'
+  /Bootstrap.Admin/Content/images/logo4.jpg:
+    newFile: null
+    oldFile: !uuid '6983f884f76a90861d3e95c4a4492fac73124bc3'
+  /Bootstrap.Admin/Content/images/logo5.jpg:
+    newFile: null
+    oldFile: !uuid 'cd4160c831250a12aa1271920d4fc1188845b6db'
+  /Bootstrap.Admin/Content/images/logo6.jpg:
+    newFile: null
+    oldFile: !uuid 'cea70dbfd04442a3aef2450fe2b90f2a035cc42f'
+  /Bootstrap.Admin/Content/images/nav-expand.png:
+    newFile: null
+    oldFile: !uuid '1007d2550104b423bb1e12538871032b0f6d91df'
+  /Bootstrap.Admin/Content/images/success.png:
+    newFile: null
+    oldFile: !uuid '145b55513cc5ec90ea51d0c4ec629526ec13b959'
+  /Bootstrap.Admin/Content/images/uploader:
+    newFile: null
+    oldFile: !uuid '30b4fc0232ef0b4508d37ec9020a458257936756'
+  /Bootstrap.Admin/Content/images/uploader/Admin.jpg:
+    newFile: null
+    oldFile: !uuid 'b593e9ce5ac46de65c351422a31e16a78977aa30'
+  /Bootstrap.Admin/Content/images/uploader/default.jpg:
+    newFile: null
+    oldFile: !uuid 'cea70dbfd04442a3aef2450fe2b90f2a035cc42f'
+  /Bootstrap.Admin/Content/images/uploader/readme.txt:
+    newFile: null
+    oldFile: !uuid 'a9148b073206e5e84579cb870e9ccfcfb9ab058f'
+  /Bootstrap.Admin/Content/jquery.nestable.css:
+    newFile: null
+    oldFile: !uuid '8d861991f44b5dd6fe6045e2c160b6aed7b57d69'
+  /Bootstrap.Admin/Content/lock.css:
+    newFile: null
+    oldFile: !uuid '34c99a44d62c64f66d91bcfe870fc2edc82ae285'
+  /Bootstrap.Admin/Content/login-responsive.css:
+    newFile: null
+    oldFile: !uuid '904ce55c3cc768cdf3497f8b927aec3f01126f51'
+  /Bootstrap.Admin/Content/login.css:
+    newFile: null
+    oldFile: !uuid '69634a81222e16f525749c49ee21194bcb4876db'
+  /Bootstrap.Admin/Content/nprogress.css:
+    newFile: null
+    oldFile: !uuid '97bb2aa117c4b637de7a42be637b7733a1e656cb'
+  /Bootstrap.Admin/Content/register.css:
+    newFile: null
+    oldFile: !uuid '91e09d4476eb21d912879e0f442eb56b08cfd4a6'
+  /Bootstrap.Admin/Content/site-responsive.css:
+    newFile: null
+    oldFile: !uuid '82ff010c4199be2bda8661a3a82b4f25245f72e2'
+  /Bootstrap.Admin/Content/site.css:
+    newFile: null
+    oldFile: !uuid '7a7559fc139cf1a4e361a1f59e8cb0e89dd7e083'
+  /Bootstrap.Admin/Content/sweetalert.css:
+    newFile: null
+    oldFile: !uuid '76f159d7f0683d85d72f2a45059557ed6fc87ac6'
+  /Bootstrap.Admin/Content/tasks.css:
+    newFile: null
+    oldFile: !uuid '7a3098e506b186884083433106316b1fedc04a79'
+  /Bootstrap.Admin/Content/toastr.css:
+    newFile: null
+    oldFile: !uuid '76f7f572e6528e2767919233524f52748fa7992c'
+  /Bootstrap.Admin/Content/toastr.min.css:
+    newFile: null
+    oldFile: !uuid '064afd07183e0ce8a587d8d0608bacb484e34793'
+  /Bootstrap.Admin/Controllers:
+    newFile: !uuid '6d557b7510dc88cb75e14c19fcc0bd1c3f6fbb10'
+    oldFile: !uuid 'a0928aab435f8ed390ed975be7966049c74244f2'
+  /Bootstrap.Admin/Controllers/AccountController.cs:
+    newFile: !uuid 'e9ceb3af284a528072a3db5d6f2f1850cb9f425b'
+    oldFile: null
+  /Bootstrap.Admin/Controllers/AdminController.cs:
+    newFile: !uuid '12baf5ee64e8a4862cebe1be45b342f9c371765b'
+    oldFile: !uuid '7cbc5ef43762443c7296215aa785051d9cb41155'
+  /Bootstrap.Admin/Controllers/Api:
+    newFile: !uuid '8e6b2de9d554fabace8ab239d54eacd9d1ae9a21'
+    oldFile: null
+  /Bootstrap.Admin/Controllers/Api/CategoryController.cs:
+    newFile: !uuid 'aaaafaa95d27c730caa01f0d5326f50e95960c40'
+    oldFile: null
+  /Bootstrap.Admin/Controllers/Api/DictsController.cs:
+    newFile: !uuid 'f870aee7a757258d680af68fc0519d2920a6ebcb'
+    oldFile: null
+  /Bootstrap.Admin/Controllers/Api/ExceptionsController.cs:
+    newFile: !uuid '6b25edd5a11454837c49628a0272b7acfd2b93c3'
+    oldFile: null
+  /Bootstrap.Admin/Controllers/Api/GroupsController.cs:
+    newFile: !uuid '8331b40af008acb7dd3ea30875798c8bd0ac647e'
+    oldFile: null
+  /Bootstrap.Admin/Controllers/Api/HomeController.cs:
+    newFile: !uuid '44e0d8ac886012248f9d70176b742ef566c171bc'
+    oldFile: null
+  /Bootstrap.Admin/Controllers/Api/LoginController.cs:
+    newFile: !uuid '0491ae988ea6bb7fab0d031d23e10c4f0f1d602c'
+    oldFile: null
+  /Bootstrap.Admin/Controllers/Api/LogsController.cs:
+    newFile: !uuid '60975fd6fbfe9c5569ddb0b688dd2aebd2d03beb'
+    oldFile: null
+  /Bootstrap.Admin/Controllers/Api/MenusController.cs:
+    newFile: !uuid 'd0418856a41df030b271fb9bafb4271ec58bcc68'
+    oldFile: null
+  /Bootstrap.Admin/Controllers/Api/MessagesController.cs:
+    newFile: !uuid '3bc112e5951b71b67a5716c13378be9f2bcc2a3a'
+    oldFile: null
+  /Bootstrap.Admin/Controllers/Api/NotificationsController.cs:
+    newFile: !uuid '79ca3f03d603a4053c5d26f8a152cd9d4461ed05'
+    oldFile: null
+  /Bootstrap.Admin/Controllers/Api/ProfilesController.cs:
+    newFile: !uuid '7f068075b90c4649d850b786aab8c5a7aa21972b'
+    oldFile: null
+  /Bootstrap.Admin/Controllers/Api/RolesController.cs:
+    newFile: !uuid '6381866713a3eafe0259995575a89fb71b9175aa'
+    oldFile: null
+  /Bootstrap.Admin/Controllers/Api/SettingsController.cs:
+    newFile: !uuid '7d939d8ebd09f59d2aa8ae204deec57160eb556f'
+    oldFile: null
+  /Bootstrap.Admin/Controllers/Api/TasksController.cs:
+    newFile: !uuid 'a089a97717f02f09b708037c3de51d9d92e525b6'
+    oldFile: null
+  /Bootstrap.Admin/Controllers/Api/UsersController.cs:
+    newFile: !uuid 'a8322862110824148708314cb49f22affddbde0d'
+    oldFile: null
+  /Bootstrap.Admin/Controllers/Api/WSController.cs:
+    newFile: !uuid '486d70ff814e9b5111675242ee2e0d78520322a9'
+    oldFile: null
+  /Bootstrap.Admin/Controllers/DictsController.cs:
+    newFile: null
+    oldFile: !uuid 'd9266630f3c5ebd81f11d77c63e954bb316ea70b'
+  /Bootstrap.Admin/Controllers/ExceptionsController.cs:
+    newFile: null
+    oldFile: !uuid '6576a99cd5cd13fc898c603b6947a6accc5f2651'
+  /Bootstrap.Admin/Controllers/GroupsController.cs:
+    newFile: null
+    oldFile: !uuid '195761306e7b971d2ea71f8ca275b1c354cac1ed'
+  /Bootstrap.Admin/Controllers/HomeController.cs:
+    newFile: !uuid 'ae3eff64df3519de1da00d62cb0a937bc800c0b4'
+    oldFile: !uuid '6b19de3596edebf54c3fc968b80a0bc119120811'
+  /Bootstrap.Admin/Controllers/LoginController.cs:
+    newFile: null
+    oldFile: !uuid '265a2642aaf69b63e449e1a541b158b2df27912e'
+  /Bootstrap.Admin/Controllers/LogsController.cs:
+    newFile: null
+    oldFile: !uuid '7f40805b2e246124d7af78a69055883369f2caa9'
+  /Bootstrap.Admin/Controllers/MenusController.cs:
+    newFile: null
+    oldFile: !uuid 'e8af860d7b722e9b591d984403a1ac08ea9ad778'
+  /Bootstrap.Admin/Controllers/MessagesController.cs:
+    newFile: null
+    oldFile: !uuid '8ebbf96b44fa304ba4b664501a4970b611d02e0f'
+  /Bootstrap.Admin/Controllers/NotificationsController.cs:
+    newFile: null
+    oldFile: !uuid '2882394891c2f22a4dda43745af9c2ec578fadb1'
+  /Bootstrap.Admin/Controllers/ProfilesController.cs:
+    newFile: null
+    oldFile: !uuid '278af0e2817244abd03a46989de9fa7cf3a44975'
+  /Bootstrap.Admin/Controllers/RolesController.cs:
+    newFile: null
+    oldFile: !uuid '446ab19c4c4ac3c8867b7d64e97f214cbfff5637'
+  /Bootstrap.Admin/Controllers/SettingsController.cs:
+    newFile: null
+    oldFile: !uuid 'f9d52027f3d2b6fc59ce0c0f2bf33b934ee56e9f'
+  /Bootstrap.Admin/Controllers/TasksController.cs:
+    newFile: null
+    oldFile: !uuid '3ba459fe5dcdb48af263345116ca9fb5e4c60cc9'
+  /Bootstrap.Admin/Controllers/UsersController.cs:
+    newFile: null
+    oldFile: !uuid '3fa6028409e4247a997103af188871785827320a'
+  /Bootstrap.Admin/Controllers/WSController.cs:
+    newFile: null
+    oldFile: !uuid 'e3a5fc17d5197ad159ee63bb279480c11aea5c61'
+  /Bootstrap.Admin/Global.asax:
+    newFile: null
+    oldFile: !uuid '329e476381ecad54feca2c0c5ba4beab3fcbc892'
+  /Bootstrap.Admin/Global.asax.cs:
+    newFile: null
+    oldFile: !uuid '1d48cd7869fa291da653d9f71a22c9b613ace934'
+  /Bootstrap.Admin/Models:
+    newFile: !uuid '773cfdf7598b7be3ba50b5e27a9b361d7de77b7f'
+    oldFile: !uuid '18c8c135ad35cd6568bf54006fd3520560648197'
+  /Bootstrap.Admin/Models/HeaderBarModel.cs:
+    newFile: !uuid '3e02ccbf96fe73949227c04f90aad2d81e26db85'
+    oldFile: !uuid '5313244fc4f1bd4013c458e7548fce170266136a'
+  /Bootstrap.Admin/Models/NavigatorBarModel.cs:
+    newFile: !uuid '979e789c5a83c00ed3f65aea86b6106787968101'
+    oldFile: !uuid '05e6aaf55c68ab95841d504891df82b7fdf7c6d9'
+  /Bootstrap.Admin/Models/ProfilesModel.cs:
+    newFile: !uuid '4f8f7d8ccfdf81093664e22e8f86e344bcb5e7a6'
+    oldFile: !uuid '5fcb37259da14b4dfeff4b38cd875090e5930f32'
+  /Bootstrap.Admin/Models/QueryDictOption.cs:
+    newFile: null
+    oldFile: !uuid 'ce1af3167e069983f7ada6d6ea4c0e817e02a1ad'
+  /Bootstrap.Admin/Models/QueryExceptionOption.cs:
+    newFile: null
+    oldFile: !uuid '89bf2d53e443ec006fffb130d3c3c46445331252'
+  /Bootstrap.Admin/Models/QueryGroupOption.cs:
+    newFile: null
+    oldFile: !uuid 'de64de34ea49904e7d535c18ec71b645e30d838f'
+  /Bootstrap.Admin/Models/QueryLogOption.cs:
+    newFile: null
+    oldFile: !uuid '84f323fc85a7f75dc161f81c745ef22a76113e89'
+  /Bootstrap.Admin/Models/QueryMenuOption.cs:
+    newFile: null
+    oldFile: !uuid '5a4fc15030f824f5ca0f341d468da8e81f8ffcfe'
+  /Bootstrap.Admin/Models/QueryRoleOption.cs:
+    newFile: null
+    oldFile: !uuid 'd6f9958d7b34aeae98ea1d5f5d3e9b6ffa6a6c7d'
+  /Bootstrap.Admin/Models/QueryUserOption.cs:
+    newFile: null
+    oldFile: !uuid '06ed8da5a9cac00cd1ab9a0101112eedb7ba5903'
+  /Bootstrap.Admin/Program.cs:
+    newFile: !uuid '3fbfa2812ac98d2bd7dc164c2a7ff9e6bbb872e7'
+    oldFile: null
+  /Bootstrap.Admin/Properties:
+    newFile: !uuid '4f9f6a325e7b971984b86de202abdb5e939a7ead'
+    oldFile: !uuid '91cfa5584ef7c65b83ba6b193e34ee072ac6005b'
+  /Bootstrap.Admin/Properties/AssemblyInfo.cs:
+    newFile: null
+    oldFile: !uuid 'a09ac8091a8e7444ff48f4bc960dc7aa45e02699'
+  /Bootstrap.Admin/Properties/launchSettings.json:
+    newFile: !uuid 'c18b591edf50f36707adc45641ad2b12ddb4094e'
+    oldFile: null
+  /Bootstrap.Admin/Query:
+    newFile: !uuid 'c24e98bf38ee8611239ab49bec28e79238925e57'
+    oldFile: null
+  /Bootstrap.Admin/Query/QueryDictOption.cs:
+    newFile: !uuid '9fb513dd54466473732f4905196acd38694c1e34'
+    oldFile: null
+  /Bootstrap.Admin/Query/QueryExceptionOption.cs:
+    newFile: !uuid '2eba4217a61612c839cbdaebc020c06a5b0dbc29'
+    oldFile: null
+  /Bootstrap.Admin/Query/QueryGroupOption.cs:
+    newFile: !uuid '08f055f44cc1dc44eb955fc81fd9eb03cbbfc2ef'
+    oldFile: null
+  /Bootstrap.Admin/Query/QueryLogOption.cs:
+    newFile: !uuid '67e70efb13fff8f6b1554a382fe39798ae3001d9'
+    oldFile: null
+  /Bootstrap.Admin/Query/QueryMenuOption.cs:
+    newFile: !uuid 'c36a2e5c87801c552e70ba0b9a3d8288857e1ecc'
+    oldFile: null
+  /Bootstrap.Admin/Query/QueryRoleOption.cs:
+    newFile: !uuid '019a5238e4ae858f379ef227e2cf1cf984409d6e'
+    oldFile: null
+  /Bootstrap.Admin/Query/QueryUserOption.cs:
+    newFile: !uuid 'b0a821bc8ed9c2e57c58917ee587f47ed9a0b5a2'
+    oldFile: null
+  /Bootstrap.Admin/Scripts:
+    newFile: null
+    oldFile: !uuid '7c1c7795d6a13e3401a745d0bb4ef68dc3553446'
+  /Bootstrap.Admin/Scripts/Content.js:
+    newFile: null
+    oldFile: !uuid '7cefa0964da565c4626a0f0d31faac2f8ffe1e4d'
+  /Bootstrap.Admin/Scripts/Dicts.js:
+    newFile: null
+    oldFile: !uuid '29ee63a3739926a7c413772eb5040425eabc0bfc'
+  /Bootstrap.Admin/Scripts/Exceptions.js:
+    newFile: null
+    oldFile: !uuid '0cb661c9fb209d52755434a66310bf75b8a1ca9a'
+  /Bootstrap.Admin/Scripts/Groups.js:
+    newFile: null
+    oldFile: !uuid 'b423e7cffc564cda09aefe0a72e1f5f8bf0f0e8e'
+  /Bootstrap.Admin/Scripts/Login.js:
+    newFile: null
+    oldFile: !uuid '70b3dd70124c93743ef00106449a9b3a186f63c6'
+  /Bootstrap.Admin/Scripts/Logs.js:
+    newFile: null
+    oldFile: !uuid 'e006cd87934b2615562d3d43b565e4a23843f939'
+  /Bootstrap.Admin/Scripts/Longbow.Common.js:
+    newFile: null
+    oldFile: !uuid '014d5af7308e53b59585a41c55fb354aedf1579b'
+  /Bootstrap.Admin/Scripts/Menus.js:
+    newFile: null
+    oldFile: !uuid '34fb2e057b0449d70a2577e47678e2e89e1a6b4f'
+  /Bootstrap.Admin/Scripts/Profiles.js:
+    newFile: null
+    oldFile: !uuid '7c2cdb5b99d31dc0f876290196fba60490197990'
+  /Bootstrap.Admin/Scripts/Roles.js:
+    newFile: null
+    oldFile: !uuid '3fe8d4ab4f795ed36026a72d4fd7d220a8160128'
+  /Bootstrap.Admin/Scripts/Settings.js:
+    newFile: null
+    oldFile: !uuid '90052e1170c301a573e3b7ca2b80a2b3a83678ff'
+  /Bootstrap.Admin/Scripts/Users.js:
+    newFile: null
+    oldFile: !uuid 'cd53821dc5dc9d0398c084fd442bf23ab3a44ff6'
+  /Bootstrap.Admin/Scripts/additional-methods.js:
+    newFile: null
+    oldFile: !uuid '8a8c782e00907aa920fd3889e25baa2afb99684f'
+  /Bootstrap.Admin/Scripts/additional-methods.min.js:
+    newFile: null
+    oldFile: !uuid '57d5a8c1d4f535bd6c86e66ba0ced33b53404e0a'
+  /Bootstrap.Admin/Scripts/apidoc.js:
+    newFile: null
+    oldFile: !uuid 'b283fd9837f940a5b400f4bc267ecc66d36131fc'
+  /Bootstrap.Admin/Scripts/bootstrap-datetimepicker.js:
+    newFile: null
+    oldFile: !uuid '34fc25a3e311ae04e5b00f7929276db8ee757b85'
+  /Bootstrap.Admin/Scripts/bootstrap-datetimepicker.min.js:
+    newFile: null
+    oldFile: !uuid '00fd8d32ef526c2818638ff3ead61158ff38ff40'
+  /Bootstrap.Admin/Scripts/bootstrap-datetimepicker.zh-CN.js:
+    newFile: null
+    oldFile: !uuid '418fb30710c451cf9901fd6722ee81bb5a39f9b3'
+  /Bootstrap.Admin/Scripts/bootstrap-table-zh-CN.js:
+    newFile: null
+    oldFile: !uuid '874f340a3a0cb6b25e171128cd1845fc89720105'
+  /Bootstrap.Admin/Scripts/bootstrap-table-zh-CN.min.js:
+    newFile: null
+    oldFile: !uuid '3f41c1bed4dd3e14c7fa122ae630b05bf6e31552'
+  /Bootstrap.Admin/Scripts/bootstrap-table.js:
+    newFile: null
+    oldFile: !uuid 'cf9e61a200840b6bc653b99b76668c2732e1404c'
+  /Bootstrap.Admin/Scripts/bootstrap-table.min.js:
+    newFile: null
+    oldFile: !uuid 'aa8e6854a2bbfac3d58b03db4b20546a4a60dd9a'
+  /Bootstrap.Admin/Scripts/bootstrap.js:
+    newFile: null
+    oldFile: !uuid '8a2e99a535d47e5798b167d1074ae2c77cab21e7'
+  /Bootstrap.Admin/Scripts/bootstrap.min.js:
+    newFile: null
+    oldFile: !uuid '9bcd2fccaed9442f1460191d6670ca5e8e08520c'
+  /Bootstrap.Admin/Scripts/bootstrap3-typeahead.js:
+    newFile: null
+    oldFile: !uuid '0c97b8c72563ea3e9f9e9f6c1bd3cdd2b2f64c8a'
+  /Bootstrap.Admin/Scripts/bootstrap3-typeahead.min.js:
+    newFile: null
+    oldFile: !uuid '93d4c9252c728e8af8e8ee8a785ceec0230811f0'
+  /Bootstrap.Admin/Scripts/common-scripts.js:
+    newFile: null
+    oldFile: !uuid '52ceb78d456debbd25345ab6a4e29ed169d03f6f'
+  /Bootstrap.Admin/Scripts/fileinput.js:
+    newFile: null
+    oldFile: !uuid 'ac83c4eadefdf2790412cc8259c1e3e6d85e5057'
+  /Bootstrap.Admin/Scripts/fileinput.min.js:
+    newFile: null
+    oldFile: !uuid '5a5b4300c04f1fcb03e12b2726af2d87f1143689'
+  /Bootstrap.Admin/Scripts/fileinput.zh.js:
+    newFile: null
+    oldFile: !uuid 'f6a2f8b60d9ca2dc96bb0e412d84df019edd9da5'
+  /Bootstrap.Admin/Scripts/framework.js:
+    newFile: null
+    oldFile: !uuid '9e0f2326c01b173a6e4665dc1cf94f7a37ea726f'
+  /Bootstrap.Admin/Scripts/icon.js:
+    newFile: null
+    oldFile: !uuid '78e7a94bfb6b0751f206b5685f45da7748c4bcdb'
+  /Bootstrap.Admin/Scripts/jquery-3.1.1.intellisense.js:
+    newFile: null
+    oldFile: !uuid '8e2a248c3b9c81823157eee89cc2ec1c1f7a18fa'
+  /Bootstrap.Admin/Scripts/jquery-3.1.1.js:
+    newFile: null
+    oldFile: !uuid '072e308110fcf5d9e1c32750aba69557909dc82f'
+  /Bootstrap.Admin/Scripts/jquery-3.1.1.min.js:
+    newFile: null
+    oldFile: !uuid '4c5be4c0fbe230e81d95718a18829e965a2d14b2'
+  /Bootstrap.Admin/Scripts/jquery-3.1.1.min.map:
+    newFile: null
+    oldFile: !uuid '8e8e13e3cd31a4c316a89627ba553a056d38d5e9'
+  /Bootstrap.Admin/Scripts/jquery-3.1.1.slim.js:
+    newFile: null
+    oldFile: !uuid '7c35f7d97357e559d91e75af772786741d8f3557'
+  /Bootstrap.Admin/Scripts/jquery-3.1.1.slim.min.js:
+    newFile: null
+    oldFile: !uuid 'a240ca9b2dc6a10c1d9f21a7cda477fd78a60f83'
+  /Bootstrap.Admin/Scripts/jquery-3.1.1.slim.min.map:
+    newFile: null
+    oldFile: !uuid 'e3b66c994bcaa670b7322251bea8540603765f6d'
+  /Bootstrap.Admin/Scripts/jquery.dcjqaccordion.2.7.js:
+    newFile: null
+    oldFile: !uuid '6cafab04c4666e8c61288ffcfabc6f2b89d1922b'
+  /Bootstrap.Admin/Scripts/jquery.nestable.js:
+    newFile: null
+    oldFile: !uuid '2ffb0263ac50f10f31d4bdd8c8f27c5a70362cfc'
+  /Bootstrap.Admin/Scripts/jquery.nicescroll.min.js:
+    newFile: null
+    oldFile: !uuid '2b40b2a48925c079be85dd0cfae68fda4285ae5f'
+  /Bootstrap.Admin/Scripts/jquery.scrollTo.js:
+    newFile: null
+    oldFile: !uuid 'be0cec0651595a5e3af1f88077db1f2a67b54d96'
+  /Bootstrap.Admin/Scripts/jquery.scrollTo.min.js:
+    newFile: null
+    oldFile: !uuid '9d1aa7b24c6a94417f0105ff873927b05e74e31b'
+  /Bootstrap.Admin/Scripts/jquery.validate-vsdoc.js:
+    newFile: null
+    oldFile: !uuid '0b61f3c4a4daec9d405d58204d9dfd0df0130456'
+  /Bootstrap.Admin/Scripts/jquery.validate.js:
+    newFile: null
+    oldFile: !uuid 'e4313503be979070ccf7029b8fb1707e4b79cc32'
+  /Bootstrap.Admin/Scripts/jquery.validate.min.js:
+    newFile: null
+    oldFile: !uuid '49bd55c426111242610a3afb8f9fe848c4a593df'
+  /Bootstrap.Admin/Scripts/lock.js:
+    newFile: null
+    oldFile: !uuid 'a30ce96cff698e17c5fc4217051e07489085f05a'
+  /Bootstrap.Admin/Scripts/log.js:
+    newFile: null
+    oldFile: !uuid 'b118c429f7c24545ba1eba8f53aa20194f554362'
+  /Bootstrap.Admin/Scripts/longbow.dataentity.js:
+    newFile: null
+    oldFile: !uuid 'eaed6648f5891ef43536d721a04b5276fedebc3b'
+  /Bootstrap.Admin/Scripts/message.js:
+    newFile: null
+    oldFile: !uuid '1311acaf2b495bc78d566a35baeb66db8fb76783'
+  /Bootstrap.Admin/Scripts/messages_zh.js:
+    newFile: null
+    oldFile: !uuid '7eb5aa1a196ac5c590b2295be1236c19a81d2677'
+  /Bootstrap.Admin/Scripts/messages_zh.min.js:
+    newFile: null
+    oldFile: !uuid '0103e2aeccfb49d2b3ccbdac25425b2b09f83a05'
+  /Bootstrap.Admin/Scripts/noti.js:
+    newFile: null
+    oldFile: !uuid '7b2c7ea078aa31ffa6b768fbf9956d71299d10ae'
+  /Bootstrap.Admin/Scripts/nprogress.js:
+    newFile: null
+    oldFile: !uuid 'c629cb06ce100baa0366f3297781f78a2d55a28a'
+  /Bootstrap.Admin/Scripts/register.js:
+    newFile: null
+    oldFile: !uuid 'eabcfbdefa21c371d6091c734d97a38f40774156'
+  /Bootstrap.Admin/Scripts/sweetalert.js:
+    newFile: null
+    oldFile: !uuid '7e294b8b6af6e15b21466beb0d0210b13951455c'
+  /Bootstrap.Admin/Scripts/sweetalert.min.js:
+    newFile: null
+    oldFile: !uuid '5c997b4451129fa21b655c7b87ab8c2fbd1d4def'
+  /Bootstrap.Admin/Scripts/tasks.js:
+    newFile: null
+    oldFile: !uuid 'f96dd0a7558cbe4ad1d3feed720449a2dba5cd19'
+  /Bootstrap.Admin/Scripts/toastr.js.map:
+    newFile: null
+    oldFile: !uuid '07b5237f9f2ab9aca9d26cccba1d9b1403db498a'
+  /Bootstrap.Admin/Scripts/toastr.min.js:
+    newFile: null
+    oldFile: !uuid '7c0c07c2a6d9e5703795e94f60822dc5280855eb'
+  /Bootstrap.Admin/Startup.cs:
+    newFile: !uuid '31833566a0f78e0ba1d08119abdd516833f87bec'
+    oldFile: null
+  /Bootstrap.Admin/Views:
+    newFile: !uuid '44382c87353aee6da905ca32698f49b9ba3b01c8'
+    oldFile: !uuid '6862e8cb0877534c1f215dd8e3f1a2e135247ac7'
+  /Bootstrap.Admin/Views/Account:
+    newFile: !uuid 'd1035cbb5c0f5df934113d28a01d705e7813ad40'
+    oldFile: null
+  /Bootstrap.Admin/Views/Account/AccessDenied.cshtml:
+    newFile: !uuid 'b71c6c16e67479c4a65164c822cb21291bdabdac'
+    oldFile: null
+  /Bootstrap.Admin/Views/Account/Login.cshtml:
+    newFile: !uuid 'ba6b5fbc5266ca3232c59b483b350575dad7e06d'
+    oldFile: null
+  /Bootstrap.Admin/Views/Account/Loginm.cshtml:
+    newFile: !uuid '0b090a77877da9bf2fa60c2210ab88171af6a2e0'
+    oldFile: null
+  /Bootstrap.Admin/Views/Account/Mobile.cshtml:
+    newFile: !uuid '627dba7f7c4a557199353603a568cd4b2d247a02'
+    oldFile: null
+  /Bootstrap.Admin/Views/Account/Register.cshtml:
+    newFile: !uuid '1046313064394b0a9d33889178f6e7afa2ab970f'
+    oldFile: null
+  /Bootstrap.Admin/Views/Account/SignIn.cshtml:
+    newFile: !uuid '239e6f361c855d9cbb6d00eb1e95e4d0d066caae'
+    oldFile: null
+  /Bootstrap.Admin/Views/Admin:
+    newFile: !uuid '3c583891b18ea2b70d7a77afa27a89f5d8430bed'
+    oldFile: !uuid '469d9c0a7442c68f813d3c8eecb6ff3292cc58ea'
+  /Bootstrap.Admin/Views/Admin/Api.cshtml:
+    newFile: !uuid 'aeb2ed90ddc0040c40efb0b33e17a7f60617b058'
+    oldFile: !uuid 'a67f49b2af88f402e5d6061361cd6b271f756b4c'
+  /Bootstrap.Admin/Views/Admin/Dicts.cshtml:
+    newFile: !uuid '88781396f662dc6645a1996d4ca14f4b253303db'
+    oldFile: !uuid '6a1415d0ca16dc8ae742c894b1f700a4954cbed7'
+  /Bootstrap.Admin/Views/Admin/Exceptions.cshtml:
+    newFile: !uuid '96088a11922cbc10ea79e1971ab59a6490b94edc'
+    oldFile: !uuid 'f57de5ca0e1b05c2a8f59efc4d9e0c6018491c10'
+  /Bootstrap.Admin/Views/Admin/FAIcon.cshtml:
+    newFile: !uuid 'f29002c673d42c9c79482982b034eca6312d0c24'
+    oldFile: !uuid 'b5c6d30d03f08ff1acc50f5f9ad380d47114aa25'
+  /Bootstrap.Admin/Views/Admin/Groups.cshtml:
+    newFile: !uuid '9258551fa9d2142c098385cdc9fd1be991191a79'
+    oldFile: !uuid '5feed6b3b85f73f9aaaf1676c06aab2e13300474'
+  /Bootstrap.Admin/Views/Admin/Logs.cshtml:
+    newFile: !uuid '8174147e25a76a3c5e8013dea1e879aceb40b9b7'
+    oldFile: !uuid '761d9f1fce888ea77d0303616ea9567d1475a6ce'
+  /Bootstrap.Admin/Views/Admin/Menus.cshtml:
+    newFile: !uuid '20e183f794267fc55d7997749fa7c1c86ff47867'
+    oldFile: !uuid '08214781faa0761d03f3b7ffd864a99be5223810'
+  /Bootstrap.Admin/Views/Admin/Messages.cshtml:
+    newFile: !uuid 'e4b12d297061d6d6ff4683e5ad098110e8deaaf2'
+    oldFile: !uuid '0222fbfb85b4411c43117033cc0d6256febb1368'
+  /Bootstrap.Admin/Views/Admin/Mobile.cshtml:
+    newFile: !uuid '9e35aee12cc8c864c979cd153e31f813ee09ea1f'
+    oldFile: !uuid 'fb449cbd91de8dbbba158aa374f4977fe7302e8c'
+  /Bootstrap.Admin/Views/Admin/Notifications.cshtml:
+    newFile: !uuid '279fd4769cd1c7b5f3b8008a48229ee9a8e9d269'
+    oldFile: !uuid 'af4bfba824a97701c1cefc0033159f127f42e582'
+  /Bootstrap.Admin/Views/Admin/Profiles.cshtml:
+    newFile: !uuid 'f33d916025debec04262a1eee88e430114fdefb1'
+    oldFile: !uuid '5c77c5c821b3df580901bdc629f04857d2c678a3'
+  /Bootstrap.Admin/Views/Admin/Roles.cshtml:
+    newFile: !uuid '618f7e0d4f73c76cbc5d61cfa8bd32223bf8ea97'
+    oldFile: !uuid '32a43b26c188f6d10882f6635600e28147e2a85a'
+  /Bootstrap.Admin/Views/Admin/Settings.cshtml:
+    newFile: !uuid 'eebef18d6075062034fdfd0e2c4d0a82113630d2'
+    oldFile: !uuid 'bd36d8dceba7faf1e2d08f39d041cf67ad37cb5e'
+  /Bootstrap.Admin/Views/Admin/Tasks.cshtml:
+    newFile: !uuid 'a68830cf21ade96cfab23172c07849cd5380c5f4'
+    oldFile: !uuid '12195806638972dc1cb3024145eac6cf8ce86b87'
+  /Bootstrap.Admin/Views/Admin/Users.cshtml:
+    newFile: !uuid '37eda3a1b68f3ceb188aea686d4cebf074e38de8'
+    oldFile: !uuid 'd9c8b15b52c0ebea4e5246807e3434eec0ae72c4'
+  /Bootstrap.Admin/Views/Home:
+    newFile: !uuid 'ceb35a6492d7b10240ba4be3d18e07bbe15b48a0'
+    oldFile: !uuid 'abe679e55b98a38225514d0e3a917969d981d6a6'
+  /Bootstrap.Admin/Views/Home/Index.cshtml:
+    newFile: !uuid '9721f3bcd6f1ad9bd8d0c2b52e370758c55439db'
+    oldFile: !uuid 'f0ecb8acf7f2c73e9c6c600d1ee9ff6447358d4d'
+  /Bootstrap.Admin/Views/Home/Lock.cshtml:
+    newFile: !uuid '9b958828cf0fb4788b4e0552830b59952ff7700e'
+    oldFile: !uuid '1ca57d4f6ea2b1aded1f10ca52e594f460e24d41'
+  /Bootstrap.Admin/Views/Home/Login.cshtml:
+    newFile: null
+    oldFile: !uuid '4f90d83007a86d0772f5026092761d7719a4a9ec'
+  /Bootstrap.Admin/Views/Home/Mobile.cshtml:
+    newFile: null
+    oldFile: !uuid '1666c5ca595c629474dc871d0a0253cca7a49686'
+  /Bootstrap.Admin/Views/Home/Register.cshtml:
+    newFile: null
+    oldFile: !uuid 'a5a21c97d6cc645dd7d2d7187de37e208131ee64'
+  /Bootstrap.Admin/Views/Shared:
+    newFile: !uuid '413cb4e24548a37e77b886e140de7a332a2141d9'
+    oldFile: !uuid 'de630f971892225cf297d59060b14b2cb0b9887d'
+  /Bootstrap.Admin/Views/Shared/Footer.cshtml:
+    newFile: !uuid '4c91bdab7960f42d240c4e345fa6132a35dce2fd'
+    oldFile: !uuid '7f7b7cb48194486ce7c7394dc40094cbe5ad3652'
+  /Bootstrap.Admin/Views/Shared/Header.cshtml:
+    newFile: !uuid '65bed422233637500b87e6a9fe5a50429d1f203f'
+    oldFile: !uuid '37de324f856f6894a78fd74d36c62be67164658c'
+  /Bootstrap.Admin/Views/Shared/Navigator.cshtml:
+    newFile: !uuid '25ca7f4cd3081a67837a0fbf8e5e272f40cc62a6'
+    oldFile: !uuid 'cc52f6fd4fd6baa46124a3141b0a7f4a74fef71f'
+  /Bootstrap.Admin/Views/Shared/UnAuthorized.cshtml:
+    newFile: !uuid '7e8f00eb2316586a1e6b6599e46c8a3a281a3634'
+    oldFile: !uuid '16377494ca5ebd4dda8b84ec2d4806970c4de166'
+  /Bootstrap.Admin/Views/Shared/_Admin.cshtml:
+    newFile: !uuid '21f87ed8fa2d40c66544a01daa378c754af8c37b'
+    oldFile: !uuid 'ab13d072bf0f8a615ea6d428e00f7a7451164247'
+  /Bootstrap.Admin/Views/Shared/_Default.cshtml:
+    newFile: !uuid '0e7d68d67072c888ef507fa34eb3b3041ff45669'
+    oldFile: !uuid 'f7b7f5d9042673afb19a823417367d12c0f4c123'
+  /Bootstrap.Admin/Views/Shared/_Layout.cshtml:
+    newFile: !uuid '6a285b84a2954c7f194c9dedd399f74a628db68d'
+    oldFile: !uuid '8415b0d933130ff71edfb4ec77732ee26c9a79d1'
+  /Bootstrap.Admin/Views/Shared/_Normal.cshtml:
+    newFile: !uuid '1adfb0fe334b40b9f8540ade34c5f9328943463c'
+    oldFile: !uuid 'd812d58ee420d06f9cdcb6cdceb60a44b293d349'
+  /Bootstrap.Admin/Views/Shared/_Root.cshtml:
+    newFile: !uuid 'b2950955e4103ebc9044ab561afdc6eab0d4dba4'
+    oldFile: null
+  /Bootstrap.Admin/Views/_ViewImports.cshtml:
+    newFile: !uuid 'aab538ea30988a471a3c8a89f1da196635ab165f'
+    oldFile: null
+  /Bootstrap.Admin/Views/_ViewStart.cshtml:
+    newFile: !uuid 'a5f10045db97461e9565c3273fdb9252687aa4f1'
+    oldFile: !uuid '2de62418c07c3ffa833543f484445dbfd0fe68d8'
+  /Bootstrap.Admin/Views/web.config:
+    newFile: null
+    oldFile: !uuid '084c1cfc5bd1a038dc2bc6b5fdab4aaf3fe83709'
+  /Bootstrap.Admin/Web.Debug.config:
+    newFile: null
+    oldFile: !uuid 'f7e2e4ca1b43f485fbe3f6d8ee4026ea9c9f8afb'
+  /Bootstrap.Admin/Web.Release.config:
+    newFile: null
+    oldFile: !uuid 'd0d72d79d90577e5aeb42179519a74a9dc42078e'
+  /Bootstrap.Admin/Web.config:
+    newFile: !uuid '8a38142683f8be338f77beb8378acd6cadf60c40'
+    oldFile: !uuid '66cca1e8cb7b7091b87269fee1a4065d874c312b'
+  /Bootstrap.Admin/appsettings.Development.json:
+    newFile: !uuid 'fa8ce71a97a3436e6513bbdf9bc39d1ca0723c13'
+    oldFile: null
+  /Bootstrap.Admin/appsettings.json:
+    newFile: !uuid '35df1d80873df0e311baa8efaa1a462a65ba95ea'
+    oldFile: null
+  /Bootstrap.Admin/cache.json:
+    newFile: !uuid '6a90e72f8b65ffaaf5ce94d2215320f0831553e1'
+    oldFile: null
+  /Bootstrap.Admin/favicon.ico:
+    newFile: null
+    oldFile: !uuid '59a2680d181e81810e2dfc0a485ce6d58f3cdeae'
+  /Bootstrap.Admin/fonts:
+    newFile: null
+    oldFile: !uuid 'd76d30e315a255608983606ac943604fa38a2422'
+  /Bootstrap.Admin/fonts/FontAwesome.otf:
+    newFile: null
+    oldFile: !uuid '401ec0f36e4f73b8efa40bd6f604fe80d286db70'
+  /Bootstrap.Admin/fonts/fontawesome-webfont.eot:
+    newFile: null
+    oldFile: !uuid 'e9f60ca953f93e35eab4108bd414bc02ddcf3928'
+  /Bootstrap.Admin/fonts/fontawesome-webfont.svg:
+    newFile: null
+    oldFile: !uuid '855c845e538b65548118279537a04eab2ec6ef0d'
+  /Bootstrap.Admin/fonts/fontawesome-webfont.ttf:
+    newFile: null
+    oldFile: !uuid '35acda2fa1196aad98c2adf4378a7611dd713aa3'
+  /Bootstrap.Admin/fonts/fontawesome-webfont.woff:
+    newFile: null
+    oldFile: !uuid '400014a4b06eee3d0c0d54402a47ab2601b2862b'
+  /Bootstrap.Admin/fonts/fontawesome-webfont.woff2:
+    newFile: null
+    oldFile: !uuid '4d13fc60404b91e398a37200c4a77b645cfd9586'
+  /Bootstrap.Admin/fonts/glyphicons-halflings-regular.eot:
+    newFile: null
+    oldFile: !uuid 'b93a4953fff68df523aa7656497ee339d6026d64'
+  /Bootstrap.Admin/fonts/glyphicons-halflings-regular.svg:
+    newFile: null
+    oldFile: !uuid '94fb5490a2ed10b2c69a4a567a4fd2e4f706d841'
+  /Bootstrap.Admin/fonts/glyphicons-halflings-regular.ttf:
+    newFile: null
+    oldFile: !uuid '1413fc609ab6f21774de0cb7e01360095584f65b'
+  /Bootstrap.Admin/fonts/glyphicons-halflings-regular.woff:
+    newFile: null
+    oldFile: !uuid '9e612858f802245ddcbf59788a0db942224bab35'
+  /Bootstrap.Admin/fonts/glyphicons-halflings-regular.woff2:
+    newFile: null
+    oldFile: !uuid '64539b54c3751a6d9adb44c8e3a45ba5a73b77f0'
+  /Bootstrap.Admin/packages.config:
+    newFile: null
+    oldFile: !uuid '3b1d965179e59fd361db1b247e501a98b621d59e'
+  /Bootstrap.Admin/wwwroot:
+    newFile: !uuid '9633fd18315c539aec9e29a2cc26b2e69efa062b'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/css:
+    newFile: !uuid 'c62603ee94a070aaefb844afa594748e69d86a3d'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/css/IE8.css:
+    newFile: !uuid '633ee1182d2cae240597e22ec478de304a8d222d'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/css/admin-responsive.css:
+    newFile: !uuid '01a04f5422d65efc1475748d456afc319e3f23dc'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/css/admin.css:
+    newFile: !uuid 'f1dc11a951baccbd8ec4e3fb7aece880c74574f8'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/css/api.css:
+    newFile: !uuid 'ad1e082d0b30fcdd150f280878474acd1717655a'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/css/blue.css:
+    newFile: !uuid '5f282702bb03ef11d7184d19c80927b47f919764'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/css/bootstrap-datetimepicker.css:
+    newFile: !uuid '2202d9c4544b69c823570250fbd5569479f4e451'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/css/bootstrap-datetimepicker.min.css:
+    newFile: !uuid 'd0f3dff667a61e6f8da68eab1955c80361db8184'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/css/bootstrap-table.css:
+    newFile: !uuid 'f3ef85855aa55248319cc279fe8c1b9eed5da326'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/css/bootstrap-table.min.css:
+    newFile: !uuid 'd72d065580a9ef298dc77b810f436c3e63854b73'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/css/bootstrap-theme.css:
+    newFile: !uuid '31d8882661324aedb8693f8bb7322c4af8374ae0'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/css/bootstrap-theme.css.map:
+    newFile: !uuid 'd876f60fb4fd2a1c421a4813ef080ac97b670465'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/css/bootstrap-theme.min.css:
+    newFile: !uuid '5e39401957d87d5d810f3d05ab05aca5febd7b5d'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/css/bootstrap-theme.min.css.map:
+    newFile: !uuid '94813e9006074c2ce411b02c4014be94b5bb6039'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/css/bootstrap.css:
+    newFile: !uuid '6167622cecfb5c0f04156363565e3d4109fc55c5'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/css/bootstrap.css.map:
+    newFile: !uuid 'f010c82d113c25336f5ae7df32ce5de0caaddbd2'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/css/bootstrap.min.css:
+    newFile: !uuid 'ed3905e0e0c91d4ed7d8aa14412dffeb038745ff'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/css/bootstrap.min.css.map:
+    newFile: !uuid '6c7fa40b98db056a6d36faf96c77ef85d4a68bba'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/css/error.css:
+    newFile: !uuid 'a7b88a62e71f2cf3c06bc1ecb37dbcc91a7eaf79'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/css/fa.css:
+    newFile: !uuid '9d6046fd203efb53d885644ef2083368044733a9'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/css/fileinput.css:
+    newFile: !uuid '82ffee4a85e4622e797773e2d8fe07624c142221'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/css/fileinput.min.css:
+    newFile: !uuid '7a2e94021aa46cb0ec4df0a6fa0eb93ee0d42a9a'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/css/font-awesome.css:
+    newFile: !uuid 'ee906a8196d0fbd581c27a9d5615db4c250860f2'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/css/font-awesome.min.css:
+    newFile: !uuid '540440ce89f2a408aa699b65100e18f15e0f09ca'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/css/jquery.nestable.css:
+    newFile: !uuid 'a66d4303c72eab9eca57993dd499cd54375b2ad6'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/css/lock.css:
+    newFile: !uuid '716308c50e6b26cc7a75ea1abf2ac98c8b6a5f5e'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/css/login-responsive.css:
+    newFile: !uuid '72cc34167956f9a1e36a4cd8c8c5ea2f5021b689'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/css/login.css:
+    newFile: !uuid '20953c02e6a7da3646e32abc33fc0290cd38e3a6'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/css/loginm.css:
+    newFile: !uuid '328896cc33d5ca6fd6cea582aeb9ca006eede10a'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/css/nprogress.css:
+    newFile: !uuid 'd788862a5f644f5dcab6e5365ca158440da76f6a'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/css/register.css:
+    newFile: !uuid '5348ffd4a8f25ccb419af5094ec3514948360f91'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/css/site-responsive.css:
+    newFile: !uuid '3d6fe49db24cc48289d9f009db536d1b18af783f'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/css/site.css:
+    newFile: !uuid '54b33ec8d7f2df922faf5963db6bff62bc2596ba'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/css/sweetalert.css:
+    newFile: !uuid '76f159d7f0683d85d72f2a45059557ed6fc87ac6'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/css/tasks.css:
+    newFile: !uuid '0dbb37e44c0243cfab493fda1384075c2732b356'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/css/toastr.css:
+    newFile: !uuid '76f7f572e6528e2767919233524f52748fa7992c'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/css/toastr.min.css:
+    newFile: !uuid '064afd07183e0ce8a587d8d0608bacb484e34793'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/favicon.ico:
+    newFile: !uuid '59a2680d181e81810e2dfc0a485ce6d58f3cdeae'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/fonts:
+    newFile: !uuid 'd76d30e315a255608983606ac943604fa38a2422'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/fonts/FontAwesome.otf:
+    newFile: !uuid '401ec0f36e4f73b8efa40bd6f604fe80d286db70'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/fonts/fontawesome-webfont.eot:
+    newFile: !uuid 'e9f60ca953f93e35eab4108bd414bc02ddcf3928'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/fonts/fontawesome-webfont.svg:
+    newFile: !uuid '855c845e538b65548118279537a04eab2ec6ef0d'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/fonts/fontawesome-webfont.ttf:
+    newFile: !uuid '35acda2fa1196aad98c2adf4378a7611dd713aa3'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/fonts/fontawesome-webfont.woff:
+    newFile: !uuid '400014a4b06eee3d0c0d54402a47ab2601b2862b'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/fonts/fontawesome-webfont.woff2:
+    newFile: !uuid '4d13fc60404b91e398a37200c4a77b645cfd9586'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/fonts/glyphicons-halflings-regular.eot:
+    newFile: !uuid 'b93a4953fff68df523aa7656497ee339d6026d64'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/fonts/glyphicons-halflings-regular.svg:
+    newFile: !uuid '94fb5490a2ed10b2c69a4a567a4fd2e4f706d841'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/fonts/glyphicons-halflings-regular.ttf:
+    newFile: !uuid '1413fc609ab6f21774de0cb7e01360095584f65b'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/fonts/glyphicons-halflings-regular.woff:
+    newFile: !uuid '9e612858f802245ddcbf59788a0db942224bab35'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/fonts/glyphicons-halflings-regular.woff2:
+    newFile: !uuid '64539b54c3751a6d9adb44c8e3a45ba5a73b77f0'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/html:
+    newFile: !uuid '3d49e8dd3981ea81ef9d0e384a66d70d7827fb74'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/html/RegResult.html:
+    newFile: !uuid '5a29446a067b046cf802f090d9011f0ebc1596b8'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/html/api.html:
+    newFile: !uuid 'f08eb17eb1b02f3fe280b581ef5649566978cce9'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/images:
+    newFile: !uuid '2333d57d0d2b502f0ed30805c9f470592cc0243a'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/images/bg.jpg:
+    newFile: !uuid '5ca81d7b0413032fce84bb82e4fa3acdd3650228'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/images/bg2.jpg:
+    newFile: !uuid '802276b9b95f726ec130471018a1931cc18a37fc'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/images/bg3.png:
+    newFile: !uuid '44b4238eaf3eb5030be684536ed6f4269f81606f'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/images/bg4.jpg:
+    newFile: !uuid '5d6863eb0314e57599b91551dd90a59176981ee8'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/images/error.png:
+    newFile: !uuid '427f899c0a5e679a0b8e3324977fb3dcb83b3cb8'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/images/error_icon.png:
+    newFile: !uuid '195757c47d554c657e0de486271f1fa1eb651862'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/images/loading-sm.gif:
+    newFile: !uuid '44e3b7a0f702aa1d301468b1d6c1d74d45dfdfa4'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/images/loading.gif:
+    newFile: !uuid '0ea146c0253f2e500ca022050f4353be456e6d4d'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/images/lock-bg.jpg:
+    newFile: !uuid '2faface01f806d2a74d0de8cef12cbb0181eeca1'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/images/logo.jpg:
+    newFile: !uuid 'b58b81d27aa939d6b2ff2c48533d684d38a5d69d'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/images/logo1.jpg:
+    newFile: !uuid '212a3941bbdf4073007b2dc6f5b167d46e4c9fdd'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/images/logo2.jpg:
+    newFile: !uuid '1a0abc802e6845d072e5296d08061613a89cdd44'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/images/logo3.jpg:
+    newFile: !uuid 'b593e9ce5ac46de65c351422a31e16a78977aa30'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/images/logo4.jpg:
+    newFile: !uuid '6983f884f76a90861d3e95c4a4492fac73124bc3'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/images/logo5.jpg:
+    newFile: !uuid 'cd4160c831250a12aa1271920d4fc1188845b6db'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/images/logo6.jpg:
+    newFile: !uuid 'cea70dbfd04442a3aef2450fe2b90f2a035cc42f'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/images/nav-expand.png:
+    newFile: !uuid '1007d2550104b423bb1e12538871032b0f6d91df'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/images/success.png:
+    newFile: !uuid '145b55513cc5ec90ea51d0c4ec629526ec13b959'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js:
+    newFile: !uuid 'f54d399bfcccf05986a8789f17b95f107920996e'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/Content.js:
+    newFile: !uuid '0f31a8429ca99fca3189e9b6fe2c3d71663c017a'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/Dicts.js:
+    newFile: !uuid 'faa4e326112ed3092a2708db5f4e35ec914dc822'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/Exceptions.js:
+    newFile: !uuid '54a77f0ed1f09648d390fdfd500841a52f86a8ba'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/Groups.js:
+    newFile: !uuid '48be2c30086df96972b51f6ddecb6f9ba450eb09'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/Login.js:
+    newFile: !uuid '392589b21954a239664555cf3d3dea10028e5287'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/Logs.js:
+    newFile: !uuid 'f31bb1ebfffb92bf8d3add68b7bc1b135691b3ed'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/Longbow.Common.js:
+    newFile: !uuid 'bbd5e2544fe50bd4155394e2b0e440559189d671'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/Menus.js:
+    newFile: !uuid 'dd9cb2f19025dcc5cd0f4bbcf13a5fec4dd37654'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/Profiles.js:
+    newFile: !uuid '678f07a512784e6c78330bd78ba27ec93a015685'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/Roles.js:
+    newFile: !uuid '8c797352300df8b3f833ae49c17e8772bc601c52'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/Settings.js:
+    newFile: !uuid 'b177acb00024ddd75af825c4e5e0c86c8b309d42'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/Users.js:
+    newFile: !uuid 'c1b68732db2c39a361ee2c2a61bf1b41712d6f3a'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/additional-methods.js:
+    newFile: !uuid '55efc3da11f70dfedcfd1a349943011b52cff116'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/additional-methods.min.js:
+    newFile: !uuid 'c0c7878174fc2f47d24b48dd2228ccb27a5de354'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/apidoc.js:
+    newFile: !uuid '2d5af49a00eec6f81a1019d84b3cfeaa517bab28'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/bootstrap-datetimepicker.js:
+    newFile: !uuid 'f25644620b5e69848a8af22a30c98ba2492a24af'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/bootstrap-datetimepicker.min.js:
+    newFile: !uuid '00fd8d32ef526c2818638ff3ead61158ff38ff40'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/bootstrap-datetimepicker.zh-CN.js:
+    newFile: !uuid '418fb30710c451cf9901fd6722ee81bb5a39f9b3'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/bootstrap-table-zh-CN.js:
+    newFile: !uuid '874f340a3a0cb6b25e171128cd1845fc89720105'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/bootstrap-table-zh-CN.min.js:
+    newFile: !uuid '3f41c1bed4dd3e14c7fa122ae630b05bf6e31552'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/bootstrap-table.js:
+    newFile: !uuid 'cf9e61a200840b6bc653b99b76668c2732e1404c'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/bootstrap-table.min.js:
+    newFile: !uuid 'aa8e6854a2bbfac3d58b03db4b20546a4a60dd9a'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/bootstrap.js:
+    newFile: !uuid '8a2e99a535d47e5798b167d1074ae2c77cab21e7'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/bootstrap.min.js:
+    newFile: !uuid '9bcd2fccaed9442f1460191d6670ca5e8e08520c'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/bootstrap3-typeahead.js:
+    newFile: !uuid '0c97b8c72563ea3e9f9e9f6c1bd3cdd2b2f64c8a'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/bootstrap3-typeahead.min.js:
+    newFile: !uuid '93d4c9252c728e8af8e8ee8a785ceec0230811f0'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/common-scripts.js:
+    newFile: !uuid '06a2d28511b22926008d236854386d505be666d8'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/error.js:
+    newFile: !uuid '3edfcd0e81c7a3c1b534ff0b8c225b001869eb49'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/fileinput.js:
+    newFile: !uuid '2537c829f9b6617422c3a035b303f6b17bbbe954'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/fileinput.min.js:
+    newFile: !uuid '4f56c0a1e4189653f6cff15d7a35603fb3c86153'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/fileinput.zh.js:
+    newFile: !uuid 'bf6f81ef6e15c51196e6f2566a98add983644fb9'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/framework.js:
+    newFile: !uuid 'f975a456e6069683d655b7374e83aa0abcaa3c0c'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/icon.js:
+    newFile: !uuid 'ae171ca4d5a10cf09c9af1b5cfd2302c15bd4821'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/jquery-3.1.1.intellisense.js:
+    newFile: !uuid 'a88b6c6e3f1ae81c37d05452d3dab82e30b9655a'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/jquery-3.1.1.js:
+    newFile: !uuid '072e308110fcf5d9e1c32750aba69557909dc82f'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/jquery-3.1.1.min.js:
+    newFile: !uuid '4c5be4c0fbe230e81d95718a18829e965a2d14b2'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/jquery-3.1.1.min.map:
+    newFile: !uuid '8e8e13e3cd31a4c316a89627ba553a056d38d5e9'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/jquery-3.1.1.slim.js:
+    newFile: !uuid '7c35f7d97357e559d91e75af772786741d8f3557'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/jquery-3.1.1.slim.min.js:
+    newFile: !uuid 'a240ca9b2dc6a10c1d9f21a7cda477fd78a60f83'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/jquery-3.1.1.slim.min.map:
+    newFile: !uuid 'e3b66c994bcaa670b7322251bea8540603765f6d'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/jquery.dcjqaccordion.2.7.js:
+    newFile: !uuid '6cafab04c4666e8c61288ffcfabc6f2b89d1922b'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/jquery.nestable.js:
+    newFile: !uuid '0405cf142c2bcf5ddac958c0c71a2ddbe3b4a805'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/jquery.nicescroll.min.js:
+    newFile: !uuid '2b40b2a48925c079be85dd0cfae68fda4285ae5f'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/jquery.scrollTo.js:
+    newFile: !uuid '6ff824c3ae30e18be9189a504490c746ba57d215'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/jquery.scrollTo.min.js:
+    newFile: !uuid '9d1aa7b24c6a94417f0105ff873927b05e74e31b'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/jquery.validate-vsdoc.js:
+    newFile: !uuid 'a52529024207736b6e7dedceb7ea97ee1acd21d2'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/jquery.validate.js:
+    newFile: !uuid '6d39fab91cee0d22884042f144877f84116c4573'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/jquery.validate.min.js:
+    newFile: !uuid '49bd55c426111242610a3afb8f9fe848c4a593df'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/lock.js:
+    newFile: !uuid 'cde5d91823df6760ffae4f69bf1b4f53fada040b'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/log.js:
+    newFile: !uuid '1a2e7897b7b2c44bb3ff7426e5cbe25542de2317'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/longbow.dataentity.js:
+    newFile: !uuid '04ceaa308419df8fbe317ebdaddd2dd7ed455755'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/longbow.validate.js:
+    newFile: !uuid 'd23e9ecd5a846d542225ba421426974a137feeec'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/message.js:
+    newFile: !uuid 'eb89d9e2a1f014479c82db8f37bf891d7e402383'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/messages_zh.js:
+    newFile: !uuid 'c92ae75c1f95c0b093ed336d55f2ad09de676885'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/messages_zh.min.js:
+    newFile: !uuid 'b4e2812462d9888e9accd74e0731723357ce9554'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/noti.js:
+    newFile: !uuid 'cf1bb2ae332abdf1e8c17d0e3b228ab9cfe24cc3'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/nprogress.js:
+    newFile: !uuid 'ea77dbf49fb79c657352506b9d3f682106d195bd'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/register.js:
+    newFile: !uuid '214a501ab2a66e8b980e0c9a43341ea6105fa0c4'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/sweetalert.js:
+    newFile: !uuid '7e294b8b6af6e15b21466beb0d0210b13951455c'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/sweetalert.min.js:
+    newFile: !uuid '5c997b4451129fa21b655c7b87ab8c2fbd1d4def'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/tasks.js:
+    newFile: !uuid '957f333206d1b1e7aefdc0b8f03620181ee220a3'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/toastr.js.map:
+    newFile: !uuid '07b5237f9f2ab9aca9d26cccba1d9b1403db498a'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/toastr.min.js:
+    newFile: !uuid '7c0c07c2a6d9e5703795e94f60822dc5280855eb'
+    oldFile: null
+  /Bootstrap.DataAccess:
+    newFile: !uuid 'b0e4abd66d08bfebe9e0a6255fca1468c1724cbe'
+    oldFile: !uuid 'fafa331991cd7910716cf002a2a3db114318253d'
+  /Bootstrap.DataAccess/Bootstrap.DataAccess.csproj:
+    newFile: !uuid 'e05f312cad491d3f324a74a8029fd2e98375efbe'
+    oldFile: !uuid 'fb7095c2e092c10a6cfdd94e1d6ba9b8ee3f2192'
+  /Bootstrap.DataAccess/CacheCleanUtility.cs:
+    newFile: !uuid 'd04e54ef58a22aee796148aefbee8d172675441d'
+    oldFile: !uuid '11fa70eb1a90a8c45ea3912f003b9927e727ff8c'
+  /Bootstrap.DataAccess/ClassDiagram1.cd:
+    newFile: null
+    oldFile: !uuid '1953fda213b73494f59f98af79f37a09cc165c51'
+  /Bootstrap.DataAccess/DBAccessManager.cs:
+    newFile: !uuid 'df7fd3131f05a3060a9832dae4d80b95a2cb2d4d'
+    oldFile: !uuid '59355310bb93b95846b5d53931aa1787492a9cd7'
+  /Bootstrap.DataAccess/DictHelper.cs:
+    newFile: !uuid '4a052247bc4c6c17fb0d5c53cae5a90301e921b0'
+    oldFile: !uuid '8ba654d954d1a6fc65fbc1166ea7122bd6989b28'
+  /Bootstrap.DataAccess/ExceptionHelper.cs:
+    newFile: !uuid 'efe904bbdc9f08d2d40a71dedc06cfe5f0c2eeec'
+    oldFile: !uuid 'ccd803a6e059015ac767007059ae34e23ee51423'
+  /Bootstrap.DataAccess/GroupHelper.cs:
+    newFile: !uuid '2567404050eb8b72672f764dd8fcf5d6f915e584'
+    oldFile: !uuid '6fb31320b78a136e96ada2b3f916e605a440bc2f'
+  /Bootstrap.DataAccess/LogHelper.cs:
+    newFile: !uuid '38700eed5fa6ab07d714707d0d6bb3df3aeca527'
+    oldFile: !uuid 'f76d93cc291c091d2fce631e050e0387355555d3'
+  /Bootstrap.DataAccess/MenuHelper.cs:
+    newFile: !uuid '64b980476aad410b63475ff8bcd3b6f9584f5aea'
+    oldFile: !uuid '129bef2e52daaba3e7c279ae8fd63386a1c8728f'
+  /Bootstrap.DataAccess/MessageHelper.cs:
+    newFile: !uuid '04cd0f850877a3b18b36539fe45e80aefda1658b'
+    oldFile: !uuid '150b1e59b8b5eba12e6a0ca7e5ccd257f8ff4a1d'
+  /Bootstrap.DataAccess/NotificationHelper.cs:
+    newFile: !uuid '90a4ef60a64a56308b52bb5a76cfaec2ad4cd172'
+    oldFile: !uuid 'aa926862e3758087c64fcc359708bf9c59727b52'
+  /Bootstrap.DataAccess/Properties:
+    newFile: null
+    oldFile: !uuid '4f89cc74c8bde48fe7e90fb4f2022b7d17a6e142'
+  /Bootstrap.DataAccess/Properties/AssemblyInfo.cs:
+    newFile: null
+    oldFile: !uuid '00738772215f888a9a63fdee9fd4ef56279b2dbc'
+  /Bootstrap.DataAccess/RoleHelper.cs:
+    newFile: !uuid '5cd38617a703b3034738b6880bb432ced0cedec1'
+    oldFile: !uuid 'c217598b54b114e268364ad56cda3da41912bf19'
+  /Bootstrap.DataAccess/TaskHelper.cs:
+    newFile: !uuid '5a00cb7b5c91626c90e2a7baebccdffb83e341b3'
+    oldFile: !uuid 'c009c1d3887767a66b3f0e14e06b5b0f2e00b26d'
+  /Bootstrap.DataAccess/UserHelper.cs:
+    newFile: !uuid 'b922892a9537eaac510573f80298bec6fa0b0c25'
+    oldFile: !uuid '76ff6b5bce048a6d9c0c4ca2d9f8947f12d92c7a'
   /DatabaseScripts:
-    newFile: !uuid 'e46f3746779332f3ca7ed75022f4aa4aab0c5271'
-    oldFile: !uuid '0fcf5be605580fb7fffaf1cf7aabfe647b4c5a28'
-  /DatabaseScripts/Install.sql:
-    newFile: !uuid '12aa427d99f7a0734fa9a4c335e9d60a9fc4d057'
-    oldFile: !uuid '073027ee625aec1e7d5832bc2af90d99a5d4f250'
-gitCommitId: !uuid '10cd3440dc131e61757f941eb4b86f018e3adcc6'
-renames: {
-  }
-revisionId: 652
+    newFile: !uuid '75985373d280ebce55e5f143920984387b1f5406'
+    oldFile: !uuid 'e46f3746779332f3ca7ed75022f4aa4aab0c5271'
+  /DatabaseScripts/InitData.sql:
+    newFile: !uuid '2263adf4805ac24ea45a15b51d32b3558f40f809'
+    oldFile: !uuid '1c15a5cd29eaaf8c921ee019d62b86121de2f528'
+gitCommitId: !uuid '26e2c32180b5cbee4e03b6933f0d5ef2ec544771'
+renames:
+  /Bootstrap.Admin/Controllers/Api/ExceptionsController.cs: /Bootstrap.Admin/Controllers/ExceptionsController.cs
+  /Bootstrap.Admin/Controllers/Api/GroupsController.cs: /Bootstrap.Admin/Controllers/GroupsController.cs
+  /Bootstrap.Admin/Controllers/Api/MenusController.cs: /Bootstrap.Admin/Controllers/MenusController.cs
+  /Bootstrap.Admin/Controllers/Api/MessagesController.cs: /Bootstrap.Admin/Controllers/MessagesController.cs
+  /Bootstrap.Admin/Controllers/Api/NotificationsController.cs: /Bootstrap.Admin/Controllers/NotificationsController.cs
+  /Bootstrap.Admin/Controllers/Api/RolesController.cs: /Bootstrap.Admin/Controllers/RolesController.cs
+  /Bootstrap.Admin/Controllers/Api/SettingsController.cs: /Bootstrap.Admin/Controllers/SettingsController.cs
+  /Bootstrap.Admin/Controllers/Api/TasksController.cs: /Bootstrap.Admin/Controllers/TasksController.cs
+  /Bootstrap.Admin/Controllers/Api/UsersController.cs: /Bootstrap.Admin/Controllers/UsersController.cs
+  /Bootstrap.Admin/Controllers/Api/WSController.cs: /Bootstrap.Admin/Controllers/WSController.cs
+  /Bootstrap.Admin/Query/QueryDictOption.cs: /Bootstrap.Admin/Models/QueryDictOption.cs
+  /Bootstrap.Admin/Query/QueryExceptionOption.cs: /Bootstrap.Admin/Models/QueryExceptionOption.cs
+  /Bootstrap.Admin/Query/QueryGroupOption.cs: /Bootstrap.Admin/Models/QueryGroupOption.cs
+  /Bootstrap.Admin/Query/QueryLogOption.cs: /Bootstrap.Admin/Models/QueryLogOption.cs
+  /Bootstrap.Admin/Query/QueryMenuOption.cs: /Bootstrap.Admin/Models/QueryMenuOption.cs
+  /Bootstrap.Admin/Query/QueryRoleOption.cs: /Bootstrap.Admin/Models/QueryRoleOption.cs
+  /Bootstrap.Admin/Query/QueryUserOption.cs: /Bootstrap.Admin/Models/QueryUserOption.cs
+  /Bootstrap.Admin/Views/Account/Mobile.cshtml: /Bootstrap.Admin/Views/Home/Mobile.cshtml
+  /Bootstrap.Admin/Views/Account/Register.cshtml: /Bootstrap.Admin/Views/Home/Register.cshtml
+  /Bootstrap.Admin/wwwroot/css/IE8.css: /Bootstrap.Admin/Content/IE8.css
+  /Bootstrap.Admin/wwwroot/css/admin-responsive.css: /Bootstrap.Admin/Content/admin-responsive.css
+  /Bootstrap.Admin/wwwroot/css/admin.css: /Bootstrap.Admin/Content/admin.css
+  /Bootstrap.Admin/wwwroot/css/api.css: /Bootstrap.Admin/Content/api.css
+  /Bootstrap.Admin/wwwroot/css/blue.css: /Bootstrap.Admin/Content/blue.css
+  /Bootstrap.Admin/wwwroot/css/bootstrap-datetimepicker.css: /Bootstrap.Admin/Content/bootstrap-datetimepicker.css
+  /Bootstrap.Admin/wwwroot/css/bootstrap-datetimepicker.min.css: /Bootstrap.Admin/Content/bootstrap-datetimepicker.min.css
+  /Bootstrap.Admin/wwwroot/css/bootstrap-table.css: /Bootstrap.Admin/Content/bootstrap-table.css
+  /Bootstrap.Admin/wwwroot/css/bootstrap-table.min.css: /Bootstrap.Admin/Content/bootstrap-table.min.css
+  /Bootstrap.Admin/wwwroot/css/bootstrap-theme.css: /Bootstrap.Admin/Content/bootstrap-theme.css
+  /Bootstrap.Admin/wwwroot/css/bootstrap-theme.css.map: /Bootstrap.Admin/Content/bootstrap-theme.css.map
+  /Bootstrap.Admin/wwwroot/css/bootstrap-theme.min.css: /Bootstrap.Admin/Content/bootstrap-theme.min.css
+  /Bootstrap.Admin/wwwroot/css/bootstrap-theme.min.css.map: /Bootstrap.Admin/Content/bootstrap-theme.min.css.map
+  /Bootstrap.Admin/wwwroot/css/bootstrap.css: /Bootstrap.Admin/Content/bootstrap.css
+  /Bootstrap.Admin/wwwroot/css/bootstrap.css.map: /Bootstrap.Admin/Content/bootstrap.css.map
+  /Bootstrap.Admin/wwwroot/css/bootstrap.min.css: /Bootstrap.Admin/Content/bootstrap.min.css
+  /Bootstrap.Admin/wwwroot/css/bootstrap.min.css.map: /Bootstrap.Admin/Content/bootstrap.min.css.map
+  /Bootstrap.Admin/wwwroot/css/fa.css: /Bootstrap.Admin/Content/fa.css
+  /Bootstrap.Admin/wwwroot/css/fileinput.css: /Bootstrap.Admin/Content/fileinput.css
+  /Bootstrap.Admin/wwwroot/css/fileinput.min.css: /Bootstrap.Admin/Content/fileinput.min.css
+  /Bootstrap.Admin/wwwroot/css/font-awesome.css: /Bootstrap.Admin/Content/font-awesome.css
+  /Bootstrap.Admin/wwwroot/css/font-awesome.min.css: /Bootstrap.Admin/Content/font-awesome.min.css
+  /Bootstrap.Admin/wwwroot/css/jquery.nestable.css: /Bootstrap.Admin/Content/jquery.nestable.css
+  /Bootstrap.Admin/wwwroot/css/lock.css: /Bootstrap.Admin/Content/lock.css
+  /Bootstrap.Admin/wwwroot/css/login-responsive.css: /Bootstrap.Admin/Content/login-responsive.css
+  /Bootstrap.Admin/wwwroot/css/nprogress.css: /Bootstrap.Admin/Content/nprogress.css
+  /Bootstrap.Admin/wwwroot/css/register.css: /Bootstrap.Admin/Content/register.css
+  /Bootstrap.Admin/wwwroot/css/site-responsive.css: /Bootstrap.Admin/Content/site-responsive.css
+  /Bootstrap.Admin/wwwroot/css/site.css: /Bootstrap.Admin/Content/site.css
+  /Bootstrap.Admin/wwwroot/css/sweetalert.css: /Bootstrap.Admin/Content/sweetalert.css
+  /Bootstrap.Admin/wwwroot/css/tasks.css: /Bootstrap.Admin/Content/tasks.css
+  /Bootstrap.Admin/wwwroot/css/toastr.css: /Bootstrap.Admin/Content/toastr.css
+  /Bootstrap.Admin/wwwroot/css/toastr.min.css: /Bootstrap.Admin/Content/toastr.min.css
+  /Bootstrap.Admin/wwwroot/favicon.ico: /Bootstrap.Admin/favicon.ico
+  /Bootstrap.Admin/wwwroot/fonts/FontAwesome.otf: /Bootstrap.Admin/fonts/FontAwesome.otf
+  /Bootstrap.Admin/wwwroot/fonts/fontawesome-webfont.eot: /Bootstrap.Admin/fonts/fontawesome-webfont.eot
+  /Bootstrap.Admin/wwwroot/fonts/fontawesome-webfont.svg: /Bootstrap.Admin/fonts/fontawesome-webfont.svg
+  /Bootstrap.Admin/wwwroot/fonts/fontawesome-webfont.ttf: /Bootstrap.Admin/fonts/fontawesome-webfont.ttf
+  /Bootstrap.Admin/wwwroot/fonts/fontawesome-webfont.woff: /Bootstrap.Admin/fonts/fontawesome-webfont.woff
+  /Bootstrap.Admin/wwwroot/fonts/fontawesome-webfont.woff2: /Bootstrap.Admin/fonts/fontawesome-webfont.woff2
+  /Bootstrap.Admin/wwwroot/fonts/glyphicons-halflings-regular.eot: /Bootstrap.Admin/fonts/glyphicons-halflings-regular.eot
+  /Bootstrap.Admin/wwwroot/fonts/glyphicons-halflings-regular.svg: /Bootstrap.Admin/fonts/glyphicons-halflings-regular.svg
+  /Bootstrap.Admin/wwwroot/fonts/glyphicons-halflings-regular.ttf: /Bootstrap.Admin/fonts/glyphicons-halflings-regular.ttf
+  /Bootstrap.Admin/wwwroot/fonts/glyphicons-halflings-regular.woff: /Bootstrap.Admin/fonts/glyphicons-halflings-regular.woff
+  /Bootstrap.Admin/wwwroot/fonts/glyphicons-halflings-regular.woff2: /Bootstrap.Admin/fonts/glyphicons-halflings-regular.woff2
+  /Bootstrap.Admin/wwwroot/html/RegResult.html: /Bootstrap.Admin/Content/html/RegResult.html
+  /Bootstrap.Admin/wwwroot/html/api.html: /Bootstrap.Admin/Content/html/api.html
+  /Bootstrap.Admin/wwwroot/images/bg.jpg: /Bootstrap.Admin/Content/images/bg.jpg
+  /Bootstrap.Admin/wwwroot/images/bg2.jpg: /Bootstrap.Admin/Content/images/bg2.jpg
+  /Bootstrap.Admin/wwwroot/images/bg3.png: /Bootstrap.Admin/Content/images/bg3.png
+  /Bootstrap.Admin/wwwroot/images/bg4.jpg: /Bootstrap.Admin/Content/images/bg4.jpg
+  /Bootstrap.Admin/wwwroot/images/error.png: /Bootstrap.Admin/Content/images/error.png
+  /Bootstrap.Admin/wwwroot/images/error_icon.png: /Bootstrap.Admin/Content/images/error_icon.png
+  /Bootstrap.Admin/wwwroot/images/loading-sm.gif: /Bootstrap.Admin/Content/images/loading-sm.gif
+  /Bootstrap.Admin/wwwroot/images/loading.gif: /Bootstrap.Admin/Content/images/loading.gif
+  /Bootstrap.Admin/wwwroot/images/lock-bg.jpg: /Bootstrap.Admin/Content/images/lock-bg.jpg
+  /Bootstrap.Admin/wwwroot/images/logo.jpg: /Bootstrap.Admin/Content/images/logo.jpg
+  /Bootstrap.Admin/wwwroot/images/logo1.jpg: /Bootstrap.Admin/Content/images/logo1.jpg
+  /Bootstrap.Admin/wwwroot/images/logo2.jpg: /Bootstrap.Admin/Content/images/logo2.jpg
+  /Bootstrap.Admin/wwwroot/images/logo3.jpg: /Bootstrap.Admin/Content/images/logo3.jpg
+  /Bootstrap.Admin/wwwroot/images/logo4.jpg: /Bootstrap.Admin/Content/images/logo4.jpg
+  /Bootstrap.Admin/wwwroot/images/logo5.jpg: /Bootstrap.Admin/Content/images/logo5.jpg
+  /Bootstrap.Admin/wwwroot/images/logo6.jpg: /Bootstrap.Admin/Content/images/logo6.jpg
+  /Bootstrap.Admin/wwwroot/images/nav-expand.png: /Bootstrap.Admin/Content/images/nav-expand.png
+  /Bootstrap.Admin/wwwroot/images/success.png: /Bootstrap.Admin/Content/images/success.png
+  /Bootstrap.Admin/wwwroot/js/Content.js: /Bootstrap.Admin/Scripts/Content.js
+  /Bootstrap.Admin/wwwroot/js/Dicts.js: /Bootstrap.Admin/Scripts/Dicts.js
+  /Bootstrap.Admin/wwwroot/js/Exceptions.js: /Bootstrap.Admin/Scripts/Exceptions.js
+  /Bootstrap.Admin/wwwroot/js/Groups.js: /Bootstrap.Admin/Scripts/Groups.js
+  /Bootstrap.Admin/wwwroot/js/Login.js: /Bootstrap.Admin/Scripts/Login.js
+  /Bootstrap.Admin/wwwroot/js/Logs.js: /Bootstrap.Admin/Scripts/Logs.js
+  /Bootstrap.Admin/wwwroot/js/Longbow.Common.js: /Bootstrap.Admin/Scripts/Longbow.Common.js
+  /Bootstrap.Admin/wwwroot/js/Menus.js: /Bootstrap.Admin/Scripts/Menus.js
+  /Bootstrap.Admin/wwwroot/js/Profiles.js: /Bootstrap.Admin/Scripts/Profiles.js
+  /Bootstrap.Admin/wwwroot/js/Roles.js: /Bootstrap.Admin/Scripts/Roles.js
+  /Bootstrap.Admin/wwwroot/js/Settings.js: /Bootstrap.Admin/Scripts/Settings.js
+  /Bootstrap.Admin/wwwroot/js/Users.js: /Bootstrap.Admin/Scripts/Users.js
+  /Bootstrap.Admin/wwwroot/js/additional-methods.js: /Bootstrap.Admin/Scripts/additional-methods.js
+  /Bootstrap.Admin/wwwroot/js/additional-methods.min.js: /Bootstrap.Admin/Scripts/additional-methods.min.js
+  /Bootstrap.Admin/wwwroot/js/apidoc.js: /Bootstrap.Admin/Scripts/apidoc.js
+  /Bootstrap.Admin/wwwroot/js/bootstrap-datetimepicker.js: /Bootstrap.Admin/Scripts/bootstrap-datetimepicker.js
+  /Bootstrap.Admin/wwwroot/js/bootstrap-datetimepicker.min.js: /Bootstrap.Admin/Scripts/bootstrap-datetimepicker.min.js
+  /Bootstrap.Admin/wwwroot/js/bootstrap-datetimepicker.zh-CN.js: /Bootstrap.Admin/Scripts/bootstrap-datetimepicker.zh-CN.js
+  /Bootstrap.Admin/wwwroot/js/bootstrap-table-zh-CN.js: /Bootstrap.Admin/Scripts/bootstrap-table-zh-CN.js
+  /Bootstrap.Admin/wwwroot/js/bootstrap-table-zh-CN.min.js: /Bootstrap.Admin/Scripts/bootstrap-table-zh-CN.min.js
+  /Bootstrap.Admin/wwwroot/js/bootstrap-table.js: /Bootstrap.Admin/Scripts/bootstrap-table.js
+  /Bootstrap.Admin/wwwroot/js/bootstrap-table.min.js: /Bootstrap.Admin/Scripts/bootstrap-table.min.js
+  /Bootstrap.Admin/wwwroot/js/bootstrap.js: /Bootstrap.Admin/Scripts/bootstrap.js
+  /Bootstrap.Admin/wwwroot/js/bootstrap.min.js: /Bootstrap.Admin/Scripts/bootstrap.min.js
+  /Bootstrap.Admin/wwwroot/js/bootstrap3-typeahead.js: /Bootstrap.Admin/Scripts/bootstrap3-typeahead.js
+  /Bootstrap.Admin/wwwroot/js/bootstrap3-typeahead.min.js: /Bootstrap.Admin/Scripts/bootstrap3-typeahead.min.js
+  /Bootstrap.Admin/wwwroot/js/common-scripts.js: /Bootstrap.Admin/Scripts/common-scripts.js
+  /Bootstrap.Admin/wwwroot/js/fileinput.js: /Bootstrap.Admin/Scripts/fileinput.js
+  /Bootstrap.Admin/wwwroot/js/fileinput.min.js: /Bootstrap.Admin/Scripts/fileinput.min.js
+  /Bootstrap.Admin/wwwroot/js/fileinput.zh.js: /Bootstrap.Admin/Scripts/fileinput.zh.js
+  /Bootstrap.Admin/wwwroot/js/framework.js: /Bootstrap.Admin/Scripts/framework.js
+  /Bootstrap.Admin/wwwroot/js/icon.js: /Bootstrap.Admin/Scripts/icon.js
+  /Bootstrap.Admin/wwwroot/js/jquery-3.1.1.intellisense.js: /Bootstrap.Admin/Scripts/jquery-3.1.1.intellisense.js
+  /Bootstrap.Admin/wwwroot/js/jquery-3.1.1.js: /Bootstrap.Admin/Scripts/jquery-3.1.1.js
+  /Bootstrap.Admin/wwwroot/js/jquery-3.1.1.min.js: /Bootstrap.Admin/Scripts/jquery-3.1.1.min.js
+  /Bootstrap.Admin/wwwroot/js/jquery-3.1.1.min.map: /Bootstrap.Admin/Scripts/jquery-3.1.1.min.map
+  /Bootstrap.Admin/wwwroot/js/jquery-3.1.1.slim.js: /Bootstrap.Admin/Scripts/jquery-3.1.1.slim.js
+  /Bootstrap.Admin/wwwroot/js/jquery-3.1.1.slim.min.js: /Bootstrap.Admin/Scripts/jquery-3.1.1.slim.min.js
+  /Bootstrap.Admin/wwwroot/js/jquery-3.1.1.slim.min.map: /Bootstrap.Admin/Scripts/jquery-3.1.1.slim.min.map
+  /Bootstrap.Admin/wwwroot/js/jquery.dcjqaccordion.2.7.js: /Bootstrap.Admin/Scripts/jquery.dcjqaccordion.2.7.js
+  /Bootstrap.Admin/wwwroot/js/jquery.nestable.js: /Bootstrap.Admin/Scripts/jquery.nestable.js
+  /Bootstrap.Admin/wwwroot/js/jquery.nicescroll.min.js: /Bootstrap.Admin/Scripts/jquery.nicescroll.min.js
+  /Bootstrap.Admin/wwwroot/js/jquery.scrollTo.js: /Bootstrap.Admin/Scripts/jquery.scrollTo.js
+  /Bootstrap.Admin/wwwroot/js/jquery.scrollTo.min.js: /Bootstrap.Admin/Scripts/jquery.scrollTo.min.js
+  /Bootstrap.Admin/wwwroot/js/jquery.validate-vsdoc.js: /Bootstrap.Admin/Scripts/jquery.validate-vsdoc.js
+  /Bootstrap.Admin/wwwroot/js/jquery.validate.js: /Bootstrap.Admin/Scripts/jquery.validate.js
+  /Bootstrap.Admin/wwwroot/js/jquery.validate.min.js: /Bootstrap.Admin/Scripts/jquery.validate.min.js
+  /Bootstrap.Admin/wwwroot/js/lock.js: /Bootstrap.Admin/Scripts/lock.js
+  /Bootstrap.Admin/wwwroot/js/log.js: /Bootstrap.Admin/Scripts/log.js
+  /Bootstrap.Admin/wwwroot/js/longbow.dataentity.js: /Bootstrap.Admin/Scripts/longbow.dataentity.js
+  /Bootstrap.Admin/wwwroot/js/message.js: /Bootstrap.Admin/Scripts/message.js
+  /Bootstrap.Admin/wwwroot/js/messages_zh.js: /Bootstrap.Admin/Scripts/messages_zh.js
+  /Bootstrap.Admin/wwwroot/js/messages_zh.min.js: /Bootstrap.Admin/Scripts/messages_zh.min.js
+  /Bootstrap.Admin/wwwroot/js/noti.js: /Bootstrap.Admin/Scripts/noti.js
+  /Bootstrap.Admin/wwwroot/js/nprogress.js: /Bootstrap.Admin/Scripts/nprogress.js
+  /Bootstrap.Admin/wwwroot/js/register.js: /Bootstrap.Admin/Scripts/register.js
+  /Bootstrap.Admin/wwwroot/js/sweetalert.js: /Bootstrap.Admin/Scripts/sweetalert.js
+  /Bootstrap.Admin/wwwroot/js/sweetalert.min.js: /Bootstrap.Admin/Scripts/sweetalert.min.js
+  /Bootstrap.Admin/wwwroot/js/tasks.js: /Bootstrap.Admin/Scripts/tasks.js
+  /Bootstrap.Admin/wwwroot/js/toastr.js.map: /Bootstrap.Admin/Scripts/toastr.js.map
+  /Bootstrap.Admin/wwwroot/js/toastr.min.js: /Bootstrap.Admin/Scripts/toastr.min.js
+revisionId: 653
