@@ -3,15 +3,12 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid 'e58162c0af61c769798deafcfc9f194c0e5064b0'
-    oldFile: !uuid '1c4322ce1ffd4209c0132b485941eff9513e4253'
-  /Bootstrap.Admin/Controllers:
-    newFile: !uuid 'ecaba87d77606670801720228c5e91ca8f408864'
-    oldFile: !uuid '5c356f73a6dc73858f1438ad20d1db069abe4568'
-  /Bootstrap.Admin/Controllers/AccountController.cs:
-    newFile: !uuid 'f102487ada0a5323b60ea3737803c56182532e9f'
-    oldFile: !uuid 'e9ceb3af284a528072a3db5d6f2f1850cb9f425b'
-gitCommitId: !uuid 'd875d1bc4d0f726ac8e22d6d9fb12939c07a2c66'
+    newFile: !uuid 'e886a9fc6c690bed33c67bc275cfc24762806847'
+    oldFile: !uuid 'e58162c0af61c769798deafcfc9f194c0e5064b0'
+  /Bootstrap.Admin/Startup.cs:
+    newFile: !uuid '4af940c96c7490c60e2c3122f27b9440ec92dbe8'
+    oldFile: !uuid '353f3af001c5fc59dcf440c944abe32589f78c3b'
+gitCommitId: !uuid '0d3218dca82e55e69edd5253f84f53ec40cb3ff6'
 renames: {
   }
-revisionId: 664
+revisionId: 665
