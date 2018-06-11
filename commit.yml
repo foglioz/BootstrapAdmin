@@ -3,39 +3,51 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid '3c08e793581958cec391599c05bc5885d6a24115'
-    oldFile: !uuid 'b9278855bb6c42014c6add978022f5f954dcaba9'
+    newFile: !uuid '98831c8a85a58a9a1f65750ac571cf5095e4e7f8'
+    oldFile: !uuid '3c08e793581958cec391599c05bc5885d6a24115'
   /Bootstrap.Admin/Bootstrap.Admin.csproj:
-    newFile: !uuid '62b32f2a667705a1afa7522019681e5bd474feab'
-    oldFile: !uuid 'b81e479bec2bda3db864338e0ef86a764f9035fa'
+    newFile: !uuid 'b81e479bec2bda3db864338e0ef86a764f9035fa'
+    oldFile: !uuid '62b32f2a667705a1afa7522019681e5bd474feab'
   /Bootstrap.Admin/Controllers:
-    newFile: !uuid '400d558c3d975fb67a209edc1dffda71c1b8bdf8'
-    oldFile: !uuid 'edc09dc078af39947db7fe8b2956ad2a3674e874'
-  /Bootstrap.Admin/Controllers/HomeController.cs:
-    newFile: !uuid '97ec68fd68dbd5d27f07185639a1fdb9cea6d7af'
-    oldFile: !uuid 'e1981c1a93bef3295edfc9303da9fc38bef0d3ad'
+    newFile: !uuid '1ee84e938e5403ebec86b22a5144eb5d60b52bcc'
+    oldFile: !uuid '400d558c3d975fb67a209edc1dffda71c1b8bdf8'
+  /Bootstrap.Admin/Controllers/Api:
+    newFile: !uuid '773b9c763212bac00a2dbfe3c30bf8d241928532'
+    oldFile: !uuid '6c3fadd48feeeb2c24394a12034855f8687e674d'
+  /Bootstrap.Admin/Controllers/Api/WSController.cs:
+    newFile: null
+    oldFile: !uuid '486d70ff814e9b5111675242ee2e0d78520322a9'
   /Bootstrap.Admin/Startup.cs:
-    newFile: !uuid 'a8e45d784b5e36416a0733e272e933b6c5b7d013'
-    oldFile: !uuid 'a55765244bdb5f503b1913ac7ee3e48a897ecc0f'
+    newFile: !uuid '5bf8620e710d0bac5fe38c87b4691f5fdb70b11b'
+    oldFile: !uuid 'a8e45d784b5e36416a0733e272e933b6c5b7d013'
   /Bootstrap.Admin/Views:
-    newFile: !uuid '10165039661dfc21bdc5272521063618f6e0e03d'
-    oldFile: !uuid 'b80213d9f47e1e4a8b0b684b075a0b5f4f5f9691'
-  /Bootstrap.Admin/Views/Home:
-    newFile: !uuid 'd61b358af19171af07bc0f89f833c69432d54f49'
-    oldFile: !uuid '3a346a27e316e8ce8a626f08c71762a3b07fe9bf'
-  /Bootstrap.Admin/Views/Home/NotFound.cshtml:
-    newFile: !uuid '444a0374f3b5df387b7ad44bba83407fb498099f'
-    oldFile: null
+    newFile: !uuid 'f5568dd6ec25f2c546e4d4b325ea0cef7db959bb'
+    oldFile: !uuid '10165039661dfc21bdc5272521063618f6e0e03d'
+  /Bootstrap.Admin/Views/Account:
+    newFile: !uuid '3b897d9481c51ed34be25927f57625ea50be916f'
+    oldFile: !uuid 'd1035cbb5c0f5df934113d28a01d705e7813ad40'
+  /Bootstrap.Admin/Views/Account/Register.cshtml:
+    newFile: !uuid '5ce9ca1b4b111f074bec5017b723c06855fbb17c'
+    oldFile: !uuid '1046313064394b0a9d33889178f6e7afa2ab970f'
+  /Bootstrap.Admin/WebSocketHandlerMiddleware.cs:
+    newFile: null
+    oldFile: !uuid '22f749c7f636d743ee45337a9a6069a7d340a9ce'
   /Bootstrap.Admin/wwwroot:
-    newFile: !uuid '16e435b09be600f4c587d67ba1720ad6ecbb3ed8'
-    oldFile: !uuid '896ae80be3c074761e7e1c8ddc31f3852379f1ed'
-  /Bootstrap.Admin/wwwroot/images:
-    newFile: !uuid 'aee99f4c2abab7856edb6b1d35e29f42a8e24788'
-    oldFile: !uuid '2333d57d0d2b502f0ed30805c9f470592cc0243a'
-  /Bootstrap.Admin/wwwroot/images/404_icon.png:
-    newFile: !uuid 'e4576d2cb169020d6d48c46acdc4444401bfa0a0'
-    oldFile: null
-gitCommitId: !uuid '4f9894d5bb5aabad6ab8f117599886aa9173d3e4'
+    newFile: !uuid 'aba29e785f09880fad2a83ba8e9b0701a3f9c552'
+    oldFile: !uuid '16e435b09be600f4c587d67ba1720ad6ecbb3ed8'
+  /Bootstrap.Admin/wwwroot/html:
+    newFile: !uuid 'e9ef99a75e81ad195cd1283ac4d948e669a134d1'
+    oldFile: !uuid 'bfd9471d8cfc85a44f2483981ee6a8b9eaa31c7e'
+  /Bootstrap.Admin/wwwroot/html/Test.html:
+    newFile: !uuid '6d88857856612730ab62386587a45dfd2bde2c0f'
+    oldFile: !uuid 'f4464450e43802d911d5b95b9a037a585936a15d'
+  /Bootstrap.DataAccess:
+    newFile: !uuid '44c21cae812087a8916d0d3a72327e7c1835c5fa'
+    oldFile: !uuid 'f532dee461d89d3c761b48b94ec51b1efea9ca68'
+  /Bootstrap.DataAccess/NotificationHelper.cs:
+    newFile: !uuid 'f97b435997540651fad693b34cdb62e8b0c15eeb'
+    oldFile: !uuid '2996f339f607a0a6c3c8c58e21918d9f1aee3890'
+gitCommitId: !uuid '8e89d67e0c50a4661ac4826e279791d09c68e4c9'
 renames: {
   }
-revisionId: 670
+revisionId: 671
