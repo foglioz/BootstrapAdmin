@@ -3,15 +3,33 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid 'bc84190176e517d9cc65a30df8fac083a918d303'
-    oldFile: !uuid '0ee78c5959040d57a35d401a802b33bea633b6e4'
-  /Bootstrap.Admin/Models:
-    newFile: !uuid '8877bd8f3147eeb52c41d29ee3db7fb01809979d'
-    oldFile: !uuid 'a02368fa835e73c39268b464636d6cc10c33ed90'
-  /Bootstrap.Admin/Models/NavigatorBarModel.cs:
-    newFile: !uuid 'deaa4c45f61f570a0778e972277e16e2243cdc0e'
-    oldFile: !uuid '979e789c5a83c00ed3f65aea86b6106787968101'
-gitCommitId: !uuid '3d574edfa8b4ff52890460928124c773c12897e8'
+    newFile: !uuid '51d06e1a859b8efd557d05387be7ae7ac91c6e9b'
+    oldFile: !uuid 'bc84190176e517d9cc65a30df8fac083a918d303'
+  /Bootstrap.Admin/Controllers:
+    newFile: !uuid '46d377a09d0adea11c970344403afef151cd37ff'
+    oldFile: !uuid '1ee84e938e5403ebec86b22a5144eb5d60b52bcc'
+  /Bootstrap.Admin/Controllers/HomeController.cs:
+    newFile: !uuid '1962ec779f2ae5142d89cd5c4416c645be3e3abd'
+    oldFile: !uuid '97ec68fd68dbd5d27f07185639a1fdb9cea6d7af'
+  /Bootstrap.Admin/wwwroot:
+    newFile: !uuid '0c1afc62ac6536a22b74f8cb9970d6cc8a07ad7e'
+    oldFile: !uuid '19cc2462102afe5eb65d66e13bd66aa5e8a03547'
+  /Bootstrap.Admin/wwwroot/js:
+    newFile: !uuid 'b7f67aca9dfebbd89f3005e558fe1777f4713cc7'
+    oldFile: !uuid 'a789d46f7e2df1faabd5c471f8e49e51988d36de'
+  /Bootstrap.Admin/wwwroot/js/common-scripts.js:
+    newFile: !uuid '79ee5616bd1dec9c48a9aa3c5dfe4db05c12a8fb'
+    oldFile: !uuid 'b355459951c2bb80e352afb47f772262b969aa2b'
+  /Bootstrap.DataAccess:
+    newFile: !uuid '6925357f2cb8875650140d9311a91467116b4bd9'
+    oldFile: !uuid '64401d516017ba7964299bc2a9129694ebbe53e7'
+  /Bootstrap.DataAccess/Bootstrap.DataAccess.csproj:
+    newFile: !uuid '8414232ed217ac1a4b594cb4a1ca72550c5a5657'
+    oldFile: !uuid 'e05f312cad491d3f324a74a8029fd2e98375efbe'
+  /Bootstrap.DataAccess/ExceptionHelper.cs:
+    newFile: !uuid '501e884b49edaa9f0b2f0bf959dedec26543dcc6'
+    oldFile: !uuid '986aa77da7ba4aece310930c1a41b66d085be548'
+gitCommitId: !uuid 'ee7f36fa53f8972a1fca01efc608cb12588ddfd2'
 renames: {
   }
-revisionId: 675
+revisionId: 676
