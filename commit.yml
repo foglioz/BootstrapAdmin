@@ -2,10 +2,19 @@
 branches: {
   }
 fileChange:
-  /.gitignore:
-    newFile: !uuid '5abf363706843eccfd00beefb35a480634702186'
-    oldFile: !uuid '45411b5e8b8c2456c79d6ce5f5071d1495707ed7'
-gitCommitId: !uuid 'e3c09ec2c7aaca95e381074110e0fa4008791a8e'
+  /Bootstrap.Admin:
+    newFile: !uuid '47361169f55d7ca07fbd9d9f58aecc0e61ef05c9'
+    oldFile: !uuid '920abd8c2f0743bbf08b3a7366665e4bce3467fe'
+  /Bootstrap.Admin/Bootstrap.Admin.csproj:
+    newFile: !uuid 'b8e8a585abccc2d9726ccc9e6b01ceea3d8df2eb'
+    oldFile: !uuid 'e617d8614e21f4bd9555de1c63abe6cc3f4b7258'
+  /Bootstrap.Admin/Program.cs:
+    newFile: !uuid 'c3a06117f1f5dd96387b8ac940c95e119179727e'
+    oldFile: !uuid '3fbfa2812ac98d2bd7dc164c2a7ff9e6bbb872e7'
+  /Bootstrap.Admin/Startup.cs:
+    newFile: !uuid '3e05f423d3921a1f9c8210fe292dcad56fe48ae5'
+    oldFile: !uuid '2dfb5e769f835fe07b415aeb3f8da78885d91f24'
+gitCommitId: !uuid 'b2152ba6496f2807ccefb6095718c15ce6317595'
 renames: {
   }
-revisionId: 679
+revisionId: 680
