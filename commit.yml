@@ -2,10 +2,46 @@
 branches: {
   }
 fileChange:
-  /.gitignore:
-    newFile: !uuid '10c6347d7ecc7975495bf24f2dced78967e98e8f'
-    oldFile: !uuid '5abf363706843eccfd00beefb35a480634702186'
-gitCommitId: !uuid 'd41dd53e6888ea25555768cb5e68ef58e2528923'
+  /Bootstrap.Admin:
+    newFile: !uuid '339cbe8167104defb9d6c856047f0411a5e557c3'
+    oldFile: !uuid 'ac188d42c7f4b7fe3d70a93dd132c36ec38562bc'
+  /Bootstrap.Admin/Controllers:
+    newFile: !uuid 'b7ac277f2aad62e04da4b56164b0b29064b59c2e'
+    oldFile: !uuid '46d377a09d0adea11c970344403afef151cd37ff'
+  /Bootstrap.Admin/Controllers/Api:
+    newFile: !uuid '7e1e671146184b8d35bf1095a32c5bc3a69757d9'
+    oldFile: !uuid '773b9c763212bac00a2dbfe3c30bf8d241928532'
+  /Bootstrap.Admin/Controllers/Api/ProfilesController.cs:
+    newFile: !uuid 'de8cb42719ccb951638a2472a183d44da7d45353'
+    oldFile: !uuid '7f068075b90c4649d850b786aab8c5a7aa21972b'
+  /Bootstrap.Admin/wwwroot:
+    newFile: !uuid '278520a3fe62e10d58e103bc1a7f093bba1d7c45'
+    oldFile: !uuid '384b126d491ee62047f8bf2d4f616c150e4262d6'
+  /Bootstrap.Admin/wwwroot/css:
+    newFile: !uuid '775741e2e3748947280f58b1b1abfb419485dc79'
+    oldFile: !uuid '4e9ded1b19a2ca02fc678ea4597893f056cce888'
+  /Bootstrap.Admin/wwwroot/css/fileinput.css:
+    newFile: !uuid 'f249a2cf8eb332ca469cd4db9804f253bc93f42b'
+    oldFile: !uuid '82ffee4a85e4622e797773e2d8fe07624c142221'
+  /Bootstrap.Admin/wwwroot/css/fileinput.min.css:
+    newFile: !uuid '2ed85981b72a8608fcf32eb2dabecff2cab13098'
+    oldFile: !uuid '7a2e94021aa46cb0ec4df0a6fa0eb93ee0d42a9a'
+  /Bootstrap.Admin/wwwroot/js:
+    newFile: !uuid 'b89972dc3b50b3d72528b01a4f49f1fcbbd615bf'
+    oldFile: !uuid 'e610366c39b046d0f8cdeca4ca0f906fecb869da'
+  /Bootstrap.Admin/wwwroot/js/Profiles.js:
+    newFile: !uuid 'dd03f267769c45445253c198bcdc93d34a6a1ced'
+    oldFile: !uuid 'ef6bc5817bf165ab7d9f208a5eb25f0703f9835d'
+  /Bootstrap.Admin/wwwroot/js/fileinput.js:
+    newFile: !uuid '9b63fac6db85c7e1fcf103c322bfdbc524a5a983'
+    oldFile: !uuid '2537c829f9b6617422c3a035b303f6b17bbbe954'
+  /Bootstrap.Admin/wwwroot/js/fileinput.min.js:
+    newFile: !uuid '03cc9cf2cd6a9f095a45b5db8fc79df3fd754b8f'
+    oldFile: !uuid '4f56c0a1e4189653f6cff15d7a35603fb3c86153'
+  /Bootstrap.Admin/wwwroot/js/fileinput.zh.js:
+    newFile: !uuid '7cb331827e8841d9254583026f86a62ba9ad8dad'
+    oldFile: !uuid 'bf6f81ef6e15c51196e6f2566a98add983644fb9'
+gitCommitId: !uuid '6cb3d39f7847ab6ef30b107e29cbea515e8c8e7f'
 renames: {
   }
-revisionId: 686
+revisionId: 687
