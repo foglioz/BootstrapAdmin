@@ -2,16 +2,13 @@
 branches: {
   }
 fileChange:
-  /Bootstrap.Admin:
-    newFile: !uuid '4c936c91fff17f34415dcd992305cc2b2421fcc6'
-    oldFile: !uuid '339cbe8167104defb9d6c856047f0411a5e557c3'
-  /Bootstrap.Admin/Properties:
-    newFile: !uuid '786a36f8625b4b80b911aed1b3561475adc7ac7c'
-    oldFile: !uuid '4f9f6a325e7b971984b86de202abdb5e939a7ead'
-  /Bootstrap.Admin/Properties/launchSettings.json:
-    newFile: !uuid '2c8e2249a916a52ec081fb67e4cde96f5cd916fc'
-    oldFile: !uuid 'c18b591edf50f36707adc45641ad2b12ddb4094e'
-gitCommitId: !uuid '6648327666b950898a2c92de35c453422eec9583'
+  /Bootstrap.DataAccess:
+    newFile: !uuid '016df57b582766f7c5de04ef3377c9a26643769f'
+    oldFile: !uuid 'a9149e10eb1261f99d2b869db070a35c53a05f70'
+  /Bootstrap.DataAccess/ExceptionHelper.cs:
+    newFile: !uuid '480effa881b2f9f0e7bc1338b8dc08acc92d42ca'
+    oldFile: !uuid '4d379fcfd02e89e8dbcf8342aadacc48e5721b35'
+gitCommitId: !uuid '1ab7cdefc68abe2748885f4d6c02b8094da5fb32'
 renames: {
   }
-revisionId: 688
+revisionId: 689
