@@ -3,18 +3,48 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid 'b74b1d297cf0e16c2db8c1d1d90c413fffa0a421'
-    oldFile: !uuid 'abcba615e0b695b4a8cf90e07674e11ccff9faf0'
+    newFile: !uuid '4b14f68ea7bdab6a1366b161eda556160065bcd3'
+    oldFile: !uuid 'b74b1d297cf0e16c2db8c1d1d90c413fffa0a421'
+  /Bootstrap.Admin/Views:
+    newFile: !uuid '7620270a456ae8c1b6ee6211db3bb5c102e9b647'
+    oldFile: !uuid '8507e06b5b275fc3f6110c1dc19c84925876b207'
+  /Bootstrap.Admin/Views/Admin:
+    newFile: !uuid '34e1c1eb07a8b3b01a022f358bbca4bc4ce04ab0'
+    oldFile: !uuid 'eec238a29be94ebd9e1342613c38084074623112'
+  /Bootstrap.Admin/Views/Admin/Exceptions.cshtml:
+    newFile: !uuid 'c70756bf2f8438d6b52d43e7bec443c67d787107'
+    oldFile: !uuid '290633641f3b3c34241e4baf09cc3aac5a581074'
+  /Bootstrap.Admin/Views/Admin/Logs.cshtml:
+    newFile: !uuid 'deb81d67839b42894bc0ab2779188f4cf03915c8'
+    oldFile: !uuid '6b93aac65bad9f2199c867f54d82bd00f5bdf846'
   /Bootstrap.Admin/wwwroot:
-    newFile: !uuid '0be03a85ea81b058517a0ce34f24ea694c890734'
-    oldFile: !uuid '512c9e81cccd749a3db1d1195b171432baf613d0'
+    newFile: !uuid '54d8db9e37de7911caa7ae3224f8d8fbcb63e5af'
+    oldFile: !uuid '0be03a85ea81b058517a0ce34f24ea694c890734'
   /Bootstrap.Admin/wwwroot/css:
-    newFile: !uuid '3f826ae3f08dc834d152cb83daceb1e28da84b29'
-    oldFile: !uuid '768540dbd6e13ec7e3bf9ddcc222f2f2db002dfc'
-  /Bootstrap.Admin/wwwroot/css/login.css:
-    newFile: !uuid '3bfa3b9cd6eac5c395e667856a27f8cc2d309f04'
-    oldFile: !uuid 'fbd17d14f6802f690f76ff1fa533c198df4298c7'
-gitCommitId: !uuid '7b2198e67c00bda900583a846f4df524cdbedba2'
+    newFile: !uuid 'b27a14dd75ae992e1d99ab533189adab3cbda48e'
+    oldFile: !uuid '3f826ae3f08dc834d152cb83daceb1e28da84b29'
+  /Bootstrap.Admin/wwwroot/css/bootstrap-datetimepicker.css:
+    newFile: !uuid '537c6a4ce8a214a26295689a530cd059544b9ace'
+    oldFile: !uuid '2202d9c4544b69c823570250fbd5569479f4e451'
+  /Bootstrap.Admin/wwwroot/css/bootstrap-datetimepicker.min.css:
+    newFile: !uuid '78485fee76b1b924c0097bce3dff8cc01f1d2275'
+    oldFile: !uuid 'd0f3dff667a61e6f8da68eab1955c80361db8184'
+  /Bootstrap.Admin/wwwroot/js:
+    newFile: !uuid '960dcd40f5d8384c7c8a8be28d8eb9db39eb942f'
+    oldFile: !uuid '9ac73175733e4265f0abe49f9a844e92a9502726'
+  /Bootstrap.Admin/wwwroot/js/Exceptions.js:
+    newFile: !uuid '92e42ea3e650276e6665347ef12b1b843dde164e'
+    oldFile: !uuid '90cac9134833832aaeb9f8b4b6e0af14e27961b5'
+  /Bootstrap.Admin/wwwroot/js/Logs.js:
+    newFile: !uuid '26c44127821c43890f54606f8c3a3ff43d6f716f'
+    oldFile: !uuid 'f31bb1ebfffb92bf8d3add68b7bc1b135691b3ed'
+  /Bootstrap.Admin/wwwroot/js/bootstrap-datetimepicker.js:
+    newFile: !uuid 'f66d69c13f4cdf5e0c76dc9f6fe3862988c6d247'
+    oldFile: !uuid 'f25644620b5e69848a8af22a30c98ba2492a24af'
+  /Bootstrap.Admin/wwwroot/js/bootstrap-datetimepicker.min.js:
+    newFile: !uuid 'eba15ce5d3c22296a786891734d87b0942764517'
+    oldFile: !uuid '00fd8d32ef526c2818638ff3ead61158ff38ff40'
+gitCommitId: !uuid '7507937345fb5b4a7fabb2b936986aab1648cf03'
 renames: {
   }
-revisionId: 718
+revisionId: 719
