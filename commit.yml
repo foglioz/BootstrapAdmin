@@ -3,30 +3,39 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid 'fc6dd33d41f6a103da337bd971e19c70348ba73d'
-    oldFile: !uuid '9d6c6c0c250d9a184b1b4751db27e60a6554cfc0'
+    newFile: !uuid '6db99920f0f675ccf8f2ad9841d7ced68ed9b918'
+    oldFile: !uuid 'fc6dd33d41f6a103da337bd971e19c70348ba73d'
   /Bootstrap.Admin/Views:
-    newFile: !uuid '37d10c28d4028f732287f663e1d031f4b495310d'
-    oldFile: !uuid '53dd13edf42e50503245cc51c437fa3ce4194755'
+    newFile: !uuid '7dbe1c30c2db7adba1f21548ac69de2df9555ac1'
+    oldFile: !uuid '37d10c28d4028f732287f663e1d031f4b495310d'
   /Bootstrap.Admin/Views/Shared:
-    newFile: !uuid 'c7912dfb716226d6af9342109999f97cf6585159'
-    oldFile: !uuid '625c55d5e9cefe412db519f6e53aebaea691e07f'
+    newFile: !uuid 'caf9510fbca242a1649805b07830837a8bc3ed51'
+    oldFile: !uuid 'c7912dfb716226d6af9342109999f97cf6585159'
+  /Bootstrap.Admin/Views/Shared/GroupConfig.cshtml:
+    newFile: !uuid '9a2ea27b56c4c20e86970daa10e95a3b08501522'
+    oldFile: !uuid 'aa30bf24ccb95211a5f1b045fabdf9cf29deaf21'
+  /Bootstrap.Admin/Views/Shared/NavigatorConfig.cshtml:
+    newFile: !uuid 'da0572fa2b1b86d9305fb848e6c86ddb8a729631'
+    oldFile: !uuid '879e0f4f0cef758d063d4dd44198525ed1224430'
+  /Bootstrap.Admin/Views/Shared/RoleConfig.cshtml:
+    newFile: !uuid '1acdceabdf135ecc03c1ee7de8ec303f50f1f9f1'
+    oldFile: !uuid '0b709fbdfbc9138ab57d4af7e11386800dab988b'
+  /Bootstrap.Admin/Views/Shared/UserConfig.cshtml:
+    newFile: !uuid '17266b847f0502cb70721bf243578cc83358868f'
+    oldFile: !uuid '09488d468c9a1a59b3f5709d8aa99cc2576920f1'
   /Bootstrap.Admin/Views/Shared/_Default.cshtml:
-    newFile: !uuid '48db4c4a332369ecd68142dfccc858da4461eeb6'
-    oldFile: !uuid 'c4ae56f8c3833bc28bddfc8bfe6f7d493b48999d'
+    newFile: !uuid 'cf9f9fae6de774090a7102272be32e08276cc591'
+    oldFile: !uuid '48db4c4a332369ecd68142dfccc858da4461eeb6'
   /Bootstrap.Admin/wwwroot:
-    newFile: !uuid 'ce489976e05f96ac3eb8b2926be69486a9745572'
-    oldFile: !uuid '7741cc7293f7081fa771a759f65438cb6bf729b2'
-  /Bootstrap.Admin/wwwroot/js:
-    newFile: !uuid 'c491d235135cc3b4fa255cd8ee62daa48fb2603c'
-    oldFile: !uuid '50c8a66a31773f9ea985930f75e23be4eb98685f'
-  /Bootstrap.Admin/wwwroot/js/framework.js:
-    newFile: !uuid '8115e13a23cbeaefc25ffdc428679313edfb1fe5'
-    oldFile: !uuid 'ae909039bd530f58229520664ccd87fbdbdb725d'
-  /Bootstrap.Admin/wwwroot/js/longbow.validate.js:
-    newFile: !uuid 'b580f89140ac049b596fcb1efc7254b658598c35'
-    oldFile: !uuid 'cd0200a3c60c9931dfa0f84ba1c810bc378cb087'
-gitCommitId: !uuid 'cef69ba098915d5676de5750b1da1aa716ccea18'
+    newFile: !uuid '0ced0b24f8afab6835d301f84827b7751b6ba0d1'
+    oldFile: !uuid 'ce489976e05f96ac3eb8b2926be69486a9745572'
+  /Bootstrap.Admin/wwwroot/css:
+    newFile: !uuid 'd80a3038194f843389d4324bed800b0e9a4c9044'
+    oldFile: !uuid 'cdba612c2308578db52f7e13bacb817f7ff8d9e0'
+  /Bootstrap.Admin/wwwroot/css/site-responsive.css:
+    newFile: !uuid 'e299b58690c480b60232a2705404caa3ac9cb079'
+    oldFile: !uuid '8449a369d57c3d35fbc2a6e0fa0ee568df765086'
+gitCommitId: !uuid '764ff47a021b1f5838e3f01136a4e5012d5e6151'
 renames: {
   }
-revisionId: 723
+revisionId: 724
