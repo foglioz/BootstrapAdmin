@@ -3,21 +3,18 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid '3fc7ba1b31240c6e6fb2e2cfb9bc54191793d79a'
-    oldFile: !uuid 'd869b428fc6c41f6aa8a10b1251e1d41fc80e741'
+    newFile: !uuid '94627d2e7d7754003f2128dda122832ff17a39e3'
+    oldFile: !uuid '3fc7ba1b31240c6e6fb2e2cfb9bc54191793d79a'
   /Bootstrap.Admin/wwwroot:
-    newFile: !uuid '0b088e36a31272c8fa8d7256a49ae9762c68b2bd'
-    oldFile: !uuid 'df4a1dc9b4283912aa7276e97b7809076c059630'
+    newFile: !uuid '88a2e44168f74fe3cb8515bb1b7e26a6fca15327'
+    oldFile: !uuid '0b088e36a31272c8fa8d7256a49ae9762c68b2bd'
   /Bootstrap.Admin/wwwroot/css:
-    newFile: !uuid '1664d71a7cf52cd8a3c42de53a28d5c74dc67cce'
-    oldFile: !uuid '3d22f3558d0903fd3f971944cb9fa3e9e4f854d7'
-  /Bootstrap.Admin/wwwroot/css/login.css:
-    newFile: !uuid '1bb855e9c1d1a94825bf4bb4724f9a7cf8627976'
-    oldFile: !uuid 'ecd315160e3f32477352c38f787e6d6a86d3699b'
-  /Bootstrap.Admin/wwwroot/css/loginm.css:
-    newFile: !uuid '67f844489a3708e84c79193dab6aadef7ee24bfe'
-    oldFile: !uuid '6af9a07fe3f132c3da7bae6f42cda0c0b2d1741d'
-gitCommitId: !uuid 'afd4b8d81b2639bfc56c59599ea3cd7adad2990c'
+    newFile: !uuid '24ce8d03db5ffba7a3f9459b0ded473304485843'
+    oldFile: !uuid '1664d71a7cf52cd8a3c42de53a28d5c74dc67cce'
+  /Bootstrap.Admin/wwwroot/css/theme.css:
+    newFile: !uuid '438916ab8fabbdf0d9a67288065d26fa7ffb83c2'
+    oldFile: !uuid 'b7ce36c42fac4a48bac0cac1338ce7b1ab60bff2'
+gitCommitId: !uuid 'b8d3fa7fc98e10c5af2578ca6d0b8d210345893c'
 renames: {
   }
-revisionId: 734
+revisionId: 735
