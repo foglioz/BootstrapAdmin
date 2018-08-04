@@ -3,18 +3,30 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid '9d6c6c0c250d9a184b1b4751db27e60a6554cfc0'
-    oldFile: !uuid '668560f3c2dc2d27ceabcfd523e61c5e8c464b2f'
+    newFile: !uuid 'fc6dd33d41f6a103da337bd971e19c70348ba73d'
+    oldFile: !uuid '9d6c6c0c250d9a184b1b4751db27e60a6554cfc0'
   /Bootstrap.Admin/Views:
-    newFile: !uuid '53dd13edf42e50503245cc51c437fa3ce4194755'
-    oldFile: !uuid 'e7645040df5ceb6f516f6335fc941548db821fde'
-  /Bootstrap.Admin/Views/Admin:
-    newFile: !uuid 'c5aa9a79804175bf904d5a4d16308b49bc6d994d'
-    oldFile: !uuid '97f47d7369419fefe243d071e4192b6cb113629e'
-  /Bootstrap.Admin/Views/Admin/Users.cshtml:
-    newFile: !uuid '6946464b21044e30f5ae24bc9dd1a9059b5bca04'
-    oldFile: !uuid '562dd55ca6afc843e06e5c69ced8d7cbb7434d1c'
-gitCommitId: !uuid '1c99b4b235d5875fb39fbccebc9695d888e325eb'
+    newFile: !uuid '37d10c28d4028f732287f663e1d031f4b495310d'
+    oldFile: !uuid '53dd13edf42e50503245cc51c437fa3ce4194755'
+  /Bootstrap.Admin/Views/Shared:
+    newFile: !uuid 'c7912dfb716226d6af9342109999f97cf6585159'
+    oldFile: !uuid '625c55d5e9cefe412db519f6e53aebaea691e07f'
+  /Bootstrap.Admin/Views/Shared/_Default.cshtml:
+    newFile: !uuid '48db4c4a332369ecd68142dfccc858da4461eeb6'
+    oldFile: !uuid 'c4ae56f8c3833bc28bddfc8bfe6f7d493b48999d'
+  /Bootstrap.Admin/wwwroot:
+    newFile: !uuid 'ce489976e05f96ac3eb8b2926be69486a9745572'
+    oldFile: !uuid '7741cc7293f7081fa771a759f65438cb6bf729b2'
+  /Bootstrap.Admin/wwwroot/js:
+    newFile: !uuid 'c491d235135cc3b4fa255cd8ee62daa48fb2603c'
+    oldFile: !uuid '50c8a66a31773f9ea985930f75e23be4eb98685f'
+  /Bootstrap.Admin/wwwroot/js/framework.js:
+    newFile: !uuid '8115e13a23cbeaefc25ffdc428679313edfb1fe5'
+    oldFile: !uuid 'ae909039bd530f58229520664ccd87fbdbdb725d'
+  /Bootstrap.Admin/wwwroot/js/longbow.validate.js:
+    newFile: !uuid 'b580f89140ac049b596fcb1efc7254b658598c35'
+    oldFile: !uuid 'cd0200a3c60c9931dfa0f84ba1c810bc378cb087'
+gitCommitId: !uuid 'cef69ba098915d5676de5750b1da1aa716ccea18'
 renames: {
   }
-revisionId: 722
+revisionId: 723
