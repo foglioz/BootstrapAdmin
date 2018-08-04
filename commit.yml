@@ -3,57 +3,27 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid '3105db6eb8ce1fa6efb25cfdca450e24fd7718e3'
-    oldFile: !uuid '7473b19b16ad1d605ce8188ccfcf9f2e634c18f8'
-  /Bootstrap.Admin/Views:
-    newFile: !uuid '6323dd9b6acf35fd5ac6b4fcc8b0aac47509d692'
-    oldFile: !uuid 'bc1c90ef639d16d3fdcf8583c0324a9ee0c51376'
-  /Bootstrap.Admin/Views/Admin:
-    newFile: !uuid '0fff27dfd4c06fa877d5ed238bcb6d29c69d6737'
-    oldFile: !uuid '4162a6d636ceabd9aaee4c58c4694dda8f7fcc26'
-  /Bootstrap.Admin/Views/Admin/Exceptions.cshtml:
-    newFile: !uuid '0133d856394c747271e9c4a12159221d1248b45c'
-    oldFile: !uuid '745a03e00a02d9fe3852b2adeb6bd2afe4feea8f'
-  /Bootstrap.Admin/Views/Admin/Groups.cshtml:
-    newFile: !uuid 'f9a30e7ffaf690cbf766689621195221071747cb'
-    oldFile: !uuid 'd588b015d41c025d46e2b56b4a877f32583b918b'
-  /Bootstrap.Admin/Views/Admin/Menus.cshtml:
-    newFile: !uuid 'a841cc4f8a81b6c8f4a1dc0f29debf9f22fb9748'
-    oldFile: !uuid '2f2b41a2e59703e9e38e47cbb7c5f1adb82a3489'
-  /Bootstrap.Admin/Views/Admin/Roles.cshtml:
-    newFile: !uuid '54c8c73ac7c25327bcea9113a3af05015588a8cc'
-    oldFile: !uuid '8d28129b10886853fdb462535144aeaca81fd8ca'
-  /Bootstrap.Admin/Views/Admin/Users.cshtml:
-    newFile: !uuid '7151e379087b2ebce38b83baa00ea3b4f694ac45'
-    oldFile: !uuid '6946464b21044e30f5ae24bc9dd1a9059b5bca04'
-  /Bootstrap.Admin/Views/Shared:
-    newFile: !uuid 'bec443c33ca8b5f78d8580779bb0d4d2a16ad7ed'
-    oldFile: !uuid '4ed2646432c0d18144e33810eab13328a0761d58'
-  /Bootstrap.Admin/Views/Shared/_Default.cshtml:
-    newFile: !uuid '8e3b79e0a89e5b310988da8f09a07afa68d60eaa'
-    oldFile: !uuid '4a80863fdb88c14f612ca12a31c0b9dc866cb1a9'
-  /Bootstrap.Admin/Views/Shared/_Layout.cshtml:
-    newFile: !uuid '4792ed6ee29d9ff120bb74c3da25b02011a6f657'
-    oldFile: !uuid '620ab5c8f8b2a96befc2899569aedf86db77b38d'
+    newFile: !uuid '545e8a33d18d3744e274b970e152b942c004f652'
+    oldFile: !uuid '3105db6eb8ce1fa6efb25cfdca450e24fd7718e3'
   /Bootstrap.Admin/wwwroot:
-    newFile: !uuid 'e74232d931db2888f01796abe6d99c050383b3d8'
-    oldFile: !uuid '0a7df04377de5268e7993da5666e6fa65df5ad62'
+    newFile: !uuid '2e1c5b6b083198d1f02ac17560c9995118cf2b9f'
+    oldFile: !uuid 'e74232d931db2888f01796abe6d99c050383b3d8'
   /Bootstrap.Admin/wwwroot/css:
-    newFile: !uuid 'fe8589259e5c8a43836164ac2b418be6e93c1cce'
-    oldFile: !uuid '97f309e72f67b20fb21f84ca5e6fc0a3c8cc9b1e'
-  /Bootstrap.Admin/wwwroot/css/admin-responsive.css:
-    newFile: !uuid '5736ab76154aec14f862543f77577d3baf051e0e'
-    oldFile: !uuid '974275798920bef77af5cc5cf5b8783f549115ba'
-  /Bootstrap.Admin/wwwroot/css/admin.css:
-    newFile: !uuid 'd7f663f904bde19049a3cbfd14fbbd9523e41351'
-    oldFile: !uuid 'c7e9da39dae000d6e9583eae3ca4fc55b3f485a1'
+    newFile: !uuid 'a10449e636e02bd73d5f515f6a9990d49a1dae02'
+    oldFile: !uuid 'fe8589259e5c8a43836164ac2b418be6e93c1cce'
+  /Bootstrap.Admin/wwwroot/css/site-responsive.css:
+    newFile: !uuid '82dbcdf8b48d8971e743edec841a37fd72fbe48b'
+    oldFile: !uuid 'e299b58690c480b60232a2705404caa3ac9cb079'
+  /Bootstrap.Admin/wwwroot/css/site.css:
+    newFile: !uuid 'aee9c23687d2e9e39654662bcf294ea808abd264'
+    oldFile: !uuid '1ad195e8cb79ee4274a025b884246558c5a3ac40'
   /Bootstrap.Admin/wwwroot/css/theme-responsive.css:
-    newFile: !uuid '4b7d666ab4bfad90f0ba14fb1b7165edbc3bbd2a'
-    oldFile: null
+    newFile: !uuid '21815eb802483250fb7578eb73f287a1ebce3350'
+    oldFile: !uuid '4b7d666ab4bfad90f0ba14fb1b7165edbc3bbd2a'
   /Bootstrap.Admin/wwwroot/css/theme.css:
-    newFile: !uuid 'd7e26bf0c12ac629f83b5fb9bfb4886be057c0f7'
-    oldFile: !uuid '5f7b50d9569c10f7ffce7ec52e0ab7b739d555f7'
-gitCommitId: !uuid 'ed7d50d792f7f3ae2546e58e88691aaa7c3ad0fa'
+    newFile: !uuid '443ed5ccddc4232f6966437c6d5efa9bb5674908'
+    oldFile: !uuid 'd7e26bf0c12ac629f83b5fb9bfb4886be057c0f7'
+gitCommitId: !uuid '9adb45a6b6429a21dac34f0259c5107d27326301'
 renames: {
   }
-revisionId: 727
+revisionId: 728
