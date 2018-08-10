@@ -3,15 +3,21 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid '28cc58944c71ee995d420449ff8573e6017284d0'
-    oldFile: !uuid '4812f5ed8d0837d53883aaa5d9040d90836bf7b2'
+    newFile: !uuid 'f6d4cb89d8dfd446dc3cb4be7fc6e87e8eb969da'
+    oldFile: !uuid '28cc58944c71ee995d420449ff8573e6017284d0'
   /Bootstrap.Admin/wwwroot:
-    newFile: !uuid '9beda7d5faff951b2cfb3acfe40f4341f8ef639e'
-    oldFile: !uuid 'ec465d5a0bc2608c3a5754c21ab750397ea0934b'
-  /Bootstrap.Admin/wwwroot/favicon.ico:
-    newFile: !uuid 'a3a799985c43bc7309d701b2cad129023377dc71'
-    oldFile: !uuid '59a2680d181e81810e2dfc0a485ce6d58f3cdeae'
-gitCommitId: !uuid '5f49357f550d074b803c9741abac8871722ef7b3'
+    newFile: !uuid 'f46dc5c3d424c4ffda0732ff736b7b9bb1de87cd'
+    oldFile: !uuid '9beda7d5faff951b2cfb3acfe40f4341f8ef639e'
+  /Bootstrap.Admin/wwwroot/css:
+    newFile: !uuid '5d18e09a6435f28526bf1e8b615c9e7162ded7a9'
+    oldFile: !uuid '71cd571c1304307d4e470665954a03528fe605b3'
+  /Bootstrap.Admin/wwwroot/css/site-responsive.css:
+    newFile: !uuid '0dc674474f260b0e98b5180c469d078f763414b3'
+    oldFile: !uuid '60aa97b56aa2579ada4918512b28bb2c0741adf1'
+  /Bootstrap.Admin/wwwroot/css/site.css:
+    newFile: !uuid '11242bb3786e11955a88c77dd632db9b30c4cba8'
+    oldFile: !uuid 'd3068c31feb43adadba918d945ab3cbaa3a59686'
+gitCommitId: !uuid 'b3769670cde1841014324e85012931e868d99137'
 renames: {
   }
-revisionId: 755
+revisionId: 756
