@@ -3,18 +3,30 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid 'f91ccd74a09793a062e456b7b640bd75956854cb'
-    oldFile: !uuid '69310233bf718f0961cc5351ee3d08af19ceeaef'
+    newFile: !uuid 'b9d685561d911091ddd9381a5daef6294d104ef8'
+    oldFile: !uuid 'f91ccd74a09793a062e456b7b640bd75956854cb'
+  /Bootstrap.Admin/Views:
+    newFile: !uuid '49c3afd7a551b14b66194d9246505dbfc174316a'
+    oldFile: !uuid 'fd58e379ce94e059c5db07917e5dd460e593f71b'
+  /Bootstrap.Admin/Views/Admin:
+    newFile: !uuid '1deb9527836a8e4e2271713029a3c08a4e35c7d8'
+    oldFile: !uuid 'f67c72e5222294abba29b2b376a8b06ee3deba3d'
+  /Bootstrap.Admin/Views/Admin/Profiles.cshtml:
+    newFile: !uuid '4efb8b69882bf237ac8a013d0d245c01ca3d891b'
+    oldFile: !uuid '4e9c18760fa2289f5c7e85ab382623ea52df8496'
+  /Bootstrap.Admin/Views/Admin/Settings.cshtml:
+    newFile: !uuid 'f01e5a6aff942877d924232a0b9ca857852ee2be'
+    oldFile: !uuid 'cd426c1daa34ec092260a948ca5717ce1c988443'
   /Bootstrap.Admin/wwwroot:
-    newFile: !uuid '704f2f9d150b8ec81ebd0a5a29dcba57da948918'
-    oldFile: !uuid 'ed848309023239f3f85c20a08b405cd74c9c6ca8'
-  /Bootstrap.Admin/wwwroot/css:
-    newFile: !uuid '490aba0ce0c1c5554fad51c1cef706b8331e6b30'
-    oldFile: !uuid 'ab8005e368d206bab71a46083197c8f731f8839c'
-  /Bootstrap.Admin/wwwroot/css/site.css:
-    newFile: !uuid 'a0994cfd6b960503cf8b08e2148f265eaee45829'
-    oldFile: !uuid '5b1b0f75deb1d44b57ad376055b54aa824e24ea2'
-gitCommitId: !uuid '702d3289e91415dcacde608e5b8a0d6850cfb9a3'
+    newFile: !uuid '7d9ee9f213e2c8e1be7b3c18fab46cb01171b051'
+    oldFile: !uuid '704f2f9d150b8ec81ebd0a5a29dcba57da948918'
+  /Bootstrap.Admin/wwwroot/js:
+    newFile: !uuid 'd7c743ed483410db6654b3ae2cc4d802a13b48c2'
+    oldFile: !uuid 'bf2b820fce7bad12b34cc9158adc619ca9b2f762'
+  /Bootstrap.Admin/wwwroot/js/Profiles.js:
+    newFile: !uuid 'dca6a5e29b7ea0ff582eb4b31e642e5b14fe39cb'
+    oldFile: !uuid '336c1a5871653bd27648e4709dbdbf9458a63c3c'
+gitCommitId: !uuid '2e4ba267f7245d562619d34cc38d027c70fc486a'
 renames: {
   }
-revisionId: 775
+revisionId: 776
