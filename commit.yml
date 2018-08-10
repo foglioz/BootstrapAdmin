@@ -3,15 +3,18 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid 'b00edd4eb4ce0abd9340456e7ec0ca0233f1ed7d'
-    oldFile: !uuid 'f6d4cb89d8dfd446dc3cb4be7fc6e87e8eb969da'
-  /Bootstrap.Admin/Controllers:
-    newFile: !uuid '2efc6cd1ef1ab319074e704d565c0f167900ef56'
-    oldFile: !uuid '242fb8004fff7e86be39167c201f305acea46f6d'
-  /Bootstrap.Admin/Controllers/AdminController.cs:
-    newFile: !uuid '9b7292ed9b1bb91fa05a3c4dfd20f0e90735ecbd'
-    oldFile: !uuid '12baf5ee64e8a4862cebe1be45b342f9c371765b'
-gitCommitId: !uuid '71c57d564af8a3146ba86f5db7490a6e2cd11c95'
+    newFile: !uuid 'f2e95c27973285cca2e6b65c5ed5df522fae3809'
+    oldFile: !uuid 'b00edd4eb4ce0abd9340456e7ec0ca0233f1ed7d'
+  /Bootstrap.Admin/wwwroot:
+    newFile: !uuid '6d5cf120169b627d359565ea137d7366a4168d22'
+    oldFile: !uuid 'f46dc5c3d424c4ffda0732ff736b7b9bb1de87cd'
+  /Bootstrap.Admin/wwwroot/css:
+    newFile: !uuid 'efdae5f316af3b830adf61bbaad7482e3467d062'
+    oldFile: !uuid '5d18e09a6435f28526bf1e8b615c9e7162ded7a9'
+  /Bootstrap.Admin/wwwroot/css/jquery.nestable.css:
+    newFile: !uuid '575af236c7bfef2b46e8107340c921704f71d8f9'
+    oldFile: !uuid 'a66d4303c72eab9eca57993dd499cd54375b2ad6'
+gitCommitId: !uuid '7b516d68ce68614178decc696bc5ecdcb5116609'
 renames: {
   }
-revisionId: 757
+revisionId: 758
