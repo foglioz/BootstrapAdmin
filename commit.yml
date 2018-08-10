@@ -3,18 +3,18 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid 'f2e95c27973285cca2e6b65c5ed5df522fae3809'
-    oldFile: !uuid 'b00edd4eb4ce0abd9340456e7ec0ca0233f1ed7d'
+    newFile: !uuid 'bd2336600be0d788d6fa18a6585592f446db9fcf'
+    oldFile: !uuid 'f2e95c27973285cca2e6b65c5ed5df522fae3809'
   /Bootstrap.Admin/wwwroot:
-    newFile: !uuid '6d5cf120169b627d359565ea137d7366a4168d22'
-    oldFile: !uuid 'f46dc5c3d424c4ffda0732ff736b7b9bb1de87cd'
+    newFile: !uuid '0327b4b3d94cf4004950994343cd8ddd0d68b8a6'
+    oldFile: !uuid '6d5cf120169b627d359565ea137d7366a4168d22'
   /Bootstrap.Admin/wwwroot/css:
-    newFile: !uuid 'efdae5f316af3b830adf61bbaad7482e3467d062'
-    oldFile: !uuid '5d18e09a6435f28526bf1e8b615c9e7162ded7a9'
-  /Bootstrap.Admin/wwwroot/css/jquery.nestable.css:
-    newFile: !uuid '575af236c7bfef2b46e8107340c921704f71d8f9'
-    oldFile: !uuid 'a66d4303c72eab9eca57993dd499cd54375b2ad6'
-gitCommitId: !uuid '7b516d68ce68614178decc696bc5ecdcb5116609'
+    newFile: !uuid '21a87561238da79e322809592449ba06f75935af'
+    oldFile: !uuid 'efdae5f316af3b830adf61bbaad7482e3467d062'
+  /Bootstrap.Admin/wwwroot/css/theme.css:
+    newFile: !uuid 'b8b781dee92e6b632f6917bd47fccf8bd4f5fed1'
+    oldFile: !uuid 'bcd905fcc51726b6e15b38c03f6aa601ef850ec9'
+gitCommitId: !uuid '1f1924cc4c1f5de77727f07b7e2415870a5f8f55'
 renames: {
   }
-revisionId: 758
+revisionId: 759
