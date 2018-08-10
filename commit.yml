@@ -3,18 +3,36 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid '564b0ee90e71550933ed743f177d384f83d1ab96'
-    oldFile: !uuid '35e2eb063841a77a2d695b70289c14b18e278029'
+    newFile: !uuid 'ef17ef186e4576643d9c24b10b740e44c436d9ed'
+    oldFile: !uuid '564b0ee90e71550933ed743f177d384f83d1ab96'
+  /Bootstrap.Admin/Controllers:
+    newFile: !uuid '7fd7163a5b8919d4cc45d1f52e631ce43224f31c'
+    oldFile: !uuid 'a865847cee23ca719c9f80b7a7fd3ee8418069c0'
+  /Bootstrap.Admin/Controllers/Api:
+    newFile: !uuid '8fdf9b66d4945da8655016a5fe9cd0c3125a5b5f'
+    oldFile: !uuid '0deb9b0a9b2119abfd23a26f85abe87457a176fd'
+  /Bootstrap.Admin/Controllers/Api/UsersController.cs:
+    newFile: !uuid '7f67c7d8b09fde6e3c076b83e4fc7796480fd24c'
+    oldFile: !uuid 'b7477cf86b05c6c8cac95bb78c274450ffd449b9'
   /Bootstrap.Admin/Views:
-    newFile: !uuid 'd27053a57cef230e2669c4905606a0f74b80ad75'
-    oldFile: !uuid '7ac38982e2fa39bad6a41d2848316c878b8fe571'
+    newFile: !uuid '8e55b40e3bf49bf229d9cb13800145b7fff2e059'
+    oldFile: !uuid 'd27053a57cef230e2669c4905606a0f74b80ad75'
   /Bootstrap.Admin/Views/Admin:
-    newFile: !uuid '59386ce1c6fee7b75618b8678a0ccd8da7f64124'
-    oldFile: !uuid '2fff62909bc3443572c0d6e2284a05eb59638b2c'
-  /Bootstrap.Admin/Views/Admin/Settings.cshtml:
-    newFile: !uuid 'cd426c1daa34ec092260a948ca5717ce1c988443'
-    oldFile: !uuid 'dcb7cff9d02a6ded533c6edcdbb93259fd377874'
-gitCommitId: !uuid '9b08145ef836c79943fdda90f1d8ce81286c90c1'
+    newFile: !uuid '278729705ce071db5907e1a6473d6c0897dc020b'
+    oldFile: !uuid '59386ce1c6fee7b75618b8678a0ccd8da7f64124'
+  /Bootstrap.Admin/Views/Admin/Profiles.cshtml:
+    newFile: !uuid '54fb45d6ef1d307ba2d02549911839b17ab00b3a'
+    oldFile: !uuid '043691c05fdff22f81a05a3b31b34b0104c37046'
+  /Bootstrap.Admin/wwwroot:
+    newFile: !uuid '671702edaa6c3c20eeae0dbb483f8923b6b61feb'
+    oldFile: !uuid '84b1240e25ae082ff4476252aa3072071ff2c589'
+  /Bootstrap.Admin/wwwroot/js:
+    newFile: !uuid 'dca764cb9c9573236ef50920ff27630b64611c11'
+    oldFile: !uuid '3886c8ba72c8b46e9d6d508b22584331b223a875'
+  /Bootstrap.Admin/wwwroot/js/Profiles.js:
+    newFile: !uuid 'bce3a05e68c7c2a2ed4cab62e7065cac13fa0d14'
+    oldFile: !uuid '54029bf9766ffe0cad99cd6b534885979adec834'
+gitCommitId: !uuid 'f206a7a439dcbea7c647f837ec9606964d7665f2'
 renames: {
   }
-revisionId: 770
+revisionId: 771
