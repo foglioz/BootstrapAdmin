@@ -3,18 +3,69 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid '21d00346eaa74697aeaaca25627caf07fcffb746'
-    oldFile: !uuid '5bf078e127f3b86b84d94175021cbc89e8c573d6'
+    newFile: !uuid 'd18ff2d92ed7d9f182fc2f24e81c25e7757060c5'
+    oldFile: !uuid '21d00346eaa74697aeaaca25627caf07fcffb746'
+  /Bootstrap.Admin/Controllers:
+    newFile: !uuid 'cfc54c791e6b6958bb015ea8c132d9468d8ba5ca'
+    oldFile: !uuid '6af269244c26527c05b42a7d71253ba9761dae1a'
+  /Bootstrap.Admin/Controllers/AccountController.cs:
+    newFile: !uuid '8de99fcdbdac82c1a99b7d7e561325a5e2efcdd0'
+    oldFile: !uuid '632145ef3f6000c58ee2ec50dd78ed4ddd3fc646'
+  /Bootstrap.Admin/Controllers/Api:
+    newFile: !uuid '6f1f6fc5f2fc5d479052a912b288c2c2fb23e461'
+    oldFile: !uuid '57637c4bf573c17887f40769109c145c5a2d031c'
+  /Bootstrap.Admin/Controllers/Api/NewController.cs:
+    newFile: !uuid '41855f05ede93497bc223d6ca52b3eead3ce6a50'
+    oldFile: !uuid 'feb3dca039c80820ff10d5a85797e84e66f26e3f'
+  /Bootstrap.Admin/Views:
+    newFile: !uuid '0d8d30979451f256ec220e02957f3942900cf1dc'
+    oldFile: !uuid '273887f46ae5ea0ff8bbf6a53f819b0a435d3e51'
+  /Bootstrap.Admin/Views/Account:
+    newFile: !uuid '05d59e6d3ca98373f35d4b2562c45b4d281f114a'
+    oldFile: !uuid '33f7b901dd69edf524e1e4756955fef0fe37ff27'
+  /Bootstrap.Admin/Views/Account/Register.cshtml:
+    newFile: null
+    oldFile: !uuid '75a7bae73185fb3614369debc0bbf74945f3332b'
+  /Bootstrap.Admin/Views/Account/SignIn.cshtml:
+    newFile: !uuid '18e24a30d9e0dbad4ad5ada30ab98a57959894e3'
+    oldFile: !uuid '8a29c3a834865b6db80421cd324dd90154f2bc64'
+  /Bootstrap.Admin/Views/Shared:
+    newFile: !uuid '86c7540469b10c6208520f2c76abb2df29bd49a7'
+    oldFile: !uuid '3f8f62bb45e574a770f9776f022c0ca0632a98a1'
+  /Bootstrap.Admin/Views/Shared/_Login.cshtml:
+    newFile: !uuid '0a145f06a34034a1c6e30989a1892c11642e5ae9'
+    oldFile: !uuid '5c9996646e11a4b5172ab34411c64b250cfe4f83'
   /Bootstrap.Admin/wwwroot:
-    newFile: !uuid '2900c6257a259d24fc124fe3a5e7afd50a718ab1'
-    oldFile: !uuid 'd034a27f6a2bc4cf0a52b08d974acb22fe708101'
+    newFile: !uuid '7133aabd3ab9dbf73c80610607a4b5d5deeaf205'
+    oldFile: !uuid '2900c6257a259d24fc124fe3a5e7afd50a718ab1'
+  /Bootstrap.Admin/wwwroot/css:
+    newFile: !uuid '0b6c2c8fa98b0cbc2368dd75f683b2e0ddd1f045'
+    oldFile: !uuid '17f41880e1e4e98c8a5b37540b1dc514210a1b33'
+  /Bootstrap.Admin/wwwroot/css/login.css:
+    newFile: !uuid '02f5001c731404450526d56414c2a8eb0e62f700'
+    oldFile: !uuid '1bb855e9c1d1a94825bf4bb4724f9a7cf8627976'
+  /Bootstrap.Admin/wwwroot/css/loginm.css:
+    newFile: !uuid '3b2a0705af21de61fad31896ee7c74892deb1e6f'
+    oldFile: !uuid '67f844489a3708e84c79193dab6aadef7ee24bfe'
+  /Bootstrap.Admin/wwwroot/css/register.css:
+    newFile: null
+    oldFile: !uuid 'e141a1a265ed413c555555f8c993f3b4db33119d'
   /Bootstrap.Admin/wwwroot/js:
-    newFile: !uuid 'df08c7a41f7f0442e96f5a531ba0eec708a466d6'
-    oldFile: !uuid '49a154c95d033f4d1eca3f3ee274a31be17cb225'
-  /Bootstrap.Admin/wwwroot/js/longbow.validate.js:
-    newFile: !uuid '6935861852f09769eee3c468d7bd53790c73e7a7'
-    oldFile: !uuid 'a0b0671a724f86adb216ca0b8387304a60839368'
-gitCommitId: !uuid 'f37e82513af4aea52f35b1e7e50c51f89097ea50'
+    newFile: !uuid '3a53ac81acb1a3ce0b5f692dade743da5dc84d1d'
+    oldFile: !uuid 'df08c7a41f7f0442e96f5a531ba0eec708a466d6'
+  /Bootstrap.Admin/wwwroot/js/Login.js:
+    newFile: !uuid '43d1a2a3f122ba258c5b5b4fdbe5599541c54b58'
+    oldFile: !uuid '8c248041fdb998be0db09c68938b3c88cd847ba7'
+  /Bootstrap.Admin/wwwroot/js/Longbow.Common.js:
+    newFile: !uuid 'ceaf417cc93431ed6e4a5eb59b34e2ab887bc21a'
+    oldFile: !uuid 'b1d6ac1a4382299ecee6e15b9490d975fe07ba24'
+  /Bootstrap.Admin/wwwroot/js/common-scripts.js:
+    newFile: !uuid '80bb3efcba636729885967515266b63a96d20e9e'
+    oldFile: !uuid 'a1d8540debb3d9909d54774d2ef50c6553bd9e94'
+  /Bootstrap.Admin/wwwroot/js/register.js:
+    newFile: null
+    oldFile: !uuid '807c20ed0963e6db9fcf5fa7a856c476a6b1e943'
+gitCommitId: !uuid 'b1234c997805132e6b8afb58cf7be875ae4bd84d'
 renames: {
   }
-revisionId: 808
+revisionId: 809
