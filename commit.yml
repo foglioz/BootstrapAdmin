@@ -3,30 +3,21 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid 'a30b81004f9d7381df2e8d441f96cf392a98eaec'
-    oldFile: !uuid 'fd2f65a57d5bd6e7d83687d3463b271f4e10cc37'
-  /Bootstrap.Admin/Views:
-    newFile: !uuid '273887f46ae5ea0ff8bbf6a53f819b0a435d3e51'
-    oldFile: !uuid '34e998cfbc21a5ad2933e317d99c544d8cd35aed'
-  /Bootstrap.Admin/Views/Account:
-    newFile: !uuid '33f7b901dd69edf524e1e4756955fef0fe37ff27'
-    oldFile: !uuid 'a825dc8872dfc2578906a45ea165a2c8c8dfe081'
-  /Bootstrap.Admin/Views/Account/Login.cshtml:
-    newFile: !uuid 'a1d6a8fd588948be7d42c1987022c2a3c4ef7e6b'
-    oldFile: !uuid '184dd0ac8ce70743ea45d9e620010bc7f18025e7'
-  /Bootstrap.Admin/Views/Account/Loginm.cshtml:
-    newFile: !uuid 'b743fa86b0901b0d6e39fdf746aa13f31c058269'
-    oldFile: !uuid 'e4f73e6874436e4a57b128230b7f6e5fe7641897'
-  /Bootstrap.Admin/Views/Account/SignIn.cshtml:
-    newFile: !uuid '8a29c3a834865b6db80421cd324dd90154f2bc64'
-    oldFile: !uuid 'ab68f6c5e48e9ee98c9ee9b19f207495202f8063'
-  /Bootstrap.Admin/Views/Shared:
-    newFile: !uuid '3f8f62bb45e574a770f9776f022c0ca0632a98a1'
-    oldFile: !uuid '2f943285bac64a26c0848f16162fcdad2be237cc'
-  /Bootstrap.Admin/Views/Shared/_Login.cshtml:
-    newFile: !uuid '5c9996646e11a4b5172ab34411c64b250cfe4f83'
-    oldFile: !uuid 'a38aa6956f82320edad9b9623a3db2bb34a38fb1'
-gitCommitId: !uuid 'f1c0fdcf8d1356fc1812871ea0dbd02550a11c04'
-renames: {
-  }
-revisionId: 805
+    newFile: !uuid '05ef84a32b16566d422ee242050b19ccb6783289'
+    oldFile: !uuid 'a30b81004f9d7381df2e8d441f96cf392a98eaec'
+  /Bootstrap.Admin/Controllers:
+    newFile: !uuid '6af269244c26527c05b42a7d71253ba9761dae1a'
+    oldFile: !uuid '7fd7163a5b8919d4cc45d1f52e631ce43224f31c'
+  /Bootstrap.Admin/Controllers/Api:
+    newFile: !uuid '57637c4bf573c17887f40769109c145c5a2d031c'
+    oldFile: !uuid '8fdf9b66d4945da8655016a5fe9cd0c3125a5b5f'
+  /Bootstrap.Admin/Controllers/Api/NewController.cs:
+    newFile: !uuid 'feb3dca039c80820ff10d5a85797e84e66f26e3f'
+    oldFile: null
+  /Bootstrap.Admin/Controllers/NewController.cs:
+    newFile: null
+    oldFile: !uuid '96d4da9174e43bc1bea2ed5c35b0935bbe53d06b'
+gitCommitId: !uuid '0fc128d3d8006e98ef07e209bb3b0d2573a9683a'
+renames:
+  /Bootstrap.Admin/Controllers/Api/NewController.cs: /Bootstrap.Admin/Controllers/NewController.cs
+revisionId: 806
