@@ -2,10 +2,117 @@
 branches: {
   }
 fileChange:
-  /.gitignore:
-    newFile: !uuid '3721c606a566bb58fb004dde131622dfb95a0753'
-    oldFile: !uuid '10c6347d7ecc7975495bf24f2dced78967e98e8f'
-gitCommitId: !uuid 'a51aeb369a4627071e1d8656e228c9863c187e76'
-renames: {
-  }
-revisionId: 814
+  /Bootstrap.Admin:
+    newFile: !uuid '07b1bc2cad97e1ae3e6e52f84fe460e1bd1aa9c0'
+    oldFile: !uuid 'd8e3ada28cbf1460d6f98180617d1bc577b56f50'
+  /Bootstrap.Admin/Views:
+    newFile: !uuid '080067e840ffb3c564aed88acfb68a233443a4eb'
+    oldFile: !uuid 'b3a1af649b277c50fa2602efb26cf198a0339b34'
+  /Bootstrap.Admin/Views/Home:
+    newFile: !uuid 'ec0ec993386d3f9475df374aa2532a4d610a2d55'
+    oldFile: !uuid 'd61b358af19171af07bc0f89f833c69432d54f49'
+  /Bootstrap.Admin/Views/Home/Index.cshtml:
+    newFile: !uuid 'c316a12bad2c5bfbc23cbf1b9f43183f284f80f3'
+    oldFile: !uuid '9721f3bcd6f1ad9bd8d0c2b52e370758c55439db'
+  /Bootstrap.Admin/Views/Shared:
+    newFile: !uuid 'd76c434f2caf94e30370e46f6fcf70dcd1113d35'
+    oldFile: !uuid 'f5ab4d69e3e04dcfc2a70a4a83c4988f2661622c'
+  /Bootstrap.Admin/Views/Shared/_Layout.cshtml:
+    newFile: !uuid '6a06d11ab8ee2fced6d75bde4828aa3ad0c53f38'
+    oldFile: !uuid '7bf7d0ecdd958673cc7524138df154eac296b3d5'
+  /Bootstrap.Admin/Views/Shared/_Login.cshtml:
+    newFile: !uuid 'ad7ad60115c1d78b12942653c435bd8d225f1dce'
+    oldFile: !uuid '6fb4d433e8bb020623cde05c65b58d2fef8eb37e'
+  /Bootstrap.Admin/wwwroot:
+    newFile: !uuid '8041fc04894a84ed6123cc89526df40abff1020e'
+    oldFile: !uuid '4b268c223ac032f1e78f789c7271683d32cd4bea'
+  /Bootstrap.Admin/wwwroot/js:
+    newFile: !uuid '7c6b7b354d4bffbe9aa9410babc5b729308e10a2'
+    oldFile: !uuid '0b77432767dda61415518034997d89cc2e3e9480'
+  /Bootstrap.Admin/wwwroot/js/Content.js:
+    newFile: null
+    oldFile: !uuid '0ac74b2e78a8f55745107b123c9faac47223ba8d'
+  /Bootstrap.Admin/wwwroot/js/Dicts.js:
+    newFile: null
+    oldFile: !uuid '49110b9aa909b2b9c572a607684cba116e304c03'
+  /Bootstrap.Admin/wwwroot/js/Exceptions.js:
+    newFile: null
+    oldFile: !uuid 'd84846b98797583ee636582ece93883f1239946f'
+  /Bootstrap.Admin/wwwroot/js/Groups.js:
+    newFile: null
+    oldFile: !uuid '87bd9a474f1c72056fc22653a2c363bd7464ee04'
+  /Bootstrap.Admin/wwwroot/js/Login.js:
+    newFile: null
+    oldFile: !uuid '43d1a2a3f122ba258c5b5b4fdbe5599541c54b58'
+  /Bootstrap.Admin/wwwroot/js/Logs.js:
+    newFile: null
+    oldFile: !uuid '26c44127821c43890f54606f8c3a3ff43d6f716f'
+  /Bootstrap.Admin/wwwroot/js/Longbow.Common.js:
+    newFile: null
+    oldFile: !uuid '0dfd96686fb776a797970753226ed88fa498b42e'
+  /Bootstrap.Admin/wwwroot/js/Menus.js:
+    newFile: null
+    oldFile: !uuid 'd9f2bd1227e2b72e0595e76c43b92a4671497d47'
+  /Bootstrap.Admin/wwwroot/js/Profiles.js:
+    newFile: null
+    oldFile: !uuid 'dca6a5e29b7ea0ff582eb4b31e642e5b14fe39cb'
+  /Bootstrap.Admin/wwwroot/js/Roles.js:
+    newFile: null
+    oldFile: !uuid '5b3131446b09006619a92f970cd37b0cc0338706'
+  /Bootstrap.Admin/wwwroot/js/Settings.js:
+    newFile: null
+    oldFile: !uuid 'ebe39fe6d8c76ea7801d97c6d04ca79fe24e6f53'
+  /Bootstrap.Admin/wwwroot/js/Users.js:
+    newFile: null
+    oldFile: !uuid '97c1507f6849efb2e73a2014ed282991cbe9053f'
+  /Bootstrap.Admin/wwwroot/js/content.js:
+    newFile: !uuid '0ac74b2e78a8f55745107b123c9faac47223ba8d'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/dicts.js:
+    newFile: !uuid '49110b9aa909b2b9c572a607684cba116e304c03'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/exceptions.js:
+    newFile: !uuid 'd84846b98797583ee636582ece93883f1239946f'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/groups.js:
+    newFile: !uuid '87bd9a474f1c72056fc22653a2c363bd7464ee04'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/login.js:
+    newFile: !uuid '43d1a2a3f122ba258c5b5b4fdbe5599541c54b58'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/logs.js:
+    newFile: !uuid '26c44127821c43890f54606f8c3a3ff43d6f716f'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/longbow.common.js:
+    newFile: !uuid '0dfd96686fb776a797970753226ed88fa498b42e'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/menus.js:
+    newFile: !uuid 'd9f2bd1227e2b72e0595e76c43b92a4671497d47'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/profiles.js:
+    newFile: !uuid 'dca6a5e29b7ea0ff582eb4b31e642e5b14fe39cb'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/roles.js:
+    newFile: !uuid '5b3131446b09006619a92f970cd37b0cc0338706'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/settings.js:
+    newFile: !uuid 'ebe39fe6d8c76ea7801d97c6d04ca79fe24e6f53'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/js/users.js:
+    newFile: !uuid '97c1507f6849efb2e73a2014ed282991cbe9053f'
+    oldFile: null
+gitCommitId: !uuid 'c2da50ceb2e24a3a7ef59b8e3673d98de7fedfd0'
+renames:
+  /Bootstrap.Admin/wwwroot/js/content.js: /Bootstrap.Admin/wwwroot/js/Content.js
+  /Bootstrap.Admin/wwwroot/js/dicts.js: /Bootstrap.Admin/wwwroot/js/Dicts.js
+  /Bootstrap.Admin/wwwroot/js/exceptions.js: /Bootstrap.Admin/wwwroot/js/Exceptions.js
+  /Bootstrap.Admin/wwwroot/js/groups.js: /Bootstrap.Admin/wwwroot/js/Groups.js
+  /Bootstrap.Admin/wwwroot/js/login.js: /Bootstrap.Admin/wwwroot/js/Login.js
+  /Bootstrap.Admin/wwwroot/js/logs.js: /Bootstrap.Admin/wwwroot/js/Logs.js
+  /Bootstrap.Admin/wwwroot/js/longbow.common.js: /Bootstrap.Admin/wwwroot/js/Longbow.Common.js
+  /Bootstrap.Admin/wwwroot/js/menus.js: /Bootstrap.Admin/wwwroot/js/Menus.js
+  /Bootstrap.Admin/wwwroot/js/profiles.js: /Bootstrap.Admin/wwwroot/js/Profiles.js
+  /Bootstrap.Admin/wwwroot/js/roles.js: /Bootstrap.Admin/wwwroot/js/Roles.js
+  /Bootstrap.Admin/wwwroot/js/settings.js: /Bootstrap.Admin/wwwroot/js/Settings.js
+  /Bootstrap.Admin/wwwroot/js/users.js: /Bootstrap.Admin/wwwroot/js/Users.js
+revisionId: 815
