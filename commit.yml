@@ -3,18 +3,18 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid '856408258e9322ffead0d7bf7fd010aac86d90c2'
-    oldFile: !uuid 'ddae7ab6101a9ec5ef794293fe203c39a02375d2'
+    newFile: !uuid '1bfcf5cc4761bc77154eb21e9bb499668d1fd2fb'
+    oldFile: !uuid '856408258e9322ffead0d7bf7fd010aac86d90c2'
   /Bootstrap.Admin/wwwroot:
-    newFile: !uuid '67447f6f9d4ebfab531f3c59fbc2b90f9ce135cd'
-    oldFile: !uuid 'e4f760b91bcea72ec33c9b5d877bb5f75775f856'
-  /Bootstrap.Admin/wwwroot/js:
-    newFile: !uuid '5b8ad0b8a0c4bd34fd6433ba2b7eafaf2384e3a3'
-    oldFile: !uuid '3285717b18659d3265bbe35f2321a930b5b2c96e'
-  /Bootstrap.Admin/wwwroot/js/longbow.validate.js:
-    newFile: !uuid '9fd9533a9160549765ecdfe08261611101a4cdf3'
-    oldFile: !uuid '6935861852f09769eee3c468d7bd53790c73e7a7'
-gitCommitId: !uuid '1b415e46a1b85279666a1ddb4bfb3792e42aa7f7'
+    newFile: !uuid '2d3564568a2d827b3badf65ae3511b4691dd2052'
+    oldFile: !uuid '67447f6f9d4ebfab531f3c59fbc2b90f9ce135cd'
+  /Bootstrap.Admin/wwwroot/css:
+    newFile: !uuid 'ff7ca91ada0683171ad01a916ff8ebee53b5583e'
+    oldFile: !uuid '8a6611a377f6cd23aedb8584504d30c050097832'
+  /Bootstrap.Admin/wwwroot/css/theme-responsive.css:
+    newFile: !uuid '242a79caa6c1aba2a630e2f7bd9626b899fe45ac'
+    oldFile: !uuid 'c56c466f93fbee003ba53d5f9f9593ade78848ea'
+gitCommitId: !uuid 'e4728c877f885b15fe0675a368813ed43523f142'
 renames: {
   }
-revisionId: 821
+revisionId: 822
