@@ -2,25 +2,25 @@
 branches: {
   }
 fileChange:
-  /Bootstrap.Admin:
-    newFile: !uuid 'c55e3895535df43f53e63241884be7dce20e7b8c'
-    oldFile: !uuid 'e361c66451066c0dfa8ef667ecb92c013b15c019'
-  /Bootstrap.Admin/wwwroot:
-    newFile: !uuid 'd894636634f0314b0e3d1e5975d896f3d0f71b28'
-    oldFile: !uuid '40075e9303edb6a605a94e5bada407f63db8160c'
-  /Bootstrap.Admin/wwwroot/js:
-    newFile: !uuid '2acfc5700ba961a418d4d83a276a1bfee5bc9d79'
-    oldFile: !uuid '596901e285ee5352984f2b5c35bd555cc6854b05'
-  /Bootstrap.Admin/wwwroot/js/longbow.common.js:
-    newFile: !uuid '47ca98ec0e88b85fda25dd868b646f7002cfb2ae'
-    oldFile: !uuid 'eacc920c4d1204389f5654a8f1335ecd5ccec527'
-  /Bootstrap.Admin/wwwroot/js/noti.js:
-    newFile: !uuid '8972e9506f46e2e741fb9f067e30f41a07a35e66'
-    oldFile: !uuid 'ca71e926f3179db7217d8d3dcfa12d103f1215d3'
-  /Bootstrap.Admin/wwwroot/js/tasks.js:
-    newFile: !uuid '1375a5e7fc32ee0fdacc2e30545ef90c9bb60520'
-    oldFile: !uuid '957f333206d1b1e7aefdc0b8f03620181ee220a3'
-gitCommitId: !uuid 'cee319a110ab5234dccad8198cea0062cff0ab8d'
+  /Bootstrap.DataAccess:
+    newFile: !uuid '7a503b315e25640b1e5ca9152b85194e4be4d69d'
+    oldFile: !uuid 'aee1349ef436f784d5c2ca03605ee7a3da99b0da'
+  /Bootstrap.DataAccess/User.cs:
+    newFile: !uuid 'e54dce61e7e6c787eb48da86cc0d8c8cefdb05a0'
+    oldFile: !uuid 'a8ca3be0c0351a3f1a21b04ff8d23f60c4e44d49'
+  /Bootstrap.DataAccess/UserHelper.cs:
+    newFile: !uuid 'bedf5cf2ba90525feb96049212c5bd2b407bba5f'
+    oldFile: !uuid 'c39c7b2d0fcdef614fb30bdbe4d1f3d613b739f9'
+  /DatabaseScripts:
+    newFile: !uuid '0383f0b2f5c4f3ac00c3735b709353f2b665d976'
+    oldFile: !uuid '824d71d253c122b9372254b290f648b407544deb'
+  /DatabaseScripts/Install.sql:
+    newFile: !uuid 'b31273053464c1bbbc44c86c5df9ebfa51f30ddb'
+    oldFile: !uuid '12aa427d99f7a0734fa9a4c335e9d60a9fc4d057'
+  /DatabaseScripts/Procedures.sql:
+    newFile: !uuid '8f340f47e0625fbff7d2c36ec4b49d8500aa6bab'
+    oldFile: !uuid '008c3f47b2730cff25f1035ff6deecdc9f81dcb7'
+gitCommitId: !uuid '192aff391dac6c3f69c3ea4be708a2e10c26817b'
 renames: {
   }
-revisionId: 835
+revisionId: 836
