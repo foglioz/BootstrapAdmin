@@ -3,30 +3,21 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid '3c41730f75868bff388f7fcb2fad279c9088dd17'
-    oldFile: !uuid '271a50a70df347af55a9df2c4aa24061a5dded3b'
-  /Bootstrap.Admin/Views:
-    newFile: !uuid '674900ac5c2e3c24203ea34d65df76def3f3163a'
-    oldFile: !uuid 'f1e89ae52e38871a411758a6ab5624713260abd8'
-  /Bootstrap.Admin/Views/Admin:
-    newFile: !uuid 'c6153ee930e5c5ae585f45af2242992fb46e18a1'
-    oldFile: !uuid '1c890c5a6679f9ff2b066b6c60ab55645556d744'
-  /Bootstrap.Admin/Views/Admin/Exceptions.cshtml:
-    newFile: !uuid 'b62beee004eb24a856e82570290d4cc7e6f2701a'
-    oldFile: !uuid '938d0555ec3bc4f0ab5ed13e7b2939b61b45307c'
-  /Bootstrap.Admin/Views/Admin/Logs.cshtml:
-    newFile: !uuid '24eb59108fdadbc586af743300508a810661f00c'
-    oldFile: !uuid '0dea3c64e8667c1b086f5720ea0f6c51111c64cc'
-  /Bootstrap.Admin/wwwroot:
-    newFile: !uuid '5a0c808e9f9416b209434aae17b059f9aee3478c'
-    oldFile: !uuid '9a8e1a21bb2a798019da5cf64128df89f861f315'
-  /Bootstrap.Admin/wwwroot/js:
-    newFile: !uuid '1111d8c36d84e2af1c6b97a935a69bcaf3f03881'
-    oldFile: !uuid '0c95699840d6a7804c873af795da6c766fb016ae'
-  /Bootstrap.Admin/wwwroot/js/longbow.common.js:
-    newFile: !uuid '420942342118103696e14eff2e071a23b8375c48'
-    oldFile: !uuid '47ca98ec0e88b85fda25dd868b646f7002cfb2ae'
-gitCommitId: !uuid '3ca7196c82175bc8943f05d65160ac38b4cdc685'
+    newFile: !uuid 'b76159e81b702838cd91e9ecb6fb889838910eeb'
+    oldFile: !uuid '3c41730f75868bff388f7fcb2fad279c9088dd17'
+  /Bootstrap.Admin/appsettings.Development.json:
+    newFile: !uuid '16ea101a9625eb6f7afdd15e1f1d41f22b2a3577'
+    oldFile: !uuid '3a921abf384365097f944a1ab7fc9ebc9d891862'
+  /Bootstrap.Admin/appsettings.json:
+    newFile: !uuid '6fd31a075d4f716952a7911eced817a17af66e58'
+    oldFile: !uuid '212d7d849f2fc9227565ffe0f1b17f20a04ef140'
+  /Bootstrap.DataAccess:
+    newFile: !uuid '74ee7517e31a311a3702e7c50d89da08c6c495c4'
+    oldFile: !uuid 'b10debbb1d8da9e50820fdd16494bea98790800e'
+  /Bootstrap.DataAccess/ExceptionHelper.cs:
+    newFile: !uuid '595019b481573d9e7324767e7cbb977e85d13072'
+    oldFile: !uuid '2af313a10251aa8f85b9bf61bb602714f44a1531'
+gitCommitId: !uuid 'e556556e7cea3746aad3bf61f680f8b5ba2f8f0e'
 renames: {
   }
-revisionId: 842
+revisionId: 843
