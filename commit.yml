@@ -2,31 +2,22 @@
 branches: {
   }
 fileChange:
-  /Bootstrap.DataAccess:
-    newFile: !uuid 'c5d1e8b446e8544c14c2e72d24729f08956bfb41'
-    oldFile: !uuid '74ee7517e31a311a3702e7c50d89da08c6c495c4'
-  /Bootstrap.DataAccess/DictHelper.cs:
-    newFile: !uuid '7a55c2c8cbfe3b9ff92f5b80208b965db77a72ac'
-    oldFile: !uuid '2a8ac49da64f783dddbeaf2d5cdbaf79b4b4838b'
-  /Bootstrap.DataAccess/GroupHelper.cs:
-    newFile: !uuid '9cba9dae65b9756ce9f0e9f341af2d3085c6de33'
-    oldFile: !uuid '12fe449bfe56393698a5625d19628b6bccc1adc7'
-  /Bootstrap.DataAccess/LogHelper.cs:
-    newFile: !uuid 'c1c0261ccd1df9ab4ca00f1765da292c04ea5974'
-    oldFile: !uuid 'c4c572ecd13f763003660eb619365992db48fd7b'
-  /Bootstrap.DataAccess/MenuHelper.cs:
-    newFile: !uuid '84b9b63a76a69b3abbd4a03b77047d6ce4a9a9f9'
-    oldFile: !uuid '48b83043486567827ee347dfaa9868c3f57ae9ed'
-  /Bootstrap.DataAccess/MessageHelper.cs:
-    newFile: !uuid 'fdfcd483e089b5c2d7537b26f1fdd159435a42cc'
-    oldFile: !uuid '04cd0f850877a3b18b36539fe45e80aefda1658b'
-  /Bootstrap.DataAccess/RoleHelper.cs:
-    newFile: !uuid '9aaf431bcbaf6fc4a684a094690049988fd2bfa2'
-    oldFile: !uuid 'ebd5aed712a99805e63469ba828c05994e50aabb'
-  /Bootstrap.DataAccess/TaskHelper.cs:
-    newFile: !uuid 'b840451ffe3243c82f001de20a090dacb61ad21b'
-    oldFile: !uuid '5a00cb7b5c91626c90e2a7baebccdffb83e341b3'
-gitCommitId: !uuid '52427c77b2aea4ebdbc40f3478f15f1eea6dcf53'
+  /Bootstrap.Admin:
+    newFile: !uuid '70b3e13bbc0399f7517cef6444686fbf7154c710'
+    oldFile: !uuid 'b76159e81b702838cd91e9ecb6fb889838910eeb'
+  /Bootstrap.Admin/Bootstrap.Admin.csproj:
+    newFile: !uuid '83f25a2047289905ef7acc4d0fea4ddaa6e7cd50'
+    oldFile: !uuid 'b0122e855fa7cda4eace913f95a3e9fa69db23ed'
+  /Bootstrap.Admin/Controllers:
+    newFile: !uuid '227d0ec8371419bde9aa70683a5ac4481dc0bbaf'
+    oldFile: !uuid 'b8dbc214b258988a740bfcc4a4d197c99bc1344f'
+  /Bootstrap.Admin/Controllers/Api:
+    newFile: !uuid 'f6202b96f4ad5035ddce54d1bd79f412687f60ce'
+    oldFile: !uuid 'abf5e3ca0d78a4aa506cacff083311cda337713c'
+  /Bootstrap.Admin/Controllers/Api/ProfilesController.cs:
+    newFile: !uuid '0ba409fc87bfa5fa39d09b33e97e88f14744c986'
+    oldFile: !uuid 'de8cb42719ccb951638a2472a183d44da7d45353'
+gitCommitId: !uuid '2a808a8de483ac21db78b6bbc79a3c75d2ebcc9f'
 renames: {
   }
-revisionId: 844
+revisionId: 845
