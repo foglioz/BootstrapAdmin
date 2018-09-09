@@ -3,21 +3,33 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid '7e467334971d1218b68d9a2a2846a2a12b8098b1'
-    oldFile: !uuid '74c37a87d59dfa10b73b40e1eb55153c677797bf'
-  /Bootstrap.Admin/appsettings.Development.json:
-    newFile: !uuid '2c6ee5f1790fdf612a0543af1eabb0d778cda672'
-    oldFile: !uuid '49f2c286f3fb15f00efa308551d53f796b93a70c'
-  /Bootstrap.Admin/appsettings.json:
-    newFile: !uuid '6ba2246559d792e3c81e62db3e319d4ae1ee28c3'
-    oldFile: !uuid '6fd31a075d4f716952a7911eced817a17af66e58'
+    newFile: !uuid '3f5ad66f779bd1914c0562bbf3931d6026a82aeb'
+    oldFile: !uuid '7e467334971d1218b68d9a2a2846a2a12b8098b1'
+  /Bootstrap.Admin/Controllers:
+    newFile: !uuid 'd6530f1765c0d9150879f9e69fbdd678df862b69'
+    oldFile: !uuid '5590746f03c40403184b4dd5eb329be3ce779a5a'
+  /Bootstrap.Admin/Controllers/Api:
+    newFile: !uuid '8cbe542b193d97044fa6798c2e8de3765803f8f0'
+    oldFile: !uuid '71a8e59f2faba8c218a4b0e95596f8339f07c3cc'
+  /Bootstrap.Admin/Controllers/Api/CategoryController.cs:
+    newFile: !uuid '4bf042414008dce17918a427b5ac1906e4146d89'
+    oldFile: !uuid 'aaaafaa95d27c730caa01f0d5326f50e95960c40'
+  /Bootstrap.Admin/wwwroot:
+    newFile: !uuid '60ed169491f1ce10556b15f4c658e72a5499ecae'
+    oldFile: !uuid '110a9349fab92e948f29fd201dbb734c0bbbcfc4'
+  /Bootstrap.Admin/wwwroot/js:
+    newFile: !uuid '9caaccd30da0d4edec46beb744ac4bdb025049cb'
+    oldFile: !uuid '1370f479ce631069f09807b2d66f33f99225fae5'
+  /Bootstrap.Admin/wwwroot/js/dicts.js:
+    newFile: !uuid 'b6f594a8c8e413bb6378c8c0a57bfe2e578c8ae8'
+    oldFile: !uuid '315c26ea438cad2423132f12b4253f67005ad4f0'
   /Bootstrap.DataAccess:
-    newFile: !uuid 'df4551059e90e429d9613f9d148519a63be3b3ee'
-    oldFile: !uuid 'fca189625c8bb874d3228faf03f7405634046149'
-  /Bootstrap.DataAccess/LogHelper.cs:
-    newFile: !uuid '9afd1007ce5c378c6a4845889be28771bac46bd6'
-    oldFile: !uuid 'effbd5347578c801f9cc43ac2e953e90f43ad5bd'
-gitCommitId: !uuid '39fea964b509fbc8f12c06fc0f2da892b73c4a95'
+    newFile: !uuid '55221cdf7e8adea2a92f517d73fd1bc1e24a54c7'
+    oldFile: !uuid 'df4551059e90e429d9613f9d148519a63be3b3ee'
+  /Bootstrap.DataAccess/DictHelper.cs:
+    newFile: !uuid '89e2764a1c68bd1789176759bb28c20f2e2c6774'
+    oldFile: !uuid '7a55c2c8cbfe3b9ff92f5b80208b965db77a72ac'
+gitCommitId: !uuid 'c51c659685b571bc87e628b20eb86e651479b3bc'
 renames: {
   }
-revisionId: 856
+revisionId: 857
