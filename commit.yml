@@ -3,30 +3,12 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid '859288fe5f0cc0f90ba855fc6213e9ae428310e7'
-    oldFile: !uuid 'd617065e01e3172b94639a6bd9d3b566acfb9733'
-  /Bootstrap.Admin/Controllers:
-    newFile: !uuid '9d8700da4d8102605ab91a5fee24c08064e10774'
-    oldFile: !uuid 'd6530f1765c0d9150879f9e69fbdd678df862b69'
-  /Bootstrap.Admin/Controllers/Api:
-    newFile: !uuid '6932f8b2a068015daf10d3d61a2190465e8302f8'
-    oldFile: !uuid '8cbe542b193d97044fa6798c2e8de3765803f8f0'
-  /Bootstrap.Admin/Controllers/Api/UsersController.cs:
-    newFile: !uuid 'b61bd518919c3eb93604a50faef41c58e1b9ab27'
-    oldFile: !uuid '5741e836f108f49e6c2e31041a2213654b63ba1f'
-  /Bootstrap.Admin/appsettings.json:
-    newFile: !uuid '77aa426790d77b396f39ae57061f3feb2ac6a2b5'
-    oldFile: !uuid '6ba2246559d792e3c81e62db3e319d4ae1ee28c3'
-  /Bootstrap.DataAccess:
-    newFile: !uuid '878b9898b4927167cb887758570ba4ad44847cc8'
-    oldFile: !uuid '1a6f113ee9c0e621bb718a8b32f6f6d39d57ec20'
-  /Bootstrap.DataAccess/CacheCleanUtility.cs:
-    newFile: !uuid 'ab39a2ec287815086ea1763144300fa5b7a4177a'
-    oldFile: !uuid '14ae66ce751090e62717dd9f25d31bdb6374271d'
-  /Bootstrap.DataAccess/UserHelper.cs:
-    newFile: !uuid 'dd3dce30066f3bf8aa2075cc94d0fbd1b10a3310'
-    oldFile: !uuid 'ad92e982dd37aea025af078ce090c9d39df02ce2'
-gitCommitId: !uuid '25d7e5f86d4ed17be9ea3af664ec735c77f350ad'
+    newFile: !uuid 'af02642838d775b8e8eff1c149b6f8422e247424'
+    oldFile: !uuid '859288fe5f0cc0f90ba855fc6213e9ae428310e7'
+  /Bootstrap.Admin/Bootstrap.Admin.csproj:
+    newFile: !uuid 'f881daf6ac060b04f500d29be1eb24505f59d9e0'
+    oldFile: !uuid '741a416ca5204def4f3cc476ed546b3a2288ce2a'
+gitCommitId: !uuid 'b5cc93338a541f4760894bb9118443b78f22bd7c'
 renames: {
   }
-revisionId: 861
+revisionId: 862
