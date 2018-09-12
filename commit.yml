@@ -3,30 +3,21 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid '9b9f3cdd89c88c91436d3dca8570dbf97f8187d9'
-    oldFile: !uuid 'efd839deea535f2712e01f367ac6bfb5913af553'
+    newFile: !uuid '8372a7788434297220c2ce2e65b0bf284f96e061'
+    oldFile: !uuid '9b9f3cdd89c88c91436d3dca8570dbf97f8187d9'
   /Bootstrap.Admin/Views:
-    newFile: !uuid 'b948f31efc17937b4ad838af863f735f7414164f'
-    oldFile: !uuid '674900ac5c2e3c24203ea34d65df76def3f3163a'
-  /Bootstrap.Admin/Views/Admin:
-    newFile: !uuid 'c17dd7dda9aacb8929f98d2fb8742f086922ae17'
-    oldFile: !uuid 'c6153ee930e5c5ae585f45af2242992fb46e18a1'
-  /Bootstrap.Admin/Views/Admin/Dicts.cshtml:
-    newFile: !uuid 'c9211c81e89e55b03fa4f9b5708348ad0393e38c'
-    oldFile: !uuid '56dd15538c5756eb4ba4ef59201982330355b5d2'
-  /Bootstrap.Admin/Views/Admin/Groups.cshtml:
-    newFile: !uuid 'a7f908f4df1ecc5086d9276eb00dc4e7c22b9030'
-    oldFile: !uuid '42f7d8dcfc8598fb287887158991cf803fc2e13b'
-  /Bootstrap.Admin/Views/Admin/Menus.cshtml:
-    newFile: !uuid 'cfc120f5f82c72cf5d98fb37bca51ef9facd7ca6'
-    oldFile: !uuid 'fc3a33e7b2523cca7fa1a097c8c11e63786e4e1d'
-  /Bootstrap.Admin/Views/Admin/Roles.cshtml:
-    newFile: !uuid '0d59afa9ca5eaa14cb08bf85327c8e6ec3cc35e5'
-    oldFile: !uuid '0167601856da6904fcbe232225527438b4ca4faa'
-  /Bootstrap.Admin/Views/Admin/Users.cshtml:
-    newFile: !uuid 'a34fe81b7f52aed40999e840e4be13256bace5e2'
-    oldFile: !uuid 'b4cfbe4e1fd45da5eb7465e813aa8598d963cd47'
-gitCommitId: !uuid '9567291e2866a788f5076fc541009893a8ef40f0'
+    newFile: !uuid '5a09d34d09de0740b09deaf6f48672e2cebdffe1'
+    oldFile: !uuid 'b948f31efc17937b4ad838af863f735f7414164f'
+  /Bootstrap.Admin/Views/Account:
+    newFile: !uuid 'e6cc314377efe0d59e21be3e83f5eccc3fa3d2c4'
+    oldFile: !uuid '25fa2f23402a3e822624f94ee65622c6761264be'
+  /Bootstrap.Admin/Views/Account/Login.cshtml:
+    newFile: !uuid '229211c08cd9b92d0ea1b46e8de8f174b4944eb1'
+    oldFile: !uuid '3f37a2dca77c33c09f24e8a394b92d72fcd1bfd4'
+  /Bootstrap.Admin/Views/Account/SignIn.cshtml:
+    newFile: null
+    oldFile: !uuid '18e24a30d9e0dbad4ad5ada30ab98a57959894e3'
+gitCommitId: !uuid '0dd5ee9db373a7880045a6260bffdd29424826a0'
 renames: {
   }
-revisionId: 868
+revisionId: 869
