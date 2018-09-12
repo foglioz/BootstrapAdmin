@@ -3,21 +3,27 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid '8372a7788434297220c2ce2e65b0bf284f96e061'
-    oldFile: !uuid '9b9f3cdd89c88c91436d3dca8570dbf97f8187d9'
+    newFile: !uuid 'd5713241e9c21d1d222fd4b296f786dcfafef395'
+    oldFile: !uuid '8372a7788434297220c2ce2e65b0bf284f96e061'
   /Bootstrap.Admin/Views:
-    newFile: !uuid '5a09d34d09de0740b09deaf6f48672e2cebdffe1'
-    oldFile: !uuid 'b948f31efc17937b4ad838af863f735f7414164f'
-  /Bootstrap.Admin/Views/Account:
-    newFile: !uuid 'e6cc314377efe0d59e21be3e83f5eccc3fa3d2c4'
-    oldFile: !uuid '25fa2f23402a3e822624f94ee65622c6761264be'
-  /Bootstrap.Admin/Views/Account/Login.cshtml:
-    newFile: !uuid '229211c08cd9b92d0ea1b46e8de8f174b4944eb1'
-    oldFile: !uuid '3f37a2dca77c33c09f24e8a394b92d72fcd1bfd4'
-  /Bootstrap.Admin/Views/Account/SignIn.cshtml:
-    newFile: null
-    oldFile: !uuid '18e24a30d9e0dbad4ad5ada30ab98a57959894e3'
-gitCommitId: !uuid '0dd5ee9db373a7880045a6260bffdd29424826a0'
+    newFile: !uuid '619a361f1354919c28e6c3cd37dd3017f81e8200'
+    oldFile: !uuid '5a09d34d09de0740b09deaf6f48672e2cebdffe1'
+  /Bootstrap.Admin/Views/Admin:
+    newFile: !uuid 'b8244dc26fcd5d384dcb53f1100e4c978fe8f7cd'
+    oldFile: !uuid 'c17dd7dda9aacb8929f98d2fb8742f086922ae17'
+  /Bootstrap.Admin/Views/Admin/FAIcon.cshtml:
+    newFile: !uuid '45defd3b83274d782c5e7889cce744afcef25f8b'
+    oldFile: !uuid '962399a40f9409dfe567de49c6daa775055a435d'
+  /Bootstrap.Admin/wwwroot:
+    newFile: !uuid '608c86a9c204745d1e3b1f043439309eb1c6429a'
+    oldFile: !uuid 'ec2ea5e26cc454a9f176e8852deae1a01c1ec803'
+  /Bootstrap.Admin/wwwroot/js:
+    newFile: !uuid '73394f3d98b628b6e407ce276389f1ef372508fd'
+    oldFile: !uuid 'b20b9950051aa72be0d2cecf3dec2e73e08dcdf7'
+  /Bootstrap.Admin/wwwroot/js/icon.js:
+    newFile: !uuid '568d5a176f9e6fe7537fa27a46601073ce260f8d'
+    oldFile: !uuid '8d1c80a9a34c21a22bf09ec1a0685e9d2f9da495'
+gitCommitId: !uuid 'f83717e72415ec2ddb5c3468fbac83e35adba6c3'
 renames: {
   }
-revisionId: 869
+revisionId: 870
