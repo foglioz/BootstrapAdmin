@@ -2,16 +2,13 @@
 branches: {
   }
 fileChange:
-  /Bootstrap.Admin:
-    newFile: !uuid '18a823f53baf789c3ce955e69130c89162e0ceaf'
-    oldFile: !uuid 'ceefa2d0fa9bedffb22e81fc67ea11e23241b079'
-  /Bootstrap.Admin/Controllers:
-    newFile: !uuid '02470f99b8f958692d209fbf63641fc97bef87c3'
-    oldFile: !uuid 'b38631033cb808f487dfd0e700e3e05c59ddaf92'
-  /Bootstrap.Admin/Controllers/AccountController.cs:
-    newFile: !uuid 'be80bf7f31087904fd29918dcb83ea7d5dda7d0f'
-    oldFile: !uuid '32731e26d4ff56f3f9cf3ef1291b90e3a3f2cd83'
-gitCommitId: !uuid 'eb45837bdad813cdb0e563d23e4c3f4a8f94483f'
+  /DatabaseScripts:
+    newFile: !uuid '700b55bcfc977907a7fa3e713877bb07c4bbbc68'
+    oldFile: !uuid '95edf8525d9c707e2239557388fa1f368900cffd'
+  /DatabaseScripts/Procedures.sql:
+    newFile: !uuid 'c01d9df29163c29c371e64574caea2b52d8b051e'
+    oldFile: !uuid '8f340f47e0625fbff7d2c36ec4b49d8500aa6bab'
+gitCommitId: !uuid '7bc98fb3368d1bbf7a6f575cc00e7a54e72d9a44'
 renames: {
   }
-revisionId: 873
+revisionId: 874
