@@ -3,231 +3,39 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid 'a83b6d61bcf6e34b919b57b55431d6d3bc1e0af1'
-    oldFile: !uuid '6dee3ddb00852d4c44bd46b4e4a713f050504bcb'
+    newFile: !uuid 'f29f369a14ad92f52eab6c47f84848b0956f6956'
+    oldFile: !uuid 'a83b6d61bcf6e34b919b57b55431d6d3bc1e0af1'
+  /Bootstrap.Admin/Controllers:
+    newFile: !uuid 'b93e095967798870b6d1f0b60bc5b3deb53c3919'
+    oldFile: !uuid '6c55d6aa4b4870f6409f544ec764e975ed6ba774'
+  /Bootstrap.Admin/Controllers/HomeController.cs:
+    newFile: !uuid '926c9d907554fc75b3cca5e1ec99352d763e749c'
+    oldFile: !uuid '1962ec779f2ae5142d89cd5c4416c645be3e3abd'
   /Bootstrap.Admin/Models:
-    newFile: !uuid '31ff710b257fd98512b57f90595e9979e5080088'
-    oldFile: !uuid 'fbe2203c344e99b7004d9f7a6f6f872200e68d4a'
-  /Bootstrap.Admin/Models/LoginModel.cs:
-    newFile: null
-    oldFile: !uuid '5f5c85fdeac5c160345424bbd8faaff7399f77a6'
-  /Bootstrap.Client:
-    newFile: !uuid '361c00c203ba0640d66a9df797d2abcbddb33eae'
-    oldFile: !uuid '763fe4cd37b77ff6f8916a80112ffd04278624cf'
-  /Bootstrap.Client/Models:
-    newFile: !uuid '717889af804cd22f24fe8a7440c3e5a15aecc7a0'
-    oldFile: null
-  /Bootstrap.Client/Models/ErrorViewModel.cs:
-    newFile: !uuid '92f39f5e1ede760f03b334f99f46145d3f1d2a21'
-    oldFile: null
-  /Bootstrap.Client/Program.cs:
-    newFile: !uuid '8049dde41bb65ab64e4c01a4e57e5991e656650f'
-    oldFile: null
-  /Bootstrap.Client/Properties:
-    newFile: !uuid 'bc219ab122ded125b7e56ce85dc32f25ad8ac770'
-    oldFile: !uuid 'ad2b344e29f3a125db080b7019be86f56fa13034'
-  /Bootstrap.Client/Properties/launchSettings.json:
-    newFile: !uuid 'f40b5a9bd303630c185c5be6c79aa0c222f7347e'
-    oldFile: null
-  /Bootstrap.Client/Startup.cs:
-    newFile: !uuid '1ee08ad83566d76b35670e887028a385d3978bf1'
-    oldFile: null
-  /Bootstrap.Client/Views:
-    newFile: !uuid '26063adb795be08f0a52faf17bbdc6b3a1e989bf'
-    oldFile: !uuid 'b57d8a4f25bdd288f1fdceafcba0ae302f65950b'
-  /Bootstrap.Client/Views/Shared:
-    newFile: !uuid '748bab7a9a5fd3221d7c5a248ecc0a7f7857134d'
-    oldFile: !uuid '1c2b10baee96b98ad9329b50b7e010ee0c384115'
-  /Bootstrap.Client/Views/Shared/Error.cshtml:
-    newFile: !uuid 'ec2ea6bd03855296fdc8337d3e37b026588ceb2d'
-    oldFile: null
-  /Bootstrap.Client/Views/Shared/_CookieConsentPartial.cshtml:
-    newFile: !uuid 'bbfbb09acb6c7200260862ed2f0671cdd08ade3d'
-    oldFile: null
-  /Bootstrap.Client/Views/Shared/_ValidationScriptsPartial.cshtml:
-    newFile: !uuid '2a9241f5967e59df245c68e78cc49c04a36b44e1'
-    oldFile: null
-  /Bootstrap.Client/Views/_ViewImports.cshtml:
-    newFile: !uuid 'eae714bc04dc57886484e085495185a68a921e8e'
-    oldFile: null
-  /Bootstrap.Client/Views/_ViewStart.cshtml:
-    newFile: !uuid 'a5f10045db97461e9565c3273fdb9252687aa4f1'
-    oldFile: null
-  /Bootstrap.Client/appsettings.Development.json:
-    newFile: !uuid 'e203e9407e74a6b9662aab8fde5d73ae64665f18'
-    oldFile: null
-  /Bootstrap.Client/appsettings.json:
-    newFile: !uuid 'def9159a7d9403c04a926f64e71ef3ee7c9e4c57'
-    oldFile: null
-  /Bootstrap.Client/wwwroot:
-    newFile: !uuid 'bb821626446c914d383fbf8a10ab35d1bbd43aca'
-    oldFile: null
-  /Bootstrap.Client/wwwroot/css:
-    newFile: !uuid '5fa44e620f16863ce06b2a7b512e7d9934b90097'
-    oldFile: null
-  /Bootstrap.Client/wwwroot/css/site.css:
-    newFile: !uuid 'e89c7811cde56ff246c0f0c2f037df854c72fb87'
-    oldFile: null
-  /Bootstrap.Client/wwwroot/css/site.min.css:
-    newFile: !uuid '5e93e30ae3fa2cdf90b85e1517df9e7fcdcd47cc'
-    oldFile: null
-  /Bootstrap.Client/wwwroot/favicon.ico:
-    newFile: !uuid 'a3a799985c43bc7309d701b2cad129023377dc71'
-    oldFile: null
-  /Bootstrap.Client/wwwroot/images:
-    newFile: !uuid '47d7470c7fa5ae6057c90b08de7b315104fd5eea'
-    oldFile: null
-  /Bootstrap.Client/wwwroot/images/banner1.svg:
-    newFile: !uuid '1ab32b60b8992306ee758e39451d4db2b8bdfda3'
-    oldFile: null
-  /Bootstrap.Client/wwwroot/images/banner2.svg:
-    newFile: !uuid '9679c604d00dfe4cf14c7c35da32ec5d55bebce2'
-    oldFile: null
-  /Bootstrap.Client/wwwroot/images/banner3.svg:
-    newFile: !uuid '38b3d7cd1f2aacefad23632f0839eb7d14408556'
-    oldFile: null
-  /Bootstrap.Client/wwwroot/js:
-    newFile: !uuid '9f1f68712aa73cdb5f7b29fc314212c4fde1a4fa'
-    oldFile: null
-  /Bootstrap.Client/wwwroot/js/site.js:
-    newFile: !uuid 'ac49c18641810b586571be0cad32a36f6e7141b9'
-    oldFile: null
-  /Bootstrap.Client/wwwroot/js/site.min.js:
-    newFile: !uuid 'e69de29bb2d1d6434b8b29ae775ad8c2e48c5391'
-    oldFile: null
-  /Bootstrap.Client/wwwroot/lib:
-    newFile: !uuid '5ef9f1c4b38ef7bd6c174fedd8cee9f8ee50c4b6'
-    oldFile: null
-  /Bootstrap.Client/wwwroot/lib/bootstrap:
-    newFile: !uuid '670bd6cf6278a84f5f9514c7e811b8ee0f80075e'
-    oldFile: null
-  /Bootstrap.Client/wwwroot/lib/bootstrap/.bower.json:
-    newFile: !uuid '1e99b629942ce6d5b648f3f336b62fee67b62911'
-    oldFile: null
-  /Bootstrap.Client/wwwroot/lib/bootstrap/LICENSE:
-    newFile: !uuid '7a300022c3efb0f791687a0d58460d80182303e2'
-    oldFile: null
-  /Bootstrap.Client/wwwroot/lib/bootstrap/dist:
-    newFile: !uuid 'ccdf43a31989d487d2258e49e68ba1d6a841df7e'
-    oldFile: null
-  /Bootstrap.Client/wwwroot/lib/bootstrap/dist/css:
-    newFile: !uuid 'e975cd899efa1c2dc4386034c4601754dfc2a5a2'
-    oldFile: null
-  /Bootstrap.Client/wwwroot/lib/bootstrap/dist/css/bootstrap-theme.css:
-    newFile: !uuid '31d8882661324aedb8693f8bb7322c4af8374ae0'
-    oldFile: null
-  /Bootstrap.Client/wwwroot/lib/bootstrap/dist/css/bootstrap-theme.css.map:
-    newFile: !uuid 'd876f60fb4fd2a1c421a4813ef080ac97b670465'
-    oldFile: null
-  /Bootstrap.Client/wwwroot/lib/bootstrap/dist/css/bootstrap-theme.min.css:
-    newFile: !uuid '5e39401957d87d5d810f3d05ab05aca5febd7b5d'
-    oldFile: null
-  /Bootstrap.Client/wwwroot/lib/bootstrap/dist/css/bootstrap-theme.min.css.map:
-    newFile: !uuid '94813e9006074c2ce411b02c4014be94b5bb6039'
-    oldFile: null
-  /Bootstrap.Client/wwwroot/lib/bootstrap/dist/css/bootstrap.css:
-    newFile: !uuid '6167622cecfb5c0f04156363565e3d4109fc55c5'
-    oldFile: null
-  /Bootstrap.Client/wwwroot/lib/bootstrap/dist/css/bootstrap.css.map:
-    newFile: !uuid 'f010c82d113c25336f5ae7df32ce5de0caaddbd2'
-    oldFile: null
-  /Bootstrap.Client/wwwroot/lib/bootstrap/dist/css/bootstrap.min.css:
-    newFile: !uuid 'ed3905e0e0c91d4ed7d8aa14412dffeb038745ff'
-    oldFile: null
-  /Bootstrap.Client/wwwroot/lib/bootstrap/dist/css/bootstrap.min.css.map:
-    newFile: !uuid '6c7fa40b98db056a6d36faf96c77ef85d4a68bba'
-    oldFile: null
-  /Bootstrap.Client/wwwroot/lib/bootstrap/dist/fonts:
-    newFile: !uuid '14032aabd85b43a058cfc7025dd4fa9dd325ea97'
-    oldFile: null
-  /Bootstrap.Client/wwwroot/lib/bootstrap/dist/fonts/glyphicons-halflings-regular.eot:
-    newFile: !uuid 'b93a4953fff68df523aa7656497ee339d6026d64'
-    oldFile: null
-  /Bootstrap.Client/wwwroot/lib/bootstrap/dist/fonts/glyphicons-halflings-regular.svg:
-    newFile: !uuid '94fb5490a2ed10b2c69a4a567a4fd2e4f706d841'
-    oldFile: null
-  /Bootstrap.Client/wwwroot/lib/bootstrap/dist/fonts/glyphicons-halflings-regular.ttf:
-    newFile: !uuid '1413fc609ab6f21774de0cb7e01360095584f65b'
-    oldFile: null
-  /Bootstrap.Client/wwwroot/lib/bootstrap/dist/fonts/glyphicons-halflings-regular.woff:
-    newFile: !uuid '9e612858f802245ddcbf59788a0db942224bab35'
-    oldFile: null
-  /Bootstrap.Client/wwwroot/lib/bootstrap/dist/fonts/glyphicons-halflings-regular.woff2:
-    newFile: !uuid '64539b54c3751a6d9adb44c8e3a45ba5a73b77f0'
-    oldFile: null
-  /Bootstrap.Client/wwwroot/lib/bootstrap/dist/js:
-    newFile: !uuid '3958764b53da0cefd69618a3986ce77a682b032c'
-    oldFile: null
-  /Bootstrap.Client/wwwroot/lib/bootstrap/dist/js/bootstrap.js:
-    newFile: !uuid '8a2e99a535d47e5798b167d1074ae2c77cab21e7'
-    oldFile: null
-  /Bootstrap.Client/wwwroot/lib/bootstrap/dist/js/bootstrap.min.js:
-    newFile: !uuid '9bcd2fccaed9442f1460191d6670ca5e8e08520c'
-    oldFile: null
-  /Bootstrap.Client/wwwroot/lib/bootstrap/dist/js/npm.js:
-    newFile: !uuid 'bf6aa80602d9303b61e8d5e63c10568e55b6a4d8'
-    oldFile: null
-  /Bootstrap.Client/wwwroot/lib/jquery:
-    newFile: !uuid 'bf876e52c52c04ac3ba005ac5ddba9cd53ab9ea4'
-    oldFile: null
-  /Bootstrap.Client/wwwroot/lib/jquery-validation:
-    newFile: !uuid '5cd8d07a248cda843aafe1f2090594155fd3b626'
-    oldFile: null
-  /Bootstrap.Client/wwwroot/lib/jquery-validation-unobtrusive:
-    newFile: !uuid 'fdffd35c3177c1a7600f420798a162d3518d3a2c'
-    oldFile: null
-  /Bootstrap.Client/wwwroot/lib/jquery-validation-unobtrusive/.bower.json:
-    newFile: !uuid '4f4ad9756fc0aa1becfaf78530fcd04e859b4b05'
-    oldFile: null
-  /Bootstrap.Client/wwwroot/lib/jquery-validation-unobtrusive/LICENSE.txt:
-    newFile: !uuid '0bdc1962b61072fec286c90d320c47882092a5ae'
-    oldFile: null
-  /Bootstrap.Client/wwwroot/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js:
-    newFile: !uuid '6af3efad07803f24e47c9255afd95ac702eebe37'
-    oldFile: null
-  /Bootstrap.Client/wwwroot/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js:
-    newFile: !uuid '5f6e039b62e1c1c9f6583a11608bdc8ec8bf9d6c'
-    oldFile: null
-  /Bootstrap.Client/wwwroot/lib/jquery-validation/.bower.json:
-    newFile: !uuid '79824166a025acd5a910e2539e6a8c2c36a29938'
-    oldFile: null
-  /Bootstrap.Client/wwwroot/lib/jquery-validation/LICENSE.md:
-    newFile: !uuid 'dc377cc031064ba146e9af3cb64155522ade5cfa'
-    oldFile: null
-  /Bootstrap.Client/wwwroot/lib/jquery-validation/dist:
-    newFile: !uuid 'f496cf7b841ae960fc5c55521e17aeb9a6c6b51c'
-    oldFile: null
-  /Bootstrap.Client/wwwroot/lib/jquery-validation/dist/additional-methods.js:
-    newFile: !uuid 'e129bc0f74b93650c9989089cfd1c33f9c1434ef'
-    oldFile: null
-  /Bootstrap.Client/wwwroot/lib/jquery-validation/dist/additional-methods.min.js:
-    newFile: !uuid '6767f24f6b12e0d7250e140e5db02cea1a204d81'
-    oldFile: null
-  /Bootstrap.Client/wwwroot/lib/jquery-validation/dist/jquery.validate.js:
-    newFile: !uuid '12674b08b24c28c6e71d95c595e19c0e8a3b4224'
-    oldFile: null
-  /Bootstrap.Client/wwwroot/lib/jquery-validation/dist/jquery.validate.min.js:
-    newFile: !uuid '20402da5d3fb3bd00e25fef23a77d9fe130b538e'
-    oldFile: null
-  /Bootstrap.Client/wwwroot/lib/jquery/.bower.json:
-    newFile: !uuid '959ddb71374758b7691dcea01babb0cbab62c5e5'
-    oldFile: null
-  /Bootstrap.Client/wwwroot/lib/jquery/LICENSE.txt:
-    newFile: !uuid 'e4e5e00ef0a465471f0c453f0d39055e4f222134'
-    oldFile: null
-  /Bootstrap.Client/wwwroot/lib/jquery/dist:
-    newFile: !uuid '3865b18dc0d75d9235a074e12c57fc41c1e4f5d6'
-    oldFile: null
-  /Bootstrap.Client/wwwroot/lib/jquery/dist/jquery.js:
-    newFile: !uuid '9b5206bcc60781905d111863bdb6232d90490f33'
-    oldFile: null
-  /Bootstrap.Client/wwwroot/lib/jquery/dist/jquery.min.js:
-    newFile: !uuid '4d9b3a258759c53e7bc66b6fc554c51e2434437c'
-    oldFile: null
-  /Bootstrap.Client/wwwroot/lib/jquery/dist/jquery.min.map:
-    newFile: !uuid '294ee966c8b135ea3e299b7ca49c450e78870b59'
-    oldFile: null
-gitCommitId: !uuid '535270925a56519bafca9788c1ac1787dc7916db'
+    newFile: !uuid '786c5fd95d5e83d2f1849391c31d329c1164d52d'
+    oldFile: !uuid '31ff710b257fd98512b57f90595e9979e5080088'
+  /Bootstrap.Admin/Models/HeaderBarModel.cs:
+    newFile: !uuid '5a9076fb21b7370e87ebf088def850bbfa98787d'
+    oldFile: !uuid '1cb556a77f6b7f3635f3b2db6a8ce5cc3653dd6f'
+  /Bootstrap.Admin/Models/NavigatorBarModel.cs:
+    newFile: !uuid '277cf8760578a01c5829787dd7ef56a624a5f736'
+    oldFile: !uuid 'deaa4c45f61f570a0778e972277e16e2243cdc0e'
+  /Bootstrap.Admin/Views:
+    newFile: !uuid '0da56bfccd6d0500799579167a879cbc498290e9'
+    oldFile: !uuid '8145afbb18615c433973f15730834bbe047b4631'
+  /Bootstrap.Admin/Views/Home:
+    newFile: !uuid '4b852c8a5db4da4f328aabd15e891f9e8a82c295'
+    oldFile: !uuid '908568eb1d3381047aa06edd215a17e85b2df5bf'
+  /Bootstrap.Admin/Views/Home/Index.cshtml:
+    newFile: !uuid 'ab749e44ab29c70ce937f81c67feffe8320fb6ac'
+    oldFile: !uuid '8f891ed042bd404be62e8a5cf3fb43b62e2cbeba'
+  /Bootstrap.Admin/Views/Shared:
+    newFile: !uuid 'a5e9fa80a2757611bce2bb19a699ad1b6ee0c0a2'
+    oldFile: !uuid 'b18cfd1e032f2ad8d241fafdaff2d7550cedfba4'
+  /Bootstrap.Admin/Views/Shared/Header.cshtml:
+    newFile: !uuid '6eba5e636fd4cff5c165f2e3e563c6577d54e158'
+    oldFile: !uuid '0b4a13c0c207acfa2d03affcb175aa9cf8cd046d'
+gitCommitId: !uuid '1af42a61d2ca642364724202ce2d4c701a47666c'
 renames: {
   }
-revisionId: 890
+revisionId: 891
