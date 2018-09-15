@@ -3,12 +3,149 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid '72e141a5dcff88ae5e5e4a7a1d519943f12da0a5'
-    oldFile: !uuid '946fd8f3df91d3b7bb70378eaf5118f072ef54f9'
-  /Bootstrap.Admin/Startup.cs:
-    newFile: !uuid '5595d68d15e1ce511eead264455fd67e04f083d4'
-    oldFile: !uuid '08bc88e94929e7351d80b75625949e3c92b7dbaa'
-gitCommitId: !uuid 'ae89ac31e3f0089df03d969ffa98c4b243ef0774'
-renames: {
-  }
-revisionId: 885
+    newFile: !uuid '0764937b06a5a6fd4c4f91371936b52566bfd062'
+    oldFile: !uuid '72e141a5dcff88ae5e5e4a7a1d519943f12da0a5'
+  /Bootstrap.Admin/Views:
+    newFile: !uuid '91c8325ffa148f548ed25ea1849c514c72c73969'
+    oldFile: !uuid 'bafc35575d457b9a6f719c4d21021d5c218701d0'
+  /Bootstrap.Admin/Views/Account:
+    newFile: !uuid '0365e1391e7b146ec5870bb700bf2ef6e225657c'
+    oldFile: !uuid '0e2c3ba9e0486afa59bc414fe1dae0c8307956a1'
+  /Bootstrap.Admin/Views/Account/AccessDenied.cshtml:
+    newFile: !uuid 'ab96f927cf6c6d4f2642f5bc86a703d07c628a7a'
+    oldFile: !uuid 'b71c6c16e67479c4a65164c822cb21291bdabdac'
+  /Bootstrap.Admin/Views/Account/Login.cshtml:
+    newFile: !uuid '5de4d0f2fc953d64cb421dae2e33dc19643b59fa'
+    oldFile: !uuid '0ef2af20ce26e800abec2e1cc2b55f6e6248abda'
+  /Bootstrap.Admin/Views/Account/Mobile.cshtml:
+    newFile: !uuid '0e13df392c85f8ed57b49b21d3d1538aca34fc0d'
+    oldFile: !uuid 'f51d00cf379b57bf49b4050be07f1200bb377b80'
+  /Bootstrap.Admin/Views/Admin:
+    newFile: !uuid '7c98e4cf12503887155ebe1116607408e76dfcdc'
+    oldFile: !uuid 'fcb370646ff4b7ee70dcbef5d83bc1f6f7180b36'
+  /Bootstrap.Admin/Views/Admin/Api.cshtml:
+    newFile: !uuid '26aeaadf3dad84f52086950ab6e2d5a708640ba0'
+    oldFile: !uuid 'aeb2ed90ddc0040c40efb0b33e17a7f60617b058'
+  /Bootstrap.Admin/Views/Admin/AwesomeIcon.cshtml:
+    newFile: !uuid 'cfbd9ef587f3ecb719dc1b262dd01d166775c7a9'
+    oldFile: null
+  /Bootstrap.Admin/Views/Admin/Dicts.cshtml:
+    newFile: !uuid '732781670f33b9ea6aa96002aa477f21e51b5101'
+    oldFile: !uuid 'c9211c81e89e55b03fa4f9b5708348ad0393e38c'
+  /Bootstrap.Admin/Views/Admin/Exceptions.cshtml:
+    newFile: !uuid '7148edddcf6cc771406c25dfb6634aee78739d66'
+    oldFile: !uuid 'b62beee004eb24a856e82570290d4cc7e6f2701a'
+  /Bootstrap.Admin/Views/Admin/FAIcon.cshtml:
+    newFile: !uuid '005a16ae0fe4abb9f34854c1e12c7373c082c91f'
+    oldFile: !uuid '45defd3b83274d782c5e7889cce744afcef25f8b'
+  /Bootstrap.Admin/Views/Admin/Groups.cshtml:
+    newFile: !uuid 'fd33648db8b453fa7f7086288d5cba33a624c122'
+    oldFile: !uuid 'a7f908f4df1ecc5086d9276eb00dc4e7c22b9030'
+  /Bootstrap.Admin/Views/Admin/IconView.cshtml:
+    newFile: !uuid '139ed015f660349a81f373c070f9d5a3a1ac1c6e'
+    oldFile: null
+  /Bootstrap.Admin/Views/Admin/Index.cshtml:
+    newFile: !uuid '7f4b3d9102df446b67ac86a0efa63ea799357697'
+    oldFile: !uuid '1505680ca0f92367944d69f3c9d7285f4283c220'
+  /Bootstrap.Admin/Views/Admin/Logs.cshtml:
+    newFile: !uuid 'b3e824d184510a756d4c0a3772bdc77a10818b18'
+    oldFile: !uuid '24eb59108fdadbc586af743300508a810661f00c'
+  /Bootstrap.Admin/Views/Admin/Menus.cshtml:
+    newFile: !uuid '6818a82eb9cc42910884605e8b5b3e8d9a792d02'
+    oldFile: !uuid 'cfc120f5f82c72cf5d98fb37bca51ef9facd7ca6'
+  /Bootstrap.Admin/Views/Admin/Messages.cshtml:
+    newFile: !uuid '498fe17a02a34551f911d2953ea00720fd13a731'
+    oldFile: !uuid 'e3097c27a152faf5ba2565ebb527dcd443949002'
+  /Bootstrap.Admin/Views/Admin/Mobile.cshtml:
+    newFile: !uuid 'c8b51ebc702005599d32f618d49a83f5ba79b4bf'
+    oldFile: !uuid '01c42125812f669f781364325c2ba7ff4fa8f869'
+  /Bootstrap.Admin/Views/Admin/Notifications.cshtml:
+    newFile: !uuid '1bbdc84def6c85af43bb932e61c1a0dfb29c64c5'
+    oldFile: !uuid 'ca33456f7a33cac2f72f27de857bebab2daa41f3'
+  /Bootstrap.Admin/Views/Admin/Profiles.cshtml:
+    newFile: !uuid '167464b8f6558176c345342ccbbc57f1eee03585'
+    oldFile: !uuid 'a20316271c8f32e1daaf25392b0b80464fb18f6f'
+  /Bootstrap.Admin/Views/Admin/Roles.cshtml:
+    newFile: !uuid '88eca66d0ce413de57e18eb2ec550d815daad9bd'
+    oldFile: !uuid '0d59afa9ca5eaa14cb08bf85327c8e6ec3cc35e5'
+  /Bootstrap.Admin/Views/Admin/Settings.cshtml:
+    newFile: !uuid '0cb9abf67cb867c9a8165e0c1df9825a7f8e41a9'
+    oldFile: !uuid '0a58b2938856257aa91575ab2cf30fbd40c10ef5'
+  /Bootstrap.Admin/Views/Admin/Tasks.cshtml:
+    newFile: !uuid '5317d28805e63fb709c22a8f21077b9fab650109'
+    oldFile: !uuid 'b5cd90a954ce6ebec9e474cf5df185106fa17038'
+  /Bootstrap.Admin/Views/Admin/Users.cshtml:
+    newFile: !uuid '9a3d96e1afd7701d82a5702ed6ccb2c9e4bfa840'
+    oldFile: !uuid 'eabac0ee0f314b29ecc48be678a01eedaff7622e'
+  /Bootstrap.Admin/Views/Admin/_ButtonBarGroup.cshtml:
+    newFile: !uuid 'ec7f0d2ff40d6393fa11aca50e6b3ca297f0491b'
+    oldFile: null
+  /Bootstrap.Admin/Views/Home:
+    newFile: !uuid '8e48dff1b29d5178075aa883129bb6e97ad1ddd7'
+    oldFile: !uuid 'ec0ec993386d3f9475df374aa2532a4d610a2d55'
+  /Bootstrap.Admin/Views/Home/Error.cshtml:
+    newFile: !uuid '20f65d9af21311277467ea479ead747dfb4610b8'
+    oldFile: !uuid '550f13af411f8a2a12cd79915453f30d1b280107'
+  /Bootstrap.Admin/Views/Home/Index.cshtml:
+    newFile: !uuid 'ca50d680829b2dd33f00b909e75fb6d30924dce6'
+    oldFile: !uuid 'c316a12bad2c5bfbc23cbf1b9f43183f284f80f3'
+  /Bootstrap.Admin/Views/Home/NotFound.cshtml:
+    newFile: !uuid '44af4d736c6a454bfa471eb84a39ee020a6b9652'
+    oldFile: !uuid '444a0374f3b5df387b7ad44bba83407fb498099f'
+  /Bootstrap.Admin/Views/Shared:
+    newFile: !uuid 'bc9c83805000fcc39959ba9fe260a9fefec4d0db'
+    oldFile: !uuid 'ea20f4bd065871d8b3656c61f85bf7d3724ea710'
+  /Bootstrap.Admin/Views/Shared/AwesomeIcon.cshtml:
+    newFile: null
+    oldFile: !uuid '38c90e870edd6d0ca542b9adac762ec0060cda55'
+  /Bootstrap.Admin/Views/Shared/Header.cshtml:
+    newFile: !uuid '0b4a13c0c207acfa2d03affcb175aa9cf8cd046d'
+    oldFile: !uuid 'eb6df729796d528d989d3d6810b2a26d6325ff7c'
+  /Bootstrap.Admin/Views/Shared/IconView.cshtml:
+    newFile: null
+    oldFile: !uuid '7089e701c7fe18b99d737d28a2d99c2af1dc0085'
+  /Bootstrap.Admin/Views/Shared/Navigator.cshtml:
+    newFile: !uuid '58f6ffbe01db04357b6d202a72676414cb581a7d'
+    oldFile: !uuid '2e697410a25de74a13afe355db3440b5bb33f770'
+  /Bootstrap.Admin/Views/Shared/Readme.txt:
+    newFile: null
+    oldFile: !uuid '3929373593551d54d4f7757817744313937381d2'
+  /Bootstrap.Admin/Views/Shared/UnAuthorized.cshtml:
+    newFile: null
+    oldFile: !uuid '7e8f00eb2316586a1e6b6599e46c8a3a281a3634'
+  /Bootstrap.Admin/Views/Shared/UserConfig.cshtml:
+    newFile: !uuid '2570b73adc50abbb9df536109cc435412cf82708'
+    oldFile: !uuid '4cd1ecbf690db668d9449318219597dddef2baaa'
+  /Bootstrap.Admin/Views/Shared/_Admin.cshtml:
+    newFile: !uuid '3e6ea84b89642bbb7401d3c814c476a167e7d3b4'
+    oldFile: !uuid 'de6807912bd6755be3fc581e0af33050fcfa1284'
+  /Bootstrap.Admin/Views/Shared/_Bootstrap.cshtml:
+    newFile: !uuid 'e12461d35012a7ec60880a53b8803473f35c69f5'
+    oldFile: null
+  /Bootstrap.Admin/Views/Shared/_ButtonBarGroup.cshtml:
+    newFile: null
+    oldFile: !uuid '0de5f2a3c2884dfac24320336916909243010f55'
+  /Bootstrap.Admin/Views/Shared/_Layout.cshtml:
+    newFile: !uuid 'b3dc0ffacb73c169519cc3474fd7ac07108de033'
+    oldFile: !uuid '6a06d11ab8ee2fced6d75bde4828aa3ad0c53f38'
+  /Bootstrap.Admin/Views/Shared/_Normal.cshtml:
+    newFile: null
+    oldFile: !uuid '6440cc85913a4f44c40a18fab7e40e49b8b63c53'
+  /Bootstrap.Admin/Views/Shared/_Root.cshtml:
+    newFile: null
+    oldFile: !uuid 'd91c838ed7af4fea33fd113f5cc6edd90e8a3cbd'
+  /Bootstrap.Admin/wwwroot:
+    newFile: !uuid '996cb57ab8486a987365b47a78dd33ce922955a6'
+    oldFile: !uuid '69b72dd47d53f5e2816d09956ccbdc71e46eb115'
+  /Bootstrap.Admin/wwwroot/js:
+    newFile: !uuid '96ba20dae4e621d8d2e30f8e1cc9b6febd8ccd2e'
+    oldFile: !uuid '356c354bb423e11cbfd04f824838a9c7d5256811'
+  /Bootstrap.Admin/wwwroot/js/content.js:
+    newFile: null
+    oldFile: !uuid '0ac74b2e78a8f55745107b123c9faac47223ba8d'
+gitCommitId: !uuid '32dbd6eb23014da53668b7f58c6d67543057bd73'
+renames:
+  /Bootstrap.Admin/Views/Admin/AwesomeIcon.cshtml: /Bootstrap.Admin/Views/Shared/AwesomeIcon.cshtml
+  /Bootstrap.Admin/Views/Admin/IconView.cshtml: /Bootstrap.Admin/Views/Shared/IconView.cshtml
+  /Bootstrap.Admin/Views/Admin/_ButtonBarGroup.cshtml: /Bootstrap.Admin/Views/Shared/_ButtonBarGroup.cshtml
+revisionId: 886
