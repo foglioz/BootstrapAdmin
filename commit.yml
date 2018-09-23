@@ -2,73 +2,19 @@
 branches: {
   }
 fileChange:
-  /Bootstrap.Client:
-    newFile: !uuid '6030cc722bfa80af204dbec22b0cea5b4d9f8c84'
-    oldFile: !uuid '9443c2fab817d9586464d253563a13dda2129fb4'
-  /Bootstrap.Client/Views:
-    newFile: !uuid '010a7c331ef5f69e31ce2eea61e398e1e3ac88a6'
-    oldFile: !uuid '906c90ab6a93539f317ee06f5aefeda4b107335f'
-  /Bootstrap.Client/Views/Shared:
-    newFile: !uuid '5dfd6e698fa97d18c5936078c5d163415fe1eb42'
-    oldFile: !uuid '2b63250bf7604d418057c75db9083cdf9eafc24b'
-  /Bootstrap.Client/Views/Shared/Navigator.cshtml:
-    newFile: !uuid 'fdc6aa7332a64edb21648fffab1ba9462a0e4113'
-    oldFile: !uuid '370826ea6a3bf32154202551ab11b7ba81c7d535'
-  /Bootstrap.Client/Views/Shared/SubMenu.cshtml:
-    newFile: null
-    oldFile: !uuid '66efedb8fea586a9ea562efcee31ee09bdc5376e'
-  /Bootstrap.Client/Views/Shared/SubNavItem.cshtml:
-    newFile: !uuid '8d6e6d20f3614ff2ddaae5c2d2c6b2d31394206c'
-    oldFile: null
-  /Bootstrap.Client/Views/Shared/SubNavigation.cshtml:
-    newFile: !uuid '068d3621b4badfef3efc2c259bcd88d3d1144aa0'
-    oldFile: !uuid '048d7e1eeec90eb1200140baefc1be089d13a19b'
-  /Bootstrap.Client/Views/Shared/_Layout.cshtml:
-    newFile: !uuid '0db663d399724b0b3154cea299228f55abc19eb1'
-    oldFile: !uuid 'd4d28a1d7ce1e02836d7228332df517d0da2bbb2'
-  /Bootstrap.Client/wwwroot:
-    newFile: !uuid 'ba77ed9e09efaad8da677cb7f570fcfadcf2bb01'
-    oldFile: !uuid '961b3babecfb2dd635161011bad50097ca540088'
-  /Bootstrap.Client/wwwroot/css:
-    newFile: !uuid '32e593fc4b900eae8c90528178159e4599114ba1'
-    oldFile: !uuid '754604eb8d462a8f3d50f97e34f6aee7affcc98f'
-  /Bootstrap.Client/wwwroot/css/blue.css:
-    newFile: !uuid '4d0d26e09779ff3ae45779b3aafa25d47212c12a'
-    oldFile: !uuid 'a1c79da74ab0ce9d63317c3e8ef0ffbab469060f'
-  /Bootstrap.Client/wwwroot/css/jquery.mCustomScrollbar.css:
-    newFile: !uuid '45152c1bec633ea419457ef13ba4835e7b608241'
-    oldFile: null
-  /Bootstrap.Client/wwwroot/css/jquery.mCustomScrollbar.min.css:
-    newFile: !uuid '6cd1177c122c31db03946a5a1cb05a1ed13c0c40'
-    oldFile: null
-  /Bootstrap.Client/wwwroot/css/site.css:
-    newFile: !uuid '8d05de7b330a34014dc33418449354f649ac7d50'
-    oldFile: !uuid '662ddcec678217e296f18ff14aefbf53c9ca7fea'
-  /Bootstrap.Client/wwwroot/js:
-    newFile: !uuid 'b8089194384e547c3f0867860741a41c1f9213b2'
-    oldFile: !uuid '5472a0ffa8938b8df7eeb770c2c37c057788406f'
-  /Bootstrap.Client/wwwroot/js/common-scripts.js:
-    newFile: !uuid 'd8b9d465bb2c3481a151f56eaea06a800e54cc54'
-    oldFile: !uuid 'c0944cc329b5905e92ef9057f7af1531032af567'
-  /Bootstrap.Client/wwwroot/js/jquery.mCustomScrollbar.concat.min.js:
-    newFile: !uuid '611808654e59f19f926871252c133961a2a62568'
-    oldFile: null
-  /Bootstrap.Client/wwwroot/js/jquery.mCustomScrollbar.js:
-    newFile: !uuid '4c9a0b2e5273e1c85dcc4569d7a2bd597fc7b3d5'
-    oldFile: null
-  /Bootstrap.Client/wwwroot/js/jquery.nicescroll.js:
-    newFile: null
-    oldFile: !uuid 'e29adfcc6b8b87b023ef830157f7817faba35f00'
-  /Bootstrap.Client/wwwroot/js/jquery.nicescroll.min.js:
-    newFile: null
-    oldFile: !uuid '5ae63dd2a03dd4f212bd0d02e261f65513a38dec'
-  /Bootstrap.Client/wwwroot/js/jquery.scrollTo.js:
-    newFile: null
-    oldFile: !uuid '6ff824c3ae30e18be9189a504490c746ba57d215'
-  /Bootstrap.Client/wwwroot/js/jquery.scrollTo.min.js:
-    newFile: null
-    oldFile: !uuid '9d1aa7b24c6a94417f0105ff873927b05e74e31b'
-gitCommitId: !uuid 'e53d6032119d8165174584086d71a8513299d20b'
+  /Bootstrap.Admin:
+    newFile: !uuid '8ac5e1def723a2d9eefe925d42de1406b5e63484'
+    oldFile: !uuid '20fda73cb4ed4f7633470b0d366ab3c30f2ccfe0'
+  /Bootstrap.Admin/wwwroot:
+    newFile: !uuid '362da1237abae524fdadd07b13c9c68e9ff772b5'
+    oldFile: !uuid '5f6fb71f9f53babfd67c1568cb8e492f57debf5c'
+  /Bootstrap.Admin/wwwroot/js:
+    newFile: !uuid '5b5292494f95d1d77ba48dfc15ec017dc4db9e23'
+    oldFile: !uuid 'e615eb6435af0c6d922add9a456355c04a9ba206'
+  /Bootstrap.Admin/wwwroot/js/common-scripts.js:
+    newFile: !uuid 'cb5dbf75a2d722cfadbe8a0df767648fb6c64636'
+    oldFile: !uuid '601de4ec825150f1a1383104da493e1f29f1eeeb'
+gitCommitId: !uuid 'abdf2a597728e7080f8943d4d741bee4d358a3d7'
 renames: {
   }
-revisionId: 918
+revisionId: 919
