@@ -2,61 +2,25 @@
 branches: {
   }
 fileChange:
-  /Bootstrap.Admin:
-    newFile: !uuid '9916059a74687f731a493ad542870fafdbc2361b'
-    oldFile: !uuid '59f1e7d8f5fd102cc77bd7cdc10c49805e037da9'
-  /Bootstrap.Admin/Views:
-    newFile: !uuid 'a731b84dc9bc90129af323d19bd80ae34c9ea99b'
-    oldFile: !uuid 'e2626038d62a8ad83978b1fc4a14912e59bc6f35'
-  /Bootstrap.Admin/Views/Shared:
-    newFile: !uuid '63976f9874666683c890f6cd8db47a1a7b03ae97'
-    oldFile: !uuid '6ae090db157383545576331dbf4d6830b2ca5fdf'
-  /Bootstrap.Admin/Views/Shared/_Admin.cshtml:
-    newFile: !uuid 'fb67d8cfd9289a896bffe574e6d5c3462942a040'
-    oldFile: !uuid 'e74016f2117bd28b83789052fa39a35d00ac66f5'
-  /Bootstrap.Admin/wwwroot:
-    newFile: !uuid '79427e8e9b52be3c293146f73f8bd60d8390301d'
-    oldFile: !uuid '68f66a34cf7901d1f3ccc5624d30bf44d7957a95'
-  /Bootstrap.Admin/wwwroot/css:
-    newFile: !uuid '3e4348d44f06cb65220851a0b5fe20107e7ad29e'
-    oldFile: !uuid 'f471423247938b8b20adc824d1a92478b44e4e27'
-  /Bootstrap.Admin/wwwroot/css/admin-responsive.css:
-    newFile: !uuid '58f7d3f7133c58aee515354a8e1950171900ac32'
-    oldFile: !uuid 'ef2fc6f4ef2be4dc7602977c948fbd6541360650'
-  /Bootstrap.Admin/wwwroot/css/admin.css:
-    newFile: !uuid 'f7d64ff23bee16b4899198cb1e03e129a9eb5340'
-    oldFile: !uuid '1428089109d239d6490d71d6b7212d881322e1c4'
-  /Bootstrap.Admin/wwwroot/css/fa.css:
-    newFile: !uuid '7f792f0770062501a8e484f1229024cfd1805978'
-    oldFile: !uuid 'cc13a7194316955f9d8ab949fd071f9be3b7d41a'
-  /Bootstrap.Admin/wwwroot/css/jquery.mCustomScrollbar.css:
-    newFile: !uuid '45152c1bec633ea419457ef13ba4835e7b608241'
-    oldFile: null
-  /Bootstrap.Admin/wwwroot/css/jquery.mCustomScrollbar.min.css:
-    newFile: !uuid '6cd1177c122c31db03946a5a1cb05a1ed13c0c40'
-    oldFile: null
-  /Bootstrap.Admin/wwwroot/css/site-responsive.css:
-    newFile: !uuid 'd2115a09505ca8611eb797696965bd547b99f5fd'
-    oldFile: !uuid 'ea7cfeb7c80c6c30b8364a4b8ca40e582e65e377'
-  /Bootstrap.Admin/wwwroot/js:
-    newFile: !uuid 'fccb566d2525ac223fa8bc04904b5ae3c1911b90'
-    oldFile: !uuid 'b8c67861282c772027df2d5a999b17fda4f1a5b9'
-  /Bootstrap.Admin/wwwroot/js/common-scripts.js:
-    newFile: !uuid '601de4ec825150f1a1383104da493e1f29f1eeeb'
-    oldFile: !uuid 'c150582212007dd0e5deaa454d011eb3341a2190'
-  /Bootstrap.Admin/wwwroot/js/icon.js:
-    newFile: !uuid '2ea63d51a8b5df8c6783b7a24d5c8c0d786b1ced'
-    oldFile: !uuid 'e1d9a24b75428f7ebcc714724ac1ea5218728b6d'
-  /Bootstrap.Admin/wwwroot/js/jquery.mCustomScrollbar.concat.min.js:
-    newFile: !uuid '611808654e59f19f926871252c133961a2a62568'
-    oldFile: null
-  /Bootstrap.Admin/wwwroot/js/jquery.mCustomScrollbar.js:
-    newFile: !uuid '4c9a0b2e5273e1c85dcc4569d7a2bd597fc7b3d5'
-    oldFile: null
-  /Bootstrap.Admin/wwwroot/js/menus.js:
-    newFile: !uuid '8a22dc6a1bcfb305018011556fa99821f44b8806'
-    oldFile: !uuid '59a474265b657e81cacd4773959fabe65a31c49b'
-gitCommitId: !uuid '9c90eda7027a355be76b954967a1d91083df0044'
+  /Bootstrap.Client:
+    newFile: !uuid '9443c2fab817d9586464d253563a13dda2129fb4'
+    oldFile: !uuid 'fd9d8abb640e5a586f3a50a51ef57306822a6d68'
+  /Bootstrap.Client/wwwroot:
+    newFile: !uuid '961b3babecfb2dd635161011bad50097ca540088'
+    oldFile: !uuid '278b053dcbc7473cda8bdc9003e6101293b50e9e'
+  /Bootstrap.Client/wwwroot/css:
+    newFile: !uuid '754604eb8d462a8f3d50f97e34f6aee7affcc98f'
+    oldFile: !uuid '28102165999c63a6c58e595c014300f83ffeef24'
+  /Bootstrap.Client/wwwroot/css/blue.css:
+    newFile: !uuid 'a1c79da74ab0ce9d63317c3e8ef0ffbab469060f'
+    oldFile: !uuid '60e3fae06b1d43bba623ea80e1eb8f57979c27d3'
+  /Bootstrap.Client/wwwroot/css/site-responsive.css:
+    newFile: !uuid '932fd0cac97c1c0ab301e54fbecb1f9f64212880'
+    oldFile: !uuid '271677b5155f68e75f391ff75ef49f7777f57574'
+  /Bootstrap.Client/wwwroot/css/site.css:
+    newFile: !uuid '662ddcec678217e296f18ff14aefbf53c9ca7fea'
+    oldFile: !uuid '534804ffe169b1bc856323067f3867050be78a7f'
+gitCommitId: !uuid 'c3b3d81d94cab861381d7e2cf2f0d7194ad3b05d'
 renames: {
   }
-revisionId: 913
+revisionId: 914
