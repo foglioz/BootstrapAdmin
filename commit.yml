@@ -2,13 +2,16 @@
 branches: {
   }
 fileChange:
-  /Bootstrap.Admin:
-    newFile: !uuid '8ab61f24580e25b8144e5e7d68370c554c93f31f'
-    oldFile: !uuid 'd21a18cbd41a149ae270dac5ebd394b1d3b50f12'
-  /Bootstrap.Admin/appsettings.json:
-    newFile: !uuid '0ad1ddd747b10d62a8233548442fb018a80bbaa1'
-    oldFile: !uuid 'ef51243a8e26e981aa386da216e3fb39d8a40e5c'
-gitCommitId: !uuid 'cc75a348be0289a30b9b20e3bb9ffddffc16fd92'
+  /Init.bat:
+    newFile: null
+    oldFile: !uuid '47afafe45e2ac2a5fc159d5d648e5c8b77830e1a'
+  /README.md:
+    newFile: !uuid 'c5af6260987c2338069dc2f56ed7f719074cc49e'
+    oldFile: null
+  /环境搭建指南.txt:
+    newFile: null
+    oldFile: !uuid '5aa295078caa6a5f2190923ed7f0e8ed891149fd'
+gitCommitId: !uuid '80c93b1f3506571e82392cd6bcb3e71e36da1e59'
 renames: {
   }
-revisionId: 925
+revisionId: 926
