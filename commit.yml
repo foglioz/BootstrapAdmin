@@ -2,16 +2,34 @@
 branches: {
   }
 fileChange:
-  /Init.bat:
-    newFile: null
-    oldFile: !uuid '47afafe45e2ac2a5fc159d5d648e5c8b77830e1a'
-  /README.md:
-    newFile: !uuid 'c5af6260987c2338069dc2f56ed7f719074cc49e'
-    oldFile: null
-  /环境搭建指南.txt:
-    newFile: null
-    oldFile: !uuid '5aa295078caa6a5f2190923ed7f0e8ed891149fd'
-gitCommitId: !uuid '80c93b1f3506571e82392cd6bcb3e71e36da1e59'
+  /Bootstrap.Admin:
+    newFile: !uuid '5bf8e9c0f74cf34838abc511995a3d4b233ca226'
+    oldFile: !uuid '8ab61f24580e25b8144e5e7d68370c554c93f31f'
+  /Bootstrap.Admin/Views:
+    newFile: !uuid '395a9b325a871ef3aa09f4e42a5b23dcae625d5d'
+    oldFile: !uuid '54d5e89b2c470b04e7793aad47c2908cf2602eb5'
+  /Bootstrap.Admin/Views/Account:
+    newFile: !uuid '70e0b40cf446cc1295649a692c62240e821eb30d'
+    oldFile: !uuid '5568855ba2de2f163c1187d504bcb490a1ec3bb2'
+  /Bootstrap.Admin/Views/Account/Login.cshtml:
+    newFile: !uuid 'addbe0231f4a242e0dfbb548bf40252e845f8c8d'
+    oldFile: !uuid 'a2a4ad9812226fbd1e7dfb470f886415eb7cbd3f'
+  /Bootstrap.Admin/wwwroot:
+    newFile: !uuid '4524d8f47bbe5a35e580d26f3adcf8ab418b2a9b'
+    oldFile: !uuid 'e2cc94796d4de616e4cf8b048a35e45aedf9a82a'
+  /Bootstrap.Admin/wwwroot/css:
+    newFile: !uuid 'e6a0711c2df706af549c6637eac32c0595c2af71'
+    oldFile: !uuid '8ff8fdf122eeb422d6b515123b097cb82d0ab96b'
+  /Bootstrap.Admin/wwwroot/css/login.css:
+    newFile: !uuid 'bc51545fd7425114c3435fe9c13d0971166d67b2'
+    oldFile: !uuid '583eabbd21814ec6722d4c2a5b499b8a58071c8d'
+  /Bootstrap.Admin/wwwroot/js:
+    newFile: !uuid 'f0d34dc6885419762bec821c1fa952b4f2f64b38'
+    oldFile: !uuid '28fc566f602b3d5b9df8b05a3043def64a1533e8'
+  /Bootstrap.Admin/wwwroot/js/login.js:
+    newFile: !uuid '7dbca135de4543e47116689bbd482f772c52b297'
+    oldFile: !uuid '4f122bf9009dcaa8a2f066e7c55e4b651b4b57e3'
+gitCommitId: !uuid '3ffb84a67c6ba7f48f3b88bbf1d36cb9053c1a58'
 renames: {
   }
-revisionId: 926
+revisionId: 927
