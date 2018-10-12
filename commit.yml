@@ -3,12 +3,66 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid 'ba6f0b680f85e4bba07454a92063a93b5bc73ada'
-    oldFile: !uuid '9cd8463e4aa171a793ec583c4cf00b5cb95a8420'
-  /Bootstrap.Admin/libman.json:
-    newFile: !uuid 'bd124947f819b45b3f1a9b282e533bd98d82bad7'
+    newFile: !uuid '454c16f096b71b552eee5d568cec958c38e09775'
+    oldFile: !uuid 'ba6f0b680f85e4bba07454a92063a93b5bc73ada'
+  /Bootstrap.Admin/Controllers:
+    newFile: !uuid '8296d533b8122023468514bde2f46ae4353c3236'
+    oldFile: !uuid 'dc9df3b8f3eef1319ba4d529ed448d49a60a675d'
+  /Bootstrap.Admin/Controllers/Api:
+    newFile: !uuid '19d702b6d366031e5a9862151d473dddaa4e42d2'
+    oldFile: !uuid '269bc92b189d35db1324193cd2f1295b3626aa9b'
+  /Bootstrap.Admin/Controllers/Api/RegisterController.cs:
+    newFile: !uuid 'd6bab7978e94b0296ffbe81e0c001d9344eabff4'
+    oldFile: !uuid '184bd1b32bcce26924f482bc4fb2cdc7a762aaee'
+  /Bootstrap.Admin/Controllers/Api/WSController.cs:
+    newFile: null
+    oldFile: !uuid 'a7eb5685c01f8684e1eeba0c314190a1d0e85774'
+  /Bootstrap.Admin/Startup.cs:
+    newFile: !uuid '63a07b0c434c52ff09d428634bb1a0d77fec1337'
+    oldFile: !uuid '5595d68d15e1ce511eead264455fd67e04f083d4'
+  /Bootstrap.Admin/Views:
+    newFile: !uuid 'a9d58b9451633bf7d4359f6dff2c54a41985308c'
+    oldFile: !uuid '1d15aadecaad14414bf04dfca73f18e72c39a64e'
+  /Bootstrap.Admin/Views/Shared:
+    newFile: !uuid 'f2ead813f4fe3303fb14f3c62be1f97f5f5c6cbf'
+    oldFile: !uuid '0c0b425b82d5c084f1063fc3bad17262edc5802f'
+  /Bootstrap.Admin/Views/Shared/_Admin.cshtml:
+    newFile: !uuid 'eb609cd873c6f638de4f256577deecc35cbf7b5c'
+    oldFile: !uuid '26f7643b561d7bd58430ce450846df95cb82e395'
+  /Bootstrap.Admin/wwwroot:
+    newFile: !uuid 'dc3dd8208203737ddd7df2d182a83f6cd61e3817'
+    oldFile: !uuid 'e4d98351b29909964fa8098226e28cbf361934ad'
+  /Bootstrap.Admin/wwwroot/js:
+    newFile: !uuid 'de4e5d66f758a0dbdb8a1ec3ee3b8c49d7d5fdcb'
+    oldFile: !uuid 'edf9c8da727b6405146988e769adaffb299b2dce'
+  /Bootstrap.Admin/wwwroot/js/common-scripts.js:
+    newFile: !uuid 'f291af7d6011a1052f20958584210a463016f834'
+    oldFile: !uuid '8c6a07ee1871b0f4fa2aa9f71b5bc80980fe6c7a'
+  /Bootstrap.Admin/wwwroot/js/longbow.common.js:
+    newFile: !uuid 'a533c6a8c3342bd28d3d8c11fc788b05d4757d6e'
+    oldFile: !uuid '8c40e7f965f21a5b329fd046b18163e603835604'
+  /Bootstrap.Admin/wwwroot/js/signalr.js:
+    newFile: !uuid '116e313ef3a1766af58b72f123b379168622f6a2'
     oldFile: null
-gitCommitId: !uuid 'b5288105169218f5b7757230520a1749600ecaee'
+  /Bootstrap.Admin/wwwroot/js/signalr.min.js:
+    newFile: !uuid '966ee2cb8d887959c39e798ae61aeec1edeb02fa'
+    oldFile: null
+  /Bootstrap.DataAccess:
+    newFile: !uuid '949cade994b59311c1ffba5b6cfeb7f666e0b252'
+    oldFile: !uuid '3195e6f4fea7c9ec4f5b045f04dd8f2dd23575e3'
+  /Bootstrap.DataAccess/ExceptionHelper.cs:
+    newFile: !uuid 'af0993167f6df0735043e4fc8de727dedaf3b7c4'
+    oldFile: !uuid '109dbc9e6fa302d3c4a408186c1370ead305dfb1'
+  /Bootstrap.DataAccess/MessageBody.cs:
+    newFile: !uuid 'ea35969caa17d2936da75cf54e811fd93ef2f44d'
+    oldFile: null
+  /Bootstrap.DataAccess/NotificationHelper.cs:
+    newFile: null
+    oldFile: !uuid 'd5129fed55c2c09c7defdec12fcbcaeae993726c'
+  /Bootstrap.DataAccess/WSHelper.cs:
+    newFile: null
+    oldFile: !uuid '065e9f83bde5484e4e250f4dd171c04533fb3383'
+gitCommitId: !uuid '26581b6b3be5c4d5bc5fd7078ba7897f3aa333f7'
 renames: {
   }
-revisionId: 1002
+revisionId: 1003
