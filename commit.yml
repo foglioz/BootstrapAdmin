@@ -2,13 +2,34 @@
 branches: {
   }
 fileChange:
-  /Bootstrap.DataAccess:
-    newFile: !uuid 'dcb2f201c208e0032f271175088d545b69475a48'
-    oldFile: !uuid '949cade994b59311c1ffba5b6cfeb7f666e0b252'
-  /Bootstrap.DataAccess/ExceptionHelper.cs:
-    newFile: !uuid '2b6191a1d9f9ae9a72c3ccf5022c4d3856227840'
-    oldFile: !uuid 'af0993167f6df0735043e4fc8de727dedaf3b7c4'
-gitCommitId: !uuid '0d41c6500e540a5aafae16f619f70412fc644e2c'
+  /Bootstrap.Admin:
+    newFile: !uuid 'd95b6b21adf3f657f6606631ae0c4ab3e7438c29'
+    oldFile: !uuid 'f176be2bd0d5a0c159410a57de908715c03037cb'
+  /Bootstrap.Admin/Controllers:
+    newFile: !uuid '74ac1e0505b95ae854efc9c022cfaad497436254'
+    oldFile: !uuid '97683440ced14eae4a7b302bc3b09c0933c3893d'
+  /Bootstrap.Admin/Controllers/Api:
+    newFile: !uuid '13bc402b2e28490c7ecb08794bdb218fe50fb36d'
+    oldFile: !uuid '19d702b6d366031e5a9862151d473dddaa4e42d2'
+  /Bootstrap.Admin/Controllers/Api/RegisterController.cs:
+    newFile: !uuid '4da681e8bfd032e5d512023638aa8ef3f039cb89'
+    oldFile: !uuid 'd6bab7978e94b0296ffbe81e0c001d9344eabff4'
+  /Bootstrap.Admin/SignalR:
+    newFile: !uuid '997349b188d56a50cb5a4549149063d8e83ab715'
+    oldFile: null
+  /Bootstrap.Admin/SignalR/SignalRManager.cs:
+    newFile: !uuid '04147627a7974f956afd5da71f1ebd6725814026'
+    oldFile: null
+  /Bootstrap.Admin/Startup.cs:
+    newFile: !uuid 'a68337329b955b2e8e1f7f55e630087f09c3839c'
+    oldFile: !uuid '63a07b0c434c52ff09d428634bb1a0d77fec1337'
+  /Bootstrap.Client:
+    newFile: !uuid 'e7634322cce5b8096b5974825a2962ccc5497fc7'
+    oldFile: !uuid 'f25e3f58467ba726d1ee24e52d81ae329f8d789c'
+  /Bootstrap.Client/Startup.cs:
+    newFile: !uuid 'b61e0a0885d49548d376153beba343f1f3c1da66'
+    oldFile: !uuid 'e1fd42104836607d787b36819a036c4364fd7da3'
+gitCommitId: !uuid '10092a383d54290ba04aff1f246f38485a41c4a9'
 renames: {
   }
-revisionId: 1009
+revisionId: 1010
