@@ -3,30 +3,24 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid '32f365bbf8946fcfec5c51a93998a2a7ee9e78fc'
-    oldFile: !uuid 'd95b6b21adf3f657f6606631ae0c4ab3e7438c29'
-  /Bootstrap.Admin/wwwroot:
-    newFile: !uuid '9a4fe0d130d3a39cb9ebe350d8b4edd6079c00f0'
-    oldFile: !uuid '266366e7f923da7cc53fb820f33992309b934785'
-  /Bootstrap.Admin/wwwroot/js:
-    newFile: !uuid '621c9b74ddce32c0a1248ce350596d7e3e7089fd'
-    oldFile: !uuid '0b87a36d307e88f7f7bfa1e32da54cd18df49cf2'
-  /Bootstrap.Admin/wwwroot/js/longbow.common.js:
-    newFile: !uuid '81db3f90ced9739f2e5a3906c77ac2308425c23a'
-    oldFile: !uuid '8f8d168b2aa0de328c03502cd1e11def4ecc070c'
+    newFile: !uuid 'ddf1c77007b5fde2f14fae13df7a3a6fd48d9306'
+    oldFile: !uuid '32f365bbf8946fcfec5c51a93998a2a7ee9e78fc'
+  /Bootstrap.Admin/appsettings.Development.json:
+    newFile: !uuid '4cc5b29a43ce4066c5735257e18ab4af6928a948'
+    oldFile: !uuid '8fa7820c49a61ab62a5ef38d78d85099a94872cd'
+  /Bootstrap.Admin/appsettings.json:
+    newFile: !uuid '65aa8c43cebc29c086437749aa8407e2a7ce0519'
+    oldFile: !uuid 'db27a98791d6b4326579c0041187fd95277bfe44'
   /Bootstrap.Client:
-    newFile: !uuid '918da9442932edc8f0ff20de4888d30438ca90f1'
-    oldFile: !uuid '52af36976a6d9189b19f0be8afd90048f5775c8e'
-  /Bootstrap.Client/wwwroot:
-    newFile: !uuid 'e35fd69c154955cbdbb228820112846ec96ca82b'
-    oldFile: !uuid 'd9604948d865f813c3c74f7744aa8ad829f48b15'
-  /Bootstrap.Client/wwwroot/js:
-    newFile: !uuid '108b730db82d75db138c153c44226fd4d87b4c0a'
-    oldFile: !uuid '9cdb8bea4ce2211fe423fdf8e2e6093085d8cb42'
-  /Bootstrap.Client/wwwroot/js/longbow.common.js:
-    newFile: !uuid '2a0291441adccb2fe827d48136c94c24bac0e393'
-    oldFile: !uuid '22ec2323c0ba891bb6dcd75274e1a29ba0724725'
-gitCommitId: !uuid 'b5b4fc5fd3c9d6c0c0f9c66e5751d0a73e6515f4'
+    newFile: !uuid '6194e61d420baf179a3717782f6ce724002ebd70'
+    oldFile: !uuid '918da9442932edc8f0ff20de4888d30438ca90f1'
+  /Bootstrap.Client/appsettings.Development.json:
+    newFile: !uuid '0e52513f5e5403e9cc91f1a1cc73e41f4bc237bf'
+    oldFile: !uuid '90e38dc3f789bf601dd72224fefca29d9e894513'
+  /Bootstrap.Client/appsettings.json:
+    newFile: !uuid 'e41b1791e8eadb1f12d61a445949dfea02eefbe7'
+    oldFile: !uuid '8172747564638bbca9b026a5425fd2b46843f0fe'
+gitCommitId: !uuid 'e7d94c3977e51ded11a263bab861696df92774d7'
 renames: {
   }
-revisionId: 1012
+revisionId: 1013
