@@ -3,18 +3,24 @@ branches: {
   }
 fileChange:
   /Bootstrap.DataAccess:
-    newFile: !uuid 'b32f3b2063e758c2c420f727b7fbc756ea06198c'
-    oldFile: !uuid '9a04193040735a8aa22a063037bba1247668d421'
+    newFile: !uuid '8d387178164c9b8ac7d73bdb916ff6c03ac89406'
+    oldFile: !uuid 'b32f3b2063e758c2c420f727b7fbc756ea06198c'
   /Bootstrap.DataAccess.SQLite:
-    newFile: !uuid '6a6969a5010b82a0df1cb56fde8bb93478f2bd3d'
-    oldFile: !uuid '60d652f7bf488b93f38d01f2a8ed84a5fe2ea9e0'
-  /Bootstrap.DataAccess.SQLite/Role.cs:
-    newFile: !uuid '0a6d135f4147d1ca5166c01090966d0f48d5c241'
-    oldFile: !uuid '289e92c380123627ec9f3d78d5529d8f6f377e5b'
-  /Bootstrap.DataAccess/Role.cs:
-    newFile: !uuid 'c392e71390508ba91b3cc00a1137b767fb2c901a'
-    oldFile: !uuid 'd64b5cef6858a3977910c6027ac01bb0f42f9384'
-gitCommitId: !uuid 'b1d7e5bf59dee706c110bd5e19dd3bb6ab566169'
+    newFile: !uuid '7cf0e7d4e79491d7513de8c34642c67f0a3aff2c'
+    oldFile: !uuid '6a6969a5010b82a0df1cb56fde8bb93478f2bd3d'
+  /Bootstrap.DataAccess.SQLite/User.cs:
+    newFile: !uuid 'ff036dbba541a5d0910d951e227df30f95bb5dc0'
+    oldFile: !uuid '33921e6ba34ff0e3073933789c6ed9b7b0817cdb'
+  /Bootstrap.DataAccess/User.cs:
+    newFile: !uuid '7fcd0f443828e0a53e2418cbce93ec0626aac9f5'
+    oldFile: !uuid '40d2457830792d936eb2e929bd85cd594c32a30b'
+  /DatabaseScripts:
+    newFile: !uuid 'fcac6335c63f9031035a3088490400e8bf1524d0'
+    oldFile: !uuid 'f029c2faca3aa6cc1cf7ee06aae9a09074d5c734'
+  /DatabaseScripts/Procedures.sql:
+    newFile: !uuid '9de9945680d93ffd814cf7287fd45898f7d8a433'
+    oldFile: !uuid '916fcf08924dc87b7e0d0a0fa1ac780ee4e7e6be'
+gitCommitId: !uuid 'c950fd744dad5accc001a44d160be663dad15827'
 renames: {
   }
-revisionId: 1027
+revisionId: 1028
