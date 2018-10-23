@@ -3,18 +3,18 @@ branches: {
   }
 fileChange:
   /Bootstrap.DataAccess:
-    newFile: !uuid 'cfb50daf4148d8dd801bdb85aad7e808b13bd034'
-    oldFile: !uuid 'de56f2090eee99c2baaee00f6b64ad58cc2a59c5'
+    newFile: !uuid '4cf9cd12bbb922de4094b93c30551f6affc2559f'
+    oldFile: !uuid 'cfb50daf4148d8dd801bdb85aad7e808b13bd034'
   /Bootstrap.DataAccess.SQLite:
-    newFile: !uuid '79fd648d3a53b9e02c540e179263f04fcde11811'
-    oldFile: !uuid '7d2cb9fcf7aee0614de99d21a0c03e8794470d61'
-  /Bootstrap.DataAccess.SQLite/Exceptions.cs:
-    newFile: !uuid 'b7decebaa3ba2084eabf7a3b3078573a4ddf39d3'
-    oldFile: !uuid 'f78ec8a71bd9428f066b14f3951bf9158ecbeec6'
-  /Bootstrap.DataAccess/Exceptions.cs:
-    newFile: !uuid '477d23c8a5ef5e75f75a955fb49df7cd488f2fd9'
-    oldFile: !uuid '9d2654ca3303f2ae00ed7c74373bd447ad7a04ab'
-gitCommitId: !uuid 'b2b69bb771d672fa197e60ef21f0a58a344e2cb5'
+    newFile: !uuid '647dca9616e7a01b73c862fa5e467cc91d02e740'
+    oldFile: !uuid '79fd648d3a53b9e02c540e179263f04fcde11811'
+  /Bootstrap.DataAccess.SQLite/Group.cs:
+    newFile: !uuid '8b45216d2828258be0a1b664d545ea21516f89b8'
+    oldFile: !uuid '65f3ee390a3227bbc122dc898cf0ac000d344bcd'
+  /Bootstrap.DataAccess/Group.cs:
+    newFile: !uuid 'dd465c3045cd54b9ca5314b7f7abbc3de36961a7'
+    oldFile: !uuid 'eacbd355bcad54939f2da3836d21a583df9848a3'
+gitCommitId: !uuid 'fe27094713328cf63459077d160af531bde64b2b'
 renames: {
   }
-revisionId: 1023
+revisionId: 1024
