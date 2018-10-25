@@ -3,24 +3,15 @@ branches: {
   }
 fileChange:
   /Bootstrap.Client:
-    newFile: !uuid 'ee6337bdfb0415ecc8360e2391e399061aa96777'
-    oldFile: !uuid 'ff115ccb3719c0b0fcd19c0c6601efbaf901a49c'
-  /Bootstrap.Client/appsettings.json:
-    newFile: !uuid 'a8a14ce1cb00e4cae63a10bf2e084c50e19acaa7'
-    oldFile: !uuid 'e41b1791e8eadb1f12d61a445949dfea02eefbe7'
-  /DatabaseScripts:
-    newFile: !uuid 'b3c2884608caa50bf7f8cacd6e98571e4e20bbd2'
-    oldFile: !uuid '43f426240a704e4e9333e35699c31a0923165270'
-  /DatabaseScripts/InitData.sql:
-    newFile: !uuid '8cf0bf34bc1d48191d151141acea58cce80325dd'
-    oldFile: !uuid 'b383c690467f9cebe83933ddb093162fb86c73bc'
-  /DatabaseScripts/SQLite:
-    newFile: !uuid 'e634d5d598073f17af03e0ddaab19cc0a04b7803'
-    oldFile: !uuid '0e27c77ec2f0af21fa0325421d78c3bf8a99ed16'
-  /DatabaseScripts/SQLite/InitData.sql:
-    newFile: !uuid 'ac10b697cd5ec28a56965ab24c353b1bb82aeb83'
-    oldFile: !uuid 'ab603154d63a3bd44f04365cb989fc8aec9f3767'
-gitCommitId: !uuid '4002527c2aab3caf85836cabe3900faad41758f2'
+    newFile: !uuid '6563509716a0ca74dcbed3bf37fd7cefea5e8def'
+    oldFile: !uuid 'ee6337bdfb0415ecc8360e2391e399061aa96777'
+  /Bootstrap.Client/Controllers:
+    newFile: !uuid '244607710fcc5b1d2ff4f6929c86a7fb8a462a1e'
+    oldFile: !uuid 'fb5fa70264ae525d64b4fdb2ca1fd3c7e5054e3b'
+  /Bootstrap.Client/Controllers/HomeController.cs:
+    newFile: !uuid '855816e5b26de97a98b937b0b11001210e5c38f3'
+    oldFile: !uuid 'd034861e1810aa5240d03e335e17f573643752dd'
+gitCommitId: !uuid '825f7ae77b5a7daa94d8e1a41fef1378c15297bc'
 renames: {
   }
-revisionId: 1039
+revisionId: 1040
