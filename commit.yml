@@ -2,31 +2,25 @@
 branches: {
   }
 fileChange:
-  /Bootstrap.Admin:
-    newFile: !uuid '6f034f6c3c871cc4f127a495f6ce4307c65bb134'
-    oldFile: !uuid 'ddd0dd1e090413e502718818f2aa955fa6bd8201'
-  /Bootstrap.Admin/wwwroot:
-    newFile: !uuid '8f7553f458020c829c194a4964925f8cf9a8eb2a'
-    oldFile: !uuid '8379710b9a4d6419b8d4c3042297f7e541152e08'
-  /Bootstrap.Admin/wwwroot/css:
-    newFile: !uuid '9f8c7287026fca5379a7a89172dfd7b1a0c793c6'
-    oldFile: !uuid '9968ce134fe28fc48416f6266d57c3b8fac4bd7f'
-  /Bootstrap.Admin/wwwroot/css/blue.css:
-    newFile: !uuid '8fef3f1720cd0f24cb559dcc0873ac853d78ed1a'
-    oldFile: !uuid 'd95fb291b7b8b7d0e44d469665a4a099b2b2e1af'
   /Bootstrap.Client:
-    newFile: !uuid 'ff115ccb3719c0b0fcd19c0c6601efbaf901a49c'
-    oldFile: !uuid '8387941350fa2c683d20063f2381428652f4c7d9'
-  /Bootstrap.Client/wwwroot:
-    newFile: !uuid 'c9bda96767bf25f4b888764953b6d27e18e9e4d1'
-    oldFile: !uuid 'e35fd69c154955cbdbb228820112846ec96ca82b'
-  /Bootstrap.Client/wwwroot/css:
-    newFile: !uuid 'ab006ca15d5af80650190c4e4833109051acdeed'
-    oldFile: !uuid '961096c61560f38f795dcfe52694f27b6bdbe83f'
-  /Bootstrap.Client/wwwroot/css/blue.css:
-    newFile: !uuid '8fef3f1720cd0f24cb559dcc0873ac853d78ed1a'
-    oldFile: !uuid 'd95fb291b7b8b7d0e44d469665a4a099b2b2e1af'
-gitCommitId: !uuid '6623255a71b5bb15f2cb195ca1def3436829df7a'
+    newFile: !uuid 'ee6337bdfb0415ecc8360e2391e399061aa96777'
+    oldFile: !uuid 'ff115ccb3719c0b0fcd19c0c6601efbaf901a49c'
+  /Bootstrap.Client/appsettings.json:
+    newFile: !uuid 'a8a14ce1cb00e4cae63a10bf2e084c50e19acaa7'
+    oldFile: !uuid 'e41b1791e8eadb1f12d61a445949dfea02eefbe7'
+  /DatabaseScripts:
+    newFile: !uuid 'b3c2884608caa50bf7f8cacd6e98571e4e20bbd2'
+    oldFile: !uuid '43f426240a704e4e9333e35699c31a0923165270'
+  /DatabaseScripts/InitData.sql:
+    newFile: !uuid '8cf0bf34bc1d48191d151141acea58cce80325dd'
+    oldFile: !uuid 'b383c690467f9cebe83933ddb093162fb86c73bc'
+  /DatabaseScripts/SQLite:
+    newFile: !uuid 'e634d5d598073f17af03e0ddaab19cc0a04b7803'
+    oldFile: !uuid '0e27c77ec2f0af21fa0325421d78c3bf8a99ed16'
+  /DatabaseScripts/SQLite/InitData.sql:
+    newFile: !uuid 'ac10b697cd5ec28a56965ab24c353b1bb82aeb83'
+    oldFile: !uuid 'ab603154d63a3bd44f04365cb989fc8aec9f3767'
+gitCommitId: !uuid '4002527c2aab3caf85836cabe3900faad41758f2'
 renames: {
   }
-revisionId: 1038
+revisionId: 1039
