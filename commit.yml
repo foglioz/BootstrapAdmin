@@ -3,12 +3,12 @@ branches: {
   }
 fileChange:
   /Bootstrap.DataAccess.MongoDB:
-    newFile: !uuid 'b351c369af75f6fb3b3739c7205077e1109bdeba'
-    oldFile: !uuid '91443b6a500b94e733daf52674c61be101b9768c'
-  /Bootstrap.DataAccess.MongoDB/MongoDbAccessManager.cs:
-    newFile: !uuid '1dd300680beffd9f3274219964d806dff41a20a2'
-    oldFile: !uuid 'b935f0801eb41801bf8597817f35a4c00e0d761b'
-gitCommitId: !uuid '2e31c312856a69b6fa7c486b871565afb3ea8905'
+    newFile: !uuid 'e0aad6839bcc6aac6c0edb61c7f944259126cdda'
+    oldFile: !uuid 'b351c369af75f6fb3b3739c7205077e1109bdeba'
+  /Bootstrap.DataAccess.MongoDB/Log.cs:
+    newFile: !uuid '97e134b58d5262686b329af4db869b2f70df4314'
+    oldFile: !uuid 'd04b976dd295ed597327803b6840af0b4795b88b'
+gitCommitId: !uuid 'b008a8c46c9128e95b5b587d982d1ae51575d9ce'
 renames: {
   }
-revisionId: 1064
+revisionId: 1065
