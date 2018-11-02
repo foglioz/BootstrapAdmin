@@ -3,24 +3,24 @@ branches: {
   }
 fileChange:
   /Bootstrap.DataAccess:
-    newFile: !uuid '579a8756b2790f6707967c99de7ef1110fc0af35'
-    oldFile: !uuid '904a9409f5628a6907ba07ab303648c4b01a0a70'
+    newFile: !uuid '003755b5b5f74cc9f1a4d2cbedfce7165b650353'
+    oldFile: !uuid '579a8756b2790f6707967c99de7ef1110fc0af35'
   /Bootstrap.DataAccess.MySQL:
-    newFile: !uuid 'dcd367ded911baf76be58f0381b7f3414ee8785d'
-    oldFile: !uuid '7ac1358f32087a794ab41550b9e8305b385b0626'
-  /Bootstrap.DataAccess.MySQL/Menu.cs:
-    newFile: !uuid '1b3e3ac2e31fa1acf02df69d87226289741d01a5'
-    oldFile: !uuid '5360cc30fb31a875b4b749efadc6344a41b32003'
+    newFile: !uuid '5689ebe1f6ad3bc19d1553278f4217a5c9837c2d'
+    oldFile: !uuid 'dcd367ded911baf76be58f0381b7f3414ee8785d'
+  /Bootstrap.DataAccess.MySQL/Role.cs:
+    newFile: !uuid 'bc14605601c25e036af043c2db17f91114bdb874'
+    oldFile: !uuid '7d79dc5eb2b9207d827eb579c27c8b3f1bea1ece'
   /Bootstrap.DataAccess.SQLite:
-    newFile: !uuid 'a51590a6f8b5877e6c25dd6e0512defc49d1bde9'
-    oldFile: !uuid '8c4d5959114c2aea8e334517796ba340289b7c57'
-  /Bootstrap.DataAccess.SQLite/Menu.cs:
-    newFile: !uuid 'abbf093b5816f33fc8a331b9a6e1e3bf06712fff'
-    oldFile: !uuid '8da7ba2d2c99c53e99f64f6086f75de0d69aab08'
-  /Bootstrap.DataAccess/Menu.cs:
-    newFile: !uuid '7bfd7452ad37374f8d436f1972ad6882bc713a22'
-    oldFile: !uuid '785f3b2cf2339a3e82eb0f82838c967a61f49577'
-gitCommitId: !uuid 'ab6d78eb20d756a68fdc4caf333e34c704c4fbf3'
+    newFile: !uuid 'd798d27f5524696f332829733c68c9e8944bb465'
+    oldFile: !uuid 'a51590a6f8b5877e6c25dd6e0512defc49d1bde9'
+  /Bootstrap.DataAccess.SQLite/Role.cs:
+    newFile: !uuid '109fb23ca9e141a6d3f6d989da04bdc1d1815aa6'
+    oldFile: !uuid '4968527c753e2b6ec9bd4a3034f8c8363e8a9e84'
+  /Bootstrap.DataAccess/Role.cs:
+    newFile: !uuid 'f9d04fb3c88ddd137e0e68b4ef3c4df4df0c0e8c'
+    oldFile: !uuid 'b7a684e8c08b2845b0ecbc2b22885edc75fa68fc'
+gitCommitId: !uuid '2edaf9b961b4e9257741e08a36ac461ea067d152'
 renames: {
   }
-revisionId: 1103
+revisionId: 1104
