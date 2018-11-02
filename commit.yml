@@ -2,13 +2,64 @@
 branches: {
   }
 fileChange:
-  /Bootstrap.DataAccess:
-    newFile: !uuid 'b52bc429ede0e7876687a6c7eb5b46fc380af252'
-    oldFile: !uuid 'b41147a622cf8fb5960af47eedc7e1cc19738041'
-  /Bootstrap.DataAccess/Menu.cs:
-    newFile: !uuid '785f3b2cf2339a3e82eb0f82838c967a61f49577'
-    oldFile: !uuid '38c3223355498bf0e4349e8956dc01d274c617f5'
-gitCommitId: !uuid '9294cf1fc635c005b663cca499c269b3a5bdf96a'
+  /Bootstrap.Admin:
+    newFile: !uuid '6db3391e67d68e60690699d0409f2282258cbc99'
+    oldFile: !uuid 'e894f79529c73b543e529845ab55f73c4ff89902'
+  /Bootstrap.Admin/Bootstrap.Admin.csproj:
+    newFile: !uuid 'd84c2d2e913045b72abad08ac667a01f38930296'
+    oldFile: !uuid '4876094c206d1a835c908088710f68f26d5bfe1d'
+  /Bootstrap.Admin/appsettings.json:
+    newFile: !uuid '947b156e01ed2983fcf556a727d2f05a77601b65'
+    oldFile: !uuid '1228a49fb8d4746b5b7584116621547ce0d77b54'
+  /Bootstrap.DataAccess.MySQL:
+    newFile: !uuid '9100ba11688df9409acd6744b9170673bbf3c686'
+    oldFile: null
+  /Bootstrap.DataAccess.MySQL/Bootstrap.DataAccess.MySQL.csproj:
+    newFile: !uuid 'c0dfdc0ebcbcf2ba5ddd2e7e762825d609262a0d'
+    oldFile: null
+  /Bootstrap.DataAccess.MySQL/Dict.cs:
+    newFile: !uuid '563d03d94501de2bac9ae9a795f97988e108e5fb'
+    oldFile: null
+  /Bootstrap.DataAccess.MySQL/Exceptions.cs:
+    newFile: !uuid '5f6ee09c444e55fa770b215ffa195dbfa5540e5c'
+    oldFile: null
+  /Bootstrap.DataAccess.MySQL/Group.cs:
+    newFile: !uuid 'f6571f38c89b5369de27d594888e5b6a5f69c182'
+    oldFile: null
+  /Bootstrap.DataAccess.MySQL/Log.cs:
+    newFile: !uuid '8b10286ae5728b3162681d5de7f846292685053e'
+    oldFile: null
+  /Bootstrap.DataAccess.MySQL/Menu.cs:
+    newFile: !uuid '5360cc30fb31a875b4b749efadc6344a41b32003'
+    oldFile: null
+  /Bootstrap.DataAccess.MySQL/Message.cs:
+    newFile: !uuid '9621fce60740512472d569f73982183402aa8b3a'
+    oldFile: null
+  /Bootstrap.DataAccess.MySQL/Role.cs:
+    newFile: !uuid '7d79dc5eb2b9207d827eb579c27c8b3f1bea1ece'
+    oldFile: null
+  /Bootstrap.DataAccess.MySQL/Task.cs:
+    newFile: !uuid 'abc4cd42ad1dc2c07cf802bef21d526e0c024632'
+    oldFile: null
+  /Bootstrap.DataAccess.MySQL/User.cs:
+    newFile: !uuid 'b9a2dfd4d5733e1b5162817a2a9f7f9e730e11f5'
+    oldFile: null
+  /BootstrapAdmin.sln:
+    newFile: !uuid '48a751306b19f112a466937136ad43914abaabe6'
+    oldFile: !uuid 'a9a641a7cbbadc8ce8a684a476d294ed196ab7f4'
+  /DatabaseScripts:
+    newFile: !uuid '36877a1471e8c9bd740d49f79f9afbcab820472c'
+    oldFile: !uuid '0a0bdc1ef656e89a750b8da8c584f692652e53d7'
+  /DatabaseScripts/MySQL:
+    newFile: !uuid '21d3b84e3903dd6ca319f7ff1269c627dbff5f11'
+    oldFile: null
+  /DatabaseScripts/MySQL/initData.sql:
+    newFile: !uuid '4c69473cfb7c98cc4b0be5e76f0bbbf087033a81'
+    oldFile: null
+  /DatabaseScripts/MySQL/install.sql:
+    newFile: !uuid '8df5f9efad005c57969664103ce7cf3f2548286f'
+    oldFile: null
+gitCommitId: !uuid 'c5fde0ba3b5ba539aa618035896146ec73111b3f'
 renames: {
   }
-revisionId: 1097
+revisionId: 1098
