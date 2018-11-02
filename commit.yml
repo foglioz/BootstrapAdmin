@@ -2,13 +2,19 @@
 branches: {
   }
 fileChange:
-  /Bootstrap.DataAccess.MySQL:
-    newFile: !uuid '75d9b6bf6c7a3f223292c22c566906ac31a30ebf'
-    oldFile: !uuid 'b56981d9ccee00c754f07f36e0a95c696094566e'
-  /Bootstrap.DataAccess.MySQL/Menu.cs:
-    newFile: !uuid '78a2068b34fecaaaa5528cb38da59f260b69f77c'
-    oldFile: !uuid '1b3e3ac2e31fa1acf02df69d87226289741d01a5'
-gitCommitId: !uuid '540e781b1b0aa5992cb7a585113c0ceeee8b0757'
+  /Bootstrap.DataAccess:
+    newFile: !uuid '9990688c3e904e74e8653636ba40a3522587bb92'
+    oldFile: !uuid '891f4958ad13c7a7ee83f1c0c3552f8ef17eefe9'
+  /Bootstrap.DataAccess/Exceptions.cs:
+    newFile: !uuid '7dee6d87e6bf93785c9999dce39382dc1c0d5ac8'
+    oldFile: !uuid 'f7cdf032ad9eed2abde21fdb6b548f0a800cbcad'
+  /Bootstrap.DataAccess/Log.cs:
+    newFile: !uuid '2a43c3c3ada1091c66a9e22ef6109951fb9f6747'
+    oldFile: !uuid 'ffe1ba5c916a201dbf28643d3610ffabce7cd635'
+  /Bootstrap.DataAccess/Task.cs:
+    newFile: !uuid '4eb09e9fec428f146825302e1fbe5427ae3b08fb'
+    oldFile: !uuid 'ac25fbee41532654b5f4395502fea992809fd8ec'
+gitCommitId: !uuid '192a004511a72c6ac140e3ebc6e908de2d575b83'
 renames: {
   }
-revisionId: 1111
+revisionId: 1112
