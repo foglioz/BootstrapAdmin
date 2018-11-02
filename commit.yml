@@ -3,24 +3,24 @@ branches: {
   }
 fileChange:
   /Bootstrap.DataAccess:
-    newFile: !uuid 'd21ef87480c271d7f786c10e2d1b4d45360745f2'
-    oldFile: !uuid 'a6301b2fe6c2500a5ce9f9bc2dfdcbd0e0c72932'
+    newFile: !uuid '018f93292dd0063a30266163d8f2972d740f233c'
+    oldFile: !uuid 'd21ef87480c271d7f786c10e2d1b4d45360745f2'
   /Bootstrap.DataAccess.MySQL:
-    newFile: !uuid '2372931e97211d309b8237c89226d163c9aac1f1'
-    oldFile: !uuid 'b648acf5508b1879eb88956cd4403b0eaea6f159'
-  /Bootstrap.DataAccess.MySQL/User.cs:
-    newFile: !uuid '338458eade08c83c43e20b3feb996a61b22b8d83'
-    oldFile: !uuid '2a7f89b34bad0575c0e2b9b1b3a03f4b56624f17'
+    newFile: !uuid 'b56981d9ccee00c754f07f36e0a95c696094566e'
+    oldFile: !uuid '2372931e97211d309b8237c89226d163c9aac1f1'
+  /Bootstrap.DataAccess.MySQL/Log.cs:
+    newFile: !uuid '1b313ab0567ebc5f9584685f5c56268958db80ec'
+    oldFile: !uuid '8b10286ae5728b3162681d5de7f846292685053e'
   /Bootstrap.DataAccess.SQLite:
-    newFile: !uuid 'fa01293b448dcea6e309e8413223eda747ed1ccc'
-    oldFile: !uuid '944b81c56d01882a90124c052bde4dcbe2f3536d'
-  /Bootstrap.DataAccess.SQLite/User.cs:
-    newFile: !uuid '7f1cee0704a2c304fda423f6fd9b3799d9492027'
-    oldFile: !uuid 'bf8ea11d9a8280b5dce11870fbcdef6e70ace8fc'
-  /Bootstrap.DataAccess/User.cs:
-    newFile: !uuid 'c33da9df29dc7ffc4ca1d625ef4e2d48da676b03'
-    oldFile: !uuid 'efbe78fd8d50954a970600239a4912c90c23186c'
-gitCommitId: !uuid '75f3b34cc820f126197dd84691e61ccfdaeaa3bd'
+    newFile: !uuid '9bf970013734dcb6d21c8aeb80634c4dd5b28043'
+    oldFile: !uuid 'fa01293b448dcea6e309e8413223eda747ed1ccc'
+  /Bootstrap.DataAccess.SQLite/Log.cs:
+    newFile: !uuid '315d353d3be1dfcc8f2655afb5f30dd4be101a0a'
+    oldFile: !uuid '3040b5173a901c6e87581ce3ffb1c5b8d811bff9'
+  /Bootstrap.DataAccess/Log.cs:
+    newFile: !uuid 'd4a8376f70f17513c777cfebebcfe796b27692da'
+    oldFile: !uuid '1af582d15af9dde4cb15640767753f22ece3be1f'
+gitCommitId: !uuid 'a58fa8cd57987f75d4015f1187e804c50f5f5208'
 renames: {
   }
-revisionId: 1106
+revisionId: 1107
