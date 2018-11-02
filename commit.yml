@@ -3,18 +3,12 @@ branches: {
   }
 fileChange:
   /Bootstrap.DataAccess:
-    newFile: !uuid 'b41147a622cf8fb5960af47eedc7e1cc19738041'
-    oldFile: !uuid '5b69cbe9df64809c3f8e5324f1eddab56c038e2f'
-  /Bootstrap.DataAccess/Group.cs:
-    newFile: !uuid 'c276d6891cdcd0fd8c9b84dc9b587ebd6e3e020d'
-    oldFile: !uuid '2ec38996e31c7da7c09e731f132579e49fdd8a82'
-  /Bootstrap.DataAccess/Role.cs:
-    newFile: !uuid 'b7a684e8c08b2845b0ecbc2b22885edc75fa68fc'
-    oldFile: !uuid '5d16f644474f477b8e133ccf78035b6289ef81a8'
-  /Bootstrap.DataAccess/User.cs:
-    newFile: !uuid 'aef108b4679da3db5286a55ccc24e00eaed727ec'
-    oldFile: !uuid '704cb39a44c2d6e60f489bcbfa0daff5de771b21'
-gitCommitId: !uuid '8303249371072928dba8fc36f9f944bd43696b97'
+    newFile: !uuid 'b52bc429ede0e7876687a6c7eb5b46fc380af252'
+    oldFile: !uuid 'b41147a622cf8fb5960af47eedc7e1cc19738041'
+  /Bootstrap.DataAccess/Menu.cs:
+    newFile: !uuid '785f3b2cf2339a3e82eb0f82838c967a61f49577'
+    oldFile: !uuid '38c3223355498bf0e4349e8956dc01d274c617f5'
+gitCommitId: !uuid '9294cf1fc635c005b663cca499c269b3a5bdf96a'
 renames: {
   }
-revisionId: 1096
+revisionId: 1097
