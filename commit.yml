@@ -3,15 +3,24 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid '241cfdabc06961f7776272771c98240734d80bd8'
-    oldFile: !uuid 'c77c3263a7c144b63264e5df0ba344d0d3ecf69a'
+    newFile: !uuid 'b5a9574904434714a9be48902b874909f09ce7b2'
+    oldFile: !uuid '241cfdabc06961f7776272771c98240734d80bd8'
   /Bootstrap.Admin/Controllers:
-    newFile: !uuid '44a54763d27b54d153ae5767f9f9b2c1ef20cc8c'
-    oldFile: !uuid 'fe5d6e05c2268d7bfc1195ddcb1104b1e80fecc7'
-  /Bootstrap.Admin/Controllers/AdminController.cs:
-    newFile: !uuid '270b1772f4eb45c3ca64461831821447ac377cfd'
-    oldFile: !uuid '9fb1a204e71a9ad8c1aa7f42f74931825510c769'
-gitCommitId: !uuid '7adfa472a1cd475692e7b97f7587d1b72d239443'
+    newFile: !uuid '6f6e9a3032649fb55518562c854f610956e24806'
+    oldFile: !uuid '44a54763d27b54d153ae5767f9f9b2c1ef20cc8c'
+  /Bootstrap.Admin/Controllers/Api:
+    newFile: !uuid '51d891c6b8e304bcc3427f2499e840da97bc6711'
+    oldFile: !uuid '74976f15d91291e0aa809ca9a1407f6b2b768e2d'
+  /Bootstrap.Admin/Controllers/Api/RolesController.cs:
+    newFile: !uuid '7b716e921706cda5ad2343eae7337457fc9c2f58'
+    oldFile: !uuid '8f39454004e4df645d678e2e2bf9d0ca308cdead'
+  /Bootstrap.Admin/Query:
+    newFile: !uuid 'dba83067b1c8b1c5889903e10bcb45e9da777dea'
+    oldFile: !uuid '8fa8ba81aef0e4b35368c64bd8924d73f981d2f4'
+  /Bootstrap.Admin/Query/QueryRoleOption.cs:
+    newFile: !uuid 'bc13350ca2bbd062b2849da295925c86995e8181'
+    oldFile: !uuid '1d2df7bb6ea4fc50fe5681cf02e386ecfe02b562'
+gitCommitId: !uuid '15d7e31c8f7eb337b3645dae90dc22800468ee7a'
 renames: {
   }
-revisionId: 1119
+revisionId: 1120
