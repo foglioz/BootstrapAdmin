@@ -3,24 +3,24 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid 'b5a9574904434714a9be48902b874909f09ce7b2'
-    oldFile: !uuid '241cfdabc06961f7776272771c98240734d80bd8'
+    newFile: !uuid '4472f58d6baab3bcb2b0ec7850e7dce227c6cc68'
+    oldFile: !uuid 'b5a9574904434714a9be48902b874909f09ce7b2'
   /Bootstrap.Admin/Controllers:
-    newFile: !uuid '6f6e9a3032649fb55518562c854f610956e24806'
-    oldFile: !uuid '44a54763d27b54d153ae5767f9f9b2c1ef20cc8c'
+    newFile: !uuid '0b1e738096a77be04fc126d9d5ad4d43b3c20819'
+    oldFile: !uuid '6f6e9a3032649fb55518562c854f610956e24806'
   /Bootstrap.Admin/Controllers/Api:
-    newFile: !uuid '51d891c6b8e304bcc3427f2499e840da97bc6711'
-    oldFile: !uuid '74976f15d91291e0aa809ca9a1407f6b2b768e2d'
-  /Bootstrap.Admin/Controllers/Api/RolesController.cs:
-    newFile: !uuid '7b716e921706cda5ad2343eae7337457fc9c2f58'
-    oldFile: !uuid '8f39454004e4df645d678e2e2bf9d0ca308cdead'
+    newFile: !uuid '8c5e174b424a263b776b18a074c537e581630a40'
+    oldFile: !uuid '51d891c6b8e304bcc3427f2499e840da97bc6711'
+  /Bootstrap.Admin/Controllers/Api/GroupsController.cs:
+    newFile: !uuid '2f45498748b643cfab1664f9d576452de7cfb5a4'
+    oldFile: !uuid '72d6db336523f801536130682de935d0075bbf1a'
   /Bootstrap.Admin/Query:
-    newFile: !uuid 'dba83067b1c8b1c5889903e10bcb45e9da777dea'
-    oldFile: !uuid '8fa8ba81aef0e4b35368c64bd8924d73f981d2f4'
-  /Bootstrap.Admin/Query/QueryRoleOption.cs:
-    newFile: !uuid 'bc13350ca2bbd062b2849da295925c86995e8181'
-    oldFile: !uuid '1d2df7bb6ea4fc50fe5681cf02e386ecfe02b562'
-gitCommitId: !uuid '15d7e31c8f7eb337b3645dae90dc22800468ee7a'
+    newFile: !uuid '1d20c7028a551c097150fe765d4b19a7ec4c74fe'
+    oldFile: !uuid 'dba83067b1c8b1c5889903e10bcb45e9da777dea'
+  /Bootstrap.Admin/Query/QueryGroupOption.cs:
+    newFile: !uuid 'e09d4cfbed904f3f511885205f66a799102decbf'
+    oldFile: !uuid 'f12bd1a3cb2864d7c5936338bf49504a9098057b'
+gitCommitId: !uuid 'b81c9252cb22b7f4e8f6ab23af615ec71ed85853'
 renames: {
   }
-revisionId: 1120
+revisionId: 1121
