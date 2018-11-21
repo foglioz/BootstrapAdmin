@@ -3,21 +3,154 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid 'f91266aa8dd88cb2dabac80eb8e88c16ce768761'
-    oldFile: !uuid '329c6714d5aa36f17d37b3725e73b28a0881c1f1'
+    newFile: !uuid 'd48fce98ef9acc71c0cf622c45692786695bed6b'
+    oldFile: !uuid 'f91266aa8dd88cb2dabac80eb8e88c16ce768761'
+  /Bootstrap.Admin/Views:
+    newFile: !uuid 'd28cd598780d89b9157993a4c2400c00b29249d3'
+    oldFile: !uuid '87e2a642007abf6164104163f8f287767a06b662'
+  /Bootstrap.Admin/Views/Account:
+    newFile: !uuid 'aa31bd3c7b1605cbfc979f9ae9c6fffa7fcb8288'
+    oldFile: !uuid '2fbd807a159e65879953d4e78cf6a761fae01867'
+  /Bootstrap.Admin/Views/Account/Login.cshtml:
+    newFile: !uuid 'd5c975d8f76374a22d1cd72ca6ba341856d2eaa7'
+    oldFile: !uuid '09daa03a6e5879888b396a54e1d2413af7c7aa9f'
+  /Bootstrap.Admin/Views/Admin:
+    newFile: !uuid 'df8d23c77390f9481f2054cd933e98aa0ebcbb2c'
+    oldFile: !uuid 'ce3820458b05ca52c7b4d5745bfc2d7d28feb977'
+  /Bootstrap.Admin/Views/Admin/Logs.cshtml:
+    newFile: !uuid 'a93083ea8bbd3f72979cdf5562b7626aaa6aa8a7'
+    oldFile: !uuid '3db88498b8f5809274ef43d69bac0b3947a3eb33'
+  /Bootstrap.Admin/Views/Admin/Menus.cshtml:
+    newFile: !uuid '322069688a1dff0a39f9647df09cc47797f4f92f'
+    oldFile: !uuid 'f6dedba2b67cec0034fb227d6fb59ee0b90a4968'
+  /Bootstrap.Admin/Views/Admin/Roles.cshtml:
+    newFile: !uuid '1af01f20b740d62c3794352c0056e0714d66eee4'
+    oldFile: !uuid '9387a6fbaf829c8ba5d2b5fbcb9605fb990bca15'
+  /Bootstrap.Admin/Views/Admin/Settings.cshtml:
+    newFile: !uuid '16cf78cdafe68310443054f4c9331f63adc820a2'
+    oldFile: !uuid 'a84fde93116a4e7a14520df2eac553dcc7df6bf3'
+  /Bootstrap.Admin/Views/Shared:
+    newFile: !uuid '5a5b84e54ee8c0ee85d83e3319dcfc8a17e0ee23'
+    oldFile: !uuid '5520bbbe989c538007ec280781186541e3515876'
+  /Bootstrap.Admin/Views/Shared/_Bootstrap.cshtml:
+    newFile: !uuid '41926c6534146e619835c5d747cf1721b3265ed9'
+    oldFile: !uuid 'aca84bbd091d04e0cc7e1cefee2a52f425f7214a'
+  /Bootstrap.Admin/Views/Shared/_Default.cshtml:
+    newFile: !uuid '48412eb0ef346e99427fc46bc7076da5e2162bc4'
+    oldFile: !uuid '9468b365c5d324ba6a6c13d17e60ec6a85afca93'
   /Bootstrap.Admin/wwwroot:
-    newFile: !uuid '0e768b9b5ecef2befc4aaa035fa0c645a5925645'
-    oldFile: !uuid 'b1a641f46c4654f8e891fdb0f471fb634d52f58a'
+    newFile: !uuid 'b0c24a3a4ac10da341528165d256878cc0236710'
+    oldFile: !uuid '0e768b9b5ecef2befc4aaa035fa0c645a5925645'
+  /Bootstrap.Admin/wwwroot/css:
+    newFile: !uuid 'd6ba1d7ee343e4934c93bdd2e444e9f43682e830'
+    oldFile: !uuid '17a8b1a4b57c9de5162a2060b55ff56b1ac43b73'
+  /Bootstrap.Admin/wwwroot/css/jquery.nestable.css:
+    newFile: null
+    oldFile: !uuid '575af236c7bfef2b46e8107340c921704f71d8f9'
+  /Bootstrap.Admin/wwwroot/css/sweetalert.css:
+    newFile: null
+    oldFile: !uuid '76f159d7f0683d85d72f2a45059557ed6fc87ac6'
   /Bootstrap.Admin/wwwroot/js:
-    newFile: !uuid '439a2d1e776cc8c0a39db6362723170d53777ce1'
-    oldFile: !uuid 'a6c524e9721eb62135f76fe70f0cfc2dce472e63'
-  /Bootstrap.Admin/wwwroot/js/common-scripts.js:
-    newFile: !uuid '7305f2e798df5b8a7d0ffa0054d3562e76d8e386'
-    oldFile: !uuid '959b3406d2e0cca825cc5133f76901c09792ce9a'
+    newFile: !uuid 'ec85007fa5e6255a6783c9df7e9fe4bdb1f44579'
+    oldFile: !uuid '439a2d1e776cc8c0a39db6362723170d53777ce1'
+  /Bootstrap.Admin/wwwroot/js/jquery.nestable.js:
+    newFile: null
+    oldFile: !uuid '0405cf142c2bcf5ddac958c0c71a2ddbe3b4a805'
   /Bootstrap.Admin/wwwroot/js/longbow.common.js:
-    newFile: !uuid 'a1c893a3493ac42f536416afda4d17a781e46118'
-    oldFile: !uuid '1f36f9e850d022d67af6fcd407c45063b6a51494'
-gitCommitId: !uuid '71810fbaedd43653c4d79804f62ff7daa176d394'
-renames: {
-  }
-revisionId: 1133
+    newFile: null
+    oldFile: !uuid 'a1c893a3493ac42f536416afda4d17a781e46118'
+  /Bootstrap.Admin/wwwroot/js/longbow.dataentity.js:
+    newFile: null
+    oldFile: !uuid '02e4a8fe89fc642e2806618bb8d28f6b79a95897'
+  /Bootstrap.Admin/wwwroot/js/longbow.validate.js:
+    newFile: null
+    oldFile: !uuid '475b42be195256b8d6f9e56c7c02d146cc0f3641'
+  /Bootstrap.Admin/wwwroot/js/sweetalert.js:
+    newFile: null
+    oldFile: !uuid '7e294b8b6af6e15b21466beb0d0210b13951455c'
+  /Bootstrap.Admin/wwwroot/js/sweetalert.min.js:
+    newFile: null
+    oldFile: !uuid '5c997b4451129fa21b655c7b87ab8c2fbd1d4def'
+  /Bootstrap.Admin/wwwroot/js/theme.js:
+    newFile: null
+    oldFile: !uuid '080dd8175d79f3cac374bc5af4127622dd1bec51'
+  /Bootstrap.Admin/wwwroot/lib:
+    newFile: !uuid 'b8d9dbde8d7b27f97f5d6e6ab6a44e220d42b1b3'
+    oldFile: !uuid 'f6f33f4a151057935550d087119d2448ad03c4d8'
+  /Bootstrap.Admin/wwwroot/lib/longbow:
+    newFile: !uuid 'f89278854e5c050d265e41f68c4302f887968742'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/lib/longbow/longbow.common.js:
+    newFile: !uuid 'bcbbb44ff150b3757da06aa1bf7445315e112118'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/lib/longbow/longbow.dataentity.js:
+    newFile: !uuid '02e4a8fe89fc642e2806618bb8d28f6b79a95897'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/lib/longbow/longbow.validate.js:
+    newFile: !uuid 'efaa7c5034d8346e2ff9a2d9d18d092e121b2e3f'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/lib/nestable:
+    newFile: !uuid '582b3482715a7f43476ba728bdb365922549a5b0'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/lib/nestable/jquery.nestable.css:
+    newFile: !uuid '575af236c7bfef2b46e8107340c921704f71d8f9'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/lib/nestable/jquery.nestable.js:
+    newFile: !uuid '0405cf142c2bcf5ddac958c0c71a2ddbe3b4a805'
+    oldFile: null
+  /Bootstrap.Client:
+    newFile: !uuid 'c8ea6155a9a608eda94d68f02a8f0e9790664bbe'
+    oldFile: !uuid '8bc6a2adf8f137e19aafc74bbdb678e88ff9a729'
+  /Bootstrap.Client/Views:
+    newFile: !uuid '1bd69500999f92ea7cd87dd22a607aeb34640942'
+    oldFile: !uuid '292d3f2eadfe3ef1ca60f38e6a24e4d24edf116b'
+  /Bootstrap.Client/Views/Shared:
+    newFile: !uuid '4dc825762e3b9816c2a61ade9d46328134bd18ba'
+    oldFile: !uuid '99dbf7aced99b53958934627062d9e31f92e68e1'
+  /Bootstrap.Client/Views/Shared/_Layout.cshtml:
+    newFile: !uuid '976361869f3d8727b4b50d4781c50a33eab747dd'
+    oldFile: !uuid '17407590b2e19831b6659a84722934b91e758a78'
+  /Bootstrap.Client/Views/Shared/_Root.cshtml:
+    newFile: !uuid '1fcfc944e47c9bf8518ba1d02878b5ee5fddd975'
+    oldFile: !uuid '85d4ebb92a51d271035daef8fd071f244e8c17dc'
+  /Bootstrap.Client/wwwroot:
+    newFile: !uuid '8d6cbad69fe0c9b3c95ac0cd2b22be095acb9565'
+    oldFile: !uuid '29079f48bc60ff5f10e162be993d0ce1f42a4760'
+  /Bootstrap.Client/wwwroot/js:
+    newFile: !uuid '726d025cfe021c7c6c0536ca486178b74ab9d863'
+    oldFile: !uuid '6fe56692c4626236158b17e95f1aeac4453d28e2'
+  /Bootstrap.Client/wwwroot/js/longbow.common.js:
+    newFile: null
+    oldFile: !uuid '1ad4ca263d874f261d1f3d9f91d77a8295dd49a2'
+  /Bootstrap.Client/wwwroot/js/longbow.dataentity.js:
+    newFile: null
+    oldFile: !uuid '02e4a8fe89fc642e2806618bb8d28f6b79a95897'
+  /Bootstrap.Client/wwwroot/js/longbow.validate.js:
+    newFile: null
+    oldFile: !uuid '7f82352a3094ae1035906630e951820246d766f7'
+  /Bootstrap.Client/wwwroot/lib:
+    newFile: !uuid '9ffa45ee738c9bcf3aec7641fc2c77fe1e822937'
+    oldFile: !uuid 'c11e9cb0aaad819dab2074f09b97821276d5488a'
+  /Bootstrap.Client/wwwroot/lib/longbow:
+    newFile: !uuid 'b9198cd209053211de3c92e0c102f9664699db1f'
+    oldFile: null
+  /Bootstrap.Client/wwwroot/lib/longbow/longbow.common.js:
+    newFile: !uuid '1ad4ca263d874f261d1f3d9f91d77a8295dd49a2'
+    oldFile: null
+  /Bootstrap.Client/wwwroot/lib/longbow/longbow.dataentity.js:
+    newFile: !uuid '02e4a8fe89fc642e2806618bb8d28f6b79a95897'
+    oldFile: null
+  /Bootstrap.Client/wwwroot/lib/longbow/longbow.validate.js:
+    newFile: !uuid '7f82352a3094ae1035906630e951820246d766f7'
+    oldFile: null
+gitCommitId: !uuid '3b70adecede12bd0a4f14a417e1b6d351b66f2d0'
+renames:
+  /Bootstrap.Admin/wwwroot/lib/longbow/longbow.common.js: /Bootstrap.Admin/wwwroot/js/longbow.common.js
+  /Bootstrap.Admin/wwwroot/lib/longbow/longbow.dataentity.js: /Bootstrap.Admin/wwwroot/js/longbow.dataentity.js
+  /Bootstrap.Admin/wwwroot/lib/longbow/longbow.validate.js: /Bootstrap.Admin/wwwroot/js/longbow.validate.js
+  /Bootstrap.Admin/wwwroot/lib/nestable/jquery.nestable.css: /Bootstrap.Admin/wwwroot/css/jquery.nestable.css
+  /Bootstrap.Admin/wwwroot/lib/nestable/jquery.nestable.js: /Bootstrap.Admin/wwwroot/js/jquery.nestable.js
+  /Bootstrap.Client/wwwroot/lib/longbow/longbow.common.js: /Bootstrap.Client/wwwroot/js/longbow.common.js
+  /Bootstrap.Client/wwwroot/lib/longbow/longbow.dataentity.js: /Bootstrap.Client/wwwroot/js/longbow.dataentity.js
+  /Bootstrap.Client/wwwroot/lib/longbow/longbow.validate.js: /Bootstrap.Client/wwwroot/js/longbow.validate.js
+revisionId: 1134
