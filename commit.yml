@@ -3,30 +3,18 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid '2df27ecfb7bea49a19d1af2c89b8557aa5f981bc'
-    oldFile: !uuid 'd48fce98ef9acc71c0cf622c45692786695bed6b'
+    newFile: !uuid '93f5adcdb9223869ddfc6753c3730d2ad473968e'
+    oldFile: !uuid '2df27ecfb7bea49a19d1af2c89b8557aa5f981bc'
   /Bootstrap.Admin/Views:
-    newFile: !uuid '5036b0caf63197c589deac0d21e57f80df28ad58'
-    oldFile: !uuid 'd28cd598780d89b9157993a4c2400c00b29249d3'
+    newFile: !uuid '0646733299a0c39f93b337691c6e10b4a2389439'
+    oldFile: !uuid '5036b0caf63197c589deac0d21e57f80df28ad58'
   /Bootstrap.Admin/Views/Admin:
-    newFile: !uuid '51391d00fdc162af60491edeb9f0a68198aa0d07'
-    oldFile: !uuid 'df8d23c77390f9481f2054cd933e98aa0ebcbb2c'
-  /Bootstrap.Admin/Views/Admin/Dicts.cshtml:
-    newFile: !uuid 'a8714f6e16ad8c0cd170ccae2620a2025dd5d305'
-    oldFile: !uuid '8f81fc9e2a16bfe0e8a680985ec749af3b136e5a'
-  /Bootstrap.Admin/Views/Admin/Menus.cshtml:
-    newFile: !uuid '8020e73800ef06f96bec5d35967ee54dc8876aa8'
-    oldFile: !uuid '322069688a1dff0a39f9647df09cc47797f4f92f'
-  /Bootstrap.Admin/wwwroot:
-    newFile: !uuid 'cb8272a8217910e33246998dae3835270734f63b'
-    oldFile: !uuid 'b0c24a3a4ac10da341528165d256878cc0236710'
-  /Bootstrap.Admin/wwwroot/css:
-    newFile: !uuid '49ca212a9dfaf9a6362c3083b1c9835af30dd0c8'
-    oldFile: !uuid 'd6ba1d7ee343e4934c93bdd2e444e9f43682e830'
-  /Bootstrap.Admin/wwwroot/css/theme-responsive.css:
-    newFile: !uuid '8d5c5505afb1801f1a04791e33b3d6b115f84987'
-    oldFile: !uuid '4ec92f027398387bc4c5c3b958446a8c31b1b491'
-gitCommitId: !uuid 'b0004c957e88ee677cc8e54a83818e64550983de'
+    newFile: !uuid 'ab1f5b151bbc171f5e748564fab5cfc19e0425f4'
+    oldFile: !uuid '51391d00fdc162af60491edeb9f0a68198aa0d07'
+  /Bootstrap.Admin/Views/Admin/Notifications.cshtml:
+    newFile: !uuid 'c0d9491b8e3ef0a2a1de4ee805f085e1c3fa7ba1'
+    oldFile: !uuid 'ecf3ad7e7880b3a9b8b2050db0ebc3d5823f7009'
+gitCommitId: !uuid 'fc461746a0c50d05279a3a1df935561e0936c438'
 renames: {
   }
-revisionId: 1135
+revisionId: 1136
