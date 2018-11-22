@@ -3,21 +3,27 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid 'ed31fa704863ed190fa4572788af8a8a57c3a3c6'
-    oldFile: !uuid '9e330614eba9b8af701e3c406d19af9f353e4dc1'
-  /Bootstrap.Admin/Views:
-    newFile: !uuid 'a24e666cf0382e0a01bab01f776354bc46384430'
-    oldFile: !uuid '541a70fe3122d7df6906e9f3224533bd42eb0d7f'
-  /Bootstrap.Admin/Views/Admin:
-    newFile: !uuid 'c5a7e14e1a64a37cf73222596fc7a1d1418fb659'
-    oldFile: !uuid 'c39d79df829697db3f6dcd348a371e72e2abd4d6'
-  /Bootstrap.Admin/Views/Admin/Dicts.cshtml:
-    newFile: !uuid '49db7e7606a0da514084eae3d2a38e247c55e0a9'
-    oldFile: !uuid 'a8714f6e16ad8c0cd170ccae2620a2025dd5d305'
-  /Bootstrap.Admin/Views/Admin/Users.cshtml:
-    newFile: !uuid '63550265a11d67a030593b8df59f2a7b415048b7'
-    oldFile: !uuid '2abf96b525aa3a99d3e3c4ae06ea3c41839bcbc3'
-gitCommitId: !uuid '5a74ac6ad43008b4661cd85a455999bb615471a3'
+    newFile: !uuid '2652eb03cd6762c394768aee9874fd1d0767a5ff'
+    oldFile: !uuid 'ed31fa704863ed190fa4572788af8a8a57c3a3c6'
+  /Bootstrap.Admin/wwwroot:
+    newFile: !uuid 'f3eb0b93f71548b03794adae4c9d9af5c4c16f82'
+    oldFile: !uuid 'cb8272a8217910e33246998dae3835270734f63b'
+  /Bootstrap.Admin/wwwroot/js:
+    newFile: !uuid '9c5938705be46ebe3de42ad7990e1b88fcd01de9'
+    oldFile: !uuid 'ec85007fa5e6255a6783c9df7e9fe4bdb1f44579'
+  /Bootstrap.Admin/wwwroot/js/profiles.js:
+    newFile: !uuid '3ff7edaf788ea090a4fbf7d79f31bf9eb801d729'
+    oldFile: !uuid 'e2ec0f34f859efb4e8d4ced37bb3e12565a4cd14'
+  /Bootstrap.Admin/wwwroot/lib:
+    newFile: !uuid '2c659c54c3417347f6eb5b03112fc499052554cc'
+    oldFile: !uuid 'b8d9dbde8d7b27f97f5d6e6ab6a44e220d42b1b3'
+  /Bootstrap.Admin/wwwroot/lib/longbow:
+    newFile: !uuid '8ed9bc4ba5de460bd18cdef44ea8d0f0f00aed06'
+    oldFile: !uuid 'f89278854e5c050d265e41f68c4302f887968742'
+  /Bootstrap.Admin/wwwroot/lib/longbow/longbow.dataentity.js:
+    newFile: !uuid '26817fe48e7db8491eca76376ac278611672d33d'
+    oldFile: !uuid '02e4a8fe89fc642e2806618bb8d28f6b79a95897'
+gitCommitId: !uuid '1367bd7a2cac14a378278a26314785f1065821d2'
 renames: {
   }
-revisionId: 1141
+revisionId: 1142
