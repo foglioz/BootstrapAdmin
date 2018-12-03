@@ -3,27 +3,21 @@ branches: {
   }
 fileChange:
   /Bootstrap.Client:
-    newFile: !uuid 'c249c7bca7b85367541e0d0da9f4dcefd9fb335a'
-    oldFile: !uuid 'db504d7a72d689489a7665ca3db529939f02d33e'
+    newFile: !uuid '2f7a99d4a6fb72ce5233461c0f31c5796d62243d'
+    oldFile: !uuid 'c249c7bca7b85367541e0d0da9f4dcefd9fb335a'
   /Bootstrap.Client/wwwroot:
-    newFile: !uuid 'bb3a4c918c285487f60e2f6afcd3fce9eba90773'
-    oldFile: !uuid 'd4ea653f4466a75fce41b0969fa721cc619ae8da'
-  /Bootstrap.Client/wwwroot/css:
-    newFile: !uuid '2db4be097b3c5d62ff4ade149435d42d6d829121'
-    oldFile: !uuid '2222fcf357e7324e2871519a0c4942dd9ac4cae7'
-  /Bootstrap.Client/wwwroot/css/theme.css:
-    newFile: !uuid '05402d83721b198369a96337d9a9e66b89250d9e'
-    oldFile: !uuid 'ed061f721af1f4717eb6dee5058aab8e726022d8'
+    newFile: !uuid 'a4d80882a5dd6ac4842e7576084a8eaa2306040a'
+    oldFile: !uuid 'bb3a4c918c285487f60e2f6afcd3fce9eba90773'
   /Bootstrap.Client/wwwroot/lib:
-    newFile: !uuid 'e48ed29766e9e65b19bf3c6cac4f772b97a245c7'
-    oldFile: !uuid 'a5197efbb3db7b684acf763835c3902f9b479c54'
+    newFile: !uuid '1aea5dd965b900ea22af8dea882a9ee4fd6d3ede'
+    oldFile: !uuid 'e48ed29766e9e65b19bf3c6cac4f772b97a245c7'
   /Bootstrap.Client/wwwroot/lib/longbow:
-    newFile: !uuid '374a1acfed37b6611711a9ac8dd0f6e2cc043020'
-    oldFile: !uuid '79f3e9ccc9c42c806ce74fba53bb2c317577df3c'
-  /Bootstrap.Client/wwwroot/lib/longbow/longbow.validate.js:
-    newFile: !uuid 'aa70bb63c80751d6ccabef0714f3015d2155a5c0'
-    oldFile: !uuid 'efaa7c5034d8346e2ff9a2d9d18d092e121b2e3f'
-gitCommitId: !uuid '992f180759086f928e9af0576d8893d0711ecc68'
+    newFile: !uuid 'dcf26e65e91338acce8c2776e9b5b575c4012d4a'
+    oldFile: !uuid '374a1acfed37b6611711a9ac8dd0f6e2cc043020'
+  /Bootstrap.Client/wwwroot/lib/longbow/longbow.common.js:
+    newFile: !uuid '0994e6c435fdeca662d2bc0afed1eb42e439babd'
+    oldFile: !uuid '6ed45e4c1cfa21720cf3938540009fb6e69eafa2'
+gitCommitId: !uuid 'ec7ed50e18b992763ab35e8a490294dbdbe09c43'
 renames: {
   }
-revisionId: 1167
+revisionId: 1168
