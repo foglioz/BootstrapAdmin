@@ -2,46 +2,19 @@
 branches: {
   }
 fileChange:
-  /Bootstrap.Admin:
-    newFile: !uuid '63f8f087f49cd80a07e6ce1f7b738d445b5edbe0'
-    oldFile: !uuid '9c931e35728d3dcc0a9416c5f1a2e3b637286d7f'
-  /Bootstrap.Admin/Bootstrap.Admin.csproj:
-    newFile: !uuid 'd2f07f4e2ba1a97456fdb6a13c0a26b5ace30680'
-    oldFile: !uuid 'cf97df74c0a15fb8826feb02826d3cfd8853e218'
-  /Bootstrap.Client:
-    newFile: !uuid 'bd7824bda2ab3bfb200ea0e9b765df8342f383f7'
-    oldFile: !uuid '33908e849ddbe54efa135bbc0486424cf22af244'
-  /Bootstrap.Client.DataAccess:
-    newFile: !uuid '8d3f0202b1f39c2cfc574aaa13bc0edacbe8230e'
-    oldFile: !uuid '6c1941253b6a9ab147ce596c7228bb597f1e6e36'
-  /Bootstrap.Client.DataAccess/Bootstrap.Client.DataAccess.csproj:
-    newFile: !uuid '4d782cc0ae4eeed0d3cbe36faa9a7bd486ff180d'
-    oldFile: !uuid '7c1e13fde020ce4e8549f923c1df0a6b858eba22'
-  /Bootstrap.Client/Bootstrap.Client.csproj:
-    newFile: !uuid 'c910d387a4c97940fb2d5fc0111b6de48cb69408'
-    oldFile: !uuid '739ebbb5e839e49b30ded23630e9ad857f0d165d'
-  /Bootstrap.DataAccess:
-    newFile: !uuid '1b16782b6310c2c0f2ac5a2111eb943a71bbc9a5'
-    oldFile: !uuid 'dec5be214c785655b1f958a12943c2bed0e0bbae'
-  /Bootstrap.DataAccess.SQLite:
-    newFile: !uuid '18af1ffabb5e4d9fc9cc0a5ea1586879f1f52a4e'
-    oldFile: !uuid 'b019653738754ef9585e36c8240c477b27233eaa'
-  /Bootstrap.DataAccess.SQLite/Bootstrap.DataAccess.SQLite.csproj:
-    newFile: !uuid '7dc06d4853c89d3f8977869e53cf63f6ea032b43'
-    oldFile: !uuid 'cb44e18a74802a3a62af5c8d75c964aa9b044d21'
-  /Bootstrap.DataAccess/Bootstrap.DataAccess.csproj:
-    newFile: !uuid '7c4c9d7e75d34e25768be2dc560fb6181e7be3bb'
-    oldFile: !uuid 'c34acfb57dde09371f9323238047a9bb3a772193'
   /BootstrapAdmin.sln:
-    newFile: !uuid '5ec99d6858c5cc8d6f1c00e0d3367768a95519b9'
-    oldFile: !uuid 'ba3a4bcf5d9ec0035c65c9f518d1983db7700563'
-  /Scripts:
-    newFile: !uuid '47ab7e1c57b0c34854050a2d942a5c7e590f6825'
-    oldFile: !uuid '279089cdbb5a82867aa05a7ef8888ec6b04488f2'
-  /Scripts/Longbow.lic:
-    newFile: !uuid '8d0114d183cf929e44a501389bc271fae5c57281'
-    oldFile: null
-gitCommitId: !uuid 'e7c7727e6799b4a2b9e30ac06a7c35236a14e743'
+    newFile: !uuid '740340caf8b55994e80f3cd6f76f05a998764d7e'
+    oldFile: !uuid '5ec99d6858c5cc8d6f1c00e0d3367768a95519b9'
+  /DatabaseScripts:
+    newFile: !uuid '2a2a76fb095de98bb8433a129e41f492f62a11c3'
+    oldFile: !uuid '72169d3b37784a28c4b6677cb87614b608ba33cb'
+  /DatabaseScripts/Readme.txt:
+    newFile: null
+    oldFile: !uuid 'e69de29bb2d1d6434b8b29ae775ad8c2e48c5391'
+  /README.md:
+    newFile: !uuid 'e607ded978c446cf8028fd6447de27a37b9c7f73'
+    oldFile: !uuid 'c5af6260987c2338069dc2f56ed7f719074cc49e'
+gitCommitId: !uuid 'fd1ddd60979bf06921565e58a2de8bd29bebe508'
 renames: {
   }
-revisionId: 1171
+revisionId: 1172
