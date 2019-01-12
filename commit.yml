@@ -3,18 +3,24 @@ branches: {
   }
 fileChange:
   /DatabaseScripts:
-    newFile: !uuid '3dc78a32fbee8d9cc5169e8e25e4625d6dfaabcd'
-    oldFile: !uuid 'b0fe9bdd0da22b4b1ac16dde3bb674bba65534f1'
+    newFile: !uuid 'f070e3a2e9cb6c38021fa15a985159ead06feb12'
+    oldFile: !uuid '3dc78a32fbee8d9cc5169e8e25e4625d6dfaabcd'
   /DatabaseScripts/Install.sql:
-    newFile: !uuid '57d692479af89c2d1b0182edee398b5a2003cc1f'
-    oldFile: !uuid 'd996481be187539733dc0d3587c2a97c489ce206'
-  /DatabaseScripts/MongoDB:
-    newFile: !uuid '2c995812d8f16f7cb355f7bb43e0a83cb7dc1400'
-    oldFile: !uuid '3525b9d565e803667792a20f3274aca71b90182d'
-  /DatabaseScripts/MongoDB/BootstrapAdmin.Users.json:
-    newFile: !uuid 'edbb7810d0dcf26671f37280b748a646a230a202'
-    oldFile: !uuid '71b5861c5b89f7fbd36d9dc17738c03e97a8daba'
-gitCommitId: !uuid '79ab2941db0309e8117d31865f3a40c8c42cc38b'
+    newFile: !uuid '2d0b501a57d1227944558d878263376bad8741c7'
+    oldFile: !uuid '57d692479af89c2d1b0182edee398b5a2003cc1f'
+  /DatabaseScripts/MySQL:
+    newFile: !uuid 'd1192d64663d0c7a43f4745ccdab7787c6919cdf'
+    oldFile: !uuid '9dc1be934729e0a9282d1d1fabe5fe2a3f749662'
+  /DatabaseScripts/MySQL/install.sql:
+    newFile: !uuid 'ba0d068587294f26a80ed9992b844537bbd9fc67'
+    oldFile: !uuid '8df5f9efad005c57969664103ce7cf3f2548286f'
+  /DatabaseScripts/SQLite:
+    newFile: !uuid '17656b16bead66ae004a037a5d72ad0a97c8b38b'
+    oldFile: !uuid 'a97bf9d0648edd6fb3a19a0a2bcb7674e0e3b668'
+  /DatabaseScripts/SQLite/Install.sql:
+    newFile: !uuid 'd919bdfccec42ffe6c054ce2f97d477d8f25fac6'
+    oldFile: !uuid 'a5dc66a200ead5b737eac100ce626cf0f3b0428a'
+gitCommitId: !uuid '8361a4cd4c3f87c952db279fba2f7bc17cab0942'
 renames: {
   }
-revisionId: 1176
+revisionId: 1177
