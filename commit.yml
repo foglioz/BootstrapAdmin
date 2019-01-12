@@ -2,22 +2,13 @@
 branches: {
   }
 fileChange:
-  /.gitignore:
-    newFile: !uuid 'f9d1a381881eff6670adb3a014b0b2e3e7818b20'
-    oldFile: !uuid 'c8bb91df65e92cfff01c9c45404ed9c36e17b163'
-  /UniTest:
-    newFile: !uuid '216ac3a68707165f0fa0266518db501f4e0c8e5d'
-    oldFile: !uuid 'e24695cdeda88461d36665602b8787683e4bae68'
-  /UniTest/DB:
-    newFile: !uuid '9d10c44d19eba22e225d71c4b67e8932fcdf1006'
-    oldFile: null
-  /UniTest/DB/UnitTest.db:
-    newFile: !uuid '105f3404e0d441227bbe6578532b48184f861bdd'
-    oldFile: null
-  /UniTest/UniTest.csproj:
-    newFile: !uuid '22026dd419af3c909312c379d59243a273fa1c98'
-    oldFile: !uuid '4e61d3946395538075740ea8b8dad0a4dd60f8f3'
-gitCommitId: !uuid 'd1dbba212a364a7ea8af947ddc0ef8bfc11d96ba'
+  /Bootstrap.Admin:
+    newFile: !uuid '63a6611259556bc726f6734cc251f16351b73f71'
+    oldFile: !uuid '6c05ec8120fd10dd17cd6d2e789a7b11c4c12ae8'
+  /Bootstrap.Admin/Bootstrap.Admin.csproj:
+    newFile: !uuid 'fe8c7d11c663cfe24fe7cec5c4247fdc4fbdf642'
+    oldFile: !uuid 'b03f96ad62185f8b9540c83fc122bd852f834d8d'
+gitCommitId: !uuid '441e41dc85be688090d264e6242f54c01bf2250f'
 renames: {
   }
-revisionId: 1179
+revisionId: 1180
