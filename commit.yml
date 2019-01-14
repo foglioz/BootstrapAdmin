@@ -2,114 +2,46 @@
 branches: {
   }
 fileChange:
-  /BootstrapAdmin.sln:
-    newFile: !uuid '24020a88dc116327b6caf4438b883fa0ea05a20d'
-    oldFile: !uuid '696b979cc49b3698608041a75cae4e782f135cb5'
-  /UniTest:
-    newFile: null
-    oldFile: !uuid '76e62440ea42cb16a99b96db40f1bc662f79a697'
-  /UniTest/Bootstrap.DataAccess:
-    newFile: null
-    oldFile: !uuid 'a97f207e8188c51da0800c2255c9d320cce3105f'
-  /UniTest/Bootstrap.DataAccess/BootstrapAdminStartup.cs:
-    newFile: null
-    oldFile: !uuid '11b94996d971f96371faa8f19d75137305a6192c'
-  /UniTest/Bootstrap.DataAccess/DictsTest.cs:
-    newFile: null
-    oldFile: !uuid 'cdd32ff56b7a38b28a6009cdaa13b7d2059a0ea6'
-  /UniTest/Bootstrap.DataAccess/ExceptionsTest.cs:
-    newFile: null
-    oldFile: !uuid 'ddfa809a1aba369510683dd9b4abf83d3d0c6509'
-  /UniTest/Bootstrap.DataAccess/GroupsTest.cs:
-    newFile: null
-    oldFile: !uuid 'b13ad763692ef397754f95a39a795289d4b04120'
-  /UniTest/Bootstrap.DataAccess/LogsTest.cs:
-    newFile: null
-    oldFile: !uuid '49b1c1b0c722eb071e7fd184ce8f8cbbe0e5d5e5'
-  /UniTest/Bootstrap.DataAccess/MenusTest.cs:
-    newFile: null
-    oldFile: !uuid 'fff9e88c72c7116870801f6b444ab68ac6ec043c'
-  /UniTest/Bootstrap.DataAccess/MessagesTest.cs:
-    newFile: null
-    oldFile: !uuid '61a2fd6c6c575bf577189e53302d9fbbe3e1e1b4'
-  /UniTest/Bootstrap.DataAccess/RolesTest.cs:
-    newFile: null
-    oldFile: !uuid '0849417883ba328b5157bd20ab0a86a27e82a821'
-  /UniTest/Bootstrap.DataAccess/TasksTest.cs:
-    newFile: null
-    oldFile: !uuid '5c1b28998342c6d9a0a605f8519cda0d248adae9'
-  /UniTest/Bootstrap.DataAccess/UsersTest.cs:
-    newFile: null
-    oldFile: !uuid 'db1678e42d160edbbeb8864c1506b410c6c2d555'
-  /UniTest/DB:
-    newFile: null
-    oldFile: !uuid '9d10c44d19eba22e225d71c4b67e8932fcdf1006'
-  /UniTest/DB/UnitTest.db:
-    newFile: null
-    oldFile: !uuid '105f3404e0d441227bbe6578532b48184f861bdd'
-  /UniTest/UniTest.csproj:
-    newFile: null
-    oldFile: !uuid '22026dd419af3c909312c379d59243a273fa1c98'
-  /UnitTest:
-    newFile: !uuid '5035c6235647df089d705ca811bbbfe14cdcc2c4'
-    oldFile: null
-  /UnitTest/Bootstrap.DataAccess:
-    newFile: !uuid '9ab0d1ec537555f0f94e75c297e4dc61c60ffb05'
-    oldFile: null
-  /UnitTest/Bootstrap.DataAccess/BootstrapAdminStartup.cs:
-    newFile: !uuid 'a378e5edfd17acac3bb95e568400afaded716896'
-    oldFile: null
-  /UnitTest/Bootstrap.DataAccess/DictsTest.cs:
-    newFile: !uuid 'cdd32ff56b7a38b28a6009cdaa13b7d2059a0ea6'
-    oldFile: null
-  /UnitTest/Bootstrap.DataAccess/ExceptionsTest.cs:
-    newFile: !uuid '5153fd596bee49c04599459bda53dc54074c8ef8'
-    oldFile: null
-  /UnitTest/Bootstrap.DataAccess/GroupsTest.cs:
-    newFile: !uuid 'b13ad763692ef397754f95a39a795289d4b04120'
-    oldFile: null
-  /UnitTest/Bootstrap.DataAccess/LogsTest.cs:
-    newFile: !uuid '8493ba0c644f32fc227fccfef4c047fb65e3afec'
-    oldFile: null
-  /UnitTest/Bootstrap.DataAccess/MenusTest.cs:
-    newFile: !uuid 'fff9e88c72c7116870801f6b444ab68ac6ec043c'
-    oldFile: null
-  /UnitTest/Bootstrap.DataAccess/MessagesTest.cs:
-    newFile: !uuid '61a2fd6c6c575bf577189e53302d9fbbe3e1e1b4'
-    oldFile: null
-  /UnitTest/Bootstrap.DataAccess/RolesTest.cs:
-    newFile: !uuid '0849417883ba328b5157bd20ab0a86a27e82a821'
-    oldFile: null
-  /UnitTest/Bootstrap.DataAccess/TasksTest.cs:
-    newFile: !uuid '5c1b28998342c6d9a0a605f8519cda0d248adae9'
-    oldFile: null
-  /UnitTest/Bootstrap.DataAccess/UsersTest.cs:
-    newFile: !uuid '2536c298d45b295b255d5a4825e157608cdadd50'
-    oldFile: null
-  /UnitTest/DB:
-    newFile: !uuid '9d10c44d19eba22e225d71c4b67e8932fcdf1006'
-    oldFile: null
-  /UnitTest/DB/UnitTest.db:
-    newFile: !uuid '105f3404e0d441227bbe6578532b48184f861bdd'
-    oldFile: null
-  /UnitTest/TestHelper.cs:
-    newFile: !uuid '7c55244ddf91576ddc0ef34875e25bc631b5302f'
-    oldFile: null
-  /UnitTest/UniTest.csproj:
-    newFile: !uuid '182f133342c52bce71bdd94e658c1f4ac69a60aa'
-    oldFile: null
-gitCommitId: !uuid '9aab788ea7e3980710a7615e7e55b585f1d9bc10'
-renames:
-  /UnitTest/Bootstrap.DataAccess/BootstrapAdminStartup.cs: /UniTest/Bootstrap.DataAccess/BootstrapAdminStartup.cs
-  /UnitTest/Bootstrap.DataAccess/DictsTest.cs: /UniTest/Bootstrap.DataAccess/DictsTest.cs
-  /UnitTest/Bootstrap.DataAccess/ExceptionsTest.cs: /UniTest/Bootstrap.DataAccess/ExceptionsTest.cs
-  /UnitTest/Bootstrap.DataAccess/GroupsTest.cs: /UniTest/Bootstrap.DataAccess/GroupsTest.cs
-  /UnitTest/Bootstrap.DataAccess/LogsTest.cs: /UniTest/Bootstrap.DataAccess/LogsTest.cs
-  /UnitTest/Bootstrap.DataAccess/MenusTest.cs: /UniTest/Bootstrap.DataAccess/MenusTest.cs
-  /UnitTest/Bootstrap.DataAccess/MessagesTest.cs: /UniTest/Bootstrap.DataAccess/MessagesTest.cs
-  /UnitTest/Bootstrap.DataAccess/RolesTest.cs: /UniTest/Bootstrap.DataAccess/RolesTest.cs
-  /UnitTest/Bootstrap.DataAccess/TasksTest.cs: /UniTest/Bootstrap.DataAccess/TasksTest.cs
-  /UnitTest/Bootstrap.DataAccess/UsersTest.cs: /UniTest/Bootstrap.DataAccess/UsersTest.cs
-  /UnitTest/DB/UnitTest.db: /UniTest/DB/UnitTest.db
-  /UnitTest/UniTest.csproj: /UniTest/UniTest.csproj
-revisionId: 1184
+  /Bootstrap.DataAccess:
+    newFile: !uuid '3b8327c1ccf679ea416b69a5bcce9fb56f983f7e'
+    oldFile: !uuid '93c5d41f6ab1e5ed100d62391ca827c05d6a96ee'
+  /Bootstrap.DataAccess/DbManager.cs:
+    newFile: !uuid 'd7a1f075ca82c32d9716d88d99ad6409d1a6a7db'
+    oldFile: !uuid '87a07614220b1e8a0a36cb5ce6a09585173e67dd'
+  /Bootstrap.DataAccess/Dict.cs:
+    newFile: !uuid '9eb457ed00405fdb1924f8650f9a35efe2690be0'
+    oldFile: !uuid '2c00ee7b809e8e30503acbb95bbab81e9c0bfa4a'
+  /Bootstrap.DataAccess/Exceptions.cs:
+    newFile: !uuid 'b7a5b1c6f89d035761729b433f3c0d1550dddeaa'
+    oldFile: !uuid 'aaafa455fd737cccb579be7ee2dd484bfec204a9'
+  /Bootstrap.DataAccess/Group.cs:
+    newFile: !uuid 'b35db99dec5d97c9f261fc1b28a28e2db4c6db38'
+    oldFile: !uuid '9350df752fcd1cc2792afab3d82a2fd7ad0bb75d'
+  /Bootstrap.DataAccess/Helper:
+    newFile: !uuid '62808cba928c7d367cebbf3e1c65649e2de696bb'
+    oldFile: !uuid '45c463ad0f0cd08d78f2b417f936234c44a5e7b9'
+  /Bootstrap.DataAccess/Helper/ExceptionsHelper.cs:
+    newFile: !uuid 'e3f547438dd0d854d459fec00353f8ca3ab59075'
+    oldFile: !uuid '8b06c08ed22e3ccbbf2a7a4701946efe9514b02f'
+  /Bootstrap.DataAccess/Log.cs:
+    newFile: !uuid '36b7f18d76fa319d14476b46b830643ee875f141'
+    oldFile: !uuid 'f37be3a77ec25e798129a54bd975bd24a5723b99'
+  /Bootstrap.DataAccess/Menu.cs:
+    newFile: !uuid '6dbfb40d70060ca9a5613222667efd955e14381e'
+    oldFile: !uuid 'f8f533c270f330a7d0b1fa957d253afb0c6d96da'
+  /Bootstrap.DataAccess/Message.cs:
+    newFile: !uuid '7d532c56ee08f82fa04461fefc12042cce6b5f5a'
+    oldFile: !uuid '155aa8b42570e27c4e8d95a7f79082cb8963b59d'
+  /Bootstrap.DataAccess/Role.cs:
+    newFile: !uuid '947a0ba71a58a877b867f935bda2b53946858aad'
+    oldFile: !uuid 'ebb2dcbdfa79104a8c23eb871f851710b9e930f3'
+  /Bootstrap.DataAccess/Task.cs:
+    newFile: !uuid '3ac594f56701bd9e5ae9e8c020f37210cd5fe265'
+    oldFile: !uuid '0a796cfc2040e91af8ffafdb526f4534d1146c53'
+  /Bootstrap.DataAccess/User.cs:
+    newFile: !uuid 'be168c8f9d68b3ee09a48461fde4f4788d8257ef'
+    oldFile: !uuid 'a67a42ce34b0c3e34ccee906e60c54aa976b700b'
+gitCommitId: !uuid '96b52478b9d9550fefe261f553d774f0c8e904d4'
+renames: {
+  }
+revisionId: 1185
