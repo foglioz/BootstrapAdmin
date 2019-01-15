@@ -2,13 +2,49 @@
 branches: {
   }
 fileChange:
-  /Bootstrap.Admin:
-    newFile: !uuid 'ff348bd0acea3109a4c2023a67b4ec7fb2c2cdc8'
-    oldFile: !uuid 'b12bd7a03adbc64c5d0ac636e1fed41093c3d09d'
-  /Bootstrap.Admin/Startup.cs:
-    newFile: !uuid 'dc0808869b94a60320177245047450ad1f58df61'
-    oldFile: !uuid '0dc2e85d20141634ef3fd2305cc98b9bc904b59a'
-gitCommitId: !uuid 'f020a3b6830c36b7e146f395b2bc96982843c45e'
-renames: {
-  }
-revisionId: 1188
+  /BootstrapAdmin.sln:
+    newFile: !uuid 'e1c23122c5642fb790d1923af7c2577f0c6e35ee'
+    oldFile: !uuid '24020a88dc116327b6caf4438b883fa0ea05a20d'
+  /UnitTest:
+    newFile: !uuid '5e6f2d00706a79a2d3654e351225ee44e1bf07fa'
+    oldFile: !uuid '7af378a459c522524bda8262a137e064e89599d7'
+  /UnitTest/Bootstrap.Admin:
+    newFile: !uuid 'd7d9fa7616e6cfa0240ecf3f43fb4d60bc3a7645'
+    oldFile: null
+  /UnitTest/Bootstrap.Admin/Api:
+    newFile: !uuid 'f2a45cd4c0ebf6b93ee12a7444b6c18bff8b16b4'
+    oldFile: null
+  /UnitTest/Bootstrap.Admin/Api/LoginTest.cs:
+    newFile: !uuid 'ea7db33b154692e525cab68414a2e216e2768dad'
+    oldFile: null
+  /UnitTest/Bootstrap.Admin/BAWebHost.cs:
+    newFile: !uuid '873909069cef0e8840f6b6a072bd7c5345966168'
+    oldFile: null
+  /UnitTest/Bootstrap.Admin/Controller:
+    newFile: !uuid '38defce7b63fce4ba6affea0467db65a8ea07577'
+    oldFile: null
+  /UnitTest/Bootstrap.Admin/Controller/AccountTest.cs:
+    newFile: !uuid 'c01afd8e03c0ed226da58c285a130453ab1ecef1'
+    oldFile: null
+  /UnitTest/Bootstrap.Admin/Controller/HomeTest.cs:
+    newFile: !uuid 'e643ca38387fa758fb7ee9a744f874fa457d9990'
+    oldFile: null
+  /UnitTest/License:
+    newFile: !uuid 'ac0c88ca4857c94026238f70c7c8d510f1877b5c'
+    oldFile: null
+  /UnitTest/License/Longbow.lic:
+    newFile: !uuid '8d0114d183cf929e44a501389bc271fae5c57281'
+    oldFile: null
+  /UnitTest/TestHelper.cs:
+    newFile: !uuid '18edf5fe34551e7d1a7e4228318deb15b7bcfc33'
+    oldFile: !uuid '7c55244ddf91576ddc0ef34875e25bc631b5302f'
+  /UnitTest/UniTest.csproj:
+    newFile: null
+    oldFile: !uuid '182f133342c52bce71bdd94e658c1f4ac69a60aa'
+  /UnitTest/UnitTest.csproj:
+    newFile: !uuid 'f9c16f68f61698055c0f21566407958f417bbd52'
+    oldFile: null
+gitCommitId: !uuid 'ff3a23dc2e8a3a9b3389e644efa0b4212befb91d'
+renames:
+  /UnitTest/UnitTest.csproj: /UnitTest/UniTest.csproj
+revisionId: 1189
