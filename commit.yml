@@ -3,18 +3,36 @@ branches: {
   }
 fileChange:
   /UnitTest:
-    newFile: !uuid '19762428393aa68ac3ab87d25dd90a95efa95453'
-    oldFile: !uuid '7dbf2ceea2d0048e40ab1598be651b15a97d40b6'
+    newFile: !uuid '111a32028aafd275ea632d001bff7c88bd5e8809'
+    oldFile: !uuid '19762428393aa68ac3ab87d25dd90a95efa95453'
   /UnitTest/Bootstrap.Admin:
-    newFile: !uuid '231c06369b45d9fa7930ef8786e4fef2ad4835a1'
-    oldFile: !uuid '24bcacf85ba7e49803240649e30330a5535b4791'
+    newFile: !uuid '900bcb937067955c987943c3e87fe4ab0ae64df8'
+    oldFile: !uuid '231c06369b45d9fa7930ef8786e4fef2ad4835a1'
   /UnitTest/Bootstrap.Admin/Api:
-    newFile: !uuid '9275662c621988ce66730140301e16d4c7f1d9d8'
-    oldFile: !uuid 'e47ae56e60065912c5b42db526679af11c7e723a'
-  /UnitTest/Bootstrap.Admin/Api/TasksTest.cs:
-    newFile: !uuid 'ffe09a7bd3eb2ddb3ce64ba54baec3ac660e0b22'
+    newFile: !uuid '73eaca7b616f9cc1ec0634ffceb698dcdae742df'
+    oldFile: !uuid '9275662c621988ce66730140301e16d4c7f1d9d8'
+  /UnitTest/Bootstrap.Admin/Api/ApiTest.cs:
+    newFile: !uuid '184c38ebc9a406edf7e120f75d42fd2bb8f1fb57'
+    oldFile: !uuid 'b8ab9f2c31a2c6d7200b7ae43a41e5c8d167ef23'
+  /UnitTest/Bootstrap.Admin/Api/UsersTest.cs:
+    newFile: !uuid 'ab233f161d5ee556aac9390a8e4cf844dae78a74'
     oldFile: null
-gitCommitId: !uuid '6faa64fb738d46718da9b5a5d474756a5b990289'
+  /UnitTest/Bootstrap.Admin/BAWebHost.cs:
+    newFile: !uuid 'a743653071a0206f6273cafee5313f23e5d84a1b'
+    oldFile: !uuid '0b00b610acb7cf7780de8532c76212e7911c2f72'
+  /UnitTest/Bootstrap.Admin/Controllers:
+    newFile: !uuid '7d0abb31abf9c328f8d680341b385ccdc3361b08'
+    oldFile: !uuid 'e40c7578abcb0a52cbe5fed0a3a86f6aa4bb17f4'
+  /UnitTest/Bootstrap.Admin/Controllers/ControllerTest.cs:
+    newFile: !uuid 'f3de6ad0c696a45af4279226b9afd189217c7994'
+    oldFile: !uuid '359ec4697742b54692bb913610528c658ffdd0d8'
+  /UnitTest/Bootstrap.DataAccess:
+    newFile: !uuid 'ff9ef564317161d21bc088748f836ad7c0fe85fc'
+    oldFile: !uuid '0fb0f6cdfeb3a3e724334eda8cff48470348a643'
+  /UnitTest/Bootstrap.DataAccess/UsersTest.cs:
+    newFile: !uuid '9812997906001efff6e4108e819e8d1661067a57'
+    oldFile: !uuid '2536c298d45b295b255d5a4825e157608cdadd50'
+gitCommitId: !uuid '80a6915bad6c0e5961661b1c9a4c9d339007cb4f'
 renames: {
   }
-revisionId: 1205
+revisionId: 1206
