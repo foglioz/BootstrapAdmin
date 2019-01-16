@@ -2,31 +2,61 @@
 branches: {
   }
 fileChange:
-  /Bootstrap.Admin:
-    newFile: !uuid 'bc5a342d6bae2f54ff3435e74d0036b7d6668577'
-    oldFile: !uuid '87f72e4d40d94f4fc74794d8d8e2f80ff4c28715'
-  /Bootstrap.Admin/Models:
-    newFile: !uuid '6fb33cd3cb3c310eb7059e29a3a16a59a24aaee5'
-    oldFile: !uuid 'c317420a79f8579a761533fb6f89c23e0dce2512'
-  /Bootstrap.Admin/Models/HeaderBarModel.cs:
-    newFile: !uuid 'ab3ff61211bff91ae9fe2880f99122e19560943a'
-    oldFile: !uuid '72da44372360721e27aecf29a03259cb01b47bb7'
-  /Bootstrap.Admin/Models/ModelBase.cs:
-    newFile: !uuid 'a6f049e2177deee24bf73a1051c0c42ef7c014cb'
-    oldFile: !uuid 'a4fe6591b2612d0bb11e083fbd2b9cd7d8619018'
-  /Bootstrap.Admin/Properties:
-    newFile: !uuid '9f47bca00a926f821b281cca32db995dc4dd49ac'
-    oldFile: !uuid '53be420ba4d03297b0d980ae9b30dd42689edaaf'
-  /Bootstrap.Admin/Properties/launchSettings.json:
-    newFile: !uuid '0f179450d2280b2f4aebb6759c92be7e48f68157'
-    oldFile: !uuid 'c9144bf1b0310e1ab0ec0ef28aad3532a781349b'
-  /Bootstrap.DataAccess:
-    newFile: !uuid '8caa2b43361d62781185bdf2ba52c9d0dd557c73'
-    oldFile: !uuid 'e02b4b4416967d341735c0ea989945831b8b95b5'
-  /Bootstrap.DataAccess/CacheCleanUtility.cs:
-    newFile: !uuid '622299c3f268ae5b0aa15ad8e8fb19b9d3dac63e'
-    oldFile: !uuid '9b6a9a8edb6f30ea004edc5cd6b57739a2c1234f'
-gitCommitId: !uuid 'e90973b98314d42d82f80f36e143860ca89e6e2e'
-renames: {
-  }
-revisionId: 1191
+  /UnitTest:
+    newFile: !uuid 'bcd1aef256f0c443d06855263b24afd64f1d513b'
+    oldFile: !uuid '5e6f2d00706a79a2d3654e351225ee44e1bf07fa'
+  /UnitTest/Bootstrap.Admin:
+    newFile: !uuid '5beedad23028bc9f42664768c8124898da772c1d'
+    oldFile: !uuid 'd7d9fa7616e6cfa0240ecf3f43fb4d60bc3a7645'
+  /UnitTest/Bootstrap.Admin/Api:
+    newFile: !uuid '5467157df842015e3b97be3704c234a6e4aa72ae'
+    oldFile: !uuid 'f2a45cd4c0ebf6b93ee12a7444b6c18bff8b16b4'
+  /UnitTest/Bootstrap.Admin/Api/ApiTest.cs:
+    newFile: !uuid '7aebde1fd25393240dbe90b9abc798d92c495717'
+    oldFile: null
+  /UnitTest/Bootstrap.Admin/Api/CategoryTest.cs:
+    newFile: !uuid 'a1e356513c58d76c388f53da22f75411f55631bb'
+    oldFile: null
+  /UnitTest/Bootstrap.Admin/Api/DictsTest.cs:
+    newFile: !uuid 'feab619544430ad543bac051810524a9151f6d9a'
+    oldFile: null
+  /UnitTest/Bootstrap.Admin/Api/ExceptionsTest.cs:
+    newFile: !uuid '4735360a1d8c9e0e79a0dec0a36e47240b37916a'
+    oldFile: null
+  /UnitTest/Bootstrap.Admin/Api/LoginTest.cs:
+    newFile: !uuid '2e22e9530e3ab902c8905765d9113e604ad016a9'
+    oldFile: !uuid 'ea7db33b154692e525cab68414a2e216e2768dad'
+  /UnitTest/Bootstrap.Admin/BAWebHost.cs:
+    newFile: !uuid '0b00b610acb7cf7780de8532c76212e7911c2f72'
+    oldFile: !uuid '873909069cef0e8840f6b6a072bd7c5345966168'
+  /UnitTest/Bootstrap.Admin/Controller:
+    newFile: null
+    oldFile: !uuid '38defce7b63fce4ba6affea0467db65a8ea07577'
+  /UnitTest/Bootstrap.Admin/Controller/AccountTest.cs:
+    newFile: null
+    oldFile: !uuid 'c01afd8e03c0ed226da58c285a130453ab1ecef1'
+  /UnitTest/Bootstrap.Admin/Controller/HomeTest.cs:
+    newFile: null
+    oldFile: !uuid 'e643ca38387fa758fb7ee9a744f874fa457d9990'
+  /UnitTest/Bootstrap.Admin/Controllers:
+    newFile: !uuid 'e40c7578abcb0a52cbe5fed0a3a86f6aa4bb17f4'
+    oldFile: null
+  /UnitTest/Bootstrap.Admin/Controllers/AccountTest.cs:
+    newFile: !uuid '4a198caf6b325977e4225051b31e2e9869ed0f47'
+    oldFile: null
+  /UnitTest/Bootstrap.Admin/Controllers/AdminTest.cs:
+    newFile: !uuid 'e33f2ec2ca1090e90d4b4e2dd570377464faa9a3'
+    oldFile: null
+  /UnitTest/Bootstrap.Admin/Controllers/ControllerTest.cs:
+    newFile: !uuid '359ec4697742b54692bb913610528c658ffdd0d8'
+    oldFile: null
+  /UnitTest/Bootstrap.Admin/Controllers/HomeTest.cs:
+    newFile: !uuid 'a02d90dae358933c6a3d56b36ca9bb391f865c76'
+    oldFile: null
+  /UnitTest/Bootstrap.Admin/HttpClientExtensions.cs:
+    newFile: !uuid '07dfc158a43d689432d87abe162ae5c7ef81acc7'
+    oldFile: null
+gitCommitId: !uuid '969162a4ef7c29450fa3b91862a63d2044ec15e7'
+renames:
+  /UnitTest/Bootstrap.Admin/Controllers/HomeTest.cs: /UnitTest/Bootstrap.Admin/Controller/HomeTest.cs
+revisionId: 1192
