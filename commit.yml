@@ -3,18 +3,18 @@ branches: {
   }
 fileChange:
   /UnitTest:
-    newFile: !uuid 'b0e3f689f5a087f5c112875ff25a7659565cbdb6'
-    oldFile: !uuid 'eb4fbb7c67c636cff300ff095b4e3be946ae0ddd'
+    newFile: !uuid '08ef72e201a48af470429b2f903abfceda44d645'
+    oldFile: !uuid 'b0e3f689f5a087f5c112875ff25a7659565cbdb6'
   /UnitTest/Bootstrap.Admin:
-    newFile: !uuid 'c13aff8493be461250650d3b0d115a1f4db6ef73'
-    oldFile: !uuid '5235e5fd8e6d121633681539f69572156cead130'
+    newFile: !uuid '87b8427bc7ed7ce44feda35711ce47fdb1dd9e01'
+    oldFile: !uuid 'c13aff8493be461250650d3b0d115a1f4db6ef73'
   /UnitTest/Bootstrap.Admin/Api:
-    newFile: !uuid 'c7c0af6b921c0a4d3ed4110593d996a1e901e16b'
-    oldFile: !uuid '4b5c528246df82b5568b3e1187e14dfaf4b6ea18'
-  /UnitTest/Bootstrap.Admin/Api/NotificationsTest.cs:
-    newFile: !uuid 'a56d71c9adfb7e2530f13275844641ff834c48b1'
+    newFile: !uuid 'c2cf60be64c0f9938021fce3ff83b052e50eec28'
+    oldFile: !uuid 'c7c0af6b921c0a4d3ed4110593d996a1e901e16b'
+  /UnitTest/Bootstrap.Admin/Api/RegisterTest.cs:
+    newFile: !uuid '57d9efc8c00165513a3e9cb2614bd0e3bb21e0c3'
     oldFile: null
-gitCommitId: !uuid 'ada2ebdd388e8b46022c84380773a1e5ca1ede97'
+gitCommitId: !uuid '51e3b271344eb9892ff771e712dd81760dee7e82'
 renames: {
   }
-revisionId: 1200
+revisionId: 1201
