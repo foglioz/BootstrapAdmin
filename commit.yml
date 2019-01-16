@@ -3,36 +3,88 @@ branches: {
   }
 fileChange:
   /UnitTest:
-    newFile: !uuid '111a32028aafd275ea632d001bff7c88bd5e8809'
-    oldFile: !uuid '19762428393aa68ac3ab87d25dd90a95efa95453'
+    newFile: !uuid 'b1a482d2467ecad71a45d92f9e55aff4910fb6d7'
+    oldFile: !uuid '111a32028aafd275ea632d001bff7c88bd5e8809'
   /UnitTest/Bootstrap.Admin:
-    newFile: !uuid '900bcb937067955c987943c3e87fe4ab0ae64df8'
-    oldFile: !uuid '231c06369b45d9fa7930ef8786e4fef2ad4835a1'
+    newFile: !uuid 'ddca3c1100f607e76983a6113d0145d8681a46d0'
+    oldFile: !uuid '900bcb937067955c987943c3e87fe4ab0ae64df8'
   /UnitTest/Bootstrap.Admin/Api:
-    newFile: !uuid '73eaca7b616f9cc1ec0634ffceb698dcdae742df'
-    oldFile: !uuid '9275662c621988ce66730140301e16d4c7f1d9d8'
+    newFile: !uuid '3ca1b7313c11e7a939df2deba579233db3b0ad48'
+    oldFile: !uuid '73eaca7b616f9cc1ec0634ffceb698dcdae742df'
   /UnitTest/Bootstrap.Admin/Api/ApiTest.cs:
-    newFile: !uuid '184c38ebc9a406edf7e120f75d42fd2bb8f1fb57'
-    oldFile: !uuid 'b8ab9f2c31a2c6d7200b7ae43a41e5c8d167ef23'
-  /UnitTest/Bootstrap.Admin/Api/UsersTest.cs:
-    newFile: !uuid 'ab233f161d5ee556aac9390a8e4cf844dae78a74'
+    newFile: null
+    oldFile: !uuid '184c38ebc9a406edf7e120f75d42fd2bb8f1fb57'
+  /UnitTest/Bootstrap.Admin/Api/ApiWebHost.cs:
+    newFile: !uuid 'eef37940192a354f71046084dbce77c19d07cbb0'
     oldFile: null
-  /UnitTest/Bootstrap.Admin/BAWebHost.cs:
-    newFile: !uuid 'a743653071a0206f6273cafee5313f23e5d84a1b'
-    oldFile: !uuid '0b00b610acb7cf7780de8532c76212e7911c2f72'
+  /UnitTest/Bootstrap.Admin/Api/CategoryTest.cs:
+    newFile: !uuid 'c1de63d73fdd52fbb28a43e11e7f4662e69a4a84'
+    oldFile: !uuid 'a1e356513c58d76c388f53da22f75411f55631bb'
+  /UnitTest/Bootstrap.Admin/Api/DictsTest.cs:
+    newFile: !uuid '2c91be115a21c3582b5acc3412e33aa3721afae3'
+    oldFile: !uuid 'b7277736cbc65d3fa8edace85309d821f917604c'
+  /UnitTest/Bootstrap.Admin/Api/ExceptionsTest.cs:
+    newFile: !uuid '98705bd4141bf34e473beb4014644e42a9d06b35'
+    oldFile: !uuid '4735360a1d8c9e0e79a0dec0a36e47240b37916a'
+  /UnitTest/Bootstrap.Admin/Api/GroupsTest.cs:
+    newFile: !uuid 'c5c8231ba60c63ea95313e780b475d3fb9323a3c'
+    oldFile: !uuid '3b8bc538499d9cd926cb84822c32040a4ab2276a'
+  /UnitTest/Bootstrap.Admin/Api/InterfaceTest.cs:
+    newFile: !uuid '9f0353cdd010674ccb3dd56a3bde9e8e1fe997ea'
+    oldFile: !uuid 'ba57d44aad533cc0ca4cdfa10c206c0ea417a004'
+  /UnitTest/Bootstrap.Admin/Api/LoginTest.cs:
+    newFile: !uuid '2fc93ae87121de9ee015dfa2dbf41d1a007f0eac'
+    oldFile: !uuid '38dabf7e56fc725764f1e75763d11f04875c6972'
+  /UnitTest/Bootstrap.Admin/Api/LogsTest.cs:
+    newFile: !uuid 'df1f60e1a0d37163bd7ad63cf47b120c7630541a'
+    oldFile: !uuid '778915ca79bf7c762c5e7d9b9abb7d35fde15308'
+  /UnitTest/Bootstrap.Admin/Api/MenusTest.cs:
+    newFile: !uuid '201b76ca8012e455d810a743489686a8bded8230'
+    oldFile: !uuid 'c918e7d495da326ff20b9c84dc3f70d54e52b617'
+  /UnitTest/Bootstrap.Admin/Api/MessagesTest.cs:
+    newFile: !uuid '89ed75a6179789eb4e1a021ce867d27ee2d1e3cf'
+    oldFile: !uuid '028533a8c39038d4447513c6d14168ef964f3360'
+  /UnitTest/Bootstrap.Admin/Api/NewTest.cs:
+    newFile: !uuid '3bb77cb0a1b101c944b15048bfc91e4a6a213230'
+    oldFile: !uuid '0fca73f392fe979147750c6b3fe7c49b23b067f6'
+  /UnitTest/Bootstrap.Admin/Api/NotificationsTest.cs:
+    newFile: !uuid '41276443cbab8edbcfc38cee0cba3a15aae8b14e'
+    oldFile: !uuid 'a56d71c9adfb7e2530f13275844641ff834c48b1'
+  /UnitTest/Bootstrap.Admin/Api/RegisterTest.cs:
+    newFile: !uuid 'ec0b1e9189eb9806e6f7e1aad68eed6a48b591be'
+    oldFile: !uuid '57d9efc8c00165513a3e9cb2614bd0e3bb21e0c3'
+  /UnitTest/Bootstrap.Admin/Api/RolesTest.cs:
+    newFile: !uuid '62392f07a43cfa484313322df2ffe6f5cb8db328'
+    oldFile: !uuid '09ad18e0da8d69e3aab389fd2cc8e698ee2d20ba'
+  /UnitTest/Bootstrap.Admin/Api/SettingsTest.cs:
+    newFile: !uuid '1ad878420919daf0ea7717973914cf89abb75611'
+    oldFile: !uuid '91341c685cca436c8ba62e6b0fc7659b964cb303'
+  /UnitTest/Bootstrap.Admin/Api/TasksTest.cs:
+    newFile: !uuid '321c019b89702f608d45c56f8369577ae221c6ce'
+    oldFile: !uuid 'ffe09a7bd3eb2ddb3ce64ba54baec3ac660e0b22'
+  /UnitTest/Bootstrap.Admin/Api/UsersTest.cs:
+    newFile: !uuid '2b7643d1342f6adfe8b85f31aab2257e68c5a00b'
+    oldFile: !uuid 'ab233f161d5ee556aac9390a8e4cf844dae78a74'
   /UnitTest/Bootstrap.Admin/Controllers:
-    newFile: !uuid '7d0abb31abf9c328f8d680341b385ccdc3361b08'
-    oldFile: !uuid 'e40c7578abcb0a52cbe5fed0a3a86f6aa4bb17f4'
+    newFile: !uuid '449111de379f04d8ffb736a8e569a6ba5ea27653'
+    oldFile: !uuid '7d0abb31abf9c328f8d680341b385ccdc3361b08'
+  /UnitTest/Bootstrap.Admin/Controllers/AccountTest.cs:
+    newFile: !uuid '9649f9ab56101905e92449ee6e9b7c29df9978ac'
+    oldFile: !uuid '4a198caf6b325977e4225051b31e2e9869ed0f47'
+  /UnitTest/Bootstrap.Admin/Controllers/AdminTest.cs:
+    newFile: !uuid '84062b26772c6438b518e2b921b9b0c62e2be6ac'
+    oldFile: !uuid 'e33f2ec2ca1090e90d4b4e2dd570377464faa9a3'
   /UnitTest/Bootstrap.Admin/Controllers/ControllerTest.cs:
-    newFile: !uuid 'f3de6ad0c696a45af4279226b9afd189217c7994'
-    oldFile: !uuid '359ec4697742b54692bb913610528c658ffdd0d8'
-  /UnitTest/Bootstrap.DataAccess:
-    newFile: !uuid 'ff9ef564317161d21bc088748f836ad7c0fe85fc'
-    oldFile: !uuid '0fb0f6cdfeb3a3e724334eda8cff48470348a643'
-  /UnitTest/Bootstrap.DataAccess/UsersTest.cs:
-    newFile: !uuid '9812997906001efff6e4108e819e8d1661067a57'
-    oldFile: !uuid '2536c298d45b295b255d5a4825e157608cdadd50'
-gitCommitId: !uuid '80a6915bad6c0e5961661b1c9a4c9d339007cb4f'
-renames: {
-  }
-revisionId: 1206
+    newFile: null
+    oldFile: !uuid 'f3de6ad0c696a45af4279226b9afd189217c7994'
+  /UnitTest/Bootstrap.Admin/Controllers/ControllerWebHost.cs:
+    newFile: !uuid 'abcbed6da39fe74a8ca33c7f8aebe50e3b881d77'
+    oldFile: null
+  /UnitTest/Bootstrap.Admin/Controllers/HomeTest.cs:
+    newFile: !uuid '800b45205d46a7efa4edbe1c715a4f0d9573d783'
+    oldFile: !uuid 'a02d90dae358933c6a3d56b36ca9bb391f865c76'
+gitCommitId: !uuid 'edcfbeeebbea2d8ccd3d45acb38d9c1d00dfaea8'
+renames:
+  /UnitTest/Bootstrap.Admin/Api/ApiWebHost.cs: /UnitTest/Bootstrap.Admin/Api/ApiTest.cs
+  /UnitTest/Bootstrap.Admin/Controllers/ControllerWebHost.cs: /UnitTest/Bootstrap.Admin/Controllers/ControllerTest.cs
+revisionId: 1207
