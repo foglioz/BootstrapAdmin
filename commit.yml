@@ -2,61 +2,34 @@
 branches: {
   }
 fileChange:
+  /Bootstrap.Admin:
+    newFile: !uuid '7ca93a5929375f026ea144c702f54b98b783f99c'
+    oldFile: !uuid 'bc5a342d6bae2f54ff3435e74d0036b7d6668577'
+  /Bootstrap.Admin/Controllers:
+    newFile: !uuid '65bfce52b45df26063dcdd95ab2f03c08bcdb051'
+    oldFile: !uuid 'f527a61f68e623d68a336237d4ee7c13f973ef61'
+  /Bootstrap.Admin/Controllers/Api:
+    newFile: !uuid '9f1490b5debd12f98dc1f4d849754b9869441e7f'
+    oldFile: !uuid '411c2161fcf4a30ab269c2704175c026996efc49'
+  /Bootstrap.Admin/Controllers/Api/GroupsController.cs:
+    newFile: !uuid '482b66a9ccc64e7e858f2ad898e6ca0975021c3d'
+    oldFile: !uuid '46b9389a50c435332cb2f60d4654849918c9fba5'
   /UnitTest:
-    newFile: !uuid 'bcd1aef256f0c443d06855263b24afd64f1d513b'
-    oldFile: !uuid '5e6f2d00706a79a2d3654e351225ee44e1bf07fa'
+    newFile: !uuid 'e22b5adf2254b3cc18b79c38cdf55fdf77bdb1c7'
+    oldFile: !uuid 'bcd1aef256f0c443d06855263b24afd64f1d513b'
   /UnitTest/Bootstrap.Admin:
-    newFile: !uuid '5beedad23028bc9f42664768c8124898da772c1d'
-    oldFile: !uuid 'd7d9fa7616e6cfa0240ecf3f43fb4d60bc3a7645'
+    newFile: !uuid '140de79a5bbf9a593bbaa0960be2cdd4c946a693'
+    oldFile: !uuid '5beedad23028bc9f42664768c8124898da772c1d'
   /UnitTest/Bootstrap.Admin/Api:
-    newFile: !uuid '5467157df842015e3b97be3704c234a6e4aa72ae'
-    oldFile: !uuid 'f2a45cd4c0ebf6b93ee12a7444b6c18bff8b16b4'
+    newFile: !uuid '338ccca01ff2a94095c3e448db53a8741beb30ef'
+    oldFile: !uuid '5467157df842015e3b97be3704c234a6e4aa72ae'
   /UnitTest/Bootstrap.Admin/Api/ApiTest.cs:
-    newFile: !uuid '7aebde1fd25393240dbe90b9abc798d92c495717'
+    newFile: !uuid 'b8ab9f2c31a2c6d7200b7ae43a41e5c8d167ef23'
+    oldFile: !uuid '7aebde1fd25393240dbe90b9abc798d92c495717'
+  /UnitTest/Bootstrap.Admin/Api/GroupsTest.cs:
+    newFile: !uuid '3b8bc538499d9cd926cb84822c32040a4ab2276a'
     oldFile: null
-  /UnitTest/Bootstrap.Admin/Api/CategoryTest.cs:
-    newFile: !uuid 'a1e356513c58d76c388f53da22f75411f55631bb'
-    oldFile: null
-  /UnitTest/Bootstrap.Admin/Api/DictsTest.cs:
-    newFile: !uuid 'feab619544430ad543bac051810524a9151f6d9a'
-    oldFile: null
-  /UnitTest/Bootstrap.Admin/Api/ExceptionsTest.cs:
-    newFile: !uuid '4735360a1d8c9e0e79a0dec0a36e47240b37916a'
-    oldFile: null
-  /UnitTest/Bootstrap.Admin/Api/LoginTest.cs:
-    newFile: !uuid '2e22e9530e3ab902c8905765d9113e604ad016a9'
-    oldFile: !uuid 'ea7db33b154692e525cab68414a2e216e2768dad'
-  /UnitTest/Bootstrap.Admin/BAWebHost.cs:
-    newFile: !uuid '0b00b610acb7cf7780de8532c76212e7911c2f72'
-    oldFile: !uuid '873909069cef0e8840f6b6a072bd7c5345966168'
-  /UnitTest/Bootstrap.Admin/Controller:
-    newFile: null
-    oldFile: !uuid '38defce7b63fce4ba6affea0467db65a8ea07577'
-  /UnitTest/Bootstrap.Admin/Controller/AccountTest.cs:
-    newFile: null
-    oldFile: !uuid 'c01afd8e03c0ed226da58c285a130453ab1ecef1'
-  /UnitTest/Bootstrap.Admin/Controller/HomeTest.cs:
-    newFile: null
-    oldFile: !uuid 'e643ca38387fa758fb7ee9a744f874fa457d9990'
-  /UnitTest/Bootstrap.Admin/Controllers:
-    newFile: !uuid 'e40c7578abcb0a52cbe5fed0a3a86f6aa4bb17f4'
-    oldFile: null
-  /UnitTest/Bootstrap.Admin/Controllers/AccountTest.cs:
-    newFile: !uuid '4a198caf6b325977e4225051b31e2e9869ed0f47'
-    oldFile: null
-  /UnitTest/Bootstrap.Admin/Controllers/AdminTest.cs:
-    newFile: !uuid 'e33f2ec2ca1090e90d4b4e2dd570377464faa9a3'
-    oldFile: null
-  /UnitTest/Bootstrap.Admin/Controllers/ControllerTest.cs:
-    newFile: !uuid '359ec4697742b54692bb913610528c658ffdd0d8'
-    oldFile: null
-  /UnitTest/Bootstrap.Admin/Controllers/HomeTest.cs:
-    newFile: !uuid 'a02d90dae358933c6a3d56b36ca9bb391f865c76'
-    oldFile: null
-  /UnitTest/Bootstrap.Admin/HttpClientExtensions.cs:
-    newFile: !uuid '07dfc158a43d689432d87abe162ae5c7ef81acc7'
-    oldFile: null
-gitCommitId: !uuid '969162a4ef7c29450fa3b91862a63d2044ec15e7'
-renames:
-  /UnitTest/Bootstrap.Admin/Controllers/HomeTest.cs: /UnitTest/Bootstrap.Admin/Controller/HomeTest.cs
-revisionId: 1192
+gitCommitId: !uuid 'e6c56391505163bd39e5950d3496d7c7c72afd41'
+renames: {
+  }
+revisionId: 1193
