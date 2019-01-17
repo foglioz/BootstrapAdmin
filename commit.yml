@@ -2,25 +2,22 @@
 branches: {
   }
 fileChange:
-  /Bootstrap.Client:
-    newFile: !uuid '7edba563fc72f50860eef6edd13123cb805590bd'
-    oldFile: !uuid 'ad69b4d022ee291f34a2a56c68cbb073210fe8e4'
-  /Bootstrap.Client.DataAccess:
-    newFile: !uuid '9de36522b7965fe22c0497d3ed2e382986c9de1f'
-    oldFile: !uuid 'ae71013f68e6fa7dd7d21aa6f298444d030f4858'
-  /Bootstrap.Client.DataAccess/Bootstrap.Client.DataAccess.csproj:
-    newFile: !uuid 'f4424362260d203516a9385e62b9cb598543acd3'
-    oldFile: !uuid 'cd81aac443944e0993284a890a6e786445ea7477'
-  /Bootstrap.Client/Bootstrap.Client.csproj:
-    newFile: !uuid '60be53ec03adfcbb5513328ddc685c8026692b6e'
-    oldFile: !uuid '59fd113eb2b5bb82cee4f3fbda5a307538cbff94'
-  /Bootstrap.DataAccess:
-    newFile: !uuid 'cf07ef542b5fcdb2fe2602e874e2e8426e02c430'
-    oldFile: !uuid '7b22e6be28b365363856e626e630f3c396291316'
-  /Bootstrap.DataAccess/Bootstrap.DataAccess.csproj:
-    newFile: !uuid 'a997dabb242709e1f59b89c09d7b4c2e23bd57f5'
-    oldFile: !uuid '5d0b248e7210268de00779ac8631a8b56165075a'
-gitCommitId: !uuid 'a0affac523f5c802f40fd1a09341c2dcc88b247b'
+  /UnitTest:
+    newFile: !uuid 'ea92462fcea9c51cc0759b28cb702e35abe955f1'
+    oldFile: !uuid 'b1a482d2467ecad71a45d92f9e55aff4910fb6d7'
+  /UnitTest/Bootstrap.DataAccess:
+    newFile: !uuid 'f9f4c3b73ca0dabc5d8f4679cee471745ac678fa'
+    oldFile: !uuid 'ff9ef564317161d21bc088748f836ad7c0fe85fc'
+  /UnitTest/Bootstrap.DataAccess/MenusTest.cs:
+    newFile: !uuid '9845b7794d8be0f3c72a824e3b7b42c7bb5e4b7c'
+    oldFile: !uuid 'fff9e88c72c7116870801f6b444ab68ac6ec043c'
+  /UnitTest/Bootstrap.DataAccess/RolesTest.cs:
+    newFile: !uuid '693be840c07f55b5f98be87da321878e92419851'
+    oldFile: !uuid '21559ee47843a3324bb6224765dbbaf071ccd6d6'
+  /UnitTest/Bootstrap.DataAccess/UsersTest.cs:
+    newFile: !uuid '2002a46401e8142acfb98749b171fc6440286221'
+    oldFile: !uuid '9812997906001efff6e4108e819e8d1661067a57'
+gitCommitId: !uuid 'b524d9f912d608d685ab2a305ac7145c69e83876'
 renames: {
   }
-revisionId: 1211
+revisionId: 1212
