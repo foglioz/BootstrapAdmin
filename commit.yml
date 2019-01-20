@@ -2,13 +2,22 @@
 branches: {
   }
 fileChange:
-  /Bootstrap.Admin:
-    newFile: !uuid '328aabad42fff5cfacb38eee136305f8e4cf0f36'
-    oldFile: !uuid '1061b6575dda5a83ca05c672ed71e3a114f610d2'
-  /Bootstrap.Admin/appsettings.json:
-    newFile: !uuid '607412d649f3b20118eae2a15e86e0742b551a0d'
-    oldFile: !uuid 'a7b799be68e7a5cce18fbe8073fdf107c9bbf05a'
-gitCommitId: !uuid '7952b4a30591c47b200552879b12f98d685256b3'
+  /BootstrapAdmin.sln:
+    newFile: !uuid '11ef9274ea2cab008b0ae15fc721a44c8040e4d6'
+    oldFile: !uuid 'e1c23122c5642fb790d1923af7c2577f0c6e35ee'
+  /DatabaseScripts:
+    newFile: !uuid 'ddbb8f97889f459b7bca953bd80d2a1fc8912f5b'
+    oldFile: !uuid '43db6553a7c3abcb2133cf4802424bb718165279'
+  /DatabaseScripts/Postgresql:
+    newFile: !uuid '7649def506e10354df220a6f9277799e1c71c624'
+    oldFile: null
+  /DatabaseScripts/Postgresql/initData.sql:
+    newFile: !uuid 'cd0c56c5f611ffa5061dc122e41c6236a32bacf6'
+    oldFile: null
+  /DatabaseScripts/Postgresql/install.sql:
+    newFile: !uuid 'fbd32ddd3910f6dbba5653f32176a6fcdf87a884'
+    oldFile: null
+gitCommitId: !uuid '1eeeac388df59805260e851bb563ee156c412a75'
 renames: {
   }
-revisionId: 1222
+revisionId: 1223
