@@ -2,22 +2,13 @@
 branches: {
   }
 fileChange:
-  /DatabaseScripts:
-    newFile: !uuid '43db6553a7c3abcb2133cf4802424bb718165279'
-    oldFile: !uuid '9df82c145dc90d592a5d56afcc49a7752a9021f1'
-  /DatabaseScripts/MySQL:
-    newFile: !uuid '5c786bb1a99929f4bd365c2a7fbbeb37629c3fb9'
-    oldFile: !uuid '4312468f23dd7f372ee9fd436956d44b15173c59'
-  /DatabaseScripts/MySQL/initData.sql:
-    newFile: !uuid 'f0ced6777249802d65e6e2f086d3a3d044e68ad7'
-    oldFile: !uuid '02df89a1c62b651c10896c967f3c327e9a385117'
-  /DatabaseScripts/SQLite:
-    newFile: !uuid '346589714831ce725c8145358ac3c8487aa9a8da'
-    oldFile: !uuid '2f51369d5e8eec075a0a6b9e699fd53757bda60a'
-  /DatabaseScripts/SQLite/InitData.sql:
-    newFile: !uuid 'a35fa610a1945e333ed0eb15854b0019a8be0167'
-    oldFile: !uuid '364ed1226c7410af98f478aa4998075570dcb48a'
-gitCommitId: !uuid '14e54682748218712df143c0d3ff912a5bacecbf'
+  /UnitTest:
+    newFile: !uuid '86c8003cd154eaa636711dcb6637b0ee3f171a38'
+    oldFile: !uuid '1fe11bdeb55d4f62733f24d6bc6d0fcad80b3644'
+  /UnitTest/TestHelper.cs:
+    newFile: !uuid '2ef6cd25212bcb0b87437fb8653f8bcd5cb808a2'
+    oldFile: !uuid '5875bdbfe7d98865483efd4a3249317c66b7c4b9'
+gitCommitId: !uuid '121c99e2a511d987bc9eb8bb623732523c6abfcc'
 renames: {
   }
-revisionId: 1220
+revisionId: 1221
