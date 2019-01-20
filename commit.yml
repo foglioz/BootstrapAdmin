@@ -2,13 +2,13 @@
 branches: {
   }
 fileChange:
-  /UnitTest:
-    newFile: !uuid '86c8003cd154eaa636711dcb6637b0ee3f171a38'
-    oldFile: !uuid '1fe11bdeb55d4f62733f24d6bc6d0fcad80b3644'
-  /UnitTest/TestHelper.cs:
-    newFile: !uuid '2ef6cd25212bcb0b87437fb8653f8bcd5cb808a2'
-    oldFile: !uuid '5875bdbfe7d98865483efd4a3249317c66b7c4b9'
-gitCommitId: !uuid '121c99e2a511d987bc9eb8bb623732523c6abfcc'
+  /Bootstrap.Admin:
+    newFile: !uuid '328aabad42fff5cfacb38eee136305f8e4cf0f36'
+    oldFile: !uuid '1061b6575dda5a83ca05c672ed71e3a114f610d2'
+  /Bootstrap.Admin/appsettings.json:
+    newFile: !uuid '607412d649f3b20118eae2a15e86e0742b551a0d'
+    oldFile: !uuid 'a7b799be68e7a5cce18fbe8073fdf107c9bbf05a'
+gitCommitId: !uuid '7952b4a30591c47b200552879b12f98d685256b3'
 renames: {
   }
-revisionId: 1221
+revisionId: 1222
