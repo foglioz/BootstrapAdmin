@@ -2,13 +2,22 @@
 branches: {
   }
 fileChange:
-  /Bootstrap.DataAccess:
-    newFile: !uuid 'ecdf41bc8dd1e67dfe2155ee9e77bba2c259c3dd'
-    oldFile: !uuid '51da68c5adc005986af734f0b889942224d765b8'
-  /Bootstrap.DataAccess/Message.cs:
-    newFile: !uuid 'fc2827bd64c17b3eab776737fa0cea6178bf78d6'
-    oldFile: !uuid '7d532c56ee08f82fa04461fefc12042cce6b5f5a'
-gitCommitId: !uuid '324b073566abf1a33910b53ba8e11d9b1ed81b53'
+  /DatabaseScripts:
+    newFile: !uuid '43db6553a7c3abcb2133cf4802424bb718165279'
+    oldFile: !uuid '9df82c145dc90d592a5d56afcc49a7752a9021f1'
+  /DatabaseScripts/MySQL:
+    newFile: !uuid '5c786bb1a99929f4bd365c2a7fbbeb37629c3fb9'
+    oldFile: !uuid '4312468f23dd7f372ee9fd436956d44b15173c59'
+  /DatabaseScripts/MySQL/initData.sql:
+    newFile: !uuid 'f0ced6777249802d65e6e2f086d3a3d044e68ad7'
+    oldFile: !uuid '02df89a1c62b651c10896c967f3c327e9a385117'
+  /DatabaseScripts/SQLite:
+    newFile: !uuid '346589714831ce725c8145358ac3c8487aa9a8da'
+    oldFile: !uuid '2f51369d5e8eec075a0a6b9e699fd53757bda60a'
+  /DatabaseScripts/SQLite/InitData.sql:
+    newFile: !uuid 'a35fa610a1945e333ed0eb15854b0019a8be0167'
+    oldFile: !uuid '364ed1226c7410af98f478aa4998075570dcb48a'
+gitCommitId: !uuid '14e54682748218712df143c0d3ff912a5bacecbf'
 renames: {
   }
-revisionId: 1219
+revisionId: 1220
