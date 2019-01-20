@@ -2,22 +2,25 @@
 branches: {
   }
 fileChange:
-  /BootstrapAdmin.sln:
-    newFile: !uuid '11ef9274ea2cab008b0ae15fc721a44c8040e4d6'
-    oldFile: !uuid 'e1c23122c5642fb790d1923af7c2577f0c6e35ee'
-  /DatabaseScripts:
-    newFile: !uuid 'ddbb8f97889f459b7bca953bd80d2a1fc8912f5b'
-    oldFile: !uuid '43db6553a7c3abcb2133cf4802424bb718165279'
-  /DatabaseScripts/Postgresql:
-    newFile: !uuid '7649def506e10354df220a6f9277799e1c71c624'
-    oldFile: null
-  /DatabaseScripts/Postgresql/initData.sql:
-    newFile: !uuid 'cd0c56c5f611ffa5061dc122e41c6236a32bacf6'
-    oldFile: null
-  /DatabaseScripts/Postgresql/install.sql:
-    newFile: !uuid 'fbd32ddd3910f6dbba5653f32176a6fcdf87a884'
-    oldFile: null
-gitCommitId: !uuid '1eeeac388df59805260e851bb563ee156c412a75'
+  /Bootstrap.Client:
+    newFile: !uuid 'a448a51478d5b843ff49aa1c090bef5eccfffe7f'
+    oldFile: !uuid '7edba563fc72f50860eef6edd13123cb805590bd'
+  /Bootstrap.Client.DataAccess:
+    newFile: !uuid 'b23e367a12c0a29c999d23bd112efd123ead882b'
+    oldFile: !uuid '9de36522b7965fe22c0497d3ed2e382986c9de1f'
+  /Bootstrap.Client.DataAccess/Bootstrap.Client.DataAccess.csproj:
+    newFile: !uuid '36a904e418c5aec2048f62be839cc6c991da57b6'
+    oldFile: !uuid 'f4424362260d203516a9385e62b9cb598543acd3'
+  /Bootstrap.Client.DataAccess/DbAccessManager.cs:
+    newFile: !uuid 'ad0e73a222c878c8fa638c1bbe55eba39e0c5a6e'
+    oldFile: !uuid '8679cdcc63dbb4ef890f2e6f994e6463f427f28f'
+  /Bootstrap.Client.DataAccess/MenuHelper.cs:
+    newFile: !uuid 'ee8ab6f58f5aa2c9275c77bcb7dfc2000c022819'
+    oldFile: !uuid '8af26a5d81d87a9fdf7323a7d45eb090e80f36a6'
+  /Bootstrap.Client/Startup.cs:
+    newFile: !uuid '492a5d118b359ecab1ab9b58af0026c925c60f13'
+    oldFile: !uuid '670d7cc9dcc97570b8a439cee86a439d7a2d4f50'
+gitCommitId: !uuid '384be45a5b4f1656449f6afe70b2fbf56a9db95d'
 renames: {
   }
-revisionId: 1223
+revisionId: 1224
