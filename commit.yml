@@ -2,13 +2,19 @@
 branches: {
   }
 fileChange:
-  /UnitTest:
-    newFile: !uuid '3563c19e1b3fd4c59bff11c1156860dbc2aab163'
-    oldFile: !uuid '8d9a99ba4ef826d636a45f6047e4ed66c1a98d85'
-  /UnitTest/TestHelper.cs:
-    newFile: !uuid '66b172f8608427a775ed6ad8d508c3554fe5109d'
-    oldFile: !uuid '2b875eb98fd16d382251c553bba3fd0f2fcc607c'
-gitCommitId: !uuid '2f8f3a32f408c8806f34c501bb0f3ab959ae3d4b'
+  /DatabaseScripts:
+    newFile: !uuid 'd2c3951f095dc6195c9db56044b7e87e4987c553'
+    oldFile: !uuid 'ddbb8f97889f459b7bca953bd80d2a1fc8912f5b'
+  /DatabaseScripts/Postgresql:
+    newFile: !uuid '380d4705c68184fe9592924ac24f72c5bb92b90d'
+    oldFile: !uuid '7649def506e10354df220a6f9277799e1c71c624'
+  /DatabaseScripts/Postgresql/initData.sql:
+    newFile: !uuid '2c780e20adb6ffeb5bb6ba41c05a87126b501f19'
+    oldFile: !uuid 'cd0c56c5f611ffa5061dc122e41c6236a32bacf6'
+  /DatabaseScripts/Postgresql/install.sql:
+    newFile: !uuid '3c871bf007c8e47c429858bb192c12f935a5fa8b'
+    oldFile: !uuid 'fbd32ddd3910f6dbba5653f32176a6fcdf87a884'
+gitCommitId: !uuid '775ad02c29a45148ac0c6c5495b642c7040bab6a'
 renames: {
   }
-revisionId: 1226
+revisionId: 1227
