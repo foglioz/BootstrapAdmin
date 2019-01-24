@@ -2,13 +2,253 @@
 branches: {
   }
 fileChange:
-  /Bootstrap.DataAccess:
-    newFile: !uuid '321b1a7156d3a9e94b4c2fc25e06dc36d807b3b7'
-    oldFile: !uuid 'ecdf41bc8dd1e67dfe2155ee9e77bba2c259c3dd'
-  /Bootstrap.DataAccess/Bootstrap.DataAccess.csproj:
-    newFile: !uuid '7119a9e9cc1e5cc02284b3fed36e724138a7120e'
-    oldFile: !uuid '0c65f6ac0e87af9745442e2254cfaf4a1d440c41'
-gitCommitId: !uuid '79ceedbe8a20757a3bfc57fb1c3fc18bb632e67b'
+  /UnitTest:
+    newFile: !uuid '5d61fbdb5c2c0a254ecbd1425e1cf6b20694d718'
+    oldFile: !uuid '0323ba8e77c7f17fd1503ca7de865e5849219bd5'
+  /UnitTest/BAWebHost.cs:
+    newFile: !uuid 'b87df918f5957398cd55d728e137071403534517'
+    oldFile: !uuid '2e311774ff4bb6411d67051e7f9e600ead365668'
+  /UnitTest/Bootstrap.Admin:
+    newFile: !uuid 'b1d12ab1d139a05c966893f3e50678bff5f8bebc'
+    oldFile: !uuid '59319c9b3d16d1ec18440b2ccb008a67d8ab3bb7'
+  /UnitTest/Bootstrap.Admin/Api:
+    newFile: !uuid 'fbe7aa95970f49545e8d631a1aaa6a18b97f63e0'
+    oldFile: !uuid 'ef4ab5d643f4d3f44840d52e5eacdffc15445333'
+  /UnitTest/Bootstrap.Admin/Api/MySql:
+    newFile: !uuid 'cae78d813b606fbb42886aa942184a9a96222e50'
+    oldFile: null
+  /UnitTest/Bootstrap.Admin/Api/MySql/CategoryTest.cs:
+    newFile: !uuid '60371a44190c67c99312e73afe26833ff7a986b6'
+    oldFile: null
+  /UnitTest/Bootstrap.Admin/Api/MySql/DictTest.cs:
+    newFile: !uuid '65666d7859e35d26f553556548100e0c4bfeade1'
+    oldFile: null
+  /UnitTest/Bootstrap.Admin/Api/MySql/ExceptionsTest.cs:
+    newFile: !uuid '31984e2624ddf28f10e0407007ef18dadf4c6f64'
+    oldFile: null
+  /UnitTest/Bootstrap.Admin/Api/MySql/GroupsTest.cs:
+    newFile: !uuid 'cfd20db9619f8eadc7e25556cae9aca435ef3cf4'
+    oldFile: null
+  /UnitTest/Bootstrap.Admin/Api/MySql/InterfaceTest.cs:
+    newFile: !uuid 'ce8c45ed802121eac1066bd4b243ad9da68c35ee'
+    oldFile: null
+  /UnitTest/Bootstrap.Admin/Api/MySql/LoginTest.cs:
+    newFile: !uuid '84d95499b0a4b7741594c0778ef8e552a9d86ee1'
+    oldFile: null
+  /UnitTest/Bootstrap.Admin/Api/MySql/LogsTest.cs:
+    newFile: !uuid '530890122cef4a7926c55266995af5466ee604c9'
+    oldFile: null
+  /UnitTest/Bootstrap.Admin/Api/MySql/MenusTest.cs:
+    newFile: !uuid 'ad60ab3aecea1a72c9e25baf2eed36d7903a542e'
+    oldFile: null
+  /UnitTest/Bootstrap.Admin/Api/MySql/MessagesTest.cs:
+    newFile: !uuid '62ea42fc248f7696abcd7299a4fa2a5a482fb691'
+    oldFile: null
+  /UnitTest/Bootstrap.Admin/Api/MySql/NewTest.cs:
+    newFile: !uuid 'f4c8ac8b9605395286ad3bea3a1f022376993db2'
+    oldFile: null
+  /UnitTest/Bootstrap.Admin/Api/MySql/NotificationsTest.cs:
+    newFile: !uuid '7c03e98d3c006c2ec4ff1616db048585e31e12a6'
+    oldFile: null
+  /UnitTest/Bootstrap.Admin/Api/MySql/RegisterTest.cs:
+    newFile: !uuid '05f1824687982d27291ebf746a189a01bc4a154b'
+    oldFile: null
+  /UnitTest/Bootstrap.Admin/Api/MySql/RolesTest.cs:
+    newFile: !uuid 'f57fb5a12147246de71a89fd9bd1da6e2f019e46'
+    oldFile: null
+  /UnitTest/Bootstrap.Admin/Api/MySql/SettingsTest.cs:
+    newFile: !uuid '5157fe47b6e74e00bd9068c846d5ea85e7d8c8b4'
+    oldFile: null
+  /UnitTest/Bootstrap.Admin/Api/MySql/TasksTest.cs:
+    newFile: !uuid 'cab365701a136d1ad3fd8b3a5b3da67fbbb4e0f0'
+    oldFile: null
+  /UnitTest/Bootstrap.Admin/Api/MySql/UsersTest.cs:
+    newFile: !uuid '5b1503bfdbc8c5738f910ed3857a012670540e78'
+    oldFile: null
+  /UnitTest/Bootstrap.Admin/Api/SQLite:
+    newFile: !uuid '7d0d5e3101a59e78e0ce4b8786b5daa3bf2bd2ac'
+    oldFile: null
+  /UnitTest/Bootstrap.Admin/Api/SQLite/CategoryTest.cs:
+    newFile: !uuid '1be3db3981b80cf5e8f8e7c9180631f438abfe7f'
+    oldFile: null
+  /UnitTest/Bootstrap.Admin/Api/SQLite/DictTest.cs:
+    newFile: !uuid 'c03e2771bf85c286de3d24125732213adfc4accb'
+    oldFile: null
+  /UnitTest/Bootstrap.Admin/Api/SQLite/ExceptionsTest.cs:
+    newFile: !uuid 'ed8033691ff4d026bdcd9a1b992780a9bef1c8ad'
+    oldFile: null
+  /UnitTest/Bootstrap.Admin/Api/SQLite/GroupsTest.cs:
+    newFile: !uuid 'b6a32d5b4f36c57e701cc5dabaf7044ee3b3f3dd'
+    oldFile: null
+  /UnitTest/Bootstrap.Admin/Api/SQLite/InterfaceTest.cs:
+    newFile: !uuid '3036cfe59d09167cc4f25f5ed4408d1de532eb20'
+    oldFile: null
+  /UnitTest/Bootstrap.Admin/Api/SQLite/LoginTest.cs:
+    newFile: !uuid 'b1436204c0548bb44761ee96b1dfa642233bf25f'
+    oldFile: null
+  /UnitTest/Bootstrap.Admin/Api/SQLite/LogsTest.cs:
+    newFile: !uuid 'fa53aa3662f915d301ea50c20959ede335f47c94'
+    oldFile: null
+  /UnitTest/Bootstrap.Admin/Api/SQLite/MenusTest.cs:
+    newFile: !uuid '188517738cd0d30c0e93fa4bdd23cc8d4a37a790'
+    oldFile: null
+  /UnitTest/Bootstrap.Admin/Api/SQLite/MessagesTest.cs:
+    newFile: !uuid 'a1aecca3b47b3bebd0e64ffc1ffc9f53181871ab'
+    oldFile: null
+  /UnitTest/Bootstrap.Admin/Api/SQLite/NewTest.cs:
+    newFile: !uuid '6a9145456bc6760ff28ed6b65446342a9b2ca4a7'
+    oldFile: null
+  /UnitTest/Bootstrap.Admin/Api/SQLite/NotificationsTest.cs:
+    newFile: !uuid 'd8846a8234dfbf7969de1be987b8c7b3fce3c1eb'
+    oldFile: null
+  /UnitTest/Bootstrap.Admin/Api/SQLite/RegisterTest.cs:
+    newFile: !uuid '53eeb36030d36b8db559ec6c6d42e2fbcf0d36f3'
+    oldFile: null
+  /UnitTest/Bootstrap.Admin/Api/SQLite/RolesTest.cs:
+    newFile: !uuid '1ff8e90d3590cf165e2db0069930dc28512a7142'
+    oldFile: null
+  /UnitTest/Bootstrap.Admin/Api/SQLite/SettingsTest.cs:
+    newFile: !uuid '5f3d87de2d1c402649b620ff6f415501cc65df01'
+    oldFile: null
+  /UnitTest/Bootstrap.Admin/Api/SQLite/TasksTest.cs:
+    newFile: !uuid '9e2d3394a3ad4f915ca3e4ae4ee1e87993cce8e5'
+    oldFile: null
+  /UnitTest/Bootstrap.Admin/Api/SQLite/UsersTest.cs:
+    newFile: !uuid 'dbe093d1a9563919a86e31b454bf35996a5e98f3'
+    oldFile: null
+  /UnitTest/Bootstrap.Admin/ControllerTest.cs:
+    newFile: !uuid '0d13356e9c62612daea6d7878dceecd457ad38e6'
+    oldFile: !uuid '45fd3b92e5387bb256c6252493fae1233f460abb'
+  /UnitTest/Bootstrap.Admin/Controllers:
+    newFile: !uuid '6eff1c6a3cf4fdd1200a83ba86cb8d1f93fa24e1'
+    oldFile: !uuid 'a738eaede4f1dc499b52ec39122c9bdd40276559'
+  /UnitTest/Bootstrap.Admin/Controllers/MySql:
+    newFile: !uuid 'cc6abcd7f1cc2257ea007b87e7b3ba09f2ba3d2e'
+    oldFile: null
+  /UnitTest/Bootstrap.Admin/Controllers/MySql/AccountTest.cs:
+    newFile: !uuid '9b1284f99b508d1e102c8a98b0e68a45c4656b8e'
+    oldFile: null
+  /UnitTest/Bootstrap.Admin/Controllers/MySql/AdminTest.cs:
+    newFile: !uuid 'afb193ac0f8045a3fca139bba03eea85b40a6655'
+    oldFile: null
+  /UnitTest/Bootstrap.Admin/Controllers/MySql/HomeTest.cs:
+    newFile: !uuid '57874f88ae2d77c87592552af6a68852849d23f0'
+    oldFile: null
+  /UnitTest/Bootstrap.Admin/Controllers/SQLite:
+    newFile: !uuid '17f0f3d552cc3e33e3993b68f728ed0f9a2e52a8'
+    oldFile: null
+  /UnitTest/Bootstrap.Admin/Controllers/SQLite/AccountTest.cs:
+    newFile: !uuid 'cc9dda725e341113cb96ea0621d81a1eb3916dc3'
+    oldFile: null
+  /UnitTest/Bootstrap.Admin/Controllers/SQLite/AdminTest.cs:
+    newFile: !uuid '8c24a3e992fd6cc6a73513ac40a7cb32da1bbf89'
+    oldFile: null
+  /UnitTest/Bootstrap.Admin/Controllers/SQLite/HomeTest.cs:
+    newFile: !uuid '0d37317092e936bc509f2eb15adb9039c164b047'
+    oldFile: null
+  /UnitTest/Bootstrap.DataAccess:
+    newFile: !uuid 'ef231c11d1a5465109f383d10ac7e2dd1fba4b3e'
+    oldFile: !uuid '4d4374913a0f7b6c04fba8dbe256d455bd62c4b6'
+  /UnitTest/Bootstrap.DataAccess/DictsTest.cs:
+    newFile: !uuid 'cd16ca9a7830152b511efe74a0e1f1efe06f3864'
+    oldFile: !uuid '4a44915c7a0b12b545715fa94c131cf3122865d4'
+  /UnitTest/Bootstrap.DataAccess/ExceptionsTest.cs:
+    newFile: !uuid 'ca3371514c3d7301868cdc5eb240c73468ba4270'
+    oldFile: !uuid '78e14864bcaac33a88c0571a4376bd0166f4a6e3'
+  /UnitTest/Bootstrap.DataAccess/GroupsTest.cs:
+    newFile: !uuid 'f3f58c9c7f2887ba8e581be4a4c36d527c9177e3'
+    oldFile: !uuid 'a8da07e1d79ff0e7980dfd51f01339b971ce4210'
+  /UnitTest/Bootstrap.DataAccess/LogsTest.cs:
+    newFile: !uuid 'b1499a383d01169d8c0080a797044d81f2e532ed'
+    oldFile: !uuid 'a661768e00dc10c470b766c86ccf7a30c1a4df2f'
+  /UnitTest/Bootstrap.DataAccess/MenusTest.cs:
+    newFile: !uuid 'e32a91b1a21b09514d8bdaf177ff3ad10defce27'
+    oldFile: !uuid 'bff2408610af253b634eb1c8da62349507a2a8f9'
+  /UnitTest/Bootstrap.DataAccess/MessagesTest.cs:
+    newFile: !uuid '6eabe0057dc26fe52e53c52a7807531da98672d7'
+    oldFile: !uuid 'a32ad8a066943aad91196f9e38b1dfa49216ff6f'
+  /UnitTest/Bootstrap.DataAccess/MySql:
+    newFile: !uuid 'e242e84edbee1f025b85df2478e8ca79954a8508'
+    oldFile: null
+  /UnitTest/Bootstrap.DataAccess/MySql/DictsTest.cs:
+    newFile: !uuid 'dca683ec74f52c507d6c688a019fe3b88aa3ecb1'
+    oldFile: null
+  /UnitTest/Bootstrap.DataAccess/MySql/ExceptionsTest.cs:
+    newFile: !uuid '79448758e1bf4780f28da5bc499c736fb562f434'
+    oldFile: null
+  /UnitTest/Bootstrap.DataAccess/MySql/GroupsTest.cs:
+    newFile: !uuid 'b03d4f5ab60cfcace5fcef81cfe6b1d871c24a5a'
+    oldFile: null
+  /UnitTest/Bootstrap.DataAccess/MySql/LogsTest.cs:
+    newFile: !uuid 'a1045084f7ac58bcb875596376a686eb0e95eb45'
+    oldFile: null
+  /UnitTest/Bootstrap.DataAccess/MySql/MenusTest.cs:
+    newFile: !uuid '90dad15a6be64b738cb0c5822e472b72cc54202e'
+    oldFile: null
+  /UnitTest/Bootstrap.DataAccess/MySql/MessagesTest.cs:
+    newFile: !uuid '5b34f0d0002e4388c94a6947d98d495a7a3c0c1c'
+    oldFile: null
+  /UnitTest/Bootstrap.DataAccess/MySql/RolesTest.cs:
+    newFile: !uuid 'b78a9580a357ba2980fd9751ea3f3712a33b89ce'
+    oldFile: null
+  /UnitTest/Bootstrap.DataAccess/MySql/TasksTest.cs:
+    newFile: !uuid '4125faedb9d7dac8329b17c487cc515adc37301b'
+    oldFile: null
+  /UnitTest/Bootstrap.DataAccess/MySql/UsersTest.cs:
+    newFile: !uuid '4bb4a6056ca14707f8b8323a7a0eeb2798b146f6'
+    oldFile: null
+  /UnitTest/Bootstrap.DataAccess/RolesTest.cs:
+    newFile: !uuid 'a9da700966ab8665268771482acfe5e60e741628'
+    oldFile: !uuid '8d290b40221f1bf27a24d0ec25fb4a309e484c47'
+  /UnitTest/Bootstrap.DataAccess/SQLite:
+    newFile: !uuid '57d4dd9f879b27c99f12bc70addcc91bc509fe34'
+    oldFile: null
+  /UnitTest/Bootstrap.DataAccess/SQLite/DictsTest.cs:
+    newFile: !uuid '4424efdf25246a06a1d7603081c0c2e38abeffd1'
+    oldFile: null
+  /UnitTest/Bootstrap.DataAccess/SQLite/ExceptionsTest.cs:
+    newFile: !uuid 'ae3ec032ebef06274d52532d2ab6a234529ff288'
+    oldFile: null
+  /UnitTest/Bootstrap.DataAccess/SQLite/GroupsTest.cs:
+    newFile: !uuid 'a59ffb015ce2015ef8b1ed72988ada0d36f84fd9'
+    oldFile: null
+  /UnitTest/Bootstrap.DataAccess/SQLite/LogsTest.cs:
+    newFile: !uuid 'ccc14df4f5f29cace217a50c50da9e5f1874273e'
+    oldFile: null
+  /UnitTest/Bootstrap.DataAccess/SQLite/MenusTest.cs:
+    newFile: !uuid 'c61286e05ef5a67f8d0221c1f274488e89b3e5c1'
+    oldFile: null
+  /UnitTest/Bootstrap.DataAccess/SQLite/MessagesTest.cs:
+    newFile: !uuid 'd8da191e45d308c90cbc5dca7f34203241c208bc'
+    oldFile: null
+  /UnitTest/Bootstrap.DataAccess/SQLite/RolesTest.cs:
+    newFile: !uuid 'd784d4acc9a244096dd004242f2281c703893176'
+    oldFile: null
+  /UnitTest/Bootstrap.DataAccess/SQLite/TasksTest.cs:
+    newFile: !uuid '792ffd13e8a7aa886a01e1f2a240167d54d862aa'
+    oldFile: null
+  /UnitTest/Bootstrap.DataAccess/SQLite/UsersTest.cs:
+    newFile: !uuid 'a72cc3c107a510341740ffe12d9200a0e567c87f'
+    oldFile: null
+  /UnitTest/Bootstrap.DataAccess/TasksTest.cs:
+    newFile: !uuid 'b8a2a29ee911839b8f446353816ba2033d601a27'
+    oldFile: !uuid '57316100da5d0677d878bc05f506792ef71cebf1'
+  /UnitTest/Bootstrap.DataAccess/UsersTest.cs:
+    newFile: !uuid 'ce90e1d577af9fc17c0a300eb6d269731b87b205'
+    oldFile: !uuid 'cb569a7ed95bb16b6cb104438d7edbd41a064e90'
+  /UnitTest/CollectionOrder:
+    newFile: !uuid '79611a058bc72f23c2e2e76269327c2d721f3735'
+    oldFile: null
+  /UnitTest/CollectionOrder/DisplayNameOrder.cs:
+    newFile: !uuid '756d38297c6bce87e87eedbb4de95b4c30bf6990'
+    oldFile: null
+  /UnitTest/TestHelper.cs:
+    newFile: !uuid 'aa469cf39dacbac3abf7cc1365135e3ed6f49a8b'
+    oldFile: !uuid '275e17b55828b1b4619cd7a079327eef916f737a'
+  /UnitTest/UnitTest.csproj:
+    newFile: !uuid 'a97caa7f246cdd2135c9eb7c0b4391568763ddb6'
+    oldFile: !uuid '632beb33b9c66a2d78382b0ee840d2692d03903e'
+gitCommitId: !uuid 'fc043c8ffc73f201edb48d27731df7343d65238b'
 renames: {
   }
-revisionId: 1229
+revisionId: 1230
