@@ -2,10 +2,13 @@
 branches: {
   }
 fileChange:
-  /README.md:
-    newFile: !uuid '7abd7a76150a7d693134ce94c41db595bb9146d2'
-    oldFile: !uuid 'e607ded978c446cf8028fd6447de27a37b9c7f73'
-gitCommitId: !uuid 'b6bb8b773e29fa17d0aa24dbdcbd9fec82102ffc'
+  /Bootstrap.Client.DataAccess:
+    newFile: !uuid '5de92843c8e46b0711bd4103bedc0d3c1c736b07'
+    oldFile: !uuid 'a3996fe27e4b3bbdcb3d83ad191c70d86ea65298'
+  /Bootstrap.Client.DataAccess/Bootstrap.Client.DataAccess.csproj:
+    newFile: !uuid '721b41b4a753a16986e10efd28aaf4c1c4826970'
+    oldFile: !uuid 'f08e7a491cc6d7492dc146b3d1b3b7be6219eefd'
+gitCommitId: !uuid '0425eed41347ec0be7d302b55b574e8a8810908a'
 renames: {
   }
-revisionId: 1237
+revisionId: 1238
