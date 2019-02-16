@@ -2,16 +2,10 @@
 branches: {
   }
 fileChange:
-  /DatabaseScripts:
-    newFile: !uuid 'e95ca60df04229acbca145dfc3ed6e7fbcb1b0f7'
-    oldFile: !uuid 'd2c3951f095dc6195c9db56044b7e87e4987c553'
-  /DatabaseScripts/MongoDB:
-    newFile: !uuid 'e26151e4a1256b072cb44a505d3921e131fccaa2'
-    oldFile: !uuid '2c995812d8f16f7cb355f7bb43e0a83cb7dc1400'
-  /DatabaseScripts/MongoDB/BootstrapAdmin.Navigations.json:
-    newFile: !uuid 'fd27cc7489d9cf59c12087d658506af9fbbc7081'
-    oldFile: !uuid '006abe8e23dd683296427668a61993b6b228cc02'
-gitCommitId: !uuid '8ac6edeb75f7085644e3b1d16c5901b950cb4773'
+  /README.md:
+    newFile: !uuid 'cce89f8053b26f7e3eb4e9cc7f31e16b63c6e95f'
+    oldFile: !uuid 'af05170c0cc69d6cb0239cd5ae60bde73a44955a'
+gitCommitId: !uuid '9d69a25041ca5f360287accc25f557089866a30f'
 renames: {
   }
-revisionId: 1246
+revisionId: 1247
