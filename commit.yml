@@ -2,10 +2,22 @@
 branches: {
   }
 fileChange:
-  /README.md:
-    newFile: !uuid 'b9d27575322a554bcf4c55d52f8c0903abb0fc91'
-    oldFile: !uuid 'b5333ae40434292f48314f8a97c4e9319cffe539'
-gitCommitId: !uuid 'b22af2ede475cb471919c24a13ae772f87901058'
+  /Bootstrap.Client:
+    newFile: !uuid 'cbee4bba5c8156ffc29120ff1852c38ef6527996'
+    oldFile: !uuid '1f5ac90425b7146785c4bf8f48445c4f71ffc5cf'
+  /Bootstrap.Client.DataAccess:
+    newFile: !uuid '0445b1194f942e2126e343ed1375e9d5a8a69178'
+    oldFile: !uuid '16068c76ac5d2328687b3b5473ef0780b998bd6c'
+  /Bootstrap.Client.DataAccess/DictHelper.cs:
+    newFile: !uuid '2717454e50ce65a4e63b0192a1d07ef626771955'
+    oldFile: !uuid '3af41c50d1129f990b4532adfc45979f65ded8f7'
+  /Bootstrap.Client/Models:
+    newFile: !uuid '7cfa5a03ed8aa33309a753d8cd48d70ec2546a9c'
+    oldFile: !uuid 'b67f2f86b9907cfc4621378acc4a9a6fe248d074'
+  /Bootstrap.Client/Models/HeaderBarModel.cs:
+    newFile: !uuid '12a149c1a114b127ee980f82772e95fe376130e5'
+    oldFile: !uuid '17fb3deccdc269bc9b42496881052da7cc3e5fd5'
+gitCommitId: !uuid 'c59ac3718536dd406de199c1442fbe674cfef65f'
 renames: {
   }
-revisionId: 1262
+revisionId: 1263
