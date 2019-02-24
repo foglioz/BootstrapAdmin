@@ -2,37 +2,13 @@
 branches: {
   }
 fileChange:
-  /UnitTest:
-    newFile: !uuid '0271a32c18021b23447d6f6535ad699e05b896a6'
-    oldFile: !uuid '82d247dc307587a6f9682a02436c617c5fd62c01'
-  /UnitTest/Bootstrap.Admin:
-    newFile: !uuid 'a25dfdfa25ff836aba725b6fa1d44d8be49e20f4'
-    oldFile: !uuid 'b1d12ab1d139a05c966893f3e50678bff5f8bebc'
-  /UnitTest/Bootstrap.Admin/Api:
-    newFile: !uuid '5c7685ec526d4819c315ffcb9ac2c7c491447cd6'
-    oldFile: !uuid 'fbe7aa95970f49545e8d631a1aaa6a18b97f63e0'
-  /UnitTest/Bootstrap.Admin/Api/AppsTest.cs:
-    newFile: !uuid '18a9b7313acc8e7bbc73722059e39aa453f5112d'
-    oldFile: null
-  /UnitTest/Bootstrap.Admin/Api/MySql:
-    newFile: !uuid '69928ee77208963fbaeac61b411bcfabcab6d34d'
-    oldFile: !uuid 'cae78d813b606fbb42886aa942184a9a96222e50'
-  /UnitTest/Bootstrap.Admin/Api/MySql/AppsTest.cs:
-    newFile: !uuid 'cb8a9157d8617cab0e4b78e10a6ac215f9a19548'
-    oldFile: null
-  /UnitTest/Bootstrap.Admin/Api/SQLite:
-    newFile: !uuid '94ef513488e96e9b0b1c198c3e9a826f2dde77e1'
-    oldFile: !uuid '7d0d5e3101a59e78e0ce4b8786b5daa3bf2bd2ac'
-  /UnitTest/Bootstrap.Admin/Api/SQLite/AppsTest.cs:
-    newFile: !uuid '2de464b0924223341af10db26a9a398b8bbf6bc3'
-    oldFile: null
-  /UnitTest/DB:
-    newFile: !uuid '02372c916d1665a551039256d86dc4ae676368df'
-    oldFile: !uuid '9c3d7081a847f0845431aa3011b20c143a10675d'
-  /UnitTest/DB/UnitTest.db:
-    newFile: !uuid '52b942db25db497ddb9397acd22e75f24eea8de4'
-    oldFile: !uuid '57a2d33882dccf4a7d3493c897ea1a7b59bce0bd'
-gitCommitId: !uuid '3e98f49070dc9536e726db5aa3ab50e597e64ff1'
+  /Bootstrap.DataAccess:
+    newFile: !uuid 'b5cc962d3cf456879d9fc2678fcf5314eacc1cd6'
+    oldFile: !uuid '212b4948bbc1d2b8fbedd3b9e02ed7fe8f08226f'
+  /Bootstrap.DataAccess/Group.cs:
+    newFile: !uuid '031ac86e94e90356c7ed23f6c7a68f20b34a9d3d'
+    oldFile: !uuid '0e689286b13d0054917f171e20f251abdd4bb6ea'
+gitCommitId: !uuid 'f8a8644bad6879158f654660f9a052a83788b4b3'
 renames: {
   }
-revisionId: 1273
+revisionId: 1274
