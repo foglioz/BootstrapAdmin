@@ -2,16 +2,19 @@
 branches: {
   }
 fileChange:
-  /DatabaseScripts:
-    newFile: !uuid '74812946cd83945192411da0486d8147a2807849'
-    oldFile: !uuid '8a92c55e09f4685abec1cd61bd8a043139cbe483'
-  /DatabaseScripts/SQLite:
-    newFile: !uuid '778b5801a4ececaf5f0ce45c757f7f8361b00c0f'
-    oldFile: !uuid 'aba7e48ea8f56fba9962e8b105a4879110e4d3f8'
-  /DatabaseScripts/SQLite/Install.sql:
-    newFile: !uuid '31b1f2cc976e13b9d5e4ec1654b0211d5f7c417d'
-    oldFile: !uuid '53c0159fea62a81779baa9a3a22d837ad86a2fa3'
-gitCommitId: !uuid 'b0b715ba97664e469ac797a011993327cb9f24f8'
+  /Bootstrap.Client.DataAccess:
+    newFile: !uuid '48d1dc3467ab1ebb7d94e67de3f723145de15088'
+    oldFile: !uuid 'f0a1e9847780fa0aa06a618e713eda58b6c05d92'
+  /Bootstrap.Client.DataAccess/Bootstrap.Client.DataAccess.csproj:
+    newFile: !uuid 'a1d9f575662de9ac11246c33bf7467e40b95b5e6'
+    oldFile: !uuid '82afb11f2349968496e68b5f4ac0d4216a2edea2'
+  /Bootstrap.DataAccess:
+    newFile: !uuid '0bbae3df405ada5a482096036bcfcfc92d517e24'
+    oldFile: !uuid '1ab1ad5c13349265755dab6bec0641f804507e93'
+  /Bootstrap.DataAccess/Bootstrap.DataAccess.csproj:
+    newFile: !uuid 'a955737695f11ce5e27c8bab4c0c93b9f58a7ff1'
+    oldFile: !uuid 'f97f42e583d0a8b9324ffb18cb65b28d6ca25406'
+gitCommitId: !uuid '9e138e81d1f9c81f391bd97ab7e3f9b7409a8486'
 renames: {
   }
-revisionId: 1278
+revisionId: 1279
