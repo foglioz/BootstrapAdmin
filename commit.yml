@@ -3,30 +3,36 @@ branches: {
   }
 fileChange:
   /DatabaseScripts:
-    newFile: !uuid 'bdb77505f2a9b70c9733930b3f0a60f6f2ccad7f'
-    oldFile: !uuid '79544250ed101d98996df2830399952eba3490b8'
-  /DatabaseScripts/Install.sql:
-    newFile: !uuid 'd472fd1e12cc01ad1eca988168fa92c9fde1f749'
-    oldFile: !uuid '7f84d3e6f9e6716f07d894ccdd3ffcd0fc9b9aa5'
+    newFile: !uuid 'a5927a02e3bf0c1f031178b341c0a4dc3578d4d5'
+    oldFile: !uuid 'bdb77505f2a9b70c9733930b3f0a60f6f2ccad7f'
+  /DatabaseScripts/InitData.sql:
+    newFile: !uuid '853b8538a2fce74027945e7b57ce1207a0b1f95d'
+    oldFile: !uuid 'f14788bad65b202cfe4d665d4520178028a98bd1'
+  /DatabaseScripts/MongoDB:
+    newFile: !uuid 'b49e37f9148d7246710bbc88236389df9222b1ad'
+    oldFile: !uuid '1eae23e06757ee9300d0f33f7eda418065bbbc68'
+  /DatabaseScripts/MongoDB/BootstrapAdmin.Dicts.json:
+    newFile: !uuid '7ff9b90e439040f783a73d15fad1c284263a3f83'
+    oldFile: !uuid '824aafe15f812c8cecb3032dd0a567ba0a26a8c9'
   /DatabaseScripts/MySQL:
-    newFile: !uuid 'd1a2f1a10eaaf50c643f80d8b0520892beb1ae58'
-    oldFile: !uuid 'dddef3656a34253e3ee30fe45132f49c4b758fb7'
-  /DatabaseScripts/MySQL/install.sql:
-    newFile: !uuid '47c5f1f37b011c317d759447a259b9d92c34198e'
-    oldFile: !uuid 'd905ed6bdeee1020fd347bec6530e5fd2feeae07'
+    newFile: !uuid '1ffdccb820a93ca51f8616eb3ea267f515629761'
+    oldFile: !uuid 'd1a2f1a10eaaf50c643f80d8b0520892beb1ae58'
+  /DatabaseScripts/MySQL/initData.sql:
+    newFile: !uuid '014cecd33ea2a0622aced9ab1dc77c9e4965f947'
+    oldFile: !uuid 'f0ced6777249802d65e6e2f086d3a3d044e68ad7'
   /DatabaseScripts/Postgresql:
-    newFile: !uuid '73c1e4dbae08384a14fe4f5fd402b0a516bd7dda'
-    oldFile: !uuid '9c30f5181a93dfcacbc4ac8dea1896404b11793b'
-  /DatabaseScripts/Postgresql/install.sql:
-    newFile: !uuid 'b7c7a485fbdce88e6522983c2401c3a9d7cfa50e'
-    oldFile: !uuid 'd058f8107c226d5a986a6e9b6b97e22781c06f91'
+    newFile: !uuid '83f0609caa848ba587c08dc246b052d7902e76f5'
+    oldFile: !uuid '73c1e4dbae08384a14fe4f5fd402b0a516bd7dda'
+  /DatabaseScripts/Postgresql/initData.sql:
+    newFile: !uuid '2ff02fa14a5d8c2741dee83cd13e5f86f15e8578'
+    oldFile: !uuid '2c780e20adb6ffeb5bb6ba41c05a87126b501f19'
   /DatabaseScripts/SQLite:
-    newFile: !uuid '5237b59dd3b3b4780f684670766502c4fba902e1'
-    oldFile: !uuid '96bf8ed492e432a7e7f15e8f49a9a9c971ed399a'
-  /DatabaseScripts/SQLite/Install.sql:
-    newFile: !uuid 'e99bb79417a734015bd190bfe77e1beb77fccefa'
-    oldFile: !uuid 'c3860c1c9cb86a3aa21367d69fcfbcbc5eec412e'
-gitCommitId: !uuid 'fa8b2b43cb1a5be9c3535ea6f06d3a0522e204d3'
+    newFile: !uuid 'b02ff4a750a9f9ba7ac85e4c4e91d9437aabc0a6'
+    oldFile: !uuid '5237b59dd3b3b4780f684670766502c4fba902e1'
+  /DatabaseScripts/SQLite/InitData.sql:
+    newFile: !uuid '9d881338fad7bac512cc7cce67e75c2729d982d2'
+    oldFile: !uuid '45bf1390b13bcfadb7134b9c730231547ec20958'
+gitCommitId: !uuid 'd30b933721957c8a8a6e5ecc22bff6204921f7a9'
 renames: {
   }
-revisionId: 1290
+revisionId: 1291
