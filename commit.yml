@@ -3,54 +3,15 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid 'a623bb2b89f50cff7629ca13e9dcd40d57045f2c'
-    oldFile: !uuid 'cd6799c577ebf12c36949947c3d4b3ab935de11b'
-  /Bootstrap.Admin/OnlineUsers:
-    newFile: !uuid '05e0743aedbde419475f89936ebe710efda95c64'
-    oldFile: !uuid '97a2fb032697c9e5d051331e598e0a77628b101e'
-  /Bootstrap.Admin/OnlineUsers/OnlineUser.cs:
-    newFile: !uuid '690810baf20e648a34f5ffd159584d4bee097533'
-    oldFile: !uuid '5e78387762a493b95a524f369e1722fff2e0128e'
-  /Bootstrap.Admin/OnlineUsers/OnlineUsersMiddlewareExtensions.cs:
-    newFile: !uuid '102c8f8354bf1622024728cde46e6741d216e1d2'
-    oldFile: !uuid 'c178329376c6981dac091a24f8e7a4d606befa3d'
-  /UnitTest:
-    newFile: !uuid 'e335c065f823c53889dd61a5bbd9bae450b623e6'
-    oldFile: !uuid '42aa8d98b36719626ae6d5c20dc2d28135762afe'
-  /UnitTest/Bootstrap.Admin:
-    newFile: !uuid '1539dce1efcf0af717b5233346ab9c0eb1707d58'
-    oldFile: !uuid '738cb827bc5ff6ba0944c21e75ed66ad9608e5c6'
-  /UnitTest/Bootstrap.Admin/Api:
-    newFile: !uuid '3b294849d6db6f3d31e95769b4d994b32405cb74'
-    oldFile: !uuid '9e6e1a56f65a5d1ef3f4e52e1834027c7109ca85'
-  /UnitTest/Bootstrap.Admin/Api/MySql:
-    newFile: !uuid '8d1c20b28cef4d832a66c734a8328a2f7d06a431'
-    oldFile: !uuid '69928ee77208963fbaeac61b411bcfabcab6d34d'
-  /UnitTest/Bootstrap.Admin/Api/MySql/OnlineTest.cs:
-    newFile: !uuid 'd79729fdfda8d47e6a244a1bde2181aec2909a2b'
-    oldFile: null
-  /UnitTest/Bootstrap.Admin/Api/OnlineTest.cs:
-    newFile: !uuid '7e77fd8fa7eee281d1efda8755b1946a52718985'
-    oldFile: null
-  /UnitTest/Bootstrap.Admin/Api/SQLite:
-    newFile: !uuid '4c433d9da9bb8808564aa8d6b06b0b3678f9ff18'
-    oldFile: !uuid '94ef513488e96e9b0b1c198c3e9a826f2dde77e1'
-  /UnitTest/Bootstrap.Admin/Api/SQLite/OnlineTest.cs:
-    newFile: !uuid '1b5733e0194377cb47e33eb26c89f9eac97f6225'
-    oldFile: null
-  /UnitTest/Bootstrap.Admin/Controllers:
-    newFile: !uuid 'a0fce66742f71c98be681143dc8215b46370f4ca'
-    oldFile: !uuid '6eff1c6a3cf4fdd1200a83ba86cb8d1f93fa24e1'
-  /UnitTest/Bootstrap.Admin/Controllers/AdminTest.cs:
-    newFile: !uuid '80acdc5b7ccdd59730e7146405150c91365c4947'
-    oldFile: !uuid 'eaca1494d1bc690dd7ba7f3dad81fb4f70334dfd'
-  /UnitTest/DB:
-    newFile: !uuid '744b60852edf0b466ed4be3709b69c8949afedb1'
-    oldFile: !uuid 'a9bb15a58343e808de16420722bac5d56f4d5da0'
-  /UnitTest/DB/UnitTest.db:
-    newFile: !uuid '75955d9b735548c319db112f4a16dcd9daccbc72'
-    oldFile: !uuid '1fae2f5fd59d5a90ea6ed8cf49be2fd5a59cbbc4'
-gitCommitId: !uuid '5d718d184062d47708047e9b89e6fb5dba2e517c'
+    newFile: !uuid 'a5c50e2ec59187cc11aef418c8f8b1c41c32735e'
+    oldFile: !uuid 'a623bb2b89f50cff7629ca13e9dcd40d57045f2c'
+  /Bootstrap.Admin/Models:
+    newFile: !uuid 'ba50851b6b468e8ca83d82f90ecff5f421b431a1'
+    oldFile: !uuid '7c8ac5a3f80f352f2d424ea29485fe40e6b47323'
+  /Bootstrap.Admin/Models/NavigatorBarModel.cs:
+    newFile: !uuid '3b93162bebe82aef95a619ac16e86622973873a9'
+    oldFile: !uuid 'aebab48da746d37ba372131a8ba804a725911c7d'
+gitCommitId: !uuid '116150e60da1be8377f677a64cd047e2209932ef'
 renames: {
   }
-revisionId: 1298
+revisionId: 1299
