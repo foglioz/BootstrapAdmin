@@ -2,19 +2,16 @@
 branches: {
   }
 fileChange:
-  /Bootstrap.Admin:
-    newFile: !uuid '1985326fc9cb9cca1aaf90c9263eb6ef07f90197'
-    oldFile: !uuid 'd992e58da08fe6b106b5d19b96dbc866c4fb2869'
-  /Bootstrap.Admin/wwwroot:
-    newFile: !uuid '21af1c3e838e9518e6439c1839c26bd0c44accb2'
-    oldFile: !uuid 'cf5dbe48b91c8005ab5ba4549bc21c32b86fa779'
-  /Bootstrap.Admin/wwwroot/css:
-    newFile: !uuid 'bcc2dc22a06d449e0e61d4660d71c5c5549d5e90'
-    oldFile: !uuid 'a6a66c3de607350832650fedcfaad649fc714cf4'
-  /Bootstrap.Admin/wwwroot/css/theme-responsive.css:
-    newFile: !uuid '28560437fba260b22678eb31123f18f4aa6c78e9'
-    oldFile: !uuid '09b337ba9eeb29a7210178fb05bc9370eecdf43d'
-gitCommitId: !uuid '210618a18afc6548e0462298d772fb72bd9d4145'
+  /.gitee:
+    newFile: !uuid '89c1508d9b07b204a186472bd317a3919bbbe62b'
+    oldFile: null
+  /.gitee/ISSUE_TEMPLATE.zh-CN.md:
+    newFile: !uuid 'f09d98dde9597de75ffcdb237c2b580b8fffa3f9'
+    oldFile: null
+  /.gitee/PULL_REQUEST_TEMPLATE.zh-CN.md:
+    newFile: !uuid '534be439c06ab32fa67547e1377947cbffbad3a7'
+    oldFile: null
+gitCommitId: !uuid '9e1941edf1d9c1c949c8c54035321b531f7da32a'
 renames: {
   }
-revisionId: 1303
+revisionId: 1304
