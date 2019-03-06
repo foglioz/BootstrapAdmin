@@ -2,13 +2,37 @@
 branches: {
   }
 fileChange:
-  /Bootstrap.DataAccess:
-    newFile: !uuid 'ae67aba9a4b6ce9aebdad267b4f5ea419bb031e6'
-    oldFile: !uuid 'f693ae82cc521b08d2b1daaf5168e7122f6e681d'
-  /Bootstrap.DataAccess/Dict.cs:
-    newFile: !uuid 'c698c7e67c0b434a07c1f297c0a367407df988ee'
-    oldFile: !uuid '0b8088998ac8017f6503e7a2ac385f5962ed0b5b'
-gitCommitId: !uuid '76cdb775e6ec48f0b82a2b83bb866ddcdecaa04b'
+  /DatabaseScripts:
+    newFile: !uuid 'cd0ffadff90b6afa4b5ba721e5bddac8d61f9559'
+    oldFile: !uuid 'c8375c316cca802e8249b25899bf581bc1ecdd4b'
+  /DatabaseScripts/InitData.sql:
+    newFile: !uuid '1824ef6b3a1c787d6df84d12a1db260c586f3401'
+    oldFile: !uuid '9062d4fe047b9ddd6dcc7276eb15d0c283e23096'
+  /DatabaseScripts/MongoDB:
+    newFile: !uuid '3555410c4e15a751fbbca7eaaecd580590b8c15d'
+    oldFile: !uuid '8c9ef9a1a0336ea6d5784a290b446ea1ae4b4aba'
+  /DatabaseScripts/MongoDB/BootstrapAdmin.Dicts.json:
+    newFile: !uuid '4164bbb1b9c50ca7165c105c634dbcd22c1d161d'
+    oldFile: !uuid '7ff9b90e439040f783a73d15fad1c284263a3f83'
+  /DatabaseScripts/MySQL:
+    newFile: !uuid '1a2663a38345cd93aea3434ba735efeff4cee8aa'
+    oldFile: !uuid '3f1672f80554b691dccd30fcad94ca5c9ee8a5c1'
+  /DatabaseScripts/MySQL/initData.sql:
+    newFile: !uuid '57f18ae20491e2bf0c4c2d5e7d5f2143a8fb27ab'
+    oldFile: !uuid 'f06c3b2d017c743f091c72f02aaa7e28f799f518'
+  /DatabaseScripts/Postgresql:
+    newFile: !uuid 'ca181d1766388f192d7de4649fbd593c010736c7'
+    oldFile: !uuid '86741d44e0ad8f10af2364aa4ac8cf2e907068a9'
+  /DatabaseScripts/Postgresql/initData.sql:
+    newFile: !uuid '6c8fc9240fbf3d46e13f6dcc363df5dc3e0c00f1'
+    oldFile: !uuid 'e9cd53357599a9f53b7cc5038f9f67f5ccb70efc'
+  /DatabaseScripts/SQLite:
+    newFile: !uuid '57456c67840d38899b7b66ddcafa128210af0db0'
+    oldFile: !uuid '4513c768a28bbb1ce695fa391e369999717cd91d'
+  /DatabaseScripts/SQLite/InitData.sql:
+    newFile: !uuid '21052b7ce775addd61fdd430426d523fa3c455c1'
+    oldFile: !uuid 'b0137ba0740de0b495d8f8e1441412e569005e5f'
+gitCommitId: !uuid 'b5e26bccb84c85c4eef45198097e0a589e03cf2e'
 renames: {
   }
-revisionId: 1313
+revisionId: 1314
