@@ -2,67 +2,16 @@
 branches: {
   }
 fileChange:
-  /Bootstrap.Admin:
-    newFile: !uuid '7b40bd2a8855ff0bbc291badc8bed42a7bf6b874'
-    oldFile: !uuid '22860d267160d4651039eb2c5a07380b28cc2c33'
-  /Bootstrap.Admin/OnlineUsers:
-    newFile: !uuid '9d2a30cc97b09e4261a30e8d769dad598162296d'
-    oldFile: !uuid '672722fe169fa99229558d4d7999b51e1c9de097'
-  /Bootstrap.Admin/OnlineUsers/DefaultOnlineUsers.cs:
-    newFile: !uuid 'bc6c2a21de16cf9e0d3ffc3d393a563ddf277b9a'
-    oldFile: !uuid '84c12f58a920658df90dd2c1cc316770916cc537'
-  /Bootstrap.DataAccess:
-    newFile: !uuid '383f8b13b1c082ab895f90279387c4af3b3b5546'
-    oldFile: !uuid 'dc22fb95e10ae27e847a7cc034d4f8fa11d9f473'
-  /Bootstrap.DataAccess/Dict.cs:
-    newFile: !uuid '322ca8999285a1d47cbf74c215195dbe1d047c19'
-    oldFile: !uuid 'e6706596a2e230f4eade72ff0e45b8c1aa8a86ad'
-  /Bootstrap.DataAccess/Helper:
-    newFile: !uuid 'a25ec9ff674384dcfb074f01f634cdcba959adfd'
-    oldFile: !uuid '9cffd2ba1b0a4641b854168699c887490e9e21bb'
-  /Bootstrap.DataAccess/Helper/DictHelper.cs:
-    newFile: !uuid 'bc22b6e3d94a214c8ccebb7ede7c8b3b54df6f30'
-    oldFile: !uuid '92dc59f056b45c97230a1feb9c11ecbe081ad444'
-  /DatabaseScripts:
-    newFile: !uuid '64c9742ecdb691452090ced648ccdffe311a6475'
-    oldFile: !uuid '33b7e12fa9a71a8437f3fe3ff63337c6eb3a2d54'
-  /DatabaseScripts/InitData.sql:
-    newFile: !uuid '5ab8b813065d5e337ea074ce8ed94b6a8c15c261'
-    oldFile: !uuid '0dd5fa7510c012c376fc5d2816666caf3e3ce955'
-  /DatabaseScripts/MongoDB:
-    newFile: !uuid '14a0af1805604ecab96742674ea8e59884104764'
-    oldFile: !uuid '621b3c7d6f362fb10b8bb1c1f4d0e7302ac93f74'
-  /DatabaseScripts/MongoDB/BootstrapAdmin.Dicts.json:
-    newFile: !uuid 'e5b1dbc4a054ef0b6823d90ab0fbb6c231b0b296'
-    oldFile: !uuid '50fa9afbc14ac5ccdaeebaa6c1ac5284fbd1114e'
-  /DatabaseScripts/MySQL:
-    newFile: !uuid '8a6c5702f85157d21972fb60435a6be651a87c23'
-    oldFile: !uuid '0197cd5283cc2b23d9dd802f97a8983f2c66ad65'
-  /DatabaseScripts/MySQL/initData.sql:
-    newFile: !uuid '1e53f0898ae2a332cc688eb753f749033e2ce21b'
-    oldFile: !uuid '09b407d3bebbc3ebd3310275c7f9d924222fa0a8'
-  /DatabaseScripts/Postgresql:
-    newFile: !uuid '8906ad49b736a153f94db613d3e4285c4ef4917e'
-    oldFile: !uuid '0451d912fb37b7292d06b56dd9f1e62ba6515203'
-  /DatabaseScripts/Postgresql/initData.sql:
-    newFile: !uuid '7f91f076cb15d2582d8cd3865fc6a42e78be0549'
-    oldFile: !uuid '97efcd952e112d076167e6196de8ce920717976e'
-  /DatabaseScripts/SQLite:
-    newFile: !uuid '063f6e9eed6efd9c70ae013b5e15b66cde6cdbb2'
-    oldFile: !uuid '3d75f0111cc74b7f52a98d2eb378b17084c5e074'
-  /DatabaseScripts/SQLite/InitData.sql:
-    newFile: !uuid '31a26c4e9b56b52c067e9b6dca1190cade192027'
-    oldFile: !uuid '6a9f1529bdd953c04ec4d14cf2325f5d7a147f9f'
   /UnitTest:
-    newFile: !uuid '960e33a4d81b25082387239654022891f498e2d8'
-    oldFile: !uuid '24660e6d5ddf1309f04c00dfb08aa2ffe4bc1192'
-  /UnitTest/Bootstrap.DataAccess:
-    newFile: !uuid '42307a8ac429e0932d1e4edb170a7919e2ba40f3'
-    oldFile: !uuid '928c682f50778fc8683c6b3c5e9fdf5718f57aa0'
-  /UnitTest/Bootstrap.DataAccess/DictsTest.cs:
-    newFile: !uuid '60739e147e7a7e47adbf3ee7c549c74812f6949d'
-    oldFile: !uuid '27401396c4d0355bb57c8f77b641746d0ea78e7d'
-gitCommitId: !uuid '6e9b8801017bc8695a2a04453375b7c5939f2120'
+    newFile: !uuid '94a4f022243818cb599fc9c96365f0cbf6297ecc'
+    oldFile: !uuid '960e33a4d81b25082387239654022891f498e2d8'
+  /UnitTest/DB:
+    newFile: !uuid 'a6e8ae54b330cda8978790d6af7f1424a9e7038d'
+    oldFile: !uuid '1143bb66c7e41761c8921d050e82a8d9ee935a33'
+  /UnitTest/DB/UnitTest.db:
+    newFile: !uuid '4cfc0b1ae21fac7159fc1c111ca6f1ef7513777d'
+    oldFile: !uuid '49a711f43f26f49b583558619d35389b90c155af'
+gitCommitId: !uuid 'cc10f57504794a3d72e448f26bd2eba55e09a51e'
 renames: {
   }
-revisionId: 1328
+revisionId: 1329
