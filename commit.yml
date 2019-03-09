@@ -3,15 +3,15 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid 'fd7b6b3912bb48e0c82c2d276128b08c81ee5b8b'
-    oldFile: !uuid '7a3166512050dc881e839d5403758d5a354b914e'
+    newFile: !uuid '771af44c29a9f80427655733c8045a1fff3910ab'
+    oldFile: !uuid 'fd7b6b3912bb48e0c82c2d276128b08c81ee5b8b'
   /Bootstrap.Admin/wwwroot:
-    newFile: !uuid '48ae519dca509602034718725a482d2760ece836'
-    oldFile: !uuid '7bf4c827fb358e6afeab9b10a4369843f8b9670d'
-  /Bootstrap.Admin/wwwroot/favicon.png:
-    newFile: !uuid '05a4ed7ff621451c62c2c09a17d6ce0fee48c911'
-    oldFile: !uuid '4111bc602dbbed4bdbe102e566ae6fd9a40eaf2e'
-gitCommitId: !uuid 'e52e4df406abbfbcc743b52a49e879693b294e1b'
+    newFile: !uuid '10d32fda6b7ed3247e26ed555d30c15afdffefec'
+    oldFile: !uuid '48ae519dca509602034718725a482d2760ece836'
+  /Bootstrap.Admin/wwwroot/favicon.ico:
+    newFile: !uuid '12d393a9f9112ce089007cdb3153f760f59b8f8a'
+    oldFile: !uuid '9130a399393ca5866674001cb461dd5f730560a5'
+gitCommitId: !uuid 'a8a6e9df5c266bfdcc746bd43cbf8630339ced14'
 renames: {
   }
-revisionId: 1333
+revisionId: 1334
