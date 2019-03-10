@@ -3,24 +3,24 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid 'cbf2509996f8ebbdb90ea2a111b5eb1cb13921d1'
-    oldFile: !uuid 'ea90fd76f29ea8c4b811163387ec7c627613a4ff'
+    newFile: !uuid '6139a0a9e3aa0bc06793418bc1385de7a3f556a7'
+    oldFile: !uuid 'cbf2509996f8ebbdb90ea2a111b5eb1cb13921d1'
+  /Bootstrap.Admin/Query:
+    newFile: !uuid 'dc6713a41ae8ec1fc35bbf19b0437f2081ad2e8e'
+    oldFile: !uuid '8cd9361f37b3b1d9f062fa5f386a48bfbb363061'
+  /Bootstrap.Admin/Query/QueryLogOption.cs:
+    newFile: !uuid '6937d66efbe2bfeb8604b1b13ba0dca4002558a7'
+    oldFile: !uuid '6443186de7445c143c88e93d8146356f8bc6f908'
   /Bootstrap.Admin/wwwroot:
-    newFile: !uuid '2ebed6b3e9dc963ff9f9c5a30dfef00ecd802f80'
-    oldFile: !uuid '2864b66a5770d7ecee094a209527ccfc5d056bd6'
-  /Bootstrap.Admin/wwwroot/css:
-    newFile: !uuid '8f326338c207b54c0bff46cf879e0d8d8e06f9f0'
-    oldFile: !uuid '1ae071ec35b88af04a2b82c91d24d0ba958c13a7'
-  /Bootstrap.Admin/wwwroot/css/site.css:
-    newFile: !uuid 'd753f3cf47fc34018e28c8cd5e9987c53b8d0d5f'
-    oldFile: !uuid 'f9b00f538e1d707d67a1ddeaa574597df39040e0'
+    newFile: !uuid '6ce91619ac076420e9b6ab50424b54560dbc90b2'
+    oldFile: !uuid '2ebed6b3e9dc963ff9f9c5a30dfef00ecd802f80'
   /Bootstrap.Admin/wwwroot/js:
-    newFile: !uuid 'b3636d8f80bf6f7131f3d190d3327fbcb7d80d0b'
-    oldFile: !uuid '72aaf5669daf7dac35ca5ae8d5b0e8823644025a'
-  /Bootstrap.Admin/wwwroot/js/logins.js:
-    newFile: !uuid '76213990db8429a59799c31ef6e0afe2b76e8eb5'
-    oldFile: !uuid '3ccf92b5bdcf8261cf38e801a1e53d1936d97738'
-gitCommitId: !uuid 'edd11c5c80ebc2b8280a435bb36ffc90ca8ce472'
+    newFile: !uuid 'cd9a6875011acbaf601726254efe41d17bae1ef8'
+    oldFile: !uuid 'b3636d8f80bf6f7131f3d190d3327fbcb7d80d0b'
+  /Bootstrap.Admin/wwwroot/js/logs.js:
+    newFile: !uuid '2cfed44adf6d7e67a88bd05d906479d3b80d9792'
+    oldFile: !uuid 'fba2881f641d6139c85d42c8f60354d954523796'
+gitCommitId: !uuid 'c965b96cfa77903f4b000d2b7a12a07bd11c6f8d'
 renames: {
   }
-revisionId: 1340
+revisionId: 1341
