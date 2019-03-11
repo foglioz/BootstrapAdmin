@@ -2,19 +2,13 @@
 branches: {
   }
 fileChange:
-  /Bootstrap.Client:
-    newFile: !uuid '1879932df828e77958a4fc37514a66960770b4ae'
-    oldFile: !uuid 'a34a5b11fc2c874b010745a3686dae34e5049a0c'
-  /Bootstrap.Client/Views:
-    newFile: !uuid '5032037aff24f3be0fe168d035ecdd3af8055aac'
-    oldFile: !uuid '098e281aba1c3507fdbaf871fab8e1674e47b620'
-  /Bootstrap.Client/Views/Home:
-    newFile: !uuid '12808abfc328b90890fff50d4e4857a0e4b60246'
-    oldFile: !uuid 'c161739a5fb0918966db174ae7fd920f5727ecee'
-  /Bootstrap.Client/Views/Home/Index.cshtml:
-    newFile: !uuid '6997f02ba13124e69c6fae08ca9e5df0a98f0d5c'
-    oldFile: !uuid '036b29a1f050435f029185e476c504f2e97c7882'
-gitCommitId: !uuid '65a338e20262f45af099b68316443cacc9be5c2f'
+  /Bootstrap.DataAccess:
+    newFile: !uuid '18e9fa2b50df4d586a5899dbb204730929e370ee'
+    oldFile: !uuid 'caf072e1acdbb6049a32356d21826998267c7768'
+  /Bootstrap.DataAccess/Dict.cs:
+    newFile: !uuid 'e3c1a06f3095918844284b5a4ade547eab078928'
+    oldFile: !uuid '322ca8999285a1d47cbf74c215195dbe1d047c19'
+gitCommitId: !uuid 'b20c61bf0e88d5ce2c927cc6e519a8d4cde6d458'
 renames: {
   }
-revisionId: 1347
+revisionId: 1348
