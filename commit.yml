@@ -2,10 +2,19 @@
 branches: {
   }
 fileChange:
-  /README.md:
-    newFile: !uuid '19c78ca10089e6fd23b42fea418606bd8a43526b'
-    oldFile: !uuid '92615f375819924b542255ceb537b3bd6064ea24'
-gitCommitId: !uuid 'b03c4df3acc826c6e1839a723d071d7aa18b5c03'
+  /Bootstrap.Admin:
+    newFile: !uuid '981b6c5f4eb93fab32d8cf14d299a0a7457e4f09'
+    oldFile: !uuid '5dec6c12911bd75f4873d6701174d0463170a3e7'
+  /Bootstrap.Admin/Controllers:
+    newFile: !uuid '108df1028d90de4d5053bb8ccedad948551a5499'
+    oldFile: !uuid 'f5f42de1faebd0c04c3d120d64412d5aecd32364'
+  /Bootstrap.Admin/Controllers/Api:
+    newFile: !uuid '98cf3ac032266d7a25593a9813647f9722aad8f1'
+    oldFile: !uuid '7a54d0d3517f6c346b53fe12941457d8bb57299d'
+  /Bootstrap.Admin/Controllers/Api/ProfilesController.cs:
+    newFile: !uuid 'd224a02f535aa64cd1dd09f43c09c64d96fe8858'
+    oldFile: !uuid '3fa714d0cc787f77ca15036eb77bd092628b4eea'
+gitCommitId: !uuid 'b4cd6683e01342db02a000d739a74577b7834968'
 renames: {
   }
-revisionId: 1345
+revisionId: 1346
