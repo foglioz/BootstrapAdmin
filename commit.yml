@@ -2,16 +2,13 @@
 branches: {
   }
 fileChange:
-  /Bootstrap.Admin:
-    newFile: !uuid '5b76767537bd4a6b9ec71b3ed9976b296a78a12c'
-    oldFile: !uuid 'f2e168fe3e17e75cb869a766f5fac86cbb1d11a0'
-  /Bootstrap.Admin/wwwroot:
-    newFile: !uuid 'e42a50c4d7b8787a3c7f525a0dce523cda7cf946'
-    oldFile: !uuid '2fd12894378aab16e7203a07dbbf03609e5b29eb'
-  /Bootstrap.Admin/wwwroot/favicon.ico:
-    newFile: !uuid 'eb3bb5901cdde8ad86dcd3f7c20e88a08063bdd4'
-    oldFile: !uuid '12d393a9f9112ce089007cdb3153f760f59b8f8a'
-gitCommitId: !uuid '82d87578856a7854655bb049c2f904836a75bc3d'
+  /.gitee:
+    newFile: !uuid '11135197c91b1f854cb6d6e44d18daab2202b0e0'
+    oldFile: !uuid '89c1508d9b07b204a186472bd317a3919bbbe62b'
+  /.gitee/ISSUE_TEMPLATE.zh-CN.md:
+    newFile: !uuid '6638df1c7053c320ae42214d292119cbae78258b'
+    oldFile: !uuid 'f09d98dde9597de75ffcdb237c2b580b8fffa3f9'
+gitCommitId: !uuid '0a1b1ff2716233d57429f6364e1a4e9d7b69818d'
 renames: {
   }
-revisionId: 1350
+revisionId: 1351
