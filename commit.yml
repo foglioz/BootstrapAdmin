@@ -2,13 +2,46 @@
 branches: {
   }
 fileChange:
-  /.gitee:
-    newFile: !uuid '11135197c91b1f854cb6d6e44d18daab2202b0e0'
-    oldFile: !uuid '89c1508d9b07b204a186472bd317a3919bbbe62b'
-  /.gitee/ISSUE_TEMPLATE.zh-CN.md:
-    newFile: !uuid '6638df1c7053c320ae42214d292119cbae78258b'
-    oldFile: !uuid 'f09d98dde9597de75ffcdb237c2b580b8fffa3f9'
-gitCommitId: !uuid '0a1b1ff2716233d57429f6364e1a4e9d7b69818d'
+  /Bootstrap.Admin:
+    newFile: !uuid '7cb74f6ec694ab32782cf09fcb3e4824236b4cee'
+    oldFile: !uuid '5b76767537bd4a6b9ec71b3ed9976b296a78a12c'
+  /Bootstrap.Admin/Views:
+    newFile: !uuid '87b91a6c2a69e6d663a71b144f6914a041eb4fe8'
+    oldFile: !uuid '2349b70f3362024b735cc0e1188d697e94deb26f'
+  /Bootstrap.Admin/Views/Account:
+    newFile: !uuid '6234723cda002192d16b0d4dcc11f92c0f694c4c'
+    oldFile: !uuid '11d98cdbb36553064e2fa2c55b78c35ca38a3aee'
+  /Bootstrap.Admin/Views/Account/Login.cshtml:
+    newFile: !uuid 'a32bfaeb508a8939fcd2e5c56a59a8e0f8437879'
+    oldFile: !uuid '89db252c668c2c87ddfeea73bc429247df855584'
+  /Bootstrap.Admin/wwwroot:
+    newFile: !uuid '2355805cb41c553fdec8b673a0bc817eea0035ff'
+    oldFile: !uuid 'e42a50c4d7b8787a3c7f525a0dce523cda7cf946'
+  /Bootstrap.Admin/wwwroot/css:
+    newFile: !uuid '6e201d7d0d660c87951f31f404b305b0d7a14f65'
+    oldFile: !uuid 'ed42371b0dbdc289d455a7e77a0f2438a59cd908'
+  /Bootstrap.Admin/wwwroot/css/login.css:
+    newFile: !uuid '6b3341ad148a93dc352bd7e2c5d95e9a472bdc09'
+    oldFile: !uuid 'bc51545fd7425114c3435fe9c13d0971166d67b2'
+  /Bootstrap.Admin/wwwroot/js:
+    newFile: !uuid 'b6f9e2fc892a150cfd2e896991f44c3b9f08581e'
+    oldFile: !uuid 'ae0182d035d0b13c0ea5dbf60453eaf46df56883'
+  /Bootstrap.Admin/wwwroot/js/login.js:
+    newFile: !uuid '26eb275b484efe4a4b682fc06a3d60c730042092'
+    oldFile: !uuid '7a22d06eafef88843315f47752d89eb48021d3a6'
+  /Bootstrap.Admin/wwwroot/lib:
+    newFile: !uuid 'a9b8a2d46a212975ffbffe01f2792de1987482a3'
+    oldFile: !uuid 'f226a03ff108e8ee87640fbdb888f43dcebca4d0'
+  /Bootstrap.Admin/wwwroot/lib/captcha:
+    newFile: !uuid 'f9c971f4a91ad5391573eedb197df77e681afcbe'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/lib/captcha/longbow.slidercaptcha.js:
+    newFile: !uuid 'c1c5028d695db3c5ebe5a5dcd119f7607e8aec7c'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/lib/captcha/slidercaptcha.css:
+    newFile: !uuid '0d62bc04b968f1b4029f6003ad002e79f51785a1'
+    oldFile: null
+gitCommitId: !uuid '296ac82a4c3a3b51d728ade69f2c2a8cb538f0b2'
 renames: {
   }
-revisionId: 1351
+revisionId: 1352
