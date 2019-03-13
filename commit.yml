@@ -3,15 +3,21 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid '46040e59ce343f6f438c4cd8739bdfeecbed1aae'
-    oldFile: !uuid '7cb74f6ec694ab32782cf09fcb3e4824236b4cee'
-  /Bootstrap.Admin/Controllers:
-    newFile: !uuid '318262a8c546cf67beb47d511a08ac9e08c2791f'
-    oldFile: !uuid '6768e237c62d857f22833b6ea21f98daa1be18ae'
-  /Bootstrap.Admin/Controllers/AccountController.cs:
-    newFile: !uuid '0aca2d206e677353f9c9b0e61b007f1270f6979a'
-    oldFile: !uuid '850b7499a326fb08537627f48e3e5c69f12b87cd'
-gitCommitId: !uuid '4da9abd0564a60e1076f02e8a6755555fb87e3ae'
+    newFile: !uuid '9bf43bf34398cf0b1d3565a55bf751396daa58cc'
+    oldFile: !uuid '46040e59ce343f6f438c4cd8739bdfeecbed1aae'
+  /Bootstrap.Admin/wwwroot:
+    newFile: !uuid '493d2ae169d1c453aee9bd820ebcc2e9a5469365'
+    oldFile: !uuid '2355805cb41c553fdec8b673a0bc817eea0035ff'
+  /Bootstrap.Admin/wwwroot/lib:
+    newFile: !uuid '8186183ccae243872458f31bef337651f22f5714'
+    oldFile: !uuid 'a9b8a2d46a212975ffbffe01f2792de1987482a3'
+  /Bootstrap.Admin/wwwroot/lib/captcha:
+    newFile: !uuid '34d45d465880f324a3331b82003f3095d030b994'
+    oldFile: !uuid 'f9c971f4a91ad5391573eedb197df77e681afcbe'
+  /Bootstrap.Admin/wwwroot/lib/captcha/longbow.slidercaptcha.js:
+    newFile: !uuid 'a49d3b09cef5c0698e5eef6119de9f3950d77316'
+    oldFile: !uuid 'c1c5028d695db3c5ebe5a5dcd119f7607e8aec7c'
+gitCommitId: !uuid 'ce66fd30bf25d6652b023904169cde892cc70b9c'
 renames: {
   }
-revisionId: 1353
+revisionId: 1354
