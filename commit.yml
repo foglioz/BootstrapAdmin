@@ -2,13 +2,19 @@
 branches: {
   }
 fileChange:
-  /Bootstrap.DataAccess.MongoDB:
-    newFile: !uuid '2cf47951a966177ee177bab48493c842de0a6c0a'
-    oldFile: !uuid '73f09f784e03d00c956b8d03b4ab243c6650f394'
-  /Bootstrap.DataAccess.MongoDB/Exceptions.cs:
-    newFile: !uuid '12f1f14005686a8a83d65d5afbd93fd97bfa8645'
-    oldFile: !uuid 'fe8d220083ea78993c4c9601d2fa7e7e0386d262'
-gitCommitId: !uuid '8846519bba47a21637458695e4865901a225fa7a'
+  /Bootstrap.Admin:
+    newFile: !uuid 'a2e6cccce3dfaba875e8f30e6fc677d416d67cfd'
+    oldFile: !uuid 'f0b88a5b2b7104700402eac62b4ee0458954d66e'
+  /Bootstrap.Admin/Views:
+    newFile: !uuid 'e1c5ac72a49b4e17f154f164ae2fb2357f5c8478'
+    oldFile: !uuid 'fa0a3ba1e7744d151d1568425cf8abacbe513d80'
+  /Bootstrap.Admin/Views/Admin:
+    newFile: !uuid '6bc23179230d9a7e8000f2d528685107de39659b'
+    oldFile: !uuid '52fd90958fe428531b7c7284d932a6d80edfd572'
+  /Bootstrap.Admin/Views/Admin/Menus.cshtml:
+    newFile: !uuid '6a334df2ebc91e0a0a1a99f6b95f835b871bb86e'
+    oldFile: !uuid '7cbdaa979032200a24f1ef0c28abd60055072398'
+gitCommitId: !uuid '5673a8b7e9c809342fc7c106fc2762192312da6e'
 renames: {
   }
-revisionId: 1370
+revisionId: 1371
