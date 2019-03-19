@@ -2,16 +2,67 @@
 branches: {
   }
 fileChange:
-  /DatabaseScripts:
-    newFile: !uuid '192649052850c4bf717eea38a79d794bb61f0eb2'
-    oldFile: !uuid '8c42145cba892246423695465386957f7f80db0a'
-  /DatabaseScripts/SQLite:
-    newFile: !uuid '54d4e6184cee9269884be0352ebf6cd263749308'
-    oldFile: !uuid 'cabe27ebc0175bab586e2dcdf004f1095d737da9'
-  /DatabaseScripts/SQLite/Install.sql:
-    newFile: !uuid '1860a50c55c764621fe6419bc104b4cb97319cdf'
-    oldFile: !uuid 'b636b0ce17f5515215babfd14e0a86bfbcd2c5ac'
-gitCommitId: !uuid 'b43752d240716ff1c3393ee185cae3f15edd86ff'
+  /Bootstrap.Admin:
+    newFile: !uuid '29b4ffd90af6ae3e7abd1564625d546ddcb3d46e'
+    oldFile: !uuid '5dbeb13da7621af0c161eab867fd7e4e17d3e5fd'
+  /Bootstrap.Admin/Views:
+    newFile: !uuid 'd26ec1f2560e14cfc07ef50bf61c2441aa74b9a0'
+    oldFile: !uuid '5df27227ee5d02f5dcf209b35ad7906a589daa9a'
+  /Bootstrap.Admin/Views/Admin:
+    newFile: !uuid 'fba70802ecc6250da4ae4acad4e4ec125d3ab93e'
+    oldFile: !uuid '6bc23179230d9a7e8000f2d528685107de39659b'
+  /Bootstrap.Admin/Views/Admin/Menus.cshtml:
+    newFile: !uuid 'b4e84cf6ba4a29f87fbe5cc40dc0ae2191a1e901'
+    oldFile: !uuid '6a334df2ebc91e0a0a1a99f6b95f835b871bb86e'
+  /Bootstrap.Admin/libman.json:
+    newFile: !uuid '9c12404c2ae91adc387604f43037042db0835dcb'
+    oldFile: !uuid '8eca1d024a3c9da02625b67e29230d702013ddbc'
+  /Bootstrap.Admin/wwwroot:
+    newFile: !uuid 'ddc57c40391df9f94ff32b9daabd98e8657eacb1'
+    oldFile: !uuid '2e3e7650dbfbc97c54e88dbef0c58bc1b987e268'
+  /Bootstrap.Admin/wwwroot/js:
+    newFile: !uuid '213d99fc7f278306885398af5da09507f6ca6e8a'
+    oldFile: !uuid 'b60cced497d06e5c00388ef6f25971f0f8f8b868'
+  /Bootstrap.Admin/wwwroot/js/menus.js:
+    newFile: !uuid '39293dd8de8ad907ada5b44dbe0215a1330e13f6'
+    oldFile: !uuid '5a75ad9fbfa2e449ed7e7ba747b5521b9899fe6a'
+  /Bootstrap.Admin/wwwroot/lib:
+    newFile: !uuid '5a76d7c9a8fa9ee0dad7a5b60ce371437c1736a4'
+    oldFile: !uuid 'bada696023cace5e01cf52943e6ae1b41a98c246'
+  /Bootstrap.Admin/wwwroot/lib/bootstrap-table:
+    newFile: !uuid 'f1db12c3497a580cc131b7a167e488c3a1bb7dcc'
+    oldFile: !uuid '151d3807156154149c12bddf1f9787b85c3d1e13'
+  /Bootstrap.Admin/wwwroot/lib/bootstrap-table/extensions:
+    newFile: !uuid '5148bbe0e255d457317cda823e113729c173ce20'
+    oldFile: !uuid 'cb3d9113a4671f8233f0750976a38db58ec57c35'
+  /Bootstrap.Admin/wwwroot/lib/bootstrap-table/extensions/treegrid:
+    newFile: !uuid 'a48665ba2c23800ed40dd330850c703e0bbd8963'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/lib/bootstrap-table/extensions/treegrid/bootstrap-table-treegrid.js:
+    newFile: !uuid '476d406a188fcc0b94c6d274332a3bfb89345ac1'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/lib/bootstrap-table/extensions/treegrid/bootstrap-table-treegrid.min.js:
+    newFile: !uuid 'c3a8cd164c3da6a262fb8c484f7b903a4169f096'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/lib/treegrid:
+    newFile: !uuid '74210cd97dbbc1c830091c544e15096eedaba03f'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/lib/treegrid/css:
+    newFile: !uuid '65270efe2bed46094045c1e89ab960ac01e91b33'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/lib/treegrid/css/jquery.treegrid.css:
+    newFile: !uuid '55e47e09e487b83f98f7a2e234094e347a89fd99'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/lib/treegrid/js:
+    newFile: !uuid '21e149a7cf9ba1073d31e4844f13a7633e4845c6'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/lib/treegrid/js/jquery.treegrid.js:
+    newFile: !uuid '1785e531a56d091138edb80008b53455f8ef8291'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/lib/treegrid/js/jquery.treegrid.min.js:
+    newFile: !uuid 'd1f8b9c5bbb2ab79f27a531849affab0a9b2a239'
+    oldFile: null
+gitCommitId: !uuid '586901e2cbcd197322c8f7cb6675e855220bced7'
 renames: {
   }
-revisionId: 1382
+revisionId: 1383
