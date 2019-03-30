@@ -3,39 +3,15 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid '9cbf94887e5f7242c0dd4cc28ead6ca5f8512031'
-    oldFile: !uuid '088ca75de1c7933ab25bb46c8d8bfc1b754e0168'
-  /Bootstrap.Admin/wwwroot:
-    newFile: !uuid '59d8b4813ee04777269badbb2d825358948b9ac3'
-    oldFile: !uuid 'b3c186a74ce1bbd02400888b886677201364215c'
-  /Bootstrap.Admin/wwwroot/images:
-    newFile: !uuid '420783d120cf5635ab5a4e7095f0d04bf744c157'
-    oldFile: !uuid '12ae4a84127cb195e1480534ff0a0873ee8a56ea'
-  /Bootstrap.Admin/wwwroot/images/Pic0.jpg:
-    newFile: !uuid 'ccfbedd1a2fafc06b09a150c4841b7f4d049cbef'
-    oldFile: null
-  /Bootstrap.Admin/wwwroot/images/Pic1.jpg:
-    newFile: !uuid '689cc20c001092eeea6830f8bf79ad6709533316'
-    oldFile: null
-  /Bootstrap.Admin/wwwroot/images/Pic2.jpg:
-    newFile: !uuid '6ec8425581f6d414452105daf8fb2f813f21d3d0'
-    oldFile: null
-  /Bootstrap.Admin/wwwroot/images/Pic3.jpg:
-    newFile: !uuid 'd1d1553de194a60e20ea3ec18c811e6b0154bcc2'
-    oldFile: null
-  /Bootstrap.Admin/wwwroot/images/Pic4.jpg:
-    newFile: !uuid 'd718c2bb9899bb7cb3902bfb179e7f37a4ddcad3'
-    oldFile: null
-  /Bootstrap.Admin/wwwroot/lib:
-    newFile: !uuid 'be6c9cf49cd47825bb40b768a2f38916ddd74177'
-    oldFile: !uuid 'd9c36bd5af901886f3bfe3e079f3ebcacc7cb28f'
-  /Bootstrap.Admin/wwwroot/lib/captcha:
-    newFile: !uuid '259ae34b5b41b0fbd91ebdb021ebfca7dda75fa0'
-    oldFile: !uuid 'c065071c006331f917f3b859b07aca55c84ec08d'
-  /Bootstrap.Admin/wwwroot/lib/captcha/longbow.slidercaptcha.js:
-    newFile: !uuid 'feabdbaa4ab5cbc258a82ff0854188fff42699c9'
-    oldFile: !uuid '107295a25faf68f93545be9c13ee35bdde43afe6'
-gitCommitId: !uuid '7d7af7155975968d699f615d9097735cb1178a50'
+    newFile: !uuid '7f48a3586bafd62ba4a7b4bb7b565692f11fe9bc'
+    oldFile: !uuid '9cbf94887e5f7242c0dd4cc28ead6ca5f8512031'
+  /Bootstrap.Admin/OnlineUsers:
+    newFile: !uuid '7ebe6f281520dc9aee6ce329b7e293618b9446a6'
+    oldFile: !uuid '3c233525e90f0d735d71bdefd382ce3a6867b4e2'
+  /Bootstrap.Admin/OnlineUsers/DefaultOnlineUsers.cs:
+    newFile: !uuid '2c7cfb3520825b31e61995663e4986691e3fba58'
+    oldFile: !uuid '78beefdab3a43a2eac61dc9ac9eee868270dfc48'
+gitCommitId: !uuid '87395f03760f91fcde487f919f134ce5ced20d63'
 renames: {
   }
-revisionId: 1403
+revisionId: 1404
