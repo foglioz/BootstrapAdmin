@@ -2,31 +2,31 @@
 branches: {
   }
 fileChange:
-  /Bootstrap.Admin:
-    newFile: !uuid 'fd82e5a04f90909b3df63880b0641aaf154689cc'
-    oldFile: !uuid '755e774ae051ee31667f5d925054c2599b8d5fce'
-  /Bootstrap.Admin/wwwroot:
-    newFile: !uuid '935bedb254de78bf9a60e85634d7c8e80e813145'
-    oldFile: !uuid '59d8b4813ee04777269badbb2d825358948b9ac3'
-  /Bootstrap.Admin/wwwroot/css:
-    newFile: !uuid '711543f91fdb86a3ecae9be7275bb218d8efd869'
-    oldFile: !uuid 'a332534ae742d035c9cd76d77955858bad6c0fc4'
-  /Bootstrap.Admin/wwwroot/css/theme.css:
-    newFile: !uuid 'bbbf90b7645ff64ffcd59b6b1d56d931a0c863aa'
-    oldFile: !uuid 'dd7db4af1558d195568443756a6cbaeccc293936'
-  /Bootstrap.Admin/wwwroot/lib:
-    newFile: !uuid '66aa5a6eedbc43db19dce2f5d633e79ed1876793'
-    oldFile: !uuid 'be6c9cf49cd47825bb40b768a2f38916ddd74177'
-  /Bootstrap.Admin/wwwroot/lib/captcha:
-    newFile: !uuid '383ec5be37fd96624a54aaf9974ef4746f2697ed'
-    oldFile: !uuid '259ae34b5b41b0fbd91ebdb021ebfca7dda75fa0'
-  /Bootstrap.Admin/wwwroot/lib/captcha/longbow.slidercaptcha.js:
-    newFile: !uuid '9af4f3cab2b3dfdd1d7c2c9037a0e3729670815f'
-    oldFile: !uuid 'feabdbaa4ab5cbc258a82ff0854188fff42699c9'
-  /Bootstrap.Admin/wwwroot/lib/captcha/slidercaptcha.css:
-    newFile: !uuid 'cf3e91be6c79bb84df6c3ce8c6182fade5f2ee60'
-    oldFile: !uuid '23bfb533511d07f6f2ca29a7d3799598d1814bb9'
-gitCommitId: !uuid '5e94c74f84bcc27072974698f961d77cb05bfb97'
+  /DatabaseScripts:
+    newFile: !uuid '61f6c315fb933df9c0f513665f651dd72f2a86ec'
+    oldFile: !uuid '8f5e6b4643bd0e50c7bd0857e5c5b1e22bf5c144'
+  /DatabaseScripts/InitData.sql:
+    newFile: !uuid '836f9c2da7162a78ab72426cdc5d46b434d771a1'
+    oldFile: !uuid 'ac27591c2abd1cc90e32bf6594fbcb8781997f49'
+  /DatabaseScripts/MySQL:
+    newFile: !uuid 'f44499fb68b4d7ef1284714c272859aecbb061f2'
+    oldFile: !uuid '8fcaf4e9068d5e11f3f2f3a0e03afe84de5d7e0b'
+  /DatabaseScripts/MySQL/initData.sql:
+    newFile: !uuid 'e4ba462a8ff456105158da64699095a741e2388e'
+    oldFile: !uuid 'fd7b41a6b828c6f67297a18d439bffada43d311e'
+  /DatabaseScripts/Postgresql:
+    newFile: !uuid '950466c91442eed0f67962cbeab294ccaa7bae42'
+    oldFile: !uuid '21c9fbb4f2c246580938212eda82d0598ced03fd'
+  /DatabaseScripts/Postgresql/initData.sql:
+    newFile: !uuid 'e82d2ca70411847d38df12efefcdc8cc1053c878'
+    oldFile: !uuid 'de69b56ddea52e626019eb9756a927b8bf85d4d6'
+  /DatabaseScripts/SQLite:
+    newFile: !uuid '889106b98034061fccbd7b4f0573b75ac135290c'
+    oldFile: !uuid 'f8f25d7b22fa649673339686202d0375937a1844'
+  /DatabaseScripts/SQLite/InitData.sql:
+    newFile: !uuid 'd05ec89591a66e314528b0ff76ca44c97ffeca71'
+    oldFile: !uuid '05b86073518d588a444bdf224bdc1eb07fe4b6dd'
+gitCommitId: !uuid '5e662e59093760c487086c58b0dc6a4ea05a6f81'
 renames: {
   }
-revisionId: 1408
+revisionId: 1409
