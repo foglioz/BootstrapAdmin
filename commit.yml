@@ -3,18 +3,30 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid '755e774ae051ee31667f5d925054c2599b8d5fce'
-    oldFile: !uuid 'f6b43d3f9666b81c87d2ca0332f7b59a0b147f4e'
-  /Bootstrap.Admin/Views:
-    newFile: !uuid '52af89f3aa42a8bddedae57329ab97936da9ed2c'
-    oldFile: !uuid '05606d1936fb8f2c82681a3c8ed341dc0d57d3cb'
-  /Bootstrap.Admin/Views/Admin:
-    newFile: !uuid '976a62ef2ceedd522f2a1ffaf9e9452e444a8425'
-    oldFile: !uuid '5122f73d3f4114c7e31b7bef9994a7f6158e62a7'
-  /Bootstrap.Admin/Views/Admin/Dicts.cshtml:
-    newFile: !uuid '4904659921487e7fe3cbf848fe7249d7150183d6'
-    oldFile: !uuid 'c19b78d50579ae9ac6bd1cab886cc727f6f27517'
-gitCommitId: !uuid 'ee5a8cd74f29a34920ee17d92c177080b3856b95'
+    newFile: !uuid 'fd82e5a04f90909b3df63880b0641aaf154689cc'
+    oldFile: !uuid '755e774ae051ee31667f5d925054c2599b8d5fce'
+  /Bootstrap.Admin/wwwroot:
+    newFile: !uuid '935bedb254de78bf9a60e85634d7c8e80e813145'
+    oldFile: !uuid '59d8b4813ee04777269badbb2d825358948b9ac3'
+  /Bootstrap.Admin/wwwroot/css:
+    newFile: !uuid '711543f91fdb86a3ecae9be7275bb218d8efd869'
+    oldFile: !uuid 'a332534ae742d035c9cd76d77955858bad6c0fc4'
+  /Bootstrap.Admin/wwwroot/css/theme.css:
+    newFile: !uuid 'bbbf90b7645ff64ffcd59b6b1d56d931a0c863aa'
+    oldFile: !uuid 'dd7db4af1558d195568443756a6cbaeccc293936'
+  /Bootstrap.Admin/wwwroot/lib:
+    newFile: !uuid '66aa5a6eedbc43db19dce2f5d633e79ed1876793'
+    oldFile: !uuid 'be6c9cf49cd47825bb40b768a2f38916ddd74177'
+  /Bootstrap.Admin/wwwroot/lib/captcha:
+    newFile: !uuid '383ec5be37fd96624a54aaf9974ef4746f2697ed'
+    oldFile: !uuid '259ae34b5b41b0fbd91ebdb021ebfca7dda75fa0'
+  /Bootstrap.Admin/wwwroot/lib/captcha/longbow.slidercaptcha.js:
+    newFile: !uuid '9af4f3cab2b3dfdd1d7c2c9037a0e3729670815f'
+    oldFile: !uuid 'feabdbaa4ab5cbc258a82ff0854188fff42699c9'
+  /Bootstrap.Admin/wwwroot/lib/captcha/slidercaptcha.css:
+    newFile: !uuid 'cf3e91be6c79bb84df6c3ce8c6182fade5f2ee60'
+    oldFile: !uuid '23bfb533511d07f6f2ca29a7d3799598d1814bb9'
+gitCommitId: !uuid '5e94c74f84bcc27072974698f961d77cb05bfb97'
 renames: {
   }
-revisionId: 1407
+revisionId: 1408
