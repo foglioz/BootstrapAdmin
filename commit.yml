@@ -2,31 +2,10 @@
 branches: {
   }
 fileChange:
-  /DatabaseScripts:
-    newFile: !uuid '61f6c315fb933df9c0f513665f651dd72f2a86ec'
-    oldFile: !uuid '8f5e6b4643bd0e50c7bd0857e5c5b1e22bf5c144'
-  /DatabaseScripts/InitData.sql:
-    newFile: !uuid '836f9c2da7162a78ab72426cdc5d46b434d771a1'
-    oldFile: !uuid 'ac27591c2abd1cc90e32bf6594fbcb8781997f49'
-  /DatabaseScripts/MySQL:
-    newFile: !uuid 'f44499fb68b4d7ef1284714c272859aecbb061f2'
-    oldFile: !uuid '8fcaf4e9068d5e11f3f2f3a0e03afe84de5d7e0b'
-  /DatabaseScripts/MySQL/initData.sql:
-    newFile: !uuid 'e4ba462a8ff456105158da64699095a741e2388e'
-    oldFile: !uuid 'fd7b41a6b828c6f67297a18d439bffada43d311e'
-  /DatabaseScripts/Postgresql:
-    newFile: !uuid '950466c91442eed0f67962cbeab294ccaa7bae42'
-    oldFile: !uuid '21c9fbb4f2c246580938212eda82d0598ced03fd'
-  /DatabaseScripts/Postgresql/initData.sql:
-    newFile: !uuid 'e82d2ca70411847d38df12efefcdc8cc1053c878'
-    oldFile: !uuid 'de69b56ddea52e626019eb9756a927b8bf85d4d6'
-  /DatabaseScripts/SQLite:
-    newFile: !uuid '889106b98034061fccbd7b4f0573b75ac135290c'
-    oldFile: !uuid 'f8f25d7b22fa649673339686202d0375937a1844'
-  /DatabaseScripts/SQLite/InitData.sql:
-    newFile: !uuid 'd05ec89591a66e314528b0ff76ca44c97ffeca71'
-    oldFile: !uuid '05b86073518d588a444bdf224bdc1eb07fe4b6dd'
-gitCommitId: !uuid '5e662e59093760c487086c58b0dc6a4ea05a6f81'
+  /README.md:
+    newFile: !uuid 'f5c0d4a8fab9fafd86b9a54f62416d42e10862a1'
+    oldFile: !uuid '19c78ca10089e6fd23b42fea418606bd8a43526b'
+gitCommitId: !uuid 'd08c479d56ea5f2a0e7a0aa45f75ab17d20ffea6'
 renames: {
   }
-revisionId: 1409
+revisionId: 1410
