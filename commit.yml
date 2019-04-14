@@ -2,19 +2,31 @@
 branches: {
   }
 fileChange:
+  /Bootstrap.Admin:
+    newFile: !uuid 'd318da4a9bf185fd1a77d9699a63ac9de6a3be5f'
+    oldFile: !uuid '52596e0b48f5fcf3c73f137cedf9e92c2f0665aa'
+  /Bootstrap.Admin/wwwroot:
+    newFile: !uuid '10474f05317e4f41146f1445ce060c452e1ec75f'
+    oldFile: !uuid 'aaf9dbdd6c8d5335c317cfea25a35898fea5e6d4'
+  /Bootstrap.Admin/wwwroot/js:
+    newFile: !uuid 'c863c41535d26914a6832da5e8514603f258c73d'
+    oldFile: !uuid 'bd52fe0ec7ec1623f450fdc0666e1a585e6ca560'
+  /Bootstrap.Admin/wwwroot/js/exceptions.js:
+    newFile: !uuid '334c0780ad9801c27821eacf63068e7bc12b7545'
+    oldFile: !uuid '0dd3109fbbec2fefdda5cfb36e125476beed6ee7'
   /Bootstrap.Client.DataAccess:
-    newFile: !uuid '4bff78dfda13d10b95927f1521acbb77dd2f14ec'
-    oldFile: !uuid 'f1b78e25a1e4f7b6f0e686142217db14d1d5630f'
+    newFile: !uuid '2ed44b5898a2b11b21f990c40a0f5bd5bad2e8ea'
+    oldFile: !uuid '4bff78dfda13d10b95927f1521acbb77dd2f14ec'
   /Bootstrap.Client.DataAccess/Bootstrap.Client.DataAccess.csproj:
-    newFile: !uuid 'f65f01aeff43c77d723f9817cd1a60c66f3fdec2'
-    oldFile: !uuid '5ab729f00ab840be015656f406f1480d4bc0e7d2'
+    newFile: !uuid '5c17bcaa58f6a1aaee1d786aa6725e86b9799637'
+    oldFile: !uuid 'f65f01aeff43c77d723f9817cd1a60c66f3fdec2'
   /Bootstrap.DataAccess:
-    newFile: !uuid 'ad5e1d2565a12b314dfe3896c62391fdb2b562ae'
-    oldFile: !uuid '0268abfbd21c4dd942fc59d05560ba821ab6aaae'
+    newFile: !uuid '4abfad81babee5f1862c7169fdd4d6c4df9be98a'
+    oldFile: !uuid 'ad5e1d2565a12b314dfe3896c62391fdb2b562ae'
   /Bootstrap.DataAccess/Bootstrap.DataAccess.csproj:
-    newFile: !uuid '1d48b172e49a6cc46242c5e8685038e1984d5f67'
-    oldFile: !uuid '8f0ca2eea17d795364ad70c9969df40c6ec039a4'
-gitCommitId: !uuid '11279d2bc978d1e51a9d3894488666c1a6283965'
+    newFile: !uuid '55106e04da309c56dc4dc36aff491bb251744bd6'
+    oldFile: !uuid '1d48b172e49a6cc46242c5e8685038e1984d5f67'
+gitCommitId: !uuid '545ec499e73c766642e583127488fb358d265a35'
 renames: {
   }
-revisionId: 1425
+revisionId: 1426
