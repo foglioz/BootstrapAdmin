@@ -7,7 +7,7 @@ namespace Bootstrap.Client.DataAccess
     /// 
     /// </summary>
     public static class DbAccessManager
-    {
+    {                 
         /// <summary>
         /// 
         /// </summary>
