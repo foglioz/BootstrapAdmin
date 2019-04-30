@@ -2,49 +2,37 @@
 branches: {
   }
 fileChange:
-  /Bootstrap.Client.DataAccess:
-    newFile: !uuid 'c2411f40f9cb9b0b1d42d92b3ff9015bc22a69c5'
-    oldFile: !uuid '53880f8a3818167e977f267b7411a974267eb70d'
-  /Bootstrap.Client.DataAccess/DictHelper.cs:
-    newFile: !uuid 'a48f5b37f3fc4c362d7cf00f9687457399b46fa4'
-    oldFile: !uuid '70db656e836ef66ab6b1c030411940fc1bada02d'
-  /Bootstrap.DataAccess:
-    newFile: !uuid '541c2ef329c4e4b14123a56cbea1f72c51dbb4ca'
-    oldFile: !uuid '48bdebc6a2dad40566a01c2784b39eb7f4ee28cb'
-  /Bootstrap.DataAccess/Dict.cs:
-    newFile: !uuid '646db66c68abdb2994d9ee010d7b5c9a82b67d65'
-    oldFile: !uuid 'bec082dc3316dcb30c0435f5f5542bc1d922a3ad'
-  /DatabaseScripts:
-    newFile: !uuid '3c55bbaabdbad9eec940f317b3d5a0713d5eb438'
-    oldFile: !uuid '1fac7edaaf94df64360e5b0a325e96c3066ac077'
-  /DatabaseScripts/InitData.sql:
-    newFile: !uuid '8aacc35bf82eb65d43cc94aba18e6a3bdc896ce6'
-    oldFile: !uuid 'cf6e47d4e903ee0be4174d2982bfc15b8dde56d4'
-  /DatabaseScripts/MongoDB:
-    newFile: !uuid '572660d335fc8607a8ff6d89e4be6614087635f3'
-    oldFile: !uuid '0ca3e015990477be019e67135460fdf39a9748e9'
-  /DatabaseScripts/MongoDB/BootstrapAdmin.Dicts.json:
-    newFile: !uuid '3d631562d61209a609dc5513308d0826ef377266'
-    oldFile: !uuid '9cf9fbf818a33dfc4b84255a7ac30e155da1b517'
-  /DatabaseScripts/MySQL:
-    newFile: !uuid '09cafd8ef654e072c67f376d522c325048b6ad0a'
-    oldFile: !uuid 'dc99b1e0821964dea9f61133a53385833de37620'
-  /DatabaseScripts/MySQL/initData.sql:
-    newFile: !uuid '9ea9e460901e2011793184f0f4350f329966dd60'
-    oldFile: !uuid '348e61426431d7bd3f6458ef0f42dd961f906785'
-  /DatabaseScripts/Postgresql:
-    newFile: !uuid '0487a6a32346ea7e5579ccdd2006013975d09218'
-    oldFile: !uuid '2ff965944341baef733b7be7012b18b658645677'
-  /DatabaseScripts/Postgresql/initData.sql:
-    newFile: !uuid 'b2c8304a5329efd3d11c20a6923261b8db52f9ed'
-    oldFile: !uuid '0489a0446f6344b714236e165acb94483a8adf6e'
-  /DatabaseScripts/SQLite:
-    newFile: !uuid '3a550781e6d31c6d8ff4b3907f6648035752eabf'
-    oldFile: !uuid 'aab361e506f93b1a706009759effdf13c1f07225'
-  /DatabaseScripts/SQLite/InitData.sql:
-    newFile: !uuid 'b2bdd9c3cd1422faec4141db067bef208bc0965f'
-    oldFile: !uuid 'bc3d059657106e4d0fd7ed051a42374c96ff395c'
-gitCommitId: !uuid '1698640bcf8f70340f8a7fe4116fa65539805ddf'
+  /Bootstrap.Admin:
+    newFile: !uuid '4a3524a77cf60daf400ee302338e9405e36049db'
+    oldFile: !uuid '2ac765428ca07b8a3704c00b3bac5a6ff1cf3608'
+  /Bootstrap.Admin/Controllers:
+    newFile: !uuid '531ddd5a192d40b8e5997fcc4a1030559ce7cacb'
+    oldFile: !uuid 'a726c60906375767f5017ef5e71ba00a4142da6c'
+  /Bootstrap.Admin/Controllers/Api:
+    newFile: !uuid '0efa00306c6052753e4071826577e242fc3142d8'
+    oldFile: !uuid '713edb877bd741baed4345a8475f50861bee2c22'
+  /Bootstrap.Admin/Controllers/Api/ProfilesController.cs:
+    newFile: !uuid '36cd0e98641a30b68f536f22b28aa6c82e71207b'
+    oldFile: !uuid '0775092aa31c253a49bb7b52c82f8a3a58f778e0'
+  /Bootstrap.Admin/Views:
+    newFile: !uuid 'ff8b00d05142684bb5b1b821bc0f84454947e13f'
+    oldFile: !uuid '04b46970aff6f75f64673ef8c47ed5ec5d626d82'
+  /Bootstrap.Admin/Views/Shared:
+    newFile: !uuid '9abe6b8ce3d72dee25d09ee0244818e18032e64a'
+    oldFile: !uuid 'ca8f4b45366594b0d1162a4e3e538bc1e1ae5956'
+  /Bootstrap.Admin/Views/Shared/Header.cshtml:
+    newFile: !uuid '35c174f5940aa0ff62378c41c48c074edde3e5cf'
+    oldFile: !uuid '6eba5e636fd4cff5c165f2e3e563c6577d54e158'
+  /Bootstrap.Admin/wwwroot:
+    newFile: !uuid '912282419cd7bb34c947dc5b653d412544472a66'
+    oldFile: !uuid '8c06fc127035b3d32ae9f3f83f8dea3f7b200dbf'
+  /Bootstrap.Admin/wwwroot/js:
+    newFile: !uuid '374b51e82777c934142e2afa445a80599a600dcc'
+    oldFile: !uuid '1316abd78d16899c7e37b9b91d4f3f9e81389d0a'
+  /Bootstrap.Admin/wwwroot/js/profiles.js:
+    newFile: !uuid '9d4358b7727ce74a2f0e897efa40033f5ef339a1'
+    oldFile: !uuid 'b8be6c4e0b3c3e50774646c5c9bee3570aa3681d'
+gitCommitId: !uuid '7a0d3a0dbc9e190c4dd52fa51367a772c9f14b1f'
 renames: {
   }
-revisionId: 1442
+revisionId: 1443
