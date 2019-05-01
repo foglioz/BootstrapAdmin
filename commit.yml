@@ -2,22 +2,13 @@
 branches: {
   }
 fileChange:
-  /Bootstrap.Client.DataAccess:
-    newFile: !uuid 'bdf2c021e4efc43e47e67ee1d13db21ba783cd89'
-    oldFile: !uuid '9ef39faae392fd89c7a2e07e08ad32df5da545e2'
-  /Bootstrap.Client.DataAccess/DictHelper.cs:
-    newFile: !uuid '49d2104d264201de9e220e96c03a700ab263db57'
-    oldFile: !uuid '4882b5320396ee445b88c01519c9d5f6710ca237'
-  /Bootstrap.Client.DataAccess/MenuHelper.cs:
-    newFile: !uuid '470974aedecdd8ba594f3d081ea83790c6cba28a'
-    oldFile: !uuid 'e0d770ae7db5c5e4565d76c2bdd0e85fa6b7fe3a'
-  /Bootstrap.Client.DataAccess/RoleHelper.cs:
-    newFile: !uuid '26bb098fa5c54a7fce55c842dde1c268ea0b974b'
-    oldFile: !uuid '6dedafe6c6c177f6d6087ab79097cb38ca50d9ce'
-  /Bootstrap.Client.DataAccess/UserHelper.cs:
-    newFile: !uuid '85d8144cbf13166d387d91215305aefcf3f1bca6'
-    oldFile: !uuid 'f4c2c1e95538706e5946a19374fae43e3f34d6d0'
-gitCommitId: !uuid 'd18a745e930ffa88b413608c581164ee3f77452c'
+  /Bootstrap.Admin:
+    newFile: !uuid '187812e3277476d901ccb93dbcc8e874938da2f7'
+    oldFile: !uuid '6b2adbfe99f9cc5203db9b12ebd80efd37472401'
+  /Bootstrap.Admin/appsettings.json:
+    newFile: !uuid 'd23cca70b3b773af29991c9d1fa37f487fc42916'
+    oldFile: !uuid '9f85a982226550456994ca164c195821cb7157a7'
+gitCommitId: !uuid '843352d68540d10e396ee05aa2fed2511e4d1955'
 renames: {
   }
-revisionId: 1451
+revisionId: 1452
