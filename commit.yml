@@ -2,46 +2,10 @@
 branches: {
   }
 fileChange:
-  /Bootstrap.Admin:
-    newFile: !uuid '3fc93c23c8e071bdcb551feb54d3869d1a18b5f6'
-    oldFile: !uuid '750ec7af9636fdc4dc9e9ae37be9b31d10572c15'
-  /Bootstrap.Admin/Controllers:
-    newFile: !uuid 'cb2c05da5ce4ca997b9fd53040f410ee8f2e49e7'
-    oldFile: !uuid '531ddd5a192d40b8e5997fcc4a1030559ce7cacb'
-  /Bootstrap.Admin/Controllers/Api:
-    newFile: !uuid '3968932be2799062d7e6bfd0855009c84399ea38'
-    oldFile: !uuid '0efa00306c6052753e4071826577e242fc3142d8'
-  /Bootstrap.Admin/Controllers/Api/LoginController.cs:
-    newFile: !uuid 'f51c7ddc485bb52a9ec9b580b73186e678c93538'
-    oldFile: !uuid '373e10d1ac96742a53bdf55644bf6d41feda905e'
-  /Bootstrap.Admin/wwwroot:
-    newFile: !uuid '3d98b0cf63697e9d60c38482ffc607b2fb1726e7'
-    oldFile: !uuid '912282419cd7bb34c947dc5b653d412544472a66'
-  /Bootstrap.Admin/wwwroot/js:
-    newFile: !uuid '60111c1908c4249725411a2bf2f6fdb61bc9c8a8'
-    oldFile: !uuid '374b51e82777c934142e2afa445a80599a600dcc'
-  /Bootstrap.Admin/wwwroot/js/logins.js:
-    newFile: !uuid 'de563242ee7e842b87fdb586c6ad52d5274ce8e2'
-    oldFile: !uuid '76213990db8429a59799c31ef6e0afe2b76e8eb5'
-  /Bootstrap.DataAccess:
-    newFile: !uuid '1ec7ab0b79203935c952e7487d22f2dbfc45e438'
-    oldFile: !uuid '94a245835d90aa7dcddb86c425efb783b0b424f1'
-  /Bootstrap.DataAccess.MongoDB:
-    newFile: !uuid '9ae9d8bfcad6e0dd95a8784358b71d05f6784d0d'
-    oldFile: !uuid 'a61d08e58718efffdf65ddc07052ff023ff21c5a'
-  /Bootstrap.DataAccess.MongoDB/LoginUser.cs:
-    newFile: !uuid '47c56dd71b2638cc7d1991988431d0d0af31a118'
-    oldFile: !uuid '5d46434f0d73709c7e07185390710091e9db1d49'
-  /Bootstrap.DataAccess/Helper:
-    newFile: !uuid 'ea91ef856b47cb04143b08907930844dd0eab15c'
-    oldFile: !uuid 'a3c4ccf97dee5dc8c99c51a3978d9575270ab879'
-  /Bootstrap.DataAccess/Helper/LoginHelper.cs:
-    newFile: !uuid '7712e6f4ab7802d90619f0207e96444674f58dbd'
-    oldFile: !uuid '20844f2aacb26e6b8a86e16df975fbc3a865b668'
-  /Bootstrap.DataAccess/LoginUser.cs:
-    newFile: !uuid '5b3f4bc14d471eaac16e46649db8414fa9df9dcb'
-    oldFile: !uuid 'ae2f4b654c44e00fdde4fd8477d5d0d345411b34'
-gitCommitId: !uuid '15a6b2356403eeb02a7d2b8d2de2647959e5eabe'
+  /.gitattributes:
+    newFile: !uuid '054a997e24465919d9cb12d36fb933f8b9e2db68'
+    oldFile: null
+gitCommitId: !uuid '1a1f7e86d636f87074ac61967f3d25d33362e372'
 renames: {
   }
-revisionId: 1446
+revisionId: 1447
