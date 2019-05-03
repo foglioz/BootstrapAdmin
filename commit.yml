@@ -2,10 +2,19 @@
 branches: {
   }
 fileChange:
-  /.gitattributes:
-    newFile: !uuid 'a1e1e97ac24113e32a44dd18b0b606c7e3be7d1e'
-    oldFile: !uuid '054a997e24465919d9cb12d36fb933f8b9e2db68'
-gitCommitId: !uuid 'a354575824682a22c45529f3d111a5b7739d600f'
+  /Bootstrap.Admin:
+    newFile: !uuid '08c72dd1d406394ec1791ae2c01580e83ea52bff'
+    oldFile: !uuid '187812e3277476d901ccb93dbcc8e874938da2f7'
+  /Bootstrap.Admin/Views:
+    newFile: !uuid '3504cfb2e78dcbd8aa3b6749b9cfe75eb0e7ac51'
+    oldFile: !uuid '29ae07dd817984c4b6b2cb8775f6aec15d555b63'
+  /Bootstrap.Admin/Views/Admin:
+    newFile: !uuid 'e0ddcdbeeb581720cc81498214c24c26487211ab'
+    oldFile: !uuid '326c8b62855a539f006b427f9d08a03b2cf12436'
+  /Bootstrap.Admin/Views/Admin/Notifications.cshtml:
+    newFile: !uuid '68a73e2d9825000672e0d0ff72e41fab68ef25e9'
+    oldFile: !uuid 'bb40109f3c3eb7531de0eb680e994411b44cb29c'
+gitCommitId: !uuid 'b6673fb03e153a29eca14297b65d0100670f4e5e'
 renames: {
   }
-revisionId: 1454
+revisionId: 1455
