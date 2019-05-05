@@ -3,63 +3,12 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid '63c45ca49f48866a391a2f908acc3f842710f8e3'
-    oldFile: !uuid '4d5fe61f628befc1b7968fa3f03fb94ca098e675'
-  /Bootstrap.Admin/Controllers:
-    newFile: !uuid 'b00590543a3c95bcea0ab95762c389a3101dd6d9'
-    oldFile: !uuid 'eb34ceaf411583c9e11e08839e49384174be4c62'
-  /Bootstrap.Admin/Controllers/Api:
-    newFile: !uuid '08943954ef3047d3805d0a2ffecf6a944608f6c1'
-    oldFile: !uuid 'a39efba4f59de3b9d067f82c9d19f37bcbdee716'
-  /Bootstrap.Admin/Controllers/Api/LoginController.cs:
-    newFile: !uuid '0ea0bcfd90b581a0ae17d32b7e9ed9092c2f39fc'
-    oldFile: !uuid '20500945e0a6311ab8e8569c11a89d381a0df408'
-  /Bootstrap.Admin/Query:
-    newFile: !uuid '3a79ef2e01e4f73c6880e69ae14c2a042baf5566'
-    oldFile: !uuid '5c6ea39ce4dc2469083138830b212ef6e8705538'
-  /Bootstrap.Admin/Query/QueryLoginOption.cs:
-    newFile: !uuid 'ea7e61c6d31cda3764575276da284ad7d2896fac'
-    oldFile: null
-  /Bootstrap.Admin/Views:
-    newFile: !uuid '168278711dc0e46580721adeb29e23526484d482'
-    oldFile: !uuid '66c21e295fb843ea8419851752b26079a3bce10f'
-  /Bootstrap.Admin/Views/Admin:
-    newFile: !uuid 'df6d5ee80cce48f894d6e598957e0b9f49d5b263'
-    oldFile: !uuid '86280ef3def6260714cff6d9e9099f938059f8f3'
-  /Bootstrap.Admin/Views/Admin/Logins.cshtml:
-    newFile: !uuid '168a687e6a72564b9cab875119cde2b0b8d88cc4'
-    oldFile: !uuid '3b6fc20d0896e3178dda02206a9482ff06fb4e5a'
-  /Bootstrap.Admin/appsettings.Development.json:
-    newFile: !uuid 'f3add900dea6a5d4ada8fec885f4a2a75ca87ac8'
-    oldFile: !uuid '11bdda133eb231e157faa119123f72fbde88e3f0'
-  /Bootstrap.Admin/wwwroot:
-    newFile: !uuid '8f349820325577a02b9db3a0737b6f28590dcfea'
-    oldFile: !uuid '71bf9de61c342bd913a1c4be4947723d0da6885b'
-  /Bootstrap.Admin/wwwroot/js:
-    newFile: !uuid '2695985ccc8bef82eb1ec7767fa35e030b0e752e'
-    oldFile: !uuid '9841f3d5ace69675778cdcf5e09dade4abd3da38'
-  /Bootstrap.Admin/wwwroot/js/logins.js:
-    newFile: !uuid 'db578bc6bcf8b60bdd57a782320772ae444304be'
-    oldFile: !uuid 'de563242ee7e842b87fdb586c6ad52d5274ce8e2'
-  /Bootstrap.DataAccess:
-    newFile: !uuid '8acd57edaa13ee01773ab75625187dd341d9aadd'
-    oldFile: !uuid '76fb282a0b773d2d349ad35a5bf475a815a23756'
-  /Bootstrap.DataAccess.MongoDB:
-    newFile: !uuid '22d1203d4de0986379552d0f365c2f77199914c0'
-    oldFile: !uuid 'c5cf99e5adf1101de04951a98e477f69f10638da'
-  /Bootstrap.DataAccess.MongoDB/LoginUser.cs:
-    newFile: !uuid '2cb541400b9efe8779cf417c484de986fc842483'
-    oldFile: !uuid '661d9f577249b5386e2c6c97729cbc13da3ed222'
-  /Bootstrap.DataAccess/Helper:
-    newFile: !uuid 'fc303b32d54e6e3df74c2920c07b2791334dfb69'
-    oldFile: !uuid '295a87a0225458cdc688ce642f6bd27c9279288d'
-  /Bootstrap.DataAccess/Helper/LoginHelper.cs:
-    newFile: !uuid '1a24a4834471ffdf6871cadc7b835c8385c7fb7a'
-    oldFile: !uuid '477a76b80afb7b82890b0d2a23e5b00291cbb1c8'
-  /Bootstrap.DataAccess/LoginUser.cs:
-    newFile: !uuid '3b2847a002a8176ba149fe6f91d6bde501a470e6'
-    oldFile: !uuid 'b9e83e88a90133525c5fad771d090e59566eb2cc'
-gitCommitId: !uuid '70089b8348816f47f56cecc46e0892ee6063f0c2'
+    newFile: !uuid 'c6919f7c45d6d37d06e0e70a951cc3be584d047e'
+    oldFile: !uuid '63c45ca49f48866a391a2f908acc3f842710f8e3'
+  /Bootstrap.Admin/BootstrapAdmin.db:
+    newFile: !uuid '1d86a8bafeb95345a530ce212ba2bf4294db1274'
+    oldFile: !uuid '31915654ed94a47e9abbec2e04811eb19d58e144'
+gitCommitId: !uuid '9948e85e5c157c7537f37bcacb532fccfc92ef6e'
 renames: {
   }
-revisionId: 1460
+revisionId: 1461
