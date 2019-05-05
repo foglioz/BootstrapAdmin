@@ -3,12 +3,21 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid 'c6919f7c45d6d37d06e0e70a951cc3be584d047e'
-    oldFile: !uuid '63c45ca49f48866a391a2f908acc3f842710f8e3'
+    newFile: !uuid '2ba7b177d5395a3964960dd1356f526016939f7f'
+    oldFile: !uuid 'c6919f7c45d6d37d06e0e70a951cc3be584d047e'
   /Bootstrap.Admin/BootstrapAdmin.db:
-    newFile: !uuid '1d86a8bafeb95345a530ce212ba2bf4294db1274'
-    oldFile: !uuid '31915654ed94a47e9abbec2e04811eb19d58e144'
-gitCommitId: !uuid '9948e85e5c157c7537f37bcacb532fccfc92ef6e'
+    newFile: !uuid '48c551c2eff8103fa02e4a53336da76ddab24df3'
+    oldFile: !uuid '1d86a8bafeb95345a530ce212ba2bf4294db1274'
+  /UnitTest:
+    newFile: !uuid 'bb6c173c9ee505df2f80d34ed7fae32ecac39e9e'
+    oldFile: !uuid '1ba488d77168087b00c57d3bcf105e67819e11f0'
+  /UnitTest/DB:
+    newFile: !uuid '01fb98e4de03af6ae53e6038e673498154fdffa7'
+    oldFile: !uuid '98006ce6cdc5afbac81cb87d1ed5f3f6d7a09f5d'
+  /UnitTest/DB/UnitTest.db:
+    newFile: !uuid 'ee9600547084c56fcbed15c076a74b6a66fec217'
+    oldFile: !uuid '125fb3db9778a111bae43e7e9373c66ecdc6b425'
+gitCommitId: !uuid '07a65ca6bc7027ec60fde1fe3c6d0af076c7e198'
 renames: {
   }
-revisionId: 1461
+revisionId: 1462
