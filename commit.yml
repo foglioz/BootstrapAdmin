@@ -2,43 +2,16 @@
 branches: {
   }
 fileChange:
-  /Bootstrap.Admin:
-    newFile: !uuid '51b66dec2fb904e54c2d4a1a4bf1fe867a63e1f6'
-    oldFile: !uuid 'bd4da39c622993d006ac467789dd7269ee6df70f'
-  /Bootstrap.Admin/wwwroot:
-    newFile: !uuid '8fcab62ccdc8a97bc012db3c0fbefcdf80200d5e'
-    oldFile: !uuid '23cfdd66085138e2381486c776bcc1e201a0c912'
-  /Bootstrap.Admin/wwwroot/lib:
-    newFile: !uuid '64e8ec5212284a11d320c42922e3d59790860bbd'
-    oldFile: !uuid 'c59f6f166e71c4b5f98e2b437042eac360d75e64'
-  /Bootstrap.Admin/wwwroot/lib/longbow:
-    newFile: !uuid '7ec1c81a51894cb87b9fa2252f9e6dc5a3154f09'
-    oldFile: !uuid '70e95bd1bef60b26fe6ec78cfada6c32fc76735d'
-  /Bootstrap.Admin/wwwroot/lib/longbow/longbow.dataentity.js:
-    newFile: !uuid 'ccfee8ace00b60a4fcdcd911e506d25b0f50bee4'
-    oldFile: !uuid '9e0f8c616ca9d486c450236e0d580c25173d8c82'
-  /Bootstrap.Client:
-    newFile: !uuid '402e276296a56ad4489f464d3978f35b1a5ad02c'
-    oldFile: !uuid 'a7774f25f9a8ce957aaecc5471b541d6ef925ccc'
-  /Bootstrap.Client/wwwroot:
-    newFile: !uuid 'acb7e21270b57179f289edb85905867405d45a76'
-    oldFile: !uuid '9e9a5879422293b29d94f52c6faa60b44c339999'
-  /Bootstrap.Client/wwwroot/css:
-    newFile: !uuid '2b6aa36cf6beb7c038c7ce55ce33099fd92d7911'
-    oldFile: !uuid '6e63a46317860aa5e519343ae130a4ec7209d8ea'
-  /Bootstrap.Client/wwwroot/css/site.css:
-    newFile: !uuid '37111ff30bae4b838f9eff04c74b525af9c2670b'
-    oldFile: !uuid 'c68b3503614ca04ab7aa34ee5c8f8dc0651d4427'
-  /DatabaseScripts:
-    newFile: !uuid '9b1f2bbfc2d875eb35c9cf1b20a7ecef9e34659c'
-    oldFile: !uuid 'b7d86b980bf7c85993c9fd5a5ade51e5e57419ff'
-  /DatabaseScripts/SQLite:
-    newFile: !uuid '351eddad582b78df4473d501ac8d14eeda369530'
-    oldFile: !uuid '8e7ce5ae38bc7535f005986db7b29041b05fe0bb'
-  /DatabaseScripts/SQLite/InitData.sql:
-    newFile: !uuid 'beab93552bb9209f3449e60bf82e767c5c92088d'
-    oldFile: !uuid 'a6d1d96d4ba67f0e5c78d5c28969553daf527421'
-gitCommitId: !uuid '8719b50f32e71c770bd128efbbb551788e927219'
+  /Bootstrap.DataAccess:
+    newFile: !uuid '45481c55adbbf412ef08b65f48295baf83971739'
+    oldFile: !uuid '6322e64353e21acb772d65c1f4db752ce2816614'
+  /Bootstrap.DataAccess/Helper:
+    newFile: !uuid '26829c8d6d19720451712f4247384aac54bffb3b'
+    oldFile: !uuid '61fcea3fc8adaee8ac7040099aebde93c64b87b4'
+  /Bootstrap.DataAccess/Helper/DictHelper.cs:
+    newFile: !uuid 'c77f82a8e6129d5130b25556cf57046f4880db21'
+    oldFile: !uuid '28f37c964178054a48daa97c4d145068b18a76eb'
+gitCommitId: !uuid '53e35fd7895315a718cd6f9d546ee0803e865089'
 renames: {
   }
-revisionId: 1470
+revisionId: 1471
