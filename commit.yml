@@ -2,10 +2,37 @@
 branches: {
   }
 fileChange:
-  /README.md:
-    newFile: !uuid '9c74b209915563bb93e111be5f5a0811e4d68e60'
-    oldFile: !uuid '2c382f3501efc50c7932d04958472dc6623df4aa'
-gitCommitId: !uuid '9f7e559f1b33e09afb5cc39a8a8aa725f616e3af'
+  /UnitTest:
+    newFile: !uuid '2508e041ff2e6256dace6e7e865fdef8882ad6f0'
+    oldFile: !uuid '6c7024a870140b5a586aa92d5f11817fb470738f'
+  /UnitTest/BAWebHost.cs:
+    newFile: !uuid '0d9b73137b49d282755ff2b13b14466ffc00f242'
+    oldFile: !uuid '6d584fe50bafe4912a113b9b86afe66ab7520129'
+  /UnitTest/Bootstrap.Admin:
+    newFile: !uuid 'c6bb037d6d1e6fed758f3476cfcfed514287f1d3'
+    oldFile: !uuid '33aa24eaf93bcd3c7e0289a238b2985fe38b48b1'
+  /UnitTest/Bootstrap.Admin/Api:
+    newFile: !uuid '192134a6700d4201544d87dcaa8718aed0c33ca9'
+    oldFile: !uuid '0d5e69adcaadfa16bd4bb996294b644fa59d76a1'
+  /UnitTest/Bootstrap.Admin/Api/LoginTest.cs:
+    newFile: !uuid '7510881375d703dab9928bc3b710ef993766861e'
+    oldFile: !uuid '6e18b793dddbcd74f0c4e1b2a667e802fb2f1e82'
+  /UnitTest/Bootstrap.Admin/Api/SQLite:
+    newFile: !uuid 'd126d705a8803990b6eef7cbd27abc7c537be0d5'
+    oldFile: !uuid 'fd01fe4c11d0f1e0dab189741ab4a65632b51fdb'
+  /UnitTest/Bootstrap.Admin/Api/SQLite/AppsTest.cs:
+    newFile: !uuid '48369f2a55239b1deb8b4aa7f3fdc8801fe0069e'
+    oldFile: !uuid '2de464b0924223341af10db26a9a398b8bbf6bc3'
+  /UnitTest/Bootstrap.Admin/Api/SettingsTest.cs:
+    newFile: !uuid '577875089657f1849002bc4d4882d893166024ea'
+    oldFile: !uuid 'e95bb81fae4e74df7f3a361035025fd977e026e5'
+  /UnitTest/TestHelper.cs:
+    newFile: !uuid '3ca8a4314360dc195b8f7f926b5b8a7407a5fc79'
+    oldFile: !uuid 'fe3f4a66b0644c47e2a1939c1731c6a2c56f9789'
+  /UnitTest/appsettings.json:
+    newFile: !uuid '316962c56add418f2d6909c4dbee77a7f425d175'
+    oldFile: null
+gitCommitId: !uuid '66edea15b2091ac970f6a62b4f6ff3bf3143b1cb'
 renames: {
   }
-revisionId: 1480
+revisionId: 1481
