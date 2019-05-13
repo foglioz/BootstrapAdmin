@@ -2,13 +2,10 @@
 branches: {
   }
 fileChange:
-  /BootstrapAdmin.sln:
-    newFile: !uuid '08938d5aad28c36a9b8af9a326d3ad0a93e7f047'
-    oldFile: !uuid 'c724d954b6605ae80752c6428bd25e1fa4e790bb'
-  /appveyor.yml:
-    newFile: !uuid '15a9098699b46a4ab0ff960e2645ab62f9898e41'
-    oldFile: null
-gitCommitId: !uuid 'f899dc0a07831d9ea24e98ef461800af4a74b844'
+  /README.md:
+    newFile: !uuid '698b8ca6efa222c9ce47bbbec7fb546cd42ad601'
+    oldFile: !uuid '9c74b209915563bb93e111be5f5a0811e4d68e60'
+gitCommitId: !uuid '2b44b5e4db04523515d430cc3a19e246d3fe50dc'
 renames: {
   }
-revisionId: 1486
+revisionId: 1487
