@@ -2,16 +2,55 @@
 branches: {
   }
 fileChange:
-  /DatabaseScripts:
-    newFile: !uuid '688f342a14844e47249f212d1b21804f874aa5d8'
-    oldFile: !uuid '50af8ff36700272319f5559d82fc1a388d1495db'
-  /DatabaseScripts/MySQL:
-    newFile: !uuid '9c05c03766b8a6626c5362e3f347431bdc34d392'
-    oldFile: !uuid '45af16644c9aa208d92d93be63630ce97a49d6b0'
-  /DatabaseScripts/MySQL/my.ini:
-    newFile: !uuid 'eb91891f568340a2c9412926582178a0a8fcd440'
+  /UnitTest:
+    newFile: !uuid '3894da1a56c5586cd90bd9566288ab0fb3ebdcc0'
+    oldFile: !uuid '2508e041ff2e6256dace6e7e865fdef8882ad6f0'
+  /UnitTest/BAWebHost.cs:
+    newFile: !uuid 'e32c9da501d35f2f1a6582b3a2ffb341fc0e5cb9'
+    oldFile: !uuid '0d9b73137b49d282755ff2b13b14466ffc00f242'
+  /UnitTest/Bootstrap.DataAccess:
+    newFile: !uuid '6b166fe204af684e9d42a780649a3e39148c5fa0'
+    oldFile: !uuid '4e70e1d2e13cbe0a9e2a39861b1c90ba0157e9ff'
+  /UnitTest/Bootstrap.DataAccess/MongoDB:
+    newFile: !uuid 'f86eeae5fe044ecd22ec6d5f8fd2136e283686c6'
     oldFile: null
-gitCommitId: !uuid '2b7fe380ba1113768c756a37d4b46a483333b799'
+  /UnitTest/Bootstrap.DataAccess/MongoDB/AppTest.cs:
+    newFile: !uuid '9d1e2fb07713e01ed8bd16714f6c4184e0dbed6c'
+    oldFile: null
+  /UnitTest/Bootstrap.DataAccess/MongoDB/DictsTest.cs:
+    newFile: !uuid 'de9323b785131f8fd2b4bbd470400614eb08d352'
+    oldFile: null
+  /UnitTest/Bootstrap.DataAccess/MongoDB/ExceptionsTest.cs:
+    newFile: !uuid '303bce7bcf31cc75753e41e67229d6a14d631017'
+    oldFile: null
+  /UnitTest/Bootstrap.DataAccess/MongoDB/GroupsTest.cs:
+    newFile: !uuid 'da659a261558c3e1ea870cd3b49b164d59429cd3'
+    oldFile: null
+  /UnitTest/Bootstrap.DataAccess/MongoDB/LogsTest.cs:
+    newFile: !uuid 'ef638d98f06bcc745485118d7ffa6d90afcc9481'
+    oldFile: null
+  /UnitTest/Bootstrap.DataAccess/MongoDB/MenusTest.cs:
+    newFile: !uuid '660d8489d22b8ecf5b212e4c6f01926603592f2c'
+    oldFile: null
+  /UnitTest/Bootstrap.DataAccess/MongoDB/MessagesTest.cs:
+    newFile: !uuid '69786ee9a431629bead6a25ff484e023c0417d48'
+    oldFile: null
+  /UnitTest/Bootstrap.DataAccess/MongoDB/RolesTest.cs:
+    newFile: !uuid '5983a98f57e2eda072ba6d6b2b6d8c1ca25b0430'
+    oldFile: null
+  /UnitTest/Bootstrap.DataAccess/MongoDB/TasksTest.cs:
+    newFile: !uuid 'd2760cc974c5f4ed6f216334ffc05c04a66f8298'
+    oldFile: null
+  /UnitTest/Bootstrap.DataAccess/MongoDB/TracesTest.cs:
+    newFile: !uuid 'da72962cfc9fbead238cacfb1f5b4e5a832c93b4'
+    oldFile: null
+  /UnitTest/Bootstrap.DataAccess/MongoDB/UsersTest.cs:
+    newFile: !uuid 'e64c6eca1a5d679164a86589a4a35db9c0ad35f7'
+    oldFile: null
+  /UnitTest/UnitTest.csproj:
+    newFile: !uuid 'b7da0c645163d0d82942485fc2a64ff043c0d5db'
+    oldFile: !uuid 'dd5e3b1000455d52c14e3a92eba6e268903a9e2b'
+gitCommitId: !uuid '6c57170e96eba3c3630a5f8cbdabc42745b16de9'
 renames: {
   }
-revisionId: 1484
+revisionId: 1485
