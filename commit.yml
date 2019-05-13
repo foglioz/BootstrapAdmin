@@ -3,18 +3,15 @@ branches: {
   }
 fileChange:
   /DatabaseScripts:
-    newFile: !uuid '50af8ff36700272319f5559d82fc1a388d1495db'
-    oldFile: !uuid 'c2e10169c451343c92588f951e573a9bbce503a2'
+    newFile: !uuid '688f342a14844e47249f212d1b21804f874aa5d8'
+    oldFile: !uuid '50af8ff36700272319f5559d82fc1a388d1495db'
   /DatabaseScripts/MySQL:
-    newFile: !uuid '45af16644c9aa208d92d93be63630ce97a49d6b0'
-    oldFile: !uuid '0bca3ca5613cd6381453ba74f409684e9a178ba9'
-  /DatabaseScripts/MySQL/initData.sql:
-    newFile: !uuid '10b898edde7ee3dcf6d9912d0dc0eba3e84f0328'
-    oldFile: !uuid 'b9d9c1bde62bc967e360bb3d85ca174d1f5b1fd7'
-  /DatabaseScripts/MySQL/install.sql:
-    newFile: !uuid 'e33309821caecb201d95063bae632e2cc2254268'
-    oldFile: !uuid '29eed299a61386257035e939a63e01523326e03d'
-gitCommitId: !uuid 'efdb41d66b97321bd823e3a29575dae4616a9564'
+    newFile: !uuid '9c05c03766b8a6626c5362e3f347431bdc34d392'
+    oldFile: !uuid '45af16644c9aa208d92d93be63630ce97a49d6b0'
+  /DatabaseScripts/MySQL/my.ini:
+    newFile: !uuid 'eb91891f568340a2c9412926582178a0a8fcd440'
+    oldFile: null
+gitCommitId: !uuid '2b7fe380ba1113768c756a37d4b46a483333b799'
 renames: {
   }
-revisionId: 1483
+revisionId: 1484
