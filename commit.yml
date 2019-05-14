@@ -2,13 +2,10 @@
 branches: {
   }
 fileChange:
-  /UnitTest:
-    newFile: !uuid '47dfecadb112d23274fee2120cce20e264394cb5'
-    oldFile: !uuid '66b29471ac54860f5c70351009e9195c20bafb37'
-  /UnitTest/UnitTest.csproj:
-    newFile: !uuid '9c100e1273f1efd085374858cab0b9a61576fb92'
-    oldFile: !uuid 'b7da0c645163d0d82942485fc2a64ff043c0d5db'
-gitCommitId: !uuid '43a264fe54ccdbc57dfef831490a2cdd9f34f7fd'
+  /appveyor.yml:
+    newFile: !uuid '64569ebeb7a7a0d7e64fcfa8861e4904bd1a4bf7'
+    oldFile: !uuid 'e53c10a18dd2546e042782ec842edaccb57eeada'
+gitCommitId: !uuid 'd9645671802b363800d46829b5e4d16062972e1f'
 renames: {
   }
-revisionId: 1493
+revisionId: 1494
