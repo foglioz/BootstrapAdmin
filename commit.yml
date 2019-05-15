@@ -3,18 +3,12 @@ branches: {
   }
 fileChange:
   /UnitTest:
-    newFile: !uuid '66b29471ac54860f5c70351009e9195c20bafb37'
-    oldFile: !uuid 'd8f4201327a4af1f3b409563080db87c728ec093'
-  /UnitTest/BAWebHost.cs:
-    newFile: !uuid 'd23a37cc12ae56221213fcb676a5c7fc9192b44f'
-    oldFile: !uuid 'bb12dc1fcc1694b3d0c7b0ebc87f1e15f34061c9'
-  /UnitTest/TestHelper.cs:
-    newFile: !uuid '3ca8a4314360dc195b8f7f926b5b8a7407a5fc79'
-    oldFile: !uuid 'e1c3814a7f66e7c0ae2122eb7e59f6375063763a'
-  /UnitTest/appsettings.json:
-    newFile: !uuid '6c6c04a0ded1c1c65bd8a882f8c010b19259a7fb'
-    oldFile: !uuid 'cb258d0909a0b540e288b69ad3bc80a8d5ceda08'
-gitCommitId: !uuid '75e9eac8e2dd49fa62efd89b0d328eadc8a2968f'
+    newFile: !uuid '47dfecadb112d23274fee2120cce20e264394cb5'
+    oldFile: !uuid '66b29471ac54860f5c70351009e9195c20bafb37'
+  /UnitTest/UnitTest.csproj:
+    newFile: !uuid '9c100e1273f1efd085374858cab0b9a61576fb92'
+    oldFile: !uuid 'b7da0c645163d0d82942485fc2a64ff043c0d5db'
+gitCommitId: !uuid '43a264fe54ccdbc57dfef831490a2cdd9f34f7fd'
 renames: {
   }
-revisionId: 1492
+revisionId: 1493
