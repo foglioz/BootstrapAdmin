@@ -3,18 +3,9 @@ branches: {
   }
 fileChange:
   /README.md:
-    newFile: !uuid 'e1e1f92574b5dac96d96fe6551d7d9ccac6c0bbf'
-    oldFile: !uuid '3ef4c3c0cc08fa9bdb485d1629aa6082a5b4380f'
-  /UnitTest:
-    newFile: !uuid '8655568bcb9915bf3f858a1c998031be02086bc1'
-    oldFile: !uuid '47dfecadb112d23274fee2120cce20e264394cb5'
-  /UnitTest/UnitTest.csproj:
-    newFile: !uuid 'a811fba0c8abe7a0b61a91c4de3b0cb8409c1e25'
-    oldFile: !uuid '9c100e1273f1efd085374858cab0b9a61576fb92'
-  /appveyor.yml:
-    newFile: !uuid 'ef9caed57bf72ac2566aa910c9610caf9ea1fa4e'
-    oldFile: !uuid '0240bf9ddf4066311dfeefcd9c7700e0139f7322'
-gitCommitId: !uuid '1d4467b10282e557b8b9cfa67ebf02279e4470e1'
+    newFile: !uuid '6f33f8c87f18477007fa58caa96dfede4c0ec106'
+    oldFile: !uuid 'e1e1f92574b5dac96d96fe6551d7d9ccac6c0bbf'
+gitCommitId: !uuid 'ef2dec822950d1fc8fa1315592a7d807a48387a4'
 renames: {
   }
-revisionId: 1498
+revisionId: 1499
