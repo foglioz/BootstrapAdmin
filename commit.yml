@@ -2,10 +2,19 @@
 branches: {
   }
 fileChange:
-  /README.md:
-    newFile: !uuid '37c75c580a2d2f9e6e1a5b37323d70919346d7b1'
-    oldFile: !uuid '6f33f8c87f18477007fa58caa96dfede4c0ec106'
-gitCommitId: !uuid 'dd3003ffc2d145687ee1d80df313a81f5a57eef0'
+  /Bootstrap.Admin:
+    newFile: !uuid 'f219cd52683796805206f7ff3b77b4edb0d98053'
+    oldFile: !uuid '6d80c8096e151bec7913766c3ef34d9ca08793f2'
+  /Bootstrap.Admin/Controllers:
+    newFile: !uuid '7fa092ffc9d1e26cb1149eccb72718ce945bc6f8'
+    oldFile: !uuid 'b00590543a3c95bcea0ab95762c389a3101dd6d9'
+  /Bootstrap.Admin/Controllers/Api:
+    newFile: !uuid '392e23145efe1662fb58c4b292a328b240f6733b'
+    oldFile: !uuid '08943954ef3047d3805d0a2ffecf6a944608f6c1'
+  /Bootstrap.Admin/Controllers/Api/GiteeController.cs:
+    newFile: !uuid '0a74a030d940a02cf677aedb3117c6e769005786'
+    oldFile: null
+gitCommitId: !uuid '0543a406550409e18da90e76d0c0106effa38b4f'
 renames: {
   }
-revisionId: 1500
+revisionId: 1501
