@@ -2,10 +2,10 @@
 branches: {
   }
 fileChange:
-  /appveyor.yml:
-    newFile: !uuid '995e6609ee4d558f557420564d400d1c74dc0024'
-    oldFile: !uuid 'ef9caed57bf72ac2566aa910c9610caf9ea1fa4e'
-gitCommitId: !uuid 'b98deb881de111ae0161dc387dfc1fc3e81a8305'
+  /.gitignore:
+    newFile: !uuid 'e457dd120ea0283d4d91bb25f04780304b969a5e'
+    oldFile: !uuid '0e6a1752f949adf3696f3a5857964613b0b42460'
+gitCommitId: !uuid '3939447d893f43fc64adb6fa7c12cbbed0ccb877'
 renames: {
   }
-revisionId: 1503
+revisionId: 1504
