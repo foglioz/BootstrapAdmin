@@ -3,33 +3,18 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid '29d1af24bb089920ec1c9d26331116b537b22891'
-    oldFile: !uuid '63e0158cbf6626a0d31b11cc5f26848147e77f90'
-  /Bootstrap.Admin/Controllers:
-    newFile: !uuid 'b72c51dfb443d8e63fd3c5db1ccbf4f112096a2c'
-    oldFile: !uuid '9b4c05c46cb8c1689c424619c742ff6edc02d8f0'
-  /Bootstrap.Admin/Controllers/Api:
-    newFile: !uuid 'd05082aad9ecb39c9226cbe248b9009876adb509'
-    oldFile: !uuid 'd3cfb4afd9c1d7d22137ea6a9d7a7582a86b9cb5'
-  /Bootstrap.Admin/Controllers/Api/GiteeController.cs:
-    newFile: !uuid 'aa0a7c0a9a18f6d42e3670479715cf74c3ce87e6'
-    oldFile: !uuid '63bbedd0994c566cc4167b9f1eed98f5c637b570'
-  /Bootstrap.Admin/Controllers/ToolsController.cs:
-    newFile: !uuid '3e99f65bb437b9e7748099aaa2e27d116c6031d6'
-    oldFile: !uuid '0228827342a7dac27408a0a28249dd8bae69ccf2'
-  /Bootstrap.Admin/Query:
-    newFile: !uuid 'd9859873a154495a5eed48b8363c9cf1467178fe'
-    oldFile: !uuid '3a79ef2e01e4f73c6880e69ae14c2a042baf5566'
-  /Bootstrap.Admin/Query/QueryLoginOption.cs:
-    newFile: !uuid '024e26c82211b26dc686d1009a1099f6bb8ef53b'
-    oldFile: !uuid 'ea7e61c6d31cda3764575276da284ad7d2896fac'
-  /Bootstrap.DataAccess.MongoDB:
-    newFile: !uuid '6f82f092d7dbf78901d1dccc8e9484a300345a33'
-    oldFile: !uuid '6545fc4624b560755e930ae1c0bf7ad46b6b63bf'
-  /Bootstrap.DataAccess.MongoDB/RejectUser.cs:
-    newFile: !uuid '1f9d7f639009240a823f59651351ade246a8a205'
-    oldFile: !uuid '1fbf50bc74c997f23a5795291585346ff85c6916'
-gitCommitId: !uuid '974521968c74a35ad31b0420f4e49058621cbf33'
+    newFile: !uuid '0269b9fa03e723f1343fd0a28c2442e1b54d1c9b'
+    oldFile: !uuid '29d1af24bb089920ec1c9d26331116b537b22891'
+  /Bootstrap.Admin/Views:
+    newFile: !uuid '2f1a881c3470926090ea74abff092cbc2d0cabe4'
+    oldFile: !uuid '168278711dc0e46580721adeb29e23526484d482'
+  /Bootstrap.Admin/Views/Shared:
+    newFile: !uuid '05630d051b1bad0497d551f3c1115e9b44ec4cb3'
+    oldFile: !uuid 'd95936809f8c021d07bba8dc4b2c10f7ae187346'
+  /Bootstrap.Admin/Views/Shared/_Admin.cshtml:
+    newFile: !uuid '13a535f630a3d72d842b2acb898b1d720c8dcd9a'
+    oldFile: !uuid 'db7538414cd7f5795ed6cacb0cb08562ac4f8244'
+gitCommitId: !uuid 'd7dea56a7aa84229fb010095d1e85d172fc76760'
 renames: {
   }
-revisionId: 1512
+revisionId: 1513
