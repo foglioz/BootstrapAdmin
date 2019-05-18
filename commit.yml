@@ -2,16 +2,62 @@
 branches: {
   }
 fileChange:
+  /BootstrapAdmin.sln:
+    newFile: !uuid '1abfa279e1482e91d0d83ed560bc91184bb8b54e'
+    oldFile: !uuid 'e834d58c8c33a55413f4a42efb99eefe62a786d7'
   /DatabaseScripts:
-    newFile: !uuid 'd12fe01fc31e60d770ba11ba5f9c9f21848c6ae3'
-    oldFile: !uuid '6a230098e8dd828faadd008650c1cb590c86272f'
+    newFile: !uuid '898f84f81d34095fa875a3e21d91c68dad78ff8f'
+    oldFile: !uuid 'd12fe01fc31e60d770ba11ba5f9c9f21848c6ae3'
+  /DatabaseScripts/InitData.sql:
+    newFile: null
+    oldFile: !uuid '64f4eb1b9355b42b9b4a191c9cc9fdb2183f9dfb'
+  /DatabaseScripts/Install.sql:
+    newFile: null
+    oldFile: !uuid '5f064f845b6fdee644a88d160a8e049792e7b870'
   /DatabaseScripts/MongoDB:
-    newFile: !uuid '02f1ce945f409eff375c135eb21ec37cd6246019'
-    oldFile: !uuid '141c5e0e9cc52ab98cfc78a8a26149717c2e1b1d'
-  /DatabaseScripts/MongoDB/Users.js:
-    newFile: !uuid '80aca43adca3a374676a8d1c2313b4e29a7e5cc4'
-    oldFile: !uuid '67f1efd6e0c85170e4e1831a9a0be9ad9f7bfade'
-gitCommitId: !uuid '6dff9ecd68483d57134eaafa5772829d9e5f3c54'
-renames: {
-  }
-revisionId: 1524
+    newFile: !uuid 'be0da1fdf1c75de841df2493eb4c0216ba2cf27f'
+    oldFile: !uuid '02f1ce945f409eff375c135eb21ec37cd6246019'
+  /DatabaseScripts/MongoDB/appveyor.ps1:
+    newFile: !uuid '6c7e10e1b836755e6419af5cdc5333f05a5f8c9d'
+    oldFile: null
+  /DatabaseScripts/MongoDB/install.sh:
+    newFile: !uuid '8633014b663ffcc9975cab0f2dba2a3f08e945d6'
+    oldFile: null
+  /DatabaseScripts/MySQL:
+    newFile: !uuid '30a92ab2b80dce83d4e084f8672e53ca662b97dd'
+    oldFile: !uuid 'a40393f00882d1470a8e5cc483ea0c78c45cc6ee'
+  /DatabaseScripts/MySQL/appveyor.ps1:
+    newFile: !uuid 'b44fa2cfc8fd1219928e9286e483b0dd5e524800'
+    oldFile: null
+  /DatabaseScripts/MySQL/install.sh:
+    newFile: !uuid '5ea364d514cfa7649bbafa31ed0e9f7a8c16dcab'
+    oldFile: null
+  /DatabaseScripts/Postgresql:
+    newFile: !uuid '90a5cce2e29e8a6719fd1b907b457bab76261f5d'
+    oldFile: !uuid '82f4ec323d2030b9d89bff73dd9fc15d9e7b1e19'
+  /DatabaseScripts/Postgresql/install.ps1:
+    newFile: !uuid '50e8d469e2a3bd2604d93be4e26e0ceca4feaeaa'
+    oldFile: null
+  /DatabaseScripts/SqlServer:
+    newFile: !uuid 'f79f7d90c6e0aa6704ea9b0071b215ccca6c5387'
+    oldFile: null
+  /DatabaseScripts/SqlServer/InitData.sql:
+    newFile: !uuid '64f4eb1b9355b42b9b4a191c9cc9fdb2183f9dfb'
+    oldFile: null
+  /DatabaseScripts/SqlServer/Install.sql:
+    newFile: !uuid '163a30978d7ad3a605c42b774e868401d4b2d2c5'
+    oldFile: null
+  /DatabaseScripts/SqlServer/appveyor.ps1:
+    newFile: !uuid 'aa6057b18619f3e667648e85f117eb1e4b106770'
+    oldFile: null
+  /DatabaseScripts/SqlServer/install.ps1:
+    newFile: !uuid '78b0b25bb1485b4e8a9c4ed8fb8dc9fc3456a447'
+    oldFile: null
+  /appveyor.ps1:
+    newFile: !uuid 'f5b9594f27b2c6efc652aa93bae72895a8ff5e61'
+    oldFile: !uuid '6dfadff30311fdc9ae4bde8ed8b7a7e6da4d82a2'
+gitCommitId: !uuid '897ab7bc5697e544872906ccb030234a814cd0c8'
+renames:
+  /DatabaseScripts/SqlServer/InitData.sql: /DatabaseScripts/InitData.sql
+  /DatabaseScripts/SqlServer/Install.sql: /DatabaseScripts/Install.sql
+revisionId: 1525
