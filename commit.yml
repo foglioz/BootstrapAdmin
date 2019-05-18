@@ -2,10 +2,40 @@
 branches: {
   }
 fileChange:
-  /README.md:
-    newFile: !uuid '86d9f355a6c21497a738a9528b9efe4fb583a331'
-    oldFile: !uuid '3352ea3eaa0c552122324f69af9f0868276863ff'
-gitCommitId: !uuid '7cf550d15cc7ae01ac8442e5ff98806b20c659cb'
+  /DatabaseScripts:
+    newFile: !uuid '6a230098e8dd828faadd008650c1cb590c86272f'
+    oldFile: !uuid 'f68dc12c9ba4534e32fe1460623a4a9d08fc4034'
+  /DatabaseScripts/Install.sql:
+    newFile: !uuid '5f064f845b6fdee644a88d160a8e049792e7b870'
+    oldFile: !uuid 'ebabf4a4d8f41de0af0a76bc8036567dda2c6756'
+  /DatabaseScripts/MySQL:
+    newFile: !uuid 'a40393f00882d1470a8e5cc483ea0c78c45cc6ee'
+    oldFile: !uuid '20de6db1d55f051643d141035ee751e89fef16d6'
+  /DatabaseScripts/MySQL/install.sql:
+    newFile: !uuid 'a07f33f15265f1f37fdded2795be35e6e6175725'
+    oldFile: !uuid 'e33309821caecb201d95063bae632e2cc2254268'
+  /DatabaseScripts/Postgresql:
+    newFile: !uuid '82f4ec323d2030b9d89bff73dd9fc15d9e7b1e19'
+    oldFile: !uuid 'c1a8fa63b271455c8c6df90927ccfec32a1a67b5'
+  /DatabaseScripts/Postgresql/install.sql:
+    newFile: !uuid '11915a6fc7c1beda86975b07fe8b5904554af71e'
+    oldFile: !uuid 'ed97148610400d9a6f46943c9d405331d9a26540'
+  /DatabaseScripts/SQLite:
+    newFile: !uuid 'c1977b8df9272e472f14847d3ee8d07c133253ad'
+    oldFile: !uuid '1a524dd45c2d86852a711a21c6a2dc99cabb01ea'
+  /DatabaseScripts/SQLite/Install.sql:
+    newFile: !uuid '19c003868f1d3cc092ed363fbfd74c328cfac362'
+    oldFile: !uuid 'f640506070128452e885ddfde3fe6f70c51f799c'
+  /UnitTest:
+    newFile: !uuid 'edf97372136ffc9d3a41f0957d204fa8fb8a5738'
+    oldFile: !uuid '09749969421e41bface4ae1c6c9bf957959154d8'
+  /UnitTest/DB:
+    newFile: !uuid 'e7c794320971b27beedaee96b3aae346a58ed78f'
+    oldFile: !uuid '1fb52efc34028656cc1701d2d8966f5f7e495cca'
+  /UnitTest/DB/UnitTest.db:
+    newFile: !uuid '5ec3f040deabc2e58e7798bfa0e5cf11c697cfab'
+    oldFile: !uuid '7a74a000a84bf43d9e207a54e54587ac981b3b57'
+gitCommitId: !uuid '0dbcf08f4c7f4f3b6c1f261484e6ba87d8eb7ece'
 renames: {
   }
-revisionId: 1515
+revisionId: 1516
