@@ -2,10 +2,16 @@
 branches: {
   }
 fileChange:
-  /appveyor.yml:
-    newFile: !uuid 'a41ca7f4b6cf07b72352c3e90da9f92c6641b8de'
-    oldFile: !uuid '9b80125c30ee0c488d9b068e2090ab29ef9d235d'
-gitCommitId: !uuid '463f63d1714fbf24e43ffd7f8b7738710e8e2ecc'
+  /DatabaseScripts:
+    newFile: !uuid 'd12fe01fc31e60d770ba11ba5f9c9f21848c6ae3'
+    oldFile: !uuid '6a230098e8dd828faadd008650c1cb590c86272f'
+  /DatabaseScripts/MongoDB:
+    newFile: !uuid '02f1ce945f409eff375c135eb21ec37cd6246019'
+    oldFile: !uuid '141c5e0e9cc52ab98cfc78a8a26149717c2e1b1d'
+  /DatabaseScripts/MongoDB/Users.js:
+    newFile: !uuid '80aca43adca3a374676a8d1c2313b4e29a7e5cc4'
+    oldFile: !uuid '67f1efd6e0c85170e4e1831a9a0be9ad9f7bfade'
+gitCommitId: !uuid '6dff9ecd68483d57134eaafa5772829d9e5f3c54'
 renames: {
   }
-revisionId: 1523
+revisionId: 1524
