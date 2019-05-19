@@ -2,10 +2,22 @@
 branches: {
   }
 fileChange:
-  /README.md:
-    newFile: !uuid '73a0bc59d0be3b764fe0c680c00888e19f4eb596'
-    oldFile: !uuid '86d9f355a6c21497a738a9528b9efe4fb583a331'
-gitCommitId: !uuid 'eb6bd3effb8809bb1658eef7d343c90e2aab1648'
+  /Bootstrap.Client.DataAccess:
+    newFile: !uuid 'ac72c1808c8f6a1066d73c19e7a646599b781295'
+    oldFile: !uuid '830cc2d1e82c6471cdc805c0133a0132075f519c'
+  /Bootstrap.Client.DataAccess/Bootstrap.Client.DataAccess.csproj:
+    newFile: !uuid '92b71414e872617608e932ce8651930d993e2d7a'
+    oldFile: !uuid '040ed850dfe3cbbd222539dd1ea94074f71914dd'
+  /Bootstrap.DataAccess:
+    newFile: !uuid '940f29b7a5884b1b92a4956b5a6d8613fa8782a9'
+    oldFile: !uuid '53618ee66007d84147b30c973cd49acbc42eeab5'
+  /Bootstrap.DataAccess/Bootstrap.DataAccess.csproj:
+    newFile: !uuid '5257d8f68c8f06e4675439f5a53853d1c3bf5542'
+    oldFile: !uuid 'b511be3d80d54b664ba8a07531366f4d9ccdeb18'
+  /Bootstrap.DataAccess/BootstrapDataAccessConventionMapper.cs:
+    newFile: !uuid 'ec7a882014cf150410fbcc515a65d04dbd5ed73f'
+    oldFile: !uuid '6ffec01a6ab166928b9fb0d84074733338d90b17'
+gitCommitId: !uuid 'bd8a0d518c8b1faeb4f7b12c5b406d7e30887cb1'
 renames: {
   }
-revisionId: 1526
+revisionId: 1527
