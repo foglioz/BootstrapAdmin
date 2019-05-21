@@ -2,22 +2,19 @@
 branches: {
   }
 fileChange:
-  /DatabaseScripts:
-    newFile: !uuid 'e8846614fca6205faa67015f45825de924001666'
-    oldFile: !uuid '898f84f81d34095fa875a3e21d91c68dad78ff8f'
-  /DatabaseScripts/MongoDB:
-    newFile: !uuid 'bfa1ffa05baf0f2e9300fae474c3b33ecc68815b'
-    oldFile: !uuid 'be0da1fdf1c75de841df2493eb4c0216ba2cf27f'
-  /DatabaseScripts/MongoDB/appveyor.ps1:
-    newFile: !uuid '872beb4257b68a35d4d8c9195904d7a5540f09fe'
-    oldFile: !uuid '6c7e10e1b836755e6419af5cdc5333f05a5f8c9d'
-  /DatabaseScripts/MongoDB/init.js:
-    newFile: !uuid '115669ad7f89fdf098bfb152197a7f3cb652cafe'
-    oldFile: !uuid 'ffb764738ceab6dffcfe86fb37a195ea23228159'
-  /DatabaseScripts/MongoDB/install.sh:
-    newFile: !uuid '8e8ff90b1e1d3d63885e171cffaf9b1d77470c66'
-    oldFile: !uuid '8633014b663ffcc9975cab0f2dba2a3f08e945d6'
-gitCommitId: !uuid 'fca2c75a6a6dec392482dabf0c77da23b09403ed'
+  /Bootstrap.Admin:
+    newFile: !uuid '57f3e069a96e825186fce9ec309d70a440de381a'
+    oldFile: !uuid 'de12c4e20cbea4ae1eebaf19dddd07c5fdf93349'
+  /Bootstrap.Admin/Controllers:
+    newFile: !uuid '4fd97bfeb5a5f847546b40e5ebe931ba829697fe'
+    oldFile: !uuid 'cdb18731b61b3ff6c7fb56b38a9f9f6f4a6427be'
+  /Bootstrap.Admin/Controllers/Api:
+    newFile: !uuid '8ce886f0ef103975cf6a31c308a79ed6f4aab583'
+    oldFile: !uuid '9a107fdffc845d79cb02ba99de80d96bb8f77bff'
+  /Bootstrap.Admin/Controllers/Api/GiteeController.cs:
+    newFile: !uuid '59ba5858ceef730fd689cfa0db3dcd3b7923f92e'
+    oldFile: !uuid '6567886489a480549d1dfa29f6d3e0109852e745'
+gitCommitId: !uuid 'aa193ad0702924cef67410b79dc243f55f7ed1d3'
 renames: {
   }
-revisionId: 1532
+revisionId: 1533
