@@ -2,10 +2,28 @@
 branches: {
   }
 fileChange:
-  /appveyor.yml:
-    newFile: !uuid 'aa21bb2c2bf8dfc1bf1268f45795735c58ea5419'
-    oldFile: !uuid '17031fb1adb8859ea3738611aebeb51785c733dc'
-gitCommitId: !uuid '8135b7ab177568f0213f5a4d97a96ff49d8bb6e1'
+  /.dockerignore:
+    newFile: !uuid 'df2e0fe5024302aa8a4875a68f958d7a6c455275'
+    oldFile: null
+  /Bootstrap.Admin:
+    newFile: !uuid 'b311ee56a85106e3045d38d94490831c448a33c9'
+    oldFile: !uuid 'fbf78a33ca80a1cf36d6466d80ea17c6d615570d'
+  /Bootstrap.Admin/Bootstrap.Admin.csproj:
+    newFile: !uuid 'bca9b9a9f88f9f37839eab03d3014dd7e572fdbf'
+    oldFile: !uuid '9888019a55497ea73f9461e1d2da1f5f8046df92'
+  /Bootstrap.Admin/Dockerfile:
+    newFile: !uuid '0043ca6620f22ddde0a28333b92f06a17ebac8a2'
+    oldFile: null
+  /Bootstrap.Admin/Dockerfile.linux:
+    newFile: !uuid 'c94e7d6b55fbb112e5504b62f6f591762668a645'
+    oldFile: null
+  /Bootstrap.Admin/Properties:
+    newFile: !uuid '270dd170c1d7be741b48585b19c964033750858b'
+    oldFile: !uuid '9f47bca00a926f821b281cca32db995dc4dd49ac'
+  /Bootstrap.Admin/Properties/launchSettings.json:
+    newFile: !uuid '818a01817a9bb6bfd75a5ea234201a7c5bdf621d'
+    oldFile: !uuid '0f179450d2280b2f4aebb6759c92be7e48f68157'
+gitCommitId: !uuid 'd32d41509241b0b38fcaa4418d89ddfce3dde9fd'
 renames: {
   }
-revisionId: 1546
+revisionId: 1547
