@@ -2,28 +2,28 @@
 branches: {
   }
 fileChange:
-  /.dockerignore:
-    newFile: !uuid 'df2e0fe5024302aa8a4875a68f958d7a6c455275'
-    oldFile: null
   /Bootstrap.Admin:
-    newFile: !uuid 'b311ee56a85106e3045d38d94490831c448a33c9'
-    oldFile: !uuid 'fbf78a33ca80a1cf36d6466d80ea17c6d615570d'
-  /Bootstrap.Admin/Bootstrap.Admin.csproj:
-    newFile: !uuid 'bca9b9a9f88f9f37839eab03d3014dd7e572fdbf'
-    oldFile: !uuid '9888019a55497ea73f9461e1d2da1f5f8046df92'
-  /Bootstrap.Admin/Dockerfile:
-    newFile: !uuid '0043ca6620f22ddde0a28333b92f06a17ebac8a2'
-    oldFile: null
-  /Bootstrap.Admin/Dockerfile.linux:
-    newFile: !uuid 'c94e7d6b55fbb112e5504b62f6f591762668a645'
-    oldFile: null
-  /Bootstrap.Admin/Properties:
-    newFile: !uuid '270dd170c1d7be741b48585b19c964033750858b'
-    oldFile: !uuid '9f47bca00a926f821b281cca32db995dc4dd49ac'
-  /Bootstrap.Admin/Properties/launchSettings.json:
-    newFile: !uuid '818a01817a9bb6bfd75a5ea234201a7c5bdf621d'
-    oldFile: !uuid '0f179450d2280b2f4aebb6759c92be7e48f68157'
-gitCommitId: !uuid 'd32d41509241b0b38fcaa4418d89ddfce3dde9fd'
+    newFile: !uuid 'b5d674df9f47ce256247a53b982edb0a8d50f616'
+    oldFile: !uuid 'b311ee56a85106e3045d38d94490831c448a33c9'
+  /Bootstrap.Admin/Views:
+    newFile: !uuid '48a477c9f624499644253210f68aa444eaba86ef'
+    oldFile: !uuid '5aecdaa4e1c02c3480a08e1bf5dd544bd35703b8'
+  /Bootstrap.Admin/Views/Admin:
+    newFile: !uuid 'b3c162d0bb60d09cab8aaa3061c984a386c08cb5'
+    oldFile: !uuid '881ab43d4339c3c1f888ccf7724d428653d6e5ca'
+  /Bootstrap.Admin/Views/Admin/Analyse.cshtml:
+    newFile: !uuid '99ded02e9f4197ccdc0bae05a467c52b45510013'
+    oldFile: !uuid 'e861002b6a09f766fbdc62955af769a603f6db53'
+  /Bootstrap.Admin/wwwroot:
+    newFile: !uuid 'cd31c19c2ffcd6c2a49aa48cbe4c511b530cdc6f'
+    oldFile: !uuid '65d29559ac5eeff760d5f4518ad436e1e0656d0f'
+  /Bootstrap.Admin/wwwroot/js:
+    newFile: !uuid '9434b6952027927ecc378a5c4d7dc98d6fc2c1a5'
+    oldFile: !uuid '3fce22e5aa251bc8cdf656f8b085bd3f64a3c8a8'
+  /Bootstrap.Admin/wwwroot/js/analyse.js:
+    newFile: !uuid '58f3d899c37af6d15ca387189678ec387bee4289'
+    oldFile: !uuid 'ec3116efcea471693761529262784f1ea33cb334'
+gitCommitId: !uuid 'f7aea58873d3da13d0c97c5690be48948282735a'
 renames: {
   }
-revisionId: 1547
+revisionId: 1548
