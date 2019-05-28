@@ -3,24 +3,18 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid '41f94399545d8bb04dd0b356acacb4cbf7cd159c'
-    oldFile: !uuid '45892f85817ccae168b021ed60fbc1be93e5e05f'
+    newFile: !uuid '4fc7d4718e2c78257ebc5622b55dfb5105885ee1'
+    oldFile: !uuid '41f94399545d8bb04dd0b356acacb4cbf7cd159c'
   /Bootstrap.Admin/Bootstrap.Admin.csproj:
-    newFile: !uuid '6c1efb327c64c0fbccdec7cd78272b6b1388c0b7'
-    oldFile: !uuid '2c0cc5c74319e9a78575a5d7efda075595d00b94'
-  /Bootstrap.DataAccess.MongoDB:
-    newFile: !uuid 'b146202a5f310f291d47b8b41d405f92f10db7de'
-    oldFile: !uuid '265cd878f2c594f20b31217b9ac936c99c38cdb6'
-  /Bootstrap.DataAccess.MongoDB/Bootstrap.DataAccess.MongoDB.csproj:
-    newFile: !uuid 'ddb115121dcc4c65d77a4029855fd2eee2c27075'
-    oldFile: !uuid '6560d353d40d61a7083e2750aa7ebcf8150f6cae'
-  /UnitTest:
-    newFile: !uuid 'ee64fe4498a2609160f8275d6b847c172042d9e5'
-    oldFile: !uuid '1faeb2a39633377c7c89b31a5e0d6bf57164588d'
-  /UnitTest/UnitTest.csproj:
-    newFile: !uuid '814f3755470b5717aca572b7e9eda8f5079a93bc'
-    oldFile: !uuid 'ca3f414df3ad2cb6ae2547ec8273272579c9a2cc'
-gitCommitId: !uuid '8ce886af814da8a04ec7f6b56682cc1de8996418'
+    newFile: !uuid 'b5801c330efd3d5a1476a07a477e1fcabd22b067'
+    oldFile: !uuid '6c1efb327c64c0fbccdec7cd78272b6b1388c0b7'
+  /Bootstrap.Admin/Startup.cs:
+    newFile: !uuid 'f12359d9b8f3cc2f6b40dddb7d516015e0fb6718'
+    oldFile: !uuid 'd9438495af0f56f8dd00b00dcd0c06699fd2642f'
+  /Bootstrap.Admin/appsettings.json:
+    newFile: !uuid '8340c091315c002ffd60c24b7e999938b799000d'
+    oldFile: !uuid 'cb71eb2f1173ba81b5f795e1e294e1117ef64756'
+gitCommitId: !uuid '22b863ff24a446f95222364da4e440253a27e3f5'
 renames: {
   }
-revisionId: 1552
+revisionId: 1553
