@@ -2,16 +2,43 @@
 branches: {
   }
 fileChange:
-  /Bootstrap.Admin:
-    newFile: !uuid '58b9bff78ab00b53b1762e5a622158871ea4bb0c'
-    oldFile: !uuid 'b5d674df9f47ce256247a53b982edb0a8d50f616'
-  /Bootstrap.Admin/Dockerfile:
-    newFile: !uuid '04979df9040bfb4dfe23f24797c54d6e1f40952b'
-    oldFile: !uuid '0043ca6620f22ddde0a28333b92f06a17ebac8a2'
-  /Bootstrap.Admin/Dockerfile.linux:
-    newFile: !uuid 'fb495a9d96be9392595c026e951881536ddbc310'
-    oldFile: !uuid 'c94e7d6b55fbb112e5504b62f6f591762668a645'
-gitCommitId: !uuid '204a6f207e5fa0e56f0657eae8e2f29fca55a46f'
+  /BootstrapAdmin.sln:
+    newFile: !uuid 'be02e658a96e682883a330e8ac9d0cc59d52b092'
+    oldFile: !uuid '1abfa279e1482e91d0d83ed560bc91184bb8b54e'
+  /DatabaseScripts:
+    newFile: !uuid '9ea867252607a9eb27da5d80e1e839380ef839a1'
+    oldFile: !uuid '6c0242c2f55a5eb47a57a29369d12a9cd13a4f0f'
+  /DatabaseScripts/MongoDB:
+    newFile: !uuid '6f619757227cd44ad39920116150697f133643df'
+    oldFile: !uuid '4adbc2630b3403479112c2628e96422453eb15d7'
+  /DatabaseScripts/MongoDB/appveyor.ps1:
+    newFile: null
+    oldFile: !uuid '872beb4257b68a35d4d8c9195904d7a5540f09fe'
+  /DatabaseScripts/MySQL:
+    newFile: !uuid 'e97912e47bd4ebf3b0c10257b5904682a0b8499a'
+    oldFile: !uuid 'dfd9b07a1a15ae17a570038589ac3259fe511191'
+  /DatabaseScripts/MySQL/appveyor.ps1:
+    newFile: null
+    oldFile: !uuid 'b44fa2cfc8fd1219928e9286e483b0dd5e524800'
+  /DatabaseScripts/SqlServer:
+    newFile: !uuid '724b2ff1d17c84d35e376b44f31e169153d20f10'
+    oldFile: !uuid '9432012ac23409892885b4b143cc8b38a9d28c37'
+  /DatabaseScripts/SqlServer/appveyor.ps1:
+    newFile: null
+    oldFile: !uuid 'aa6057b18619f3e667648e85f117eb1e4b106770'
+  /appveyor.build.ps1:
+    newFile: !uuid '50ce0c88674714a3414560a8bcca5b9e14595f53'
+    oldFile: null
+  /appveyor.ps1:
+    newFile: null
+    oldFile: !uuid 'f5b9594f27b2c6efc652aa93bae72895a8ff5e61'
+  /appveyor.test.ps1:
+    newFile: !uuid '68a7c4fa4f73563ed047db1a117aa28d4e180b30'
+    oldFile: null
+  /appveyor.yml:
+    newFile: !uuid 'dd37f655997223d19515358926d57d6dfcbf9aff'
+    oldFile: !uuid 'aa21bb2c2bf8dfc1bf1268f45795735c58ea5419'
+gitCommitId: !uuid 'ded175bd692fea2d3a94c3304e0fa89b4105cf8f'
 renames: {
   }
-revisionId: 1549
+revisionId: 1550
