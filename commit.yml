@@ -3,15 +3,15 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid '749be21a36ce82f434298141c2d1ec38d4905fb2'
-    oldFile: !uuid '41f94399545d8bb04dd0b356acacb4cbf7cd159c'
-  /Bootstrap.Admin/Bootstrap.Admin.csproj:
-    newFile: !uuid 'd4a3305d3b0045cc9a8b73daaeababd42cd463e0'
-    oldFile: !uuid '6c1efb327c64c0fbccdec7cd78272b6b1388c0b7'
-  /Bootstrap.Admin/Program.cs:
-    newFile: !uuid 'f16561299c5df4a6729676f3a3ccdd0cf34d6f46'
-    oldFile: !uuid '0c86ce362a2f50ac43e9a953f360cb68f4dfd2ba'
-gitCommitId: !uuid '29cc25c6478886fa503f906a5e5176314460056a'
-renames: {
-  }
-revisionId: 1558
+    newFile: !uuid '50d542018353d0d688602141899853a626faba7a'
+    oldFile: !uuid '749be21a36ce82f434298141c2d1ec38d4905fb2'
+  /Bootstrap.Admin/Dockerfile.linux:
+    newFile: null
+    oldFile: !uuid 'fb495a9d96be9392595c026e951881536ddbc310'
+  /Bootstrap.Admin/Linux.Dockerfile:
+    newFile: !uuid '3df692f5495c69c25d10c8214b55f613652d9777'
+    oldFile: null
+gitCommitId: !uuid '165015f0018c7c5fe9c1326326304ee38dccda73'
+renames:
+  /Bootstrap.Admin/Linux.Dockerfile: /Bootstrap.Admin/Dockerfile.linux
+revisionId: 1559
