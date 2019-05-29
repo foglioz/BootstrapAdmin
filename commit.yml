@@ -3,15 +3,18 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid '1ce40d743d36b1b539ceaceda52ad176babe95f0'
-    oldFile: !uuid '0e0d444ced6f45918a97ece08cf107e203328f7e'
-  /Bootstrap.Admin/Program.cs:
-    newFile: !uuid '7aec9ac78c3586e92780b4c7749a1dca07a20330'
-    oldFile: !uuid 'f16561299c5df4a6729676f3a3ccdd0cf34d6f46'
-  /Bootstrap.Admin/appsettings.json:
-    newFile: !uuid '25e5925c758aa8416ede086f97e09f8ccc906240'
-    oldFile: !uuid 'cb71eb2f1173ba81b5f795e1e294e1117ef64756'
-gitCommitId: !uuid '33ff412eba5a6f54c050c998c78b0579b3905c75'
+    newFile: !uuid '35ef089969faecd22434de295dd90e49f2c3b0a8'
+    oldFile: !uuid '1ce40d743d36b1b539ceaceda52ad176babe95f0'
+  /Bootstrap.Admin/Controllers:
+    newFile: !uuid 'e3a1a0ef4bd0628f24f2e222892e201c27fa4817'
+    oldFile: !uuid 'b1fb370fc648261ff33f6f892129257724ae54fc'
+  /Bootstrap.Admin/Controllers/Api:
+    newFile: !uuid '0a26f01340426f0d9a6b5901f13264c7e85a908c'
+    oldFile: !uuid 'cc779630d4fe10b290b67279d38f30520b3d84dc'
+  /Bootstrap.Admin/Controllers/Api/GiteeController.cs:
+    newFile: !uuid 'c8f471a5f80eb68dd4406aa0e44c9a0802b30d99'
+    oldFile: !uuid '56b4854eb8e3016d22c8a5f3c53c1f35be5da3e3'
+gitCommitId: !uuid '2574aa187db49d4cdd053e00c226adf6ede0e832'
 renames: {
   }
-revisionId: 1564
+revisionId: 1565
