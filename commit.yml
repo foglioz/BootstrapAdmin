@@ -2,13 +2,16 @@
 branches: {
   }
 fileChange:
-  /appveyor.build.ps1:
-    newFile: !uuid '8aa7b505b24484c4625cb28f41f68479d36d2294'
-    oldFile: !uuid '50ce0c88674714a3414560a8bcca5b9e14595f53'
-  /appveyor.test.ps1:
-    newFile: !uuid '425b122c26e7898b747a7d30cfba3d3fc5e8f48a'
-    oldFile: !uuid '1650aea59400224bdf85c069b80d6d7792c06e93'
-gitCommitId: !uuid '1f514b3943b0ff522599d996ded6e77edbf47600'
+  /Bootstrap.Admin:
+    newFile: !uuid '1ce40d743d36b1b539ceaceda52ad176babe95f0'
+    oldFile: !uuid '0e0d444ced6f45918a97ece08cf107e203328f7e'
+  /Bootstrap.Admin/Program.cs:
+    newFile: !uuid '7aec9ac78c3586e92780b4c7749a1dca07a20330'
+    oldFile: !uuid 'f16561299c5df4a6729676f3a3ccdd0cf34d6f46'
+  /Bootstrap.Admin/appsettings.json:
+    newFile: !uuid '25e5925c758aa8416ede086f97e09f8ccc906240'
+    oldFile: !uuid 'cb71eb2f1173ba81b5f795e1e294e1117ef64756'
+gitCommitId: !uuid '33ff412eba5a6f54c050c998c78b0579b3905c75'
 renames: {
   }
-revisionId: 1563
+revisionId: 1564
