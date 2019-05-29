@@ -2,10 +2,19 @@
 branches: {
   }
 fileChange:
-  /README.md:
-    newFile: !uuid '475498380b050bdb2e22b8640632396e3130680a'
-    oldFile: !uuid '0ba8b261264701861928f2c7f302d88920e4e8ea'
-gitCommitId: !uuid 'c462cc0a9f48edfe17ea5094f3ef667d1bd25939'
+  /Bootstrap.Admin:
+    newFile: !uuid 'bf9c7ae36788d4f745ae2c87fb6636c6167282a9'
+    oldFile: !uuid '50d542018353d0d688602141899853a626faba7a'
+  /Bootstrap.Admin/Controllers:
+    newFile: !uuid 'f5ac1e6b5fd94352b0d37239104ecc5a18c16f38'
+    oldFile: !uuid '961f29aef8bb61b136cedb6170b5d3d5a8b044ee'
+  /Bootstrap.Admin/Controllers/Api:
+    newFile: !uuid '8ea83f844280bf965ec0edd5d77953ae4e4ba6d1'
+    oldFile: !uuid 'b47a4ba1f69e471aca673139da7db481ece97883'
+  /Bootstrap.Admin/Controllers/Api/AnalyseController.cs:
+    newFile: !uuid 'f8de01d916ef80c00632b1f85515784f17819de6'
+    oldFile: !uuid '7b1b4189bd71a96649ea3734240d64efa256a087'
+gitCommitId: !uuid '8d388199763f7aa4d3d0af9aa9cfc5ab1bb5aa7c'
 renames: {
   }
-revisionId: 1560
+revisionId: 1561
