@@ -2,10 +2,10 @@
 branches: {
   }
 fileChange:
-  /BootstrapAdmin.sln:
-    newFile: !uuid '9badd6db4df71c2d472afe7d29f93cabc440d310'
-    oldFile: !uuid 'be02e658a96e682883a330e8ac9d0cc59d52b092'
-gitCommitId: !uuid 'db59eef048f0df25b13129940c97ea801430264d'
+  /.editorconfig:
+    newFile: !uuid '982d1d6e01dbbb2da82f0d02016503bef101d419'
+    oldFile: null
+gitCommitId: !uuid '2d3750ca7e657624b99b4fb0f85fe8342a42d470'
 renames: {
   }
-revisionId: 1570
+revisionId: 1571
