@@ -2,10 +2,13 @@
 branches: {
   }
 fileChange:
-  /.gitattributes:
-    newFile: !uuid '316eaeef518eaec7e9e81bd74265c888a498184a'
-    oldFile: !uuid 'a1e1e97ac24113e32a44dd18b0b606c7e3be7d1e'
-gitCommitId: !uuid 'c73db6cc17146299eaba4445270c542ee1148a75'
+  /appveyor.test.ps1:
+    newFile: !uuid 'a81b0beb3bb1739e7680457d241d00220914de68'
+    oldFile: !uuid '425b122c26e7898b747a7d30cfba3d3fc5e8f48a'
+  /appveyor.yml:
+    newFile: !uuid '18cb00bc1258e83c9e99dc50805386ab355ec86f'
+    oldFile: !uuid '0b91b736c4b267c2d46813290477b10c80ea4100'
+gitCommitId: !uuid '9959d7cfbc6dbf17a8aaac62f3b1e9f2acf63b39'
 renames: {
   }
-revisionId: 1572
+revisionId: 1573
