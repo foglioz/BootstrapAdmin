@@ -2,10 +2,10 @@
 branches: {
   }
 fileChange:
-  /.editorconfig:
-    newFile: !uuid '982d1d6e01dbbb2da82f0d02016503bef101d419'
-    oldFile: null
-gitCommitId: !uuid '2d3750ca7e657624b99b4fb0f85fe8342a42d470'
+  /.gitattributes:
+    newFile: !uuid '316eaeef518eaec7e9e81bd74265c888a498184a'
+    oldFile: !uuid 'a1e1e97ac24113e32a44dd18b0b606c7e3be7d1e'
+gitCommitId: !uuid 'c73db6cc17146299eaba4445270c542ee1148a75'
 renames: {
   }
-revisionId: 1571
+revisionId: 1572
