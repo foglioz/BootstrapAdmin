@@ -2,16 +2,13 @@
 branches: {
   }
 fileChange:
-  /DatabaseScripts:
-    newFile: !uuid '44ccdcb1e9364c1375bcb86043a80c1eb9c43451'
-    oldFile: !uuid '76858a76803d0e5d1949deac8e4116050f31346e'
-  /DatabaseScripts/SqlServer:
-    newFile: !uuid '1708a22fb9398381ff71b3d91ba859230e805c41'
-    oldFile: !uuid '785e80e2abfebf85ad3e855dcfa99f6492d78dc1'
-  /DatabaseScripts/SqlServer/InitData.sql:
-    newFile: !uuid 'c2601f382a74f56f1f0bd368133dd0fbaa4668c7'
-    oldFile: !uuid '46d31ef5a8af0ed2c07be7bab56e73b2523e5461'
-gitCommitId: !uuid '3c9dd990e2aab38f1e9be51361887afc7bb06028'
+  /README.md:
+    newFile: !uuid '551d0b96af2fbaeb4ea8935bcfb7489735d63a88'
+    oldFile: !uuid '475498380b050bdb2e22b8640632396e3130680a'
+  /README_zh.md:
+    newFile: !uuid '551d0b96af2fbaeb4ea8935bcfb7489735d63a88'
+    oldFile: null
+gitCommitId: !uuid 'db8dbbefb157a994ff1611f18a58439d50cbcfdb'
 renames: {
   }
-revisionId: 1575
+revisionId: 1576
