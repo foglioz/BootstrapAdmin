@@ -2,13 +2,16 @@
 branches: {
   }
 fileChange:
-  /README.md:
-    newFile: !uuid '504d042f548e3091c955f9ec2ca57ea651c0aef5'
-    oldFile: !uuid '551d0b96af2fbaeb4ea8935bcfb7489735d63a88'
-  /README_zh.md:
-    newFile: !uuid '504d042f548e3091c955f9ec2ca57ea651c0aef5'
-    oldFile: !uuid '551d0b96af2fbaeb4ea8935bcfb7489735d63a88'
-gitCommitId: !uuid '6e5bb03490a7206cf516329ae4e94c16a42f290f'
+  /UnitTest:
+    newFile: !uuid 'fbe5326ac2c1b060440a6a6b39389e390f388651'
+    oldFile: !uuid '7a5fc6c4f7a1ed56c920911a1979ed8575be39bb'
+  /UnitTest/Bootstrap.DataAccess:
+    newFile: !uuid 'ba90584a75019c7f43f4e5985ed34814eb8b4fa8'
+    oldFile: !uuid 'ebe572a098cdaf5cbc35614fe9613d0f84524f1c'
+  /UnitTest/Bootstrap.DataAccess/AuthButtonTest.cs:
+    newFile: !uuid '3a78ef00f85b35fdd036fa40d3285d141b7c94bd'
+    oldFile: !uuid '7e98cffde85234897d95413f6bf2ab694fd9ba9f'
+gitCommitId: !uuid '17444860c8be5c04199de7a4159bf748a3d41edb'
 renames: {
   }
-revisionId: 1579
+revisionId: 1580
