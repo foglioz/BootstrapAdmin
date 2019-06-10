@@ -2,16 +2,82 @@
 branches: {
   }
 fileChange:
-  /README.md:
-    newFile: !uuid '70483bf5ee639520f21a295fc076e7ee5496341a'
-    oldFile: !uuid '504d042f548e3091c955f9ec2ca57ea651c0aef5'
-  /README.zh-CN.md:
-    newFile: !uuid '298f1feff6c495e6296dbbc7a3586a1a9c5372b5'
-    oldFile: null
-  /README_zh.md:
+  /Bootstrap.Admin:
+    newFile: !uuid 'a811d9eab8de38b8adb28bf31689d0cd63d2a36a'
+    oldFile: !uuid '35ef089969faecd22434de295dd90e49f2c3b0a8'
+  /Bootstrap.Admin/Views:
+    newFile: !uuid '4afac1c8c1ad7f04e4abd793c431f43b9691cdc4'
+    oldFile: !uuid '48a477c9f624499644253210f68aa444eaba86ef'
+  /Bootstrap.Admin/Views/Account:
+    newFile: !uuid '97683694aff32c000a3532603776e5a7af615975'
+    oldFile: !uuid '889e2897ecfa44e6fcf2751362083c2675ed7d91'
+  /Bootstrap.Admin/Views/Account/Login.cshtml:
+    newFile: !uuid '0340606b74719852787da6222578ff9338f85665'
+    oldFile: !uuid '4b5fd5d33d7c85914867383dacac9a0e93c0da4b'
+  /Bootstrap.Admin/Views/Shared:
+    newFile: !uuid '692dd04c3f2bcbb9cd916e660c0d79c7415f8eef'
+    oldFile: !uuid '05630d051b1bad0497d551f3c1115e9b44ec4cb3'
+  /Bootstrap.Admin/Views/Shared/_Admin.cshtml:
+    newFile: !uuid '4b02218c93be4433bbf26b3f2c4e2624deaa8ed7'
+    oldFile: !uuid '13a535f630a3d72d842b2acb898b1d720c8dcd9a'
+  /Bootstrap.Admin/libman.json:
+    newFile: !uuid '96ec1f62347b53d859164b23d843df784c1f0d7b'
+    oldFile: !uuid '4bf53eed675f80805afddcc9125c20b007f98983'
+  /Bootstrap.Admin/wwwroot:
+    newFile: !uuid 'f7dd9eeabdee826702905fbbba561ec2397d3328'
+    oldFile: !uuid 'cd31c19c2ffcd6c2a49aa48cbe4c511b530cdc6f'
+  /Bootstrap.Admin/wwwroot/css:
+    newFile: !uuid '2a25b079a42c3348156a3c6dc93e7698ffd98aa3'
+    oldFile: !uuid '3ca00acc805a7c327d54af3be9d13fb1e14f3d95'
+  /Bootstrap.Admin/wwwroot/css/theme.css:
+    newFile: !uuid '34653c9891d0db5d30e229de6f8139358b943189'
+    oldFile: !uuid '93e0cdbda18bbc57f1caae30dbbbab30101e3677'
+  /Bootstrap.Admin/wwwroot/lib:
+    newFile: !uuid 'bbebb55c09eef53ab286d14936bc9d244f746e9f'
+    oldFile: !uuid 'c264ca3981c3cdf34821348e3d661e2f5a3e2ca9'
+  /Bootstrap.Admin/wwwroot/lib/bootstrap-sweetalert:
     newFile: null
-    oldFile: !uuid '504d042f548e3091c955f9ec2ca57ea651c0aef5'
-gitCommitId: !uuid '832f62790a49e320765512cf4ffe48021c44daf3'
-renames:
-  /README.zh-CN.md: /README_zh.md
-revisionId: 1581
+    oldFile: !uuid '800b19bd8ebe21a7736f9b05447d864aacb0841f'
+  /Bootstrap.Admin/wwwroot/lib/bootstrap-sweetalert/sweetalert.css:
+    newFile: null
+    oldFile: !uuid 'c6d21f663f3769a85422b7bfa1eb46bb93abbbde'
+  /Bootstrap.Admin/wwwroot/lib/bootstrap-sweetalert/sweetalert.js:
+    newFile: null
+    oldFile: !uuid 'd9dc2a315fb5f9419af5c14da3c85963f3f20e50'
+  /Bootstrap.Admin/wwwroot/lib/bootstrap-sweetalert/sweetalert.min.css:
+    newFile: null
+    oldFile: !uuid '62ea7238cee90e127bedebf1bf3085748bd8616d'
+  /Bootstrap.Admin/wwwroot/lib/bootstrap-sweetalert/sweetalert.min.css.map:
+    newFile: null
+    oldFile: !uuid '77f4f51d3b5d03c2f14d9e49de8fd6bfd32341dc'
+  /Bootstrap.Admin/wwwroot/lib/bootstrap-sweetalert/sweetalert.min.js:
+    newFile: null
+    oldFile: !uuid '53960d6541b7e9916fde9182600ba45a3952a7dd'
+  /Bootstrap.Admin/wwwroot/lib/longbow:
+    newFile: !uuid '864465e6e09b52ef31c1e31a150c0c31940ee2c1'
+    oldFile: !uuid 'ccd881fff60b5744d111f2caf39820c376c6e083'
+  /Bootstrap.Admin/wwwroot/lib/longbow/longbow.common.js:
+    newFile: !uuid '31ab9d46dd906e4b615141664bd59973a54b47f4'
+    oldFile: !uuid '4aa1b8f3051b5400d1ecac23ad0000a452ffd2d8'
+  /Bootstrap.Admin/wwwroot/lib/longbow/longbow.dataentity.js:
+    newFile: !uuid '7d7f15476aad9b80e0251ac08c2042259f2aafcf'
+    oldFile: !uuid '44aca8f5476f02a21f5121ea37907b6b1d0cff8f'
+  /Bootstrap.Admin/wwwroot/lib/sweetalert:
+    newFile: !uuid 'f5b477aeba02c67cde605429abe3ae4a4527e792'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/lib/sweetalert/sweetalert2.css:
+    newFile: !uuid '7b0392fc38f33e13aaf2e21cbf49b65f595cf999'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/lib/sweetalert/sweetalert2.js:
+    newFile: !uuid 'f2b031fe3040801ade05d60c7cc3ccaae64ad847'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/lib/sweetalert/sweetalert2.min.css:
+    newFile: !uuid '2efe5028e32d3d975e2716e95a8f7e93c4f9092b'
+    oldFile: null
+  /Bootstrap.Admin/wwwroot/lib/sweetalert/sweetalert2.min.js:
+    newFile: !uuid 'd0112efa60c091dcf662d83e518d9baaa4f98d16'
+    oldFile: null
+gitCommitId: !uuid '8e7978fe77d029e74389d9ae8666e8d2772b39cc'
+renames: {
+  }
+revisionId: 1582
