@@ -3,30 +3,18 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid '46ba0a5e9cbf50eea07fe315b5903dbbade961b6'
-    oldFile: !uuid '7b00db6ff28d8aa6b74a4d5661ed0afebf55c07e'
+    newFile: !uuid '3863f0fc83c6f9eb1e634c9dae4cc1d3aa8e9292'
+    oldFile: !uuid '46ba0a5e9cbf50eea07fe315b5903dbbade961b6'
   /Bootstrap.Admin/wwwroot:
-    newFile: !uuid '31baf2fd397722e019d775cfe31c0229594ee845'
-    oldFile: !uuid '4699adfdd99994bf37c3aa3dc091338d1f60ddc8'
-  /Bootstrap.Admin/wwwroot/js:
-    newFile: !uuid 'e847740f2fcb7ec025511c486bfcfe7551c1cb07'
-    oldFile: !uuid '9434b6952027927ecc378a5c4d7dc98d6fc2c1a5'
-  /Bootstrap.Admin/wwwroot/js/log.js:
-    newFile: !uuid '35f361679dd43254a8193ee167bdd3617903c512'
-    oldFile: !uuid 'ccf02baf8da21787ed722ba94145065028000d97'
-  /Bootstrap.Admin/wwwroot/lib:
-    newFile: !uuid '0f58cb02e5666331444c5dd3c67d88bc81d77476'
-    oldFile: !uuid 'a4386809760405ca046568ae9d7982a519c5f1e6'
-  /Bootstrap.Admin/wwwroot/lib/longbow:
-    newFile: !uuid 'aac37e1bf759814544043a26c9c13974ca3f13e7'
-    oldFile: !uuid '3f51b0c8b30dd91c67d88f231a505296abd42dc1'
-  /Bootstrap.Admin/wwwroot/lib/longbow/longbow.common.js:
-    newFile: !uuid 'a5e5198a88192f090a4c439e581adf7eb9d8bbff'
-    oldFile: !uuid 'c9073512628e5873c6e3591d7ac7382d0ec651c6'
-  /Bootstrap.Admin/wwwroot/lib/longbow/longbow.dataentity.js:
-    newFile: !uuid 'e8cff29a809251357dcb1c9610237cab031b3322'
-    oldFile: !uuid '7d7f15476aad9b80e0251ac08c2042259f2aafcf'
-gitCommitId: !uuid '90559cb107cb0ee24ec3722a5f0beca268711c63'
+    newFile: !uuid '9c7f2bfb5f84daeaa842471f055a39ec23339606'
+    oldFile: !uuid '31baf2fd397722e019d775cfe31c0229594ee845'
+  /Bootstrap.Admin/wwwroot/css:
+    newFile: !uuid 'd4b661bbf9792b9f3187f61a435b5242eccabace'
+    oldFile: !uuid '2a25b079a42c3348156a3c6dc93e7698ffd98aa3'
+  /Bootstrap.Admin/wwwroot/css/site.css:
+    newFile: !uuid '241af93744bc011567b3783df33fdda14913dd1a'
+    oldFile: !uuid '27033d7377fecae5826d5d381b1517fbfc1f6113'
+gitCommitId: !uuid 'c6a78e3bd72bfcdc9daad894a2234db1f95d555c'
 renames: {
   }
-revisionId: 1587
+revisionId: 1588
