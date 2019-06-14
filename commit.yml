@@ -2,19 +2,34 @@
 branches: {
   }
 fileChange:
+  /Bootstrap.Admin:
+    newFile: !uuid 'a861dbe1b3f6a88804c9b027f256d97fe48e681b'
+    oldFile: !uuid '4e559af24c20dc91fc526954a1a432df90cab0d5'
+  /Bootstrap.Admin/Controllers:
+    newFile: !uuid '6cc5fc47df56a8fdc0bfc9fe06f064d866a87d0e'
+    oldFile: !uuid '976e838bfdbe98d4f43f541533066ea4c43e14dc'
+  /Bootstrap.Admin/Controllers/ToolsController.cs:
+    newFile: null
+    oldFile: !uuid '3e99f65bb437b9e7748099aaa2e27d116c6031d6'
+  /README.md:
+    newFile: !uuid '8b59086a8af4ef35c90410083dcd41d8724208b2'
+    oldFile: !uuid '70483bf5ee639520f21a295fc076e7ee5496341a'
+  /README.zh-CN.md:
+    newFile: !uuid '9dae6c81942fe60c0a194e9bac655b92d0982a9c'
+    oldFile: !uuid '298f1feff6c495e6296dbbc7a3586a1a9c5372b5'
   /UnitTest:
-    newFile: !uuid 'ae601222e863beaf1bd8f7180027dca53bbe16b6'
-    oldFile: !uuid 'fbe5326ac2c1b060440a6a6b39389e390f388651'
+    newFile: !uuid '47ccfdea752871b0771236313493e7b1a9f3e78a'
+    oldFile: !uuid 'ae601222e863beaf1bd8f7180027dca53bbe16b6'
   /UnitTest/Bootstrap.Admin:
-    newFile: !uuid '5e1fff7ce0b9af8d4f597e91f277fc36e84dd0ac'
-    oldFile: !uuid '9d7ad0064df639fea7461dcc25953f267b349e90'
+    newFile: !uuid 'e044b3a834abf90bc3dddd5cd6dadb97e790d282'
+    oldFile: !uuid '5e1fff7ce0b9af8d4f597e91f277fc36e84dd0ac'
   /UnitTest/Bootstrap.Admin/Api:
-    newFile: !uuid 'cada76f922eb9c177b4d1ad2b4bf139891f44a31'
-    oldFile: !uuid 'f44b152de8ffda13a2517039702dc8a1e2218bdd'
-  /UnitTest/Bootstrap.Admin/Api/GiteeTest.cs:
-    newFile: !uuid '3aab9279b5b5fcfcd4bfd428d7f416565384945c'
-    oldFile: !uuid '013721e7760f7f9bfa5125a5ce92aa891f179fc6'
-gitCommitId: !uuid '9c99b76ce0202e53b5e79b7716ce1366e2aca0de'
+    newFile: !uuid 'f3b1c173b4a11496f73e0d5d5fbb71505b3012be'
+    oldFile: !uuid 'cada76f922eb9c177b4d1ad2b4bf139891f44a31'
+  /UnitTest/Bootstrap.Admin/Api/ToolsTest.cs:
+    newFile: null
+    oldFile: !uuid 'b033c863384205172f107f251fefb53df9c28e45'
+gitCommitId: !uuid 'bb7010e0a1fef955f2c682cb7df936ae70714366'
 renames: {
   }
-revisionId: 1590
+revisionId: 1591
