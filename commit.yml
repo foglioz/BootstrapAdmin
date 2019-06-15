@@ -2,19 +2,13 @@
 branches: {
   }
 fileChange:
-  /Bootstrap.Admin:
-    newFile: !uuid '86084ea996b0082575268bb54077972dea92bb67'
-    oldFile: !uuid 'b6e0d38789653d8cbc53a4996e9035f89063faa9'
-  /Bootstrap.Admin/Controllers:
-    newFile: !uuid '69b1cb8e7acd6823d134f94939d8062e975fe68e'
-    oldFile: !uuid 'a1687fdaee742cc6da35a7fa934dd44dba0d64ad'
-  /Bootstrap.Admin/Controllers/Api:
-    newFile: !uuid '3faa23cba2cfc76e9ff8455b6f82b17256476d3b'
-    oldFile: !uuid '3c12fa31e87fea2ae983a74539cdc331ea1bb15e'
-  /Bootstrap.Admin/Controllers/Api/GiteeController.cs:
-    newFile: !uuid '2c7c50b81cb607f66abbbbbd6a80b659695d736d'
-    oldFile: !uuid 'f4a58511c314b3b476dc7dc8c9ef61a0ab51c8bd'
-gitCommitId: !uuid '2cf6c14266b168c7936d94ed4b5c42430fead1cf'
+  /appveyor.test.ps1:
+    newFile: !uuid '16ae39c508effe6ca457d5bb1eaae23461e263b2'
+    oldFile: !uuid '2718fdb95c240667c8fa89778353ab0a8fded8a3'
+  /appveyor.yml:
+    newFile: !uuid '0782823e4a8de6d3aec1f0c3fdc8841b1cfc4e28'
+    oldFile: !uuid '18cb00bc1258e83c9e99dc50805386ab355ec86f'
+gitCommitId: !uuid '3e3f555213c089d6cbdbb09125de0adf7ae02faf'
 renames: {
   }
-revisionId: 1594
+revisionId: 1595
