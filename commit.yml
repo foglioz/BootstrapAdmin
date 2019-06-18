@@ -2,13 +2,43 @@
 branches: {
   }
 fileChange:
-  /README.md:
-    newFile: !uuid 'a9fcc5e4c0cbbbb849ab1df8e33625340d217355'
-    oldFile: !uuid 'bf751cf235645e2d5a53cf17133ff564931de05e'
-  /README.zh-CN.md:
-    newFile: !uuid '531226157f4b4ded637b62f906a6223de005cc19'
-    oldFile: !uuid '95e0586c4e89757e66fc75ecb23d4c95ea6c5220'
-gitCommitId: !uuid '2271df39109f2e30a0415de5fe542873a16512af'
+  /Bootstrap.Admin:
+    newFile: !uuid 'd147f0ff7262437c3cd6124877b9dd9db3d9773b'
+    oldFile: !uuid 'b8883c9606efd2761553c8a7e17b1b8454e25ef6'
+  /Bootstrap.Admin/Bootstrap.Admin.csproj:
+    newFile: !uuid '97e801aecee1b0f3bf7761d6877aabff265ef08d'
+    oldFile: !uuid 'a64ed39a1366138dc129538fed53b20b03e87092'
+  /Bootstrap.Admin/Startup.cs:
+    newFile: !uuid '7f8c5a888f25702d3fc15e9dee95961df58fb6f2'
+    oldFile: !uuid 'cd6585e17282bd29cb8d99e25feb4b9dad4becec'
+  /Bootstrap.Client:
+    newFile: !uuid '6c61100fb2fd66a8b8311bc7a3eb29bbb07d4054'
+    oldFile: !uuid 'bf42f1d2b2b75bdbad7e973aa55b3dfadae3c16e'
+  /Bootstrap.Client.DataAccess:
+    newFile: !uuid '496f354ebb142efc0efc5eef84a1f708f7ca3d87'
+    oldFile: !uuid 'c448130a960b0a7ac2e9d289b48e87afb60c7f06'
+  /Bootstrap.Client.DataAccess/Bootstrap.Client.DataAccess.csproj:
+    newFile: !uuid 'c6bb0b04fc5673b4811b32fa882e96f05af640cb'
+    oldFile: !uuid 'ef59ba48a2453f74633f171244f924bf8ae269cc'
+  /Bootstrap.Client/Bootstrap.Client.csproj:
+    newFile: !uuid '9b287facd6ae1233091a4481c892db77c374cd80'
+    oldFile: !uuid '3f48285de891da719a9dc1f7d6cf182b631ecae9'
+  /Bootstrap.Client/Startup.cs:
+    newFile: !uuid '4caee1aba0a38b72f42e3eb650ae531505761aed'
+    oldFile: !uuid 'b574587a9910e36b42c5d125f4e60ab033eed1c8'
+  /Bootstrap.DataAccess:
+    newFile: !uuid '6e24c65e2d169185c0a9793432cdacf9191e00f4'
+    oldFile: !uuid '7298778b17311e8235fba2819d710140511856e8'
+  /Bootstrap.DataAccess/Bootstrap.DataAccess.csproj:
+    newFile: !uuid '1ac02aa2babaa3ee4b988f068d94065f83b5433f'
+    oldFile: !uuid '8f09a72b99757a9c12d143b592424e3ad57e4dfe'
+  /UnitTest:
+    newFile: !uuid '92e7e6603f6fa6d1f8882bfc1984c62cf5d1f33d'
+    oldFile: !uuid '47ccfdea752871b0771236313493e7b1a9f3e78a'
+  /UnitTest/UnitTest.csproj:
+    newFile: !uuid '71124281164117742372df412ff2d5a40165671c'
+    oldFile: !uuid '814f3755470b5717aca572b7e9eda8f5079a93bc'
+gitCommitId: !uuid 'a0f6bd9d60a6e601b87f726406394ea40b18791e'
 renames: {
   }
-revisionId: 1599
+revisionId: 1600
