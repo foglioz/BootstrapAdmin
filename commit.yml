@@ -2,16 +2,10 @@
 branches: {
   }
 fileChange:
-  /Bootstrap.DataAccess:
-    newFile: !uuid '730a63c541f358903003830fdfb09c4a9634d176'
-    oldFile: !uuid '6e24c65e2d169185c0a9793432cdacf9191e00f4'
-  /Bootstrap.DataAccess/Helper:
-    newFile: !uuid '9b8194fb2707e37a2865b3ae8f94790e9d38cc8e'
-    oldFile: !uuid '20b7b3b197cba4cccb65b2c91c6feb7edfe3b332'
-  /Bootstrap.DataAccess/Helper/MenuHelper.cs:
-    newFile: !uuid '0bcd0ce1817604b560c7d99390672638d2708d0b'
-    oldFile: !uuid '58af46406755c26907f54f50eab9de0e0a6ce5d1'
-gitCommitId: !uuid 'bdf79eb61a578e2c419069af1dd2f4cd4f8b2719'
+  /appveyor.yml:
+    newFile: !uuid '586ae026a39731c0373a227a79d358a97cd80095'
+    oldFile: !uuid '0782823e4a8de6d3aec1f0c3fdc8841b1cfc4e28'
+gitCommitId: !uuid 'e5c072f8917cbe46f1e9278a3083dec8ee8a287d'
 renames: {
   }
-revisionId: 1604
+revisionId: 1605
