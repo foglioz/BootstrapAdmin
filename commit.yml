@@ -2,16 +2,13 @@
 branches: {
   }
 fileChange:
-  /Bootstrap.Admin:
-    newFile: !uuid 'cef22922b3ab6fde80f65c85d5646a942d90cb9c'
-    oldFile: !uuid '259eaf2e67f7853dfdeb20213cf87af9252abca9'
-  /Bootstrap.Admin/Startup.cs:
-    newFile: !uuid 'ff9b94b87088d0334deb60c5594613c1a864fc65'
-    oldFile: !uuid '55cfb62c99390f56170062054e52f2eaaabee145'
-  /Bootstrap.Admin/SwaggerExtensions.cs:
-    newFile: !uuid 'bd770dd0892106c0509ae7a78fad576da323af67'
-    oldFile: null
-gitCommitId: !uuid 'ff47dac2bf4d0348ca3ef8c7cc3c8fb3790cb7d5'
+  /.editorconfig:
+    newFile: !uuid '6cfb4760cbece2e2f92c6aa16234a4a6444c64ab'
+    oldFile: !uuid '982d1d6e01dbbb2da82f0d02016503bef101d419'
+  /.gitattributes:
+    newFile: !uuid 'a1e1e97ac24113e32a44dd18b0b606c7e3be7d1e'
+    oldFile: !uuid '316eaeef518eaec7e9e81bd74265c888a498184a'
+gitCommitId: !uuid '63934899b718db8ea0992930befca689f7820113'
 renames: {
   }
-revisionId: 1607
+revisionId: 1608
