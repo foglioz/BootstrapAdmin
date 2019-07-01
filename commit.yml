@@ -2,31 +2,25 @@
 branches: {
   }
 fileChange:
-  /Bootstrap.Admin:
-    newFile: !uuid '4c84d1a785d83c20eef55d8d87f868f53d8c6362'
-    oldFile: !uuid 'd54057cdcebb6af129d86aed4022194a0ea44570'
-  /Bootstrap.Admin/Startup.cs:
-    newFile: !uuid '77a184097eba67ef5855c622e3313215f7300a36'
-    oldFile: !uuid '18957079f811faacdd03c6420bb67d007af94931'
   /Bootstrap.DataAccess:
-    newFile: !uuid 'd7cd195cb24db21224f725debc0fea4b700fed0d'
-    oldFile: !uuid 'ce36152a05b2aeb3abacb882d17ac3ed2168faf4'
+    newFile: !uuid 'fac04f5bcef5372b9a12f2934f1eba92f6f7ca2f'
+    oldFile: !uuid 'd7cd195cb24db21224f725debc0fea4b700fed0d'
   /Bootstrap.DataAccess/Helper:
-    newFile: !uuid 'f078c07fde9df43b0a3a4f6651e8926d2dfbcf16'
-    oldFile: !uuid '2f75202b5c2360d423df9edea26d22edf137f4f9'
+    newFile: !uuid '8e17789add3511b7a8229e4b40fe1c99b7e81b96'
+    oldFile: !uuid 'f078c07fde9df43b0a3a4f6651e8926d2dfbcf16'
+  /Bootstrap.DataAccess/Helper/DictHelper.cs:
+    newFile: !uuid 'e78f48effb53ab541c51b821896a5c8ed2c1c1c4'
+    oldFile: !uuid '04e3435466436c089728cdbd7273a4b1fa7547eb'
+  /Bootstrap.DataAccess/Helper/GroupHelper.cs:
+    newFile: !uuid '1a0e88bc4ba0e5cf9d05eee202639f8fb80c59e9'
+    oldFile: !uuid '525a70cdcae232c7b47b4f242c5b9fdf2dd92498'
   /Bootstrap.DataAccess/Helper/MenuHelper.cs:
-    newFile: !uuid '833224ff02a790425f468fdcb0dcff3da1959938'
-    oldFile: !uuid '0bcd0ce1817604b560c7d99390672638d2708d0b'
-  /UnitTest:
-    newFile: !uuid 'eace7e6afc8fe40a31924fd0d0b8afcee0e80809'
-    oldFile: !uuid '76e5504b8aa26857e1a2032b28d9c9ce3986206e'
-  /UnitTest/Bootstrap.DataAccess:
-    newFile: !uuid '0b17c7e006b644ef4309513152433e70efb2dcaa'
-    oldFile: !uuid '25fa23721d298b10288813efc31189f8fbf527d3'
-  /UnitTest/Bootstrap.DataAccess/AuthButtonTest.cs:
-    newFile: null
-    oldFile: !uuid '3a78ef00f85b35fdd036fa40d3285d141b7c94bd'
-gitCommitId: !uuid 'ce897986a788e4616e5a4a35422a7b6a66217d52'
+    newFile: !uuid '22ceba03fe89c9ad9db70ce087d268050f8ebc75'
+    oldFile: !uuid '833224ff02a790425f468fdcb0dcff3da1959938'
+  /Bootstrap.DataAccess/Helper/UserHelper.cs:
+    newFile: !uuid '1a67bc50a546a6fd615d2cf979b345dfdaf84fd6'
+    oldFile: !uuid '837624830cd3355cfece0027c7fdcf62d321f19c'
+gitCommitId: !uuid 'b54a1fcc82a64d77a75c69165a3bf284a4f5b4a3'
 renames: {
   }
-revisionId: 1620
+revisionId: 1621
