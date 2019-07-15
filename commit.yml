@@ -3,66 +3,21 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid 'a76fa08af76c1e9851f49fe9e2fa87e0688e035f'
-    oldFile: !uuid '23f880420c0128e6e7e08a0ecab9c49ae110e51c'
-  /Bootstrap.Admin/Bootstrap.Admin.csproj:
-    newFile: !uuid 'c299df0bd2d2293df22660d72b614c70bf3babb5'
-    oldFile: !uuid '79ff93df8d15a9b01db7d5932cef8678bfe7d70d'
-  /Bootstrap.Client:
-    newFile: !uuid '9f19150d510c6a95a1cec3cbefd3bd9735bf5056'
-    oldFile: !uuid '8df3945757d64de6979720e9bdbbd30674e838b9'
-  /Bootstrap.Client/Bootstrap.Client.csproj:
-    newFile: !uuid '1c56f196641cbded7edadd98c115e01633903dc8'
-    oldFile: !uuid 'cf759e924fd18e6e47f618b03243e1e5ba7559a8'
-  /Bootstrap.DataAccess:
-    newFile: !uuid '0724ffcf3ca5fdae6ee51a6da627529be7c178d5'
-    oldFile: !uuid '0be0b3de816aeccaefccb2212e1a879874adcc6f'
-  /Bootstrap.DataAccess/Bootstrap.DataAccess.csproj:
-    newFile: !uuid 'd682885f20b58033f18721be8ea62fe10ff193c1'
-    oldFile: !uuid '5a31b733fbe13d4bc618f22e87267335682efa57'
-  /Bootstrap.DataAccess/DbManager.cs:
-    newFile: !uuid '1e9fb503e1422f5f8484a6b510b60e75589003cc'
-    oldFile: !uuid 'af473a1863c708c7fc09fa664159e4064d0d32b8'
-  /Bootstrap.DataAccess/Helper:
-    newFile: !uuid '5ad3e1b30908a389f84d9d170fbba7ca1f2fd65f'
-    oldFile: !uuid '8e17789add3511b7a8229e4b40fe1c99b7e81b96'
-  /Bootstrap.DataAccess/Helper/DictHelper.cs:
-    newFile: !uuid '30e82fc066a08168e389736ad1e203821cd97023'
-    oldFile: !uuid 'e78f48effb53ab541c51b821896a5c8ed2c1c1c4'
-  /Bootstrap.DataAccess/Helper/GroupHelper.cs:
-    newFile: !uuid '807233b455f7213b99bfacfe64d21cb28d568f1d'
-    oldFile: !uuid '1a0e88bc4ba0e5cf9d05eee202639f8fb80c59e9'
-  /Bootstrap.DataAccess/Helper/LogHelper.cs:
-    newFile: !uuid '1bef59195e69a1b524438ac5c5afd39e2393d0e4'
-    oldFile: !uuid '394e16c7a39e09b9d5661b56fa790bb4ed9e081b'
-  /Bootstrap.DataAccess/Helper/LoginHelper.cs:
-    newFile: !uuid 'bbd19c9d3a6df8f72f7447a55d97f41005ba0bac'
-    oldFile: !uuid '430eafbb111701d5a79fe29954305a0e9dd76087'
-  /Bootstrap.DataAccess/Helper/MenuHelper.cs:
-    newFile: !uuid 'aca1d932389e4750355caa7b71375ba5941f54ca'
-    oldFile: !uuid '22ceba03fe89c9ad9db70ce087d268050f8ebc75'
-  /Bootstrap.DataAccess/Helper/MessageHelper.cs:
-    newFile: !uuid '12150daf3258b9f1d60db464ae6cc225d693ac96'
-    oldFile: !uuid '2e1a8a6e2dfca0a2734776d452cbbd1f3d6977f3'
-  /Bootstrap.DataAccess/Helper/ResetUserHelper.cs:
-    newFile: !uuid '6b1e7d5a776f9e532063499b2fac79027f7ce5ed'
-    oldFile: !uuid 'ca61c295b8db3190c51642a604c3118986bbd34a'
-  /Bootstrap.DataAccess/Helper/RoleHelper.cs:
-    newFile: !uuid 'c18ba877fd0d497713c0af1e5717ce23b5613fca'
-    oldFile: !uuid '49420ac7b69411f1f7f0cdf5846b5d65b9c5a3be'
-  /Bootstrap.DataAccess/Helper/TaskHelper.cs:
-    newFile: !uuid 'c3ab69ba2c9de4a510a63a8ba1057cd3193e9b16'
-    oldFile: !uuid 'b1f64d8d087eb52295ede764ca75f6b1ef5447a6'
-  /Bootstrap.DataAccess/Helper/TraceHelper.cs:
-    newFile: !uuid 'f90efc847e8e6ec22f88ac8460a5a583e9b595e0'
-    oldFile: !uuid 'e7c5ef558417dd3500b5e24c73fca6bb5f48a80c'
-  /UnitTest:
-    newFile: !uuid '1b1b7a2bd79bdf5a0cc464dc295a5f39eb621cfb'
-    oldFile: !uuid 'b062f45268244689ff2380dd807362719273f7b9'
-  /UnitTest/UnitTest.csproj:
-    newFile: !uuid '20fc4040817fe2e6d7b13d4aea72555fba569420'
-    oldFile: !uuid '71124281164117742372df412ff2d5a40165671c'
-gitCommitId: !uuid '4b199b572431d7edede707051efa532935ad5cfc'
+    newFile: !uuid 'bbf2969f7388bd58273fe12c56a662159c559fb0'
+    oldFile: !uuid 'a76fa08af76c1e9851f49fe9e2fa87e0688e035f'
+  /Bootstrap.Admin/wwwroot:
+    newFile: !uuid '01dd44d972a072b6a1de52fee92101643af58e61'
+    oldFile: !uuid 'c7a132a9ce10e5d808e7f40a89a32db7cba51d62'
+  /Bootstrap.Admin/wwwroot/lib:
+    newFile: !uuid '0cee3e03b7d0898ece964efb47d94fb3b34468e9'
+    oldFile: !uuid '48ed01549692e8c25dbd956c2bd189d8a0a80e8b'
+  /Bootstrap.Admin/wwwroot/lib/longbow-select:
+    newFile: !uuid 'b281e1985f62f346f0ced205d1306d3e364c96ef'
+    oldFile: !uuid '4597c011c47eb0e3b3d4d97791977fdeb12633c8'
+  /Bootstrap.Admin/wwwroot/lib/longbow-select/longbow-select.js:
+    newFile: !uuid '88114688ea5984e929bdb21dd52bf6fd5f8d0a71'
+    oldFile: !uuid '313b19a81f11b5baa2ab92f07cb45c21bad487b6'
+gitCommitId: !uuid '5a1d6f2be49a59ff301ce8440277105fd03ad4c5'
 renames: {
   }
-revisionId: 1630
+revisionId: 1631
