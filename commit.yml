@@ -3,24 +3,24 @@ branches: {
   }
 fileChange:
   /Bootstrap.Client:
-    newFile: !uuid '071c6dd9be15eecafe28cf1d1981c948ba2d0c32'
-    oldFile: !uuid '9f19150d510c6a95a1cec3cbefd3bd9735bf5056'
+    newFile: !uuid '23890babe9b3703bb5e8476525737757ffff2f6b'
+    oldFile: !uuid '071c6dd9be15eecafe28cf1d1981c948ba2d0c32'
   /Bootstrap.Client/wwwroot:
-    newFile: !uuid '60fb952c5b29a9833c84e65127bfd75e793f77d2'
-    oldFile: !uuid 'beec80e14e7cf69a17abfb94c22962f303865596'
+    newFile: !uuid 'd3cf64007a1d45cac0d954f7a844097d3105066b'
+    oldFile: !uuid '60fb952c5b29a9833c84e65127bfd75e793f77d2'
   /Bootstrap.Client/wwwroot/css:
-    newFile: !uuid 'f3169ac3c4e308941b9d7ff046989dba312e459a'
-    oldFile: !uuid 'dad5463b3ac4191aae95225084254a6aaea9bda4'
-  /Bootstrap.Client/wwwroot/css/site.css:
-    newFile: !uuid '54a05743158b8ddb6b6cf5299fc1c69163c77f7b'
-    oldFile: !uuid 'aa59d12365dc9a12354044fe3a1a3ac3afff03e3'
-  /Bootstrap.Client/wwwroot/js:
-    newFile: !uuid '2c8e3646a74768bcd94c02a82005d6b3e7e9cd33'
-    oldFile: !uuid 'e0ebda4da003b164ac06086b26b63ba88fb2ba5e'
-  /Bootstrap.Client/wwwroot/js/common-scripts.js:
-    newFile: !uuid 'fc519ce51da70b10c3aab5245432cff45dbc5249'
-    oldFile: !uuid '6636a109f06b91e36120c8d1aa8a84096b61af05'
-gitCommitId: !uuid '0f95ca819a0c4b7ed79248e3c28efdd97ed7f5a5'
+    newFile: !uuid 'a1f87a8466911d351e71b4a1282409d28d58418a'
+    oldFile: !uuid 'f3169ac3c4e308941b9d7ff046989dba312e459a'
+  /Bootstrap.Client/wwwroot/css/blue.css:
+    newFile: !uuid 'fd046e9403dc8b5172bb4c19209a0950151660a6'
+    oldFile: !uuid 'fc7c3a63f98ffc03039de1d754de128abf1f2616'
+  /Bootstrap.Client/wwwroot/css/theme-responsive.css:
+    newFile: !uuid '42c718d3e9fb0339ae8ee2c7335422d312891d26'
+    oldFile: !uuid 'f13aab7d3e9932df7f20fde113dc9867a4846003'
+  /Bootstrap.Client/wwwroot/css/theme.css:
+    newFile: !uuid 'e5992c3423930e9c42a35abc83c154e590b4f12a'
+    oldFile: !uuid '952f2acf6f50a4876f90a4e605d177040f5c7383'
+gitCommitId: !uuid '6f2797dc80a40ecb37c5d9bd7459126c5562f864'
 renames: {
   }
-revisionId: 1652
+revisionId: 1653
