@@ -1,7 +1,10 @@
 ﻿@model ModelBase
-<footer class="position-fixed">
-    <div><span id="websiteFooter">@Model.Footer</span><span asp-condition="@Model.IsDemo">（演示系统）</span></div>
-    <a id="gotoTop" href="#" class="go-top" title="返回顶部" data-toggle="tooltip" data-placement="left">
-        <i class="fa fa-angle-up"></i>
-    </a>
+  <!-- Main Footer -->
+<footer class="main-footer">
+    <!-- To the right -->
+    <div class="float-right d-none d-sm-inline">
+        V 2.1 Beta
+    </div>
+    <!-- Default to the left -->
+    <strong>@Model.Footer</strong><span asp-condition="@Model.IsDemo">（演示系统）</span> All rights reserved.
 </footer>

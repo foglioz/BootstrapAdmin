@@ -23,30 +23,6 @@
     }
 }
 
-@media (min-width: 768px) {
-    .main-content {
-        position: fixed;
-        overflow: auto;
-        -ms-overflow-style: auto;
-    }
-
-    .header, .footer {
-        position: fixed;
-    }
-}
-
-@media (min-width: 769px) {
-    .sidebar-open .main-content {
-        margin-left: 0;
-        display: block;
-    }
-
-    .main-content {
-        margin-left: 210px;
-        transition: none;
-    }
-}
-
 @media (min-width: 1077px) {
     .bootstrap-table .bs-bars .toolbar .btn i + span {
         display: inline;

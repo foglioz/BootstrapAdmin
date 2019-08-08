@@ -1,31 +1,10 @@
-﻿@media print {
-    a:link {
-        text-decoration: none !important;
-    }
-
-    a[href]:after {
-        content: none !important;
-    }
-}
-
 @media (min-width: 375px) {
-    .toolbar .dropdown-menu a {
-        padding: 0 14px;
-    }
-
-        .toolbar .dropdown-menu a:first-child {
-            border-left: none;
-        }
-
     .form-check-input + span, .form-check-input + label {
         max-width: 146px;
     }
 }
 
 @media (min-width: 568px) {
-    .sidebar-toggle-box span {
-        display: inline;
-    }
 
     .bootstrap-table .bs-bars .gear {
         display: none;
@@ -50,9 +29,9 @@
         width: 194px;
     }
 
-        .form-inline .input-group input.form-control {
-            width: 1%;
-        }
+    .form-inline .input-group input.form-control {
+        width: 1%;
+    }
 
     .modal-lg {
         max-width: calc(90%);
@@ -64,43 +43,8 @@
 }
 
 @media (min-width: 667px) {
-    .header .nav {
-        display: flex;
-        flex: 1 1 auto;
-    }
-
-    .sidebar-toggle-box {
-        flex: 0 1 auto;
-    }
 }
 
-@media (min-width: 768px) {
-    html {
-        -ms-overflow-style: none;
-    }
-
-    .sidebar-open aside {
-        transform: translate(0);
-    }
-}
-
-@media (min-width: 769px) {
-    .sidebar-open aside {
-        transform: translate(-100%);
-    }
-
-    .sidebar-open footer {
-        display: flex;
-    }
-
-    aside {
-        transition: none;
-        transform: translate(0);
-        width: 210px;
-        overflow: hidden;
-        bottom: 40px;
-    }
-}
 
 @media (min-width: 940px) {
     .form-check-input + span, .form-check-input + label {
