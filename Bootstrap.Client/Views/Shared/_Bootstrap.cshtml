@@ -1,0 +1,45 @@
+﻿@model HeaderBarModel
+@{
+    Layout = "_Layout";
+}
+@section css {
+    <environment include="Development">
+        <!-- Font Awesome Icons -->
+        <link rel="stylesheet" href="~/lib/font-awesome/css/font-awesome.css">
+        <!-- Theme style -->
+        <link rel="stylesheet" href="~/AdminLTE/dist/css/adminlte.css">
+    </environment>
+    <environment exclude="Development">
+        <!-- Font Awesome Icons -->
+        <link rel="stylesheet" href="~/lib/font-awesome/css/font-awesome.min.css">
+        <!-- Theme style -->
+        <link rel="stylesheet" href="~/AdminLTE/dist/css/adminlte.min.css">
+    </environment>
+    @RenderSection("css", false)
+    <link href="~/css/theme.css" rel="stylesheet" asp-append-version="true" />
+        <link href="~/css/theme-responsive.css" rel="stylesheet" asp-append-version="true" />
+        <link href="~/css/site.css" rel="stylesheet" asp-append-version="true" />
+        <link href="~/css/site-responsive.css" rel="stylesheet" asp-append-version="true" />
+}
+@section javascript {
+    <environment include="Development">
+        <!-- Bootstrap 4 -->
+        <script src="~/AdminLTE/plugins/bootstrap/js/bootstrap.bundle.js"></script>
+        <!-- AdminLTE App -->
+        <script src="~/AdminLTE/dist/js/adminlte.js"></script>
+    </environment>
+    <environment exclude="Development">
+        <!-- Bootstrap 4 -->
+        <script src="~/AdminLTE/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+        <!-- AdminLTE App -->
+        <script src="~/AdminLTE/dist/js/adminlte.min.js"></script>
+    </environment>
+    <script src="~/lib/longbow/longbow.common.js" asp-append-version="true"></script>
+    @RenderSection("javascript", false)
+}
+    <div class="wrapper">
+        @await Html.PartialAsync("Header")
+        @RenderBody()
+        @await Html.PartialAsync("Footer")
+        @RenderSection("modal", false)
+    </div>

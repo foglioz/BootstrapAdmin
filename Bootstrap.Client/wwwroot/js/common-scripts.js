@@ -1,26 +1,22 @@
 ﻿$(function () {
     var $sideMenu = $(".sidebar");
-    $sideMenu.dcAccordion({
-        autoExpand: true,
-        saveState: false
-    });
+    // breadcrumb
     var $breadNav = $('#breadNav');
-    var arch = $sideMenu.find('a.active').last();
-    $breadNav.removeClass('d-none').text(arch.text() || $('title').text());
-
-    $('.sidebar-toggle-box').on('click', function (e) {
-        if ($(window).width() >= 768) {
-            e.preventDefault();
-            return false;
+    var $breadHeader = $('#breadHeader');
+    var $arch = $sideMenu.find('a.active').last();
+    var $ctitle = '';
+    $breadHeader.html($arch.text() || $('title').text());
+    $ctitle = $arch.text().trim();
+    if ($ctitle) {
+        $breadNav.prepend('<li class="breadcrumb-item active">' + $ctitle + '</li>');
+    }
+    while ($arch.length > 0) {
+        var $li = $arch.parent('li').addClass('menu-open');
+        $arch = $li.parent().prev().addClass('active');
+        $ctitle = $arch.text().trim();
+        if ($ctitle) {
+            $breadNav.prepend('<li class="breadcrumb-item">' + $ctitle + '</li>');
         }
-        $('body').toggleClass('sidebar-open');
-    });
-
-    $('.cloud, .bird').css({
-        "transition": "all linear 3s"
-    });
-
-    $('.cloud').on('mouseenter mouseleave', function () {
-        $(this).toggleClass('move');
-    });
+    }
+    $breadNav.prepend('<li class="breadcrumb-item"><i class="fa fa-home"></i> 首页</li>');
 });
