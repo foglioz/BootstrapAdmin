@@ -2,16 +2,19 @@
 branches: {
   }
 fileChange:
-  /Bootstrap.Client:
-    newFile: !uuid 'bb0212fdf8b557d23e57dc2bce345ede3e83f0ac'
-    oldFile: !uuid '70666df7651f0e2765af6522ff86132e05c0a6b1'
-  /Bootstrap.Client/Controllers:
-    newFile: !uuid 'c3735703f572bb16c68aa0fae9aa854bee354e7b'
-    oldFile: !uuid '6e645fc9d6bedfa85735421a526329aab0386c12'
-  /Bootstrap.Client/Controllers/AdminController.cs:
-    newFile: !uuid '55561cd03dea719af1bb9c1aa948fba12a7cff0a'
-    oldFile: null
-gitCommitId: !uuid 'e4aad63bd8104b30179dc3cb577f6408686d46a6'
+  /Bootstrap.Admin:
+    newFile: !uuid 'a488364c0efbafa6e457bffcce213a701d9f6d4e'
+    oldFile: !uuid '49ddc932f829959ae3580e287dd7dcb17ad55b77'
+  /Bootstrap.Admin/wwwroot:
+    newFile: !uuid '98f6b4248641388ee04818cffd2141bf76631526'
+    oldFile: !uuid 'eb266352145794948da272a5c113cdf1f7441416'
+  /Bootstrap.Admin/wwwroot/js:
+    newFile: !uuid '972492a259de6289c0529064b5d8bc78d61f748b'
+    oldFile: !uuid '0998d460ef19cd90bbf5885e8363010850c96075'
+  /Bootstrap.Admin/wwwroot/js/tasks.js:
+    newFile: !uuid 'a6954bf2a612b1f49d159a47de0df4c20f6594be'
+    oldFile: !uuid '04326008ad38d63c612e697490904f73a68521ea'
+gitCommitId: !uuid '1cafb39f1106fc420170551a285756074565175b'
 renames: {
   }
-revisionId: 1685
+revisionId: 1686
