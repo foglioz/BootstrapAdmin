@@ -3,30 +3,18 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid '20e29ce4418687100b0abce98e45f2fccced2c75'
-    oldFile: !uuid 'c0f4729f8fa76ceec09b7a61a3b6684c6041d08f'
-  /Bootstrap.Admin/Views:
-    newFile: !uuid '3f48a6d4551e89bb337c16e861ea9ed5229c0557'
-    oldFile: !uuid '82c5101765286d631fba8d3b92d94595b00f1c14'
-  /Bootstrap.Admin/Views/Shared:
-    newFile: !uuid 'cc39b7670a0a836b7d3846de0e725ba8c668adc5'
-    oldFile: !uuid '54acc9c7e6d8727573de5c91fbe8f4ba52a26079'
-  /Bootstrap.Admin/Views/Shared/NavigatorConfig.cshtml:
-    newFile: !uuid 'b7c8d0bbddb3c1ab793cb9b32d6255aa5204c0db'
-    oldFile: !uuid '92a117cb0b46ea3c3fde17549a449b4e56a66500'
+    newFile: !uuid 'efacb1c6f071e30f1fe54e7ed06e70679eb3433c'
+    oldFile: !uuid '20e29ce4418687100b0abce98e45f2fccced2c75'
   /Bootstrap.Admin/wwwroot:
-    newFile: !uuid '3cd7a36cf27b7697b322bd4cca06166f091d9817'
-    oldFile: !uuid '57b342e9b20b42e2bf654448ca06a954bc507f0c'
-  /Bootstrap.Admin/wwwroot/css:
-    newFile: !uuid 'e0d41c084051eb1d6fd31179fc6ca9ab3aa1147e'
-    oldFile: !uuid '90c078b7a14fc6f2b69620f5867ca2bf275fed7d'
-  /Bootstrap.Admin/wwwroot/css/theme-responsive.css:
-    newFile: !uuid '13b66dee293ba7a99b0c591554a373bc00c78a0b'
-    oldFile: !uuid '8c55a24d875fec649a4887f04436dc2c1837a4a5'
-  /Bootstrap.Admin/wwwroot/css/theme.css:
-    newFile: !uuid '989c11b5144bc1d64bb9a423f0e060b8c1637485'
-    oldFile: !uuid '2af5f3dc44c4107f07873c6bac0620062edfd4b7'
-gitCommitId: !uuid '8308e95a20befc73baf7d1db6ad72d0ec641582c'
+    newFile: !uuid '3936befa6c9ca00632b634c961e9a4ab58966dcc'
+    oldFile: !uuid '3cd7a36cf27b7697b322bd4cca06166f091d9817'
+  /Bootstrap.Admin/wwwroot/js:
+    newFile: !uuid '6cf89cfa2e4455d7600a3ff46e5baa8f2a11dba6'
+    oldFile: !uuid '972492a259de6289c0529064b5d8bc78d61f748b'
+  /Bootstrap.Admin/wwwroot/js/roles.js:
+    newFile: !uuid '847a1e07f4fd180c62d9a8a97ece27c9714211dc'
+    oldFile: !uuid '9e1fad25a60dfda74539d52e1fc2e417580eb3b9'
+gitCommitId: !uuid '6b3600b60346e246aa36a1e7b25b007b8b137ef5'
 renames: {
   }
-revisionId: 1689
+revisionId: 1690
