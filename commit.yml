@@ -2,25 +2,13 @@
 branches: {
   }
 fileChange:
-  /Bootstrap.Client:
-    newFile: !uuid 'f095a33207e07681b17f8eab4954ac438567d7fa'
-    oldFile: !uuid 'afccc258b1c4bc77b4bc2e7c33f48a33e37162b6'
-  /Bootstrap.Client/wwwroot:
-    newFile: !uuid '76140a560fcba45830ae5f1891b383099cf0709b'
-    oldFile: !uuid '4f1b46d259fba8431a315251063a2ec2ccd8f7ed'
-  /Bootstrap.Client/wwwroot/lib:
-    newFile: !uuid '788e1ce753629718f2e2e11dba2ad6fc3731182a'
-    oldFile: !uuid '43f4cc06e38dc935794cd4f66a22e67ce0caa1aa'
-  /Bootstrap.Client/wwwroot/lib/longbow-select:
-    newFile: !uuid '79a8fb45b756692140f63eaf6050540bb60123c4'
-    oldFile: !uuid '62370924448dba554e4bd9dd8179c3975f242276'
-  /Bootstrap.Client/wwwroot/lib/longbow-select/longbow-select.css:
-    newFile: !uuid '21617440db0bcc00303dc80a23959b189b5bbcc9'
-    oldFile: !uuid 'b0cb80cabe23d7a89e66f3aed804a0a75d2f8800'
-  /Bootstrap.Client/wwwroot/lib/longbow-select/longbow-select.js:
-    newFile: !uuid '3ca779188e4119a173fd10ba5ea1a2069cf2fb2f'
-    oldFile: !uuid 'b36828aacd280ce89fd52a1e60a9df4a9ffc0f01'
-gitCommitId: !uuid 'aa1d757d81f8f867e333c10047d810059e357381'
+  /README.md:
+    newFile: !uuid '24bbae56db2e789b2dbf386bbae229df36b3c13f'
+    oldFile: !uuid '74ab2f588bba68900869b491ea3a3130c7d912f4'
+  /README.zh-CN.md:
+    newFile: !uuid '00acf3d796e084a6a81295a8e0cc5abd11d81ede'
+    oldFile: !uuid '3266a5250c5cc21af65af098690539c31c8c0e1c'
+gitCommitId: !uuid '8e3f67e746206280b3bce9ea2f858a4ba3684ae0'
 renames: {
   }
-revisionId: 1697
+revisionId: 1698
