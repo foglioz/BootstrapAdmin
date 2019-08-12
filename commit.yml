@@ -3,30 +3,30 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid '3d3c062621686d11b2b862de310a066a17d4d757'
-    oldFile: !uuid '168165b7df8548c7ec606896cf5ff6d6b7fe9e2a'
+    newFile: !uuid '45cac57ab5e53a4fc0ac73365f3bc35354d41c09'
+    oldFile: !uuid '3d3c062621686d11b2b862de310a066a17d4d757'
   /Bootstrap.Admin/wwwroot:
-    newFile: !uuid 'f1304ad17d184a62240fb4c17893920d7150de7e'
-    oldFile: !uuid '4998197ac77245caad91113a92c497f0d2d0d226'
+    newFile: !uuid 'c3a29bba9a0f076fe9ef687f6e7b92ec6853a3e2'
+    oldFile: !uuid 'f1304ad17d184a62240fb4c17893920d7150de7e'
   /Bootstrap.Admin/wwwroot/css:
-    newFile: !uuid '5b16d5effde61e7cb94f3de5c7249d3c79bacfc3'
-    oldFile: !uuid '863b0aecedc8f01cc1abe60f57cd60f3671e28ce'
+    newFile: !uuid 'c2202518a6392650beb75692c45ae90f8f5f6ee6'
+    oldFile: !uuid '5b16d5effde61e7cb94f3de5c7249d3c79bacfc3'
   /Bootstrap.Admin/wwwroot/css/blue.css:
-    newFile: !uuid 'd7b90e84d8fc074d17975172e2f81cd18b0b2a0f'
-    oldFile: !uuid '882ddb373800c8937153f6b4ba41aa0bf44cc6a2'
+    newFile: !uuid '49a1095e6c18f5691d5c782a26b641ce3a898469'
+    oldFile: !uuid 'd7b90e84d8fc074d17975172e2f81cd18b0b2a0f'
   /Bootstrap.Client:
-    newFile: !uuid '79ff7def1caefbe7714d9c2615fac1ff7eaa54bd'
-    oldFile: !uuid '3add918306aca61bb574f7c3feab7f8dcc215fda'
+    newFile: !uuid '6645e332c27412c4c62d7e7ddf5c27634b1aaecf'
+    oldFile: !uuid '79ff7def1caefbe7714d9c2615fac1ff7eaa54bd'
   /Bootstrap.Client/wwwroot:
-    newFile: !uuid 'b1b1026d438e6b13833c091a00d5e31781ef4e9c'
-    oldFile: !uuid 'f975141c5ee9924fec5e890727705b7fd9491e95'
+    newFile: !uuid '594d79b1673788146375f157d45e464558511fc0'
+    oldFile: !uuid 'b1b1026d438e6b13833c091a00d5e31781ef4e9c'
   /Bootstrap.Client/wwwroot/css:
-    newFile: !uuid '65ea68624d75ac468895a3306f3671d390336b19'
-    oldFile: !uuid 'edf80eaee95b6fd590b487b041386aa7e015f7f8'
+    newFile: !uuid '816d7406656daa1fa94ee0703c97eab3d685a83c'
+    oldFile: !uuid '65ea68624d75ac468895a3306f3671d390336b19'
   /Bootstrap.Client/wwwroot/css/blue.css:
-    newFile: !uuid 'd7b90e84d8fc074d17975172e2f81cd18b0b2a0f'
-    oldFile: !uuid '882ddb373800c8937153f6b4ba41aa0bf44cc6a2'
-gitCommitId: !uuid '460835627f79d93466bb33dd1d2ffb483f9c2048'
+    newFile: !uuid '49a1095e6c18f5691d5c782a26b641ce3a898469'
+    oldFile: !uuid 'd7b90e84d8fc074d17975172e2f81cd18b0b2a0f'
+gitCommitId: !uuid '7afb9f3d0c2fb30d6028ae0e352605ea5ec84288'
 renames: {
   }
-revisionId: 1709
+revisionId: 1710
