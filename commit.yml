@@ -3,30 +3,18 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid 'ee7a3003b4f889d3646e13799c6315b3133a1d37'
-    oldFile: !uuid '8af4213befb723e20bf3dfde69783d3a324e9c38'
+    newFile: !uuid '4c4f480fb16be424e7d424232ecf91f75921e51a'
+    oldFile: !uuid 'ee7a3003b4f889d3646e13799c6315b3133a1d37'
   /Bootstrap.Admin/wwwroot:
-    newFile: !uuid 'b028d3efdb2fdbd11fd81a33c30dd15f0ad7af74'
-    oldFile: !uuid '854518f1ba9652ee3ea32f367af1fb3298aaee71'
-  /Bootstrap.Admin/wwwroot/css:
-    newFile: !uuid 'df90d46a956a6ac3af8c1e8fbed48d6a424f713a'
-    oldFile: !uuid '9c8f25eb6df738114c276f6a47bd3c2dfa75463a'
-  /Bootstrap.Admin/wwwroot/css/theme.css:
-    newFile: !uuid 'acc8d79716458ae9ba92756250070ee61c4ccfa7'
-    oldFile: !uuid '7795add5f5097c91c4dd596a3e65be741b44c800'
-  /Bootstrap.Client:
-    newFile: !uuid '2e58f751b30e8887bac1d71c7539ff83af00faf3'
-    oldFile: !uuid '634b22c4b75cbddbc88c631d23736a327b94426f'
-  /Bootstrap.Client/wwwroot:
-    newFile: !uuid '3d1e82c0cf99355423b27129a7c71d0a8c09e938'
-    oldFile: !uuid '2a72b8e9fa81a8dd5f2a9355ec5d587012c95482'
-  /Bootstrap.Client/wwwroot/css:
-    newFile: !uuid '84bfc3f3406b9b28c9f67b7e901f88a955b0163e'
-    oldFile: !uuid '44ff2bb02447cd167320f0d9e9cfdc9785379a47'
-  /Bootstrap.Client/wwwroot/css/theme.css:
-    newFile: !uuid 'acc8d79716458ae9ba92756250070ee61c4ccfa7'
-    oldFile: !uuid '7795add5f5097c91c4dd596a3e65be741b44c800'
-gitCommitId: !uuid 'c19c324b3c4f5a871230b437b012e889ae1e36ce'
+    newFile: !uuid 'e8a7a78238898c2d2368d373cdbd15c9b8353511'
+    oldFile: !uuid 'b028d3efdb2fdbd11fd81a33c30dd15f0ad7af74'
+  /Bootstrap.Admin/wwwroot/js:
+    newFile: !uuid '2a76f7a648988049397910bbb564c80405c57120'
+    oldFile: !uuid '14f6d9a753c3f189e3e952c81476eff42aa9c08d'
+  /Bootstrap.Admin/wwwroot/js/tasks.js:
+    newFile: !uuid '102aa932275ca4e6f069dda6373fff7559662424'
+    oldFile: !uuid 'a6954bf2a612b1f49d159a47de0df4c20f6594be'
+gitCommitId: !uuid '3e8e25828a8adf2b7bd77464f90b81b4d1d8a933'
 renames: {
   }
-revisionId: 1712
+revisionId: 1713
