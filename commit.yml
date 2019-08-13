@@ -3,21 +3,27 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid 'd9682829c8afd9f71cb8a8b99ca8d498b676ebac'
-    oldFile: !uuid '4c4f480fb16be424e7d424232ecf91f75921e51a'
+    newFile: !uuid 'd57c20583e952c46523faf6b5216090185a6f774'
+    oldFile: !uuid 'd9682829c8afd9f71cb8a8b99ca8d498b676ebac'
+  /Bootstrap.Admin/Views:
+    newFile: !uuid 'a5535bab27dbc736638669ed018b09987d063f71'
+    oldFile: !uuid '92990afca223402e44f86969116fb2031531761a'
+  /Bootstrap.Admin/Views/Admin:
+    newFile: !uuid 'fdce830c2671e4ee40abbe5b03e0677e86cdf142'
+    oldFile: !uuid '5575454a6eba94a74f8cbd407d46d440379eb189'
+  /Bootstrap.Admin/Views/Admin/Analyse.cshtml:
+    newFile: !uuid '706d33b3d31a721dc0eebb7fac8d69778656348f'
+    oldFile: !uuid '99ded02e9f4197ccdc0bae05a467c52b45510013'
   /Bootstrap.Admin/wwwroot:
-    newFile: !uuid '8cc508440c851eaeddf9b1bc7e91e3f6ba8f0c08'
-    oldFile: !uuid 'e8a7a78238898c2d2368d373cdbd15c9b8353511'
-  /Bootstrap.Admin/wwwroot/lib:
-    newFile: !uuid '310d56a513bec85c9f342ba3b38c77e4266545c4'
-    oldFile: !uuid '9fb49d92f1b6d0468ad4043347f120a8fd09a662'
-  /Bootstrap.Admin/wwwroot/lib/longbow-select:
-    newFile: !uuid 'b844bed671f7e0b9110ae7ec14df4156c0987baa'
-    oldFile: !uuid '79a8fb45b756692140f63eaf6050540bb60123c4'
-  /Bootstrap.Admin/wwwroot/lib/longbow-select/longbow-select.css:
-    newFile: !uuid '6ea594a0799dd9f370833eb30e66ee7f2a1c2466'
-    oldFile: !uuid '21617440db0bcc00303dc80a23959b189b5bbcc9'
-gitCommitId: !uuid '2dd284830c93d6c5988bf1f19f612b2d5af08676'
+    newFile: !uuid '35114654c69a00dc889f43d9c2b85410a6e8210d'
+    oldFile: !uuid '8cc508440c851eaeddf9b1bc7e91e3f6ba8f0c08'
+  /Bootstrap.Admin/wwwroot/js:
+    newFile: !uuid '618a279d03486b2758e2f002b6ac17f108165714'
+    oldFile: !uuid '2a76f7a648988049397910bbb564c80405c57120'
+  /Bootstrap.Admin/wwwroot/js/analyse.js:
+    newFile: !uuid 'b78acb87230145d65ce9c2a616b4e8110775dd50'
+    oldFile: !uuid '58f3d899c37af6d15ca387189678ec387bee4289'
+gitCommitId: !uuid '3ef6140cf27cf47748f3438bb5d999369f4518ca'
 renames: {
   }
-revisionId: 1714
+revisionId: 1715
