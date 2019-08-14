@@ -3,18 +3,18 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid 'a99178005397fc5fd40de7980ee19fca99009d99'
-    oldFile: !uuid '8d944feef8e7e5b8c3ac805e2b8db2b97f7381e7'
+    newFile: !uuid 'f66b4354f40b751954a3e0a7d697e287dd29caa1'
+    oldFile: !uuid 'a99178005397fc5fd40de7980ee19fca99009d99'
   /Bootstrap.Admin/Views:
-    newFile: !uuid '7504653cdc494a9bf8c8f734b24aaeeeb37a29e2'
-    oldFile: !uuid '503203ff217293758d0ee03896fa99d730b43655'
+    newFile: !uuid '7992aca0e43c9b5e8861b5f83055b74761f85135'
+    oldFile: !uuid '7504653cdc494a9bf8c8f734b24aaeeeb37a29e2'
   /Bootstrap.Admin/Views/Admin:
-    newFile: !uuid '4ea837abb768eddc7e741c8e118e8fe4eacbfd2d'
-    oldFile: !uuid '62c1f808354962c3cfff01449e0087b2fe4f6da8'
+    newFile: !uuid '8263f3659444f7d5716f306311826914c258d531'
+    oldFile: !uuid '4ea837abb768eddc7e741c8e118e8fe4eacbfd2d'
   /Bootstrap.Admin/Views/Admin/Healths.cshtml:
-    newFile: !uuid '76e4ef6700bcdcfec9bfeb8c8b154490e6917aa9'
-    oldFile: !uuid 'f6f8a9fcb4b144f7c5f6772717f3c5f7e9d1d5d2'
-gitCommitId: !uuid '8cd3580061646707ceecf321de4ceffbe23d65a2'
+    newFile: !uuid '39301783e4f9fe296e9a94941050afb9051fd72b'
+    oldFile: !uuid '76e4ef6700bcdcfec9bfeb8c8b154490e6917aa9'
+gitCommitId: !uuid '301b66bedc8d3c649e197c873a785bf683b9bd06'
 renames: {
   }
-revisionId: 1729
+revisionId: 1730
