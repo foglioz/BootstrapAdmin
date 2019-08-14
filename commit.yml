@@ -3,12 +3,18 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid '563b56e6a33e7efe71a14d211329844577463c9a'
-    oldFile: !uuid 'f3e2c736a21313707da53a0658a3a9f211140faf'
-  /Bootstrap.Admin/BootstrapAdmin.db:
-    newFile: !uuid '346e9027f1b3910d249ba18b2d3bfbcf5a20a2f6'
-    oldFile: !uuid 'e63fdaeade4430dbffd5ec421a89d005cd290e62'
-gitCommitId: !uuid '48dc40ee33eead420b8d01d6b87423d93b8f2336'
+    newFile: !uuid 'c0bfff4ec87d4f871244e3e6b2f6cb5f59f1e40d'
+    oldFile: !uuid '563b56e6a33e7efe71a14d211329844577463c9a'
+  /Bootstrap.Admin/wwwroot:
+    newFile: !uuid 'bf3984e7fcc71542658fc54f7506daea9aba7727'
+    oldFile: !uuid 'e458933edf63ac63371dbb666f101f2e2b796cd9'
+  /Bootstrap.Admin/wwwroot/js:
+    newFile: !uuid '4b04a4372560e90946836defa90d1c1676bcbf46'
+    oldFile: !uuid 'c837b839ebb2f52491f41b1964e29aa52623faee'
+  /Bootstrap.Admin/wwwroot/js/healths.js:
+    newFile: !uuid '08a2c8b995e827ff5a9c6cacf5adc3168a5b8a61'
+    oldFile: !uuid '2b7c88867b9842e95e0f29d28a03b2b3f1407324'
+gitCommitId: !uuid '7f26cf4efef6914628325d4baa57fa5fc417e03d'
 renames: {
   }
-revisionId: 1722
+revisionId: 1723
