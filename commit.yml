@@ -2,39 +2,13 @@
 branches: {
   }
 fileChange:
-  /UnitTest:
-    newFile: !uuid '3996b1ade44caec832a6b754eb7c6df3c4114f3e'
-    oldFile: !uuid 'c0e21dcd319c3fed86d7107f7769183fe5cd03d1'
-  /UnitTest/Bootstrap.Admin:
-    newFile: !uuid '80aae63e83d568c2cef89e8f009070745a11a628'
-    oldFile: !uuid '784b2199cda727942a84786c25e0a4ebaa1df48e'
-  /UnitTest/Bootstrap.Admin/Controllers:
-    newFile: !uuid 'c4ecc4080e83a9c43f581c6bd7b4eed2a1a1958d'
-    oldFile: !uuid '39b30e90950ea37bdb3891c6fafac16cb5abb073'
-  /UnitTest/Bootstrap.Admin/Controllers/AccountTest.cs:
-    newFile: null
-    oldFile: !uuid 'c421ff16ca98fc27feda289abc5dbd23aa0b94a9'
-  /UnitTest/Bootstrap.Admin/Controllers/AdminTest.cs:
-    newFile: null
-    oldFile: !uuid '109dc06eab0e703a08d180c81f9143ce6a69e02d'
-  /UnitTest/Bootstrap.Admin/Controllers/HomeTest.cs:
-    newFile: null
-    oldFile: !uuid '0f1aad5df9eeab0c36b04fc2375a9a8f41c788f2'
-  /UnitTest/Bootstrap.Admin/Controllers/SQLServer:
-    newFile: !uuid 'fed6607f1d02dc2103408f5241fa02f29ed52869'
-    oldFile: null
-  /UnitTest/Bootstrap.Admin/Controllers/SQLServer/AccountTest.cs:
-    newFile: !uuid 'c421ff16ca98fc27feda289abc5dbd23aa0b94a9'
-    oldFile: null
-  /UnitTest/Bootstrap.Admin/Controllers/SQLServer/AdminTest.cs:
-    newFile: !uuid 'a62f152da842494c8823fa7634d815611946c618'
-    oldFile: null
-  /UnitTest/Bootstrap.Admin/Controllers/SQLServer/HomeTest.cs:
-    newFile: !uuid '0f1aad5df9eeab0c36b04fc2375a9a8f41c788f2'
-    oldFile: null
-gitCommitId: !uuid '9b9ab86a4bacee05667773c6eb9942efeca811dc'
-renames:
-  /UnitTest/Bootstrap.Admin/Controllers/SQLServer/AccountTest.cs: /UnitTest/Bootstrap.Admin/Controllers/AccountTest.cs
-  /UnitTest/Bootstrap.Admin/Controllers/SQLServer/AdminTest.cs: /UnitTest/Bootstrap.Admin/Controllers/AdminTest.cs
-  /UnitTest/Bootstrap.Admin/Controllers/SQLServer/HomeTest.cs: /UnitTest/Bootstrap.Admin/Controllers/HomeTest.cs
-revisionId: 1721
+  /Bootstrap.Admin:
+    newFile: !uuid '563b56e6a33e7efe71a14d211329844577463c9a'
+    oldFile: !uuid 'f3e2c736a21313707da53a0658a3a9f211140faf'
+  /Bootstrap.Admin/BootstrapAdmin.db:
+    newFile: !uuid '346e9027f1b3910d249ba18b2d3bfbcf5a20a2f6'
+    oldFile: !uuid 'e63fdaeade4430dbffd5ec421a89d005cd290e62'
+gitCommitId: !uuid '48dc40ee33eead420b8d01d6b87423d93b8f2336'
+renames: {
+  }
+revisionId: 1722
