@@ -3,18 +3,21 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid 'c0bfff4ec87d4f871244e3e6b2f6cb5f59f1e40d'
-    oldFile: !uuid '563b56e6a33e7efe71a14d211329844577463c9a'
+    newFile: !uuid '88a9b89315583cc259ac10677dc16f3d75c668d8'
+    oldFile: !uuid 'c0bfff4ec87d4f871244e3e6b2f6cb5f59f1e40d'
   /Bootstrap.Admin/wwwroot:
-    newFile: !uuid 'bf3984e7fcc71542658fc54f7506daea9aba7727'
-    oldFile: !uuid 'e458933edf63ac63371dbb666f101f2e2b796cd9'
-  /Bootstrap.Admin/wwwroot/js:
-    newFile: !uuid '4b04a4372560e90946836defa90d1c1676bcbf46'
-    oldFile: !uuid 'c837b839ebb2f52491f41b1964e29aa52623faee'
-  /Bootstrap.Admin/wwwroot/js/healths.js:
-    newFile: !uuid '08a2c8b995e827ff5a9c6cacf5adc3168a5b8a61'
-    oldFile: !uuid '2b7c88867b9842e95e0f29d28a03b2b3f1407324'
-gitCommitId: !uuid '7f26cf4efef6914628325d4baa57fa5fc417e03d'
+    newFile: !uuid '816c18471d5a4df220b8771d89f5a00b4cab592a'
+    oldFile: !uuid 'bf3984e7fcc71542658fc54f7506daea9aba7727'
+  /Bootstrap.Admin/wwwroot/lib:
+    newFile: !uuid 'eef4587bf7c867aa82eea4d296db0eeaa2286475'
+    oldFile: !uuid '310d56a513bec85c9f342ba3b38c77e4266545c4'
+  /Bootstrap.Admin/wwwroot/lib/longbow-checkbox:
+    newFile: !uuid 'cfda24ae3217c8b77acdc4aac01d357202f41cc6'
+    oldFile: !uuid '3dde2311fed23e92eaf05850e3295ed1173567c2'
+  /Bootstrap.Admin/wwwroot/lib/longbow-checkbox/longbow-checkbox.css:
+    newFile: !uuid 'a8f5f37779feab4cf3b11aac30c3e2875eba64f8'
+    oldFile: !uuid '1435adaee9371c1937038cf296bcc36671643091'
+gitCommitId: !uuid '8f17092b00cccfb734f2b82ca0c023d491325a91'
 renames: {
   }
-revisionId: 1723
+revisionId: 1724
