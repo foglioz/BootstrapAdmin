@@ -3,21 +3,27 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid '88a9b89315583cc259ac10677dc16f3d75c668d8'
-    oldFile: !uuid 'c0bfff4ec87d4f871244e3e6b2f6cb5f59f1e40d'
+    newFile: !uuid 'ceaf95c9a011b8e5b89d3c0183427aad11cf3253'
+    oldFile: !uuid '88a9b89315583cc259ac10677dc16f3d75c668d8'
+  /Bootstrap.Admin/Views:
+    newFile: !uuid '7f0c77a6c9ab94141f05d0f07a558a3886072229'
+    oldFile: !uuid '05d3f01b8171feaf5a9043230895f57b1899a022'
+  /Bootstrap.Admin/Views/Admin:
+    newFile: !uuid 'eaf3aafe7eb3cd7fc15c460c21d67a2d6d2a3c0b'
+    oldFile: !uuid '3e6207712de98fd2cd03de9e6694be0fffa1b620'
+  /Bootstrap.Admin/Views/Admin/Healths.cshtml:
+    newFile: !uuid '817e185bf4109fdd117b94fe7525f857138f9651'
+    oldFile: !uuid '6975c250b47bd53507dd7234c23f00dcf15d04f1'
   /Bootstrap.Admin/wwwroot:
-    newFile: !uuid '816c18471d5a4df220b8771d89f5a00b4cab592a'
-    oldFile: !uuid 'bf3984e7fcc71542658fc54f7506daea9aba7727'
-  /Bootstrap.Admin/wwwroot/lib:
-    newFile: !uuid 'eef4587bf7c867aa82eea4d296db0eeaa2286475'
-    oldFile: !uuid '310d56a513bec85c9f342ba3b38c77e4266545c4'
-  /Bootstrap.Admin/wwwroot/lib/longbow-checkbox:
-    newFile: !uuid 'cfda24ae3217c8b77acdc4aac01d357202f41cc6'
-    oldFile: !uuid '3dde2311fed23e92eaf05850e3295ed1173567c2'
-  /Bootstrap.Admin/wwwroot/lib/longbow-checkbox/longbow-checkbox.css:
-    newFile: !uuid 'a8f5f37779feab4cf3b11aac30c3e2875eba64f8'
-    oldFile: !uuid '1435adaee9371c1937038cf296bcc36671643091'
-gitCommitId: !uuid '8f17092b00cccfb734f2b82ca0c023d491325a91'
+    newFile: !uuid '5e4cdd2e15f36bb6d39d0eaeee47c1c6e65b0f2f'
+    oldFile: !uuid '816c18471d5a4df220b8771d89f5a00b4cab592a'
+  /Bootstrap.Admin/wwwroot/js:
+    newFile: !uuid '7310fcf661986f490ed90b7b61a3cd98bb92ce12'
+    oldFile: !uuid '4b04a4372560e90946836defa90d1c1676bcbf46'
+  /Bootstrap.Admin/wwwroot/js/healths.js:
+    newFile: !uuid '441fb9965f8d221e950eef06165a4a26f1bd57f4'
+    oldFile: !uuid '08a2c8b995e827ff5a9c6cacf5adc3168a5b8a61'
+gitCommitId: !uuid 'f21e26d26a048ea2a39b163fd5e969ef0afc0909'
 renames: {
   }
-revisionId: 1724
+revisionId: 1725
