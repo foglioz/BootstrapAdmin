@@ -3,27 +3,30 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid 'ceaf95c9a011b8e5b89d3c0183427aad11cf3253'
-    oldFile: !uuid '88a9b89315583cc259ac10677dc16f3d75c668d8'
-  /Bootstrap.Admin/Views:
-    newFile: !uuid '7f0c77a6c9ab94141f05d0f07a558a3886072229'
-    oldFile: !uuid '05d3f01b8171feaf5a9043230895f57b1899a022'
-  /Bootstrap.Admin/Views/Admin:
-    newFile: !uuid 'eaf3aafe7eb3cd7fc15c460c21d67a2d6d2a3c0b'
-    oldFile: !uuid '3e6207712de98fd2cd03de9e6694be0fffa1b620'
-  /Bootstrap.Admin/Views/Admin/Healths.cshtml:
-    newFile: !uuid '817e185bf4109fdd117b94fe7525f857138f9651'
-    oldFile: !uuid '6975c250b47bd53507dd7234c23f00dcf15d04f1'
-  /Bootstrap.Admin/wwwroot:
-    newFile: !uuid '5e4cdd2e15f36bb6d39d0eaeee47c1c6e65b0f2f'
-    oldFile: !uuid '816c18471d5a4df220b8771d89f5a00b4cab592a'
-  /Bootstrap.Admin/wwwroot/js:
-    newFile: !uuid '7310fcf661986f490ed90b7b61a3cd98bb92ce12'
-    oldFile: !uuid '4b04a4372560e90946836defa90d1c1676bcbf46'
-  /Bootstrap.Admin/wwwroot/js/healths.js:
-    newFile: !uuid '441fb9965f8d221e950eef06165a4a26f1bd57f4'
-    oldFile: !uuid '08a2c8b995e827ff5a9c6cacf5adc3168a5b8a61'
-gitCommitId: !uuid 'f21e26d26a048ea2a39b163fd5e969ef0afc0909'
+    newFile: !uuid 'c049780dad5f0d0880d37bb317fb6695808014df'
+    oldFile: !uuid 'ceaf95c9a011b8e5b89d3c0183427aad11cf3253'
+  /Bootstrap.Admin/Controllers:
+    newFile: !uuid 'a8942febd08df8c89a26bcb2ec8a5a594fa87775'
+    oldFile: !uuid 'fb41985f010665c7fdfaeda81f3c7a2a40564083'
+  /Bootstrap.Admin/Controllers/Api:
+    newFile: !uuid '5bbee850f42ee3949e19400ababf5f89bff91475'
+    oldFile: !uuid '017eba75ee30e710194f661850b1cb075d78c53d'
+  /Bootstrap.Admin/Controllers/Api/GiteeController.cs:
+    newFile: !uuid '1f7c25c81415f91d78bd3012d495980c5ea1ae3e'
+    oldFile: !uuid '507a35b47bef6e1ab4108fbac607c710671d6cc0'
+  /Bootstrap.Admin/HealthChecks:
+    newFile: !uuid '575389fa1a13d5a606987587ce3e412d916fddd3'
+    oldFile: !uuid 'd01b42b9c90d5cef7c054243a90e655113d054c6'
+  /Bootstrap.Admin/HealthChecks/GiteeHttpClient.cs:
+    newFile: !uuid '2eb2d228fc9fad0acb495ed6cf2995feba67c3d7'
+    oldFile: null
+  /Bootstrap.Admin/HealthChecks/GiteeHttpHealthCheck.cs:
+    newFile: !uuid '3aa807a516fed923ba2799cc55b96f39d0a8fe04'
+    oldFile: !uuid '37190086b3be987b5c362af151c13bde33da2d84'
+  /Bootstrap.Admin/Startup.cs:
+    newFile: !uuid 'c5a770b06840c0c5b0c83f11351f7a29a273066e'
+    oldFile: !uuid 'b880f414244936597fc70ba31bca1de7910b31b8'
+gitCommitId: !uuid '96df7bfe76aa3c0c4b51d16f90b7bfb1b9746db0'
 renames: {
   }
-revisionId: 1725
+revisionId: 1726
