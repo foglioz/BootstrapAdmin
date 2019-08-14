@@ -2,16 +2,40 @@
 branches: {
   }
 fileChange:
-  /Bootstrap.Admin:
-    newFile: !uuid 'f3e2c736a21313707da53a0658a3a9f211140faf'
-    oldFile: !uuid '2e0b15441259160d38ee87cc911fb42817b9d2ff'
-  /Bootstrap.Admin/HealthChecks:
-    newFile: !uuid 'd01b42b9c90d5cef7c054243a90e655113d054c6'
-    oldFile: !uuid '3bbcb7956c8e3b263b63cc89508208f472e4fe81'
-  /Bootstrap.Admin/HealthChecks/GiteeHttpHealthCheck.cs:
-    newFile: !uuid '37190086b3be987b5c362af151c13bde33da2d84'
-    oldFile: !uuid '5bcd8ddf7647cc665ba0ecb244a63673fccb7b2f'
-gitCommitId: !uuid 'c7b218f0f560bab4da0b0243d0e3ea18631405d3'
+  /DatabaseScripts:
+    newFile: !uuid '98059e080d2d247c1ea3842d78e3f639fe043de3'
+    oldFile: !uuid '717b6ae913808a2df979381089b6b15b21ff7d9d'
+  /DatabaseScripts/MongoDB:
+    newFile: !uuid 'e4ca1fcf3117c0ddaeb15f209efc8153eb5550f9'
+    oldFile: !uuid '1c480d0bda3d0a4e7076859f81a9c41915d40884'
+  /DatabaseScripts/MongoDB/Navigations.js:
+    newFile: !uuid 'df38b43c16c633f3baf26e3ca95e191571a6094a'
+    oldFile: !uuid 'a900af2fe5f48c07ecf0e44ae63c1060e4cfae6f'
+  /DatabaseScripts/MySQL:
+    newFile: !uuid '78bd20a6bfb5a84068bd8a47cc880af2e387962a'
+    oldFile: !uuid '2e3c4bd24f0e2a8191fa039c1681efe118018e24'
+  /DatabaseScripts/MySQL/initData.sql:
+    newFile: !uuid 'fb94f046a53e0348352f5c25082bdfc44cbcddd6'
+    oldFile: !uuid '2f345ce1350dfb875163ae6ccf9dde5368cf672b'
+  /DatabaseScripts/Postgresql:
+    newFile: !uuid '4248f6ec619c741c0ab5cb5870f2d9a396806aee'
+    oldFile: !uuid '8d364a9993302c631c9686dd632aac190647c66a'
+  /DatabaseScripts/Postgresql/initData.sql:
+    newFile: !uuid '4425565111a79c06d63b6cf8feefc7db65462c13'
+    oldFile: !uuid 'b3c7657e625f55a2899559ef27efc1f422d1544d'
+  /DatabaseScripts/SQLite:
+    newFile: !uuid 'e18513cefe11b2a6a1647d09e61876031eca3c32'
+    oldFile: !uuid '474b5f1e8b9f8921e79d56b0be8c80896f86a41e'
+  /DatabaseScripts/SQLite/InitData.sql:
+    newFile: !uuid '36baac8529e2ffeffc7ea9498e59a8f748e73cdb'
+    oldFile: !uuid '412f6d0a9370d564a885c57a3484da9a832519cc'
+  /DatabaseScripts/SqlServer:
+    newFile: !uuid '54584845b8efcf36f334d16836eee596110bc67b'
+    oldFile: !uuid '35878ef0312d8e2c83fef257fb517d94c03ee4d0'
+  /DatabaseScripts/SqlServer/InitData.sql:
+    newFile: !uuid 'a3374991608edc9d9dd2c2b63892c2ec80e510e6'
+    oldFile: !uuid '1d12de88a41493a44935eaa2870fee4a50f25518'
+gitCommitId: !uuid '2ea1022ce0530d1d3b5561335803b073a43d4ff6'
 renames: {
   }
-revisionId: 1718
+revisionId: 1719
