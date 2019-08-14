@@ -3,75 +3,27 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid '5f30ef50fe936aafe9b540c678fc28fb1a9a1715'
-    oldFile: !uuid 'd57c20583e952c46523faf6b5216090185a6f774'
-  /Bootstrap.Admin/Controllers:
-    newFile: !uuid 'fb41985f010665c7fdfaeda81f3c7a2a40564083'
-    oldFile: !uuid 'c1c0949115ff65bd83944b3188efa5f7c4221ae8'
-  /Bootstrap.Admin/Controllers/AdminController.cs:
-    newFile: !uuid '9d009c906b1a5ceef1f0638150f748174b96a870'
-    oldFile: !uuid 'a8990649fc90ea2e9eb1ff72d5ccb1124907cefd'
+    newFile: !uuid '2e0b15441259160d38ee87cc911fb42817b9d2ff'
+    oldFile: !uuid '5f30ef50fe936aafe9b540c678fc28fb1a9a1715'
   /Bootstrap.Admin/HealthChecks:
-    newFile: !uuid 'b3c6d7a34aa4a643589c438e708ab76763f078c9'
-    oldFile: null
-  /Bootstrap.Admin/HealthChecks/DBHealthCheck.cs:
-    newFile: !uuid '51f7efed0bf482f1b4c270fd77645c0e2727130d'
-    oldFile: null
-  /Bootstrap.Admin/HealthChecks/FileHealCheck.cs:
-    newFile: !uuid '591409f98b19335883b90797cb94f9427b256501'
-    oldFile: null
-  /Bootstrap.Admin/HealthChecks/GCHealthCheck.cs:
-    newFile: !uuid '9692f45c5adb146b3e19938a0651ccd98bee5f38'
-    oldFile: null
+    newFile: !uuid '3bbcb7956c8e3b263b63cc89508208f472e4fe81'
+    oldFile: !uuid 'b3c6d7a34aa4a643589c438e708ab76763f078c9'
   /Bootstrap.Admin/HealthChecks/GiteeHttpHealthCheck.cs:
-    newFile: !uuid '32db6cf79ab07487c7199449223abf39cc62f9e9'
+    newFile: !uuid '5bcd8ddf7647cc665ba0ecb244a63673fccb7b2f'
+    oldFile: !uuid '32db6cf79ab07487c7199449223abf39cc62f9e9'
+  /UnitTest:
+    newFile: !uuid '3025e7401023807a217b9a2239783b787281b3d7'
+    oldFile: !uuid '3536542ab5dbf89368d39e0f2df1ac7151b46663'
+  /UnitTest/Bootstrap.Admin:
+    newFile: !uuid '96564a5689103ee3cef1485b2e370167c852ba62'
+    oldFile: !uuid '0fdb3e2daf967da0ce0fe86486925f41cacb9b37'
+  /UnitTest/Bootstrap.Admin/Api:
+    newFile: !uuid '98533b4df3c70ef6303fa2a03c595c68538bc861'
+    oldFile: !uuid 'cd5bdee4211099b9e5d862dab0db87157d96e204'
+  /UnitTest/Bootstrap.Admin/Api/HealthCheckTest.cs:
+    newFile: !uuid '5871acfcea1c0730a22817a134c480e7c995b93a'
     oldFile: null
-  /Bootstrap.Admin/HealthChecks/HealthChecksAppBuilderExtensions.cs:
-    newFile: !uuid '3718ebc1fd4520f408b4daba7351b2899827983d'
-    oldFile: null
-  /Bootstrap.Admin/HealthChecks/HealthChecksBuilderExtensions.cs:
-    newFile: !uuid '2bdd2b93aa6a45f22cc47f948ff8b884a3f0fdaa'
-    oldFile: null
-  /Bootstrap.Admin/HealthChecks/MemoryHealthCheck.cs:
-    newFile: !uuid '6aaba5594b8d14ec963b445c33e68e6bd1206dc9'
-    oldFile: null
-  /Bootstrap.Admin/Startup.cs:
-    newFile: !uuid 'b880f414244936597fc70ba31bca1de7910b31b8'
-    oldFile: !uuid '5715b9ebfb993aa5f5f0a8df3fcf76ae71246aab'
-  /Bootstrap.Admin/Views:
-    newFile: !uuid '05d3f01b8171feaf5a9043230895f57b1899a022'
-    oldFile: !uuid 'a5535bab27dbc736638669ed018b09987d063f71'
-  /Bootstrap.Admin/Views/Admin:
-    newFile: !uuid '3e6207712de98fd2cd03de9e6694be0fffa1b620'
-    oldFile: !uuid 'fdce830c2671e4ee40abbe5b03e0677e86cdf142'
-  /Bootstrap.Admin/Views/Admin/Healths.cshtml:
-    newFile: !uuid '6975c250b47bd53507dd7234c23f00dcf15d04f1'
-    oldFile: null
-  /Bootstrap.Admin/wwwroot:
-    newFile: !uuid 'e458933edf63ac63371dbb666f101f2e2b796cd9'
-    oldFile: !uuid '35114654c69a00dc889f43d9c2b85410a6e8210d'
-  /Bootstrap.Admin/wwwroot/css:
-    newFile: !uuid '68a11d22ecaf8a1e77903b39ab40f8127764cf26'
-    oldFile: !uuid 'df90d46a956a6ac3af8c1e8fbed48d6a424f713a'
-  /Bootstrap.Admin/wwwroot/css/error.css:
-    newFile: !uuid '9aa8ff1055ca82fe1cf9588a7dd616554b095f64'
-    oldFile: !uuid '94e1db06bc532166a71822fbe1d0a59a704348eb'
-  /Bootstrap.Admin/wwwroot/css/theme.css:
-    newFile: !uuid 'ce2102ebca7919b750183aefcbbfb30e7a737e27'
-    oldFile: !uuid 'acc8d79716458ae9ba92756250070ee61c4ccfa7'
-  /Bootstrap.Admin/wwwroot/html:
-    newFile: !uuid '9cdb36183a74a854eef369c5867374bad947b5ab'
-    oldFile: !uuid '39db8659b1fc1b649826326afafea0b720f489c5'
-  /Bootstrap.Admin/wwwroot/html/Healths-UI.html:
-    newFile: !uuid 'd9ae290f8571ce706cd1181825e6b9696651f8a5'
-    oldFile: null
-  /Bootstrap.Admin/wwwroot/js:
-    newFile: !uuid 'c837b839ebb2f52491f41b1964e29aa52623faee'
-    oldFile: !uuid '618a279d03486b2758e2f002b6ac17f108165714'
-  /Bootstrap.Admin/wwwroot/js/healths.js:
-    newFile: !uuid '2b7c88867b9842e95e0f29d28a03b2b3f1407324'
-    oldFile: null
-gitCommitId: !uuid '04b146369f9fad1e6552156d16a3c89ad3c4a99e'
+gitCommitId: !uuid 'f7c9a638edffbccbc1a50c994d5ca876f0639092'
 renames: {
   }
-revisionId: 1716
+revisionId: 1717
