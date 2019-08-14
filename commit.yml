@@ -3,30 +3,18 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid 'c049780dad5f0d0880d37bb317fb6695808014df'
-    oldFile: !uuid 'ceaf95c9a011b8e5b89d3c0183427aad11cf3253'
-  /Bootstrap.Admin/Controllers:
-    newFile: !uuid 'a8942febd08df8c89a26bcb2ec8a5a594fa87775'
-    oldFile: !uuid 'fb41985f010665c7fdfaeda81f3c7a2a40564083'
-  /Bootstrap.Admin/Controllers/Api:
-    newFile: !uuid '5bbee850f42ee3949e19400ababf5f89bff91475'
-    oldFile: !uuid '017eba75ee30e710194f661850b1cb075d78c53d'
-  /Bootstrap.Admin/Controllers/Api/GiteeController.cs:
-    newFile: !uuid '1f7c25c81415f91d78bd3012d495980c5ea1ae3e'
-    oldFile: !uuid '507a35b47bef6e1ab4108fbac607c710671d6cc0'
-  /Bootstrap.Admin/HealthChecks:
-    newFile: !uuid '575389fa1a13d5a606987587ce3e412d916fddd3'
-    oldFile: !uuid 'd01b42b9c90d5cef7c054243a90e655113d054c6'
-  /Bootstrap.Admin/HealthChecks/GiteeHttpClient.cs:
-    newFile: !uuid '2eb2d228fc9fad0acb495ed6cf2995feba67c3d7'
-    oldFile: null
-  /Bootstrap.Admin/HealthChecks/GiteeHttpHealthCheck.cs:
-    newFile: !uuid '3aa807a516fed923ba2799cc55b96f39d0a8fe04'
-    oldFile: !uuid '37190086b3be987b5c362af151c13bde33da2d84'
-  /Bootstrap.Admin/Startup.cs:
-    newFile: !uuid 'c5a770b06840c0c5b0c83f11351f7a29a273066e'
-    oldFile: !uuid 'b880f414244936597fc70ba31bca1de7910b31b8'
-gitCommitId: !uuid '96df7bfe76aa3c0c4b51d16f90b7bfb1b9746db0'
+    newFile: !uuid 'f31306554a3cfd51ce6ce0cdb1eb892dd84303df'
+    oldFile: !uuid 'c049780dad5f0d0880d37bb317fb6695808014df'
+  /Bootstrap.Admin/wwwroot:
+    newFile: !uuid '6225d846e6f223177cd8edee2228d12679a563b3'
+    oldFile: !uuid '5e4cdd2e15f36bb6d39d0eaeee47c1c6e65b0f2f'
+  /Bootstrap.Admin/wwwroot/html:
+    newFile: !uuid '12a53d2f2b320e2d7caf31cf187446b4c5bab253'
+    oldFile: !uuid '9cdb36183a74a854eef369c5867374bad947b5ab'
+  /Bootstrap.Admin/wwwroot/html/Healths-UI.html:
+    newFile: !uuid 'b8b3763bb476917aaa5c7ff50ebd1e9fcf4f8ddf'
+    oldFile: !uuid 'd9ae290f8571ce706cd1181825e6b9696651f8a5'
+gitCommitId: !uuid '44192b07cf5c52985607bb88c2c217a463e3541f'
 renames: {
   }
-revisionId: 1726
+revisionId: 1727
