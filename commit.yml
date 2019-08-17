@@ -3,18 +3,18 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid '69a1ce6f8b37849e712ecd97570829d9694de6a1'
-    oldFile: !uuid '3e3103bfb068042a1e308a858975489c35c3ca23'
+    newFile: !uuid 'f5b57bc92b31a06faaad296f732fe1d78aa663f9'
+    oldFile: !uuid '69a1ce6f8b37849e712ecd97570829d9694de6a1'
   /Bootstrap.Admin/wwwroot:
-    newFile: !uuid '993a58b6bbd9ae7c213dd9e6d8a32f1a88d21dcd'
-    oldFile: !uuid '5a775496bc0ee0ac2ca92dc9180583b74f9b447c'
+    newFile: !uuid '3d57b227b94ed9b75338e299121e99371063789e'
+    oldFile: !uuid '993a58b6bbd9ae7c213dd9e6d8a32f1a88d21dcd'
   /Bootstrap.Admin/wwwroot/css:
-    newFile: !uuid '1ce2a57108f59e83c2261e3b356edb67190d35e4'
-    oldFile: !uuid 'b5a2ce56ec9466d7848ebe54c3df52292cd92dd3'
+    newFile: !uuid '21f988102648c8d199d0c241ac708cf0acfe133d'
+    oldFile: !uuid '1ce2a57108f59e83c2261e3b356edb67190d35e4'
   /Bootstrap.Admin/wwwroot/css/lte.css:
-    newFile: !uuid '80ada47fe8b8695fa4592e342a06ee6a698356e7'
-    oldFile: !uuid 'fe7bab11685599c3c33b6ef6c7662c766d6e001f'
-gitCommitId: !uuid 'e4674f830867b22a32875aa0a17c0ecbf42bf058'
+    newFile: !uuid '73f82b5a60eed47139c4c9d5a1d7ed1018828c3d'
+    oldFile: !uuid '80ada47fe8b8695fa4592e342a06ee6a698356e7'
+gitCommitId: !uuid 'ca7eb3dde564bf3a8e326c0fa9ddd1b4f4088463'
 renames: {
   }
-revisionId: 1751
+revisionId: 1752
