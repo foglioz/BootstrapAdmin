@@ -2,16 +2,19 @@
 branches: {
   }
 fileChange:
-  /Bootstrap.DataAccess:
-    newFile: !uuid 'cba8994097a3980b5127b0837f633f692a7858c9'
-    oldFile: !uuid '538dbb32744d829a561b6edaed098d7237097272'
-  /Bootstrap.DataAccess/Helper:
-    newFile: !uuid '5bc77e470ee4efdd89e41f8603fb43e519909a04'
-    oldFile: !uuid '36d7de324bedb7fbf0bdcd5670a0325867d2dfbf'
-  /Bootstrap.DataAccess/Helper/UserHelper.cs:
-    newFile: !uuid '584fd126fb8b43b40bbd06f55ea943110e66890b'
-    oldFile: !uuid '1a67bc50a546a6fd615d2cf979b345dfdaf84fd6'
-gitCommitId: !uuid '41c673f7f3a8ab40b16f45b905ab5d21733f4f50'
+  /Bootstrap.Admin:
+    newFile: !uuid 'dfcddee5c7c0335daec41cdabf76ce3c922aab3f'
+    oldFile: !uuid '2ec51f63223ee0b82d0c05feef109f80346289a3'
+  /Bootstrap.Admin/wwwroot:
+    newFile: !uuid '078696b8a5c789773b8485f07f8496058f1a27ea'
+    oldFile: !uuid 'a49290ac8842b0810773c131e1f18d6f2104c38f'
+  /Bootstrap.Admin/wwwroot/css:
+    newFile: !uuid '4b0d8adcbb05e76f2b70f6edc7b0c34480b94a1c'
+    oldFile: !uuid 'f157a9bc5100a88245edd39e577088b331a75202'
+  /Bootstrap.Admin/wwwroot/css/lte.css:
+    newFile: !uuid '55a643ffa38fe7592fdbb914ebdb878f3bfac8b7'
+    oldFile: !uuid 'b2d7eb52b278f67a76500cf1abb7bbca6fb02a9b'
+gitCommitId: !uuid '34ec8f6213834224f7af2bf163070ac758f8c565'
 renames: {
   }
-revisionId: 1760
+revisionId: 1761
