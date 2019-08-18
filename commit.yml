@@ -3,42 +3,18 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid 'b4611183ca4f2983549c244f52417a2fcb37bf40'
-    oldFile: !uuid '7cab6b88ee9ce2f21f7809b2991d3f99cf5952ff'
-  /Bootstrap.Admin/wwwroot:
-    newFile: !uuid '85b95d41bf74f738b39b4839e60a6192ac88dc2b'
-    oldFile: !uuid '47741dbb1b945a76e1b483ee95308aff03175161'
-  /Bootstrap.Admin/wwwroot/js:
-    newFile: !uuid '3e581ace0d9b50c48210f8522fd81a10b3aa3bef'
-    oldFile: !uuid 'f67b8ad798d7ff4e4479f741c3c345f373f18d35'
-  /Bootstrap.Admin/wwwroot/js/icon.js:
-    newFile: !uuid '0553036490fb8a85021e2f50d1316c42284d8f43'
-    oldFile: !uuid '2482835388605106b48a0c3a0e1741313481fa18'
-  /Bootstrap.Admin/wwwroot/lib:
-    newFile: !uuid '60ba43e2768104ef731e7a7e632df318d6610fec'
-    oldFile: !uuid 'd441d8a869f43328d86896b6c2111996dac7223d'
-  /Bootstrap.Admin/wwwroot/lib/longbow:
-    newFile: !uuid '15f90f66cfeffad02a727bf695d319ce7a219b12'
-    oldFile: !uuid '6d56fb6c79453af5d517d78b05265a6645fa0564'
-  /Bootstrap.Admin/wwwroot/lib/longbow/longbow.common.js:
-    newFile: !uuid 'f200abe36f827f6393214e26d19b70e03695bb08'
-    oldFile: !uuid '252ececaf9181d71c15ebe07b869355401748a70'
-  /Bootstrap.Client:
-    newFile: !uuid 'c367efd9319c6ccffe3906bca001055a1c7606d3'
-    oldFile: !uuid '5dec79847323282449242ade31d9077810582626'
-  /Bootstrap.Client/wwwroot:
-    newFile: !uuid '0e54a4c071ac9316f5d54d07618d8e2dab883d69'
-    oldFile: !uuid '8f817e4dfc93c13a221008307f0181e23a20b997'
-  /Bootstrap.Client/wwwroot/lib:
-    newFile: !uuid 'bf16ef31ed79e19ffc8ea879a5d9d3140abd32c0'
-    oldFile: !uuid '8b929d098ca84b3186fef47f180e44e942492be1'
-  /Bootstrap.Client/wwwroot/lib/longbow:
-    newFile: !uuid '15f90f66cfeffad02a727bf695d319ce7a219b12'
-    oldFile: !uuid '6d56fb6c79453af5d517d78b05265a6645fa0564'
-  /Bootstrap.Client/wwwroot/lib/longbow/longbow.common.js:
-    newFile: !uuid 'f200abe36f827f6393214e26d19b70e03695bb08'
-    oldFile: !uuid '252ececaf9181d71c15ebe07b869355401748a70'
-gitCommitId: !uuid 'dd33743dbee27c73b568f4d9e8513417cc1fe057'
+    newFile: !uuid 'c495181d6e38aaf7161d1d95f377433283d3b88d'
+    oldFile: !uuid 'b4611183ca4f2983549c244f52417a2fcb37bf40'
+  /Bootstrap.Admin/Views:
+    newFile: !uuid '3fb0d40683c1ad08bc5c6ad1f19994c463e675b4'
+    oldFile: !uuid '05ef8e5d3e29c6477512ce4a452087611fa816b2'
+  /Bootstrap.Admin/Views/Admin:
+    newFile: !uuid '72ec9714c39bb01263ef09df8ce3c5b53f8bdf37'
+    oldFile: !uuid 'b9a1ac70a703d0e32afa99ef5b393ecf7a05730a'
+  /Bootstrap.Admin/Views/Admin/Healths.cshtml:
+    newFile: !uuid 'ddd717d3b86692e716e56fadabdcf7deb0a81e0a'
+    oldFile: !uuid '49373fd928b8a95c23e2ab16266640387f0e8a98'
+gitCommitId: !uuid '9dcdb699a3cde9c5dcdc062dfe5ec1be28b69baf'
 renames: {
   }
-revisionId: 1771
+revisionId: 1772
