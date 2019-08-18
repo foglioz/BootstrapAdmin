@@ -2,19 +2,31 @@
 branches: {
   }
 fileChange:
+  /Bootstrap.Admin:
+    newFile: !uuid '5608ac098b1bbd904ebb225ff4288e4fad58492b'
+    oldFile: !uuid '35096df325118b432cb35c2cb2a3f46194f90d2d'
+  /Bootstrap.Admin/wwwroot:
+    newFile: !uuid 'b35b013b207badbfa6e6464832173746d9d6419e'
+    oldFile: !uuid 'a739acf2a71affa38cb0b53843db38fd1f0cf737'
+  /Bootstrap.Admin/wwwroot/css:
+    newFile: !uuid '5482f352e91eac48d901e157fee993fce73e2ae0'
+    oldFile: !uuid '4b0d8adcbb05e76f2b70f6edc7b0c34480b94a1c'
+  /Bootstrap.Admin/wwwroot/css/lte.css:
+    newFile: !uuid 'fb1e56a298bf8ed44cad08d1257b6fcc058395af'
+    oldFile: !uuid '55a643ffa38fe7592fdbb914ebdb878f3bfac8b7'
   /Bootstrap.Client:
-    newFile: !uuid '43c756b540eaa0c5de5acb1f9c3ebafcb4fb2a9a'
-    oldFile: !uuid '26642437642fe7fe4d1658a269a94c8bb053db11'
-  /Bootstrap.Client/Views:
-    newFile: !uuid 'cdb9ae3faf0ec14135eeecde4be109ce0a8a1121'
-    oldFile: !uuid '53161413a431bde53e9f8d8831ec0dd7973110ae'
-  /Bootstrap.Client/Views/Shared:
-    newFile: !uuid '10601b190b255c07d70e0179d388baa3e5f28c82'
-    oldFile: !uuid 'd0acad0396327c5bf80b839badcffce4d8c05e02'
-  /Bootstrap.Client/Views/Shared/Navigator.cshtml:
-    newFile: !uuid 'bdd67a6a26103ee183bcc166a01a5f5b6d4a2988'
-    oldFile: !uuid 'b76ce558e6d2c970843c18f3163431636c7d799d'
-gitCommitId: !uuid '779b9d84247984f9650d167f63a97bf803f5a1a8'
+    newFile: !uuid 'c4db9063f4272d4bcb9623790f7ee786b4f7f80e'
+    oldFile: !uuid '43c756b540eaa0c5de5acb1f9c3ebafcb4fb2a9a'
+  /Bootstrap.Client/wwwroot:
+    newFile: !uuid 'b53c09c111e81139a7ee7870b2057ea129d00e25'
+    oldFile: !uuid '9cbd95b3005d9b507376d8ec249a8a6d89af92ce'
+  /Bootstrap.Client/wwwroot/css:
+    newFile: !uuid 'df06e5c028b2861c02d89dcbb207348ec836e5ac'
+    oldFile: !uuid '94a9077ed9cf03339ea45b6554c4def655aef430'
+  /Bootstrap.Client/wwwroot/css/lte.css:
+    newFile: !uuid '2df47d0571198e92e691ca4f130ca1f1ccef88d5'
+    oldFile: !uuid '2261c166cdcce51eec5078c0e7948586dc5e32a6'
+gitCommitId: !uuid '69722506417b556f4d995c8ec8cbcb2759c85d42'
 renames: {
   }
-revisionId: 1764
+revisionId: 1765
