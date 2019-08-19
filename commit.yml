@@ -3,12 +3,18 @@ branches: {
   }
 fileChange:
   /Bootstrap.Client:
-    newFile: !uuid 'b2f84c6cb806400965ae1c9e32a3f84b599638b8'
-    oldFile: !uuid 'bf7306b45197fcffaecd0162d25cf1b094cd6912'
-  /Bootstrap.Client/Bootstrap.Client.csproj:
-    newFile: !uuid 'c2d9a2944ba312d8a29ef79d0b8b6d8286f59dc4'
-    oldFile: !uuid 'edfa058a63e56fe458be4dc870fa49ac9cba43cd'
-gitCommitId: !uuid '989de263f97d05a0643b8fff1fc1d056dad79fb4'
+    newFile: !uuid '7b47ee6d03fe8078357d2b63fbc8096cdec7b8bf'
+    oldFile: !uuid 'b2f84c6cb806400965ae1c9e32a3f84b599638b8'
+  /Bootstrap.Client/wwwroot:
+    newFile: !uuid 'e5153b28a66fac4a514765f7ccecbcd1a549f03d'
+    oldFile: !uuid 'a80957b7e409dae0d0b683fdaa320064b2eea8bb'
+  /Bootstrap.Client/wwwroot/js:
+    newFile: !uuid '68d92259506533c80047c8bf00b5d82c023665c2'
+    oldFile: !uuid 'cd41eb81a4d9213b9cd3007732506050b90ad20b'
+  /Bootstrap.Client/wwwroot/js/common-scripts.js:
+    newFile: !uuid 'e2ff8627dc115e22b28dec22fb709f74cd61b43d'
+    oldFile: !uuid '58d9a144ced148b926b5797bd2b800304b855d57'
+gitCommitId: !uuid '6d92ff6fb09538df141e7ea350a0269281760546'
 renames: {
   }
-revisionId: 1783
+revisionId: 1784
