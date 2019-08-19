@@ -3,27 +3,27 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid 'c82f75e9ccf66f103aee4059f38a4149f75f1ee7'
-    oldFile: !uuid '4114a167fb1e8978156ef569048d1cd9ff5dec89'
+    newFile: !uuid '6adec66731963aba5e094ce1aff64c9852c02bb3'
+    oldFile: !uuid 'c82f75e9ccf66f103aee4059f38a4149f75f1ee7'
   /Bootstrap.Admin/Views:
-    newFile: !uuid '27eb22cbf17ad258ec95830d85da40e94d181898'
-    oldFile: !uuid '3fb0d40683c1ad08bc5c6ad1f19994c463e675b4'
+    newFile: !uuid '08ef7c3814c20bd594a23a603641a9a1dc8944b9'
+    oldFile: !uuid '27eb22cbf17ad258ec95830d85da40e94d181898'
   /Bootstrap.Admin/Views/Admin:
-    newFile: !uuid 'aef89e7efaafe6441fac993e86c9993f9695a037'
-    oldFile: !uuid '72ec9714c39bb01263ef09df8ce3c5b53f8bdf37'
+    newFile: !uuid 'b2b8c009db45fb2f244ab55c5c19280aba519182'
+    oldFile: !uuid 'aef89e7efaafe6441fac993e86c9993f9695a037'
   /Bootstrap.Admin/Views/Admin/Healths.cshtml:
-    newFile: !uuid '34a5e8fa71e1c6d2b82a3097d518e4a78673b667'
-    oldFile: !uuid 'ddd717d3b86692e716e56fadabdcf7deb0a81e0a'
+    newFile: !uuid 'f1d036c7d0202f2adb5f99c8234ba1702164b760'
+    oldFile: !uuid '34a5e8fa71e1c6d2b82a3097d518e4a78673b667'
   /Bootstrap.Admin/wwwroot:
-    newFile: !uuid 'c00938889ba97a439ae18c4fa746ae869b4eeb7e'
-    oldFile: !uuid 'dd5a4df4cbe607a0f2647dff9b05f83a19e3da53'
-  /Bootstrap.Admin/wwwroot/js:
-    newFile: !uuid 'd1bb54f3258c0961c20899207967dae940f26c80'
-    oldFile: !uuid '3e581ace0d9b50c48210f8522fd81a10b3aa3bef'
-  /Bootstrap.Admin/wwwroot/js/healths.js:
-    newFile: !uuid 'ede0b1d1088168b423b7cea26d736748b2c9f731'
-    oldFile: !uuid 'addf62fe0f42137730c08ef26b3802fda1241a6a'
-gitCommitId: !uuid '79154b1915897c2160e24db1ceaedbed1b9d712e'
+    newFile: !uuid '7416f88da39f1019405cdfe15b65a5cd8935baae'
+    oldFile: !uuid 'c00938889ba97a439ae18c4fa746ae869b4eeb7e'
+  /Bootstrap.Admin/wwwroot/html:
+    newFile: !uuid 'cb5944dd9fd92e6d3d8a5fe90780854bd7f76dfa'
+    oldFile: !uuid 'd40c1396a945a2b26b062f6fdbb196b2da33764a'
+  /Bootstrap.Admin/wwwroot/html/Healths-UI.html:
+    newFile: !uuid 'b674eab43586ab681136195306b4b6f8e029f951'
+    oldFile: !uuid '944461d04cb560b4c28d83974c2711f5b3ba51d5'
+gitCommitId: !uuid 'f839255d821ef5968e9e94bbf65824b479f71814'
 renames: {
   }
-revisionId: 1776
+revisionId: 1777
