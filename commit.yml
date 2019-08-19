@@ -2,82 +2,19 @@
 branches: {
   }
 fileChange:
-  /Bootstrap.Admin:
-    newFile: !uuid '4b293ac37d92c4ef141e55fe56994c8ba1a2a0c8'
-    oldFile: !uuid '9e697ab6ee7c4051e681a5020e1b3ee3ae3922fe'
-  /Bootstrap.Admin/libman.json:
-    newFile: !uuid '48fa6a2fea17f7a3407ddea83cc12f6bf927be6e'
-    oldFile: !uuid '96ec1f62347b53d859164b23d843df784c1f0d7b'
   /Bootstrap.Client:
-    newFile: !uuid 'fa6e894fd927cece5e1053006539756c32f1bab1'
-    oldFile: !uuid '7b47ee6d03fe8078357d2b63fbc8096cdec7b8bf'
-  /Bootstrap.Client/libman.json:
-    newFile: !uuid '048bd39e59c5fb450a39363010d0d14cd49be48d'
-    oldFile: !uuid '014d1ac8dba9202acf4f46fc4aa9928aae254f79'
-  /Bootstrap.Client/wwwroot:
-    newFile: !uuid 'fe66c7569c8a8c65ae6cbe00183daf4db488e099'
-    oldFile: !uuid 'e5153b28a66fac4a514765f7ccecbcd1a549f03d'
-  /Bootstrap.Client/wwwroot/css:
-    newFile: !uuid '6b47ffd6585f19cf3a166f94a8915f42e2abc0da'
-    oldFile: !uuid 'e54a4e90e46bb56e1d58dece7a8e9f86fe749117'
-  /Bootstrap.Client/wwwroot/css/lte.css:
-    newFile: !uuid 'e4f30b20c06bcae6ecc6be81a09284a8ccc94949'
-    oldFile: !uuid '6764ee81da8e770252687d744f5851083907634c'
-  /Bootstrap.Client/wwwroot/js:
-    newFile: !uuid '6f424ef2945a8a569d751e7643602fa31645c724'
-    oldFile: !uuid '68d92259506533c80047c8bf00b5d82c023665c2'
-  /Bootstrap.Client/wwwroot/js/common-scripts.js:
-    newFile: !uuid 'ea78ffed9afbd329c96e871ed16058bd4526d87a'
-    oldFile: !uuid 'e2ff8627dc115e22b28dec22fb709f74cd61b43d'
-  /Bootstrap.Client/wwwroot/lib:
-    newFile: !uuid '1ca7970ef0db4f8d9c86314d35a30dd3ca8c8daf'
-    oldFile: !uuid 'bf16ef31ed79e19ffc8ea879a5d9d3140abd32c0'
-  /Bootstrap.Client/wwwroot/lib/bootstrap-table:
-    newFile: !uuid 'e814e501efa9800f8137b21001eac359df6b0e28'
-    oldFile: !uuid '538bb083628e5437fca903838643e63a1e32bf83'
-  /Bootstrap.Client/wwwroot/lib/bootstrap-table/bootstrap-table.css:
-    newFile: !uuid 'c2e84a247e5d2c034a8bf0cbca6c6ebbf4ebef93'
-    oldFile: !uuid '71d1289b3259729b93cdbd67263c52d17df94d8b'
-  /Bootstrap.Client/wwwroot/lib/bootstrap-table/bootstrap-table.js:
-    newFile: !uuid '41e7c68099bd8fc2ed200689b2b65ad768b3af01'
-    oldFile: !uuid '79459812477a85453e534fb319b985056540285c'
-  /Bootstrap.Client/wwwroot/lib/bootstrap-table/bootstrap-table.min.css:
-    newFile: !uuid 'ed99570880c1246428f95082c5823e3ba8ad9cb3'
-    oldFile: !uuid 'd16edc8f6b4aed1dcefba60661a0155e298bd1ea'
-  /Bootstrap.Client/wwwroot/lib/bootstrap-table/bootstrap-table.min.js:
-    newFile: !uuid 'f15f3bef30101b9a75dc6da55362a45e1f560de5'
-    oldFile: !uuid '4fb9a20f6d8c586d250615d46a54ad3edbb2657a'
-  /Bootstrap.Client/wwwroot/lib/bootstrap-table/extensions:
-    newFile: !uuid 'db2e2b103fc28685892ff3b5e737d90dd4dbec7a'
-    oldFile: !uuid 'a507951e984532dfaf689899f9a76d29cb6fce50'
-  /Bootstrap.Client/wwwroot/lib/bootstrap-table/extensions/export:
-    newFile: !uuid 'f993a314d23a406b4bced7aaa313bd6c73d58c50'
-    oldFile: !uuid '2e17dbb27399c4d2432ea0445575da16265cd8fc'
-  /Bootstrap.Client/wwwroot/lib/bootstrap-table/extensions/export/bootstrap-table-export.js:
-    newFile: !uuid '7ed2cea01d482a5514abb249547585bc683ccd50'
-    oldFile: !uuid '7ed2cea01d482a5514abb249547585bc683ccd50'
-  /Bootstrap.Client/wwwroot/lib/bootstrap-table/extensions/export/bootstrap-table-export.min.js:
-    newFile: !uuid '91b83d7b78e3aac1481d91bf1490592cd455b71e'
-    oldFile: !uuid '91b83d7b78e3aac1481d91bf1490592cd455b71e'
-  /Bootstrap.Client/wwwroot/lib/bootstrap-table/extensions/treegrid:
-    newFile: !uuid '13f8e7252d30f995f1b0094d1a705e2d6948cfcb'
-    oldFile: null
-  /Bootstrap.Client/wwwroot/lib/bootstrap-table/extensions/treegrid/bootstrap-table-treegrid.js:
-    newFile: !uuid '9c1bfb98757b790be58a65cc3daadcf93ecbdb08'
-    oldFile: null
-  /Bootstrap.Client/wwwroot/lib/bootstrap-table/extensions/treegrid/bootstrap-table-treegrid.min.js:
-    newFile: !uuid '601a99a5b3272222d64719922ba1f55daf37bac8'
-    oldFile: null
-  /Bootstrap.Client/wwwroot/lib/bootstrap-table/locale:
-    newFile: !uuid 'b5efb62550bacb66ed95af9f32a08015fd5a8b5f'
-    oldFile: !uuid '1778b5de21e47b12595501f3e3797009da0e7f0b'
-  /Bootstrap.Client/wwwroot/lib/bootstrap-table/locale/bootstrap-table-zh-CN.js:
-    newFile: !uuid 'b1b10892b0c23397bb9da9f072dd1af8bb4df354'
-    oldFile: !uuid 'b1b10892b0c23397bb9da9f072dd1af8bb4df354'
-  /Bootstrap.Client/wwwroot/lib/bootstrap-table/locale/bootstrap-table-zh-CN.min.js:
-    newFile: !uuid '714d349bf03dd1095a6eb71266c0b622e812cfab'
-    oldFile: !uuid '714d349bf03dd1095a6eb71266c0b622e812cfab'
-gitCommitId: !uuid 'a7053c21b00357baaf662e9150ee203e42f86f76'
+    newFile: !uuid 'a2c003e5c1ae09844c8825302549b97d71590c92'
+    oldFile: !uuid 'fa6e894fd927cece5e1053006539756c32f1bab1'
+  /Bootstrap.Client/Views:
+    newFile: !uuid 'f0986df2fe02ee520cac8e600f87359593670598'
+    oldFile: !uuid '2bedbe97fe6a98649daa3825e7118ab077d84ba4'
+  /Bootstrap.Client/Views/Home:
+    newFile: !uuid '8b512b90458001da9e90908810ba5ac54cc9557c'
+    oldFile: !uuid '2ddf3243f5f6f3eb65e61a200bb9f2e2f3a75c02'
+  /Bootstrap.Client/Views/Home/Index.cshtml:
+    newFile: !uuid '68ff055cc59d2e0b3e920b2cb74e4becf13985a8'
+    oldFile: !uuid '6eab0f71b2037a0e779c268681dd669fc74fd763'
+gitCommitId: !uuid 'cbf019131bb65629a937a3fc953c803a6e674b7f'
 renames: {
   }
-revisionId: 1785
+revisionId: 1786
