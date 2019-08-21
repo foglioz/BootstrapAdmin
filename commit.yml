@@ -2,22 +2,16 @@
 branches: {
   }
 fileChange:
-  /UnitTest:
-    newFile: !uuid 'ed6216a1d066ada47d24438b5784b33ad75f3ea6'
-    oldFile: !uuid '028d517b8b46492ee31eca016092dab114f9363b'
-  /UnitTest/Bootstrap.Admin:
-    newFile: !uuid '93521437d0e3a97e7d24ad7cb04131322265f7dc'
-    oldFile: !uuid '6a2456990473985f894513eae15063e48a075e27'
-  /UnitTest/Bootstrap.Admin/Controllers:
-    newFile: !uuid 'abd61a46849600fcec12e3a60b3b7da021317fe4'
-    oldFile: !uuid 'c86fccd902c18ae446ae278e005a3fcedd8af417'
-  /UnitTest/Bootstrap.Admin/Controllers/SQLServer:
-    newFile: !uuid 'bab44853854ba2ba710f7888df7be54b4597e6d0'
-    oldFile: !uuid 'd86239368629883570f4b8ffe04af2f069520fec'
-  /UnitTest/Bootstrap.Admin/Controllers/SQLServer/AccountTest.cs:
-    newFile: !uuid '3a9e2be95f4657af6c07891336868d6b16adf89e'
-    oldFile: !uuid '5e6c846d4df109fd68499e9d5fb6696a610d8d60'
-gitCommitId: !uuid '394592bf48b9a7e4a9580025cbe38f5f29690025'
+  /DatabaseScripts:
+    newFile: !uuid '32af1c689d1e2e684b4eca4ce0eb2782fa686b63'
+    oldFile: !uuid 'e0e1dae6a5de3d59b8f150e2dc7bac5521b35e8d'
+  /DatabaseScripts/MongoDB:
+    newFile: !uuid '3bbda900dd0c722d9e03f39899c2b525f925aa60'
+    oldFile: !uuid '6a52951371e044bca5b15dcdb832aed9e774475f'
+  /DatabaseScripts/MongoDB/Navigations.js:
+    newFile: !uuid '07ce0c81129ede689fad0eecb4eac1c298bffea6'
+    oldFile: !uuid '185c40d7c6b67f5b0ed74bd8e10543edbaa3ff50'
+gitCommitId: !uuid 'da46260b287166f2ae225351e3647a1fe9249660'
 renames: {
   }
-revisionId: 1791
+revisionId: 1792
