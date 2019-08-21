@@ -3,18 +3,30 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid '1883857468ff5f47d50e3f7267159642426be26d'
-    oldFile: !uuid '22f0ff5d41f49c2d1a0296c0cb6acb720ade7ddb'
+    newFile: !uuid '7e0990c2b5e77ccb3eae5a529b332d83a575fbd2'
+    oldFile: !uuid '1883857468ff5f47d50e3f7267159642426be26d'
   /Bootstrap.Admin/wwwroot:
-    newFile: !uuid '30543ad0e658509f1568f84548341b07eac9e96d'
-    oldFile: !uuid 'fc3bdfe9a2f29ce6165e2bbcc20cd2e2d180402b'
+    newFile: !uuid '51d4a63d9151232b1da3d0897562da29764e91ce'
+    oldFile: !uuid '30543ad0e658509f1568f84548341b07eac9e96d'
   /Bootstrap.Admin/wwwroot/css:
-    newFile: !uuid 'b79ac495df741510a6d8bf10c9f469970ff4f4b5'
-    oldFile: !uuid 'fc0349a4c53f298a1bc4f15730d1c60a3e76426c'
-  /Bootstrap.Admin/wwwroot/css/lte.css:
-    newFile: !uuid '975ba675ce1e28869e3b24c33a7eda194d49e521'
-    oldFile: !uuid '71e1e5e43e152478c831411a8dda967c2bb429c7'
-gitCommitId: !uuid '9e2661c13a591af7d7b2b61acc90315a4acfa89b'
+    newFile: !uuid '555a827e4e3a1dc2d57703305cbccbea98c17799'
+    oldFile: !uuid 'b79ac495df741510a6d8bf10c9f469970ff4f4b5'
+  /Bootstrap.Admin/wwwroot/css/theme-responsive.css:
+    newFile: !uuid '8ad3f84d028539b6d5c97159b9989f222e8fcac8'
+    oldFile: !uuid 'd98dbbb014f6843d09848e566c4ce355600a3be2'
+  /Bootstrap.Client:
+    newFile: !uuid 'da2f5c698f62dc900a6ae4e6cee2a63c816bcca9'
+    oldFile: !uuid 'b6499f758dcc0497289d8264f0eaa043bc0a7aaf'
+  /Bootstrap.Client/wwwroot:
+    newFile: !uuid 'd758e22406832920c3291e618eb0c6e9e7b95bef'
+    oldFile: !uuid '4c79f5bd1a3e6825a09d68f550c91ac53bb3b1c2'
+  /Bootstrap.Client/wwwroot/css:
+    newFile: !uuid 'add68402eddfb862444a80a1269b2ddd83d09c1b'
+    oldFile: !uuid '6b47ffd6585f19cf3a166f94a8915f42e2abc0da'
+  /Bootstrap.Client/wwwroot/css/theme-responsive.css:
+    newFile: !uuid '8ad3f84d028539b6d5c97159b9989f222e8fcac8'
+    oldFile: !uuid 'd98dbbb014f6843d09848e566c4ce355600a3be2'
+gitCommitId: !uuid '54efb34812b8a726daf2fd0938fb85f33acb7b5c'
 renames: {
   }
-revisionId: 1798
+revisionId: 1799
