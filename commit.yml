@@ -3,96 +3,24 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid 'ef5932cd994e689cada41161d62bbf9002d9a021'
-    oldFile: !uuid '047b6825bdb24f63668d8d79d9e327198acc0d98'
-  /Bootstrap.Admin/libman.json:
-    newFile: !uuid 'afa1220848af94d0ac390084a3b870f604461f8b'
-    oldFile: !uuid '48fa6a2fea17f7a3407ddea83cc12f6bf927be6e'
-  /Bootstrap.Admin/wwwroot:
-    newFile: !uuid 'fc3bdfe9a2f29ce6165e2bbcc20cd2e2d180402b'
-    oldFile: !uuid 'cf363847aeb62e5b4afc065b676bcf4d09407490'
-  /Bootstrap.Admin/wwwroot/lib:
-    newFile: !uuid 'ed3bf99a3351089467918c5b5d1440f6c08dc5a5'
-    oldFile: !uuid '9de38031348a1a8ddca3e6a0f5b65fa339cf1714'
-  /Bootstrap.Admin/wwwroot/lib/twitter-bootstrap:
-    newFile: !uuid '2a82281abbf8d9e3e3ba69e7ec81172ebec06bed'
-    oldFile: !uuid 'd9a3d1c48cb0ea7ce1a4e916437d567dbc99a219'
-  /Bootstrap.Admin/wwwroot/lib/twitter-bootstrap/css:
-    newFile: !uuid '5f044696b98b09d655a0d073dd80c0e0c4ab5979'
-    oldFile: !uuid '2077512fc5aa63bd1bda6142a07b321616c307ad'
-  /Bootstrap.Admin/wwwroot/lib/twitter-bootstrap/css/bootstrap.css:
-    newFile: !uuid '8f4758923aa884eb810ebd68c44c6ec6632c3adf'
-    oldFile: !uuid '943532db554cb66e46c3c4ce9824440a175ab137'
-  /Bootstrap.Admin/wwwroot/lib/twitter-bootstrap/css/bootstrap.css.map:
-    newFile: !uuid '7eb158168fad673f9d7c4472e261a7fbd27a7d22'
-    oldFile: !uuid 'cd35b271d0ea2178f24e66c1d1c55d2dbfe2af13'
-  /Bootstrap.Admin/wwwroot/lib/twitter-bootstrap/css/bootstrap.min.css:
-    newFile: !uuid '92e3fe871295c44f8fa58ddc7ac242463f13e6bd'
-    oldFile: !uuid '882691283ab5b356f9643f8507666d71f3372ca1'
-  /Bootstrap.Admin/wwwroot/lib/twitter-bootstrap/css/bootstrap.min.css.map:
-    newFile: !uuid '1e9cb78a53be732a9571eba7154b4204b991128d'
-    oldFile: !uuid 'f64f6bbbe52b766edada6195dd093698b76b5fa4'
-  /Bootstrap.Admin/wwwroot/lib/twitter-bootstrap/js:
-    newFile: !uuid '69bc0fc129e847175d23d0029bb3ffee776666d8'
-    oldFile: !uuid '1d5ed7be7b3ae9deab016488f710721ccf79c873'
-  /Bootstrap.Admin/wwwroot/lib/twitter-bootstrap/js/bootstrap.bundle.js:
-    newFile: !uuid 'f4f23ead2c6fff8ab25029e7fae929ead9d0369e'
-    oldFile: !uuid 'e8b832da6bdfe48aab1bed979afb66d25ad9efbb'
-  /Bootstrap.Admin/wwwroot/lib/twitter-bootstrap/js/bootstrap.bundle.js.map:
-    newFile: !uuid '1c968d6b333e9bb48ca02ff77a75ea8951bf2f73'
-    oldFile: !uuid '9dfb2608a72765fdd23f22675a79bb1e0ebbf528'
-  /Bootstrap.Admin/wwwroot/lib/twitter-bootstrap/js/bootstrap.bundle.min.js:
-    newFile: !uuid '43203684c3dab66d6c4bc12062862d72d664fce8'
-    oldFile: !uuid '72a46cf9804be7ca81635dcc2aa4d3be5c53a8e7'
-  /Bootstrap.Admin/wwwroot/lib/twitter-bootstrap/js/bootstrap.bundle.min.js.map:
-    newFile: !uuid 'ad12222c6982e263dba931e5639d751f36f6ed39'
-    oldFile: !uuid '1da2d0ad7583c229d60c9269c111f5cc29535300'
-  /Bootstrap.Client:
-    newFile: !uuid 'b6499f758dcc0497289d8264f0eaa043bc0a7aaf'
-    oldFile: !uuid 'a2c003e5c1ae09844c8825302549b97d71590c92'
-  /Bootstrap.Client/libman.json:
-    newFile: !uuid 'a2ef075cb919fe6e32afee3091caecb57ff0105b'
-    oldFile: !uuid '048bd39e59c5fb450a39363010d0d14cd49be48d'
-  /Bootstrap.Client/wwwroot:
-    newFile: !uuid '4c79f5bd1a3e6825a09d68f550c91ac53bb3b1c2'
-    oldFile: !uuid 'fe66c7569c8a8c65ae6cbe00183daf4db488e099'
-  /Bootstrap.Client/wwwroot/lib:
-    newFile: !uuid '23579a081e8b8f330e2555fd7a3b76ae8f959184'
-    oldFile: !uuid '1ca7970ef0db4f8d9c86314d35a30dd3ca8c8daf'
-  /Bootstrap.Client/wwwroot/lib/twitter-bootstrap:
-    newFile: !uuid '2a82281abbf8d9e3e3ba69e7ec81172ebec06bed'
-    oldFile: !uuid 'd9a3d1c48cb0ea7ce1a4e916437d567dbc99a219'
-  /Bootstrap.Client/wwwroot/lib/twitter-bootstrap/css:
-    newFile: !uuid '5f044696b98b09d655a0d073dd80c0e0c4ab5979'
-    oldFile: !uuid '2077512fc5aa63bd1bda6142a07b321616c307ad'
-  /Bootstrap.Client/wwwroot/lib/twitter-bootstrap/css/bootstrap.css:
-    newFile: !uuid '8f4758923aa884eb810ebd68c44c6ec6632c3adf'
-    oldFile: !uuid '943532db554cb66e46c3c4ce9824440a175ab137'
-  /Bootstrap.Client/wwwroot/lib/twitter-bootstrap/css/bootstrap.css.map:
-    newFile: !uuid '7eb158168fad673f9d7c4472e261a7fbd27a7d22'
-    oldFile: !uuid 'cd35b271d0ea2178f24e66c1d1c55d2dbfe2af13'
-  /Bootstrap.Client/wwwroot/lib/twitter-bootstrap/css/bootstrap.min.css:
-    newFile: !uuid '92e3fe871295c44f8fa58ddc7ac242463f13e6bd'
-    oldFile: !uuid '882691283ab5b356f9643f8507666d71f3372ca1'
-  /Bootstrap.Client/wwwroot/lib/twitter-bootstrap/css/bootstrap.min.css.map:
-    newFile: !uuid '1e9cb78a53be732a9571eba7154b4204b991128d'
-    oldFile: !uuid 'f64f6bbbe52b766edada6195dd093698b76b5fa4'
-  /Bootstrap.Client/wwwroot/lib/twitter-bootstrap/js:
-    newFile: !uuid '69bc0fc129e847175d23d0029bb3ffee776666d8'
-    oldFile: !uuid '1d5ed7be7b3ae9deab016488f710721ccf79c873'
-  /Bootstrap.Client/wwwroot/lib/twitter-bootstrap/js/bootstrap.bundle.js:
-    newFile: !uuid 'f4f23ead2c6fff8ab25029e7fae929ead9d0369e'
-    oldFile: !uuid 'e8b832da6bdfe48aab1bed979afb66d25ad9efbb'
-  /Bootstrap.Client/wwwroot/lib/twitter-bootstrap/js/bootstrap.bundle.js.map:
-    newFile: !uuid '1c968d6b333e9bb48ca02ff77a75ea8951bf2f73'
-    oldFile: !uuid '9dfb2608a72765fdd23f22675a79bb1e0ebbf528'
-  /Bootstrap.Client/wwwroot/lib/twitter-bootstrap/js/bootstrap.bundle.min.js:
-    newFile: !uuid '43203684c3dab66d6c4bc12062862d72d664fce8'
-    oldFile: !uuid '72a46cf9804be7ca81635dcc2aa4d3be5c53a8e7'
-  /Bootstrap.Client/wwwroot/lib/twitter-bootstrap/js/bootstrap.bundle.min.js.map:
-    newFile: !uuid 'ad12222c6982e263dba931e5639d751f36f6ed39'
-    oldFile: !uuid '1da2d0ad7583c229d60c9269c111f5cc29535300'
-gitCommitId: !uuid '6288a1bfb5bee4a1291a35dfda7dc3e9bd01df7c'
+    newFile: !uuid '22f0ff5d41f49c2d1a0296c0cb6acb720ade7ddb'
+    oldFile: !uuid 'ef5932cd994e689cada41161d62bbf9002d9a021'
+  /Bootstrap.Admin/Controllers:
+    newFile: !uuid '45b71db8401f09c58d3b3174fa02845ebaeb66cb'
+    oldFile: !uuid 'ae705fce93ce8bb645cf36531f6712f91dec89e0'
+  /Bootstrap.Admin/Controllers/AccountController.cs:
+    newFile: !uuid '5b67ce285f2d89eae14cf679c327748248f3e99e'
+    oldFile: !uuid 'b0bd08ddede7893dd346356bf4bc37ce0dcf21f5'
+  /Bootstrap.Admin/Views:
+    newFile: !uuid 'a1b4ce1f331945a2b5fb9a59304b46ad12d4d022'
+    oldFile: !uuid '24555aac520a754959d3d68ffb0a9f92fb2b23ce'
+  /Bootstrap.Admin/Views/Account:
+    newFile: !uuid 'c3bdfa1ec1a5c7240c76d097ef0159fca219c5a8'
+    oldFile: !uuid '32c99e2bcf6d045dfdb253a0fd3f00dbd9b4e6c4'
+  /Bootstrap.Admin/Views/Account/Lock.cshtml:
+    newFile: !uuid 'bf14632a0284d8d9dc33daf58a1ce728724754c3'
+    oldFile: !uuid 'd42ff6131773aeee5711d8046ff64cfc33b8109a'
+gitCommitId: !uuid 'bbcfc15098c27bc65a4798c9f31c1bdab5f86078'
 renames: {
   }
-revisionId: 1794
+revisionId: 1795
