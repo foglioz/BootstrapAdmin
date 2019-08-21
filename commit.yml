@@ -2,22 +2,13 @@
 branches: {
   }
 fileChange:
-  /UnitTest:
-    newFile: !uuid '767e2ce40e6265065f41f21e6867b7443a440763'
-    oldFile: !uuid 'ed6216a1d066ada47d24438b5784b33ad75f3ea6'
-  /UnitTest/Bootstrap.Admin:
-    newFile: !uuid '3aa17161e6a46ec3b84d5825e93d498ccb2a9d00'
-    oldFile: !uuid '93521437d0e3a97e7d24ad7cb04131322265f7dc'
-  /UnitTest/Bootstrap.Admin/Controllers:
-    newFile: !uuid '1318a9e58fc971bacc96af000f607903e99429c3'
-    oldFile: !uuid 'abd61a46849600fcec12e3a60b3b7da021317fe4'
-  /UnitTest/Bootstrap.Admin/Controllers/SQLServer:
-    newFile: !uuid '48f2b0c46e852b9bab8b8a082b174a2ebfb0d17d'
-    oldFile: !uuid 'bab44853854ba2ba710f7888df7be54b4597e6d0'
-  /UnitTest/Bootstrap.Admin/Controllers/SQLServer/AccountTest.cs:
-    newFile: !uuid '9ad8033e945440c778b1314848c516e6bfd3ca5a'
-    oldFile: !uuid '3a9e2be95f4657af6c07891336868d6b16adf89e'
-gitCommitId: !uuid '8d1246f45f12c3dfa26ce4f4efe466694ca957cd'
+  /README.md:
+    newFile: !uuid 'ef9d4b5825f04cfe86f8eec486d336f6f50eb428'
+    oldFile: !uuid '24bbae56db2e789b2dbf386bbae229df36b3c13f'
+  /README.zh-CN.md:
+    newFile: !uuid 'cc657bfdadc8ae169939d01f30c80346c923d9f5'
+    oldFile: !uuid '00acf3d796e084a6a81295a8e0cc5abd11d81ede'
+gitCommitId: !uuid '8a6d2190bbb2464f305fb4944c12aa8c8887bdfb'
 renames: {
   }
-revisionId: 1796
+revisionId: 1797
