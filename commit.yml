@@ -3,18 +3,15 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid '5dae85142f0569685bd210ed8191d26fab73de00'
-    oldFile: !uuid 'a3d2e54c3b94e9bba4df0f42c7ace10e2de6353e'
-  /Bootstrap.Admin/wwwroot:
-    newFile: !uuid 'c04abe5100e8cc9826141b99a369be678a89f57f'
-    oldFile: !uuid '189af1f657f19a4ad9afadce3af536f86d5db62e'
-  /Bootstrap.Admin/wwwroot/html:
-    newFile: !uuid '3a389aebcb42ecff594cb4f30573c97be83de258'
-    oldFile: !uuid 'cb5944dd9fd92e6d3d8a5fe90780854bd7f76dfa'
-  /Bootstrap.Admin/wwwroot/html/Healths-UI.html:
-    newFile: !uuid '4415f6e004faa203dce39be5b1d389687401c2ae'
-    oldFile: !uuid 'b674eab43586ab681136195306b4b6f8e029f951'
-gitCommitId: !uuid 'aadd01f98964b652f54a5c21fd6e613cf0c269e1'
+    newFile: !uuid 'c48842a22397b00a1acd6037060e339788d4e3e9'
+    oldFile: !uuid '5dae85142f0569685bd210ed8191d26fab73de00'
+  /Bootstrap.Admin/HealthChecks:
+    newFile: !uuid '6df28ae5149095a9d51cf20442bb5b9337be4f5a'
+    oldFile: !uuid 'b54ec1f78d6286fa46bdb80a51155c378085b294'
+  /Bootstrap.Admin/HealthChecks/DBHealthCheck.cs:
+    newFile: !uuid '7a08914d7f662f5b25256b1982003d2bcb1b22dd'
+    oldFile: !uuid 'd5e8a2c6a433e5d7a569ff1299fba06ec32b08d7'
+gitCommitId: !uuid '0a1d25c194c4b897bb306076a9da2daf16b4e9b2'
 renames: {
   }
-revisionId: 1825
+revisionId: 1826
