@@ -3,18 +3,30 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid '6d81de5a986ed9427301e05a0965b2432fe7a31b'
-    oldFile: !uuid '49e9986157591bb9a27fd1af4462a4b788f3eacd'
+    newFile: !uuid 'df7fd933f3398a271ec752557ed3327ff16cdfdb'
+    oldFile: !uuid '6d81de5a986ed9427301e05a0965b2432fe7a31b'
   /Bootstrap.Admin/wwwroot:
-    newFile: !uuid 'ac622df012a29fceb52e63bb44eca776ae2c8e2f'
-    oldFile: !uuid 'b2788719d46eec1e449bed2b632ca435a8513330'
+    newFile: !uuid 'd0601469526a93e033b983d8a5d70e8ced3edd57'
+    oldFile: !uuid 'ac622df012a29fceb52e63bb44eca776ae2c8e2f'
   /Bootstrap.Admin/wwwroot/css:
-    newFile: !uuid 'ec81e7c358403f2c0c3bb39875307057d17a733b'
-    oldFile: !uuid '32f83805053faad54086bed27bc902b8f1f6b03e'
-  /Bootstrap.Admin/wwwroot/css/site-responsive.css:
-    newFile: !uuid 'e99f26ff247e94ae557ab0b6b935e0bad1aa71b0'
-    oldFile: !uuid '680d35fd8b795279653830639253edb76d08d560'
-gitCommitId: !uuid 'b02b0c250bd1e6b65af6ab243b9946d87cb5edd9'
+    newFile: !uuid '38c6a5a9cdf487da66591ad2843681ebdd89873a'
+    oldFile: !uuid 'ec81e7c358403f2c0c3bb39875307057d17a733b'
+  /Bootstrap.Admin/wwwroot/css/theme-responsive.css:
+    newFile: !uuid '4fb60b842cd81b2ca8704bffb014b1379c47daa7'
+    oldFile: !uuid 'f5d7b0fccad4023ae8a04e7b4abb5b762106bdb2'
+  /Bootstrap.Client:
+    newFile: !uuid '1d07e84e4cb393b1c72b1599dbe57acb3bf5f9e8'
+    oldFile: !uuid '8439c82cec47ec32e01db447630629aecf4c3db2'
+  /Bootstrap.Client/wwwroot:
+    newFile: !uuid 'a459b870de4948a1f7ff74822404f14c18cc9b00'
+    oldFile: !uuid 'c12a4ad62a086b178c320ba0fd0cb17cf595041b'
+  /Bootstrap.Client/wwwroot/css:
+    newFile: !uuid '71ce5811c6d323018e5dda4a32cbd89ba743523d'
+    oldFile: !uuid '3520331348ba4a3449ec20253214891ee444473d'
+  /Bootstrap.Client/wwwroot/css/theme-responsive.css:
+    newFile: !uuid '4fb60b842cd81b2ca8704bffb014b1379c47daa7'
+    oldFile: !uuid 'f5d7b0fccad4023ae8a04e7b4abb5b762106bdb2'
+gitCommitId: !uuid '217af27c41d5fa83275a02def9bcbdbc77812c98'
 renames: {
   }
-revisionId: 1817
+revisionId: 1818
