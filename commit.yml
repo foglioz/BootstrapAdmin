@@ -3,39 +3,24 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid 'eb396aa91aabe382648bd24161c2a821e87d381e'
-    oldFile: !uuid 'c48842a22397b00a1acd6037060e339788d4e3e9'
+    newFile: !uuid '233e7a1ac183bbf22e7097b4666526876a3a8c9f'
+    oldFile: !uuid 'eb396aa91aabe382648bd24161c2a821e87d381e'
   /Bootstrap.Admin/Bootstrap.Admin.csproj:
-    newFile: !uuid '298bd8e8a76829bb2bfee92455b5965436bb303d'
-    oldFile: !uuid '5a756aad68203a2ba24d515c8cc160185e7cbfe3'
-  /Bootstrap.Admin/HealthChecks:
-    newFile: !uuid 'd8dcc82cdfb1ea1500a64293a1334310c57eaf8f'
-    oldFile: !uuid '6df28ae5149095a9d51cf20442bb5b9337be4f5a'
-  /Bootstrap.Admin/HealthChecks/FileHealCheck.cs:
-    newFile: null
-    oldFile: !uuid '591409f98b19335883b90797cb94f9427b256501'
-  /Bootstrap.Admin/HealthChecks/GCHealthCheck.cs:
-    newFile: null
-    oldFile: !uuid '9692f45c5adb146b3e19938a0651ccd98bee5f38'
-  /Bootstrap.Admin/HealthChecks/HealthChecksAppBuilderExtensions.cs:
-    newFile: null
-    oldFile: !uuid '3718ebc1fd4520f408b4daba7351b2899827983d'
-  /Bootstrap.Admin/HealthChecks/HealthChecksBuilderExtensions.cs:
-    newFile: !uuid 'ebcb5d58aa5004422651bf2ab91f629d21f8a76e'
-    oldFile: !uuid '2bdd2b93aa6a45f22cc47f948ff8b884a3f0fdaa'
-  /Bootstrap.Admin/HealthChecks/MemoryHealthCheck.cs:
-    newFile: null
-    oldFile: !uuid '6aaba5594b8d14ec963b445c33e68e6bd1206dc9'
-  /Bootstrap.Admin/Startup.cs:
-    newFile: !uuid '7b0fe5100baf51ed67458ab387b19a27982b5e06'
-    oldFile: !uuid 'c5a770b06840c0c5b0c83f11351f7a29a273066e'
-  /Bootstrap.Client:
-    newFile: !uuid 'f564dffaeb3ab7c7d29f5961e347276731b76d9d'
-    oldFile: !uuid '90e6317ead93adfba1b6b3a4f062a201694e3638'
-  /Bootstrap.Client/Bootstrap.Client.csproj:
-    newFile: !uuid '8df541b887d46f8f0ebcf1438b5d083993726aa3'
-    oldFile: !uuid 'c2d9a2944ba312d8a29ef79d0b8b6d8286f59dc4'
-gitCommitId: !uuid 'aadb99957eae52d1b066305818bef1c91b949a01'
+    newFile: !uuid '0858a9d61a50425e65300cd6c1c3805034ef6f6a'
+    oldFile: !uuid '298bd8e8a76829bb2bfee92455b5965436bb303d'
+  /Bootstrap.DataAccess.MongoDB:
+    newFile: !uuid '9742285b1782f11a2711377f189eea66a5876344'
+    oldFile: !uuid '9ee7899f9b925e0c47b7e386cfbd5373d729c495'
+  /Bootstrap.DataAccess.MongoDB/Bootstrap.DataAccess.MongoDB.csproj:
+    newFile: !uuid '228da8d29a344c41e1536230d9ac64acc51822f4'
+    oldFile: !uuid '568e4f4eb65474e006a34b9116d603ca9c90af2a'
+  /UnitTest:
+    newFile: !uuid 'e98616b310e639edb61db8576da34d5138c6f483'
+    oldFile: !uuid '767e2ce40e6265065f41f21e6867b7443a440763'
+  /UnitTest/UnitTest.csproj:
+    newFile: !uuid '3ec8170baf59f23973ec6a6329e4a80ce830fe4e'
+    oldFile: !uuid '7c268e6018ded6737c08771f166c524b51319d0b'
+gitCommitId: !uuid 'fb666e8c357cf406dfcfb1ec6dc97038577b61cb'
 renames: {
   }
-revisionId: 1827
+revisionId: 1828
