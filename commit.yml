@@ -2,19 +2,19 @@
 branches: {
   }
 fileChange:
-  /DatabaseScripts:
-    newFile: !uuid '568f3e8c3f021a20809d27687c4f1682cb37143d'
-    oldFile: !uuid '32af1c689d1e2e684b4eca4ce0eb2782fa686b63'
-  /DatabaseScripts/MongoDB:
-    newFile: !uuid '4283af2427feac589e4239846b0a7fcd2aecc88f'
-    oldFile: !uuid '3bbda900dd0c722d9e03f39899c2b525f925aa60'
-  /DatabaseScripts/MongoDB/Roles.js:
-    newFile: !uuid '5544962c36ab16a555ed4b23fec71b1e2fd56f29'
-    oldFile: !uuid '08f800925476025c274482139da5bffbeeb560ef'
-  /DatabaseScripts/MongoDB/Users.js:
-    newFile: !uuid 'b7b68ff411c85236aaafc00d4f9334bb99453d71'
-    oldFile: !uuid '80aca43adca3a374676a8d1c2313b4e29a7e5cc4'
-gitCommitId: !uuid '44a390957d7f2cafd47c03e93632df64ceb85041'
+  /Bootstrap.Admin:
+    newFile: !uuid '6d81de5a986ed9427301e05a0965b2432fe7a31b'
+    oldFile: !uuid '49e9986157591bb9a27fd1af4462a4b788f3eacd'
+  /Bootstrap.Admin/wwwroot:
+    newFile: !uuid 'ac622df012a29fceb52e63bb44eca776ae2c8e2f'
+    oldFile: !uuid 'b2788719d46eec1e449bed2b632ca435a8513330'
+  /Bootstrap.Admin/wwwroot/css:
+    newFile: !uuid 'ec81e7c358403f2c0c3bb39875307057d17a733b'
+    oldFile: !uuid '32f83805053faad54086bed27bc902b8f1f6b03e'
+  /Bootstrap.Admin/wwwroot/css/site-responsive.css:
+    newFile: !uuid 'e99f26ff247e94ae557ab0b6b935e0bad1aa71b0'
+    oldFile: !uuid '680d35fd8b795279653830639253edb76d08d560'
+gitCommitId: !uuid 'b02b0c250bd1e6b65af6ab243b9946d87cb5edd9'
 renames: {
   }
-revisionId: 1816
+revisionId: 1817
