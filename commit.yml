@@ -2,22 +2,19 @@
 branches: {
   }
 fileChange:
-  /Bootstrap.Admin:
-    newFile: !uuid '49e9986157591bb9a27fd1af4462a4b788f3eacd'
-    oldFile: !uuid 'a9619804cbdcec942a1078149ec48a4b76044f53'
-  /Bootstrap.Admin/wwwroot:
-    newFile: !uuid 'b2788719d46eec1e449bed2b632ca435a8513330'
-    oldFile: !uuid '03b0de631de1f49b954f78d1459255a85ff3d9c9'
-  /Bootstrap.Admin/wwwroot/lib:
-    newFile: !uuid '64b463ab84ec3778c1edbffdcd04a771d0c414b7'
-    oldFile: !uuid 'ed3bf99a3351089467918c5b5d1440f6c08dc5a5'
-  /Bootstrap.Admin/wwwroot/lib/longbow:
-    newFile: !uuid '29ec2588565cd78105c88dce6e5dc6712b686263'
-    oldFile: !uuid '15f90f66cfeffad02a727bf695d319ce7a219b12'
-  /Bootstrap.Admin/wwwroot/lib/longbow/longbow.common.js:
-    newFile: !uuid '4a6a3632391e7e6e5fc1c4b879b0aa52b15e93ec'
-    oldFile: !uuid 'f200abe36f827f6393214e26d19b70e03695bb08'
-gitCommitId: !uuid 'ec3de4fd96af1aaefe46c3ba075a79953de8e37d'
+  /DatabaseScripts:
+    newFile: !uuid '568f3e8c3f021a20809d27687c4f1682cb37143d'
+    oldFile: !uuid '32af1c689d1e2e684b4eca4ce0eb2782fa686b63'
+  /DatabaseScripts/MongoDB:
+    newFile: !uuid '4283af2427feac589e4239846b0a7fcd2aecc88f'
+    oldFile: !uuid '3bbda900dd0c722d9e03f39899c2b525f925aa60'
+  /DatabaseScripts/MongoDB/Roles.js:
+    newFile: !uuid '5544962c36ab16a555ed4b23fec71b1e2fd56f29'
+    oldFile: !uuid '08f800925476025c274482139da5bffbeeb560ef'
+  /DatabaseScripts/MongoDB/Users.js:
+    newFile: !uuid 'b7b68ff411c85236aaafc00d4f9334bb99453d71'
+    oldFile: !uuid '80aca43adca3a374676a8d1c2313b4e29a7e5cc4'
+gitCommitId: !uuid '44a390957d7f2cafd47c03e93632df64ceb85041'
 renames: {
   }
-revisionId: 1815
+revisionId: 1816
