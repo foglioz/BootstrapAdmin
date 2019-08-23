@@ -2,13 +2,19 @@
 branches: {
   }
 fileChange:
-  /Bootstrap.DataAccess.MongoDB:
-    newFile: !uuid '9ee7899f9b925e0c47b7e386cfbd5373d729c495'
-    oldFile: !uuid '9045f95c036c9bc3478df34352499f7fb3fefd12'
-  /Bootstrap.DataAccess.MongoDB/Menu.cs:
-    newFile: !uuid 'd48d9986bb0319b7cb2ca2c11e91000c7b23b82c'
-    oldFile: !uuid 'af546032ba6f1e95b5dc3f0eadc4051a134b5d30'
-gitCommitId: !uuid '81b33903633629174c500274c4ec3bc1a067f49b'
+  /Bootstrap.Admin:
+    newFile: !uuid '5dae85142f0569685bd210ed8191d26fab73de00'
+    oldFile: !uuid 'a3d2e54c3b94e9bba4df0f42c7ace10e2de6353e'
+  /Bootstrap.Admin/wwwroot:
+    newFile: !uuid 'c04abe5100e8cc9826141b99a369be678a89f57f'
+    oldFile: !uuid '189af1f657f19a4ad9afadce3af536f86d5db62e'
+  /Bootstrap.Admin/wwwroot/html:
+    newFile: !uuid '3a389aebcb42ecff594cb4f30573c97be83de258'
+    oldFile: !uuid 'cb5944dd9fd92e6d3d8a5fe90780854bd7f76dfa'
+  /Bootstrap.Admin/wwwroot/html/Healths-UI.html:
+    newFile: !uuid '4415f6e004faa203dce39be5b1d389687401c2ae'
+    oldFile: !uuid 'b674eab43586ab681136195306b4b6f8e029f951'
+gitCommitId: !uuid 'aadd01f98964b652f54a5c21fd6e613cf0c269e1'
 renames: {
   }
-revisionId: 1824
+revisionId: 1825
