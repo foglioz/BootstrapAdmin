@@ -2,16 +2,19 @@
 branches: {
   }
 fileChange:
-  /DatabaseScripts:
-    newFile: !uuid 'ab8016182eb6c40ea972fbfeadb7392de6de339b'
-    oldFile: !uuid '568f3e8c3f021a20809d27687c4f1682cb37143d'
-  /DatabaseScripts/MongoDB:
-    newFile: !uuid '7195141daf20dddbd6a5a6d1ffcbc1d6ba2c172d'
-    oldFile: !uuid '4283af2427feac589e4239846b0a7fcd2aecc88f'
-  /DatabaseScripts/MongoDB/Navigations.js:
-    newFile: !uuid 'dae954680224feb3e289c4d8f1c705907b0ddc6d'
-    oldFile: !uuid '07ce0c81129ede689fad0eecb4eac1c298bffea6'
-gitCommitId: !uuid '3df6d54905b46868f0b31f79610d724705c9bd01'
+  /Bootstrap.Admin:
+    newFile: !uuid '1170e71c99a709a5e473c8abea72722e8ee492db'
+    oldFile: !uuid 'ae59e14f4674f49b7d54b072e8a5d1ef71a6b6d7'
+  /Bootstrap.Admin/wwwroot:
+    newFile: !uuid '2d86c33593efc78f0fcdf62786f17858fdde8bbb'
+    oldFile: !uuid 'c04abe5100e8cc9826141b99a369be678a89f57f'
+  /Bootstrap.Admin/wwwroot/js:
+    newFile: !uuid '70aa157a2b7d776adf19109b2bb1f103554ea7cd'
+    oldFile: !uuid 'b52c7a285fba04f775328eca02af4259d2cc013f'
+  /Bootstrap.Admin/wwwroot/js/healths.js:
+    newFile: !uuid 'b5c9a773554649c71d4f38f8fead8191d9a58182'
+    oldFile: !uuid 'f859358eeafe15b82b10a8e486ca3c0c5a1d661d'
+gitCommitId: !uuid 'f7408115b95e23a757d6d9a4947197616ae5a0bc'
 renames: {
   }
-revisionId: 1834
+revisionId: 1835
