@@ -2,34 +2,40 @@
 branches: {
   }
 fileChange:
-  /Bootstrap.Admin:
-    newFile: !uuid '19b9ca65b96d6b5ae5cc52fcab8c9fb42b78a4bf'
-    oldFile: !uuid 'e6eb6565a010a5cd675f98f8cd113654d1e64662'
-  /Bootstrap.Admin/Views:
-    newFile: !uuid '6b218281b1ea3dac1ba2ee4d99430e8e23643fb5'
-    oldFile: !uuid '7db197c24529a0555e5da584ce718d93c2dc25f1'
-  /Bootstrap.Admin/Views/Admin:
-    newFile: !uuid '3e350e7fa2b895a22672374e64a35b38de9d35e3'
-    oldFile: !uuid '738c02fe2ec5dd3a01c1635270bbb1c4f740b370'
-  /Bootstrap.Admin/Views/Admin/Healths.cshtml:
-    newFile: !uuid '63705e2a2d2c9c8fed8c221d2f0bfa1267ffc412'
-    oldFile: !uuid 'f1d036c7d0202f2adb5f99c8234ba1702164b760'
-  /Bootstrap.Admin/wwwroot:
-    newFile: !uuid 'bb41d240f7db9cb34a072aa2640fc3da0cb3663e'
-    oldFile: !uuid 'ecd54b8712f39fe8a82b9472432bac524278741b'
-  /Bootstrap.Admin/wwwroot/css:
-    newFile: !uuid '4927065be239b1f4ee5059aa9ca5c832e2d71332'
-    oldFile: !uuid '975599b6b5c1cbd5d95444bb1626c1e142f51b3c'
-  /Bootstrap.Admin/wwwroot/css/theme.css:
-    newFile: !uuid '0a1db5e7725a638b9efd8e67c261a41aad80259e'
-    oldFile: !uuid '2254c60687e41266b6af77299ed39676dc524db8'
-  /Bootstrap.Admin/wwwroot/js:
-    newFile: !uuid 'd70f0f8ede4c545d1e662c6fced3a368e47a94fd'
-    oldFile: !uuid '70aa157a2b7d776adf19109b2bb1f103554ea7cd'
-  /Bootstrap.Admin/wwwroot/js/healths.js:
-    newFile: !uuid '45a57966368ea7fe38ed04e72390197389e8df68'
-    oldFile: !uuid 'b5c9a773554649c71d4f38f8fead8191d9a58182'
-gitCommitId: !uuid '1b7fec25e4369963c33c5a86d90a1b695722a9e9'
+  /Bootstrap.Client:
+    newFile: !uuid '5c46646fec85fdc61689665c86cdd40d6112bfc9'
+    oldFile: !uuid '1155e6669dc49210d318596db873cfa070c6bf5c'
+  /Bootstrap.Client/Controllers:
+    newFile: !uuid '967877bee1b4216c6be4e4e73dec552f0ad5acab'
+    oldFile: !uuid 'c3735703f572bb16c68aa0fae9aa854bee354e7b'
+  /Bootstrap.Client/Controllers/Api:
+    newFile: !uuid '378ac18fcf91522f76bee3d4870ad336879783f0'
+    oldFile: null
+  /Bootstrap.Client/Controllers/Api/CaptchaController.cs:
+    newFile: !uuid '8695b0aac84a253d4f699281038a157beb112d00'
+    oldFile: null
+  /Bootstrap.Client/wwwroot:
+    newFile: !uuid 'b2698839631f6bedfaef4a117963a19e5b9b1760'
+    oldFile: !uuid 'b48d6b38c52fc79fffc110b1a29bfc1ec1e9bb36'
+  /Bootstrap.Client/wwwroot/js:
+    newFile: !uuid 'a8dd4e28f330b4af47daa98e2545121b9fe2e14e'
+    oldFile: !uuid '6f424ef2945a8a569d751e7643602fa31645c724'
+  /Bootstrap.Client/wwwroot/js/index.js:
+    newFile: !uuid 'eb77000709f6a97ebd142136e14d2b3d04e55f42'
+    oldFile: !uuid '570822597862a8950cd8beac929abf35df9cd8dc'
+  /Bootstrap.Client/wwwroot/lib:
+    newFile: !uuid 'b514f83f3f62bafa98b0a40ba3cd876e2ffe322d'
+    oldFile: !uuid '25ddb048d5dd52f9df751175e0032e6a928a6e90'
+  /Bootstrap.Client/wwwroot/lib/captcha:
+    newFile: !uuid '0e5aee3f2dd40e039e6e6a2d15c88e068515161c'
+    oldFile: !uuid '0e5fae98b8b0808265135a641227a6b229a479df'
+  /Bootstrap.Client/wwwroot/lib/captcha/longbow.slidercaptcha.js:
+    newFile: !uuid '85774459b7b071a430080d87b88a5244bca68fdd'
+    oldFile: !uuid '8d5d74bfd88b3a51d2803c2c71d26c72d3479b7f'
+  /Bootstrap.Client/wwwroot/lib/captcha/slidercaptcha.css:
+    newFile: !uuid 'c2c8f10290998209e284a21e0d779715c83d7547'
+    oldFile: !uuid 'cf3e91be6c79bb84df6c3ce8c6182fade5f2ee60'
+gitCommitId: !uuid '17914936dcc19794629f3ca41ebdec031357c707'
 renames: {
   }
-revisionId: 1839
+revisionId: 1840
