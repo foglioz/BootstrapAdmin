@@ -3,12 +3,12 @@ branches: {
   }
 fileChange:
   /Bootstrap.Client:
-    newFile: !uuid 'bab16bd4a2cdcc3fdf664f6eff3835c744cb9ea6'
-    oldFile: !uuid '5d7f2378a8bdd063c205f11cfc5229afc53327e1'
-  /Bootstrap.Client/appsettings.Development.json:
-    newFile: !uuid '3bf827e67e2d960bac10c49683000ba5f27e1d00'
-    oldFile: !uuid 'fd291487a35342c0e773a48e2803d876094f3ae2'
-gitCommitId: !uuid 'b45dd2e89342cec31d1677daf33652891c433af5'
+    newFile: !uuid '3b83441f41f14d3fe6bd6aa05c4222397e04274f'
+    oldFile: !uuid 'bab16bd4a2cdcc3fdf664f6eff3835c744cb9ea6'
+  /Bootstrap.Client/Startup.cs:
+    newFile: !uuid 'a8f0e8dbb50ceb40a4131ec54369ef80cf39b342'
+    oldFile: !uuid 'ed3c491417797a0937becfa86c8aee94a137c59d'
+gitCommitId: !uuid 'd3159aaa9d541cc2468d0bc6de2b742bf555731d'
 renames: {
   }
-revisionId: 1864
+revisionId: 1865
