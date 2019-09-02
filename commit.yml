@@ -3,24 +3,42 @@ branches: {
   }
 fileChange:
   /Bootstrap.Admin:
-    newFile: !uuid '8c630afb5b121140fb19ea1ec170c6b06bd1ca8b'
-    oldFile: !uuid '74a1b148d01d9393494cfc6138385d10681a40c7'
-  /Bootstrap.Admin/Bootstrap.Admin.csproj:
-    newFile: !uuid 'c10a650a02cf627c54866462d38ca477b7023c9b'
-    oldFile: !uuid '701856296c612a1953707002dbbec55067798369'
-  /Bootstrap.Client:
-    newFile: !uuid 'f1039fc4df5560ed4f3fb5d4586bd03e6c468c53'
-    oldFile: !uuid '47454659de9d2e3928926ff762649f423b9f0a5d'
-  /Bootstrap.Client.DataAccess:
-    newFile: !uuid 'a3e4dea1107916e24a98b67e8f0d5acf695a55ac'
-    oldFile: !uuid '8709252ce3533b4c3fc40c2c1b305ffdc431e09e'
-  /Bootstrap.Client.DataAccess/Bootstrap.Client.DataAccess.csproj:
-    newFile: !uuid '26ade854b04196926a7d58aa352371324efa1490'
-    oldFile: !uuid 'c019aeabccbaf0bcdcfe81d332ef5ef3a12213af'
-  /Bootstrap.Client/Bootstrap.Client.csproj:
-    newFile: !uuid 'a327ca221f6fcc3c3ba33770f482e70298326d9e'
-    oldFile: !uuid '623a727dbc214de5d688f02c479b29d974da998c'
-gitCommitId: !uuid 'f61913b262838e49e6ad2a31fdc235558da861b5'
+    newFile: !uuid '60ba25d79fe67e3d7fa126b412955c5104725c43'
+    oldFile: !uuid '8c630afb5b121140fb19ea1ec170c6b06bd1ca8b'
+  /Bootstrap.Admin/HealthChecks:
+    newFile: !uuid 'f7a7ed6f48e7a44db786270c4755191ff1cdeddf'
+    oldFile: !uuid '86df395ede4ab8c84a25d064a34ea79536ca4c07'
+  /Bootstrap.Admin/HealthChecks/DBHealthCheck.cs:
+    newFile: !uuid '069a32e747d477624e12a2bef0cc9df1052e5fe1'
+    oldFile: !uuid '181d4b2da05ee3336a0c437753cc961f4ec3e7e9'
+  /UnitTest:
+    newFile: !uuid 'd8d9aee02432fc8290da755e04b10715be546241'
+    oldFile: !uuid '90096873ea95599e841f0599d8c31e07e90e9ae6'
+  /UnitTest/Bootstrap.Admin:
+    newFile: !uuid '65de44289a45451f49cab9d6afb9846aaea607dc'
+    oldFile: !uuid 'e887e4fedf248d793428d75d22984fb5f8e5f13c'
+  /UnitTest/Bootstrap.Admin/Api:
+    newFile: !uuid 'aad104a297e8085d22539b21337a30d9d2abced0'
+    oldFile: !uuid '24efa6864f3c7c1ff269b66cedf0c7a3b2e02c0d'
+  /UnitTest/Bootstrap.Admin/Api/HealthCheckTest.cs:
+    newFile: !uuid '5ce385bb6f6b327e897d6afa5717644e75597a6b'
+    oldFile: !uuid '5871acfcea1c0730a22817a134c480e7c995b93a'
+  /UnitTest/Bootstrap.Admin/Api/SQLServer:
+    newFile: !uuid '0d0f961eacd4b12418eff61910e356aad83e9bcc'
+    oldFile: !uuid 'c7c3fc4ea651113069ea1f0f219edc67dac7abb8'
+  /UnitTest/Bootstrap.Admin/Api/SQLServer/TracesTest.cs:
+    newFile: !uuid '7d23f39ef744402df97ef18e632d025b619cee0b'
+    oldFile: !uuid '36254607bee30f4f8ccd7bbdd6d78867daddeb31'
+  /UnitTest/Bootstrap.Admin/Controllers:
+    newFile: !uuid '33f9034c619b14889fc60e93fe9563b364cee703'
+    oldFile: !uuid '1318a9e58fc971bacc96af000f607903e99429c3'
+  /UnitTest/Bootstrap.Admin/Controllers/SQLServer:
+    newFile: !uuid '5cec78543caccc21031854ca8ce2fe18ca90d957'
+    oldFile: !uuid '48f2b0c46e852b9bab8b8a082b174a2ebfb0d17d'
+  /UnitTest/Bootstrap.Admin/Controllers/SQLServer/HealthCheck.cs:
+    newFile: !uuid 'df4830e70ea1adfe16a0a71aea50f6637f096a89'
+    oldFile: null
+gitCommitId: !uuid '6ff1dcba905fe11ad1633a6069767ecb0a7ad978'
 renames: {
   }
-revisionId: 1869
+revisionId: 1870
