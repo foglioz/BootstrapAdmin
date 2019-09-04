@@ -3,24 +3,30 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid 'a51f76c6d4d24d08aeab48a38d24eca70902d26b'
-    oldFile: !uuid '289c41c5bf44169d0fc63ebbc3f5bceb97580599'
+    newFile: !uuid '5f342179a9514601d57082a9f2be4ff82a85dcca'
+    oldFile: !uuid 'a51f76c6d4d24d08aeab48a38d24eca70902d26b'
   /src/admin:
-    newFile: !uuid '7dd3993185b30cdb1f3f7119a9bfdb63f27c104f'
-    oldFile: !uuid '15219b2ec35da341d90cb8cb825de06062386490'
+    newFile: !uuid 'c8a4e2c56905d446ac1e12a8cf1af0ce5e7a366d'
+    oldFile: !uuid '7dd3993185b30cdb1f3f7119a9bfdb63f27c104f'
   /src/admin/Bootstrap.Admin:
-    newFile: !uuid '9ddeba440b93471b96ce00829e707453d8245407'
-    oldFile: !uuid 'c884c86c8110bbb48c1168f3189b7ede1141f45e'
-  /src/admin/Bootstrap.Admin/Startup.cs:
-    newFile: !uuid '38ecee6d5b8bdaca9758cb6a34008ffb48f2098f'
-    oldFile: !uuid '3ac421b4e0c9706018b4aae402647182f5d0ea7f'
-  /src/admin/Bootstrap.Admin/Tasks:
-    newFile: !uuid '7567145870dcc21376cbdc6600035abe818e10f9'
-    oldFile: !uuid '43b3fc39ec4d05fad1607917ad52e1b7a4c906e6'
-  /src/admin/Bootstrap.Admin/Tasks/TasksExtensions.cs:
-    newFile: !uuid '0a699f4c3969bd903cc8a8df48eb0614dbe98882'
-    oldFile: !uuid '0b35919b3f58a723e21d31146e35364002d10e45'
-gitCommitId: !uuid 'bf51dca5d0a1a2c3d2a3a5634a219d79a0f69f24'
+    newFile: !uuid '7ec111ad9388ed647c3d2e2fcc4a6a4f6108130f'
+    oldFile: !uuid '9ddeba440b93471b96ce00829e707453d8245407'
+  /src/admin/Bootstrap.Admin/Bootstrap.Admin.csproj:
+    newFile: !uuid '2b57696070ea564dbafcd514b94541db0e382078'
+    oldFile: !uuid 'c10a650a02cf627c54866462d38ca477b7023c9b'
+  /src/admin/Bootstrap.Admin/Controllers:
+    newFile: !uuid '3708b57d5032c5883c3a651128757b105710714e'
+    oldFile: !uuid '2b584f9f9e6a423bd3c608f7cabf91a9d708c0ab'
+  /src/admin/Bootstrap.Admin/Controllers/Api:
+    newFile: !uuid 'd9b152f6a14ee1d167c59030f36e17e80d33e45f'
+    oldFile: !uuid '6dd910b0dddb4ca8969f6ada704636daba717e36'
+  /src/admin/Bootstrap.Admin/Controllers/Api/TasksLogController.cs:
+    newFile: !uuid '85ce98a3665f9ef656fbc3433b723a4e5c962b94'
+    oldFile: !uuid '7e8301b0ccebbc21daeb2bbd2bf8a0826c11aa2f'
+  /src/admin/Bootstrap.Admin/appsettings.json:
+    newFile: !uuid '6743df1e9e26439adfb7f03fd8bb53d4e60658ac'
+    oldFile: !uuid 'cd10f7af7319e3f4019a4c904cb34085f49eb5e2'
+gitCommitId: !uuid '37121866e38f72eeefff23dc87aebfc7e48a1c04'
 renames: {
   }
-revisionId: 1872
+revisionId: 1873
