@@ -2,25 +2,52 @@
 branches: {
   }
 fileChange:
+  /.github:
+    newFile: !uuid 'f3fd4a62c7e913a4bd99338b001e8feb21af10a2'
+    oldFile: null
+  /.github/workflows:
+    newFile: !uuid '910974f60be85ceacf464a8c4939770e8569631a'
+    oldFile: null
+  /.github/workflows/build.yml:
+    newFile: !uuid 'ca93100e6421f41498bd99b729bab59da6572ca3'
+    oldFile: null
+  /.github/workflows/docker.yml:
+    newFile: !uuid 'dd3f45e2ee65efebf62141b30644be1fa73dd036'
+    oldFile: null
+  /.gitignore:
+    newFile: !uuid '3f99431efcc7b5ef7a736899665e8e907522f7bf'
+    oldFile: !uuid 'c6b305e5489bd790e957c3bb82d600a4f0b7a8e9'
+  /Directory.Build.props:
+    newFile: !uuid '9df49bac2193aadc2ff0dd80e7399286f0ba9454'
+    oldFile: !uuid '278091a619a3a0b8de9a1ea7a566bed79fd8f77d'
+  /scripts:
+    newFile: !uuid '4176c2f819bc83300f6ba6b7802a5730e5dbaf55'
+    oldFile: !uuid '296f7f59e6a0467c72642d3430421d015107de6f'
+  /scripts/Longbow.lic:
+    newFile: null
+    oldFile: !uuid 'fe07f1d50672beff818d0824fc43671b9fe2c8aa'
   /src:
-    newFile: !uuid '896778e0b09a9560e493c0b47b9599b03716d9bb'
-    oldFile: !uuid '5f342179a9514601d57082a9f2be4ff82a85dcca'
+    newFile: !uuid '17f2ccc211916788bebf24ccf485b2e3d3d91f90'
+    oldFile: !uuid '896778e0b09a9560e493c0b47b9599b03716d9bb'
   /src/admin:
-    newFile: !uuid '65d3948725b27706eb76d37136f639cce1d2069d'
-    oldFile: !uuid 'c8a4e2c56905d446ac1e12a8cf1af0ce5e7a366d'
+    newFile: !uuid 'dd3c72e819785431b740eb06ebfc806b1aacd5e4'
+    oldFile: !uuid '65d3948725b27706eb76d37136f639cce1d2069d'
   /src/admin/Bootstrap.Admin:
-    newFile: !uuid 'c572947415d9b27b75570b00b8823917d5e5a4c5'
-    oldFile: !uuid '7ec111ad9388ed647c3d2e2fcc4a6a4f6108130f'
-  /src/admin/Bootstrap.Admin/Bootstrap.Admin.csproj:
-    newFile: !uuid 'd2f7685a469cff0645a4d8c04ac97436cea44d0a'
-    oldFile: !uuid '2b57696070ea564dbafcd514b94541db0e382078'
-  /src/admin/Bootstrap.Admin/Tasks:
-    newFile: !uuid '9257c0771792978b81bb01173632f404a7cacfee'
-    oldFile: !uuid '7567145870dcc21376cbdc6600035abe818e10f9'
-  /src/admin/Bootstrap.Admin/Tasks/TasksExtensions.cs:
-    newFile: !uuid '08e8b2f597d2266fe4aebc52ef5afa448d97f032'
-    oldFile: !uuid '0a699f4c3969bd903cc8a8df48eb0614dbe98882'
-gitCommitId: !uuid '4f8a2748dd6701ee14e3f06ccafd86d7f2f293b5'
-renames: {
-  }
-revisionId: 1874
+    newFile: !uuid '98de77d8c942cc860a36f583c4281f233cf2cd27'
+    oldFile: !uuid 'c572947415d9b27b75570b00b8823917d5e5a4c5'
+  /src/admin/Bootstrap.Admin/Dockerfile:
+    newFile: !uuid '9d5bfa4fc16138ddd6dce16b4f1fe8cd41f40486'
+    oldFile: !uuid '04979df9040bfb4dfe23f24797c54d6e1f40952b'
+  /src/admin/Bootstrap.Admin/Linux.Dockerfile:
+    newFile: !uuid 'fe4ea758056adccc1a25be6808d648212e4f843b'
+    oldFile: !uuid '3df692f5495c69c25d10c8214b55f613652d9777'
+  /src/admin/keys:
+    newFile: !uuid '787f11254e7745bab6b3213a7d6c4d67b360de77'
+    oldFile: null
+  /src/admin/keys/Longbow.lic:
+    newFile: !uuid 'fe07f1d50672beff818d0824fc43671b9fe2c8aa'
+    oldFile: null
+gitCommitId: !uuid 'b9710a09841ace024c35711372eccf93ff17c359'
+renames:
+  /src/admin/keys/Longbow.lic: /scripts/Longbow.lic
+revisionId: 1875
