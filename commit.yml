@@ -2,34 +2,22 @@
 branches: {
   }
 fileChange:
-  /src:
-    newFile: !uuid 'ad6fb36cf2df221a7c2ee97d0175ea31d3c8ddc1'
-    oldFile: !uuid '17f2ccc211916788bebf24ccf485b2e3d3d91f90'
-  /src/admin:
-    newFile: !uuid '402870ac6696d3382258f582d328fe3a12a9dbbd'
-    oldFile: !uuid 'dd3c72e819785431b740eb06ebfc806b1aacd5e4'
-  /src/admin/Bootstrap.Admin:
-    newFile: !uuid 'e0f0195b04e8d7cf50bb85188eaf2d3001549d9d'
-    oldFile: !uuid '98de77d8c942cc860a36f583c4281f233cf2cd27'
-  /src/admin/Bootstrap.Admin/Dockerfile:
-    newFile: !uuid 'f91193160c42f7f869f48596d00f5d934bf8ea04'
-    oldFile: !uuid '9d5bfa4fc16138ddd6dce16b4f1fe8cd41f40486'
-  /src/admin/Bootstrap.Admin/Linux.Dockerfile:
-    newFile: !uuid '89636912f5d92a723f806d84bc8311e931c83ca9'
-    oldFile: !uuid 'fe4ea758056adccc1a25be6808d648212e4f843b'
-  /src/admin/Bootstrap.Admin/appsettings.Development.json:
-    newFile: !uuid 'e374e0cab4378face56e2b030bfaf1ee06b18aff'
-    oldFile: !uuid 'f85934223b7bcc3d07a7e52a8096fc53b540a584'
-  /src/admin/Bootstrap.Admin/appsettings.json:
-    newFile: !uuid '89b4c6d383bda2c9b865239f54837cda5389bf0c'
-    oldFile: !uuid '6743df1e9e26439adfb7f03fd8bb53d4e60658ac'
-  /src/admin/keys:
-    newFile: !uuid '75a7293a8ee629bfcda22baec7ddfb2fe99e8a65'
-    oldFile: !uuid '787f11254e7745bab6b3213a7d6c4d67b360de77'
-  /src/admin/keys/appsettings.Production.json:
-    newFile: !uuid 'dfcc36865411008e8c76a68b5c81ba6867ceeb56'
-    oldFile: null
-gitCommitId: !uuid 'b27e904af0b59714d497ee49bb839a9fc7fca811'
+  /.github:
+    newFile: !uuid '0ae7c967421c3f9ac83e24ea3eb0608e240489e9'
+    oldFile: !uuid 'f3fd4a62c7e913a4bd99338b001e8feb21af10a2'
+  /.github/workflows:
+    newFile: !uuid '851301806490c9a5e7a50d87fead4cd9732b13ac'
+    oldFile: !uuid '910974f60be85ceacf464a8c4939770e8569631a'
+  /.github/workflows/build.yml:
+    newFile: !uuid 'd64ff3565d71d61393b6f6197c442e48c8ae074c'
+    oldFile: !uuid 'ca93100e6421f41498bd99b729bab59da6572ca3'
+  /.github/workflows/docker.yml:
+    newFile: !uuid '42fc1fc4c9fdb6ffec7b278d775baa246a937760'
+    oldFile: !uuid 'dd3f45e2ee65efebf62141b30644be1fa73dd036'
+  /appveyor.build.ps1:
+    newFile: !uuid '6e0544956150205887d3c6490624795a320ba367'
+    oldFile: !uuid '8e3de630cae8b0ee1b60cf064b8fd6feaf207916'
+gitCommitId: !uuid '3b42178f2a1e07145accb0f6d4d18981f5048f7a'
 renames: {
   }
-revisionId: 1876
+revisionId: 1877
