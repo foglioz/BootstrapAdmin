@@ -3,30 +3,24 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid '5f342179a9514601d57082a9f2be4ff82a85dcca'
-    oldFile: !uuid 'a51f76c6d4d24d08aeab48a38d24eca70902d26b'
+    newFile: !uuid '896778e0b09a9560e493c0b47b9599b03716d9bb'
+    oldFile: !uuid '5f342179a9514601d57082a9f2be4ff82a85dcca'
   /src/admin:
-    newFile: !uuid 'c8a4e2c56905d446ac1e12a8cf1af0ce5e7a366d'
-    oldFile: !uuid '7dd3993185b30cdb1f3f7119a9bfdb63f27c104f'
+    newFile: !uuid '65d3948725b27706eb76d37136f639cce1d2069d'
+    oldFile: !uuid 'c8a4e2c56905d446ac1e12a8cf1af0ce5e7a366d'
   /src/admin/Bootstrap.Admin:
-    newFile: !uuid '7ec111ad9388ed647c3d2e2fcc4a6a4f6108130f'
-    oldFile: !uuid '9ddeba440b93471b96ce00829e707453d8245407'
+    newFile: !uuid 'c572947415d9b27b75570b00b8823917d5e5a4c5'
+    oldFile: !uuid '7ec111ad9388ed647c3d2e2fcc4a6a4f6108130f'
   /src/admin/Bootstrap.Admin/Bootstrap.Admin.csproj:
-    newFile: !uuid '2b57696070ea564dbafcd514b94541db0e382078'
-    oldFile: !uuid 'c10a650a02cf627c54866462d38ca477b7023c9b'
-  /src/admin/Bootstrap.Admin/Controllers:
-    newFile: !uuid '3708b57d5032c5883c3a651128757b105710714e'
-    oldFile: !uuid '2b584f9f9e6a423bd3c608f7cabf91a9d708c0ab'
-  /src/admin/Bootstrap.Admin/Controllers/Api:
-    newFile: !uuid 'd9b152f6a14ee1d167c59030f36e17e80d33e45f'
-    oldFile: !uuid '6dd910b0dddb4ca8969f6ada704636daba717e36'
-  /src/admin/Bootstrap.Admin/Controllers/Api/TasksLogController.cs:
-    newFile: !uuid '85ce98a3665f9ef656fbc3433b723a4e5c962b94'
-    oldFile: !uuid '7e8301b0ccebbc21daeb2bbd2bf8a0826c11aa2f'
-  /src/admin/Bootstrap.Admin/appsettings.json:
-    newFile: !uuid '6743df1e9e26439adfb7f03fd8bb53d4e60658ac'
-    oldFile: !uuid 'cd10f7af7319e3f4019a4c904cb34085f49eb5e2'
-gitCommitId: !uuid '37121866e38f72eeefff23dc87aebfc7e48a1c04'
+    newFile: !uuid 'd2f7685a469cff0645a4d8c04ac97436cea44d0a'
+    oldFile: !uuid '2b57696070ea564dbafcd514b94541db0e382078'
+  /src/admin/Bootstrap.Admin/Tasks:
+    newFile: !uuid '9257c0771792978b81bb01173632f404a7cacfee'
+    oldFile: !uuid '7567145870dcc21376cbdc6600035abe818e10f9'
+  /src/admin/Bootstrap.Admin/Tasks/TasksExtensions.cs:
+    newFile: !uuid '08e8b2f597d2266fe4aebc52ef5afa448d97f032'
+    oldFile: !uuid '0a699f4c3969bd903cc8a8df48eb0614dbe98882'
+gitCommitId: !uuid '4f8a2748dd6701ee14e3f06ccafd86d7f2f293b5'
 renames: {
   }
-revisionId: 1873
+revisionId: 1874
