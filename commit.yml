@@ -2,10 +2,29 @@
 branches: {
   }
 fileChange:
-  /appveyor.test.ps1:
-    newFile: !uuid '3460bb9f45d5062ed2ec28677aa9d718a21c969a'
-    oldFile: !uuid '4b57f40f4051a6a447c85dbbb6ec60b652f3f66e'
-gitCommitId: !uuid '339b6ebc654e4827eafc256a37d9c876fae10f3a'
-renames: {
-  }
-revisionId: 1883
+  /publish-admin.sh:
+    newFile: !uuid '00fe27b090feb97ef470dd4d41083c72b992176e'
+    oldFile: null
+  /publish-client.sh:
+    newFile: !uuid 'ad926b27f4ffadee2c02a2dd1d257e5c27b836b0'
+    oldFile: null
+  /scripts:
+    newFile: !uuid 'ab8016182eb6c40ea972fbfeadb7392de6de339b'
+    oldFile: !uuid '4176c2f819bc83300f6ba6b7802a5730e5dbaf55'
+  /scripts/admin.sh:
+    newFile: null
+    oldFile: !uuid '00fe27b090feb97ef470dd4d41083c72b992176e'
+  /scripts/client.sh:
+    newFile: null
+    oldFile: !uuid 'ad926b27f4ffadee2c02a2dd1d257e5c27b836b0'
+  /watch-run-admin.sh:
+    newFile: !uuid '5d46563765a6b307848c2bf73b24407e74a82007'
+    oldFile: null
+  /watch-run-client.sh:
+    newFile: !uuid '00f6d77d246e8b59a56c3c1c67a44cbb271958ba'
+    oldFile: null
+gitCommitId: !uuid '68fb76c385848369ec0aa4c088ffe998297e4774'
+renames:
+  /publish-admin.sh: /scripts/admin.sh
+  /publish-client.sh: /scripts/client.sh
+revisionId: 1884
