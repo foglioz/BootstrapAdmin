@@ -2,29 +2,25 @@
 branches: {
   }
 fileChange:
-  /publish-admin.sh:
-    newFile: !uuid '00fe27b090feb97ef470dd4d41083c72b992176e'
-    oldFile: null
-  /publish-client.sh:
-    newFile: !uuid 'ad926b27f4ffadee2c02a2dd1d257e5c27b836b0'
-    oldFile: null
-  /scripts:
-    newFile: !uuid 'ab8016182eb6c40ea972fbfeadb7392de6de339b'
-    oldFile: !uuid '4176c2f819bc83300f6ba6b7802a5730e5dbaf55'
-  /scripts/admin.sh:
-    newFile: null
-    oldFile: !uuid '00fe27b090feb97ef470dd4d41083c72b992176e'
-  /scripts/client.sh:
-    newFile: null
-    oldFile: !uuid 'ad926b27f4ffadee2c02a2dd1d257e5c27b836b0'
-  /watch-run-admin.sh:
-    newFile: !uuid '5d46563765a6b307848c2bf73b24407e74a82007'
-    oldFile: null
-  /watch-run-client.sh:
-    newFile: !uuid '00f6d77d246e8b59a56c3c1c67a44cbb271958ba'
-    oldFile: null
-gitCommitId: !uuid '68fb76c385848369ec0aa4c088ffe998297e4774'
-renames:
-  /publish-admin.sh: /scripts/admin.sh
-  /publish-client.sh: /scripts/client.sh
-revisionId: 1884
+  /src:
+    newFile: !uuid '0f06a843e79090112ef0561e6ddad5987218c7f3'
+    oldFile: !uuid '38e62dc7b3eef602a25722d7abe07f11d22744ef'
+  /src/client:
+    newFile: !uuid 'a758eb72a8f98b4be6b1dd4c693cfa30ef42f1d5'
+    oldFile: !uuid 'bcc90aa78ef58daebc146affef0a2201a42f70c7'
+  /src/client/Bootstrap.Client:
+    newFile: !uuid '107948b2a624bc702a0f350719f307a22097e231'
+    oldFile: !uuid 'e16a2655f4793a303f9e22b615ec7a3c9973dfa1'
+  /src/client/Bootstrap.Client/wwwroot:
+    newFile: !uuid '0782878e3b4f00a8db7cf62c37efd67c424310ae'
+    oldFile: !uuid '346fa0c5f1bc4d88592eeeadb018d6f5d0c348c6'
+  /src/client/Bootstrap.Client/wwwroot/css:
+    newFile: !uuid 'ba1699eacb12b1495e23a5c9f356b4476a98a41b'
+    oldFile: !uuid '0155afc6837cf386b79627cada10b0cd021ea37c'
+  /src/client/Bootstrap.Client/wwwroot/css/site.css:
+    newFile: !uuid '031b9f123e3fa4eded677ac6a733251fa70cd938'
+    oldFile: !uuid '82ac46363aab9f9034a0c247e9c98281b72f02a7'
+gitCommitId: !uuid 'f433e0455da6e62351bb622c2b437c488b8181a2'
+renames: {
+  }
+revisionId: 1885
