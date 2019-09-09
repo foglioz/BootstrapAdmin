@@ -2,52 +2,22 @@
 branches: {
   }
 fileChange:
-  /scripts:
-    newFile: !uuid 'e97fe0403befba361f95957f4d519f38e80a8848'
-    oldFile: !uuid 'ab8016182eb6c40ea972fbfeadb7392de6de339b'
-  /scripts/MongoDB:
-    newFile: !uuid '008b79aa7805d83a647fb5ea4581b10b279e8ba9'
-    oldFile: !uuid '7195141daf20dddbd6a5a6d1ffcbc1d6ba2c172d'
-  /scripts/MongoDB/Dicts.js:
-    newFile: !uuid '94d2d0e897ce3208607a1aedd19219e9e9cd582d'
-    oldFile: !uuid '85cf3e31c2db669e1b371114e309a327425a9016'
-  /scripts/MySQL:
-    newFile: !uuid '32f2977e2acfb5b8724c5ad6e7fd772890f3f0da'
-    oldFile: !uuid '6076a40200f601fd85e6d76532e86b3975378114'
-  /scripts/MySQL/initData.sql:
-    newFile: !uuid 'a07a0cb11a8fd44bcc04bcfd3077c51f3233281f'
-    oldFile: !uuid '532fe61676bc35dc4965757628e2cd18f2211c28'
-  /scripts/Postgresql:
-    newFile: !uuid '957ead0cb8e0a9951d2856acc7e6aebf39629da3'
-    oldFile: !uuid '4bdeb2bf567fe40d3265d639f81b878cfdb548c9'
-  /scripts/Postgresql/initData.sql:
-    newFile: !uuid 'c1de7f205e06f22d09402b5f25cf086681e18df9'
-    oldFile: !uuid 'f2807fb587c8058b00ecfe394cda87b5f4491bfb'
-  /scripts/SQLite:
-    newFile: !uuid 'a296ef6f18c34b65a13df1c705121af39d45b370'
-    oldFile: !uuid '3bb49b2ff5cab45f9385d2a60793b907f71f24a9'
-  /scripts/SQLite/InitData.sql:
-    newFile: !uuid 'd88c59f3c443286f295a1d03aac4d06ec553a671'
-    oldFile: !uuid 'dc1b1f50f8385a18e55f467512d44ede67a1ffd9'
-  /scripts/SqlServer:
-    newFile: !uuid '462907f04f3d25e4dae0f56e491ce32d4c468ed9'
-    oldFile: !uuid '0c775378d1a47cb8f040fe64b524b139abf09707'
-  /scripts/SqlServer/InitData.sql:
-    newFile: !uuid '21a87c1ffc2847c1d3f73db6a39a887671848a9f'
-    oldFile: !uuid 'a3f2f8ff1d9a122cef64d5cdd9f1b51e602630fc'
   /src:
-    newFile: !uuid 'ec621a43ac8c45cdc02ebf0c89c16bfdf67d46c5'
-    oldFile: !uuid '0f06a843e79090112ef0561e6ddad5987218c7f3'
-  /src/admin:
-    newFile: !uuid '3f5f77b0ca840773d9b0571a90b46f469fb7f00a'
-    oldFile: !uuid 'fa8fd8c896b3bae64df9cb6799a5cc106f845ea5'
-  /src/admin/Bootstrap.Admin:
-    newFile: !uuid 'ebf1c864296a1d37426747d42c3f0072dd88c626'
-    oldFile: !uuid '975a771fac85c321303edd5771df6652b6ebb890'
-  /src/admin/Bootstrap.Admin/BootstrapAdmin.db:
-    newFile: !uuid '51aadda7a73887a91f45e44e61589ccee56a240a'
-    oldFile: !uuid 'dcb4bafbb306c2f110f9c3c09fe1add45477be08'
-gitCommitId: !uuid 'e8cd9d293705d2aecf9c5646c321c62b0ee5eaf3'
+    newFile: !uuid 'c481a86d4d9823fa6b2650265ce0dc0d7e16472f'
+    oldFile: !uuid 'ec621a43ac8c45cdc02ebf0c89c16bfdf67d46c5'
+  /src/client:
+    newFile: !uuid '179182637a736a495d01f382de0b9af8ff27e951'
+    oldFile: !uuid 'a758eb72a8f98b4be6b1dd4c693cfa30ef42f1d5'
+  /src/client/Bootstrap.Client:
+    newFile: !uuid '99224a42f6ec790542d4c40ebee918b334e5862c'
+    oldFile: !uuid '107948b2a624bc702a0f350719f307a22097e231'
+  /src/client/Bootstrap.Client/wwwroot:
+    newFile: !uuid '45a299829d4e0cc80deb7966739edbd0cb64f61f'
+    oldFile: !uuid '0782878e3b4f00a8db7cf62c37efd67c424310ae'
+  /src/client/Bootstrap.Client/wwwroot/favicon.png:
+    newFile: !uuid '05a4ed7ff621451c62c2c09a17d6ce0fee48c911'
+    oldFile: null
+gitCommitId: !uuid '68402808b52196f421f08edf888fcd9dde8cb42c'
 renames: {
   }
-revisionId: 1886
+revisionId: 1887
