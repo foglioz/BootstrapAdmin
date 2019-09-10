@@ -3,21 +3,18 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid '1db187753986fdc1310608de88fe382829f486fa'
-    oldFile: !uuid '5a2757a836852d9db7d024bb83b99767278b4d9d'
+    newFile: !uuid '2741a47f68b7627e66312a9e3306e60d63fdab77'
+    oldFile: !uuid '1db187753986fdc1310608de88fe382829f486fa'
   /src/admin:
-    newFile: !uuid '1914760c0c49ff6d61d9218db923ac32d293865c'
-    oldFile: !uuid '9e845d56a3f800cb211a9b43ba8f17c2cacf33a8'
+    newFile: !uuid 'c37ca3d1e57fb67831d4a375e3f0adb82eaa2336'
+    oldFile: !uuid '1914760c0c49ff6d61d9218db923ac32d293865c'
   /src/admin/Bootstrap.Admin:
-    newFile: !uuid '07d01070fad757fe98b29c2003f026ff12aa8130'
-    oldFile: !uuid '84b1095d0eb557ea7403250ef3c6a451e1629823'
-  /src/admin/Bootstrap.Admin/Tasks:
-    newFile: !uuid '5cb47b400c46a84e91a548da3237ee47039607ab'
-    oldFile: !uuid 'fda4df25bbc1ab8683264d9b3676b3a1500ffd1a'
-  /src/admin/Bootstrap.Admin/Tasks/TasksExtensions.cs:
-    newFile: !uuid '5dab2e4d2e3e5ba5321b7077ea223c14f0b373cd'
-    oldFile: !uuid 'e11237cb54dc3bd637eb5faa55cabf85630ce78f'
-gitCommitId: !uuid '02ed7d6507cb95748cd19d1ed71e30d1c8d153fd'
+    newFile: !uuid '0e31482f0086e489f53beab2bdb928dd1b4d1121'
+    oldFile: !uuid '07d01070fad757fe98b29c2003f026ff12aa8130'
+  /src/admin/Bootstrap.Admin/Bootstrap.Admin.csproj:
+    newFile: !uuid 'd8ed7653ef6b512ed833fa35b91c044f51bfc397'
+    oldFile: !uuid '019aaf783e649cea4269e7f981acee4e1c003328'
+gitCommitId: !uuid '17d5139608ace7b71e2aab41c9fbe139bc464dba'
 renames: {
   }
-revisionId: 1891
+revisionId: 1892
