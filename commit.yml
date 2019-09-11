@@ -2,25 +2,13 @@
 branches: {
   }
 fileChange:
-  /src:
-    newFile: !uuid '278591bacd8553334ca19c118970856712089077'
-    oldFile: !uuid '6a9f89e146666f039ee60464e455bbe28f09b186'
-  /src/client:
-    newFile: !uuid '564b67ec6cc02e93a13164614ad1c87da2d8f0ed'
-    oldFile: !uuid '179182637a736a495d01f382de0b9af8ff27e951'
-  /src/client/Bootstrap.Client.DataAccess:
-    newFile: !uuid '65278cb5391b19aee07ef030888a6c2bd2322783'
-    oldFile: !uuid '94ced73f7be16891a01c5002711df9b0aa7821fe'
-  /src/client/Bootstrap.Client.DataAccess.MongoDB:
-    newFile: !uuid 'ede6867145ef7f0b0e9204be1143e9a49dfcb42f'
-    oldFile: !uuid '0a8407d3bd2cb9bcd022998a29bbf1e6a915660b'
-  /src/client/Bootstrap.Client.DataAccess.MongoDB/Role.cs:
-    newFile: !uuid '9c77443624000d300687da5a2cf1e24e376dc8a1'
-    oldFile: !uuid '0fddc518f55dc84b147e04f69ae094a2e97d4df4'
-  /src/client/Bootstrap.Client.DataAccess/Role.cs:
-    newFile: !uuid 'f6394775a28c63353e0264647c8ece467d0826c5'
-    oldFile: !uuid '126397828bd3157a68c386dd0932b1a88bb4f302'
-gitCommitId: !uuid '63948e970bb9652e562c9e25ada4d955f30d231c'
+  /README.md:
+    newFile: !uuid 'f30e25f0e0a3a684d1943ace3dccb4f827f090a2'
+    oldFile: !uuid 'ef9d4b5825f04cfe86f8eec486d336f6f50eb428'
+  /README.zh-CN.md:
+    newFile: !uuid 'c1e59c0bc75a59c5be0827b2f9fc2024e3de3b70'
+    oldFile: !uuid 'cc657bfdadc8ae169939d01f30c80346c923d9f5'
+gitCommitId: !uuid 'df11d3cc3c0111cc2d164bf886bba73c2fa496ea'
 renames: {
   }
-revisionId: 1897
+revisionId: 1898
