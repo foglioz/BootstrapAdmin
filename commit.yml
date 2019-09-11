@@ -3,24 +3,24 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid '6a9f89e146666f039ee60464e455bbe28f09b186'
-    oldFile: !uuid '69b77903e443f7fea81bb882ba4fc78f7107d4bc'
-  /src/admin:
-    newFile: !uuid 'e9c35d873b1cabd9352e09f59e6ec1cee2a49394'
-    oldFile: !uuid '00a71c92ecf6f3db924c4f319f4369b7927677d4'
-  /src/admin/Bootstrap.Admin:
-    newFile: !uuid '61f7bb20b18fcacc700e8038ac7380fd7df814fc'
-    oldFile: !uuid 'b09c43f6cd7cffb51ec33c37a23315e5f83d9d9e'
-  /src/admin/Bootstrap.Admin/wwwroot:
-    newFile: !uuid 'dd3f5899498bcbad802fb1657c44040326e4c360'
-    oldFile: !uuid 'b0a0462fd468f869ed4ea3c7a353355485fd9062'
-  /src/admin/Bootstrap.Admin/wwwroot/css:
-    newFile: !uuid 'ea69a9ba305b5495bfc9776f0ae4ab6184b6dbac'
-    oldFile: !uuid '08bd9688f6e3ecfcf550499389e9aeb76553a47c'
-  /src/admin/Bootstrap.Admin/wwwroot/css/theme.css:
-    newFile: !uuid 'e6960edd3443a2523a5873bddc74fe2f7e400f40'
-    oldFile: !uuid 'a3a2e4defa0376fde3530bd92d1f292803c08275'
-gitCommitId: !uuid 'c6a741ebb471f3b1f5a3b6e17d3492d6bf2f064f'
+    newFile: !uuid '278591bacd8553334ca19c118970856712089077'
+    oldFile: !uuid '6a9f89e146666f039ee60464e455bbe28f09b186'
+  /src/client:
+    newFile: !uuid '564b67ec6cc02e93a13164614ad1c87da2d8f0ed'
+    oldFile: !uuid '179182637a736a495d01f382de0b9af8ff27e951'
+  /src/client/Bootstrap.Client.DataAccess:
+    newFile: !uuid '65278cb5391b19aee07ef030888a6c2bd2322783'
+    oldFile: !uuid '94ced73f7be16891a01c5002711df9b0aa7821fe'
+  /src/client/Bootstrap.Client.DataAccess.MongoDB:
+    newFile: !uuid 'ede6867145ef7f0b0e9204be1143e9a49dfcb42f'
+    oldFile: !uuid '0a8407d3bd2cb9bcd022998a29bbf1e6a915660b'
+  /src/client/Bootstrap.Client.DataAccess.MongoDB/Role.cs:
+    newFile: !uuid '9c77443624000d300687da5a2cf1e24e376dc8a1'
+    oldFile: !uuid '0fddc518f55dc84b147e04f69ae094a2e97d4df4'
+  /src/client/Bootstrap.Client.DataAccess/Role.cs:
+    newFile: !uuid 'f6394775a28c63353e0264647c8ece467d0826c5'
+    oldFile: !uuid '126397828bd3157a68c386dd0932b1a88bb4f302'
+gitCommitId: !uuid '63948e970bb9652e562c9e25ada4d955f30d231c'
 renames: {
   }
-revisionId: 1896
+revisionId: 1897
