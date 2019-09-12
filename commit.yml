@@ -3,24 +3,27 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid '12f25bf2acc12816fbda271e0ca33ac7df434e73'
-    oldFile: !uuid '08216641d815a4e4e6da2735ffca438e31beb8b0'
+    newFile: !uuid '3191af591756d28fdd09e62e7483224ec0b07d2e'
+    oldFile: !uuid '12f25bf2acc12816fbda271e0ca33ac7df434e73'
   /src/admin:
-    newFile: !uuid '3c579596f23d0af4072dd9b36d734aaeba8a9cd2'
-    oldFile: !uuid 'c765c5bdf73c9f7fb914682b75e960c80644a997'
+    newFile: !uuid 'fb44913024604ac8dd317bafde57456e364a584e'
+    oldFile: !uuid '3c579596f23d0af4072dd9b36d734aaeba8a9cd2'
   /src/admin/Bootstrap.Admin:
-    newFile: !uuid '2282f68b7e2ca0f4e596ed2d7f23a43245e810b6'
-    oldFile: !uuid '9b5230b19ba5437172c8c5e944a7f99e8f4487f2'
-  /src/admin/Bootstrap.Admin/Views:
-    newFile: !uuid 'd48f78bd9455bc78855080fdd75599a4ee0ef5f8'
-    oldFile: !uuid '6f301960f68c781be7569ff16b2f7c607d71b58a'
-  /src/admin/Bootstrap.Admin/Views/Admin:
-    newFile: !uuid 'a79fb43bf7566395e4671500fa90e21aa982c499'
-    oldFile: !uuid '7d6ffb6d963176301a8cc850538d43d79097f2d2'
-  /src/admin/Bootstrap.Admin/Views/Admin/Users.cshtml:
-    newFile: !uuid 'deb8c3d451812303d53ec09d872fa43385f32fc8'
-    oldFile: !uuid 'be1389f703335949c04ccb39a9984cc1f2b72dc0'
-gitCommitId: !uuid '2f7265667a5d36c1c93c3d9043ce15b89efd27b5'
+    newFile: !uuid '7feddcbeb1c017942faf7a7b93c233e0ac87b13e'
+    oldFile: !uuid '2282f68b7e2ca0f4e596ed2d7f23a43245e810b6'
+  /src/admin/Bootstrap.Admin/Startup.cs:
+    newFile: !uuid 'dda51b60f81787c6ae4f7cc909972dbde344ff87'
+    oldFile: !uuid '22f17b49b79ac7f6679e00f5b929ef0454edcb91'
+  /src/admin/Bootstrap.DataAccess:
+    newFile: !uuid 'ab010d926b7a7d6c957bcb394576d4dea4c6b96c'
+    oldFile: !uuid '4ac4932ef66b6c9699c999b67ecad337736c6d44'
+  /src/admin/Bootstrap.DataAccess/Helper:
+    newFile: !uuid '305729a2cf29d85ecbe717225ca017c01c306388'
+    oldFile: !uuid 'd33a9364e37e550fb5bdd935f00ba97e64cc9914'
+  /src/admin/Bootstrap.DataAccess/Helper/TraceHelper.cs:
+    newFile: !uuid '030807f2349d4e73d4b8667d2ec700f9edc4adda'
+    oldFile: !uuid '7f483fd80c268dec52cf6c153fd88204afc23ea8'
+gitCommitId: !uuid '789685a2bae8244445df20401688770f5ed2986d'
 renames: {
   }
-revisionId: 1909
+revisionId: 1910
