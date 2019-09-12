@@ -3,33 +3,24 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid '611254610d59526b1910c98cb1c7f1652d3de205'
-    oldFile: !uuid 'd45189f2a8dd56efcb0729f63db7c73891752bd4'
+    newFile: !uuid '7b3bc85e6211bd539eae1744179c766c0e2e272b'
+    oldFile: !uuid '611254610d59526b1910c98cb1c7f1652d3de205'
   /src/admin:
-    newFile: !uuid 'e1bfaf35f83d0b6bb08c6df4815ed70b444f7ced'
-    oldFile: !uuid '68b009b769246db93afcd066b6890b02bf8115e9'
-  /src/admin/Bootstrap.Admin:
-    newFile: !uuid '880d8ca6bcc4238ec2d9d2801be808ca181f640e'
-    oldFile: !uuid '756b264177bbbc1c1c4bd5e9ca64ff843b5b88c2'
-  /src/admin/Bootstrap.Admin/Bootstrap.Admin.csproj:
-    newFile: !uuid '10c485b9ba9819f05fa82774e0b3c220fc2c01a7'
-    oldFile: !uuid '9efa674cda6413496eb94116e7053d49ecab1d6e'
+    newFile: !uuid '4063a7619cb49bcdb02ba7164c4b460f7ecdc026'
+    oldFile: !uuid 'e1bfaf35f83d0b6bb08c6df4815ed70b444f7ced'
   /src/admin/Bootstrap.DataAccess:
-    newFile: !uuid '439499f7c584195e24033b103854bb37be1d7763'
-    oldFile: !uuid '1d7728e95ba18ba54746fefb5eca69c02559e36b'
-  /src/admin/Bootstrap.DataAccess/Bootstrap.DataAccess.csproj:
-    newFile: !uuid '0f6817cbc2be7413d60084482a1016b7fa2df664'
-    oldFile: !uuid 'f94f9f4d7c878c285c3ac744f1307018ee6b4e6a'
-  /src/client:
-    newFile: !uuid 'fbbfeae1d106e851e28e9a2d11f8ec07443ae4bc'
-    oldFile: !uuid 'ddced075407b726b4253b49cdc84c6f10dc59ef2'
-  /src/client/Bootstrap.Client.DataAccess:
-    newFile: !uuid '08e5ac76c5da81082da8cc646996d6872349b8d7'
-    oldFile: !uuid '04e309765844e4f04535d57bc1540e75207bfe81'
-  /src/client/Bootstrap.Client.DataAccess/Bootstrap.Client.DataAccess.csproj:
-    newFile: !uuid 'd73cbb064e233c2a344ee02c40d987033648b820'
-    oldFile: !uuid '4ba979ac6114e05a56f28d5b2a303611d18b679f'
-gitCommitId: !uuid 'dac4e8da2aea3a919c46754fcecd4c896a2fb9e0'
+    newFile: !uuid '4ac4932ef66b6c9699c999b67ecad337736c6d44'
+    oldFile: !uuid '439499f7c584195e24033b103854bb37be1d7763'
+  /src/admin/Bootstrap.DataAccess/Helper:
+    newFile: !uuid 'd33a9364e37e550fb5bdd935f00ba97e64cc9914'
+    oldFile: !uuid 'b22c080d74c5bcca7aa4eeee757c7b0a99e59c62'
+  /src/admin/Bootstrap.DataAccess/Helper/RoleHelper.cs:
+    newFile: !uuid 'ba6666c93e259c0d34c8105938b4b07b0f977e5d'
+    oldFile: !uuid '43e5f8af4890307d06867c0a0bc9a0562af85ee0'
+  /src/admin/Bootstrap.DataAccess/Helper/UserHelper.cs:
+    newFile: !uuid 'a1eb66056b28343b684bf07483553b8ca86b0fd0'
+    oldFile: !uuid '9b37f018be6ecd641e09d9621a431c9b29fec8e3'
+gitCommitId: !uuid '02a1f349c0ce660643f4dcdeafee5137723a6041'
 renames: {
   }
-revisionId: 1905
+revisionId: 1906
