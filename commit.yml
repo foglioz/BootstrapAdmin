@@ -2,52 +2,10 @@
 branches: {
   }
 fileChange:
-  /scripts:
-    newFile: !uuid 'a65337bdba55928e3b79b999873a9eb9c6b923a5'
-    oldFile: !uuid 'e97fe0403befba361f95957f4d519f38e80a8848'
-  /scripts/MongoDB:
-    newFile: !uuid '69ed0021b53022862bd6fde133af7c90d7c0df05'
-    oldFile: !uuid '008b79aa7805d83a647fb5ea4581b10b279e8ba9'
-  /scripts/MongoDB/Users.js:
-    newFile: !uuid 'a91d53cdee3d473c86e958cf2b80710a00e8bdca'
-    oldFile: !uuid 'b7b68ff411c85236aaafc00d4f9334bb99453d71'
-  /scripts/MySQL:
-    newFile: !uuid 'ef8b7ddd32ade06b9e538fd273919109f75312ea'
-    oldFile: !uuid '32f2977e2acfb5b8724c5ad6e7fd772890f3f0da'
-  /scripts/MySQL/initData.sql:
-    newFile: !uuid '98488b891735d0717244a4475c4fa19198622418'
-    oldFile: !uuid 'a07a0cb11a8fd44bcc04bcfd3077c51f3233281f'
-  /scripts/Postgresql:
-    newFile: !uuid '361d108290f361f10f04adf622549ec8db878a9a'
-    oldFile: !uuid '957ead0cb8e0a9951d2856acc7e6aebf39629da3'
-  /scripts/Postgresql/initData.sql:
-    newFile: !uuid '4a09f4f601ea1507723962eba1f19ebadad4fe0e'
-    oldFile: !uuid 'c1de7f205e06f22d09402b5f25cf086681e18df9'
-  /scripts/SQLite:
-    newFile: !uuid 'd617a6795f1027f4d79dcac547614ff1aa9ecbb4'
-    oldFile: !uuid 'a296ef6f18c34b65a13df1c705121af39d45b370'
-  /scripts/SQLite/InitData.sql:
-    newFile: !uuid 'df82ac39b67dfff08840b539741e98f861d57fd7'
-    oldFile: !uuid 'd88c59f3c443286f295a1d03aac4d06ec553a671'
-  /scripts/SqlServer:
-    newFile: !uuid '975eba47053219215d2bf844bab9ffee096c24c2'
-    oldFile: !uuid '462907f04f3d25e4dae0f56e491ce32d4c468ed9'
-  /scripts/SqlServer/InitData.sql:
-    newFile: !uuid 'ea7b9a1707eeb68f702340e2174d636e7a5764ce'
-    oldFile: !uuid '21a87c1ffc2847c1d3f73db6a39a887671848a9f'
-  /src:
-    newFile: !uuid 'd1b8144d298950bb5f1f6339b79547b6a9353477'
-    oldFile: !uuid 'e1fbe1e4e461af2c6de1ee516da23ae989608281'
-  /src/admin:
-    newFile: !uuid '3fcb24aae78c6d192ac02a613fe5ecc4f39d475b'
-    oldFile: !uuid 'db350204e1bc710620c634a90e3099a45061a99d'
-  /src/admin/Bootstrap.Admin:
-    newFile: !uuid '756b264177bbbc1c1c4bd5e9ca64ff843b5b88c2'
-    oldFile: !uuid '51eaf67f469e49a62147152b189c44313aec912a'
-  /src/admin/Bootstrap.Admin/BootstrapAdmin.db:
-    newFile: !uuid 'd9a91589b1bb941d25a3203ef5ac29cf884dbe7e'
-    oldFile: !uuid '51aadda7a73887a91f45e44e61589ccee56a240a'
-gitCommitId: !uuid '3c317c12a362edbc02f4e546dec3025a330fe01d'
+  /appveyor.yml:
+    newFile: !uuid '8ff3909a6390f9180810ec6146f55b1b485fd298'
+    oldFile: !uuid '319b245c35c1c9febe7b328142442ed48247cba9'
+gitCommitId: !uuid 'd722b280615e5ab65347a02bc878207549724508'
 renames: {
   }
-revisionId: 1902
+revisionId: 1903
