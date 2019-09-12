@@ -2,19 +2,43 @@
 branches: {
   }
 fileChange:
+  /src:
+    newFile: !uuid 'e1fbe1e4e461af2c6de1ee516da23ae989608281'
+    oldFile: !uuid '6c315cc8a78107980609f85dfd736af3fbe6da17'
+  /src/admin:
+    newFile: !uuid 'db350204e1bc710620c634a90e3099a45061a99d'
+    oldFile: !uuid 'e1318092d92e13ac4bce4d76706664017af81754'
+  /src/admin/Bootstrap.Admin:
+    newFile: !uuid '51eaf67f469e49a62147152b189c44313aec912a'
+    oldFile: !uuid 'fd73cc848de6bb52e226521470d945c6554bd77b'
+  /src/admin/Bootstrap.Admin/Bootstrap.Admin.csproj:
+    newFile: !uuid '9efa674cda6413496eb94116e7053d49ecab1d6e'
+    oldFile: !uuid 'd8ed7653ef6b512ed833fa35b91c044f51bfc397'
+  /src/admin/Bootstrap.DataAccess:
+    newFile: !uuid '1d7728e95ba18ba54746fefb5eca69c02559e36b'
+    oldFile: !uuid '8119768aaa70f18142aff7939b81864ec9ddd1f9'
+  /src/admin/Bootstrap.DataAccess/Bootstrap.DataAccess.csproj:
+    newFile: !uuid 'f94f9f4d7c878c285c3ac744f1307018ee6b4e6a'
+    oldFile: !uuid 'fa810503c56ec925981e9f7cfddf472551dcdc61'
+  /src/client:
+    newFile: !uuid 'ddced075407b726b4253b49cdc84c6f10dc59ef2'
+    oldFile: !uuid 'ed712a8850733f49545e77c852508b8fee5b400f'
+  /src/client/Bootstrap.Client.DataAccess:
+    newFile: !uuid '04e309765844e4f04535d57bc1540e75207bfe81'
+    oldFile: !uuid '65278cb5391b19aee07ef030888a6c2bd2322783'
+  /src/client/Bootstrap.Client.DataAccess/Bootstrap.Client.DataAccess.csproj:
+    newFile: !uuid '4ba979ac6114e05a56f28d5b2a303611d18b679f'
+    oldFile: !uuid 'f7aa62d3f5ba90620637924a368e95520f3f556a'
   /test:
-    newFile: !uuid 'c02f4bd155aa739ed4956b5887b3edd4a34b493d'
-    oldFile: !uuid '8ae9413bc08a5b85539c98f66a49174b92dfe2e0'
+    newFile: !uuid '1d8a0877957e26c8bc7c05074cf033f1be2b471f'
+    oldFile: !uuid 'c02f4bd155aa739ed4956b5887b3edd4a34b493d'
   /test/UnitTest:
-    newFile: !uuid '19558c51e3821f0e5b4eff468e777b8571dcf900'
-    oldFile: !uuid '18bf4dd332d5d29fadd67060d442f1adf3054cb9'
-  /test/UnitTest/appsettings.appveyor.json:
-    newFile: !uuid 'da020ae3eff61b7632d34d82d0bfc01f2416c3e4'
-    oldFile: !uuid 'b3ae377c88c3aaca335f8ab345568b51a2b06f59'
-  /test/UnitTest/appsettings.json:
-    newFile: !uuid 'f00519b3457c6c37a875a525eb59c96e635eaa49'
-    oldFile: !uuid 'c7f3e469b5f65faf7c4e9321d4422a31e25aa485'
-gitCommitId: !uuid '12c41b046efdd766dd579a0384e822f1b2daeb76'
+    newFile: !uuid '24818e6193680d7765d5cc262143fc6a7213f86b'
+    oldFile: !uuid '19558c51e3821f0e5b4eff468e777b8571dcf900'
+  /test/UnitTest/UnitTest.csproj:
+    newFile: !uuid 'c9c08401b909b30d66eba2f8829cd3679c1a1689'
+    oldFile: !uuid '47f9f8bf2e3aaa3f13a3214ef74c1f82c2259356'
+gitCommitId: !uuid '4bd4d8b8abc09bdb2cb8d5c7470f3b4ea71d3cad'
 renames: {
   }
-revisionId: 1900
+revisionId: 1901
