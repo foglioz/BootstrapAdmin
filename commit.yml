@@ -2,10 +2,22 @@
 branches: {
   }
 fileChange:
-  /appveyor.yml:
-    newFile: !uuid '8ff3909a6390f9180810ec6146f55b1b485fd298'
-    oldFile: !uuid '319b245c35c1c9febe7b328142442ed48247cba9'
-gitCommitId: !uuid 'd722b280615e5ab65347a02bc878207549724508'
+  /BootstrapAdmin.sln:
+    newFile: !uuid '11a99198372ccd711b503e60ab9193f72bd2054a'
+    oldFile: !uuid '690f8b9b3d9421ec40e8c0a0e44678c23be35950'
+  /src:
+    newFile: !uuid 'd45189f2a8dd56efcb0729f63db7c73891752bd4'
+    oldFile: !uuid 'd1b8144d298950bb5f1f6339b79547b6a9353477'
+  /src/admin:
+    newFile: !uuid '68b009b769246db93afcd066b6890b02bf8115e9'
+    oldFile: !uuid '3fcb24aae78c6d192ac02a613fe5ecc4f39d475b'
+  /src/admin/keys:
+    newFile: !uuid 'a77aa7df7c212f4bb2a396fb3919d3560ea70751'
+    oldFile: !uuid '75a7293a8ee629bfcda22baec7ddfb2fe99e8a65'
+  /src/admin/keys/Longbow.lic:
+    newFile: !uuid '83b70e147310ac9a8bf9aaddca6046f15f3580b2'
+    oldFile: !uuid 'fe07f1d50672beff818d0824fc43671b9fe2c8aa'
+gitCommitId: !uuid '5301feb92417cdd3fc2f6857e38af10604601d7c'
 renames: {
   }
-revisionId: 1903
+revisionId: 1904
