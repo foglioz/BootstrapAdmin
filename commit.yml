@@ -2,22 +2,34 @@
 branches: {
   }
 fileChange:
-  /BootstrapAdmin.sln:
-    newFile: !uuid '11a99198372ccd711b503e60ab9193f72bd2054a'
-    oldFile: !uuid '690f8b9b3d9421ec40e8c0a0e44678c23be35950'
   /src:
-    newFile: !uuid 'd45189f2a8dd56efcb0729f63db7c73891752bd4'
-    oldFile: !uuid 'd1b8144d298950bb5f1f6339b79547b6a9353477'
+    newFile: !uuid '611254610d59526b1910c98cb1c7f1652d3de205'
+    oldFile: !uuid 'd45189f2a8dd56efcb0729f63db7c73891752bd4'
   /src/admin:
-    newFile: !uuid '68b009b769246db93afcd066b6890b02bf8115e9'
-    oldFile: !uuid '3fcb24aae78c6d192ac02a613fe5ecc4f39d475b'
-  /src/admin/keys:
-    newFile: !uuid 'a77aa7df7c212f4bb2a396fb3919d3560ea70751'
-    oldFile: !uuid '75a7293a8ee629bfcda22baec7ddfb2fe99e8a65'
-  /src/admin/keys/Longbow.lic:
-    newFile: !uuid '83b70e147310ac9a8bf9aaddca6046f15f3580b2'
-    oldFile: !uuid 'fe07f1d50672beff818d0824fc43671b9fe2c8aa'
-gitCommitId: !uuid '5301feb92417cdd3fc2f6857e38af10604601d7c'
+    newFile: !uuid 'e1bfaf35f83d0b6bb08c6df4815ed70b444f7ced'
+    oldFile: !uuid '68b009b769246db93afcd066b6890b02bf8115e9'
+  /src/admin/Bootstrap.Admin:
+    newFile: !uuid '880d8ca6bcc4238ec2d9d2801be808ca181f640e'
+    oldFile: !uuid '756b264177bbbc1c1c4bd5e9ca64ff843b5b88c2'
+  /src/admin/Bootstrap.Admin/Bootstrap.Admin.csproj:
+    newFile: !uuid '10c485b9ba9819f05fa82774e0b3c220fc2c01a7'
+    oldFile: !uuid '9efa674cda6413496eb94116e7053d49ecab1d6e'
+  /src/admin/Bootstrap.DataAccess:
+    newFile: !uuid '439499f7c584195e24033b103854bb37be1d7763'
+    oldFile: !uuid '1d7728e95ba18ba54746fefb5eca69c02559e36b'
+  /src/admin/Bootstrap.DataAccess/Bootstrap.DataAccess.csproj:
+    newFile: !uuid '0f6817cbc2be7413d60084482a1016b7fa2df664'
+    oldFile: !uuid 'f94f9f4d7c878c285c3ac744f1307018ee6b4e6a'
+  /src/client:
+    newFile: !uuid 'fbbfeae1d106e851e28e9a2d11f8ec07443ae4bc'
+    oldFile: !uuid 'ddced075407b726b4253b49cdc84c6f10dc59ef2'
+  /src/client/Bootstrap.Client.DataAccess:
+    newFile: !uuid '08e5ac76c5da81082da8cc646996d6872349b8d7'
+    oldFile: !uuid '04e309765844e4f04535d57bc1540e75207bfe81'
+  /src/client/Bootstrap.Client.DataAccess/Bootstrap.Client.DataAccess.csproj:
+    newFile: !uuid 'd73cbb064e233c2a344ee02c40d987033648b820'
+    oldFile: !uuid '4ba979ac6114e05a56f28d5b2a303611d18b679f'
+gitCommitId: !uuid 'dac4e8da2aea3a919c46754fcecd4c896a2fb9e0'
 renames: {
   }
-revisionId: 1904
+revisionId: 1905
