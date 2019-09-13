@@ -30,7 +30,6 @@ namespace Bootstrap.Admin.Controllers
         {
             if (!User.Identity.IsAuthenticated) return Login();
 
-            var user = UserHelper.RetrieveUserByUserName(User.Identity.Name);
             await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
             var urlReferrer = Request.Headers["Referer"].FirstOrDefault();
             return View(new LockModel(this)
