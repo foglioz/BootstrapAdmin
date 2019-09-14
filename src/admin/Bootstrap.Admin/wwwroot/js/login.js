@@ -26,10 +26,10 @@
             });
         },
         capWidth: function () {
-            return $(window).width() < 768 ? 216 : 280;
+            return $(window).width() < 768 ? 256 : 280;
         },
         capHeight: function () {
-            return $(window).width() < 768 ? 110 : 150;
+            return $(window).width() < 768 ? 106 : 150;
         },
         capRegSuccess: function () {
             $.bc({
