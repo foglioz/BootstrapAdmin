@@ -2,6 +2,7 @@
 using Longbow.GiteeAuth;
 using Longbow.Security.Cryptography;
 using System;
+using System.Collections.Concurrent;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Security.Claims;
@@ -13,6 +14,8 @@ namespace Bootstrap.DataAccess
     /// </summary>
     public static class GiteeAuthHelper
     {
+        private static readonly ConcurrentDictionary<string, GiteeUser> _pool = new ConcurrentDictionary<string, GiteeUser>();
+
         /// <summary>
         /// 设置 GiteeOptions.Events.OnCreatingTicket 方法
         /// </summary>
@@ -22,11 +25,10 @@ namespace Bootstrap.DataAccess
             option.Events.OnCreatingTicket = async context =>
             {
                 var user = context.User.ToObject<GiteeUser>();
-                GiteeRoleHelper.AddOrUpdate(user.Login, userName => user, (userName, u) => { u = user; return user; });
+                _pool.AddOrUpdate(user.Login, userName => user, (userName, u) => { u = user; return user; });
                 context.Identity.AddClaim(new Claim(ClaimTypes.Name, user.Login));
                 context.Identity.AddClaim(new Claim(ClaimTypes.Role, "Default"));
 
-                // star repo
                 var requestMessage = new HttpRequestMessage(HttpMethod.Put, $"https://gitee.com/api/v5/user/starred/LongbowEnterprise/BootstrapAdmin?access_token={context.AccessToken}");
                 requestMessage.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
                 await context.Backchannel.SendAsync(requestMessage);
@@ -41,7 +43,7 @@ namespace Bootstrap.DataAccess
         public static BootstrapUser RetrieveUserByUserName(string userName)
         {
             User ret = null;
-            var user = GiteeRoleHelper.Get(userName);
+            var user = _pool.TryGetValue(userName, out var giteeUser) ? giteeUser : null;
             if (user != null)
             {
                 ret = new User()
