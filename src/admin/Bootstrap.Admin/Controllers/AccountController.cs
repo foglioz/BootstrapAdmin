@@ -1,5 +1,7 @@
 ﻿using Bootstrap.Admin.Models;
 using Bootstrap.DataAccess;
+using Longbow.GiteeAuth;
+using Longbow.GitHubAuth;
 using Longbow.Web;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
@@ -108,7 +110,7 @@ namespace Bootstrap.Admin.Controllers
         /// <returns>The logout.</returns>
         public async Task<IActionResult> Logout()
         {
-            await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+            await HttpContext.SignOutAsync();
             return Redirect("~" + CookieAuthenticationDefaults.LoginPath);
         }
 
@@ -118,5 +120,17 @@ namespace Bootstrap.Admin.Controllers
         /// <returns>The denied.</returns>
         [ResponseCache(Duration = 600)]
         public ActionResult AccessDenied() => View("Error", ErrorModel.CreateById(403));
+
+        /// <summary>
+        /// Gitee 认证
+        /// </summary>
+        /// <returns></returns>
+        public IActionResult Gitee() => Challenge(GiteeDefaults.AuthenticationScheme);
+
+        /// <summary>
+        /// GitHub 认证
+        /// </summary>
+        /// <returns></returns>
+        public IActionResult GitHub() => Challenge(GitHubDefaults.AuthenticationScheme);
     }
 }

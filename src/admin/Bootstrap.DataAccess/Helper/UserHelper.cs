@@ -1,9 +1,11 @@
 ﻿using Bootstrap.Security;
 using Bootstrap.Security.DataAccess;
 using Longbow.Cache;
+using Longbow.GiteeAuth;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Principal;
 using System.Text.RegularExpressions;
 
 namespace Bootstrap.DataAccess
@@ -307,9 +309,22 @@ namespace Bootstrap.DataAccess
         /// <summary>
         /// 通过登录名获取登录用户方法
         /// </summary>
-        /// <param name="userName"></param>
+        /// <param name="identity"></param>
         /// <returns></returns>
-        public static BootstrapUser RetrieveUserByUserName(string userName) => CacheManager.GetOrAdd(string.Format("{0}-{1}", RetrieveUsersByNameDataKey, userName), k => DbContextManager.Create<User>()?.RetrieveUserByUserName(userName), RetrieveUsersByNameDataKey);
+        public static BootstrapUser RetrieveUserByUserName(IIdentity identity)
+        {
+            BootstrapUser user = null;
+            var userName = identity.Name;
+            if (identity.AuthenticationType == GiteeDefaults.AuthenticationScheme)
+            {
+                user = CacheManager.GetOrAdd(string.Format("{0}-{1}", RetrieveUsersByNameDataKey, userName), k => DbContextManager.Create<User>().RetrieveUserByUserName(userName) ?? GiteeAuthHelper.RetrieveUserByUserName(userName), RetrieveUsersByNameDataKey);
+            }
+            else
+            {
+                user = CacheManager.GetOrAdd(string.Format("{0}-{1}", RetrieveUsersByNameDataKey, userName), k => DbContextManager.Create<User>().RetrieveUserByUserName(userName), RetrieveUsersByNameDataKey);
+            }
+            return user;
+        }
 
         /// <summary>
         /// 通过登录账号获得用户信息

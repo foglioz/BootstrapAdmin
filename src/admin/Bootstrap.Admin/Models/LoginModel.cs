@@ -3,12 +3,12 @@
 namespace Bootstrap.Admin.Models
 {
     /// <summary>
-    /// 
+    /// 登陆页面 Model
     /// </summary>
     public class LoginModel : ModelBase
     {
         /// <summary>
-        /// 
+        /// 默认构造函数
         /// </summary>
         public LoginModel()
         {

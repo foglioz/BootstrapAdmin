@@ -16,4 +16,9 @@
     <PackageReference Include="PetaPoco.Extensions" Version="1.0.9" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Longbow.GiteeAuth\Longbow.GiteeAuth.csproj" />
+    <ProjectReference Include="..\Longbow.GitHubAuth\Longbow.GitHubAuth.csproj" />
+  </ItemGroup>
+
 </Project>
