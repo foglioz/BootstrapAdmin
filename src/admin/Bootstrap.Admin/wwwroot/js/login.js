@@ -116,4 +116,16 @@
             }
         }
     });
+
+    // use Gitee authentication when SystemDemoModel
+    var $login = $('#login');
+    if ($login.attr('data-demo') === 'True') {
+        $login.find('[data-valid="true"]').attr('data-valid', 'false');
+        $login.on('submit', function (e) {
+            if ($('[name="userName"]').val() === '' && $('[name="password"]').val() === '') {
+                location.href = "Gitee";
+                e.preventDefault();
+            }
+        });
+    }
 });
