@@ -148,7 +148,7 @@
     var $loginType = $('#loginType').on('click', function (e) {
         e.preventDefault();
         var $this = $(this);
-        $login.find('[data-valid="true"]').tooltip('hide');
+        $login.find('[data-toggle="tooltip"]').tooltip('hide');
         var model = $this.attr('data-value');
         if (model === 'username') {
             $loginUser.addClass('d-none');
@@ -181,28 +181,35 @@
 
         var phone = $phone.val();
         var apiUrl = "api/Login?phone=" + phone;
+        var $this = $(this);
         $.bc({
             url: apiUrl,
             method: 'PUT',
             callback: function (result) {
-                if (result) toastr.success("发送成功");
-                else toastr.error("发送失败");
+                $this.attr('data-original-title', result ? "发送成功" : "发送失败").tooltip('show');
+                var handler = setTimeout(function () {
+                    clearTimeout(handler);
+                    $this.tooltip('hide').attr('data-original-title', "点击发送验证码");
+                }, 1500);
+
+                if (result) {
+                    // send success
+                    $this.text('已发送').attr('disabled', true);
+                    $('#smscode').removeAttr('disabled');
+                    timeHanlder = setTimeout(function () {
+                        clearTimeout(timeHanlder);
+                        var count = 299;
+                        timeHanlder = setInterval(function () {
+                            if (count === 0) {
+                                clearInterval(timeHanlder);
+                                $this.text('发送验证码').removeAttr('disabled');
+                                return;
+                            }
+                            $this.text(count-- + ' 秒后可重发');
+                        }, 1000);
+                    }, 1000);
+                }
             }
         });
-        var $this = $(this).text('已发送').attr('disabled', true);
-        $('#smscode').removeAttr('disabled');
-
-        timeHanlder = setTimeout(function () {
-            clearTimeout(timeHanlder);
-            var count = 299;
-            timeHanlder = setInterval(function () {
-                if (count === 0) {
-                    clearInterval(timeHanlder);
-                    $this.text('发送验证码').removeAttr('disabled');
-                    return;
-                }
-                $this.text(count-- + ' 秒后可重发');
-            }, 1000);
-        }, 1000);
     });
 });

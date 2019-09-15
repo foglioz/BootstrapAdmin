@@ -40,11 +40,7 @@ namespace Bootstrap.DataAccess
             var ret = false;
             if (result.Code == "1")
             {
-                _pool.AddOrUpdate(option.Phone, key => new AutoExpireValidateCode(option.Phone, result.Data, option.Expires), (key, v) =>
-                {
-                    v.Reset(result.Data);
-                    return v;
-                });
+                _pool.AddOrUpdate(option.Phone, key => new AutoExpireValidateCode(option.Phone, result.Data, option.Expires), (key, v) => v.Reset(result.Data));
                 ret = true;
             }
             return ret;
@@ -118,11 +114,12 @@ namespace Bootstrap.DataAccess
             /// 
             /// </summary>
             /// <param name="code"></param>
-            public void Reset(string code)
+            public AutoExpireValidateCode Reset(string code)
             {
                 Code = code;
                 _tokenSource.Cancel();
                 RunAsync();
+                return this;
             }
         }
     }
