@@ -137,7 +137,9 @@
             }
             else {
                 // sms
-                return false;
+                var url = $.format('Account/Mobile?phone={0}&code={1}', $('#txtPhone').val(), $('#smscode').val());
+                $login.attr('action', $.formatUrl(url));
+                return true;
             }
         });
     }
@@ -170,19 +172,28 @@
     $('#btnSendCode').on('click', function () {
         // validate mobile phone
         var $phone = $('#txtPhone');
-        var phone = $phone.val();
         var validator = $login.find('[data-toggle="LgbValidate"]').lgbValidator();
         if (!validator.validElement($phone.get(0))) {
             $phone.tooltip('show');
             return;
         }
 
+        var phone = $phone.val();
+        var apiUrl = "api/Login?phone=" + phone;
+        $.bc({
+            url: apiUrl,
+            method: 'PUT',
+            callback: function (result) {
+                if (result) toastr.success("发送成功");
+                else toastr.error("发送失败");
+            }
+        });
         var $this = $(this).text('已发送').attr('disabled', true);
         $('#smscode').removeAttr('disabled');
 
         timeHanlder = setTimeout(function () {
             clearTimeout(timeHanlder);
-            var count = 9;
+            var count = 299;
             timeHanlder = setInterval(function () {
                 if (count === 0) {
                     clearInterval(timeHanlder);
