@@ -14,7 +14,7 @@ namespace Bootstrap.DataAccess
     /// </summary>
     public static class GiteeAuthHelper
     {
-        private static readonly ConcurrentDictionary<string, GiteeUser> _pool = new ConcurrentDictionary<string, GiteeUser>();
+        private static readonly ConcurrentDictionary<string, OAuthUser> _pool = new ConcurrentDictionary<string, OAuthUser>();
 
         /// <summary>
         /// 设置 GiteeOptions.Events.OnCreatingTicket 方法
@@ -24,7 +24,7 @@ namespace Bootstrap.DataAccess
         {
             option.Events.OnCreatingTicket = async context =>
             {
-                var user = context.User.ToObject<GiteeUser>();
+                var user = context.User.ToObject<OAuthUser>();
                 _pool.AddOrUpdate(user.Login, userName => user, (userName, u) => { u = user; return user; });
                 context.Identity.AddClaim(new Claim(ClaimTypes.Name, user.Login));
                 context.Identity.AddClaim(new Claim(ClaimTypes.Role, "Default"));

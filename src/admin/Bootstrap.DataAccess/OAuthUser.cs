@@ -1,9 +1,9 @@
 ﻿namespace Bootstrap.DataAccess
 {
     /// <summary>
-    /// GitHub 用户信息
+    /// OAuth 用户信息
     /// </summary>
-    public class GitHubUser
+    public class OAuthUser
     {
         /// <summary>
         /// 获得/设置 Id 主键

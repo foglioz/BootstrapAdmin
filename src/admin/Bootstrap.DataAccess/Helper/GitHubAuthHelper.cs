@@ -11,7 +11,7 @@ namespace Bootstrap.DataAccess
 {
     public static class GitHubAuthHelper
     {
-        private static readonly ConcurrentDictionary<string, GitHubUser> _pool = new ConcurrentDictionary<string, GitHubUser>();
+        private static readonly ConcurrentDictionary<string, OAuthUser> _pool = new ConcurrentDictionary<string, OAuthUser>();
 
         /// <summary>
         /// 设置 GiteeOptions.Events.OnCreatingTicket 方法
@@ -21,7 +21,7 @@ namespace Bootstrap.DataAccess
         {
             option.Events.OnCreatingTicket = async context =>
             {
-                var user = context.User.ToObject<GitHubUser>();
+                var user = context.User.ToObject<OAuthUser>();
                 _pool.AddOrUpdate(user.Login, userName => user, (userName, u) => { u = user; return user; });
                 context.Identity.AddClaim(new Claim(ClaimTypes.Name, user.Login));
                 context.Identity.AddClaim(new Claim(ClaimTypes.Role, "Default"));
@@ -40,7 +40,7 @@ namespace Bootstrap.DataAccess
         public static BootstrapUser RetrieveUserByUserName(string userName)
         {
             User ret = null;
-            var user = _pool.TryGetValue(userName, out var giteeUser) ? giteeUser : null;
+            var user = _pool.TryGetValue(userName, out var authUser) ? authUser : null;
             if (user != null)
             {
                 ret = new User()
