@@ -72,7 +72,7 @@
                 <span>记住密码自动登录</span>
                 <input id="remember" name="remember" type="hidden" value="false" />
             </div>
-            <button class="btn btn-lg btn-login btn-block" type="submit">登 录</button>
+            <button class="btn btn-lg btn-login btn-block" data-toggle="tooltip" title="不填写密码默认使用 Gitee 认证" type="submit">登 录</button>
             <div class="login-footer">
                 <a href="#" data-method="register">申请账号</a>
                 <a href="#" data-method="forgot">忘记密码</a>
@@ -89,7 +89,7 @@
                     </a>
                 </div>
                 <div class="item">
-                    <a href="#" data-toggle="tooltip" title="GitHub-暂未实现">
+                    <a href="~/Account/GitHub" data-toggle="tooltip" title="使用 GitHub 帐号登录">
                         <img class="item" src="~/images/git.svg" />
                     </a>
                 </div>
