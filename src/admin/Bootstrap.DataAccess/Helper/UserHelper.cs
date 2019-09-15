@@ -312,24 +312,28 @@ namespace Bootstrap.DataAccess
         /// </summary>
         /// <param name="identity"></param>
         /// <returns></returns>
-        public static BootstrapUser RetrieveUserByUserName(IIdentity identity)
+        public static BootstrapUser RetrieveUserByUserName(IIdentity identity) => CacheManager.GetOrAdd(string.Format("{0}-{1}", RetrieveUsersByNameDataKey, identity.Name), k =>
         {
-            BootstrapUser user = null;
             var userName = identity.Name;
-            if (identity.AuthenticationType == GiteeDefaults.AuthenticationScheme)
+            var proxyList = new List<Func<string, BootstrapUser>>();
+
+            // 本地数据库认证
+            proxyList.Add(DbContextManager.Create<User>().RetrieveUserByUserName);
+
+            // Gitee 认证
+            if (identity.AuthenticationType == GiteeDefaults.AuthenticationScheme) proxyList.Add(GiteeAuthHelper.RetrieveUserByUserName);
+
+            // GitHub 认证
+            if (identity.AuthenticationType == GitHubDefaults.AuthenticationScheme) proxyList.Add(GitHubAuthHelper.RetrieveUserByUserName);
+
+            BootstrapUser user = null;
+            foreach (var p in proxyList)
             {
-                user = CacheManager.GetOrAdd(string.Format("{0}-{1}", RetrieveUsersByNameDataKey, userName), k => DbContextManager.Create<User>().RetrieveUserByUserName(userName) ?? GiteeAuthHelper.RetrieveUserByUserName(userName), RetrieveUsersByNameDataKey);
-            }
-            else if (identity.AuthenticationType == GitHubDefaults.AuthenticationScheme)
-            {
-                user = CacheManager.GetOrAdd(string.Format("{0}-{1}", RetrieveUsersByNameDataKey, userName), k => DbContextManager.Create<User>().RetrieveUserByUserName(userName) ?? GitHubAuthHelper.RetrieveUserByUserName(userName), RetrieveUsersByNameDataKey);
-            }
-            else
-            {
-                user = CacheManager.GetOrAdd(string.Format("{0}-{1}", RetrieveUsersByNameDataKey, userName), k => DbContextManager.Create<User>().RetrieveUserByUserName(userName), RetrieveUsersByNameDataKey);
+                user = p.Invoke(userName);
+                if (user != null) break;
             }
             return user;
-        }
+        }, RetrieveUsersByNameDataKey);
 
         /// <summary>
         /// 通过登录账号获得用户信息
