@@ -49,6 +49,7 @@ namespace Bootstrap.DataAccess
                 });
                 cacheKeys.Add(UserHelper.RetrieveNewUsersDataKey + "*");
                 cacheKeys.Add(UserHelper.RetrieveUsersDataKey);
+                cacheKeys.Add(UserHelper.RetrieveUsersByNameDataKey + "*");
                 cacheKeys.Add(MenuHelper.RetrieveMenusAll + "*");
                 cacheKeys.Add(GroupHelper.RetrieveGroupsByUserIdDataKey + "*");
                 cacheKeys.Add(GroupHelper.RetrieveGroupsByUserNameDataKey + "*");
@@ -56,6 +57,7 @@ namespace Bootstrap.DataAccess
                 cacheKeys.Add(RoleHelper.RetrieveRolesDataKey + "*");
                 cacheKeys.Add(AppHelper.RetrieveAppsByUserNameDataKey + "*");
                 corsKeys.Add(UserHelper.RetrieveUsersDataKey);
+                corsKeys.Add(UserHelper.RetrieveUsersByNameDataKey + "*");
                 corsKeys.Add(MenuHelper.RetrieveMenusAll + "*");
                 corsKeys.Add(GroupHelper.RetrieveGroupsByUserIdDataKey + "*");
                 corsKeys.Add(GroupHelper.RetrieveGroupsByUserNameDataKey + "*");
