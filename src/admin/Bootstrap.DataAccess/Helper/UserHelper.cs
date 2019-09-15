@@ -2,6 +2,7 @@
 using Bootstrap.Security.DataAccess;
 using Longbow.Cache;
 using Longbow.GiteeAuth;
+using Longbow.GitHubAuth;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -318,6 +319,10 @@ namespace Bootstrap.DataAccess
             if (identity.AuthenticationType == GiteeDefaults.AuthenticationScheme)
             {
                 user = CacheManager.GetOrAdd(string.Format("{0}-{1}", RetrieveUsersByNameDataKey, userName), k => DbContextManager.Create<User>().RetrieveUserByUserName(userName) ?? GiteeAuthHelper.RetrieveUserByUserName(userName), RetrieveUsersByNameDataKey);
+            }
+            else if (identity.AuthenticationType == GitHubDefaults.AuthenticationScheme)
+            {
+                user = CacheManager.GetOrAdd(string.Format("{0}-{1}", RetrieveUsersByNameDataKey, userName), k => DbContextManager.Create<User>().RetrieveUserByUserName(userName) ?? GitHubAuthHelper.RetrieveUserByUserName(userName), RetrieveUsersByNameDataKey);
             }
             else
             {
