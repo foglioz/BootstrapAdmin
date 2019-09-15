@@ -54,7 +54,8 @@ namespace Bootstrap.DataAccess
                     UserName = user.Login,
                     Password = LgbCryptography.GenerateSalt(),
                     Icon = user.Avatar_Url,
-                    Description = $"Gitee({user.Id})"
+                    Description = $"Gitee({user.Id})",
+                    App = "2"
                 };
                 DbContextManager.Create<User>().Save(ret);
                 CacheCleanUtility.ClearCache(cacheKey: UserHelper.RetrieveUsersDataKey);
