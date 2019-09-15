@@ -148,6 +148,7 @@
     var $loginType = $('#loginType').on('click', function (e) {
         e.preventDefault();
         var $this = $(this);
+        $login.find('[data-valid="true"]').tooltip('hide');
         var model = $this.attr('data-value');
         if (model === 'username') {
             $loginUser.addClass('d-none');
