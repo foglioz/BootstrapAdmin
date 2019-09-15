@@ -81,9 +81,10 @@ namespace Bootstrap.DataAccess
         /// </summary>
         /// <param name="phone"></param>
         /// <param name="code"></param>
+        /// <param name="secret"></param>
         /// <param name="configure"></param>
         /// <returns></returns>
-        public static bool AuthenticateMobile(string phone, string code, Action<LoginUser> configure)
+        public static bool AuthenticateMobile(string phone, string code, string secret, Action<LoginUser> configure)
         {
             var loginUser = new LoginUser
             {
@@ -92,7 +93,7 @@ namespace Bootstrap.DataAccess
                 Result = "登录失败"
             };
             configure(loginUser);
-            var ret = string.IsNullOrEmpty(phone) ? false : SMSHelper.Validate(phone, code);
+            var ret = string.IsNullOrEmpty(phone) ? false : SMSHelper.Validate(phone, code, secret);
             if (ret) loginUser.Result = "登录成功";
             LoginHelper.Log(loginUser);
             return ret;

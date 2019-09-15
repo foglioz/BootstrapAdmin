@@ -55,8 +55,9 @@ namespace Bootstrap.DataAccess
         /// </summary>
         /// <param name="phone">手机号</param>
         /// <param name="code">验证码</param>
+        /// <param name="secret">密钥</param>
         /// <returns></returns>
-        public static bool Validate(string phone, string code) => _pool.TryGetValue(phone, out var signKey) && Hash($"{code}argo") == signKey.Code;
+        public static bool Validate(string phone, string code, string secret) => _pool.TryGetValue(phone, out var signKey) && Hash($"{code}{secret}") == signKey.Code;
 
         private static string Sign(this SMSOptions option)
         {
