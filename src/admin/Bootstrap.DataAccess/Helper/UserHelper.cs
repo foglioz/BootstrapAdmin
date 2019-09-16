@@ -121,7 +121,7 @@ namespace Bootstrap.DataAccess
             value = value.Where(v => !admins.Any(u => u.Id == v));
             if (!value.Any()) return true;
             var ret = DbContextManager.Create<User>().Delete(value);
-            if (ret) CacheCleanUtility.ClearCache(userIds: value);
+            if (ret) CacheCleanUtility.ClearCache(userIds: value, cacheKey: RetrieveUsersByNameDataKey + "*");
             return ret;
         }
 
@@ -344,10 +344,10 @@ namespace Bootstrap.DataAccess
             proxyList.Add(DbContextManager.Create<User>().RetrieveUserByUserName);
 
             // Gitee 认证
-            if (identity.AuthenticationType == GiteeDefaults.AuthenticationScheme) proxyList.Add(GiteeAuthHelper.RetrieveUserByUserName);
+            if (identity.AuthenticationType == GiteeDefaults.AuthenticationScheme) proxyList.Add(OAuthHelper.RetrieveUserByUserName<GiteeOptions>);
 
             // GitHub 认证
-            if (identity.AuthenticationType == GitHubDefaults.AuthenticationScheme) proxyList.Add(GitHubAuthHelper.RetrieveUserByUserName);
+            if (identity.AuthenticationType == GitHubDefaults.AuthenticationScheme) proxyList.Add(OAuthHelper.RetrieveUserByUserName<GitHubOptions>);
 
             BootstrapUser user = null;
             foreach (var p in proxyList)

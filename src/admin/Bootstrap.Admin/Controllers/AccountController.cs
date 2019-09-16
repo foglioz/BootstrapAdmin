@@ -154,6 +154,7 @@ namespace Bootstrap.Admin.Controllers
         /// Logout this instance.
         /// </summary>
         /// <returns>The logout.</returns>
+        [HttpGet]
         public async Task<IActionResult> Logout()
         {
             await HttpContext.SignOutAsync();
@@ -165,18 +166,29 @@ namespace Bootstrap.Admin.Controllers
         /// </summary>
         /// <returns>The denied.</returns>
         [ResponseCache(Duration = 600)]
+        [HttpGet]
         public ActionResult AccessDenied() => View("Error", ErrorModel.CreateById(403));
 
         /// <summary>
         /// Gitee 认证
         /// </summary>
         /// <returns></returns>
-        public IActionResult Gitee() => Challenge(GiteeDefaults.AuthenticationScheme);
+        [HttpGet]
+        public IActionResult Gitee([FromServices]IConfiguration config)
+        {
+            var enabled = config.GetValue($"{nameof(GiteeOptions)}:Eanbeld", false);
+            return Challenge(enabled ? GiteeDefaults.AuthenticationScheme : CookieAuthenticationDefaults.AuthenticationScheme);
+        }
 
         /// <summary>
         /// GitHub 认证
         /// </summary>
         /// <returns></returns>
-        public IActionResult GitHub() => Challenge(GitHubDefaults.AuthenticationScheme);
+        [HttpGet]
+        public IActionResult GitHub([FromServices]IConfiguration config)
+        {
+            var enabled = config.GetValue($"{nameof(GitHubOptions)}:Eanbeld", false);
+            return Challenge(enabled ? GitHubDefaults.AuthenticationScheme : CookieAuthenticationDefaults.AuthenticationScheme);
+        }
     }
 }
