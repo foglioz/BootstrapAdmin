@@ -3,24 +3,24 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid '51e9c12c901e6b350902d59c14c906020547b741'
-    oldFile: !uuid 'b6ae18efdefdbc8365e41238711f4e01efc11bc2'
+    newFile: !uuid 'c7f9b668ff872c6e60ce8adec709df69a11e718b'
+    oldFile: !uuid '51e9c12c901e6b350902d59c14c906020547b741'
   /src/admin:
-    newFile: !uuid 'c1fbef960fd16aaa641387ede2f9fee6c33f1b31'
-    oldFile: !uuid '2f29721d7c7283e08f41a348228b7769a5c27846'
+    newFile: !uuid '08a40e343ac88424531251b6448bcdff49949d70'
+    oldFile: !uuid 'c1fbef960fd16aaa641387ede2f9fee6c33f1b31'
   /src/admin/Bootstrap.Admin:
-    newFile: !uuid '46e852ec8de4e6e6878a010025397a8fbbfc4d03'
-    oldFile: !uuid 'a36851f24bcc1d102d1c08af6927bd6b86cde442'
-  /src/admin/Bootstrap.Admin/Controllers:
-    newFile: !uuid '4f31e7906ffa1701493f06dc1e478be8bb710955'
-    oldFile: !uuid '3838ea2d64573d82e420d9b6d3e664d2618a3723'
-  /src/admin/Bootstrap.Admin/Controllers/AccountController.cs:
-    newFile: !uuid '27ab045b2e4f0b4436eebd7bea00615a72cf7961'
-    oldFile: !uuid '76a16e7e5440734a53bc9f4bb31f7ca399b23205'
-  /src/admin/Bootstrap.Admin/appsettings.json:
-    newFile: !uuid '76ec8a265b3aa35186ae56be7c2412434a687c05'
-    oldFile: !uuid 'df0c16ee2adbfdb147cc682d586337e290bfae1b'
-gitCommitId: !uuid 'fadb8fe5a7e40edf4d4e2f229ec72d044a31d965'
+    newFile: !uuid '3edca8d9c7c6e0c42b656d1cc17487ea74c0132e'
+    oldFile: !uuid '46e852ec8de4e6e6878a010025397a8fbbfc4d03'
+  /src/admin/Bootstrap.Admin/wwwroot:
+    newFile: !uuid '3e38b839287fae15c702a57305a00eff0f48a8ec'
+    oldFile: !uuid '5ce05af8a8c3d2f0b77333646fbc2fe7b7a931d5'
+  /src/admin/Bootstrap.Admin/wwwroot/css:
+    newFile: !uuid 'c55963b55c1ff56b4b7f07e99a411ddc95165aea'
+    oldFile: !uuid 'a245a33197686c29ed33cd3817b7be871fe3fa6b'
+  /src/admin/Bootstrap.Admin/wwwroot/css/login-responsive.css:
+    newFile: !uuid 'ce8a7c13c811c21c10be446108a93649aaefc3d9'
+    oldFile: !uuid 'bb758b621e51e33cf1099f5ee1d179617959d4fa'
+gitCommitId: !uuid '5c61362e57b124c9319d88b3dad5206c6b9490fb'
 renames: {
   }
-revisionId: 1914
+revisionId: 1915
