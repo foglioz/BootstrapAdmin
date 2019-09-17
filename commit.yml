@@ -3,33 +3,21 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid '5803b0b51b29c1903f3f76e58cd925366c6deb02'
-    oldFile: !uuid 'dca3a245792eda8776fe1a35a959feb66e40742d'
+    newFile: !uuid '8a353bf735162a45000c05aac888fc9de28a794d'
+    oldFile: !uuid '5803b0b51b29c1903f3f76e58cd925366c6deb02'
   /src/admin:
-    newFile: !uuid 'db2219869f492cefdd6ca227ea89a8281b1207ba'
-    oldFile: !uuid 'fa241e1da4f555b65839ac7307bf1fcab9108488'
-  /src/admin/Bootstrap.Admin:
-    newFile: !uuid 'c4068a37b19f9c3d9c1e6d4900a6fcd872d05fd1'
-    oldFile: !uuid '16de315dd0e45f2fce1a0b2c4ce6e93316f18720'
-  /src/admin/Bootstrap.Admin/Views:
-    newFile: !uuid '192465117b413a00fb275ef1a36282ffd4db0214'
-    oldFile: !uuid 'e736e5775159f9d28b31744c2947ffa8eb48255a'
-  /src/admin/Bootstrap.Admin/Views/Account:
-    newFile: !uuid 'baa5f471823fdf43ad4f00ddde9d0d98b2d7b52e'
-    oldFile: !uuid '8641f0f96554abf5aa1c188c9dd2f79d470faf4a'
-  /src/admin/Bootstrap.Admin/Views/Account/Lock.cshtml:
-    newFile: !uuid '043e2c01dced3babbb4c5e43440507b0f7707267'
-    oldFile: !uuid 'deaf0c10d7d9966cf84f3806faf295a0e4e8152c'
-  /src/admin/Bootstrap.Admin/wwwroot:
-    newFile: !uuid 'a8e29926d671b7cfd12da3ef7be765df662e00a4'
-    oldFile: !uuid '032e092433aa0d604092900f295b18baafe3b195'
-  /src/admin/Bootstrap.Admin/wwwroot/css:
-    newFile: !uuid 'edd417e009dea8eafb4f616398122c4b2d6b945f'
-    oldFile: !uuid 'a280d58c9a99bf1e37aeab0ac6b0f65afb3c5894'
-  /src/admin/Bootstrap.Admin/wwwroot/css/lock.css:
-    newFile: !uuid '27bec3079404215cadc3aaacf43e63f3389036d7'
-    oldFile: !uuid '8b9ffc233ccecb03412679f4996498ce6c7a6067'
-gitCommitId: !uuid '1f454d262c62456d199059c62083fcf9e1ac2cc7'
+    newFile: !uuid '10410dd5a1d46902dfa5d68d3cda542f868ec83c'
+    oldFile: !uuid 'db2219869f492cefdd6ca227ea89a8281b1207ba'
+  /src/admin/Bootstrap.DataAccess:
+    newFile: !uuid 'a35f8e4ba7b15a52fe1ebcfbcd98c773f7b039bb'
+    oldFile: !uuid 'd5863b147502d41828a83a53aef63a48aab3b4f5'
+  /src/admin/Bootstrap.DataAccess/Helper:
+    newFile: !uuid 'a3fbb57c7256da3ea15ae9dfeed0c4e3b247eeb0'
+    oldFile: !uuid '8f3c2ea83eba7f2b6b5b0f3a10b3cd0af18d7a32'
+  /src/admin/Bootstrap.DataAccess/Helper/SMSHelper.cs:
+    newFile: !uuid '3805513e08342083de422d50df5ea002a3596d1c'
+    oldFile: !uuid 'd1e67d59730c620dd37784523c506f319279ae22'
+gitCommitId: !uuid 'c3dbe91be2ebfa4ba71568c4c988d958572bfd27'
 renames: {
   }
-revisionId: 1919
+revisionId: 1920
