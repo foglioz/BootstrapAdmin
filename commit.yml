@@ -2,19 +2,22 @@
 branches: {
   }
 fileChange:
-  /src:
-    newFile: !uuid '9e88077f6507a50cdded26edf77e453e34bdb7f6'
-    oldFile: !uuid '8a353bf735162a45000c05aac888fc9de28a794d'
-  /src/admin:
-    newFile: !uuid 'e540e4d31bcabac73fcc449d5de3d5724c1e4456'
-    oldFile: !uuid '10410dd5a1d46902dfa5d68d3cda542f868ec83c'
-  /src/admin/Bootstrap.Admin:
-    newFile: !uuid '74606371c28a6a54fc87540fd514a39dbac5d867'
-    oldFile: !uuid 'c4068a37b19f9c3d9c1e6d4900a6fcd872d05fd1'
-  /src/admin/Bootstrap.Admin/appsettings.Development.json:
-    newFile: !uuid '268521a36552cf4de251c5294dc522f3654e7fc6'
-    oldFile: !uuid '6cb369c5b7583b6928ad489e6f52ec65830effd8'
-gitCommitId: !uuid '74c5f7e2f595fd18ec127200847de5457ae2f30c'
+  /test:
+    newFile: !uuid '728d79cc024ad90fcd3c77a22f4990f0deb452d8'
+    oldFile: !uuid '9dddfc86fe4fbdb45d25877f9b8de7f0532cc5e1'
+  /test/UnitTest:
+    newFile: !uuid '1c0f3207e55bb5c25b121d81da083840414e0329'
+    oldFile: !uuid '9e90fb36d0d44732e5c1c172b74b644caed61e71'
+  /test/UnitTest/Bootstrap.DataAccess:
+    newFile: !uuid '5a77f8e04550b2e8627bceb574852e87c2882513'
+    oldFile: !uuid '3084df2bbc56139cc2df4ad9d12c2a71ae372923'
+  /test/UnitTest/Bootstrap.DataAccess/SQLServer:
+    newFile: !uuid '0cfec44801ce125a655384931b6641013257dd64'
+    oldFile: !uuid 'da2cbf1f10f8d0a0abb6a5bedbc7a66a6eb71db8'
+  /test/UnitTest/Bootstrap.DataAccess/SQLServer/UsersTest.cs:
+    newFile: !uuid 'de6094bea1bc43f878ca1eb863bfdbb397e2caa1'
+    oldFile: !uuid 'dd9a55662661908b75c5ff853374f1d8e644579b'
+gitCommitId: !uuid '14567e29abf8480bf676b732ebe4f44471758a60'
 renames: {
   }
-revisionId: 1921
+revisionId: 1922
