@@ -3,24 +3,27 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid 'd229cd80aec1ccf9de20deaf504895a0255a3b46'
-    oldFile: !uuid 'bf736ba376ed33ce2fbc7565473a7b662c82617f'
+    newFile: !uuid '33a6fce96b571daaf1acfc8875f2c1065c0f5483'
+    oldFile: !uuid 'd229cd80aec1ccf9de20deaf504895a0255a3b46'
   /src/admin:
-    newFile: !uuid '09ceaabfce9af6023da46e68bc551a698216d113'
-    oldFile: !uuid 'e572676774f0002da6860fff6a645b2757ffaf41'
-  /src/admin/Bootstrap.DataAccess:
-    newFile: !uuid '079ac55f6657ff781c179c84439a1773ea259523'
-    oldFile: !uuid 'a35f8e4ba7b15a52fe1ebcfbcd98c773f7b039bb'
-  /src/admin/Bootstrap.DataAccess/Helper:
-    newFile: !uuid 'f2f9e2733002d90d493afdf385e10ee136e02dee'
-    oldFile: !uuid 'a3fbb57c7256da3ea15ae9dfeed0c4e3b247eeb0'
-  /src/admin/Bootstrap.DataAccess/Helper/OAuthHelper.cs:
-    newFile: !uuid 'ce1e8608bdeaffe99f2d5ccdc4dc0c7b764f4a69'
-    oldFile: !uuid 'f6b896c2fd84775f93a59857e10db33792fdc38b'
-  /src/admin/Bootstrap.DataAccess/Helper/UserHelper.cs:
-    newFile: !uuid '68c5628ff19644ad2a4eba77d67910a93108a4c8'
-    oldFile: !uuid 'a5360faad24d40125e5bd8233618cd28f69a6245'
-gitCommitId: !uuid 'd0ac2373ae955005f12b68fa83503c64b96c6d5b'
+    newFile: !uuid 'd7c054f64e92c857ea1a9c1b1e775fe41874f80c'
+    oldFile: !uuid '09ceaabfce9af6023da46e68bc551a698216d113'
+  /src/admin/Bootstrap.Admin:
+    newFile: !uuid 'fddf7b91188cf3026564f0547fb613acbf039c52'
+    oldFile: !uuid '819893b4998e23716230db2c64772867000b59b5'
+  /src/admin/Bootstrap.Admin/wwwroot:
+    newFile: !uuid '3441aa2be31c7c2446f26b3ad67e963e6cd046a0'
+    oldFile: !uuid '79121cf62c1084692bd67eb159c5869678e5e640'
+  /src/admin/Bootstrap.Admin/wwwroot/lib:
+    newFile: !uuid 'bb30568f53f0f8f3b1232ff34d41baf4a82c1c5b'
+    oldFile: !uuid '47afcc7803d9429d321ba51dd2ccd866d3311d8c'
+  /src/admin/Bootstrap.Admin/wwwroot/lib/captcha:
+    newFile: !uuid '2f6ac19231376d8ce479eea5303b922ad7ca8200'
+    oldFile: !uuid '15c11d4caacd53c45af95f1a1dc84dbfd1172cc4'
+  /src/admin/Bootstrap.Admin/wwwroot/lib/captcha/longbow.slidercaptcha.js:
+    newFile: !uuid '49bcaa78adf8d7d43fe82a39a75702732a94e69b'
+    oldFile: !uuid 'f42f2f070207166be5023b184b1d8c2f302357f3'
+gitCommitId: !uuid '0af6d8639010fa6d2cf73f88e71455dbc953b3bb'
 renames: {
   }
-revisionId: 1927
+revisionId: 1928
