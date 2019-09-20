@@ -130,7 +130,7 @@
     var $loginPwd = $('#loginPwd');
     var $loginSMS = $('#loginSMS');
     if ($login.attr('data-demo') === 'True') {
-        $login.find('[data-valid="true"]').attr('data-valid', 'false');
+        $login.find('[name="userName"], [name="password"]').attr('data-valid', 'false');
         $login.on('submit', function (e) {
             var model = $loginType.attr('data-value');
             if (model === 'username') {
