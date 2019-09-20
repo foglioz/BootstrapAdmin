@@ -1,4 +1,4 @@
-using Bootstrap.DataAccess;
+﻿using Bootstrap.DataAccess;
 using Bootstrap.Security;
 using Microsoft.AspNetCore.Mvc;
 using System.Collections.Generic;
@@ -6,28 +6,22 @@ using System.Collections.Generic;
 namespace Bootstrap.Admin.Models
 {
     /// <summary>
-    /// 网站配置 Model
+    /// 网站设置 Model 实体类
     /// </summary>
-    public class SettingsModel : ThemeModel
+    public class SettingsModel : NavigatorBarModel
     {
         /// <summary>
-        /// 默认构造函数
+        /// 
         /// </summary>
         /// <param name="controller"></param>
         public SettingsModel(ControllerBase controller) : base(controller)
         {
-            AllowMobile = DictHelper.RetrieveMobileLogin() ? "": "mobile";
-            AllowOAuth = DictHelper.RetrieveOAuthLogin() ? "" : "oauth";
+            Themes = DictHelper.RetrieveThemes();
         }
 
         /// <summary>
-        /// 获得 是否允许短信验证码登录
+        /// 获得 系统配置的所有样式表
         /// </summary>
-        public string AllowMobile { get; }
-
-        /// <summary>
-        /// 获得 是否允许第三方 OAuth 认证登录
-        /// </summary>
-        public string AllowOAuth { get; }
+        public IEnumerable<BootstrapDict> Themes { get; }
     }
 }
