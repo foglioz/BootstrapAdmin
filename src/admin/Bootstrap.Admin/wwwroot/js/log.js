@@ -57,6 +57,9 @@
             },
             'button[data-method="css"]': function () {
                 this.log({ crud: '设置网站样式' });
+            },
+            'button[data-method="UISettings"]': function () {
+                this.log({ crud: '保存网站设置' });
             }
         }
     };
