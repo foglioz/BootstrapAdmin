@@ -3,24 +3,24 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid 'd98322da08e0908798a14a64062d853bb9554abf'
-    oldFile: !uuid '8a369bbf90ceabd66b5a203836ab80033aa75672'
+    newFile: !uuid '9292c5032591f0da1e270666cfa77eb88915570a'
+    oldFile: !uuid 'd98322da08e0908798a14a64062d853bb9554abf'
   /src/admin:
-    newFile: !uuid 'd8de6ad5c29216998821969504161008694c01cd'
-    oldFile: !uuid '60c6db8fb58acd86d70efc983fb4bc805aaa3999'
+    newFile: !uuid 'de933ef983fdb7327a48f1c16a3d5936f0be4578'
+    oldFile: !uuid 'd8de6ad5c29216998821969504161008694c01cd'
   /src/admin/Bootstrap.Admin:
-    newFile: !uuid 'ac3f7cf67ba085cc5654b07b78c2a746a8d3a651'
-    oldFile: !uuid '281e4673409b52bbab628ad40116239b31649cfa'
-  /src/admin/Bootstrap.Admin/wwwroot:
-    newFile: !uuid 'daf32953677780295cf9d44634de6bb1bf31e303'
-    oldFile: !uuid '591720ce2d6420275339a296253754d52dc4a959'
-  /src/admin/Bootstrap.Admin/wwwroot/js:
-    newFile: !uuid 'dffe6edcb55694df9e0f79cfb80ec5337d9afc96'
-    oldFile: !uuid 'fed2d62aa468fb37a5e39ca60fd74b3db680bcfc'
-  /src/admin/Bootstrap.Admin/wwwroot/js/roles.js:
-    newFile: !uuid '3637650fa9adbe06a79801c34d96e8770fed7869'
-    oldFile: !uuid '82939cddd3355e457766d13205b371c82b840799'
-gitCommitId: !uuid '3fff9fa55581d0923e006cd89d2d6cdfba227487'
+    newFile: !uuid 'db4bb251f058434bc0b9b5421ef82cfbab79fb53'
+    oldFile: !uuid 'ac3f7cf67ba085cc5654b07b78c2a746a8d3a651'
+  /src/admin/Bootstrap.Admin/HealthChecks:
+    newFile: !uuid '8c1d911fbb1e0bf54180af26b02da36f7112ee52'
+    oldFile: !uuid 'ca8fdf78d3c9cb52d672fa306a33fbab71e6636d'
+  /src/admin/Bootstrap.Admin/HealthChecks/HealthChecksBuilderExtensions.cs:
+    newFile: !uuid '208895967ddbad3df6b732a3e7df0a565210309e'
+    oldFile: !uuid 'ebcb5d58aa5004422651bf2ab91f629d21f8a76e'
+  /src/admin/Bootstrap.Admin/appsettings.json:
+    newFile: !uuid '877e36672aeb89abccc5920a5e3c8632672064df'
+    oldFile: !uuid '605fc91e9e50b24706b3b2eb02df7c5cb391598e'
+gitCommitId: !uuid 'b386af1ccc1ad26774abba2326d42aadca452fff'
 renames: {
   }
-revisionId: 1941
+revisionId: 1942
