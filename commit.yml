@@ -2,16 +2,19 @@
 branches: {
   }
 fileChange:
-  /scripts:
-    newFile: !uuid '1215756231f2725fb5ecbdc561cc15fbce59316b'
-    oldFile: !uuid '668a3bf8dfe7b3fbc9431eec851ac4d0ee1a295d'
-  /scripts/MySQL:
-    newFile: !uuid '4a7dd8b5dbbc7a847f27d882f1c8c3c00a5eadec'
-    oldFile: !uuid 'd3872c6c7cba0a9fcf9d09317503bc6ffabb40a1'
-  /scripts/MySQL/install.sql:
-    newFile: !uuid '750a711d10a7bb743c9aefb0f04be0724a8eaae9'
-    oldFile: !uuid '21e8bcafa1e57beeaa0189310fe1dd67dcc77d0d'
-gitCommitId: !uuid '5143fc8d5204669d459f8529fd31e4c3e3243ed0'
+  /src:
+    newFile: !uuid '5ae85e526ece9187f0d288ed8c121affb491dc34'
+    oldFile: !uuid 'f43120b4450ff6db81c4a0be7810330f2efa954e'
+  /src/admin:
+    newFile: !uuid '210e47f6e6a30792751e64d63c55ee0924590df6'
+    oldFile: !uuid '65d55967cca32567cce56072f47a7676e1218568'
+  /src/admin/Bootstrap.DataAccess:
+    newFile: !uuid '966ae70233c9dd6904a22b6fd890077beab71e2b'
+    oldFile: !uuid '47e9efff804075056c002cc4355a9fd795cf8cac'
+  /src/admin/Bootstrap.DataAccess/Bootstrap.DataAccess.csproj:
+    newFile: !uuid '32f2e16c0c0d28a49e1f29748b99ed62dd78a54d'
+    oldFile: !uuid '03cef29c7c3c6e6225feb393d11722d0ba0db412'
+gitCommitId: !uuid '32dc8a935ba45ec44554c62639807bb059788f71'
 renames: {
   }
-revisionId: 1937
+revisionId: 1938
