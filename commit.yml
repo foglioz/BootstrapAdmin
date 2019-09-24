@@ -3,30 +3,27 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid '6a5f46578f87c99bb7387a19c02b74ad54c1e9f8'
-    oldFile: !uuid '5ae85e526ece9187f0d288ed8c121affb491dc34'
+    newFile: !uuid '8a369bbf90ceabd66b5a203836ab80033aa75672'
+    oldFile: !uuid '6a5f46578f87c99bb7387a19c02b74ad54c1e9f8'
   /src/admin:
-    newFile: !uuid 'df5a45f1428347fba2b8b23ca8ea60d04e4aa91d'
-    oldFile: !uuid '210e47f6e6a30792751e64d63c55ee0924590df6'
-  /src/admin/Bootstrap.DataAccess:
-    newFile: !uuid 'a9585e427de942ae8b4f0323eb042abf62578ce6'
-    oldFile: !uuid '966ae70233c9dd6904a22b6fd890077beab71e2b'
-  /src/admin/Bootstrap.DataAccess/Bootstrap.DataAccess.csproj:
-    newFile: !uuid '7f9c8f78cefa0358e758c2dd67080dc327416469'
-    oldFile: !uuid '32f2e16c0c0d28a49e1f29748b99ed62dd78a54d'
-  /src/admin/Bootstrap.DataAccess/DbManager.cs:
-    newFile: !uuid 'de5d18f97bc9c894a7f0462c4c2f5d7f24670bd4'
-    oldFile: !uuid '5c587d461fefffc9dd68b92af3a5caefbd60ba06'
-  /src/client:
-    newFile: !uuid 'ecf27d6b640bad14887340588590ef8a032e9ec0'
-    oldFile: !uuid '83cd30dca755f83d84d47923f16118869269a50a'
-  /src/client/Bootstrap.Client.DataAccess:
-    newFile: !uuid '1f8ca85224f13516f40e8b8e3cd498214998d91f'
-    oldFile: !uuid '08e5ac76c5da81082da8cc646996d6872349b8d7'
-  /src/client/Bootstrap.Client.DataAccess/Bootstrap.Client.DataAccess.csproj:
-    newFile: !uuid 'afca1c93776d90b305d0f82bc880b38277f23936'
-    oldFile: !uuid 'd73cbb064e233c2a344ee02c40d987033648b820'
-gitCommitId: !uuid '57120a31c6f6790a8054870e43bd7c7b56d10828'
+    newFile: !uuid '60c6db8fb58acd86d70efc983fb4bc805aaa3999'
+    oldFile: !uuid 'df5a45f1428347fba2b8b23ca8ea60d04e4aa91d'
+  /src/admin/Bootstrap.Admin:
+    newFile: !uuid '281e4673409b52bbab628ad40116239b31649cfa'
+    oldFile: !uuid '858b347446189bc3b80f754d77ce3aec50283e36'
+  /src/admin/Bootstrap.Admin/wwwroot:
+    newFile: !uuid '591720ce2d6420275339a296253754d52dc4a959'
+    oldFile: !uuid 'd569cc252a54b39baa072a5735c5a8752ff66d38'
+  /src/admin/Bootstrap.Admin/wwwroot/lib:
+    newFile: !uuid 'c23ec55d1b79cf5c16f5af0f3d0f5c6bdd9c9750'
+    oldFile: !uuid 'bb30568f53f0f8f3b1232ff34d41baf4a82c1c5b'
+  /src/admin/Bootstrap.Admin/wwwroot/lib/longbow-checkbox:
+    newFile: !uuid 'b3b9f5fa809e7dd4af949b342c7037b30ff50498'
+    oldFile: !uuid '3a8475f827aa5c2a8274a4407d836a58ca673705'
+  /src/admin/Bootstrap.Admin/wwwroot/lib/longbow-checkbox/longbow-checkbox.css:
+    newFile: !uuid '726f735065418eb8d566157cb78616bb63ebad3e'
+    oldFile: !uuid 'c64b2a6a9b2a72f95bb8d155089883ab825a350b'
+gitCommitId: !uuid '109b645ea6de3764db5ac4aaf50cf93ccc336134'
 renames: {
   }
-revisionId: 1939
+revisionId: 1940
