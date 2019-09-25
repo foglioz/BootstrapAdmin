@@ -148,8 +148,8 @@ $(function () {
 
             // 子节点全部取消时父级菜单也取消
             $(this).parents('ol.dd-list').each(function (index, p) {
-                if (!val) {
-                    val = !($(p).prev().next().find(':checked').length === 0);
+                if (val === false) {
+                    val = $(p).prev().next().find(':checked').length > 0;
                 }
                 $(p).prev().find(':checkbox').prop('checked', val);
             });
