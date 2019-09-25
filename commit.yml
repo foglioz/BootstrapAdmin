@@ -3,24 +3,24 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid 'fd83c6d400172bf8722416e056438aef4ceb5960'
-    oldFile: !uuid '8e19ff596e0cca17057f9ba47747fca231f0cbe1'
+    newFile: !uuid '5abee4d0cba4f7c962a49e983333e0367db690a1'
+    oldFile: !uuid 'fd83c6d400172bf8722416e056438aef4ceb5960'
   /src/admin:
-    newFile: !uuid '4d87700f369783fba03dd508fa69761648f7b2cf'
-    oldFile: !uuid 'b7cce372145b625f82eff1a9f2c77ed4926f2319'
+    newFile: !uuid '17ecf2a98f17d325dfe53a0c9f9a1705912898de'
+    oldFile: !uuid '4d87700f369783fba03dd508fa69761648f7b2cf'
   /src/admin/Bootstrap.Admin:
-    newFile: !uuid '43a632144bca6f2a2ac1b7ea597a9286a1366ff3'
-    oldFile: !uuid 'b18a3d0701527945fc0f174196b39dc169de2015'
-  /src/admin/Bootstrap.Admin/Views:
-    newFile: !uuid '3042c232ea105b58a7f50773b8f657ea1484b318'
-    oldFile: !uuid '2feb7fba07dc7d8f05b71e5a476ff0c15d44a011'
-  /src/admin/Bootstrap.Admin/Views/Admin:
-    newFile: !uuid '3719b2577b871bd7e2f49d197e051e36cea47940'
-    oldFile: !uuid '839c8e083f592fee5494d7dc6fc050460d540412'
-  /src/admin/Bootstrap.Admin/Views/Admin/Settings.cshtml:
-    newFile: !uuid '890a2713bd609681f95358676817af54c93f65a2'
-    oldFile: !uuid '6a47e05b94591c4d14df777b943e86cd5d2f878e'
-gitCommitId: !uuid '0bb29928bd9bcfc2635ea524bacca5476c6b1fc2'
+    newFile: !uuid 'd886e190b997db88cebc20ccc1e29de5489fede3'
+    oldFile: !uuid '43a632144bca6f2a2ac1b7ea597a9286a1366ff3'
+  /src/admin/Bootstrap.Admin/wwwroot:
+    newFile: !uuid '01a02dd211901501a5c27afad82c975f6d737e91'
+    oldFile: !uuid '8c7fa130c2dab3f37f7bcaf218d5375469eaad14'
+  /src/admin/Bootstrap.Admin/wwwroot/js:
+    newFile: !uuid 'a94e9e5a374804951e9012423f2d23aed61c5e19'
+    oldFile: !uuid 'b153f97913602f20beaaa651fc53808191f6f75c'
+  /src/admin/Bootstrap.Admin/wwwroot/js/roles.js:
+    newFile: !uuid '62fc46e43f09d6e18ae240347631538d01d2a4ce'
+    oldFile: !uuid '3637650fa9adbe06a79801c34d96e8770fed7869'
+gitCommitId: !uuid '6ccab20d736fdf702360270ba466a0d85498d4fc'
 renames: {
   }
-revisionId: 1946
+revisionId: 1947
