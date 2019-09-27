@@ -3,24 +3,30 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid '5abee4d0cba4f7c962a49e983333e0367db690a1'
-    oldFile: !uuid 'fd83c6d400172bf8722416e056438aef4ceb5960'
+    newFile: !uuid '04fed46cbccd74c5258325a236bee247482d0c8d'
+    oldFile: !uuid '5abee4d0cba4f7c962a49e983333e0367db690a1'
   /src/admin:
-    newFile: !uuid '17ecf2a98f17d325dfe53a0c9f9a1705912898de'
-    oldFile: !uuid '4d87700f369783fba03dd508fa69761648f7b2cf'
+    newFile: !uuid 'e079ab71be9ce302d908748e0709d8254aed7c5b'
+    oldFile: !uuid '17ecf2a98f17d325dfe53a0c9f9a1705912898de'
   /src/admin/Bootstrap.Admin:
-    newFile: !uuid 'd886e190b997db88cebc20ccc1e29de5489fede3'
-    oldFile: !uuid '43a632144bca6f2a2ac1b7ea597a9286a1366ff3'
-  /src/admin/Bootstrap.Admin/wwwroot:
-    newFile: !uuid '01a02dd211901501a5c27afad82c975f6d737e91'
-    oldFile: !uuid '8c7fa130c2dab3f37f7bcaf218d5375469eaad14'
-  /src/admin/Bootstrap.Admin/wwwroot/js:
-    newFile: !uuid 'a94e9e5a374804951e9012423f2d23aed61c5e19'
-    oldFile: !uuid 'b153f97913602f20beaaa651fc53808191f6f75c'
-  /src/admin/Bootstrap.Admin/wwwroot/js/roles.js:
-    newFile: !uuid '62fc46e43f09d6e18ae240347631538d01d2a4ce'
-    oldFile: !uuid '3637650fa9adbe06a79801c34d96e8770fed7869'
-gitCommitId: !uuid '6ccab20d736fdf702360270ba466a0d85498d4fc'
+    newFile: !uuid 'faf73531c292fca0880f813597bc26b97efe8387'
+    oldFile: !uuid 'd886e190b997db88cebc20ccc1e29de5489fede3'
+  /src/admin/Bootstrap.Admin/Bootstrap.Admin.csproj:
+    newFile: !uuid 'e8d36643a7df96680fab3a01fd812676330dc921'
+    oldFile: !uuid '82b380c2f9e3ed6cd4c6141f0dea54146f4ab939'
+  /src/admin/Bootstrap.Admin/Controllers:
+    newFile: !uuid '2b40efed24cde5f4160f011773138e9bbb86b68a'
+    oldFile: !uuid 'dc1e8b0b3a65cd1f9b1bb52ec70b81a2e31a2a56'
+  /src/admin/Bootstrap.Admin/Controllers/Api:
+    newFile: !uuid '3c84632eebec361d63df45f9f7d00422e1981ea3'
+    oldFile: !uuid '1a0a1f584abe52a3ac77a4c1cd8db711af4542ed'
+  /src/admin/Bootstrap.Admin/Controllers/Api/LoginController.cs:
+    newFile: !uuid '07148ca261f0010b18a3a80acadd9ed244ff2b5f'
+    oldFile: !uuid '59562a0dba0efd06913bc99839529ed88f2c1075'
+  /src/admin/Bootstrap.Admin/Startup.cs:
+    newFile: !uuid 'd09d2d1077804702a053a324aade5fcc8a149efc'
+    oldFile: !uuid 'ce3f26890a62bf00cdeb9a781ad0cb7ab5b3c9c3'
+gitCommitId: !uuid '456363d952f15f2d1fa17f156ad2085e86cdaab4'
 renames: {
   }
-revisionId: 1947
+revisionId: 1948
