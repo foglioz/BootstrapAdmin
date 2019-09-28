@@ -2,37 +2,37 @@
 branches: {
   }
 fileChange:
-  /Directory.Build.props:
-    newFile: !uuid '448d547f790d444a3677d987f543911827305d18'
-    oldFile: !uuid '9df49bac2193aadc2ff0dd80e7399286f0ba9454'
-  /appveyor.build.ps1:
-    newFile: !uuid 'd291b044061d204ba3414b46dea08074193c76cb'
-    oldFile: !uuid '6e0544956150205887d3c6490624795a320ba367'
-  /appveyor.test.ps1:
-    newFile: !uuid 'db415d0d44e1b662a88fd2c4c89a6fad419caa2a'
-    oldFile: !uuid '3460bb9f45d5062ed2ec28677aa9d718a21c969a'
-  /appveyor.yml:
-    newFile: !uuid '60b317a317c42b40793e4cb8a6c14034ee06d456'
-    oldFile: !uuid '8ff3909a6390f9180810ec6146f55b1b485fd298'
-  /publish-admin.cmd:
-    newFile: !uuid 'f22cb3edf4e297b50dde19470c31005819d6076d'
+  /src:
+    newFile: !uuid 'c347093cc4cd6a086d06cfde82e99adce8a12a9a'
+    oldFile: !uuid 'bbc133790c7c70c9e86cfea3d37dee83177178fb'
+  /src/admin:
+    newFile: !uuid 'f71b08fd4a4e0a9a198ea7eda8cd07e807fc627e'
+    oldFile: !uuid '6050fff8169afb05d6bd38bfd86e5e7056deab0a'
+  /src/admin/Bootstrap.Admin:
+    newFile: !uuid '55ce6c6b6b46af999ad8ebe55f24cff8ced2b60f'
+    oldFile: !uuid '717e33f608b784b78bfa41c9ad32d4dd9ba8293e'
+  /src/admin/Bootstrap.Admin/Controllers:
+    newFile: !uuid 'a92ac1ab2dd40f197edbb6959b41ba5df060b077'
+    oldFile: !uuid '2b40efed24cde5f4160f011773138e9bbb86b68a'
+  /src/admin/Bootstrap.Admin/Controllers/AccountController.cs:
+    newFile: !uuid '5ef4b84df490dcc712c7f38541144ed997b5a7d1'
+    oldFile: !uuid '197e5fc7a112647f664fa8b86a6f35dee5c8c4fc'
+  /src/admin/Bootstrap.Admin/appsettings.Development.json:
+    newFile: !uuid '0ebdc609d0ae1d58a78f07692012b88f436f24c9'
+    oldFile: !uuid '98a05871d266e9dd0b7686bf3523823dacc79b8f'
+  /src/admin/Bootstrap.DataAccess:
+    newFile: !uuid 'd51001e50cc334f676b014bafe6b75eb56d1594f'
+    oldFile: !uuid 'a9585e427de942ae8b4f0323eb042abf62578ce6'
+  /src/admin/Bootstrap.DataAccess/Bootstrap.DataAccess.csproj:
+    newFile: !uuid '09b03c94e9c205eb3246c325a28f769d4d043d1e'
+    oldFile: !uuid '7f9c8f78cefa0358e758c2dd67080dc327416469'
+  /src/admin/Bootstrap.DataAccess/Helper:
+    newFile: !uuid 'b82cf4844bd590192b10b93c5c7dd2bfbc90e126'
+    oldFile: !uuid '39adcd27d9f3cc651695d3f97956d826101fbb0b'
+  /src/admin/Bootstrap.DataAccess/Helper/WeChatHelper.cs:
+    newFile: !uuid '491a4f634cbdcae4d2dbb3602f797e89da0cb832'
     oldFile: null
-  /publish-client.cmd:
-    newFile: !uuid '2d3b5113e3d0dbf41ef400cd6265b4230eefebf4'
-    oldFile: null
-  /watch-run-admin.cmd:
-    newFile: !uuid '782c6476659252557f937476fe35ffdd8573a4fa'
-    oldFile: null
-  /watch-run-admin.sh:
-    newFile: !uuid 'fa427aef0b17825a55348311776391be3a769d98'
-    oldFile: !uuid '5d46563765a6b307848c2bf73b24407e74a82007'
-  /watch-run-client.cmd:
-    newFile: !uuid 'ce983821d72f16784577464e1676a13bb86f3e67'
-    oldFile: null
-  /watch-run-client.sh:
-    newFile: !uuid '87a84eeca666570373c97e6603200d383f712029'
-    oldFile: !uuid '00f6d77d246e8b59a56c3c1c67a44cbb271958ba'
-gitCommitId: !uuid 'be607e470e4e5216e42c2430fe59acc08cfc5e8f'
+gitCommitId: !uuid '96952ca1524b2fa615c13fd426da9058644809c5'
 renames: {
   }
-revisionId: 1952
+revisionId: 1953
