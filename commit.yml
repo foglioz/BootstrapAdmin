@@ -2,22 +2,10 @@
 branches: {
   }
 fileChange:
-  /test:
-    newFile: !uuid 'a95444d320fa6a286182af00e49619087d01631c'
-    oldFile: !uuid 'd757ce258004140954dc31f5b4305c2e8bcb653e'
-  /test/UnitTest:
-    newFile: !uuid '731a56778553a92675fbe05988c35d09699df713'
-    oldFile: !uuid '3c0948e111526f773b63e9aefb715b40483e0a9f'
-  /test/UnitTest/Bootstrap.Admin:
-    newFile: !uuid 'c9d3e43389810a47653ffd52757f98011a0fc4a0'
-    oldFile: !uuid '7d6533c31520a5bccb517952aa5dc3d62f65a868'
-  /test/UnitTest/Bootstrap.Admin/Api:
-    newFile: !uuid '85b29e2b2ce1f1882c94dfe88dd3a18dc7079d12'
-    oldFile: !uuid 'bd36cd6624b481d80131569a4d480caf24e79a70'
-  /test/UnitTest/Bootstrap.Admin/Api/HealthCheckTest.cs:
-    newFile: !uuid 'eeca537a5f0dbdcb48cb2e92844aba48491f4637'
-    oldFile: !uuid '8c24d752061eaac78902818c399eba4132b1048f'
-gitCommitId: !uuid '93e7fb1c0d2593bf9acd24fa4909d02248d11fa4'
+  /Directory.Build.props:
+    newFile: !uuid 'd54c233a2ae682f392fcf8f684ddcca542d9d398'
+    oldFile: !uuid '264ab37681b06b573ed2f95d85cf1da7c11fa94f'
+gitCommitId: !uuid 'f811034f3b3052d258958d217a93889bdc730e01'
 renames: {
   }
-revisionId: 1956
+revisionId: 1957
