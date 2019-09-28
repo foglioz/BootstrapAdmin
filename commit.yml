@@ -2,25 +2,178 @@
 branches: {
   }
 fileChange:
-  /src:
-    newFile: !uuid 'bbc133790c7c70c9e86cfea3d37dee83177178fb'
-    oldFile: !uuid 'a7375936ae02f35b4686568529de4e980a474c20'
-  /src/admin:
-    newFile: !uuid '6050fff8169afb05d6bd38bfd86e5e7056deab0a'
-    oldFile: !uuid '5addd94a47a1cd20c7fe17d8c62e7309ca6be956'
-  /src/admin/Bootstrap.Admin:
-    newFile: !uuid '717e33f608b784b78bfa41c9ad32d4dd9ba8293e'
-    oldFile: !uuid '11f673eabf185331c7f1ba0948404a00fcff5e4f'
-  /src/admin/Bootstrap.Admin/wwwroot:
-    newFile: !uuid 'd94cfe9ac8c28ebf46373ca7670dadcc4a8652f0'
-    oldFile: !uuid '01a02dd211901501a5c27afad82c975f6d737e91'
-  /src/admin/Bootstrap.Admin/wwwroot/js:
-    newFile: !uuid '231ed43f8a481044d74402b089b629e1a5441b51'
-    oldFile: !uuid 'a94e9e5a374804951e9012423f2d23aed61c5e19'
-  /src/admin/Bootstrap.Admin/wwwroot/js/common-scripts.js:
-    newFile: !uuid '503dfdac0b9f21f8abe513e9ab671e50a2a40e19'
-    oldFile: !uuid 'fc32fd04e6a7143dadf0edc1d30e992cddfe0ade'
-gitCommitId: !uuid '8ed9a8c15e89985594bf59e08f3e53b5d26291b6'
-renames: {
-  }
-revisionId: 1950
+  /BootstrapAdmin.sln:
+    newFile: !uuid '637d32d93714c20c18364edc2793e168ccb7ba78'
+    oldFile: !uuid '11a99198372ccd711b503e60ab9193f72bd2054a'
+  /db:
+    newFile: !uuid '0aeacc777cf8932072b8ab87b9131a8fe91887a4'
+    oldFile: null
+  /db/MongoDB:
+    newFile: !uuid 'd9e1a4cff4d933b6c0c26a826212bac2ccb62512'
+    oldFile: null
+  /db/MongoDB/Dicts.js:
+    newFile: !uuid 'ccf9f6b253fc08b375267ecbb53ff6475160d6ad'
+    oldFile: null
+  /db/MongoDB/Groups.js:
+    newFile: !uuid '0834868ec06df5e50083974ff3893c8dedd45842'
+    oldFile: null
+  /db/MongoDB/Navigations.js:
+    newFile: !uuid 'e23ab85ac859d3659e22c1defe24f9d153233f5f'
+    oldFile: null
+  /db/MongoDB/Roles.js:
+    newFile: !uuid '5544962c36ab16a555ed4b23fec71b1e2fd56f29'
+    oldFile: null
+  /db/MongoDB/Users.js:
+    newFile: !uuid 'b7b68ff411c85236aaafc00d4f9334bb99453d71'
+    oldFile: null
+  /db/MongoDB/init.js:
+    newFile: !uuid '115669ad7f89fdf098bfb152197a7f3cb652cafe'
+    oldFile: null
+  /db/MongoDB/install.sh:
+    newFile: !uuid '8e8ff90b1e1d3d63885e171cffaf9b1d77470c66'
+    oldFile: null
+  /db/MySQL:
+    newFile: !uuid '43a6629860fc87754a788c00e033a7bfe23e6965'
+    oldFile: null
+  /db/MySQL/initData.sql:
+    newFile: !uuid '32e693a638a3d3dc8c463089897b34d49d300ab7'
+    oldFile: null
+  /db/MySQL/install.sh:
+    newFile: !uuid '5ea364d514cfa7649bbafa31ed0e9f7a8c16dcab'
+    oldFile: null
+  /db/MySQL/install.sql:
+    newFile: !uuid '750a711d10a7bb743c9aefb0f04be0724a8eaae9'
+    oldFile: null
+  /db/MySQL/my.ini:
+    newFile: !uuid 'eb91891f568340a2c9412926582178a0a8fcd440'
+    oldFile: null
+  /db/Postgresql:
+    newFile: !uuid '1d0e93be67768fa713f94f13b5cf23d36ae3eb2b'
+    oldFile: null
+  /db/Postgresql/initData.sql:
+    newFile: !uuid '2762c29c0b9c0bc799ba3938a48876768ab00011'
+    oldFile: null
+  /db/Postgresql/install.ps1:
+    newFile: !uuid '50e8d469e2a3bd2604d93be4e26e0ceca4feaeaa'
+    oldFile: null
+  /db/Postgresql/install.sql:
+    newFile: !uuid '981c0b3babf6390b518f5faf058eaceead49a9dd'
+    oldFile: null
+  /db/SQLite:
+    newFile: !uuid 'cd43291f64cf3338f47131517fcfc2f757b13a74'
+    oldFile: null
+  /db/SQLite/InitData.sql:
+    newFile: !uuid '5aedae789ca96a518788b404479d8bd79e9bc03e'
+    oldFile: null
+  /db/SQLite/Install.sql:
+    newFile: !uuid 'cae22b42a6342b25bb1bcf7643151dae895d1fe8'
+    oldFile: null
+  /db/SqlServer:
+    newFile: !uuid 'f0a5ac58fcc6682e1f8ff6272aa858f4f679b5d3'
+    oldFile: null
+  /db/SqlServer/InitData.sql:
+    newFile: !uuid '9f92aa78cc927960f3b44030b7e73c54667b9895'
+    oldFile: null
+  /db/SqlServer/Install.sql:
+    newFile: !uuid '981a3d90ee4ee6c6a8952f7b2cb52aebbe10467d'
+    oldFile: null
+  /db/SqlServer/install.ps1:
+    newFile: !uuid '78b0b25bb1485b4e8a9c4ed8fb8dc9fc3456a447'
+    oldFile: null
+  /scripts:
+    newFile: null
+    oldFile: !uuid '0aeacc777cf8932072b8ab87b9131a8fe91887a4'
+  /scripts/MongoDB:
+    newFile: null
+    oldFile: !uuid 'd9e1a4cff4d933b6c0c26a826212bac2ccb62512'
+  /scripts/MongoDB/Dicts.js:
+    newFile: null
+    oldFile: !uuid 'ccf9f6b253fc08b375267ecbb53ff6475160d6ad'
+  /scripts/MongoDB/Groups.js:
+    newFile: null
+    oldFile: !uuid '0834868ec06df5e50083974ff3893c8dedd45842'
+  /scripts/MongoDB/Navigations.js:
+    newFile: null
+    oldFile: !uuid 'e23ab85ac859d3659e22c1defe24f9d153233f5f'
+  /scripts/MongoDB/Roles.js:
+    newFile: null
+    oldFile: !uuid '5544962c36ab16a555ed4b23fec71b1e2fd56f29'
+  /scripts/MongoDB/Users.js:
+    newFile: null
+    oldFile: !uuid 'b7b68ff411c85236aaafc00d4f9334bb99453d71'
+  /scripts/MongoDB/init.js:
+    newFile: null
+    oldFile: !uuid '115669ad7f89fdf098bfb152197a7f3cb652cafe'
+  /scripts/MongoDB/install.sh:
+    newFile: null
+    oldFile: !uuid '8e8ff90b1e1d3d63885e171cffaf9b1d77470c66'
+  /scripts/MySQL:
+    newFile: null
+    oldFile: !uuid '43a6629860fc87754a788c00e033a7bfe23e6965'
+  /scripts/MySQL/initData.sql:
+    newFile: null
+    oldFile: !uuid '32e693a638a3d3dc8c463089897b34d49d300ab7'
+  /scripts/MySQL/install.sh:
+    newFile: null
+    oldFile: !uuid '5ea364d514cfa7649bbafa31ed0e9f7a8c16dcab'
+  /scripts/MySQL/install.sql:
+    newFile: null
+    oldFile: !uuid '750a711d10a7bb743c9aefb0f04be0724a8eaae9'
+  /scripts/MySQL/my.ini:
+    newFile: null
+    oldFile: !uuid 'eb91891f568340a2c9412926582178a0a8fcd440'
+  /scripts/Postgresql:
+    newFile: null
+    oldFile: !uuid '1d0e93be67768fa713f94f13b5cf23d36ae3eb2b'
+  /scripts/Postgresql/initData.sql:
+    newFile: null
+    oldFile: !uuid '2762c29c0b9c0bc799ba3938a48876768ab00011'
+  /scripts/Postgresql/install.ps1:
+    newFile: null
+    oldFile: !uuid '50e8d469e2a3bd2604d93be4e26e0ceca4feaeaa'
+  /scripts/Postgresql/install.sql:
+    newFile: null
+    oldFile: !uuid '981c0b3babf6390b518f5faf058eaceead49a9dd'
+  /scripts/SQLite:
+    newFile: null
+    oldFile: !uuid 'cd43291f64cf3338f47131517fcfc2f757b13a74'
+  /scripts/SQLite/InitData.sql:
+    newFile: null
+    oldFile: !uuid '5aedae789ca96a518788b404479d8bd79e9bc03e'
+  /scripts/SQLite/Install.sql:
+    newFile: null
+    oldFile: !uuid 'cae22b42a6342b25bb1bcf7643151dae895d1fe8'
+  /scripts/SqlServer:
+    newFile: null
+    oldFile: !uuid 'f0a5ac58fcc6682e1f8ff6272aa858f4f679b5d3'
+  /scripts/SqlServer/InitData.sql:
+    newFile: null
+    oldFile: !uuid '9f92aa78cc927960f3b44030b7e73c54667b9895'
+  /scripts/SqlServer/Install.sql:
+    newFile: null
+    oldFile: !uuid '981a3d90ee4ee6c6a8952f7b2cb52aebbe10467d'
+  /scripts/SqlServer/install.ps1:
+    newFile: null
+    oldFile: !uuid '78b0b25bb1485b4e8a9c4ed8fb8dc9fc3456a447'
+gitCommitId: !uuid '958807a0ac61fddbd6913370aede780504cbcc40'
+renames:
+  /db/MongoDB/Dicts.js: /scripts/MongoDB/Dicts.js
+  /db/MongoDB/Groups.js: /scripts/MongoDB/Groups.js
+  /db/MongoDB/Navigations.js: /scripts/MongoDB/Navigations.js
+  /db/MongoDB/Roles.js: /scripts/MongoDB/Roles.js
+  /db/MongoDB/Users.js: /scripts/MongoDB/Users.js
+  /db/MongoDB/init.js: /scripts/MongoDB/init.js
+  /db/MongoDB/install.sh: /scripts/MongoDB/install.sh
+  /db/MySQL/initData.sql: /scripts/MySQL/initData.sql
+  /db/MySQL/install.sh: /scripts/MySQL/install.sh
+  /db/MySQL/install.sql: /scripts/MySQL/install.sql
+  /db/MySQL/my.ini: /scripts/MySQL/my.ini
+  /db/Postgresql/initData.sql: /scripts/Postgresql/initData.sql
+  /db/Postgresql/install.ps1: /scripts/Postgresql/install.ps1
+  /db/Postgresql/install.sql: /scripts/Postgresql/install.sql
+  /db/SQLite/InitData.sql: /scripts/SQLite/InitData.sql
+  /db/SQLite/Install.sql: /scripts/SQLite/Install.sql
+  /db/SqlServer/InitData.sql: /scripts/SqlServer/InitData.sql
+  /db/SqlServer/Install.sql: /scripts/SqlServer/Install.sql
+  /db/SqlServer/install.ps1: /scripts/SqlServer/install.ps1
+revisionId: 1951
