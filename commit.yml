@@ -2,22 +2,16 @@
 branches: {
   }
 fileChange:
-  /src:
-    newFile: !uuid '1557ea0c16ad083939dda6973c6dc096e5440bc2'
-    oldFile: !uuid '75c30d9856ace7a4a5915d489eb55f388d990649'
-  /src/admin:
-    newFile: !uuid '797da044658491890d69028e969701a218f71436'
-    oldFile: !uuid '69e7ceb25725b37e3a26023f67e6dcf521f747cb'
-  /src/admin/Bootstrap.Admin:
-    newFile: !uuid 'e577e17bc0fbc1e0cbdc3d3c2a4cfdf80ae07912'
-    oldFile: !uuid 'd489f737b991a5abef7712497cf62fd4cd579166'
-  /src/admin/Bootstrap.Admin/Dockerfile:
-    newFile: !uuid '6e460b4ab4c1d89551dea586b4053869ed0ca3fb'
-    oldFile: !uuid 'f91193160c42f7f869f48596d00f5d934bf8ea04'
-  /src/admin/Bootstrap.Admin/Linux.Dockerfile:
-    newFile: !uuid '090271d0bb6db80aa592a0c6b5e6d433103ad9eb'
-    oldFile: !uuid '89636912f5d92a723f806d84bc8311e931c83ca9'
-gitCommitId: !uuid 'c464ffe75457672b8b8b11bec7f07b6b2d9fb122'
+  /test:
+    newFile: !uuid 'a97bc0701001ab553edb2d44a9bdde82c196f7a0'
+    oldFile: !uuid 'fe01b3aeee9ea311f29ecd9c4e5507879ce6a781'
+  /test/UnitTest:
+    newFile: !uuid '1a90c37813c34b5cc3d77511808192d93ef56a7d'
+    oldFile: !uuid '6ed5e92a444f17f392797cfd91b981f3c7ba0ab6'
+  /test/UnitTest/appsettings.appveyor.json:
+    newFile: !uuid '532d8f214d10ac5291116c8957ed9d55ba7b9a4c'
+    oldFile: !uuid 'da020ae3eff61b7632d34d82d0bfc01f2416c3e4'
+gitCommitId: !uuid 'fdb2302f3b88942223d3872ba585964fca41519b'
 renames: {
   }
-revisionId: 1965
+revisionId: 1966
