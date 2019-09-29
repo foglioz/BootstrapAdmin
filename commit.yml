@@ -2,103 +2,16 @@
 branches: {
   }
 fileChange:
-  /.editorconfig:
-    newFile: !uuid '4db563b463da146c7a5c2af7a8446c0a7479be17'
-    oldFile: !uuid '6cfb4760cbece2e2f92c6aa16234a4a6444c64ab'
-  /BootstrapAdmin.sln:
-    newFile: !uuid '11a708d1362713d98063f62bb3e23ccb70e0d6b3'
-    oldFile: !uuid '637d32d93714c20c18364edc2793e168ccb7ba78'
-  /Directory.Build.props:
-    newFile: !uuid '5a6cc485792afa8e4bdc4f3a717858ef689f173d'
-    oldFile: !uuid 'd54c233a2ae682f392fcf8f684ddcca542d9d398'
-  /appveyor.test.ps1:
-    newFile: !uuid 'ab5353bcf600a0ad3dec29843ff8cc0343d59189'
-    oldFile: !uuid 'db415d0d44e1b662a88fd2c4c89a6fad419caa2a'
-  /appveyor.yml:
-    newFile: !uuid '17a2689259f36e61664027852268c6a8062c1672'
-    oldFile: !uuid '60b317a317c42b40793e4cb8a6c14034ee06d456'
-  /deploy-admin.sh:
-    newFile: !uuid '746df40a1e3df090575a4d0e595fbcda827c82a9'
-    oldFile: null
-  /deploy-client.sh:
-    newFile: !uuid '8c6ea57755ed46a180733b794fb273d6fa78db7f'
-    oldFile: null
-  /publish-admin.sh:
-    newFile: !uuid '08200ca81a1de89f92a00a0a8694f28c646d02c1'
-    oldFile: !uuid '00fe27b090feb97ef470dd4d41083c72b992176e'
-  /publish-client.sh:
-    newFile: !uuid '130ba9b0df9cd486dd58f2979f11dadddb545504'
-    oldFile: !uuid 'ad926b27f4ffadee2c02a2dd1d257e5c27b836b0'
-  /src:
-    newFile: !uuid '75c30d9856ace7a4a5915d489eb55f388d990649'
-    oldFile: !uuid '363c6d4dbe47e3d2117aef7b71cfcd865990826d'
-  /src/admin:
-    newFile: !uuid '69e7ceb25725b37e3a26023f67e6dcf521f747cb'
-    oldFile: !uuid '81ab4cc8c22b722b3ecbf73568a57e7c0634bf38'
-  /src/admin/Bootstrap.Admin:
-    newFile: !uuid 'd489f737b991a5abef7712497cf62fd4cd579166'
-    oldFile: !uuid '0d499a2f11e36ad0e03d5da1c6084e6c344ca670'
-  /src/admin/Bootstrap.Admin/Startup.cs:
-    newFile: !uuid 'ce258b32292b22fb16cc2d8c90effc5c9afa9242'
-    oldFile: !uuid 'ae3f6aa5a7694981ccc3533c3828743ad1c09b7b'
-  /src/admin/Bootstrap.Admin/appsettings.json:
-    newFile: !uuid '87537e6f9742998bb0766ddc869e8537042d63db'
-    oldFile: !uuid '877e36672aeb89abccc5920a5e3c8632672064df'
-  /test:
-    newFile: !uuid 'fe01b3aeee9ea311f29ecd9c4e5507879ce6a781'
-    oldFile: !uuid '01781d4601230ed5381fec2a5602b7a46e887c50'
-  /test/Directory.Build.props:
-    newFile: !uuid '381f48af22c1801a05097abdf95491223a3a344b'
-    oldFile: null
-  /test/UnitTest:
-    newFile: !uuid '6ed5e92a444f17f392797cfd91b981f3c7ba0ab6'
-    oldFile: !uuid '1147fe9a4b8f3ee6e489b23114b3cfe939ebe5fe'
-  /test/UnitTest/Bootstrap.Admin:
-    newFile: !uuid 'e66a8c78cd70e74b9e621e97f6fd24b1d3505741'
-    oldFile: !uuid 'c9d3e43389810a47653ffd52757f98011a0fc4a0'
-  /test/UnitTest/Bootstrap.Admin/Api:
-    newFile: !uuid '9219d921339d15607284ab0b903e6e752195a2fe'
-    oldFile: !uuid '85b29e2b2ce1f1882c94dfe88dd3a18dc7079d12'
-  /test/UnitTest/Bootstrap.Admin/Api/HealthCheckTest.cs:
-    newFile: !uuid '972c93ca05e833a9a64879628175ebf924be5c4a'
-    oldFile: !uuid 'eeca537a5f0dbdcb48cb2e92844aba48491f4637'
-  /test/UnitTest/Bootstrap.Admin/Controllers:
-    newFile: !uuid '2814e8443c9a74eb0d6f3eea42e4dbad983e53e6'
-    oldFile: !uuid 'af3f3bd3851adc2e1e29ddf7c37e434be643378a'
-  /test/UnitTest/Bootstrap.Admin/Controllers/SQLServer:
-    newFile: !uuid '72823f9d17e8d0b06b8e8f274a3f346e29de2065'
-    oldFile: !uuid 'ad33ddc928c3b938db3d2ee6a8a2378fe49d349b'
-  /test/UnitTest/Bootstrap.Admin/Controllers/SQLServer/HealthCheck.cs:
-    newFile: !uuid '68c721f8af57b19749db56306bd3081121a453bd'
-    oldFile: !uuid '4a5ecccf3b2238fe95805378545f3e5b05d00eaf'
-  /test/UnitTest/DB:
-    newFile: null
-    oldFile: !uuid '1df81fd1ee7f04e28c231d362b44711936674c4a'
-  /test/UnitTest/DB/UnitTest.db:
-    newFile: null
-    oldFile: !uuid '034052bc3ed62969bfc620d599f5e431a20edd59'
-  /test/UnitTest/TestHelper.cs:
-    newFile: !uuid '59d1eeeb36b88b884cf1cbc6f9eb0d4c1bbf3229'
-    oldFile: !uuid 'f09e6a1f2446fa96190924d4ae178dbbfe4913d0'
-  /test/UnitTest/UnitTest.csproj:
-    newFile: !uuid '05a83bf106c1cd6af7ba96691a94a7737c1376ff'
-    oldFile: !uuid '1503e27fee78c562c29c60a531e1200b31594a1c'
-  /test/UnitTest/appsettings.json:
-    newFile: !uuid '084fb0fd22a45c254739c7a9532e37d2ba4755db'
-    oldFile: !uuid 'f00519b3457c6c37a875a525eb59c96e635eaa49'
-  /watch-run-admin.cmd:
-    newFile: !uuid '571158d409023b3aaa534005bdb4236b64d02b9c'
-    oldFile: !uuid '782c6476659252557f937476fe35ffdd8573a4fa'
-  /watch-run-admin.sh:
-    newFile: !uuid 'f6aa9f20179be5c533b1e11df25cef5366c63556'
-    oldFile: !uuid 'fa427aef0b17825a55348311776391be3a769d98'
-  /watch-run-client.cmd:
-    newFile: !uuid '058db3e73a23541ba9da66d5cb679dc973dbf336'
-    oldFile: !uuid 'ce983821d72f16784577464e1676a13bb86f3e67'
-  /watch-run-client.sh:
-    newFile: !uuid '0457f7278d6b52cb64a54c5a8947b45784fb6acd'
-    oldFile: !uuid '87a84eeca666570373c97e6603200d383f712029'
-gitCommitId: !uuid '2e6d29cc44fc422d12cb4127b3b0a0714b2c0b45'
+  /.github:
+    newFile: !uuid 'f6d5e287f383ccc19b77db81c42ca5ea74a9794f'
+    oldFile: !uuid '0ae7c967421c3f9ac83e24ea3eb0608e240489e9'
+  /.github/workflows:
+    newFile: !uuid '6f125515671030ea66d082bbf39b37189506fa6e'
+    oldFile: !uuid '851301806490c9a5e7a50d87fead4cd9732b13ac'
+  /.github/workflows/build.yml:
+    newFile: !uuid '5c5d8bcbded46348660a727739d8039f034a81e3'
+    oldFile: !uuid 'd64ff3565d71d61393b6f6197c442e48c8ae074c'
+gitCommitId: !uuid '2d7cf3ded5636887218bbe7ff410f3c2e7242f8a'
 renames: {
   }
-revisionId: 1963
+revisionId: 1964
