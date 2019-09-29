@@ -2,16 +2,13 @@
 branches: {
   }
 fileChange:
-  /test:
-    newFile: !uuid 'a97bc0701001ab553edb2d44a9bdde82c196f7a0'
-    oldFile: !uuid 'fe01b3aeee9ea311f29ecd9c4e5507879ce6a781'
-  /test/UnitTest:
-    newFile: !uuid '1a90c37813c34b5cc3d77511808192d93ef56a7d'
-    oldFile: !uuid '6ed5e92a444f17f392797cfd91b981f3c7ba0ab6'
-  /test/UnitTest/appsettings.appveyor.json:
-    newFile: !uuid '532d8f214d10ac5291116c8957ed9d55ba7b9a4c'
-    oldFile: !uuid 'da020ae3eff61b7632d34d82d0bfc01f2416c3e4'
-gitCommitId: !uuid 'fdb2302f3b88942223d3872ba585964fca41519b'
+  /deploy-admin.sh:
+    newFile: !uuid 'b52f9179b5433fbd2b6dd6b7aceeb6dca00cf1b1'
+    oldFile: !uuid '746df40a1e3df090575a4d0e595fbcda827c82a9'
+  /deploy-client.sh:
+    newFile: !uuid '172f8e72d1e5879b16cead759bb271d3f08dd384'
+    oldFile: !uuid '8c6ea57755ed46a180733b794fb273d6fa78db7f'
+gitCommitId: !uuid '7d83e39b2c355a4dd7f2ef63fc30def422c8dd29'
 renames: {
   }
-revisionId: 1966
+revisionId: 1967
