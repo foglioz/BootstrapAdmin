@@ -2,13 +2,22 @@
 branches: {
   }
 fileChange:
-  /README.md:
-    newFile: !uuid 'a141c14630a923288d9df495a68c0dc56a79d5b9'
-    oldFile: !uuid '0ad5e35d02cdfe091d840fbd6162173df808c782'
-  /README.zh-CN.md:
-    newFile: !uuid '92fd7d81524870f51ada3473bcad8334640cc898'
-    oldFile: !uuid '1927f6c88ecbed1facf63b334196a7a82524dfeb'
-gitCommitId: !uuid '5062d34d56a390f296986e233cbfab9626429a6d'
+  /src:
+    newFile: !uuid '4ae218bf76c0ae9d0630a9d60ac14882627acaf2'
+    oldFile: !uuid '56450929699f32e495cb5ce3a59d2d089ecc00e5'
+  /src/admin:
+    newFile: !uuid '6275b7d016ab6642f15ace2257dba3a4aa57e42b'
+    oldFile: !uuid '2fdf4dc3974bb144a1b5e61004ad60ee04145491'
+  /src/admin/Bootstrap.DataAccess:
+    newFile: !uuid 'e8326b6ea62f7b220945f5893feb320ae234544b'
+    oldFile: !uuid 'c186cbd540405c0940902a5f84210ef219c08b86'
+  /src/admin/Bootstrap.DataAccess/Helper:
+    newFile: !uuid '7b867c32000e4fe25b7a9b814265fa7ef097699a'
+    oldFile: !uuid '05888af07e50cb6027802d3e0cb2d5f3b19542fc'
+  /src/admin/Bootstrap.DataAccess/Helper/LogHelper.cs:
+    newFile: !uuid '5d7ce218f51f6df25d0f2fb4c5ddf0fc06a8bbf9'
+    oldFile: !uuid 'ade01c257065afc831aca9a9a87e58d3decba414'
+gitCommitId: !uuid '3b177d4738165cfdab1c86141a7fea042b06abf5'
 renames: {
   }
-revisionId: 1973
+revisionId: 1974
