@@ -3,12 +3,12 @@ branches: {
   }
 fileChange:
   /README.md:
-    newFile: !uuid '0ad5e35d02cdfe091d840fbd6162173df808c782'
-    oldFile: !uuid 'f30e25f0e0a3a684d1943ace3dccb4f827f090a2'
+    newFile: !uuid 'a141c14630a923288d9df495a68c0dc56a79d5b9'
+    oldFile: !uuid '0ad5e35d02cdfe091d840fbd6162173df808c782'
   /README.zh-CN.md:
-    newFile: !uuid '1927f6c88ecbed1facf63b334196a7a82524dfeb'
-    oldFile: !uuid 'c1e59c0bc75a59c5be0827b2f9fc2024e3de3b70'
-gitCommitId: !uuid '0ad21f7b2c76d550758683edee932617127cba6d'
+    newFile: !uuid '92fd7d81524870f51ada3473bcad8334640cc898'
+    oldFile: !uuid '1927f6c88ecbed1facf63b334196a7a82524dfeb'
+gitCommitId: !uuid '5062d34d56a390f296986e233cbfab9626429a6d'
 renames: {
   }
-revisionId: 1972
+revisionId: 1973
