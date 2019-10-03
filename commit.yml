@@ -2,25 +2,10 @@
 branches: {
   }
 fileChange:
-  /BootstrapAdmin.sln:
-    newFile: !uuid '97f98578cf2be17f01a5bdfdeeb5bc3466475d16'
-    oldFile: !uuid '3e9284880d51c16367c3276d04376092ea8d65d3'
   /init.sh:
-    newFile: !uuid '5cba72160bfa1a027eeb3652c9d8d263734ea169'
-    oldFile: null
-  /scripts:
-    newFile: !uuid '4a03fe9712d435c6e7c4da9befdef14d8e71a715'
-    oldFile: null
-  /scripts/ba.admin.service:
-    newFile: !uuid '4a34bb4d4753648d8d9dd18b7ac40204767e78d9'
-    oldFile: null
-  /scripts/ba.client.service:
-    newFile: !uuid 'b74ca8901222626c140fda27b87c7832896c0af6'
-    oldFile: null
-  /scripts/nginx.service:
-    newFile: !uuid '98e13b94640606489a9d810c93feca5a6dbaa144'
-    oldFile: null
-gitCommitId: !uuid '100478d3a24d29ec65db39180e2c97b18ebc9d64'
+    newFile: !uuid 'b42f07ceb6344a183ac180da529f070e2645bc24'
+    oldFile: !uuid '5cba72160bfa1a027eeb3652c9d8d263734ea169'
+gitCommitId: !uuid 'e9c7ff7920ae7d9b0bcd4b1240adbbbf9bd89da0'
 renames: {
   }
-revisionId: 1981
+revisionId: 1982
