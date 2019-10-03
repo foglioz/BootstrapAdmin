@@ -2,10 +2,22 @@
 branches: {
   }
 fileChange:
-  /init.sh:
-    newFile: !uuid '08475d12855a625dcf6e60330c27290bab05bfec'
-    oldFile: !uuid 'b42f07ceb6344a183ac180da529f070e2645bc24'
-gitCommitId: !uuid 'b362a0b6830b4c6134cc1a483d7f6f3f4b6d166b'
+  /src:
+    newFile: !uuid '404394d23d3ea74ef60dabf559fe66bfb96db435'
+    oldFile: !uuid '72e75034fa14faf0338a7e0720368fca75798e59'
+  /src/admin:
+    newFile: !uuid '2ea0ae3eeb152a027ec164403888acab8dd1b082'
+    oldFile: !uuid '53e315a6a35c99ceee0f6d5033f193e3aa7cc395'
+  /src/admin/Bootstrap.DataAccess:
+    newFile: !uuid 'd75b8a8993255bdaaa1b7440d26f2c9b2af20e9c'
+    oldFile: !uuid 'af91edbd361529ea53be9ca0df36820fc9793469'
+  /src/admin/Bootstrap.DataAccess/Helper:
+    newFile: !uuid '2898cdf87a295de2ea779456035a13e9af1a0fa0'
+    oldFile: !uuid '704f342a4a924bfc9f367657652eb81ebd67998d'
+  /src/admin/Bootstrap.DataAccess/Helper/SMSHelper.cs:
+    newFile: !uuid '55cfc284458c361f9423515d5a1996053d40a9c1'
+    oldFile: !uuid 'e76fb953f95f514a10d9739276534c940205e8ed'
+gitCommitId: !uuid 'f3e54038181208a96e943b91badc1bb6c8405a1f'
 renames: {
   }
-revisionId: 1983
+revisionId: 1984
