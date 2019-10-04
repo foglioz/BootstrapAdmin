@@ -2,19 +2,54 @@
 branches: {
   }
 fileChange:
-  /test:
-    newFile: !uuid '978c978a224e253c21dff89872c27800ab1afc89'
-    oldFile: !uuid '96dc0f0db299176fffd3355ffed525ed4870d38a'
-  /test/UnitTest:
-    newFile: !uuid 'b7d3e77270c9942c7cabddf85805c4140e756bac'
-    oldFile: !uuid '78b9bda4f545b3171a83c7104abc045bd3d8ff89'
-  /test/UnitTest/Bootstrap.DataAccess:
-    newFile: !uuid '49c70589064ef7d9b03fe7278752ec8399d60cef'
-    oldFile: !uuid '5a77f8e04550b2e8627bceb574852e87c2882513'
-  /test/UnitTest/Bootstrap.DataAccess/SMSHelperTest.cs:
-    newFile: !uuid '9fc16d1ac97814e58e29493954e1d8df12f36dd5'
+  /BootstrapAdmin.sln:
+    newFile: !uuid '00c43c059351408f2134db471e4f7d741f10825e'
+    oldFile: !uuid '97f98578cf2be17f01a5bdfdeeb5bc3466475d16'
+  /init.sh:
+    newFile: !uuid '033ecb6fa425b4fc6a3f2c606e138614388c668c'
+    oldFile: !uuid '08475d12855a625dcf6e60330c27290bab05bfec'
+  /scripts:
+    newFile: null
+    oldFile: !uuid '4a03fe9712d435c6e7c4da9befdef14d8e71a715'
+  /scripts/ba.admin.service:
+    newFile: null
+    oldFile: !uuid '4a34bb4d4753648d8d9dd18b7ac40204767e78d9'
+  /scripts/ba.client.service:
+    newFile: null
+    oldFile: !uuid 'b74ca8901222626c140fda27b87c7832896c0af6'
+  /scripts/nginx.service:
+    newFile: null
+    oldFile: !uuid '98e13b94640606489a9d810c93feca5a6dbaa144'
+  /services:
+    newFile: !uuid '4a03fe9712d435c6e7c4da9befdef14d8e71a715'
     oldFile: null
-gitCommitId: !uuid 'af44b0ffebd7c57ee04796025f3038f88b8def85'
-renames: {
-  }
-revisionId: 1986
+  /services/ba.admin.service:
+    newFile: !uuid '4a34bb4d4753648d8d9dd18b7ac40204767e78d9'
+    oldFile: null
+  /services/ba.client.service:
+    newFile: !uuid 'b74ca8901222626c140fda27b87c7832896c0af6'
+    oldFile: null
+  /services/nginx.service:
+    newFile: !uuid '98e13b94640606489a9d810c93feca5a6dbaa144'
+    oldFile: null
+  /src:
+    newFile: !uuid 'bc899042913f7033d29bfe59ce78ec1e82e1a471'
+    oldFile: !uuid '6f7dc5ef5e3dae9ffe3489eba67aae8cee3da83b'
+  /src/admin:
+    newFile: !uuid '23bb3684e7e01d93bd80a6c6c7ff567e876d3a2d'
+    oldFile: !uuid '6b50bebaca2aa0e44b9af6df08b942bb92d96a0b'
+  /src/admin/Bootstrap.DataAccess:
+    newFile: !uuid '0c639c5e3d01d72da53926b132055293c701623c'
+    oldFile: !uuid 'e6e5e432a1b1a504d34211d123732d70211f9380'
+  /src/admin/Bootstrap.DataAccess/Helper:
+    newFile: !uuid '2838b581f1de43410bd005f1ea44f2a914ab5cb3'
+    oldFile: !uuid '5ca378abc2272cb1b1f3806c539e637f2f816ffe'
+  /src/admin/Bootstrap.DataAccess/Helper/SMSHelper.cs:
+    newFile: !uuid 'c9d4279e9683e385cabd6c355998e9cb300936ca'
+    oldFile: !uuid 'c9b4b723d7084ec364707b4c8ef2f3dfff5ed887'
+gitCommitId: !uuid 'f596fca1ee82f180c9c7e30f14ba4a416e824954'
+renames:
+  /services/ba.admin.service: /scripts/ba.admin.service
+  /services/ba.client.service: /scripts/ba.client.service
+  /services/nginx.service: /scripts/nginx.service
+revisionId: 1987
