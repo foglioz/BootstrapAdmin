@@ -2,10 +2,97 @@
 branches: {
   }
 fileChange:
-  /init.sh:
-    newFile: !uuid 'ca40e22f2b7e68b2bdc845473f8cc0b73a4d053f'
-    oldFile: !uuid '033ecb6fa425b4fc6a3f2c606e138614388c668c'
-gitCommitId: !uuid '30bc73c095881a4d8bb374fbe6792111abf4cae0'
+  /src:
+    newFile: !uuid 'a784b89bff451b5c534da6135f27c66af348fb7b'
+    oldFile: !uuid '312cdcea5a5af7ae66d2c1b6a9b346bf07f080f9'
+  /src/admin:
+    newFile: !uuid '0fdad728f8a1bbd07e3c677bffe4d103c772015d'
+    oldFile: !uuid 'f1230cc604c6c7b06936cad32b5bbc6aa8a0c562'
+  /src/admin/Bootstrap.Admin:
+    newFile: !uuid '5969de9ebc4177e006b90ab516553fb3a57befe7'
+    oldFile: !uuid 'c715dc04e4edde6c4512d6593fb6ac1bcb744df0'
+  /src/admin/Bootstrap.Admin/wwwroot:
+    newFile: !uuid 'b5e10f346ea95e172a463ac3c489a0250b7c9ea5'
+    oldFile: !uuid 'e09b789875b99362beb7e48850f6bea4e9130cd4'
+  /src/admin/Bootstrap.Admin/wwwroot/css:
+    newFile: !uuid 'a8eae864639582ca993057e8ebd807b29e6bc0e2'
+    oldFile: !uuid '9058ebee9d7696fd5bc118ceec3172ca058c094e'
+  /src/admin/Bootstrap.Admin/wwwroot/css/lte.css:
+    newFile: !uuid 'cdb9da1f155726317cdf535c1f97170cbf2bd272'
+    oldFile: !uuid 'a9cc8dfc19d5c6c988bbfeff19859e73cc2688f2'
+  /src/admin/Bootstrap.Admin/wwwroot/css/theme.css:
+    newFile: !uuid '5c88beec3ba444a748082d100ab983554a1817cd'
+    oldFile: !uuid 'e6960edd3443a2523a5873bddc74fe2f7e400f40'
+  /src/admin/Bootstrap.DataAccess:
+    newFile: !uuid '594d1a44f4bbf7fc1b76f37dc6098ee557452ea6'
+    oldFile: !uuid '0c639c5e3d01d72da53926b132055293c701623c'
+  /src/admin/Bootstrap.DataAccess/Bootstrap.DataAccess.csproj:
+    newFile: !uuid '5f417deee518a8b3513f64c3f647e73679ad8b3d'
+    oldFile: !uuid 'c89d9988953e4ad30c76aa0e60cccadfd8b9798c'
+  /src/client:
+    newFile: !uuid 'e6bdd2b47e9a077dd48bf31619e49475d5779e43'
+    oldFile: !uuid '7b3c8d254c1c43b4171b9b8105996c3c80be0ae3'
+  /src/client/Bootstrap.Client:
+    newFile: !uuid '26d5ceed6445c53ba301b0e01f84bcf8df823c51'
+    oldFile: !uuid '33a7754415ded6dda86a00cfacfec30a88551933'
+  /src/client/Bootstrap.Client.DataAccess:
+    newFile: !uuid 'b20d7009fa431fba9f7877dc4ce979b75fb3cea7'
+    oldFile: !uuid 'ab2feccb039d78bae6ee32a3ff5970cb677cdd47'
+  /src/client/Bootstrap.Client.DataAccess/Bootstrap.Client.DataAccess.csproj:
+    newFile: !uuid '0948ceb562163600961f4a8cde9a6b85e580eeff'
+    oldFile: !uuid '345399e43d833fff7c2b5945a1ae962f742dc72d'
+  /src/client/Bootstrap.Client/Controllers:
+    newFile: !uuid '4c1a34e5014c825d1dacc5740523dfc3b159ae9f'
+    oldFile: !uuid 'd3f633b9f8ce1893556cd82cd063ac6f63a95005'
+  /src/client/Bootstrap.Client/Controllers/Api:
+    newFile: !uuid '8118a93e830316640ecbe9af705ab1608049847f'
+    oldFile: !uuid 'a96a879a585f8961e2ec8dc8eb70ff75b3259f70'
+  /src/client/Bootstrap.Client/Controllers/Api/CaptchaController.cs:
+    newFile: !uuid 'fc58d3637dd36ff50a404dbf08e33def6943d58c'
+    oldFile: !uuid '8695b0aac84a253d4f699281038a157beb112d00'
+  /src/client/Bootstrap.Client/Controllers/Api/DeployController.cs:
+    newFile: !uuid 'd12f9ab2bf5562c0ca413aa0656716d8bdbf45b9'
+    oldFile: null
+  /src/client/Bootstrap.Client/Controllers/HomeController.cs:
+    newFile: !uuid 'c837e0b854c581fb9b851869d41c3011ea1f2b4a'
+    oldFile: !uuid '645df2496586b6dc2c4a3db47c7575ad8c02b6ad'
+  /src/client/Bootstrap.Client/Startup.cs:
+    newFile: !uuid '39e34eec86c04e9aa3c67dea0ebf2883e8dfbe45'
+    oldFile: !uuid '60cf7bdc8a23b62fd5118d39f42b920cda807d9e'
+  /src/client/Bootstrap.Client/Tasks:
+    newFile: !uuid '06582eb485be5744cc5f2dceebe63a13b48ffb1a'
+    oldFile: null
+  /src/client/Bootstrap.Client/Tasks/DeployExtensions.cs:
+    newFile: !uuid '553286c6f3e919dfc4dab487269bdcd823ba5a00'
+    oldFile: null
+  /src/client/Bootstrap.Client/Tasks/DeployOptions.cs:
+    newFile: !uuid '9723d398be48f38802eb68cc9db83edb397711f1'
+    oldFile: null
+  /src/client/Bootstrap.Client/Tasks/DeployTaskManager.cs:
+    newFile: !uuid 'ce492cd65551813ae7061d8d8afad7af745fd757'
+    oldFile: null
+  /src/client/Bootstrap.Client/Tasks/GiteePushEventArgs.cs:
+    newFile: !uuid '9bd327855e44743b4f2685e78a840d1ce474ddf0'
+    oldFile: null
+  /src/client/Bootstrap.Client/appsettings.Development.json:
+    newFile: !uuid '75fdb315c80e5bc5fb3570e03c5092c388fcaf19'
+    oldFile: !uuid '6bc5d4c747098633859eff8de97123076a3ead4f'
+  /src/client/Bootstrap.Client/appsettings.json:
+    newFile: !uuid '25edaef5bd2a49ee05f52f1f2ab0578cc14094fe'
+    oldFile: !uuid '9597da700bdc21c3495ba98f194d266521fb038a'
+  /src/client/Bootstrap.Client/wwwroot:
+    newFile: !uuid '0038c6e39da5c0a1e7e47eea545006f9606800a0'
+    oldFile: !uuid 'fbdc7defa5a522d770d324e3ef376537cb51f5dd'
+  /src/client/Bootstrap.Client/wwwroot/css:
+    newFile: !uuid '8b8606b8b4950b4c9e0133a4d8976e5fb752f369'
+    oldFile: !uuid 'ba1699eacb12b1495e23a5c9f356b4476a98a41b'
+  /src/client/Bootstrap.Client/wwwroot/css/lte.css:
+    newFile: !uuid '680f910e75424d3b11ad7812d28d5550dbf69eb9'
+    oldFile: !uuid 'b1bc3668a03c613a94c4b390d24aacbb24c96489'
+  /src/client/Bootstrap.Client/wwwroot/css/theme.css:
+    newFile: !uuid '10aac2212ebf3e73a21e883b6c388e9a04a4879b'
+    oldFile: !uuid '2254c60687e41266b6af77299ed39676dc524db8'
+gitCommitId: !uuid '125660bf8a04d45ad2a45a7350a2cbc3879d32ad'
 renames: {
   }
-revisionId: 1989
+revisionId: 1990
