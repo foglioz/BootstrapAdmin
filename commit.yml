@@ -2,118 +2,28 @@
 branches: {
   }
 fileChange:
-  /appveyor.yml:
-    newFile: !uuid 'c44b55344fe8a5638251529f365f5e34c0d0614e'
-    oldFile: !uuid '17a2689259f36e61664027852268c6a8062c1672'
-  /db:
-    newFile: !uuid '2abfe785796bd3b106eebc9302733b4c12168f98'
-    oldFile: !uuid 'f2f02349b96914cb653af3f036ac57712ef4aa1f'
-  /db/MongoDB:
-    newFile: !uuid 'ba6215ab0f5660d52e9c0cf926139fe5b8f72434'
-    oldFile: !uuid '40cbdb730c484b104c61d3b198efd812582518e2'
-  /db/MongoDB/Dicts.js:
-    newFile: !uuid '25c1f12e607b416f7aa9091bd62472fb4dbead4f'
-    oldFile: !uuid 'ccf9f6b253fc08b375267ecbb53ff6475160d6ad'
-  /db/MongoDB/install.sh:
-    newFile: !uuid 'f205230b71a9581f6e60ba3faac2dfb975d7db41'
-    oldFile: !uuid '8e8ff90b1e1d3d63885e171cffaf9b1d77470c66'
-  /db/MySQL:
-    newFile: !uuid 'cc8f66a95bdeaa05c238ca83eb6ad2786cafef9a'
-    oldFile: !uuid '43a6629860fc87754a788c00e033a7bfe23e6965'
-  /db/MySQL/initData.sql:
-    newFile: !uuid 'b425cbed0d174b2fac57a0f6bbed6cac4eba10b7'
-    oldFile: !uuid '32e693a638a3d3dc8c463089897b34d49d300ab7'
-  /db/MySQL/install.sh:
-    newFile: !uuid '0b254f7a77b5f29da35cf696636e15712eb0f961'
-    oldFile: !uuid '5ea364d514cfa7649bbafa31ed0e9f7a8c16dcab'
-  /db/Postgresql:
-    newFile: !uuid 'b45abfc775b1db9f3dacad5e423bd9b12f91bdc6'
-    oldFile: !uuid '1d0e93be67768fa713f94f13b5cf23d36ae3eb2b'
-  /db/Postgresql/initData.sql:
-    newFile: !uuid '017796adb330b51724bd3389578643546001d515'
-    oldFile: !uuid '2762c29c0b9c0bc799ba3938a48876768ab00011'
-  /db/SQLite:
-    newFile: !uuid 'c788c4877944c3f69d6d3f4cf3edbb98711cec9b'
-    oldFile: !uuid 'cd43291f64cf3338f47131517fcfc2f757b13a74'
-  /db/SQLite/InitData.sql:
-    newFile: !uuid '14bbe97e9b84ef155764b8e0c362ee5ac2900167'
-    oldFile: !uuid '5aedae789ca96a518788b404479d8bd79e9bc03e'
-  /db/SqlServer:
-    newFile: !uuid '48e86a5764bf2baa0b4c3434c686a00aaa0fd944'
-    oldFile: !uuid '16405557da8d01f34eb1aff4ac6df9d0182d92d7'
-  /db/SqlServer/InitData.sql:
-    newFile: !uuid '2ad45ddceb0000149af511e611c6fa1b0e57c478'
-    oldFile: !uuid '9f92aa78cc927960f3b44030b7e73c54667b9895'
   /src:
-    newFile: !uuid '39f5e354c00c4008e784a28fe501f9917a67ed5b'
-    oldFile: !uuid 'a784b89bff451b5c534da6135f27c66af348fb7b'
+    newFile: !uuid '8ade49b7c0d0f68cd29ecf903d60bde476a4d30f'
+    oldFile: !uuid '39f5e354c00c4008e784a28fe501f9917a67ed5b'
   /src/admin:
-    newFile: !uuid '454bc5af03a2e6e36fed1ca828204e3f4652499c'
-    oldFile: !uuid '0fdad728f8a1bbd07e3c677bffe4d103c772015d'
+    newFile: !uuid '88cb56deb472ca845b068b36ba619b9bcdec0da0'
+    oldFile: !uuid '454bc5af03a2e6e36fed1ca828204e3f4652499c'
   /src/admin/Bootstrap.Admin:
-    newFile: !uuid 'ab19b31ee049cf8e9a564b4f15c30bebc6064f2f'
-    oldFile: !uuid '5969de9ebc4177e006b90ab516553fb3a57befe7'
-  /src/admin/Bootstrap.Admin/BootstrapAdmin.db:
-    newFile: !uuid '92bac051f67f5ae6909b6d418da3573f7ad806ac'
-    oldFile: !uuid '764248e799b1567658ef1489219aefb72543134f'
-  /src/admin/Bootstrap.Admin/Models:
-    newFile: !uuid '5c56d2231e5344dad90d77895ab222d60508abee'
-    oldFile: !uuid 'ad4e5aa2eec10e5cb9b400dccaf2687d030f45e1'
-  /src/admin/Bootstrap.Admin/Models/HeaderBarModel.cs:
-    newFile: !uuid '724168bcd3bae21b011a24f73294f82adc37acec'
-    oldFile: !uuid '925b99f6846089a2387c466b080a4cbbd755a8cf'
-  /src/admin/Bootstrap.Admin/Models/ModelBase.cs:
-    newFile: !uuid '9defc37c62ec737362d5e4a2044825889bd60ee0'
-    oldFile: !uuid '8f5da079dc4d7159b10a99bd089ca837de1a4724'
-  /src/admin/Bootstrap.Admin/Views:
-    newFile: !uuid '79b194ee1ee36cf47d73af5e132474f648f1d5d5'
-    oldFile: !uuid '5d3893a751cc407264e229e4b2acd4def5ebc0d6'
-  /src/admin/Bootstrap.Admin/Views/Home:
-    newFile: !uuid '0e77b7d440af7a8d0e4418022d5235a444db1492'
-    oldFile: !uuid '19dd7ca9992b2b77b29a76f2bbd8cf64382e6fdb'
-  /src/admin/Bootstrap.Admin/Views/Home/Index.cshtml:
-    newFile: !uuid '4ce3d874622b046fc9c9581173a35b8688db01e5'
-    oldFile: !uuid 'b65b4f5078d3672ae4ba9652f413acfd3b823b46'
-  /src/admin/Bootstrap.Admin/Views/Shared:
-    newFile: !uuid '6a763148f0b422094582dcefbc43532c0e7ba9df'
-    oldFile: !uuid '3f0edee23237cde6bedc07fda6c56d41ed685208'
-  /src/admin/Bootstrap.Admin/Views/Shared/_Layout.cshtml:
-    newFile: !uuid '6351f08a0f48978608fd59f7f0f1990ec77ab92c'
-    oldFile: !uuid '9e830cd29c1a1eaa8b18ea3e6e19ef5f6f2eaa92'
+    newFile: !uuid '0e91dcb894845bfe96e336245fc5e5703d8f8b08'
+    oldFile: !uuid 'ab19b31ee049cf8e9a564b4f15c30bebc6064f2f'
   /src/admin/Bootstrap.Admin/wwwroot:
-    newFile: !uuid '58d53399db7abdb38047fe8ed42ff975819f632a'
-    oldFile: !uuid 'b5e10f346ea95e172a463ac3c489a0250b7c9ea5'
+    newFile: !uuid '63d160d606322f0b655df129b867b8087b44eaea'
+    oldFile: !uuid '58d53399db7abdb38047fe8ed42ff975819f632a'
   /src/admin/Bootstrap.Admin/wwwroot/css:
-    newFile: !uuid '6a399ba65433a1b147db9f13cc1aae7b33c2747c'
-    oldFile: !uuid 'a8eae864639582ca993057e8ebd807b29e6bc0e2'
+    newFile: !uuid 'efb7c4ad240f79f45f6b2e31c7ad0a0828e6315c'
+    oldFile: !uuid '6a399ba65433a1b147db9f13cc1aae7b33c2747c'
   /src/admin/Bootstrap.Admin/wwwroot/css/lte.css:
-    newFile: !uuid '00f21fad560ca681bbdbc5b87c954704c52378b9'
-    oldFile: !uuid 'cdb9da1f155726317cdf535c1f97170cbf2bd272'
-  /src/admin/Bootstrap.Admin/wwwroot/css/site.css:
-    newFile: !uuid 'ac50550c7e9f0b51896e8edab3f42088048fc229'
-    oldFile: !uuid '4dd35b3b43fa792b6af3dc47ec32e31ba146099c'
+    newFile: !uuid 'd7e28c6190dec6bf9f60ab51ef5f7d029be52d45'
+    oldFile: !uuid '00f21fad560ca681bbdbc5b87c954704c52378b9'
   /src/admin/Bootstrap.Admin/wwwroot/css/theme.css:
-    newFile: !uuid 'd56c0dc546601788dbbcc9389f0e95cb39f5933b'
-    oldFile: !uuid '5c88beec3ba444a748082d100ab983554a1817cd'
-  /src/admin/Bootstrap.Admin/wwwroot/js:
-    newFile: !uuid '336a6a7492373f382f11d5b3ae485b9ae9ab5114'
-    oldFile: !uuid '67cb6a5cbb86d87ec1f93760da6d0848eb990299'
-  /src/admin/Bootstrap.Admin/wwwroot/js/common-scripts.js:
-    newFile: !uuid 'd04a97b53451992d96c8eec6685a3149514802d5'
-    oldFile: !uuid '503dfdac0b9f21f8abe513e9ab671e50a2a40e19'
-  /src/admin/Bootstrap.DataAccess:
-    newFile: !uuid '442645ca8a22e52ddb3013c36f0b308db8b236a1'
-    oldFile: !uuid '594d1a44f4bbf7fc1b76f37dc6098ee557452ea6'
-  /src/admin/Bootstrap.DataAccess/Dict.cs:
-    newFile: !uuid 'f395dfbf5f74210d148c0d2c25343028cce710b5'
-    oldFile: !uuid '66de04278b884374568200bd6f8d50fa21d18538'
-  /src/admin/Bootstrap.DataAccess/Helper:
-    newFile: !uuid '7a3128000090bffeae9cd1b8e99317936de3e80b'
-    oldFile: !uuid '2838b581f1de43410bd005f1ea44f2a914ab5cb3'
-  /src/admin/Bootstrap.DataAccess/Helper/DictHelper.cs:
-    newFile: !uuid '055e855cee426ab7fd9096a76d1e643efa978fc1'
-    oldFile: !uuid '7ba70dc813206f2a18b972271ec55ff435395df2'
-gitCommitId: !uuid 'b2c2a889cad9bd7c0e5b397896b85e2890b46b4b'
+    newFile: !uuid 'da18d00e0b3b2fca8b19a970d1802e1b4b6aeb72'
+    oldFile: !uuid 'd56c0dc546601788dbbcc9389f0e95cb39f5933b'
+gitCommitId: !uuid 'f147aa3736d34a05db6144aaefa3e76b2afa2d03'
 renames: {
   }
-revisionId: 1991
+revisionId: 1992
