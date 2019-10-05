@@ -3,27 +3,33 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid '8ade49b7c0d0f68cd29ecf903d60bde476a4d30f'
-    oldFile: !uuid '39f5e354c00c4008e784a28fe501f9917a67ed5b'
+    newFile: !uuid '5fe413210375b73f1e9575a74a2e64c6d76b1b14'
+    oldFile: !uuid '8ade49b7c0d0f68cd29ecf903d60bde476a4d30f'
   /src/admin:
-    newFile: !uuid '88cb56deb472ca845b068b36ba619b9bcdec0da0'
-    oldFile: !uuid '454bc5af03a2e6e36fed1ca828204e3f4652499c'
+    newFile: !uuid '57276525d2fc973f8dd445d9f8c73542368cdc26'
+    oldFile: !uuid '88cb56deb472ca845b068b36ba619b9bcdec0da0'
   /src/admin/Bootstrap.Admin:
-    newFile: !uuid '0e91dcb894845bfe96e336245fc5e5703d8f8b08'
-    oldFile: !uuid 'ab19b31ee049cf8e9a564b4f15c30bebc6064f2f'
+    newFile: !uuid '74ae44287f8b8179287396d6c9802a0ee1b37ac9'
+    oldFile: !uuid '0e91dcb894845bfe96e336245fc5e5703d8f8b08'
   /src/admin/Bootstrap.Admin/wwwroot:
-    newFile: !uuid '63d160d606322f0b655df129b867b8087b44eaea'
-    oldFile: !uuid '58d53399db7abdb38047fe8ed42ff975819f632a'
-  /src/admin/Bootstrap.Admin/wwwroot/css:
-    newFile: !uuid 'efb7c4ad240f79f45f6b2e31c7ad0a0828e6315c'
-    oldFile: !uuid '6a399ba65433a1b147db9f13cc1aae7b33c2747c'
-  /src/admin/Bootstrap.Admin/wwwroot/css/lte.css:
-    newFile: !uuid 'd7e28c6190dec6bf9f60ab51ef5f7d029be52d45'
-    oldFile: !uuid '00f21fad560ca681bbdbc5b87c954704c52378b9'
-  /src/admin/Bootstrap.Admin/wwwroot/css/theme.css:
-    newFile: !uuid 'da18d00e0b3b2fca8b19a970d1802e1b4b6aeb72'
-    oldFile: !uuid 'd56c0dc546601788dbbcc9389f0e95cb39f5933b'
-gitCommitId: !uuid 'f147aa3736d34a05db6144aaefa3e76b2afa2d03'
+    newFile: !uuid '2e73615b4decc5cdf117ff050142bccc1fa45098'
+    oldFile: !uuid '63d160d606322f0b655df129b867b8087b44eaea'
+  /src/admin/Bootstrap.Admin/wwwroot/lib:
+    newFile: !uuid 'caa5b6701e2c37eac088f0805cc280974d4b7a0c'
+    oldFile: !uuid 'c23ec55d1b79cf5c16f5af0f3d0f5c6bdd9c9750'
+  /src/admin/Bootstrap.Admin/wwwroot/lib/bootstrap-toggle:
+    newFile: !uuid '3c2912963ff0b5ab0015fcaf449ba2c51a92376b'
+    oldFile: !uuid '4d16890269ee172288b9b541df231d94b29416d9'
+  /src/admin/Bootstrap.Admin/wwwroot/lib/bootstrap-toggle/js:
+    newFile: !uuid '155af540a09dc1fb91011e1f4e5caf9ceb45c59a'
+    oldFile: !uuid '59b3ce967462f734a2fa131e674977c0cb373226'
+  /src/admin/Bootstrap.Admin/wwwroot/lib/bootstrap-toggle/js/bootstrap-toggle.min.js.map:
+    newFile: !uuid 'ac388afd70bd36251d9c8701adb6a23fa6457a82'
+    oldFile: null
+  /src/admin/Bootstrap.Admin/wwwroot/lib/bootstrap-toggle/js/bootstrap2-toggle.min.js.map:
+    newFile: !uuid '916090997603115aeff88c8bc249dd3abcfb8057'
+    oldFile: null
+gitCommitId: !uuid '8e36dbc14f30bab1038a7fe05afcf1777ba90dd6'
 renames: {
   }
-revisionId: 1992
+revisionId: 1993
