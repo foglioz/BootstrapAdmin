@@ -3,24 +3,24 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid 'eb17f354ba90f1435885a87df04d550300f76654'
-    oldFile: !uuid 'ef7a809699a9eca8bd735ff28c4e0fe9047320b0'
+    newFile: !uuid '581fd8de6abbaca2639b796ed2edef3da5763360'
+    oldFile: !uuid 'eb17f354ba90f1435885a87df04d550300f76654'
   /src/admin:
-    newFile: !uuid '20c28b2155c83c7d6e786f8622d53f8a1e577eba'
-    oldFile: !uuid 'e32ac32aef713f076276c04c19eacb96f1434519'
+    newFile: !uuid '2bef559feecbf8a0d86e18a324458050c601695d'
+    oldFile: !uuid '20c28b2155c83c7d6e786f8622d53f8a1e577eba'
   /src/admin/Bootstrap.Admin:
-    newFile: !uuid 'abc66b99a1a7334874a1bf1b60fa1387aeb59357'
-    oldFile: !uuid 'a9e3504cb85bff46b06a29e79e742126994ca9c0'
-  /src/admin/Bootstrap.Admin/wwwroot:
-    newFile: !uuid 'd84b02d0f7b27e6a092f6eb3c0d06a4d10b8840f'
-    oldFile: !uuid '9d259620aba317da936823dc8ab5f9bd239bf1c1'
-  /src/admin/Bootstrap.Admin/wwwroot/js:
-    newFile: !uuid '61318f5078f9ca8ce488ae51e2832c42eb369019'
-    oldFile: !uuid '153107d1f6e83d9c87f3d1ed941d30c828ae80f2'
-  /src/admin/Bootstrap.Admin/wwwroot/js/common-scripts.js:
-    newFile: !uuid '1116e018475f38ffd8477d9b44df4532738bf65d'
-    oldFile: !uuid '20f15439d3ed203effcc413b90accdc0570ab1f3'
-gitCommitId: !uuid '1ec7d60d943b7dbe648cbc5136a60649e22f4e6d'
+    newFile: !uuid 'bbc729029fb4da3185d0c30e2ca3a923206c0e47'
+    oldFile: !uuid 'abc66b99a1a7334874a1bf1b60fa1387aeb59357'
+  /src/admin/Bootstrap.Admin/Views:
+    newFile: !uuid '83b477c48c63fb9dd780a32c8c9bda4b50ff464c'
+    oldFile: !uuid '003bf11ccb2e2b9c7cd5113cbd53be06bc619541'
+  /src/admin/Bootstrap.Admin/Views/Admin:
+    newFile: !uuid 'e8f7305836e2b73955bbe09095d1beab288199c9'
+    oldFile: !uuid '362016b2b4188ae3b8774e363da724d91b89fc69'
+  /src/admin/Bootstrap.Admin/Views/Admin/Tasks.cshtml:
+    newFile: !uuid 'f77cfb543a44194e5a4c4a3dde486a6644d8fb4d'
+    oldFile: !uuid '7b32d7151d37380ab93dc5821ffc72a74485282b'
+gitCommitId: !uuid '449606f13f4a22216b1f7cbf74b5bc109c845735'
 renames: {
   }
-revisionId: 2002
+revisionId: 2003
