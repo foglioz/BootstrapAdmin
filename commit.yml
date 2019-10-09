@@ -2,25 +2,46 @@
 branches: {
   }
 fileChange:
-  /appveyor.test.ps1:
-    newFile: !uuid '176dc19cb3bbc9f613b42f075baa71dec83800f7'
-    oldFile: !uuid 'd722336400d2da62c9db493aa87b4057ab8cd8d0'
-  /test:
-    newFile: !uuid '1a29b3297bb96439b040f06e49047722eed7804b'
-    oldFile: !uuid '58f3112f21ec516e33dcac8a1015a0c0793cbdd7'
-  /test/UnitTest:
-    newFile: !uuid 'af18758ee61f5345922316dddfffdb9b0a37eed2'
-    oldFile: !uuid 'cc5cacc711a4bcd87437447251ee8bea1f6ce975'
-  /test/UnitTest/Bootstrap.DataAccess:
-    newFile: !uuid '6ec67701019a725a6dab7232626101a4cfe133e1'
-    oldFile: !uuid '16a598c86b94479d4a50f3701e4b171e0b13a55a'
-  /test/UnitTest/Bootstrap.DataAccess/SQLite:
-    newFile: !uuid '3868d6bc04854aa06522f2b2033e1dcae5f7a0c0'
-    oldFile: !uuid 'fb3bb294f6c26f2625025583243c5a4dcf6dfdbb'
-  /test/UnitTest/Bootstrap.DataAccess/SQLite/LogHelperTest.cs:
-    newFile: !uuid '7dcb533e4be398758c059a29685656324d01cde4'
-    oldFile: null
-gitCommitId: !uuid 'c43d6be08957a35647b7d7c8beacc80b33845d27'
+  /db:
+    newFile: !uuid '1517d5127c16b7dae8dfb0a82ffd7b41d5c7dfc9'
+    oldFile: !uuid 'b352c5562cb70fe13fbaf0d970ff5f25306518ed'
+  /db/MySQL:
+    newFile: !uuid '543960977bd55f50b4d509588e443b813ba31f75'
+    oldFile: !uuid 'a691765450227e4a910f4cd988b773645f559388'
+  /db/MySQL/install.sql:
+    newFile: !uuid '119d7143a905aab6e363b2db05bf83497091b857'
+    oldFile: !uuid '750a711d10a7bb743c9aefb0f04be0724a8eaae9'
+  /db/Postgresql:
+    newFile: !uuid '4fc68b47c4c66e7eceeeda816fc62e709ca9a5bb'
+    oldFile: !uuid 'b006547e4db1fb719e184eabdfc4e8d11f8aa63a'
+  /db/Postgresql/install.sql:
+    newFile: !uuid '6a5fca70792770c1bde88cc12ae113cd904afe26'
+    oldFile: !uuid '981c0b3babf6390b518f5faf058eaceead49a9dd'
+  /db/SQLite:
+    newFile: !uuid '93f524180cbcc5053f4fc44dde549f754434a95f'
+    oldFile: !uuid 'd55d592236998173418de2ddddace8fb70f9a577'
+  /db/SQLite/Install.sql:
+    newFile: !uuid '71543070f53a6ae5fafbd230a3fd1b52a2718658'
+    oldFile: !uuid 'cae22b42a6342b25bb1bcf7643151dae895d1fe8'
+  /db/SqlServer:
+    newFile: !uuid '871bf4ba2a33cdab39f712151b4fa742e129ff72'
+    oldFile: !uuid '1c077887eea4dff287dcf9306e3ff90f89a9d620'
+  /db/SqlServer/Install.sql:
+    newFile: !uuid '64d0c34f57156224f43a556773916ad705d2af31'
+    oldFile: !uuid '981a3d90ee4ee6c6a8952f7b2cb52aebbe10467d'
+  /src:
+    newFile: !uuid '2b8e078b960399af7cd04fb88dab58f7afce63a0'
+    oldFile: !uuid 'd2c5fec1a663a4fe1ee1d4cee1714a390b2697bc'
+  /src/admin:
+    newFile: !uuid 'dcfff569835ebdb6a57b8fffd993126257d8d42b'
+    oldFile: !uuid '9d4d1c7169d601270e6ae6be74d6e59b1c077237'
+  /src/admin/Bootstrap.Admin:
+    newFile: !uuid 'b3307dc86b52db345d3ce3633f3e09ac4152613e'
+    oldFile: !uuid '1b67aced3a57f4a8ec910475d0ac847c58d09a9e'
+  /src/admin/Bootstrap.Admin/BootstrapAdmin.db:
+    newFile: !uuid '0160962031b383b23847eb449361e67783cf7ed0'
+    oldFile: !uuid 'a64d635ddd075893c4f0a65799e36613d3e5183d'
+gitCommitId: !uuid 'c258e1d3a116f660d3de3107b90e17feda48dce6'
 renames: {
   }
-revisionId: 2013
+revisionId: 2014
