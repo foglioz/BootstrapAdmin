@@ -2,13 +2,31 @@
 branches: {
   }
 fileChange:
-  /README.md:
-    newFile: !uuid 'e8d1de3765abb78292bf53580e07a1633c09b6f5'
-    oldFile: !uuid 'a141c14630a923288d9df495a68c0dc56a79d5b9'
-  /README.zh-CN.md:
-    newFile: !uuid '55537929f049a8d31f4db2dc3a6c1599df0a832a'
-    oldFile: !uuid '92fd7d81524870f51ada3473bcad8334640cc898'
-gitCommitId: !uuid '38388148bcbe5e878257f7622c571d4b92dfa343'
+  /src:
+    newFile: !uuid '55b319bf1f7fdd55b69212cf282dd391364bb0c0'
+    oldFile: !uuid 'b3ce730566abcf77c5ed32010e6701e2c7946d7e'
+  /src/client:
+    newFile: !uuid 'd5635cd5832956207c15841010ecededf61f3fee'
+    oldFile: !uuid 'bc8b6adef99e06793b7f847600859800053e2ab6'
+  /src/client/Bootstrap.Client:
+    newFile: !uuid 'da0a20a357082c4dd74022bfa96e4b023de718ec'
+    oldFile: !uuid '36843c61fc1338fdf985d0820a708620114ce20e'
+  /src/client/Bootstrap.Client/Controllers:
+    newFile: !uuid 'db72a5b402787692e0a51464c7fc72147777a52f'
+    oldFile: !uuid '4c1a34e5014c825d1dacc5740523dfc3b159ae9f'
+  /src/client/Bootstrap.Client/Controllers/Api:
+    newFile: !uuid 'd1267d357bc21d61e6df0fef986504cc806f2f8b'
+    oldFile: !uuid '8118a93e830316640ecbe9af705ab1608049847f'
+  /src/client/Bootstrap.Client/Controllers/Api/AdminController.cs:
+    newFile: !uuid '719fbe8c008951b268a5c34f64b31f2e584f71fe'
+    oldFile: !uuid '3acf7701dbb467187e5ce8d8c77583a62a5814b1'
+  /src/client/Bootstrap.Client/Controllers/HomeController.cs:
+    newFile: !uuid '84eddf826a3cc03f285e7c9fcbc7b225f2304d99'
+    oldFile: !uuid 'c837e0b854c581fb9b851869d41c3011ea1f2b4a'
+  /src/client/Bootstrap.Client/Startup.cs:
+    newFile: !uuid '1aee57ae39a1623a31ce43206a0b0a80cce9b3de'
+    oldFile: !uuid '39e34eec86c04e9aa3c67dea0ebf2883e8dfbe45'
+gitCommitId: !uuid '20d9dad2eebe18ff68411a3f1389286d3fbb55d4'
 renames: {
   }
-revisionId: 2018
+revisionId: 2019
