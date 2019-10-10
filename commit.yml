@@ -2,25 +2,13 @@
 branches: {
   }
 fileChange:
-  /src:
-    newFile: !uuid 'b3ce730566abcf77c5ed32010e6701e2c7946d7e'
-    oldFile: !uuid 'fe3942cf3c044e62c62885206009683c781385a0'
-  /src/admin:
-    newFile: !uuid '2b9bda8ecb15dd4adff1c653e73ba3dc9c9770b3'
-    oldFile: !uuid '8933c18da41ef5f14fc424b7c6db206724ddb921'
-  /src/admin/Bootstrap.Admin:
-    newFile: !uuid 'f66c637ea4d11aebd89e8f57ca20e5d4ae18af7d'
-    oldFile: !uuid '1eebda024d984ecf435cfd4bbd64319c079e1db7'
-  /src/admin/Bootstrap.Admin/wwwroot:
-    newFile: !uuid '4c395ecbb8869555c8eaa927b73470ee2b904972'
-    oldFile: !uuid '428ec4f4e1d5a36444b30331074fac8283cd7671'
-  /src/admin/Bootstrap.Admin/wwwroot/js:
-    newFile: !uuid 'a7ddb2108e8ffc8aac1b0a864cecd98f60e8a222'
-    oldFile: !uuid '5aad5e920aaf53f5fa0a76aea5ba2dbdfd4639ca'
-  /src/admin/Bootstrap.Admin/wwwroot/js/login.js:
-    newFile: !uuid '66111fd31626fce80cace47c316388d755721a92'
-    oldFile: !uuid '707bbcca5f766357464861cf5ddf8ac6cb9e7c3e'
-gitCommitId: !uuid 'e6966886dfdc209b1121ba56a5baf2450ef97313'
+  /README.md:
+    newFile: !uuid 'e8d1de3765abb78292bf53580e07a1633c09b6f5'
+    oldFile: !uuid 'a141c14630a923288d9df495a68c0dc56a79d5b9'
+  /README.zh-CN.md:
+    newFile: !uuid '55537929f049a8d31f4db2dc3a6c1599df0a832a'
+    oldFile: !uuid '92fd7d81524870f51ada3473bcad8334640cc898'
+gitCommitId: !uuid '38388148bcbe5e878257f7622c571d4b92dfa343'
 renames: {
   }
-revisionId: 2017
+revisionId: 2018
