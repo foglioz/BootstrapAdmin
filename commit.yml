@@ -2,16 +2,121 @@
 branches: {
   }
 fileChange:
-  /db:
-    newFile: !uuid '3abfafe9c3cbc06fb1b1a196fc018caf5f36bb42'
-    oldFile: !uuid '1517d5127c16b7dae8dfb0a82ffd7b41d5c7dfc9'
-  /db/SQLite:
-    newFile: !uuid 'fcae52357e4c3a31f65d52ac6f4c9e23b207d7fb'
-    oldFile: !uuid '93f524180cbcc5053f4fc44dde549f754434a95f'
-  /db/SQLite/Install.sql:
-    newFile: !uuid '55835a60c2df97506aea04397f503bb972b74e99'
-    oldFile: !uuid '71543070f53a6ae5fafbd230a3fd1b52a2718658'
-gitCommitId: !uuid 'd0b9ab62c90a025837672077a558bff1a4838fe4'
+  /src:
+    newFile: !uuid 'a46ead213eba0d622973142e4fb44f4e32b9f835'
+    oldFile: !uuid '2f5a244995f5013a1a7947ffaac07549d27a7905'
+  /src/admin:
+    newFile: !uuid '88a86ba0e85f7a23d539737565c1ba262e4a8783'
+    oldFile: !uuid '8416a399c5fd7c9b1cb55f36292edfe3dd7dd08d'
+  /src/admin/Bootstrap.DataAccess:
+    newFile: !uuid '805b8b0e0e2ee3da96ca848424bf5fcbfbd37511'
+    oldFile: !uuid 'fdddbdb5361f79f378da00c9e17aa10f011a17ba'
+  /src/admin/Bootstrap.DataAccess/Bootstrap.DataAccess.csproj:
+    newFile: !uuid '51aa25c439bcc024d73893574b59d7a42b0e5093'
+    oldFile: !uuid '041a9a6e7442722f13e9469a0997f2c07b1b6d56'
+  /src/client:
+    newFile: !uuid '291dff261f7208ba20a5bcdb50428e6614937454'
+    oldFile: !uuid '552a975e8788a9bebf1923c3f50454daf5c44a2f'
+  /src/client/Bootstrap.Client.DataAccess:
+    newFile: !uuid 'a1603c1de64125f7134790459027209ec238cc37'
+    oldFile: !uuid 'cc263a8fcc6bd88ccf420357fbf190e86c430dfb'
+  /src/client/Bootstrap.Client.DataAccess/Bootstrap.Client.DataAccess.csproj:
+    newFile: !uuid '85fa47861ce9f0e58191cb7f3f09ac1bf1c86a8b'
+    oldFile: !uuid '3907219767809fa2631d9790e3fcd586b887b1be'
+  /test:
+    newFile: !uuid '47a571fe0c478f9bf72c2ea39478dc5d074d6eca'
+    oldFile: !uuid '5327362ff14c3a0db09170510b535ca1fb09f17d'
+  /test/UnitTest:
+    newFile: !uuid '6a92f9eac2e072fd1b83388aed6f9c2ab27ab91e'
+    oldFile: !uuid '0e2e76cfb8b4c70a2423e8a7fa6af27b88348160'
+  /test/UnitTest/Bootstrap.Admin:
+    newFile: !uuid '94de7901f51b81c194880222427c1b794c232ef9'
+    oldFile: !uuid '315fb29a240c7f1250775db6a1d3e685bb580011'
+  /test/UnitTest/Bootstrap.Admin/Api:
+    newFile: !uuid 'be483a7e35039c9d9bc3415925003a4d2e707ff3'
+    oldFile: !uuid '469e6ade681b021ae8f8389733b2161513563481'
+  /test/UnitTest/Bootstrap.Admin/Api/AnalyseTest.cs:
+    newFile: !uuid '961e03d19501fa635a325aa1f3193e7eac9f700c'
+    oldFile: !uuid '9738b16acf5def2bdefe61e7b6c0131d01291338'
+  /test/UnitTest/Bootstrap.Admin/Api/GiteeTest.cs:
+    newFile: !uuid '21366d905b9a4226ee97c7bd900a6c27045dc572'
+    oldFile: !uuid '3aab9279b5b5fcfcd4bfd428d7f416565384945c'
+  /test/UnitTest/Bootstrap.Admin/Api/SQLServer:
+    newFile: !uuid '7580f1ab39f83712998650ea7a9ec83d26831569'
+    oldFile: !uuid 'bc433fdc4a3446c120fa4fec180373f597ab2373'
+  /test/UnitTest/Bootstrap.Admin/Api/SQLServer/AppsTest.cs:
+    newFile: !uuid '3406bdc5bcd8968e00b96fb88579ee51b3895ef0'
+    oldFile: !uuid '5d1e98ada30c7174efe0fc3ba0217b3ae74f3c9a'
+  /test/UnitTest/Bootstrap.Admin/Api/SQLServer/CategoryTest.cs:
+    newFile: !uuid '666445000d341e82f8c3fa62e1178463d4696eae'
+    oldFile: !uuid '8b3fe4b03923bcd672cfb4eb1a9f628193f05b2d'
+  /test/UnitTest/Bootstrap.Admin/Api/SQLServer/DictTest.cs:
+    newFile: !uuid 'e7b39cdbdb08af65833a517d8f6f1148e104b244'
+    oldFile: !uuid 'eabee8d63d14ffe35d9a0d9a75955a8233abaff5'
+  /test/UnitTest/Bootstrap.Admin/Api/SQLServer/ExceptionsTest.cs:
+    newFile: !uuid '44137c015f0df56812766df12f16326399fd07fd'
+    oldFile: !uuid 'c400adfc3ea27ef2096a438d9cdfecc509c43fbd'
+  /test/UnitTest/Bootstrap.Admin/Api/SQLServer/GroupsTest.cs:
+    newFile: !uuid '77a095fdb1a3ec52e554277de52c2a4ec4c15e87'
+    oldFile: !uuid 'eb81e1ef85c7d82b385e96a73e10bed8ae3bacc0'
+  /test/UnitTest/Bootstrap.Admin/Api/SQLServer/InterfaceTest.cs:
+    newFile: !uuid '9b3c696bd162c0ee4a773568d259ddb75984f725'
+    oldFile: !uuid '7bcdf1e398692f4fcceb1f90d15cc663741e6252'
+  /test/UnitTest/Bootstrap.Admin/Api/SQLServer/LogsTest.cs:
+    newFile: !uuid '03079b3b68c44b3b8bf7a85093b5f3b3f5df53af'
+    oldFile: !uuid '2a61d53333ea6a719cc193c5d6d810b045c92154'
+  /test/UnitTest/Bootstrap.Admin/Api/SQLServer/MenusTest.cs:
+    newFile: !uuid 'b3a947a58778873dcd323c884a40f5864aee7be6'
+    oldFile: !uuid '5579ef8e8938e79adac322c53f27816909708379'
+  /test/UnitTest/Bootstrap.Admin/Api/SQLServer/MessagesTest.cs:
+    newFile: !uuid '7a7904df693fd814f4934c6c9c8adde15e4a44a2'
+    oldFile: !uuid '32a032140eddca184a7f80dd0ddc80ddf0220388'
+  /test/UnitTest/Bootstrap.Admin/Api/SQLServer/NewTest.cs:
+    newFile: !uuid '31fe4d4e01cc6c8c49a4df121575ce20f98bf8ec'
+    oldFile: !uuid 'bde47d4c7b2dac6a42c5b73afa9123aecb47f0d1'
+  /test/UnitTest/Bootstrap.Admin/Api/SQLServer/NotificationsTest.cs:
+    newFile: !uuid 'aaa1c67dd808c5661f3e31e304f801220f32b330'
+    oldFile: !uuid '4c19f55ee37204a73baf7f8f10bdc4403767e866'
+  /test/UnitTest/Bootstrap.Admin/Api/SQLServer/OnlineTest.cs:
+    newFile: !uuid '5bdbdb77cc3f7ba0bcfa5b8d26685b3cb155f0c3'
+    oldFile: !uuid 'b1faacdf9e4ddd08ae1e0284d12d412232e5658c'
+  /test/UnitTest/Bootstrap.Admin/Api/SQLServer/ProfilesTest.cs:
+    newFile: !uuid '210592a18c8a09947c444a9b8304aa82c4f5ddc3'
+    oldFile: !uuid '052294b8c73c360c4848161739914566b344ee27'
+  /test/UnitTest/Bootstrap.Admin/Api/SQLServer/RegisterTest.cs:
+    newFile: !uuid 'c14bf3102e748326575e31da90dad7a05568b9c7'
+    oldFile: !uuid 'd246b4bd92873314b13d74344c6ab15bf4155d4d'
+  /test/UnitTest/Bootstrap.Admin/Api/SQLServer/RolesTest.cs:
+    newFile: !uuid '0b7566b03451f683c3cc360927776fbed44ab343'
+    oldFile: !uuid '6f3bf1dbb009b145f420ce7c1a6c3fad990c0dcf'
+  /test/UnitTest/Bootstrap.Admin/Api/SQLServer/SQLTest.cs:
+    newFile: !uuid 'c865ffcf27df8d3431f1440d69c29f66bf92e0b1'
+    oldFile: !uuid '377a999649d2cddd492d473ffb637eacd4d0ab85'
+  /test/UnitTest/Bootstrap.Admin/Api/SQLServer/SettingsTest.cs:
+    newFile: !uuid '21367299f2ee14bd9695113ed85f1d30c823f729'
+    oldFile: !uuid '6379736d3da19dbc485e5057e1dd31a80181de41'
+  /test/UnitTest/Bootstrap.Admin/Api/SQLServer/TasksTest.cs:
+    newFile: !uuid 'f5e1a2c609aeb0fb6da71ff54bfc7d1908fcdd32'
+    oldFile: !uuid 'f7c828f4776be42841b07792e0805880508e7f45'
+  /test/UnitTest/Bootstrap.Admin/Api/SQLServer/TracesTest.cs:
+    newFile: !uuid 'c7eaed4737871b0d0aeae751924a3ed15ea1163a'
+    oldFile: !uuid '7d23f39ef744402df97ef18e632d025b619cee0b'
+  /test/UnitTest/Bootstrap.Admin/Api/SQLServer/UsersTest.cs:
+    newFile: !uuid '11cd360fd5fc78d6b93459be9850aebeedb93ad4'
+    oldFile: !uuid '41353e74cd32398c3b440f6258ed8d5e6fa9e89f'
+  /test/UnitTest/Bootstrap.Admin/HttpClientExtensions.cs:
+    newFile: !uuid '20064f712fabccd5d605f1956d96f03f8f62e0e1'
+    oldFile: !uuid '46d61c8a3e319b696e25c1e3d353fd8e34c1cb43'
+  /test/UnitTest/Bootstrap.DataAccess:
+    newFile: !uuid '81caa0d00c50e4357c5f32f58b633d5bb39989de'
+    oldFile: !uuid '78c441b83fd96d817381d6524626b5d724f56a61'
+  /test/UnitTest/Bootstrap.DataAccess/SQLServer:
+    newFile: !uuid '530a0e5ad4bec33bbf3e414a4e88135fea9f07c8'
+    oldFile: !uuid '2d08acde35b64637d9068c436dfeed00be5794a8'
+  /test/UnitTest/Bootstrap.DataAccess/SQLServer/DictsTest.cs:
+    newFile: !uuid '1c8d66bb2d4444b50df04f8a1c1708edab306d07'
+    oldFile: !uuid '5b60372ce1b6ce61a8d962b6e9f09d763158d599'
+gitCommitId: !uuid '40a58144fd6c4162da27874b1236ebc044607176'
 renames: {
   }
-revisionId: 2028
+revisionId: 2029
