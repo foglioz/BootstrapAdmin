@@ -2,22 +2,16 @@
 branches: {
   }
 fileChange:
-  /test:
-    newFile: !uuid '5327362ff14c3a0db09170510b535ca1fb09f17d'
-    oldFile: !uuid 'bd22cf458a3738c238623da5655a258c389845e0'
-  /test/UnitTest:
-    newFile: !uuid '0e2e76cfb8b4c70a2423e8a7fa6af27b88348160'
-    oldFile: !uuid '273b614ff28ca95e66852e755c52caf5fb4b529f'
-  /test/UnitTest/Bootstrap.DataAccess:
-    newFile: !uuid '78c441b83fd96d817381d6524626b5d724f56a61'
-    oldFile: !uuid '6ec67701019a725a6dab7232626101a4cfe133e1'
-  /test/UnitTest/Bootstrap.DataAccess/SQLServer:
-    newFile: !uuid '2d08acde35b64637d9068c436dfeed00be5794a8'
-    oldFile: !uuid '43ba48a34c57a8faa39d092f15c1a6b2d705e914'
-  /test/UnitTest/Bootstrap.DataAccess/SQLServer/DictsTest.cs:
-    newFile: !uuid '5b60372ce1b6ce61a8d962b6e9f09d763158d599'
-    oldFile: !uuid 'fb46822401ed1d3e10814e8a535d354bacd97467'
-gitCommitId: !uuid 'b0b97db4799dbf5d4792962cbeccf577cb884ae8'
+  /db:
+    newFile: !uuid '3abfafe9c3cbc06fb1b1a196fc018caf5f36bb42'
+    oldFile: !uuid '1517d5127c16b7dae8dfb0a82ffd7b41d5c7dfc9'
+  /db/SQLite:
+    newFile: !uuid 'fcae52357e4c3a31f65d52ac6f4c9e23b207d7fb'
+    oldFile: !uuid '93f524180cbcc5053f4fc44dde549f754434a95f'
+  /db/SQLite/Install.sql:
+    newFile: !uuid '55835a60c2df97506aea04397f503bb972b74e99'
+    oldFile: !uuid '71543070f53a6ae5fafbd230a3fd1b52a2718658'
+gitCommitId: !uuid 'd0b9ab62c90a025837672077a558bff1a4838fe4'
 renames: {
   }
-revisionId: 2027
+revisionId: 2028
