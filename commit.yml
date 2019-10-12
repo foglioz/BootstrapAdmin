@@ -2,40 +2,22 @@
 branches: {
   }
 fileChange:
-  /src:
-    newFile: !uuid '2f5a244995f5013a1a7947ffaac07549d27a7905'
-    oldFile: !uuid '0fadf87c38a8efdf9384e83694bb5c02f723b927'
-  /src/admin:
-    newFile: !uuid '8416a399c5fd7c9b1cb55f36292edfe3dd7dd08d'
-    oldFile: !uuid '6f7eff597c367027709c492719dc001892696785'
-  /src/admin/Bootstrap.DataAccess:
-    newFile: !uuid 'fdddbdb5361f79f378da00c9e17aa10f011a17ba'
-    oldFile: !uuid '239c168a3b731e8732c8fc1ca598ba55a92b8d04'
-  /src/admin/Bootstrap.DataAccess.MongoDB:
-    newFile: !uuid '5439b44064fea4d4d6c6fd63aea3606c9995937d'
-    oldFile: !uuid 'd19738d6cd4cbb6e49c03c1618fbb0b77f7de860'
-  /src/admin/Bootstrap.DataAccess.MongoDB/Bootstrap.DataAccess.MongoDB.csproj:
-    newFile: !uuid '535de425d1dc6bc5bad7f17db0dfd15d7ab25af1'
-    oldFile: !uuid 'b2e8c99c1f2f673380fb91b9ddc555b1a00f06f3'
-  /src/admin/Bootstrap.DataAccess/Bootstrap.DataAccess.csproj:
-    newFile: !uuid '041a9a6e7442722f13e9469a0997f2c07b1b6d56'
-    oldFile: !uuid 'cd15e345c0b37ac5c84c94ea9b114c182daf4e03'
-  /src/client:
-    newFile: !uuid '552a975e8788a9bebf1923c3f50454daf5c44a2f'
-    oldFile: !uuid 'efea92351620a2b9134766e21371c46a15288f09'
-  /src/client/Bootstrap.Client.DataAccess:
-    newFile: !uuid 'cc263a8fcc6bd88ccf420357fbf190e86c430dfb'
-    oldFile: !uuid '524c261dffcea1829cfcea067f0e8e171e123109'
-  /src/client/Bootstrap.Client.DataAccess.MongoDB:
-    newFile: !uuid '5781ba68eb5a2605b0db84f7019afb04f7c70283'
-    oldFile: !uuid '2053a49bf5e69be9ae1380c2d6c6a82240e38a85'
-  /src/client/Bootstrap.Client.DataAccess.MongoDB/Bootstrap.Client.DataAccess.MongoDB.csproj:
-    newFile: !uuid 'c43ee348c861bb929f991f9ff30797fdd271e1b0'
-    oldFile: !uuid '7a64d5629d5404c8e149835a32374a1e60a38640'
-  /src/client/Bootstrap.Client.DataAccess/Bootstrap.Client.DataAccess.csproj:
-    newFile: !uuid '3907219767809fa2631d9790e3fcd586b887b1be'
-    oldFile: !uuid '26150c6e64f7d187512d296473124f15069f055e'
-gitCommitId: !uuid 'a634d9e9e8a6e4919bd17b5e148e9145b260e090'
+  /test:
+    newFile: !uuid '5327362ff14c3a0db09170510b535ca1fb09f17d'
+    oldFile: !uuid 'bd22cf458a3738c238623da5655a258c389845e0'
+  /test/UnitTest:
+    newFile: !uuid '0e2e76cfb8b4c70a2423e8a7fa6af27b88348160'
+    oldFile: !uuid '273b614ff28ca95e66852e755c52caf5fb4b529f'
+  /test/UnitTest/Bootstrap.DataAccess:
+    newFile: !uuid '78c441b83fd96d817381d6524626b5d724f56a61'
+    oldFile: !uuid '6ec67701019a725a6dab7232626101a4cfe133e1'
+  /test/UnitTest/Bootstrap.DataAccess/SQLServer:
+    newFile: !uuid '2d08acde35b64637d9068c436dfeed00be5794a8'
+    oldFile: !uuid '43ba48a34c57a8faa39d092f15c1a6b2d705e914'
+  /test/UnitTest/Bootstrap.DataAccess/SQLServer/DictsTest.cs:
+    newFile: !uuid '5b60372ce1b6ce61a8d962b6e9f09d763158d599'
+    oldFile: !uuid 'fb46822401ed1d3e10814e8a535d354bacd97467'
+gitCommitId: !uuid 'b0b97db4799dbf5d4792962cbeccf577cb884ae8'
 renames: {
   }
-revisionId: 2026
+revisionId: 2027
