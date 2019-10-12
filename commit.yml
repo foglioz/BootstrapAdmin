@@ -3,30 +3,39 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid '0fadf87c38a8efdf9384e83694bb5c02f723b927'
-    oldFile: !uuid '514f73f50ecb9e08d384d2c82210d398172997d7'
+    newFile: !uuid '2f5a244995f5013a1a7947ffaac07549d27a7905'
+    oldFile: !uuid '0fadf87c38a8efdf9384e83694bb5c02f723b927'
+  /src/admin:
+    newFile: !uuid '8416a399c5fd7c9b1cb55f36292edfe3dd7dd08d'
+    oldFile: !uuid '6f7eff597c367027709c492719dc001892696785'
+  /src/admin/Bootstrap.DataAccess:
+    newFile: !uuid 'fdddbdb5361f79f378da00c9e17aa10f011a17ba'
+    oldFile: !uuid '239c168a3b731e8732c8fc1ca598ba55a92b8d04'
+  /src/admin/Bootstrap.DataAccess.MongoDB:
+    newFile: !uuid '5439b44064fea4d4d6c6fd63aea3606c9995937d'
+    oldFile: !uuid 'd19738d6cd4cbb6e49c03c1618fbb0b77f7de860'
+  /src/admin/Bootstrap.DataAccess.MongoDB/Bootstrap.DataAccess.MongoDB.csproj:
+    newFile: !uuid '535de425d1dc6bc5bad7f17db0dfd15d7ab25af1'
+    oldFile: !uuid 'b2e8c99c1f2f673380fb91b9ddc555b1a00f06f3'
+  /src/admin/Bootstrap.DataAccess/Bootstrap.DataAccess.csproj:
+    newFile: !uuid '041a9a6e7442722f13e9469a0997f2c07b1b6d56'
+    oldFile: !uuid 'cd15e345c0b37ac5c84c94ea9b114c182daf4e03'
   /src/client:
-    newFile: !uuid 'efea92351620a2b9134766e21371c46a15288f09'
-    oldFile: !uuid 'b713d59ab330b58f7a737a56b0a89a1107b174fa'
+    newFile: !uuid '552a975e8788a9bebf1923c3f50454daf5c44a2f'
+    oldFile: !uuid 'efea92351620a2b9134766e21371c46a15288f09'
   /src/client/Bootstrap.Client.DataAccess:
-    newFile: !uuid '524c261dffcea1829cfcea067f0e8e171e123109'
-    oldFile: !uuid 'a89a7d24554b2a22c33dd3221dc95a744f8d69ff'
-  /src/client/Bootstrap.Client.DataAccess/Helper:
-    newFile: !uuid '881e39aacb84819fe27857ab45c8cdddbaba3f2f'
-    oldFile: !uuid 'b2e65cda00394ad04183f9291f5602528dafe936'
-  /src/client/Bootstrap.Client.DataAccess/Helper/TraceHttpClient.cs:
-    newFile: !uuid '1be906d793952ed7e8f5ab2cf153dec3f8124f2c'
-    oldFile: !uuid '16c381f277f4bc4783a69204c03c3679da218a2f'
-  /test:
-    newFile: !uuid 'bd22cf458a3738c238623da5655a258c389845e0'
-    oldFile: !uuid '1a29b3297bb96439b040f06e49047722eed7804b'
-  /test/UnitTest:
-    newFile: !uuid '273b614ff28ca95e66852e755c52caf5fb4b529f'
-    oldFile: !uuid 'af18758ee61f5345922316dddfffdb9b0a37eed2'
-  /test/UnitTest/TestHelper.cs:
-    newFile: !uuid '58e5a414cd3e421b34744773209870ef9bbec667'
-    oldFile: !uuid '59d1eeeb36b88b884cf1cbc6f9eb0d4c1bbf3229'
-gitCommitId: !uuid '574b2aeaf8c46c3c85f99a92a4d4eb38bc2363c9'
+    newFile: !uuid 'cc263a8fcc6bd88ccf420357fbf190e86c430dfb'
+    oldFile: !uuid '524c261dffcea1829cfcea067f0e8e171e123109'
+  /src/client/Bootstrap.Client.DataAccess.MongoDB:
+    newFile: !uuid '5781ba68eb5a2605b0db84f7019afb04f7c70283'
+    oldFile: !uuid '2053a49bf5e69be9ae1380c2d6c6a82240e38a85'
+  /src/client/Bootstrap.Client.DataAccess.MongoDB/Bootstrap.Client.DataAccess.MongoDB.csproj:
+    newFile: !uuid 'c43ee348c861bb929f991f9ff30797fdd271e1b0'
+    oldFile: !uuid '7a64d5629d5404c8e149835a32374a1e60a38640'
+  /src/client/Bootstrap.Client.DataAccess/Bootstrap.Client.DataAccess.csproj:
+    newFile: !uuid '3907219767809fa2631d9790e3fcd586b887b1be'
+    oldFile: !uuid '26150c6e64f7d187512d296473124f15069f055e'
+gitCommitId: !uuid 'a634d9e9e8a6e4919bd17b5e148e9145b260e090'
 renames: {
   }
-revisionId: 2025
+revisionId: 2026
