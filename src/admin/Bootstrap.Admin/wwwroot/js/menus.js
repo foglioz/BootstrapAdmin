@@ -15,7 +15,7 @@ $(function () {
     var $parentMenuID = $('#parentId');
     var $parentMenuName = $('#parentName');
     var $category = $('#category');
-    var $leftMenu = $('.sidebar');
+    var $sidebar = $('.sidebar');
 
     var initNestMenu = function () {
         $nestMenuInput = $nestMenu.find('div.dd3-content');
@@ -69,13 +69,7 @@ $(function () {
             callback: function (result) {
                 if (!result.success) return;
                 if ((result.oper === "save") || result.oper === "del") {
-                    if (result.oper === "del") {
-                        $leftMenu.find('a').each(function(index, p) {
-                            if ($(p).attr('href')===result.url) {
-                                $(p).parent().remove();
-                            }
-                        });
-                    }
+                    $sidebar.find('a[href="' + result.url + '"]').parent().remove();
                     $nestMenu.nestMenu(initNestMenu);
                 }
             }
