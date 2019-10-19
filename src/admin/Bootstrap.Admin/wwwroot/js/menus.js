@@ -69,7 +69,9 @@ $(function () {
             callback: function (result) {
                 if (!result.success) return;
                 if ((result.oper === "save") || result.oper === "del") {
-                    $sidebar.find('a[href="' + result.url + '"]').parent().remove();
+                    if (result.oper === "del") {
+                        $sidebar.find('#menus_' + result.Id + '').remove();
+                    }
                     $nestMenu.nestMenu(initNestMenu);
                 }
             }
