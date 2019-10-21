@@ -70,7 +70,13 @@ $(function () {
                 if (!result.success) return;
                 if ((result.oper === "save") || result.oper === "del") {
                     if (result.oper === "del") {
-                        $sidebar.find('#menus_' + result.Id + '').remove();
+                        var $menu = $sidebar.find('#menus_' + result.Id + '');
+                        var $menuCount = $menu.parent().parent().parent();
+                        $menu.remove();
+                        if ($menuCount.find('li').length === 0) {
+                            $menuCount.find('.fa-angle-left').remove();
+
+                        }
                     }
                     $nestMenu.nestMenu(initNestMenu);
                 }
