@@ -2,40 +2,10 @@
 branches: {
   }
 fileChange:
-  /src:
-    newFile: !uuid '58a909e6450926572dbafbb5345737310539301f'
-    oldFile: !uuid '8e94a3bd522f6620ff7486161490b9a2f84eb479'
-  /src/admin:
-    newFile: !uuid '105de2f9d5fe9235dc5afcc8a0dc8d085968f740'
-    oldFile: !uuid 'd1cd47fa7478a09875a7b1a2a1d0cb1d7f1a289b'
-  /src/admin/Bootstrap.Admin:
-    newFile: !uuid '6e43f9f73666181c3b3999e13ced7c66a3689939'
-    oldFile: !uuid 'a4b8e92cd396ffc1ec10aee6530e99d62ec48cb5'
-  /src/admin/Bootstrap.Admin/Views:
-    newFile: !uuid 'a60eca26e2e2b677b68b080f800b7d39995d75ca'
-    oldFile: !uuid '79f3d96961f2d2bb5a6bc3529011130fdff039d7'
-  /src/admin/Bootstrap.Admin/Views/Account:
-    newFile: !uuid '40ed34fffd07e69d6584ea4eb784f7ecd4526340'
-    oldFile: !uuid 'fc7ca05d7966b6e5eb68ee752f87bc7915093f08'
-  /src/admin/Bootstrap.Admin/Views/Account/Login.cshtml:
-    newFile: !uuid '4afdd242d7ef7a99e08f37f7cdcbb1b824d3d183'
-    oldFile: !uuid '52bc062cd839dad0a1b73fc26c35a0176c7dc047'
-  /src/client:
-    newFile: !uuid '2c154e50003c8810bd3adaba3f53085de971afb5'
-    oldFile: !uuid '2aa4a2ecdd816b8118d7350fc49387f6a0b661d8'
-  /src/client/Bootstrap.Client:
-    newFile: !uuid '8e8ca52be98553a53b52f084a9327809d13a04a0'
-    oldFile: !uuid '41b11c7950421d60880fa4e0c9c6b085d0c79956'
-  /src/client/Bootstrap.Client/Views:
-    newFile: !uuid '898a65e41c382002ee8c038dbe07aaf341ca3f11'
-    oldFile: !uuid 'fd43077999444c9be2f6f02ff0c23fd0b86f338f'
-  /src/client/Bootstrap.Client/Views/Home:
-    newFile: !uuid '4df0ae0fd0d3c8982429a3782ae0d20fa1f64716'
-    oldFile: !uuid 'd72c401b96ef8579c1b6c09bb130fd1eeeaca479'
-  /src/client/Bootstrap.Client/Views/Home/SQL.cshtml:
-    newFile: !uuid '746093210875d8975bf8fa675ea62900fee312df'
-    oldFile: !uuid 'eabd5549f85615578a2a0d57478a2c2fa3d71476'
-gitCommitId: !uuid '82b6284c49bce3b1ba0bb94cc6a97df88b2af2ab'
+  /README.zh-CN.md:
+    newFile: !uuid 'bd6372fef54a43b467e0e954dd8a9dc04efa0fcb'
+    oldFile: !uuid '55537929f049a8d31f4db2dc3a6c1599df0a832a'
+gitCommitId: !uuid '096a86d658d452761fa89974e10d92668142fd32'
 renames: {
   }
-revisionId: 2044
+revisionId: 2045
