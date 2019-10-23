@@ -2,10 +2,43 @@
 branches: {
   }
 fileChange:
-  /README.zh-CN.md:
-    newFile: !uuid 'bd6372fef54a43b467e0e954dd8a9dc04efa0fcb'
-    oldFile: !uuid '55537929f049a8d31f4db2dc3a6c1599df0a832a'
-gitCommitId: !uuid '096a86d658d452761fa89974e10d92668142fd32'
+  /src:
+    newFile: !uuid 'bff1b9bfbe62fb5f1e6497f0fce448c8d973b2b6'
+    oldFile: !uuid '58a909e6450926572dbafbb5345737310539301f'
+  /src/admin:
+    newFile: !uuid 'd8a53ccf510862abfa044509f8eb2d30a745c411'
+    oldFile: !uuid '105de2f9d5fe9235dc5afcc8a0dc8d085968f740'
+  /src/admin/Bootstrap.Admin:
+    newFile: !uuid '6af6b4a0f51c449e6cc17b4fda6b739365dd4d26'
+    oldFile: !uuid '6e43f9f73666181c3b3999e13ced7c66a3689939'
+  /src/admin/Bootstrap.Admin/wwwroot:
+    newFile: !uuid '373fb9a3127badb9810bb01107ee0acb793b3516'
+    oldFile: !uuid 'ef1b9c397992bc183e96dfb3a42972b16d84300b'
+  /src/admin/Bootstrap.Admin/wwwroot/css:
+    newFile: !uuid 'aface3b75158c251c2a11415f8965a20ab956e9e'
+    oldFile: !uuid 'a92cd1c2a3e61bef6f12c62b3b20dcae6b25c378'
+  /src/admin/Bootstrap.Admin/wwwroot/css/site.css:
+    newFile: !uuid 'ad262739c547f6474c3ab4666b7f1ae41df959a2'
+    oldFile: !uuid 'b35b2b5c1d90e5f739b993b9baf8f5ec172d8787'
+  /src/admin/Bootstrap.Admin/wwwroot/css/theme.css:
+    newFile: !uuid '5fd40e5189cf7bdf6aa850108f59f30a5b9b00aa'
+    oldFile: !uuid 'de5fa9fc10914492df2547c69186957280845985'
+  /src/client:
+    newFile: !uuid '8027157b7bd121e1e8e5f5a3d6b3bfd1f80cefd2'
+    oldFile: !uuid '2c154e50003c8810bd3adaba3f53085de971afb5'
+  /src/client/Bootstrap.Client:
+    newFile: !uuid '04eed75100dff4241f49e9d8ac5eaae3e42f069d'
+    oldFile: !uuid '8e8ca52be98553a53b52f084a9327809d13a04a0'
+  /src/client/Bootstrap.Client/wwwroot:
+    newFile: !uuid '94fe6eb6c143a4715fd2237f9d3b60b8baf15e08'
+    oldFile: !uuid 'a6538896edae2cf035be084be8265c1a2a46530e'
+  /src/client/Bootstrap.Client/wwwroot/css:
+    newFile: !uuid '86d611b6ed73d9b92139bfa68335eb45f783cb01'
+    oldFile: !uuid '75ae20d5a3a34d8a26e52bdde01822aee6beb14f'
+  /src/client/Bootstrap.Client/wwwroot/css/theme.css:
+    newFile: !uuid '5fd40e5189cf7bdf6aa850108f59f30a5b9b00aa'
+    oldFile: !uuid 'de5fa9fc10914492df2547c69186957280845985'
+gitCommitId: !uuid '091e4f4cbe9c48fd591ee161fc404a311d448032'
 renames: {
   }
-revisionId: 2045
+revisionId: 2046
