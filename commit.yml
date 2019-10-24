@@ -3,42 +3,45 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid 'c824e65c8c3c6a38d0357f27f28f8b646abca111'
-    oldFile: !uuid '3668a8903178c0d096d4773c9183c034051d7df7'
+    newFile: !uuid 'd4dda34d3286d99843b07f59cec1e946add62bc0'
+    oldFile: !uuid 'c824e65c8c3c6a38d0357f27f28f8b646abca111'
+  /src/admin:
+    newFile: !uuid '7c60fa8315b09811cec5ebf2005d0c3abfd42b4f'
+    oldFile: !uuid '66fd744603e76e528702e9eb3084a59872a0b7a0'
+  /src/admin/Bootstrap.Admin:
+    newFile: !uuid 'c859ba945d2752d469d08d7bad3fe177e98609a0'
+    oldFile: !uuid '191807a694d5514dbf685587886b9bd9e9089dc1'
+  /src/admin/Bootstrap.Admin/wwwroot:
+    newFile: !uuid '6d038c82c29da63451738255e98da243cf3fea54'
+    oldFile: !uuid '00ee046f1f713c5d90c6d470ede4922fc5e81931'
+  /src/admin/Bootstrap.Admin/wwwroot/lib:
+    newFile: !uuid 'c5ba653f268b7ace81b01ba134a54a09413e2ba1'
+    oldFile: !uuid '4e5e42e473e07ccda6eb9dfc1b7b6ad2ff1b35ee'
+  /src/admin/Bootstrap.Admin/wwwroot/lib/captcha:
+    newFile: !uuid 'dfe48baa78c9a9c2c307bcf460479f6ca40cb27c'
+    oldFile: !uuid '2f6ac19231376d8ce479eea5303b922ad7ca8200'
+  /src/admin/Bootstrap.Admin/wwwroot/lib/captcha/longbow.slidercaptcha.js:
+    newFile: !uuid '45297020329a57ae7bd86412fdc9c391784b71be'
+    oldFile: !uuid '49bcaa78adf8d7d43fe82a39a75702732a94e69b'
   /src/client:
-    newFile: !uuid '168dbc926d1f2f222519802ac28523d05d788fd6'
-    oldFile: !uuid 'ba51459861a6aec90a37581039852fb5c671ab88'
+    newFile: !uuid '47e2ee1eda9b6fa1eb4acaf4ac86531ff367993b'
+    oldFile: !uuid '168dbc926d1f2f222519802ac28523d05d788fd6'
   /src/client/Bootstrap.Client:
-    newFile: !uuid '886aab22a700fe419c43432a8d57669881d5104d'
-    oldFile: !uuid '0aa9f1a2c7519a8c9016a4c9cab87900c6324fd2'
+    newFile: !uuid '975efe0038162572eb2df361ba1dc064abe9ec08'
+    oldFile: !uuid '886aab22a700fe419c43432a8d57669881d5104d'
   /src/client/Bootstrap.Client/wwwroot:
-    newFile: !uuid '9393075cb5d4e2139cd1296f9e82602321c41d15'
-    oldFile: !uuid 'e02e8b4e5f6f1b77f2dec4ad015aa77f24e04ec3'
+    newFile: !uuid '613acdf3642157ca081e2109b6934a4964362375'
+    oldFile: !uuid '9393075cb5d4e2139cd1296f9e82602321c41d15'
   /src/client/Bootstrap.Client/wwwroot/lib:
-    newFile: !uuid 'c037a7cef921882705319f18ce0ef1493c5dc0f3'
-    oldFile: !uuid 'a7eee31a487bf234959cbc2cf1eea702cd1bb3c0'
+    newFile: !uuid 'cc706501ccffcb8b52d5f18e4f3159103dfa662f'
+    oldFile: !uuid 'c037a7cef921882705319f18ce0ef1493c5dc0f3'
   /src/client/Bootstrap.Client/wwwroot/lib/captcha:
-    newFile: !uuid '2f6ac19231376d8ce479eea5303b922ad7ca8200'
-    oldFile: !uuid '03cc67789abbc30c2b9695d644820007e4c68818'
+    newFile: !uuid 'dfe48baa78c9a9c2c307bcf460479f6ca40cb27c'
+    oldFile: !uuid '2f6ac19231376d8ce479eea5303b922ad7ca8200'
   /src/client/Bootstrap.Client/wwwroot/lib/captcha/longbow.slidercaptcha.js:
-    newFile: !uuid '49bcaa78adf8d7d43fe82a39a75702732a94e69b'
-    oldFile: !uuid 'f42f2f070207166be5023b184b1d8c2f302357f3'
-  /src/client/Bootstrap.Client/wwwroot/lib/captcha/slidercaptcha.css:
-    newFile: !uuid 'cf3e91be6c79bb84df6c3ce8c6182fade5f2ee60'
-    oldFile: !uuid 'c2c8f10290998209e284a21e0d779715c83d7547'
-  /src/client/Bootstrap.Client/wwwroot/lib/longbow:
-    newFile: !uuid 'bd55894a5753cbbe0ab7ddb1d2a67fc42c13ce16'
-    oldFile: !uuid '29ec2588565cd78105c88dce6e5dc6712b686263'
-  /src/client/Bootstrap.Client/wwwroot/lib/longbow-checkbox:
-    newFile: !uuid 'b3b9f5fa809e7dd4af949b342c7037b30ff50498'
-    oldFile: !uuid '3a8475f827aa5c2a8274a4407d836a58ca673705'
-  /src/client/Bootstrap.Client/wwwroot/lib/longbow-checkbox/longbow-checkbox.css:
-    newFile: !uuid '726f735065418eb8d566157cb78616bb63ebad3e'
-    oldFile: !uuid 'c64b2a6a9b2a72f95bb8d155089883ab825a350b'
-  /src/client/Bootstrap.Client/wwwroot/lib/longbow/longbow.common.js:
-    newFile: !uuid '8819ad3c311c4abeb3d38a6f846240a27089ce10'
-    oldFile: !uuid '4a6a3632391e7e6e5fc1c4b879b0aa52b15e93ec'
-gitCommitId: !uuid '69db63d8b27e593460686f641d15520cae448f2e'
+    newFile: !uuid '45297020329a57ae7bd86412fdc9c391784b71be'
+    oldFile: !uuid '49bcaa78adf8d7d43fe82a39a75702732a94e69b'
+gitCommitId: !uuid '670855af4b44a76f5889942f99f3bfccdc2b6a92'
 renames: {
   }
-revisionId: 2053
+revisionId: 2054
