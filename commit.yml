@@ -3,24 +3,24 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid 'e2b43fd044e322b1b06b5e8bbbbe978670becdfa'
-    oldFile: !uuid 'd4dda34d3286d99843b07f59cec1e946add62bc0'
+    newFile: !uuid '8c9a59e3884587b325b376e2bffa5bb0ae36fd9e'
+    oldFile: !uuid 'e2b43fd044e322b1b06b5e8bbbbe978670becdfa'
   /src/admin:
-    newFile: !uuid '015b9922a2d2b48bfda4d907d2245facf3678f84'
-    oldFile: !uuid '7c60fa8315b09811cec5ebf2005d0c3abfd42b4f'
+    newFile: !uuid '447c40171d932d1b9a9b1b54615a268aff7baff8'
+    oldFile: !uuid '015b9922a2d2b48bfda4d907d2245facf3678f84'
   /src/admin/Bootstrap.Admin:
-    newFile: !uuid '37895a7436775e4c0c9022ee4ee89e5adeaec1cc'
-    oldFile: !uuid 'c859ba945d2752d469d08d7bad3fe177e98609a0'
-  /src/admin/Bootstrap.Admin/wwwroot:
-    newFile: !uuid '3ef996453d03bb2b920bc80e68c7284c08b0d614'
-    oldFile: !uuid '6d038c82c29da63451738255e98da243cf3fea54'
-  /src/admin/Bootstrap.Admin/wwwroot/js:
-    newFile: !uuid '737524ce0d7e3d037955270f0cfc397eb2029582'
-    oldFile: !uuid '8511faf1e78817d2de309a3cada813883a839d88'
-  /src/admin/Bootstrap.Admin/wwwroot/js/noti.js:
-    newFile: !uuid '9170d4414e958e06d45d510cdf52f640d86bf2ab'
-    oldFile: !uuid 'ab10b51c74b30120f12d0344da50c669cdf911c6'
-gitCommitId: !uuid 'fa65b5065331bca0368fe40e7259905882966ad5'
+    newFile: !uuid 'b6ac75ae851765a09f21fb16ed01e5e5e74ff747'
+    oldFile: !uuid '37895a7436775e4c0c9022ee4ee89e5adeaec1cc'
+  /src/admin/Bootstrap.Admin/Controllers:
+    newFile: !uuid 'b6a794ca410b7ae9b77a1a11c66c0c272911890c'
+    oldFile: !uuid '83632ead69d8e736005fbc19e2417fe245cd6581'
+  /src/admin/Bootstrap.Admin/Controllers/Api:
+    newFile: !uuid '6cb758e1bc411c1ae852b85dcd14f2531427df55'
+    oldFile: !uuid '93167c23db5741ea2b3de06713af2ce51b3f8c7c'
+  /src/admin/Bootstrap.Admin/Controllers/Api/UsersController.cs:
+    newFile: !uuid '50733984c742e1b490623e8c820e0cca10583ba5'
+    oldFile: !uuid 'f2b3e8cc088ebeef2e74f9f6f7dab998f138b7c4'
+gitCommitId: !uuid '1ef7b6568861d68c3879fab5c0c7aadb935d2e70'
 renames: {
   }
-revisionId: 2055
+revisionId: 2056
