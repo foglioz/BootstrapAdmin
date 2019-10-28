@@ -3,45 +3,39 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid 'aae36261164a7e3e96faabe3583a5b59d9165373'
-    oldFile: !uuid '1014632ccec37c19c6490aa97d0c36b17080c07a'
+    newFile: !uuid 'f2fce06ffd851b8c3f85af7349290fe0359b6ac6'
+    oldFile: !uuid 'aae36261164a7e3e96faabe3583a5b59d9165373'
   /src/admin:
-    newFile: !uuid '11709140c98ee458a089fa7715363ae6116f6470'
-    oldFile: !uuid 'e0f7e2b72ad0fad95f1056087cc5d6e20d9c4e2f'
+    newFile: !uuid '36f33ac076b705c2985ddba8ebd2bb5f75e09d94'
+    oldFile: !uuid '11709140c98ee458a089fa7715363ae6116f6470'
   /src/admin/Bootstrap.Admin:
-    newFile: !uuid 'f46295b99861c84da460d59a75d676d6ed48530c'
-    oldFile: !uuid '6790824a8328939a88273e9374e8c3d18b709595'
-  /src/admin/Bootstrap.Admin/wwwroot:
-    newFile: !uuid '2b66f4d6d825ba1eb9a2abfb7a845e91484563bb'
-    oldFile: !uuid '8e8438cdf7fdc88c2a86032cf4e14670feab8e06'
-  /src/admin/Bootstrap.Admin/wwwroot/lib:
-    newFile: !uuid '7ba54e7cee61348472a1f03899f766ac12222a0e'
-    oldFile: !uuid 'c5ba653f268b7ace81b01ba134a54a09413e2ba1'
-  /src/admin/Bootstrap.Admin/wwwroot/lib/longbow:
-    newFile: !uuid '838fa43dec8794282e0b24070afc2a4946a96289'
-    oldFile: !uuid 'bd55894a5753cbbe0ab7ddb1d2a67fc42c13ce16'
-  /src/admin/Bootstrap.Admin/wwwroot/lib/longbow/longbow.common.js:
-    newFile: !uuid '4c422fbe5a146b851d6de0d39b9a7376499bfbb7'
-    oldFile: !uuid '8819ad3c311c4abeb3d38a6f846240a27089ce10'
+    newFile: !uuid '6ded4664fd62ca712cc7620303cef55ba2429975'
+    oldFile: !uuid 'f46295b99861c84da460d59a75d676d6ed48530c'
+  /src/admin/Bootstrap.Admin/Controllers:
+    newFile: !uuid 'c8fe0e597aba5ec36eb9685f91849342f7ef5374'
+    oldFile: !uuid 'dbeb81baea65b8e2c2f4dafd19610764d3273802'
+  /src/admin/Bootstrap.Admin/Controllers/AdminController.cs:
+    newFile: !uuid '2e690f9eaa0ae5b682733cace0ee25d3478d74d5'
+    oldFile: !uuid 'b9654db8ed3e6d35d40665679e95f788dc521da0'
+  /src/admin/Bootstrap.Admin/Controllers/HomeController.cs:
+    newFile: !uuid '8b2796bce9250692800c9f8c265919cec07e0374'
+    oldFile: !uuid '719657b2c69989731d746fe4929311b12d36f5bb'
+  /src/admin/Bootstrap.DataAccess:
+    newFile: !uuid '6cb3c548e0722f848dbba1ab084e2ecc26471bb6'
+    oldFile: !uuid '1b0ac6daf4653822502a318c58ed7b2cfe6e2fb4'
+  /src/admin/Bootstrap.DataAccess/Bootstrap.DataAccess.csproj:
+    newFile: !uuid '491e3bd0aa5d00bd338005412261fe77bc5c8697'
+    oldFile: !uuid '7c36e9e2039d1b361dd982d65dfdd6f8c3db3071'
   /src/client:
-    newFile: !uuid '9a8eddc7f4f8ad2abaf6c4d8bdacc07234df0d53'
-    oldFile: !uuid 'a297e83c3f43a8df5cc129b939e7f290960fa687'
-  /src/client/Bootstrap.Client:
-    newFile: !uuid '08eb7ecab980082de485f35ed56e7e9ca4304402'
-    oldFile: !uuid '4978f37789fd5b128d33a3b7d05564ec4498d42b'
-  /src/client/Bootstrap.Client/wwwroot:
-    newFile: !uuid '81edb5c77f1aaf1d43e4b75dafdcbf2efa5734aa'
-    oldFile: !uuid 'bf3ef96d7739db55b55a5031f65d39b9de13efa5'
-  /src/client/Bootstrap.Client/wwwroot/lib:
-    newFile: !uuid '4a97a74b1d399d746b84d22d9b872f9f98080677'
-    oldFile: !uuid 'cc706501ccffcb8b52d5f18e4f3159103dfa662f'
-  /src/client/Bootstrap.Client/wwwroot/lib/longbow:
-    newFile: !uuid '838fa43dec8794282e0b24070afc2a4946a96289'
-    oldFile: !uuid 'bd55894a5753cbbe0ab7ddb1d2a67fc42c13ce16'
-  /src/client/Bootstrap.Client/wwwroot/lib/longbow/longbow.common.js:
-    newFile: !uuid '4c422fbe5a146b851d6de0d39b9a7376499bfbb7'
-    oldFile: !uuid '8819ad3c311c4abeb3d38a6f846240a27089ce10'
-gitCommitId: !uuid '0a3c040f9a9f526212846b18796b7a12d7d4d2a9'
+    newFile: !uuid '9e4e2b497ca73013c80c585a5a9ab3eea34fed51'
+    oldFile: !uuid '9a8eddc7f4f8ad2abaf6c4d8bdacc07234df0d53'
+  /src/client/Bootstrap.Client.DataAccess:
+    newFile: !uuid 'e974845544fc3b9221f1cbb0bb4166b9bc8b4900'
+    oldFile: !uuid '5decc4b21e5408787e5eaf04ed9ae74b75e9a381'
+  /src/client/Bootstrap.Client.DataAccess/Bootstrap.Client.DataAccess.csproj:
+    newFile: !uuid 'f0b91a96b8e0cd376832a934b4818e25ecbcecda'
+    oldFile: !uuid 'ec7779b599e853366b1bde3146fa453c54b01ca1'
+gitCommitId: !uuid 'e16385ddd23ed6bdb0c45b49ec44c4e1eb9a09be'
 renames: {
   }
-revisionId: 2063
+revisionId: 2064
