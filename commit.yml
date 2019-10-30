@@ -3,18 +3,33 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid 'f4b1f9c5251d121961e5885c4fa738670e1a43f1'
-    oldFile: !uuid '0bdfe9a59dfea93a898ca5aa29eecedfd718cf65'
-  /src/client:
-    newFile: !uuid '0c33eea95935afa82ddedc0f07a094c272a93bc0'
-    oldFile: !uuid 'ad317f7ff127ada61915b3d642833d4a2299afd3'
-  /src/client/Bootstrap.Client:
-    newFile: !uuid '0185a89ef5132d53445406e07c286a8a018579b8'
-    oldFile: !uuid '059c4badece07cba2ef65a87f74900e41574a085'
-  /src/client/Bootstrap.Client/Bootstrap.Client.csproj:
-    newFile: !uuid '8e876f744e080bc63b1489b4de48664e2f4978f8'
-    oldFile: !uuid 'bffa2f54991c10fc609e2bcf0dace966f9e96e2a'
-gitCommitId: !uuid '2d0fba0eaca3a652b27ce960e5abd094a82a0123'
+    newFile: !uuid '58772fc76c5c6283cf3bd3643dc7a3a9d4bbbe70'
+    oldFile: !uuid 'f4b1f9c5251d121961e5885c4fa738670e1a43f1'
+  /src/admin:
+    newFile: !uuid '8cd726abe7e1d22728ac6a096d538decc245c0b0'
+    oldFile: !uuid '774a2ee09aa9ad47f2d213126c3d7e1281b165b8'
+  /src/admin/Bootstrap.Admin:
+    newFile: !uuid '556bad48d8f3a89683a7369cc03d30adc9c1a4be'
+    oldFile: !uuid 'fd66060f24958a12f7f027ea60310a4a1b6c378a'
+  /src/admin/Bootstrap.Admin/Models:
+    newFile: !uuid 'fa66c86d214fffa2f89fb8369bd65efdfedebfd4'
+    oldFile: !uuid '5b1e3a94c47ecd70748fbbae1d40c92ff987fb93'
+  /src/admin/Bootstrap.Admin/Models/HeaderBarModel.cs:
+    newFile: !uuid 'd3af66285b29eaddbab717583548222167cc8b39'
+    oldFile: !uuid 'c71a9a2ca8c69acf8abded6dd2e04e9d64258a96'
+  /src/admin/Bootstrap.Admin/Models/ProfilesModel.cs:
+    newFile: !uuid 'e01cb5e2e9dad77f7c138984f791805cf6f0753d'
+    oldFile: !uuid 'ff2a4616854204d936cc320b9951429add79d508'
+  /src/admin/Bootstrap.Admin/Views:
+    newFile: !uuid '7755645f90d7055294cddbd0d08477afe1a1f29e'
+    oldFile: !uuid '50b84caf0d4f37405887bbfb811f7f7de48a7747'
+  /src/admin/Bootstrap.Admin/Views/Admin:
+    newFile: !uuid '41e8ca37342644b217cea52f22d29cba46d17842'
+    oldFile: !uuid 'e55b2cbe9e08443320cbb1364f9d6b43c77f82b2'
+  /src/admin/Bootstrap.Admin/Views/Admin/Profiles.cshtml:
+    newFile: !uuid '3daf44f3e30e2cd5ec594f3b46f0b2fa44f61f30'
+    oldFile: !uuid 'e57c14938f230c9e00b1389a5ad5018f0956390a'
+gitCommitId: !uuid '7149bcb61b5fa6cf04f22aa9920601de46c53cf2'
 renames: {
   }
-revisionId: 2069
+revisionId: 2070
