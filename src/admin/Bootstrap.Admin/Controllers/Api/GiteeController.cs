@@ -126,7 +126,7 @@ namespace Bootstrap.Admin.Controllers.Api
             /// <summary>
             /// Appveyor 编译版本实例
             /// </summary>
-            public Build Build { get; set; }
+            public Build Build { get; set; } = new Build();
         }
 
         private class Build
@@ -134,7 +134,7 @@ namespace Bootstrap.Admin.Controllers.Api
             /// <summary>
             /// Build 版本信息
             /// </summary>
-            public string Version { get; set; }
+            public string Version { get; set; } = "";
         }
     }
 }

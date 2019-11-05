@@ -40,7 +40,7 @@ namespace Bootstrap.Admin.Api.SqlServer
         [Fact]
         public async void RetrieveAppMenus_Ok()
         {
-            var ret = await Client.PostAsJsonAsync<AppMenuOption, IEnumerable<BootstrapMenu>>("RetrieveAppMenus", new AppMenuOption() { AppId = "Demo", UserName = "Admin", Url = "~/Admin/Index" });
+            var ret = await Client.PostAsJsonAsync<AppMenuOption, IEnumerable<BootstrapMenu>>("RetrieveAppMenus", new AppMenuOption("Admin", "Demo") { Url = "~/Admin/Index" });
             Assert.NotEmpty(ret);
         }
     }

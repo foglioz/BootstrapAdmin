@@ -73,7 +73,7 @@ namespace Bootstrap.Admin.Controllers
         /// <param name="appId"></param>
         /// <returns></returns>
         [HttpGet]
-        public ActionResult Login([FromQuery]string appId = null)
+        public ActionResult Login([FromQuery]string? appId = null)
         {
             if (DictHelper.RetrieveSystemModel())
             {

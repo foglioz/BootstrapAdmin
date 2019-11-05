@@ -50,7 +50,7 @@ namespace Bootstrap.Admin.Controllers
         /// </summary>
         /// <returns></returns>
         [HttpPost]
-        public BootstrapUser RetrieveUserByUserName([FromBody]string userName)
+        public BootstrapUser? RetrieveUserByUserName([FromBody]string userName)
         {
             return UserHelper.RetrieveUserByUserName(userName);
         }

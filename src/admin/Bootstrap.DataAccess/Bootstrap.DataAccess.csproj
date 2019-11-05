@@ -2,11 +2,12 @@
 
   <PropertyGroup>
     <TargetFramework>netcoreapp3.0</TargetFramework>
+    <Nullable>enable</Nullable>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Bootstrap.Security.DataAccess" Version="3.0.1-beta3" />
-    <PackageReference Include="Bootstrap.Security.Mvc" Version="3.0.2-beta6" />
+    <PackageReference Include="Bootstrap.Security.DataAccess" Version="3.0.1-beta4" />
+    <PackageReference Include="Bootstrap.Security.Mvc" Version="3.0.2-beta7" />
     <PackageReference Include="Longbow" Version="3.0.0" />
     <PackageReference Include="Longbow.Cache" Version="3.0.1-beta2" />
     <PackageReference Include="Longbow.Data" Version="3.0.1-beta1" />
@@ -21,6 +22,12 @@
     <PackageReference Include="Microsoft.Data.Sqlite" Version="3.0.0" />
     <PackageReference Include="System.Data.SqlClient" Version="4.7.0" />
     <PackageReference Include="PetaPoco.Extensions" Version="3.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\Longbow.Utility2019\src\Bootstrap.Security.DataAccess\Bootstrap.Security.DataAccess.csproj" />
+    <ProjectReference Include="..\..\..\..\Longbow.Utility2019\src\Bootstrap.Security.Mvc\Bootstrap.Security.Mvc.csproj" />
+    <ProjectReference Include="..\..\..\..\Longbow.Utility2019\src\Bootstrap.Security\Bootstrap.Security.csproj" />
   </ItemGroup>
 
 </Project>

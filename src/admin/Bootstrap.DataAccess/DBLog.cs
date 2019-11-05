@@ -10,20 +10,21 @@ namespace Bootstrap.DataAccess
     [TableName("DBLogs")]
     public class DBLog
     {
+
         /// <summary>
         /// 获得/设置 主键ID
         /// </summary>
-        public string Id { get; set; }
+        public string? Id { get; set; }
 
         /// <summary>
         /// 获得/设置 当前登陆名
         /// </summary>
-        public string UserName { get; set; }
+        public string? UserName { get; set; }
 
         /// <summary>
         /// 获得/设置 数据库执行脚本
         /// </summary>
-        public string SQL { get; set; }
+        public string SQL { get; set; } = "";
 
         /// <summary>
         /// 获取/设置 用户角色关联状态 checked 标示已经关联 '' 标示未关联
@@ -38,7 +39,7 @@ namespace Bootstrap.DataAccess
         /// <param name="endTime"></param>
         /// <param name="userName"></param>
         /// <returns></returns>
-        public virtual Page<DBLog> RetrievePages(PaginationOption po, DateTime? startTime, DateTime? endTime, string userName)
+        public virtual Page<DBLog> RetrievePages(PaginationOption po, DateTime? startTime, DateTime? endTime, string? userName)
         {
             var sql = new Sql("select * from DBLogs");
             if (startTime.HasValue) sql.Where("LogTime >= @0", startTime.Value);

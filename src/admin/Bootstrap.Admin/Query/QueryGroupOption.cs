@@ -12,11 +12,11 @@ namespace Bootstrap.Admin.Query
         /// <summary>
         /// 
         /// </summary>
-        public string GroupName { get; set; }
+        public string? GroupName { get; set; }
         /// <summary>
         /// 
         /// </summary>
-        public string Description { get; set; }
+        public string Description { get; set; } = "";
         /// <summary>
         /// 
         /// </summary>
