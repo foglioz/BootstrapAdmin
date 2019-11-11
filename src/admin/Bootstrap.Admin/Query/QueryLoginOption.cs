@@ -22,7 +22,7 @@ namespace Bootstrap.Admin.Query
         /// <summary>
         /// 登录IP地址
         /// </summary>
-        public string LoginIP { get; set; }
+        public string? LoginIP { get; set; }
 
         /// <summary>
         /// 

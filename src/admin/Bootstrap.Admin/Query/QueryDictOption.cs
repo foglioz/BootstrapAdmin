@@ -13,15 +13,15 @@ namespace Bootstrap.Admin.Query
         /// <summary>
         /// 字典分项
         /// </summary>
-        public string Category { get; set; }
+        public string? Category { get; set; }
         /// <summary>
         /// 字典名称
         /// </summary>
-        public string Name { get; set; }
+        public string? Name { get; set; }
         /// <summary>
         /// 字典种类
         /// </summary>
-        public string Define { get; set; }
+        public string? Define { get; set; }
         /// <summary>
         /// 字典表查询
         /// </summary>

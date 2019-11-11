@@ -12,7 +12,7 @@ namespace Bootstrap.Admin.Query
         /// <summary>
         /// 获得/设置 用户登录名
         /// </summary>
-        public string UserName { get; set; }
+        public string? UserName { get; set; }
 
         /// <summary>
         /// 获得/设置 开始时间
