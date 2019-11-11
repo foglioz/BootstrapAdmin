@@ -5,20 +5,22 @@ using System.Linq;
 namespace Bootstrap.Admin.Query
 {
     /// <summary>
-    /// 
+    /// 部门查询条件类
     /// </summary>
     public class QueryGroupOption : PaginationOption
     {
         /// <summary>
-        /// 
+        /// 获得/设置 部门名称
         /// </summary>
         public string GroupName { get; set; }
+
         /// <summary>
-        /// 
+        /// 获得/设置 部门描述
         /// </summary>
         public string Description { get; set; }
+
         /// <summary>
-        /// 
+        /// 部门查询数据方法
         /// </summary>
         /// <returns></returns>
         public QueryData<object> RetrieveData()

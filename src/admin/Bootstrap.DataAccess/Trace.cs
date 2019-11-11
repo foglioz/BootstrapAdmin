@@ -1,4 +1,4 @@
-using Longbow.Web.Mvc;
+﻿using Longbow.Web.Mvc;
 using PetaPoco;
 using System;
 using System.Collections.Generic;
@@ -83,6 +83,8 @@ namespace Bootstrap.DataAccess
         /// <returns></returns>
         public virtual Page<Trace> RetrievePages(PaginationOption po, DateTime? startTime, DateTime? endTime, string ip)
         {
+            if (string.IsNullOrEmpty(po.Order)) po.Order = "desc";
+            if (string.IsNullOrEmpty(po.Sort)) po.Sort = "LogTime";
             var sql = new Sql("select * from Traces");
             if (startTime.HasValue) sql.Where("LogTime > @0", startTime.Value);
             if (endTime.HasValue) sql.Where("LogTime < @0", endTime.Value.AddDays(1).AddSeconds(-1));

@@ -78,6 +78,8 @@ namespace Bootstrap.DataAccess
         /// <returns></returns>
         public virtual Page<LoginUser> RetrieveByPages(PaginationOption po, DateTime? startTime, DateTime? endTime, string ip)
         {
+            if (po.Sort.IsNullOrEmpty()) po.Sort = "LoginTime";
+            if (po.Order.IsNullOrEmpty()) po.Order = "desc";
             var sql = new Sql("select * from LoginLogs");
             if (startTime.HasValue) sql.Where("LoginTime >= @0", startTime.Value);
             if (endTime.HasValue) sql.Where("LoginTime < @0", endTime.Value.AddDays(1));

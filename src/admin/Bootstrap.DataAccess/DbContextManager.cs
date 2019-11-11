@@ -17,7 +17,7 @@ namespace Bootstrap.DataAccess
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <returns></returns>
-        public static T Create<T>()
+        public static T Create<T>() where T : class
         {
             T t = default;
             try
