@@ -41,8 +41,8 @@ namespace Bootstrap.DataAccess
         /// <returns></returns>
         public virtual Page<DBLog> RetrievePages(PaginationOption po, DateTime? startTime, DateTime? endTime, string? userName)
         {
-            if (po.Sort.IsNullOrEmpty()) po.Sort = "LogTime";
-            if (po.Order.IsNullOrEmpty()) po.Order = "desc";
+            if (string.IsNullOrEmpty(po.Sort)) po.Sort = "LogTime";
+            if (string.IsNullOrEmpty(po.Order)) po.Order = "desc";
             var sql = new Sql("select * from DBLogs");
             if (startTime.HasValue) sql.Where("LogTime >= @0", startTime.Value);
             if (endTime.HasValue) sql.Where("LogTime < @0", endTime.Value.AddDays(1).AddSeconds(-1));

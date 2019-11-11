@@ -97,7 +97,7 @@ namespace Bootstrap.DataAccess
             if (!string.IsNullOrEmpty(name) && !name.Equals("None", StringComparison.OrdinalIgnoreCase))
             {
                 var url = RetrieveLocaleIPSvrUrl(name);
-                op.Locator = string.IsNullOrEmpty(url) ? null : DefaultIPLocatorProvider.CreateLocator(name);
+                op.Locator = DefaultIPLocatorProvider.CreateLocator(name);
                 op.Url = string.IsNullOrEmpty(url) ? string.Empty : $"{url}{op.IP}";
                 op.Period = RetrieveLocaleIPSvrCachePeriod() * 60 * 1000;
             }

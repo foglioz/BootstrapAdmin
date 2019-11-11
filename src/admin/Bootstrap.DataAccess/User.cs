@@ -93,7 +93,7 @@ namespace Bootstrap.DataAccess
         }
 
         /// <summary>
-        /// 
+        /// 保存默认应用方法
         /// </summary>
         /// <param name="userName"></param>
         /// <param name="app"></param>
@@ -101,7 +101,7 @@ namespace Bootstrap.DataAccess
         public virtual bool SaveApp(string userName, string app) => DbManager.Create().Update<User>("set App = @1 where UserName = @0", userName, app) == 1;
 
         /// <summary>
-        /// 
+        /// 更改密码方法
         /// </summary>
         /// <param name="userName"></param>
         /// <param name="password"></param>
@@ -160,7 +160,7 @@ namespace Bootstrap.DataAccess
         }
 
         /// <summary>
-        /// 
+        /// 重置密码方法
         /// </summary>
         /// <param name="userName"></param>
         /// <param name="password"></param>
@@ -191,7 +191,7 @@ namespace Bootstrap.DataAccess
         }
 
         /// <summary>
-        /// 
+        /// 忘记密码方法
         /// </summary>
         /// <param name="user"></param>
         /// <returns></returns>
@@ -244,7 +244,7 @@ namespace Bootstrap.DataAccess
         }
 
         /// <summary>
-        /// 
+        /// 通过新用户方法
         /// </summary>
         /// <param name="id"></param>
         /// <param name="approvedBy"></param>
@@ -252,7 +252,7 @@ namespace Bootstrap.DataAccess
         public virtual bool Approve(string id, string approvedBy) => DbManager.Create().Update<User>("set ApprovedTime = @1, ApprovedBy = @2 where ID = @0", id, DateTime.Now, approvedBy) == 1;
 
         /// <summary>
-        /// 
+        /// 拒绝新用户方法
         /// </summary>
         /// <param name="id"></param>
         /// <param name="rejectBy"></param>
@@ -356,7 +356,7 @@ namespace Bootstrap.DataAccess
         public virtual bool SaveUserIconByName(string userName, string iconName) => DbManager.Create().Update<User>("set Icon = @1 where UserName = @0", userName, iconName) == 1;
 
         /// <summary>
-        /// 
+        /// 保存显示名称方法
         /// </summary>
         /// <param name="userName"></param>
         /// <param name="displayName"></param>
@@ -372,14 +372,14 @@ namespace Bootstrap.DataAccess
         public virtual bool SaveUserCssByName(string userName, string cssName) => DbManager.Create().Update<User>("set Css = @1 where UserName = @0", userName, cssName) == 1;
 
         /// <summary>
-        /// 
+        /// 获得指定用户方法
         /// </summary>
         /// <param name="userName"></param>
         /// <returns></returns>
         public virtual BootstrapUser? RetrieveUserByUserName(string userName) => DbHelper.RetrieveUserByUserName(userName);
 
         /// <summary>
-        /// 
+        /// ToString 方法
         /// </summary>
         /// <returns></returns>
         public override string ToString()
@@ -389,32 +389,32 @@ namespace Bootstrap.DataAccess
     }
 
     /// <summary>
-    /// 
+    /// 用户状态枚举类型
     /// </summary>
     public enum UserStates
     {
         /// <summary>
-        /// 
+        /// 更改密码
         /// </summary>
         ChangePassword,
         /// <summary>
-        /// 
+        /// 更改样式
         /// </summary>
         ChangeTheme,
         /// <summary>
-        /// 
+        /// 更改显示名称
         /// </summary>
         ChangeDisplayName,
         /// <summary>
-        /// 
+        /// 审批用户
         /// </summary>
         ApproveUser,
         /// <summary>
-        /// 
+        /// 拒绝用户
         /// </summary>
         RejectUser,
         /// <summary>
-        /// 
+        /// 保存默认应用
         /// </summary>
         SaveApp
     }

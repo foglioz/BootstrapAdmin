@@ -41,7 +41,7 @@ namespace Bootstrap.DataAccess
             if (user.Password?.Length > 50) user.Password = user.Password.Substring(0, 50);
             if (user.DisplayName?.Length > 20) user.DisplayName = user.DisplayName.Substring(0, 20);
             var pattern = @"^[a-zA-Z0-9_@.]*$";
-            return user.UserName.IsNullOrEmpty() || Regex.IsMatch(user.UserName, pattern);
+            return Regex.IsMatch(user.UserName, pattern);
         }
 
         /// <summary>

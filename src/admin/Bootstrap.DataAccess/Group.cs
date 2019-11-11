@@ -64,7 +64,7 @@ namespace Bootstrap.DataAccess
         public virtual bool Save(Group p)
         {
             DbManager.Create().Save(p);
-            return !p.Id.IsNullOrEmpty();
+            return string.IsNullOrEmpty(p.Id);
         }
 
         /// <summary>
