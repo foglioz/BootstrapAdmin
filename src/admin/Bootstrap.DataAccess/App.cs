@@ -14,7 +14,7 @@ namespace Bootstrap.DataAccess
         /// <summary>
         /// 获得/设置 应用程序主键ID
         /// </summary>
-        public string Id { get; set; } = "";
+        public string? Id { get; set; }
 
         /// <summary>
         /// 获得/设置 群组名称

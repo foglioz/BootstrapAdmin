@@ -98,16 +98,29 @@ namespace Bootstrap.DataAccess
         /// <param name="roles"></param>
         internal static void SaveUser(User newUser, IEnumerable<string> roles)
         {
-            var uid = UserHelper.Retrieves().FirstOrDefault(u => u.UserName == newUser.UserName)?.Id;
-            if (uid != null) DbContextManager.Create<User>()?.Delete(new string[] { uid });
-            if (DbContextManager.Create<User>()?.Save(newUser) ?? false)
+            if (!string.IsNullOrEmpty(newUser.Id))
             {
-                // 根据配置文件设置默认角色
-                var roleIds = (DbContextManager.Create<Role>()?.Retrieves() ?? new Role[0]).Where(r => roles.Any(rl => rl.Equals(r.RoleName, StringComparison.OrdinalIgnoreCase))).Select(r => r.Id);
-                if (roleIds.Any())
+                var uid = UserHelper.Retrieves().FirstOrDefault(u => u.UserName == newUser.UserName)?.Id;
+                var user = DbContextManager.Create<User>();
+                if (user != null)
                 {
-                    DbContextManager.Create<Role>()?.SaveByUserId(newUser.Id, roleIds);
-                    CacheCleanUtility.ClearCache(userIds: new string[0], roleIds: new string[0], cacheKey: $"{UserHelper.RetrieveUsersByNameDataKey}-{newUser.UserName}");
+                    if (!string.IsNullOrEmpty(uid)) user.Delete(new string[] { uid });
+                    if (user.Save(newUser))
+                    {
+                        // 根据配置文件设置默认角色
+                        var role = DbContextManager.Create<Role>();
+                        if (role != null)
+                        {
+                            var roleIds = role.Retrieves().Where(r => roles.Any(rl => rl.Equals(r.RoleName, StringComparison.OrdinalIgnoreCase))).Select(r => r.Id);
+                            if (roleIds.Any())
+                            {
+#pragma warning disable CS8620 // 由于引用类型的可为 null 性差异，实参不能用于形参。
+                                role.SaveByUserId(newUser.Id, roleIds);
+#pragma warning restore CS8620 // 由于引用类型的可为 null 性差异，实参不能用于形参。
+                                CacheCleanUtility.ClearCache(userIds: new string[0], roleIds: new string[0], cacheKey: $"{UserHelper.RetrieveUsersByNameDataKey}-{newUser.UserName}");
+                            }
+                        }
+                    }
                 }
             }
         }

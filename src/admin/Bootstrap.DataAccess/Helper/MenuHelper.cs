@@ -42,7 +42,9 @@ namespace Bootstrap.DataAccess
 
                     // 系统菜单
                     var menus = RetrieveAllMenus("Admin");
+#pragma warning disable CS8602 // 取消引用可能出现的空引用。
                     var menu = menus.FirstOrDefault(m => m.Id.Equals(p.Id, System.StringComparison.OrdinalIgnoreCase));
+#pragma warning restore CS8602 // 取消引用可能出现的空引用。
                     if (menu != null && menu.Category == "0") return true;
 
                     // 演示系统
@@ -73,7 +75,9 @@ namespace Bootstrap.DataAccess
                 // 演示系统
                 var appMenus = BootstrapAppContext.Configuration.GetSection("AppMenus").Get<ICollection<string>>();
                 var appIds = RetrieveAllMenus("Admin").Where(m => appMenus.Any(app => m.Name.Equals(app, System.StringComparison.OrdinalIgnoreCase))).Select(m => m.Id);
-                value = value.Where(m => !appIds.Any(app => app.Equals(m, System.StringComparison.OrdinalIgnoreCase)));
+#pragma warning disable CS8602 // 取消引用可能出现的空引用。
+                value = value.Where(m => !appIds.Any(app => app.Equals(m, StringComparison.OrdinalIgnoreCase)));
+#pragma warning restore CS8602 // 取消引用可能出现的空引用。
                 if (!value.Any()) return true;
             }
             var ret = DbContextManager.Create<Menu>()?.Delete(value) ?? false;

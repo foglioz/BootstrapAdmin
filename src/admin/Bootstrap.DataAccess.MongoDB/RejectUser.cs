@@ -10,6 +10,10 @@ namespace Bootstrap.DataAccess.MongoDB
         /// <summary>
         /// 
         /// </summary>
+        public string? Id { get; set; }
+        /// <summary>
+        /// 
+        /// </summary>
         public string UserName { get; set; } = "";
 
         /// <summary>

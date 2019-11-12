@@ -23,7 +23,7 @@ namespace Bootstrap.Client.DataAccess.MongoDB
         /// <summary>
         /// 获得/设置 角色主键ID
         /// </summary>
-        public string Id { get; set; } = "";
+        public string? Id { get; set; }
 
         /// <summary>
         /// 获得/设置 角色名称

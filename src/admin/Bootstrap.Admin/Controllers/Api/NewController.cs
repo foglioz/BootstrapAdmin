@@ -39,7 +39,7 @@ namespace Bootstrap.Admin.Controllers
         {
             var ret = false;
             var userName = User.Identity.Name;
-            if (!string.IsNullOrEmpty(userName))
+            if (!string.IsNullOrEmpty(userName) && !string.IsNullOrEmpty(value.Id))
             {
                 if (value.UserStatus == UserStates.ApproveUser)
                 {

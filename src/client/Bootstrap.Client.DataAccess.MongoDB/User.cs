@@ -13,7 +13,7 @@ namespace Bootstrap.Client.DataAccess.MongoDB
         /// <summary>
         /// 获得/设置 用户主键ID
         /// </summary>
-        public string Id { get; set; } = "";
+        public string? Id { get; set; }
 
         /// <summary>
         /// 获得/设置 用户被批复时间
