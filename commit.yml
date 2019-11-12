@@ -2,31 +2,403 @@
 branches: {
   }
 fileChange:
+  /Directory.Build.props:
+    newFile: !uuid '9a43cf207d27b375a1b7f1d0478fde6c4daecb72'
+    oldFile: !uuid '902c51b00664eea1939c73d028a37a0c53e97708'
   /src:
-    newFile: !uuid 'e2e6c85819198ca271267404dd1cc17205b81d9e'
-    oldFile: !uuid '1a6b09399a60afa639e97d2e4ef4fe3a70553200'
+    newFile: !uuid 'ffc933c319bf1e18997212d88d5c82540367cae8'
+    oldFile: !uuid 'e2e6c85819198ca271267404dd1cc17205b81d9e'
+  /src/Directory.Build.props:
+    newFile: !uuid '25ce5635109cc4a5d35242af5466216a6938dc9d'
+    oldFile: null
   /src/admin:
-    newFile: !uuid 'ed4227be50ccb5582e7e5c356b2697e815cee1de'
-    oldFile: !uuid 'e1bd757cfea06e6d0c5ed0d8fb8eebb7cb4aad5c'
+    newFile: !uuid 'e1877d6032082125dd497dd29951287afab5c000'
+    oldFile: !uuid 'ed4227be50ccb5582e7e5c356b2697e815cee1de'
   /src/admin/Bootstrap.Admin:
-    newFile: !uuid '73a5c63aad5cc5c3656ebd3838eb7d2dc9fc146c'
-    oldFile: !uuid '0a9c6d3ba1a9b6941dead3d08403b7c5b82cfb40'
+    newFile: !uuid 'dd436b20ebf94620f0ff6d19bd1f1b6230d9de17'
+    oldFile: !uuid '73a5c63aad5cc5c3656ebd3838eb7d2dc9fc146c'
+  /src/admin/Bootstrap.Admin/Bootstrap.Admin.csproj:
+    newFile: !uuid '9fee3074f16dbc95748e9f4e8022d39cf8d7943e'
+    oldFile: !uuid '8d34494ba4ee364633dafb5d149112973b2cd928'
   /src/admin/Bootstrap.Admin/Controllers:
-    newFile: !uuid '2df93e72aeeaa0c5f3ffa2ce3ee5b1d0302f658e'
-    oldFile: !uuid '72d09ec2d0099654ebc0acc30c577eca299f4a95'
+    newFile: !uuid 'bde33e805a5d849c819321524c14df8f734992f1'
+    oldFile: !uuid '2df93e72aeeaa0c5f3ffa2ce3ee5b1d0302f658e'
+  /src/admin/Bootstrap.Admin/Controllers/AccountController.cs:
+    newFile: !uuid '3277c15679580a80fe6c0e4771d6f8b912fbc244'
+    oldFile: !uuid 'a32202b7fdc651798cecb7ad9e80ca2c42956e48'
   /src/admin/Bootstrap.Admin/Controllers/Api:
-    newFile: !uuid '7168b4fa0e313f2b9bf62b072d5381bd98d109b1'
-    oldFile: !uuid '460bfe7d3a26ab8632b6e7285afb99c2ee461b85'
+    newFile: !uuid '99adbcb6fb91063ca86bd3504cfe52591ce05d89'
+    oldFile: !uuid '7168b4fa0e313f2b9bf62b072d5381bd98d109b1'
+  /src/admin/Bootstrap.Admin/Controllers/Api/AnalyseController.cs:
+    newFile: !uuid '3344d501e400f15ace5aaec1a2acde123673302b'
+    oldFile: !uuid '365ec44ac091fae16b7675785abf27a599075547'
   /src/admin/Bootstrap.Admin/Controllers/Api/ExceptionsController.cs:
-    newFile: !uuid '870b79259902f3b74ed122c8a14d317185c5f587'
-    oldFile: !uuid 'a61b9a4023fa1012c502564a7e8255d23946b0d1'
+    newFile: !uuid '01e1b590831eb739a01001184efb271af74e4aac'
+    oldFile: !uuid '870b79259902f3b74ed122c8a14d317185c5f587'
+  /src/admin/Bootstrap.Admin/Controllers/Api/GiteeController.cs:
+    newFile: !uuid '4bf9709507038714ef05d9022a9fb80d28cc3f82'
+    oldFile: !uuid '731284dd4426a6e681774c10096fff0901514303'
+  /src/admin/Bootstrap.Admin/Controllers/Api/InterfaceController.cs:
+    newFile: !uuid 'e43e0dc64c34db38fcf2cfed5154c479a5fb95e8'
+    oldFile: !uuid '6784bd8d561a43e7345c9e81293c494c32fd7b9d'
+  /src/admin/Bootstrap.Admin/Controllers/Api/LoginController.cs:
+    newFile: !uuid 'c73aaf8bd88b651c50b1f48d9b6ba501b32351b9'
+    oldFile: !uuid '8b4c48889cc889bfc942a520b795ff7219209641'
+  /src/admin/Bootstrap.Admin/Controllers/Api/LogsController.cs:
+    newFile: !uuid '6d42a05066bef3e98a70235941ff2b243bcd94a0'
+    oldFile: !uuid '7c1d40f1646ee1a3cd530147358a4c4b1c7062a9'
+  /src/admin/Bootstrap.Admin/Controllers/Api/NewController.cs:
+    newFile: !uuid '789bd9bb3fbfcfc187da9b80c7f24090dd14ebfd'
+    oldFile: !uuid '33ed392f91f36c2ca4b49f660dd4cf3548164df7'
+  /src/admin/Bootstrap.Admin/Controllers/Api/NotificationsController.cs:
+    newFile: !uuid 'cdad1689840ef33815b20206f1ee0fd6d3821992'
+    oldFile: !uuid '18ff4803087bc40854de01070a7e0dc3f7040560'
+  /src/admin/Bootstrap.Admin/Controllers/Api/OnlineUsersController.cs:
+    newFile: !uuid '152a59871132fec58fa0caec79ffdc4cddcd5ffb'
+    oldFile: !uuid 'c0e08f0575b7a5f07286967d8b83307ffe0c7593'
+  /src/admin/Bootstrap.Admin/Controllers/Api/ProfilesController.cs:
+    newFile: !uuid 'c843a1f03fc2e4309c7b02899755a79c5eb8f10e'
+    oldFile: !uuid '67265005f956e9b090a27ac63978bd25fefa3059'
+  /src/admin/Bootstrap.Admin/Controllers/Api/TasksLogController.cs:
+    newFile: !uuid 'dcabd56e1e0a787b98027c5adadf15c2ba00b6c5'
+    oldFile: !uuid 'c7d452979e8845fa61110de8aa7c04f364f07204'
+  /src/admin/Bootstrap.Admin/Controllers/Api/UsersController.cs:
+    newFile: !uuid 'e7debd8be4af442f9bcd59bd3c6e7c229df351c8'
+    oldFile: !uuid '50733984c742e1b490623e8c820e0cca10583ba5'
+  /src/admin/Bootstrap.Admin/HealthChecks:
+    newFile: !uuid 'b0985cd02bd5c7c28bd53da6b8090abeb8fa1c9f'
+    oldFile: !uuid '2836548b4e8e40d3eb5713cb42dde20639e2bbe0'
+  /src/admin/Bootstrap.Admin/HealthChecks/DBHealthCheck.cs:
+    newFile: !uuid '4878f013da67b95065ab6a5dd1b55b69e9952894'
+    oldFile: !uuid '069a32e747d477624e12a2bef0cc9df1052e5fe1'
+  /src/admin/Bootstrap.Admin/HealthChecks/GiteeHttpHealthCheck.cs:
+    newFile: !uuid '21396fc0d1dfbcf036b013d7a7cdd2c9be3ffc11'
+    oldFile: !uuid '3aa807a516fed923ba2799cc55b96f39d0a8fe04'
+  /src/admin/Bootstrap.Admin/Models:
+    newFile: !uuid '943c082f6660873f2f4990b1d9263b87790d0320'
+    oldFile: !uuid 'fa66c86d214fffa2f89fb8369bd65efdfedebfd4'
+  /src/admin/Bootstrap.Admin/Models/AdminModel.cs:
+    newFile: !uuid 'a73ee8b32886ff1986e520266a5bab1578f9e3c5'
+    oldFile: !uuid 'a5edae1f047dbd2c16f23776a5115e0721678e1d'
+  /src/admin/Bootstrap.Admin/Models/ErrorModel.cs:
+    newFile: !uuid '72a4f17b7b3f8642a6342cdc466f62b3dd786869'
+    oldFile: !uuid 'cff7c32286df3d8c9b996ed68fc7a35945fdc0a7'
+  /src/admin/Bootstrap.Admin/Models/HeaderBarModel.cs:
+    newFile: !uuid 'b3b4498afb781e33823390168ca3d4b14c1df76c'
+    oldFile: !uuid 'd3af66285b29eaddbab717583548222167cc8b39'
+  /src/admin/Bootstrap.Admin/Models/LockModel.cs:
+    newFile: !uuid 'bb1e83c4d1c7e4dd191ae16477284b97ecaacd09'
+    oldFile: !uuid 'd33b1771d0ee1f24a5276b4c742cbe1756c377c3'
+  /src/admin/Bootstrap.Admin/Models/LoginModel.cs:
+    newFile: !uuid '1a0fa1fae03d9cd378ae60fdebe873eb1deac109'
+    oldFile: !uuid '1374f9c812069a9a742c42cbf34469b146f572f4'
+  /src/admin/Bootstrap.Admin/Models/ProfilesModel.cs:
+    newFile: !uuid '4d47e6f422155af540e34b73861ad8fd1a55255f'
+    oldFile: !uuid 'e01cb5e2e9dad77f7c138984f791805cf6f0753d'
+  /src/admin/Bootstrap.Admin/Query:
+    newFile: !uuid '850557b291922b158ec78cff20e61b54540b4be8'
+    oldFile: !uuid 'd2596a9724cea5f3180a0035b6f42280cf91f73a'
+  /src/admin/Bootstrap.Admin/Query/QueryDictOption.cs:
+    newFile: !uuid '3fa9c3fb508d3b0f071644e5f925098e004dca23'
+    oldFile: !uuid 'e9977655fcb2a2a16b1fb9914b47fdff7f19ce64'
+  /src/admin/Bootstrap.Admin/Query/QueryGroupOption.cs:
+    newFile: !uuid '5e97565936fd7a0e53c32661d68c592052472ad4'
+    oldFile: !uuid '69582f3b3ba5c08faa53dc0956d10905012f237b'
+  /src/admin/Bootstrap.Admin/Query/QueryLogOption.cs:
+    newFile: !uuid '324e87466bf13c04178048b7e9a07e9ba1128082'
+    oldFile: !uuid 'a787eb2fa3224c552db7afb292c71d2367feadd3'
+  /src/admin/Bootstrap.Admin/Query/QueryLoginOption.cs:
+    newFile: !uuid 'aadc988eef3b29b13081e751ee070472ee976d73'
+    oldFile: !uuid '11be50939a8dd08d2b67d8d52231d9230c22fd9f'
+  /src/admin/Bootstrap.Admin/Query/QueryMenuOption.cs:
+    newFile: !uuid '9b21cd979ec3a9282fc6c727315db17ded28c58b'
+    oldFile: !uuid '03a21ab2b1a8a1eee852a765d52365516545289c'
+  /src/admin/Bootstrap.Admin/Query/QueryRoleOption.cs:
+    newFile: !uuid '5fe73d058d38e2f2af58998809563cb0259bceef'
+    oldFile: !uuid '036ac003e3cf03bada3573adcd7872c94f4a7d78'
+  /src/admin/Bootstrap.Admin/Query/QuerySQLOption.cs:
+    newFile: !uuid '8d286d2cdc99e17b40991b7137e06b54dc18d1a4'
+    oldFile: !uuid '8b6c7840f4809140f68499def4d4cf22ff9d5746'
+  /src/admin/Bootstrap.Admin/Query/QueryTraceOptions.cs:
+    newFile: !uuid 'a3e3cdcb79036830d32dbf194ae71f66a0a80450'
+    oldFile: !uuid '37793641551d2f40d9611dac8c3a494a8d44d5b7'
+  /src/admin/Bootstrap.Admin/Query/QueryUserOption.cs:
+    newFile: !uuid '8bcd8a98d6249e210cfa582ba3c877ffcf550482'
+    oldFile: !uuid 'b4b6521f0a66af1f0a8463a98585b7644648716b'
   /src/admin/Bootstrap.DataAccess:
-    newFile: !uuid '412fafb40f9b259f9bbb125745c5360f772b7252'
-    oldFile: !uuid 'dc05de3d2931322561f4b68fe0b06749bdb1e94b'
+    newFile: !uuid '579196423d2b4f4590b187e42af4ea43ac53be88'
+    oldFile: !uuid '412fafb40f9b259f9bbb125745c5360f772b7252'
+  /src/admin/Bootstrap.DataAccess.MongoDB:
+    newFile: !uuid '748bf37825d0cedb6ed8374dd53d55a87bd7c8e4'
+    oldFile: !uuid 'eed43cfbf1f91c2489a17cca4e00693222455f7c'
+  /src/admin/Bootstrap.DataAccess.MongoDB/App.cs:
+    newFile: !uuid '0c95524fc06aa2fe9ae21198c7356c4f638c29b3'
+    oldFile: !uuid 'a190094c1866d8d232f933e6c4cd9e0a1c69f69f'
+  /src/admin/Bootstrap.DataAccess.MongoDB/Bootstrap.DataAccess.MongoDB.csproj:
+    newFile: !uuid 'd6e0567d58a68fd3dabf654fb0f6471183206b28'
+    oldFile: !uuid 'e574a61400bf57e6137ba099af52e1b772043b69'
+  /src/admin/Bootstrap.DataAccess.MongoDB/DbManager.cs:
+    newFile: !uuid '9ab4fee1f29408f942154bbd74eabb6cddfabf17'
+    oldFile: !uuid '66919efa49050c3fbaa3d125f05c5883ad43e608'
+  /src/admin/Bootstrap.DataAccess.MongoDB/Dict.cs:
+    newFile: !uuid '37043abba87f79fd87460714f640f7c70e57aab0'
+    oldFile: !uuid '3ad15531c7851639458a043b2a6d8e2e328f42ce'
+  /src/admin/Bootstrap.DataAccess.MongoDB/Exceptions.cs:
+    newFile: !uuid 'e5a3e6b2418ed3244fad000a28f17b9c4e4872b0'
+    oldFile: !uuid 'd43c7955fc6811635037b4373ff347e95c67226d'
+  /src/admin/Bootstrap.DataAccess.MongoDB/Group.cs:
+    newFile: !uuid 'bd40b042d1f0b6e036f55d237d73773cc66dfa45'
+    oldFile: !uuid 'd0b28ae6c06de4cf61cb14d5692ca1e683968ab9'
+  /src/admin/Bootstrap.DataAccess.MongoDB/Log.cs:
+    newFile: !uuid 'fda8212fa292edfffec567d637adae316cee6ac6'
+    oldFile: !uuid 'd85c930053729430761c12150ab8ee597e3f6a57'
+  /src/admin/Bootstrap.DataAccess.MongoDB/LoginUser.cs:
+    newFile: !uuid '992d32b541ee512a9de127f8990abfcab1b6b409'
+    oldFile: !uuid '84bb79e334408f15710a820310fb08f0a09e4638'
+  /src/admin/Bootstrap.DataAccess.MongoDB/Menu.cs:
+    newFile: !uuid 'f48cff052ecf62d97571f2192b7ef4e2cadb4969'
+    oldFile: !uuid 'c920679e18fce8f8d39df2064be6ded48fee024d'
+  /src/admin/Bootstrap.DataAccess.MongoDB/RejectUser.cs:
+    newFile: !uuid 'eef0fd613ea38a1ee3289ea2d5f629bbbe0320eb'
+    oldFile: !uuid '1ded6dfcb6c791c18a542298a2d61a1c3a653981'
+  /src/admin/Bootstrap.DataAccess.MongoDB/Role.cs:
+    newFile: !uuid '976108fcf0187a8a5dee7d6727e5cb88c64f65b2'
+    oldFile: !uuid '7f63396bbd0e0b0e5cd4ac3522272b13ae714871'
+  /src/admin/Bootstrap.DataAccess.MongoDB/Trace.cs:
+    newFile: !uuid '628e8fb816e41aebb451d85a3fd843b173b2dbaf'
+    oldFile: !uuid 'f95cc5c7d6c931bc30a78cc480a98db9a2bf6313'
+  /src/admin/Bootstrap.DataAccess.MongoDB/User.cs:
+    newFile: !uuid '9cde431b842c8d11d1c50f57d646dd13edd5ed85'
+    oldFile: !uuid '99dd0700acb2fcd01c579c7b96f6e7654e2d62ce'
+  /src/admin/Bootstrap.DataAccess/App.cs:
+    newFile: !uuid '3af9bdc21049bcd0644ebe80d1cc910a0dca32b8'
+    oldFile: !uuid '4eed76da9c34b156bd32b70d7f6cc81c41fe7293'
+  /src/admin/Bootstrap.DataAccess/AutoDB.cs:
+    newFile: !uuid '61b5bacb380ca7329e5323ec921dbd19ca79645d'
+    oldFile: !uuid 'a1992a604f2b96e4e74f5cafccdb91093780adc6'
+  /src/admin/Bootstrap.DataAccess/Bootstrap.DataAccess.csproj:
+    newFile: !uuid 'a5cb44733c9cab7dc9508ba1d1e22752895e0a41'
+    oldFile: !uuid '7ab5772c8106020a2af831dfdeafb1e0864cc039'
+  /src/admin/Bootstrap.DataAccess/CacheCleanUtility.cs:
+    newFile: !uuid '3f34ce75050a0a0db38804744f4bdf2a27affde5'
+    oldFile: !uuid '244f2fb8595f8b49671ff7207ac387545c3e9bad'
+  /src/admin/Bootstrap.DataAccess/DBLog.cs:
+    newFile: !uuid 'd161a949e9d02d5a9de2dc5dc3d89dc65938fba1'
+    oldFile: !uuid 'a7b6a393b7f4ea8fb08f68f9c2da72c5c6af51be'
+  /src/admin/Bootstrap.DataAccess/DbContextManager.cs:
+    newFile: !uuid '5fae938b6841521dcdd9e44658f5e9d3bf958fe0'
+    oldFile: !uuid 'b1d4eafee2760700eec4faf02d09d77c22eb830a'
+  /src/admin/Bootstrap.DataAccess/DbManager.cs:
+    newFile: !uuid '5a4181a092b3ca7626529d34cb6b00fc9b4c956a'
+    oldFile: !uuid '5b482aa5a13be6f8be8292e7c8ee8f113ddc555e'
+  /src/admin/Bootstrap.DataAccess/Dict.cs:
+    newFile: !uuid '60a8c2143e9e5a3c81447d4ae60e396adf9c4281'
+    oldFile: !uuid '2896ce1ae86f0b0d262e030bda38ad0a35d7415b'
   /src/admin/Bootstrap.DataAccess/Exceptions.cs:
-    newFile: !uuid '1f50a8fe802e874b4d442d33d0825fc0f1cf5218'
-    oldFile: !uuid 'f6b8548312c99ee2ef0e2fab2414ec1c701a2ea3'
-gitCommitId: !uuid '8cbfa0b7f56d7aa5dc9393e54507cc9a65bc7974'
+    newFile: !uuid '3fd6d969ac30cafe52c1da954b43854f27c2df7c'
+    oldFile: !uuid '1f50a8fe802e874b4d442d33d0825fc0f1cf5218'
+  /src/admin/Bootstrap.DataAccess/Group.cs:
+    newFile: !uuid '68103d6df84e64983e24082742ce1dee338de206'
+    oldFile: !uuid 'fcf4cc37574496c3dc14aa4b9dbaec3520949d27'
+  /src/admin/Bootstrap.DataAccess/Helper:
+    newFile: !uuid 'da62568db8a1f08358220a323f1c9e2628f52fb9'
+    oldFile: !uuid '23e7e50e304eb6778f11d143db8688d5879a2e1f'
+  /src/admin/Bootstrap.DataAccess/Helper/AppHelper.cs:
+    newFile: !uuid '69c46bf3fe91e9515bf86aaab7457bd5b1b950a3'
+    oldFile: !uuid '765bd56451dd3951f1ee7bdc5bef6f37590c87da'
+  /src/admin/Bootstrap.DataAccess/Helper/DictHelper.cs:
+    newFile: !uuid 'd5fd7fdbf73ddb49b5f53df7b9c74f5c821cdd4f'
+    oldFile: !uuid '9e9dd5fe58efc25739df0d0cac93b1ed7d39c7de'
+  /src/admin/Bootstrap.DataAccess/Helper/ExceptionsHelper.cs:
+    newFile: !uuid '1e6f3d9bd46063974bfa48a3fd8bc1698079ecc5'
+    oldFile: !uuid '5611f6cb8283a6d3b0a3da2682ecace39fec203e'
+  /src/admin/Bootstrap.DataAccess/Helper/GroupHelper.cs:
+    newFile: !uuid '236284e9d790e14b999645a19c29662c4084267f'
+    oldFile: !uuid '524ab2876ccdb0c48aa3c6e364b801b64bd74433'
+  /src/admin/Bootstrap.DataAccess/Helper/LogHelper.cs:
+    newFile: !uuid 'a982283a39f87d2124f260dd79b3dcb344653c0c'
+    oldFile: !uuid 'cc7feaf0aada582584104ff0f954aaebc268de3b'
+  /src/admin/Bootstrap.DataAccess/Helper/LoginHelper.cs:
+    newFile: !uuid '256408e12504fb5adbd9e0719d857e50bacecca8'
+    oldFile: !uuid '7322fd215c0638662c1a41a73b47c85cbbd85367'
+  /src/admin/Bootstrap.DataAccess/Helper/MenuHelper.cs:
+    newFile: !uuid 'b41debb9c7ae28f5ec328cab2b58816f83b3fcf9'
+    oldFile: !uuid 'c20d96e44b5544d11b197872de26d4e26f52d8df'
+  /src/admin/Bootstrap.DataAccess/Helper/MessageHelper.cs:
+    newFile: !uuid 'c61262af6c8765c251848447ad7fde28ce974f81'
+    oldFile: !uuid 'bd8ec92eaf0627d8db0754343d8c680bb0718041'
+  /src/admin/Bootstrap.DataAccess/Helper/OAuthHelper.cs:
+    newFile: !uuid 'cf36f8aec4d826322c46fee7b97f3e908acc55ab'
+    oldFile: !uuid '42156b66e4f8c9117adbd211c5db46f3b8ff1e96'
+  /src/admin/Bootstrap.DataAccess/Helper/ResetUserHelper.cs:
+    newFile: !uuid 'e1003d5426095692d33fe8fee5480ac3583a0f7a'
+    oldFile: !uuid 'f79a8949bd0c39298c7de0e142cd7084b76ed721'
+  /src/admin/Bootstrap.DataAccess/Helper/RoleHelper.cs:
+    newFile: !uuid '233415e051676a09f5d460ef0055832500424a53'
+    oldFile: !uuid '1793ef965a84e036fc6f1d79e45abd5b2fadea95'
+  /src/admin/Bootstrap.DataAccess/Helper/TaskHelper.cs:
+    newFile: !uuid 'f838076f4a29e4f1db32b9a9adaeda5d30933816'
+    oldFile: !uuid '998056b3a669697473c496173fef584d8abfde5b'
+  /src/admin/Bootstrap.DataAccess/Helper/TraceHelper.cs:
+    newFile: !uuid 'ca2c25ec953adb069a82c5708b4fc5dda5e7329a'
+    oldFile: !uuid '5c8ac9593ddb4d2432287caed1ad7712825e054e'
+  /src/admin/Bootstrap.DataAccess/Helper/UserHelper.cs:
+    newFile: !uuid '2174fd37c349a64fa3e003d2649cf33d13c24759'
+    oldFile: !uuid '53e44698dfe0e1a51d09ffdbb3dc8a1aa97ad41b'
+  /src/admin/Bootstrap.DataAccess/Helper/WeChatHelper.cs:
+    newFile: !uuid 'f3f2439f8547081520b845313c298379a016d5d3'
+    oldFile: !uuid 'a0400dd5676a524ce90d739961a21d0e8327e81f'
+  /src/admin/Bootstrap.DataAccess/Log.cs:
+    newFile: !uuid '256de168487497bd765bccbba2be14708b3e453c'
+    oldFile: !uuid '5021d656f100efa3173c76d34c1b37a488038f5e'
+  /src/admin/Bootstrap.DataAccess/LoginUser.cs:
+    newFile: !uuid '08f5270bf40cf0f25147d8c31cb053e5bf73afe0'
+    oldFile: !uuid 'e5c78e30c9f492ae5fd8fb085e99b7964f531adf'
+  /src/admin/Bootstrap.DataAccess/Menu.cs:
+    newFile: !uuid '38af03a8013391d1de7f31d1f787410c58285862'
+    oldFile: !uuid '6b25830fa94dda85c37f55fa3a914fab51b0d1a1'
+  /src/admin/Bootstrap.DataAccess/Message.cs:
+    newFile: !uuid '198143d9c02435c98f1e62dbbfe58c058f441dc4'
+    oldFile: !uuid 'd5b5b411ccd4248c370c86357b372fafc52c0d5d'
+  /src/admin/Bootstrap.DataAccess/MessageBody.cs:
+    newFile: !uuid '25d888e600b03c89886829c0d52f3b91701f053b'
+    oldFile: !uuid 'ea35969caa17d2936da75cf54e811fd93ef2f44d'
+  /src/admin/Bootstrap.DataAccess/ResetUsers.cs:
+    newFile: !uuid 'e34ad9ad0e157be4d4b7353d6e806952cd745dd2'
+    oldFile: !uuid '818adba6e9b6a5669107cdc2eb2d13ab54e96826'
+  /src/admin/Bootstrap.DataAccess/Role.cs:
+    newFile: !uuid '2a2b25b1b335aaa110c284c2823ef05d4c298b66'
+    oldFile: !uuid 'ed9432fd83a1d92bebe9ee985f070e0947273ead'
+  /src/admin/Bootstrap.DataAccess/Task.cs:
+    newFile: !uuid '3bcb37a5815ab2a21121d00bec81cb64e017f04c'
+    oldFile: !uuid '91f9f214135c50d9c675d8b4bbe41a25bffe061c'
+  /src/admin/Bootstrap.DataAccess/Trace.cs:
+    newFile: !uuid '660aa2d33448c3f38e5c31e3ab255b5c33977765'
+    oldFile: !uuid 'a9ce2d9432c1ed5c5d5f69a13087d495a0f66963'
+  /src/admin/Bootstrap.DataAccess/User.cs:
+    newFile: !uuid '1ec1feec68d2af48a4646eade52e87a20ebd96ce'
+    oldFile: !uuid '6aec30e52d23e256b247bfc70fd459e56ea9b506'
+  /src/client:
+    newFile: !uuid 'dc83c53fbfcb4c5d05d164435faf33f02e8fc91c'
+    oldFile: !uuid 'fb23b2c0195f3eb745e92e2d60b4a8e6232476c4'
+  /src/client/Bootstrap.Client:
+    newFile: !uuid '0006de79c4e07e56baa2ca6918af681a9009921b'
+    oldFile: !uuid 'a722f5f2221702f773c0812a135e79394d6b00ae'
+  /src/client/Bootstrap.Client.DataAccess:
+    newFile: !uuid 'b5093f287cafdadde8d19b2d2612177e98fe2b17'
+    oldFile: !uuid '833126f5e0c1145e9e6c2f52a2153b50cf312639'
+  /src/client/Bootstrap.Client.DataAccess.MongoDB:
+    newFile: !uuid '434b1175479ca71ce3b4d349b1224edf54c1ce73'
+    oldFile: !uuid 'f5ba44419d960cd43495c17a20959fc71797eb27'
+  /src/client/Bootstrap.Client.DataAccess.MongoDB/Bootstrap.Client.DataAccess.MongoDB.csproj:
+    newFile: !uuid 'c1c1402fc7a52f4325b02c8932a75fb2d43d291f'
+    oldFile: !uuid 'c43ee348c861bb929f991f9ff30797fdd271e1b0'
+  /src/client/Bootstrap.Client.DataAccess.MongoDB/DbManager.cs:
+    newFile: !uuid '4fd845d6f2c193f596aef217c824082cbc6914ee'
+    oldFile: !uuid '994cbd94cf92931ad7f5d247c002b1a8b04a8956'
+  /src/client/Bootstrap.Client.DataAccess.MongoDB/Group.cs:
+    newFile: !uuid 'b0ab15488bf9ffb96a1da2d7287242a7eea9c101'
+    oldFile: !uuid '51fb182141c8010be8b07dcbff8a37964703c978'
+  /src/client/Bootstrap.Client.DataAccess.MongoDB/Menu.cs:
+    newFile: !uuid '89945fbe3a29837623b842ae45403fa5837449fe'
+    oldFile: !uuid '6bbbf32be511e95e4c74d08f0024d4f4aab3e2a3'
+  /src/client/Bootstrap.Client.DataAccess.MongoDB/Role.cs:
+    newFile: !uuid '0c986f2c0b51e987be4996b9a468649dc3217eb5'
+    oldFile: !uuid '0fb12b9c60fc37af5c1b54e5986892a42baa7deb'
+  /src/client/Bootstrap.Client.DataAccess.MongoDB/User.cs:
+    newFile: !uuid '1947f8e5d639468a407b48b6cea94224a7cc6bb2'
+    oldFile: !uuid 'fc07373d7b6d0b6d6c86b7effac1bc728633a479'
+  /src/client/Bootstrap.Client.DataAccess/Bootstrap.Client.DataAccess.csproj:
+    newFile: !uuid '5a1e64637d1c9cde92991d83219ea6630ceaa1f2'
+    oldFile: !uuid '7e41fca7d4fcbd597891ab549560bf2ec7de5004'
+  /src/client/Bootstrap.Client.DataAccess/DbManager.cs:
+    newFile: !uuid 'fe41b3d32360315b646af596a3109b6a4410e4b3'
+    oldFile: !uuid 'd05f747fbde50095d0ebf790da758c7d5f9c3236'
+  /src/client/Bootstrap.Client.DataAccess/Dict.cs:
+    newFile: !uuid '66a14dde4ad5238c354f8e55dcbee8b65b8a024c'
+    oldFile: !uuid '937d46fc9296ace310ab11b68242f334f271cc5e'
+  /src/client/Bootstrap.Client.DataAccess/Helper:
+    newFile: !uuid '5fca4aa12f695b5b28cb5ee1645a22dce704c480'
+    oldFile: !uuid '1b38154c028b7cec16d2e7ed2ec25f5bd7730c89'
+  /src/client/Bootstrap.Client.DataAccess/Helper/AppHelper.cs:
+    newFile: !uuid '97467f49532a1093fe84296bc42f167b68494544'
+    oldFile: !uuid 'bc2e555afafb78d3c854a45a5056b45316332d05'
+  /src/client/Bootstrap.Client.DataAccess/Helper/DictHelper.cs:
+    newFile: !uuid '4059eb667f20b0d6ca04a0ed564245d1bd7b1bcc'
+    oldFile: !uuid 'ef9fd1077475806a5aeb23244a984a32a53f3867'
+  /src/client/Bootstrap.Client.DataAccess/Helper/MenuHelper.cs:
+    newFile: !uuid 'afcee38c72341ff5073f35921c2ed3a1646d7c58'
+    oldFile: !uuid 'a3706f697d03dea611198f578396bc5172f0bf6a'
+  /src/client/Bootstrap.Client.DataAccess/Helper/RoleHelper.cs:
+    newFile: !uuid 'c70d0b1072a53b51366f02808991c8b045501fe6'
+    oldFile: !uuid '5d95e2db757e13b27b07f435b0296ad029fc4e23'
+  /src/client/Bootstrap.Client.DataAccess/Helper/UserHelper.cs:
+    newFile: !uuid 'd039c01dea72734af7781d45c58af40c5325fba8'
+    oldFile: !uuid '0fc42939762bb8541ed0b8fbd61a77b549ff5fd9'
+  /src/client/Bootstrap.Client.DataAccess/User.cs:
+    newFile: !uuid 'fd20b91f2167f5935990c012ed8235b033aadb6a'
+    oldFile: !uuid 'e684385b63f318d987ed300372da782707428cbf'
+  /src/client/Bootstrap.Client/Bootstrap.Client.csproj:
+    newFile: !uuid 'd1bc8ec2b7976f8cbcb40b6097b8792272f08099'
+    oldFile: !uuid '8e876f744e080bc63b1489b4de48664e2f4978f8'
+  /src/client/Bootstrap.Client/Models:
+    newFile: !uuid 'f2f7d7debc622c3739a4dfa37b032a168e47f1aa'
+    oldFile: !uuid '4730e8427f6bec521c3dc28b962c9c0494fe517f'
+  /src/client/Bootstrap.Client/Models/HeaderBarModel.cs:
+    newFile: !uuid '24b7348303f8c72cc2c529e5c70d15d95b294061'
+    oldFile: !uuid 'cf5b3e13793d90b124088d502edd3137415b5526'
+  /src/client/Bootstrap.Client/Tasks:
+    newFile: !uuid 'd22799e63bf83212378028b47c837b9b52560181'
+    oldFile: !uuid '06582eb485be5744cc5f2dceebe63a13b48ffb1a'
+  /src/client/Bootstrap.Client/Tasks/DeployOptions.cs:
+    newFile: !uuid '717e57652da34ee7b90bbf9904d67c59fc75a57a'
+    oldFile: !uuid '9723d398be48f38802eb68cc9db83edb397711f1'
+  /src/client/Bootstrap.Client/Tasks/DeployTaskManager.cs:
+    newFile: !uuid '3cc742bdc91535fb256a5d31a3a809eef9b57670'
+    oldFile: !uuid 'ce492cd65551813ae7061d8d8afad7af745fd757'
+  /src/client/Bootstrap.Client/Tasks/GiteePushEventArgs.cs:
+    newFile: !uuid '71f8d55f41089ad504035ff82a27050ce3dd2822'
+    oldFile: !uuid '9bd327855e44743b4f2685e78a840d1ce474ddf0'
+  /test:
+    newFile: !uuid '42f44583b46a0b9643a021ddce129a6598b5ca7e'
+    oldFile: !uuid 'e3f1d60dfbab3e1640305b6bbca6f4baaf34e014'
+  /test/Directory.Build.props:
+    newFile: !uuid '792b06c7ca66f6b4b9df7f3f27e4d446f1f8d212'
+    oldFile: !uuid '3807192ca7f3a2e9f644ab845f874ba5c8c46f2e'
+  /test/UnitTest:
+    newFile: !uuid '2092a81feec5628034d6934f83fb616f82e435e3'
+    oldFile: !uuid '9c8bf8a93dfbaf8de9ba80381493351045827282'
+  /test/UnitTest/Bootstrap.Admin:
+    newFile: !uuid '2c915ce48c62f202bce943a42890afc8d89c639e'
+    oldFile: !uuid 'f1d8f5fe555b1b87eede4a3c8743c69999f9b90d'
+  /test/UnitTest/Bootstrap.Admin/Api:
+    newFile: !uuid 'd099ce82c4d09c031f0448ebeb69cf20474c2d51'
+    oldFile: !uuid '3041530476bb642a720f4ce5c0f860819199903d'
+  /test/UnitTest/Bootstrap.Admin/Api/SQLServer:
+    newFile: !uuid 'c508f563db1c4aa9876a8b9339e9ab98ecc49ab0'
+    oldFile: !uuid '37761ce832bdb2d8702d05f6e89c42f77e685161'
+  /test/UnitTest/Bootstrap.Admin/Api/SQLServer/RolesTest.cs:
+    newFile: !uuid '009f55166f6b77bdf223ad67152fc972054968f1'
+    oldFile: !uuid '0b7566b03451f683c3cc360927776fbed44ab343'
+  /test/UnitTest/Bootstrap.DataAccess:
+    newFile: !uuid 'b1f39d6d64f61a78cceaf7067b0475642278bd8e'
+    oldFile: !uuid 'ccdfa4e3b0a491bd92f38712f5d92981f962d80c'
+  /test/UnitTest/Bootstrap.DataAccess/SQLServer:
+    newFile: !uuid 'b128b44403facec88f1c74e15df5c93161a7751d'
+    oldFile: !uuid '420d7c509734d0fe8000b8e9d6f3d7e1698f7665'
+  /test/UnitTest/Bootstrap.DataAccess/SQLServer/DictsTest.cs:
+    newFile: !uuid '91d95c389d46552180dbfa04466bdbb4f6465014'
+    oldFile: !uuid 'b0de1746b0a3fd2b311b118aa68eebf3a0a35164'
+  /test/UnitTest/Bootstrap.DataAccess/SQLServer/UsersTest.cs:
+    newFile: !uuid 'b3f9fbd8f8fbfa45a971d81d291ac637d8ae67e6'
+    oldFile: !uuid '46c37e0591c6027260c558b87a0eb4267de6b096'
+  /test/UnitTest/Bootstrap.DataAccess/SystemModeTest.cs:
+    newFile: !uuid 'feadcc6ae9914b0ce1dab9e7a4cc68537c5b4ec2'
+    oldFile: !uuid '141cb0bad2227d8d450ba17ae2c2fd90a32500ac'
+  /test/UnitTest/UnitTest.csproj:
+    newFile: !uuid '7e520c4945239f192c475d95e8a2420fa124a040'
+    oldFile: !uuid '0979a9d255799644dd2777102c5a82a52ff7fd41'
+gitCommitId: !uuid '2d29f1a784eb31e54a06b29896ab4164f2787979'
 renames: {
   }
-revisionId: 2088
+revisionId: 2089
