@@ -3,27 +3,60 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid '789eac6929cd4098f87491dc5ffd98eb80a21c2e'
-    oldFile: !uuid 'e9228a3a471cc11a1a5e4966aaee53e34b510fab'
+    newFile: !uuid 'fc6591c02bb82534db4cbd0feaed127860ab3ed8'
+    oldFile: !uuid '789eac6929cd4098f87491dc5ffd98eb80a21c2e'
   /src/admin:
-    newFile: !uuid 'da77ed6634b396e8385ce8b8dfd131b7a9d6ba80'
-    oldFile: !uuid '3378adca490262fd39bbc7cc765569ea23c1af19'
+    newFile: !uuid 'eabe4556fa370243a3a1884120c91af082dee93a'
+    oldFile: !uuid 'da77ed6634b396e8385ce8b8dfd131b7a9d6ba80'
   /src/admin/Bootstrap.Admin:
-    newFile: !uuid '9657debe5029a9a1342f4259d228ab4d70a81113'
-    oldFile: !uuid '8b7c8b7bd59d51c85c59b38dcb03b965ccb18941'
+    newFile: !uuid '25fa2dd150aa116fe32172139b6b284fadea3c15'
+    oldFile: !uuid '9657debe5029a9a1342f4259d228ab4d70a81113'
+  /src/admin/Bootstrap.Admin/Bootstrap.Admin.csproj:
+    newFile: !uuid '6008503658d65f48072616b760b883117effdd21'
+    oldFile: !uuid '9fee3074f16dbc95748e9f4e8022d39cf8d7943e'
+  /src/admin/Bootstrap.Admin/Extensions:
+    newFile: !uuid 'add801dc252762207d7d7cd77e23f2e6464272f9'
+    oldFile: !uuid 'ae555f02f57de3730d156acfac9d8f88bd7f124a'
+  /src/admin/Bootstrap.Admin/Extensions/CloudLoggerExtensions.cs:
+    newFile: !uuid 'c20360b59422971ce9a3d188abe28790ba63e19b'
+    oldFile: null
   /src/admin/Bootstrap.Admin/Startup.cs:
-    newFile: !uuid '674403e42d5711dcdf1183c0fda9dd0042366daa'
-    oldFile: !uuid '037c7cca20c811a8108babd04aea822800b90d0c'
+    newFile: !uuid 'e2ca0071468436148a806f350de985829791e19c'
+    oldFile: !uuid '674403e42d5711dcdf1183c0fda9dd0042366daa'
+  /src/admin/Bootstrap.Admin/appsettings.Development.json:
+    newFile: !uuid '0675170ef4ee545c6cbdd65672650cc55f1658cf'
+    oldFile: !uuid '80ec42f553b322128ac25b1f9c7c416a4f5c69b4'
+  /src/admin/Bootstrap.Admin/appsettings.json:
+    newFile: !uuid 'f303662ff7f51fb8de025397ec32a09ff2caae49'
+    oldFile: !uuid '48c852ddf36cab2d6e8b177022aa2ffd0968f9ef'
   /src/client:
-    newFile: !uuid '6ffd663039b9d60efa2260ebbfce8cb949d7aad7'
-    oldFile: !uuid 'c9ff35d2881e8e6782eb9bb362d9c45ee8eb982a'
+    newFile: !uuid '88575f701de5946acefd869b97ee05d356340388'
+    oldFile: !uuid '6ffd663039b9d60efa2260ebbfce8cb949d7aad7'
   /src/client/Bootstrap.Client:
-    newFile: !uuid '5e03a2c85197a44f04ba3b7f0975b5060d951c8b'
-    oldFile: !uuid '0006de79c4e07e56baa2ca6918af681a9009921b'
-  /src/client/Bootstrap.Client/Startup.cs:
-    newFile: !uuid 'a80b761f94774843b427e5cf7ce2ff9cc7d48f00'
-    oldFile: !uuid 'cb6334fc999099c80a0a3b303fa8da87992bb02d'
-gitCommitId: !uuid '9ed47c39e4e151282e2d85938b18e11476f816c9'
+    newFile: !uuid '0ac70019d9470f058ddac5897c2563b2200d280b'
+    oldFile: !uuid '5e03a2c85197a44f04ba3b7f0975b5060d951c8b'
+  /src/client/Bootstrap.Client/Bootstrap.Client.csproj:
+    newFile: !uuid '4e5b0969f67b97e9666795aab95b1d1dc4244c9b'
+    oldFile: !uuid 'd1bc8ec2b7976f8cbcb40b6097b8792272f08099'
+  /src/client/Bootstrap.Client/Controllers:
+    newFile: !uuid 'c324d3832623cfb1ed62fdab1af6b24e5938f778'
+    oldFile: !uuid 'fd090129231f41de17422ba6b582b63efc98c47d'
+  /src/client/Bootstrap.Client/Controllers/Api:
+    newFile: !uuid 'a79e883a20fd5e1271c1249736fc2999983a1396'
+    oldFile: !uuid 'd1267d357bc21d61e6df0fef986504cc806f2f8b'
+  /src/client/Bootstrap.Client/Controllers/Api/InterfaceController.cs:
+    newFile: !uuid '162c5b30c36b6234028ede4e8b516d3b04335869'
+    oldFile: null
+  /src/client/Bootstrap.Client/Controllers/HomeController.cs:
+    newFile: !uuid '1173c69c9668c2b98c97362d17935758c8b3d1f3'
+    oldFile: !uuid '550098ca0427140666c9faab5955b72f92de4282'
+  /src/client/Bootstrap.Client/appsettings.Development.json:
+    newFile: !uuid '016b5bea18224129d8414d4140073443df67fc86'
+    oldFile: !uuid '75fdb315c80e5bc5fb3570e03c5092c388fcaf19'
+  /src/client/Bootstrap.Client/appsettings.json:
+    newFile: !uuid 'b323f57d700c5e3ed412d154542bc532b5094784'
+    oldFile: !uuid '6ebe9962ee75dc544b3b5a90c4e97e18b76b3cbd'
+gitCommitId: !uuid 'a4ba50cea75f187de66816b4b33fa3c493075fa0'
 renames: {
   }
-revisionId: 2098
+revisionId: 2099
