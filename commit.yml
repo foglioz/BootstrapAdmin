@@ -3,30 +3,39 @@ branches: {
   }
 fileChange:
   /BootstrapAdmin.sln:
-    newFile: !uuid 'b57df96b7239c058354992b18f13b4a5f5dd79f0'
-    oldFile: !uuid '00c43c059351408f2134db471e4f7d741f10825e'
+    newFile: !uuid 'f41fec3f8768ab8d63566fd73ecd87e8a81312e1'
+    oldFile: !uuid 'b57df96b7239c058354992b18f13b4a5f5dd79f0'
   /db:
-    newFile: !uuid 'df06d41fddd781ca5a48e49df461b94def558d38'
-    oldFile: !uuid 'b4193b786db7251d61f49b324588ad25d37223e9'
-  /db/MySQL:
-    newFile: !uuid 'c857d733043122e54e5d8e994d61ae4c5f3703bb'
-    oldFile: !uuid 'fe5d0fd01356ea63e505d6b54d193b3bbed60f07'
-  /db/MySQL/install.ps1:
-    newFile: !uuid '82f44f6fb600e9b25774f31e629662479258e463'
+    newFile: !uuid 'c1c0b2df74f162b605c3e73dd7ec617be10937e3'
+    oldFile: !uuid 'df06d41fddd781ca5a48e49df461b94def558d38'
+  /db/MongoDB:
+    newFile: !uuid '55a7e3d69bfe9eeb2bdadd6ca7f09c314cce2dc8'
+    oldFile: !uuid '9fb42f425987c73d0522d1ce665b26aadea74ac0'
+  /db/MongoDB/install.cmd:
+    newFile: null
+    oldFile: !uuid 'e5f8ef0b4d5fb30db6d5ebc9affda7b26fa56602'
+  /db/MongoDB/install.ps1:
+    newFile: !uuid 'e5f8ef0b4d5fb30db6d5ebc9affda7b26fa56602'
     oldFile: null
   /src:
-    newFile: !uuid '036ab555595147f7603a18af0566bb153f468c50'
-    oldFile: !uuid '0de26e9f8d50d419f5a6934a7e803f1315465800'
+    newFile: !uuid '5349fe27fc7549d819f6c667b1ba36f59b798536'
+    oldFile: !uuid '036ab555595147f7603a18af0566bb153f468c50'
   /src/admin:
-    newFile: !uuid '262c4337b8f7e9b0df93a8052eaec07dc6ff020a'
-    oldFile: !uuid '443906a6838be010a2b5def9877b4a4b9025ae34'
+    newFile: !uuid 'c379050751c1da71edfc1f92b4e77ea91c991731'
+    oldFile: !uuid '262c4337b8f7e9b0df93a8052eaec07dc6ff020a'
   /src/admin/Bootstrap.DataAccess:
-    newFile: !uuid '9f225a52f449b112ee39774af6e08a1e5f5a5148'
-    oldFile: !uuid '6a639b5a9c2c700d520c2de6d525e59f45292fb6'
+    newFile: !uuid 'bbdd88bfb1d9b315bf05277cd28d8d1af2448c83'
+    oldFile: !uuid '9f225a52f449b112ee39774af6e08a1e5f5a5148'
+  /src/admin/Bootstrap.DataAccess.MongoDB:
+    newFile: !uuid 'a15ffa12a546f375dffce9be492bf595b537ecb7'
+    oldFile: !uuid '6a4fc2ab2bf785098c77a31812605e5e1071b341'
+  /src/admin/Bootstrap.DataAccess.MongoDB/AutoDB.cs:
+    newFile: !uuid '2ecd122aaa1abc9de8dced98205da7111af48765'
+    oldFile: !uuid '690e5184b224bcec349357da46b8fca5e6e90249'
   /src/admin/Bootstrap.DataAccess/AutoDB.cs:
-    newFile: !uuid '184de56663177b4b0c306ba748c349cf4e6abc76'
-    oldFile: !uuid '11f8df8609d8d62b078a7a222986ceef0b7d878c'
-gitCommitId: !uuid '412989012b5e306c85d478b46dd77546d732dc05'
-renames: {
-  }
-revisionId: 2106
+    newFile: !uuid '50de4654732e3de9f733e3e4276f4ae867d85c1f'
+    oldFile: !uuid '184de56663177b4b0c306ba748c349cf4e6abc76'
+gitCommitId: !uuid 'bf52b8b4b2c86f97b4075f03db58fbf0e974d420'
+renames:
+  /db/MongoDB/install.ps1: /db/MongoDB/install.cmd
+revisionId: 2107
