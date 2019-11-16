@@ -3,36 +3,30 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid 'fff1bd4e6f7a9e95cad6dd6b31b2150ce24dfa20'
-    oldFile: !uuid '5349fe27fc7549d819f6c667b1ba36f59b798536'
+    newFile: !uuid 'ec2cb2c9a0d395d5a6c1e5d4f32c072e7a16e287'
+    oldFile: !uuid 'fff1bd4e6f7a9e95cad6dd6b31b2150ce24dfa20'
   /src/admin:
-    newFile: !uuid '681699a837d24aba680d5a6bc7e18363d32e9903'
-    oldFile: !uuid 'c379050751c1da71edfc1f92b4e77ea91c991731'
+    newFile: !uuid 'ea3e7d81ed21cb888e58684b67cfc3ba8482eb23'
+    oldFile: !uuid '681699a837d24aba680d5a6bc7e18363d32e9903'
+  /src/admin/Bootstrap.Admin:
+    newFile: !uuid '1692848e9db1f257dec250e87b8871925adc1e39'
+    oldFile: !uuid '1fadfebacb7dc58e6166a2405216c2a317d1e921'
+  /src/admin/Bootstrap.Admin/wwwroot:
+    newFile: !uuid '92992a19f5bbb7e875c896809b4e5ba1b96bda2b'
+    oldFile: !uuid '11976c4b49c36f60af0094c72d62b53f5e932336'
+  /src/admin/Bootstrap.Admin/wwwroot/js:
+    newFile: !uuid '1c5c70d3166def044e9b04798f79421647cb939d'
+    oldFile: !uuid '6f929a659cbc315f4a2d6028e603655994b21350'
+  /src/admin/Bootstrap.Admin/wwwroot/js/tasks.js:
+    newFile: !uuid 'dbb2ab3953bf9904b9769715caa623c8bd9ecc88'
+    oldFile: !uuid 'e5a5750ad8c31bb6aa873644b6354e5b598c9853'
   /src/admin/Bootstrap.DataAccess:
-    newFile: !uuid 'f0d137df3c6ade947cd316edb355a0e476bf652d'
-    oldFile: !uuid 'bbdd88bfb1d9b315bf05277cd28d8d1af2448c83'
+    newFile: !uuid 'ebf015cd9c95c0dfb0d9ad87f0c2dcad2cab0719'
+    oldFile: !uuid 'f0d137df3c6ade947cd316edb355a0e476bf652d'
   /src/admin/Bootstrap.DataAccess/Bootstrap.DataAccess.csproj:
-    newFile: !uuid '71b657158b9f875d4ccc426d3ef29844d6ba7eba'
-    oldFile: !uuid '693dd634da8cfd9a0ca9d6e4bc50665c00722c6f'
-  /src/client:
-    newFile: !uuid '22f2ac9dd6608e897b759198648bccca212cd472'
-    oldFile: !uuid 'e46eed9f6f2b37efbafc7d7019b077aac7e72e8c'
-  /src/client/Bootstrap.Client.DataAccess:
-    newFile: !uuid '96685033e12305a9bf3ed03115f672d4843ff9e3'
-    oldFile: !uuid '385decc38e76f1114a9c76086a4093b3e2da8614'
-  /src/client/Bootstrap.Client.DataAccess/Bootstrap.Client.DataAccess.csproj:
-    newFile: !uuid '5748ecb34cb4def255f08a72b04d613956cae30e'
-    oldFile: !uuid '57cf5a656046994031d737a14d6a0ba7965fc5fb'
-  /test:
-    newFile: !uuid 'ff2cb00398f5792d3dd14106b60fa8f08497e38d'
-    oldFile: !uuid 'cb1eeb1810d4827d91974bb2599b0e6d434b7ba3'
-  /test/UnitTest:
-    newFile: !uuid '5d42f1f199fcc22f00841d10c4bef18cc798bc6d'
-    oldFile: !uuid '4e20ff6f4d5d14db8da90f54f7cb95210eb3cefc'
-  /test/UnitTest/UnitTest.csproj:
-    newFile: !uuid 'ed195a081a701c3636986343daa5d81143c094f5'
-    oldFile: !uuid '7e520c4945239f192c475d95e8a2420fa124a040'
-gitCommitId: !uuid '0c5bb002412637b9aee1a666cb8d3829d2ec8bae'
+    newFile: !uuid '3927909f0400efb271955e2f44f58137215dd731'
+    oldFile: !uuid '71b657158b9f875d4ccc426d3ef29844d6ba7eba'
+gitCommitId: !uuid 'd18ff584e9ec2219c958ebd29438abe9a16048e0'
 renames: {
   }
-revisionId: 2108
+revisionId: 2109
