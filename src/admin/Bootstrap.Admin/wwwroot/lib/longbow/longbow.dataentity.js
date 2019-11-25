@@ -256,6 +256,9 @@
 
     function handlerCallback(callback, element, data) {
         if ($.isFunction(callback)) callback.call(e, data);
-        if ($.isFunction(this.options.callback)) this.options.callback.call(element, data);
+        if ($.isFunction(this.options.callback)) {
+            this.options.callback.call(element, data);
+            $(this.options.bootstrapTable).bootstrapTable('load', data);
+        }
     }
 }(jQuery));
