@@ -3,21 +3,27 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid '94536ded93d4e766d103ba3d3951cac943250ea1'
-    oldFile: !uuid '2ef308dca8a96c9e0926ccda52697c126318acb6'
+    newFile: !uuid '2abc93d6b4e808c7e4ccda3dc9f26581a8932c9a'
+    oldFile: !uuid '94536ded93d4e766d103ba3d3951cac943250ea1'
   /src/admin:
-    newFile: !uuid '76e37bca0a797fdbd57d6f573ceaa4d42759e110'
-    oldFile: !uuid 'ab751d2b7eff0730116ed508560d7a47e77986f3'
+    newFile: !uuid '0212d5831504cd57a4809cef9b963de36e0c3e16'
+    oldFile: !uuid '76e37bca0a797fdbd57d6f573ceaa4d42759e110'
   /src/admin/Bootstrap.Admin:
-    newFile: !uuid '608c9b19e23195fb97a7409913fb989b430e7582'
-    oldFile: !uuid '7d13fb37369cf8c3e02fb862997f6308e2818488'
-  /src/admin/Bootstrap.Admin/Dockerfile:
-    newFile: !uuid '8cef6aa878dd18e49ce5321a8d56daafb3d0686f'
-    oldFile: !uuid '6e460b4ab4c1d89551dea586b4053869ed0ca3fb'
-  /src/admin/Bootstrap.Admin/Linux.Dockerfile:
-    newFile: !uuid '30238f7a46ef3ce6ec7345db2007286978f7488e'
-    oldFile: !uuid '090271d0bb6db80aa592a0c6b5e6d433103ad9eb'
-gitCommitId: !uuid 'e1c7c3fff38f37873f251cf65f22ac6f2f4c0ea3'
+    newFile: !uuid '79d1c72c8556c43e7db3f93b63c8171334a872af'
+    oldFile: !uuid '608c9b19e23195fb97a7409913fb989b430e7582'
+  /src/admin/Bootstrap.Admin/wwwroot:
+    newFile: !uuid '37596c2fe99de832437d0180e9c263a89b0c40fd'
+    oldFile: !uuid 'c857e72c6be585db558cd272923876b0c8bfdc99'
+  /src/admin/Bootstrap.Admin/wwwroot/lib:
+    newFile: !uuid '2050f2a139b4e5edcadc119fa7ec69230f271963'
+    oldFile: !uuid '87b2d1a4cccb5e3b77def65a62b47343f1fdf7f8'
+  /src/admin/Bootstrap.Admin/wwwroot/lib/longbow-select:
+    newFile: !uuid '092f5afff1292b729f20b4630104df3d8f080346'
+    oldFile: !uuid '7ab771818f307cad04e565c28d41adceeb03d8d3'
+  /src/admin/Bootstrap.Admin/wwwroot/lib/longbow-select/longbow-select.js:
+    newFile: !uuid '2b3d9e7a49ae084fec73259350de0588ad17e47e'
+    oldFile: !uuid '4ae2b817ca583246628ed3724a98ed5578f7e13e'
+gitCommitId: !uuid '05d5557a9046853744ae4e154d318dfa41a3afbd'
 renames: {
   }
-revisionId: 2111
+revisionId: 2112
