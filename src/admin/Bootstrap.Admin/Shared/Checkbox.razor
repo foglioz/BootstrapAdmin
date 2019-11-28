@@ -1,0 +1,27 @@
+﻿<label role="checkbox" aria-checked="@Checked.ToString()" class="@(Checked ? "form-checkbox is-checked" : "form-checkbox")" @onclick="Toggle">
+    <span class="checkbox-input">
+        <span class="checkbox-inner"></span>
+    </span>
+    <span class="checkbox-label">@Text</span>
+</label>
+
+@code {
+    [Parameter]
+    public string Id { get; set; } = "";
+
+    [Parameter]
+    public string Text { get; set; } = "";
+
+    [Parameter]
+    public bool Checked { get; set; }
+
+    [Parameter]
+    public Action<string, bool> ToggleCallback { get; set; } = new Action<string, bool>((v, c) => { });
+
+    public void Toggle()
+    {
+        Checked = !Checked;
+        ToggleCallback(Id, Checked);
+        StateHasChanged();
+    }
+}
