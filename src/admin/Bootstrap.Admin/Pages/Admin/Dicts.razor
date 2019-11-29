@@ -1,4 +1,4 @@
-﻿@inject IJSRuntime JSRuntime
+﻿@inherits DictsBase
 
 <div class="card">
     <div class="card-header">查询条件</div>
@@ -55,7 +55,7 @@
     </div>
 </div>
 
-<Modal Id="DialogDict" Title="字典编辑窗口">
+<Modal @ref="Modal" Id="DialogDict" Title="字典编辑窗口">
     <ModalBody>
         <form class="form-inline">
             <div class="row">
@@ -90,114 +90,8 @@
     </ModalFooter>
 </Modal>
 
+<Alert @ref="Alert" Id="AlertDict" Size="ModalSize.Default" ShowFooter="false" Title="字典表操作信息"></Alert>
+
 @code {
-    [Parameter]
-    public IEnumerable<BootstrapDict> Items { get; set; } = new BootstrapDict[0];
 
-    [Parameter]
-    public int ItemsCount { get; set; } = 0;
-
-    [Parameter]
-    public int PageCount { get; set; } = 0;
-
-    [Parameter]
-    public int PageIndex { get; set; } = 1;
-
-    protected Select<int>? DictCate { get; set; }
-
-    protected Pagination? Pagination { get; set; }
-
-    protected Table<BootstrapDict>? Table { get; set; }
-
-    protected BootstrapDict Model { get; set; } = new BootstrapDict();
-
-    protected BootstrapDict QueryModel { get; set; } = new BootstrapDict() { Define = -1 };
-
-    protected List<SelectedItem> DefineItems { get; set; } = new List<SelectedItem>(new SelectedItem[] { new SelectedItem() { Text = "系统使用", Value = "0" }, new SelectedItem() { Text = "自定义", Value = "1" } });
-
-    protected List<SelectedItem> QueryDefine { get; set; } = new List<SelectedItem>(new SelectedItem[] { new SelectedItem() { Text = "全部", Value = "-1", Active = true }, new SelectedItem() { Text = "系统使用", Value = "0" }, new SelectedItem() { Text = "自定义", Value = "1" } });
-
-    protected override void OnInitialized()
-    {
-        Query(1);
-    }
-
-    private bool showModal;
-    protected override void OnAfterRender(bool firstRender)
-    {
-        if (firstRender)
-        {
-            if (Pagination != null)
-            {
-                Pagination.ClickPageCallback = pageIndex =>
-                {
-                    if (pageIndex != PageIndex)
-                    {
-                        Query(pageIndex);
-                        Table?.ClearCheck();
-                        StateHasChanged();
-                    }
-                };
-                Pagination.PageItemsChangeCallback = () =>
-                {
-                    Query(1);
-                    Table?.ClearCheck();
-                    StateHasChanged();
-                };
-            }
-            if (Table != null)
-            {
-                Table.AddCallback = () =>
-                {
-                    Model = new BootstrapDict();
-                    showModal = true;
-                    StateHasChanged();
-                };
-                Table.EditCallback = () =>
-                {
-                    if (Table.SelectedItems.Count == 1)
-                    {
-                        Model = Table.SelectedItems[0];
-                        showModal = true;
-                        StateHasChanged();
-                    }
-                };
-                Table.DeleteCallback = () =>
-                {
-                    if (Table.SelectedItems.Count > 0)
-                    {
-                        DataAccess.DictHelper.Delete(Table.SelectedItems.Select(t => t.Id ?? ""));
-                        Query(PageIndex);
-                    }
-                };
-            }
-        }
-        if (showModal)
-        {
-            showModal = false;
-            JSRuntime.ToggleModal("#DialogDict");
-        }
-    }
-
-    protected void Query(int pageIndex)
-    {
-        var data = DataAccess.DictHelper.RetrieveDicts();
-        if (QueryModel.Define != -1) data = data.Where(d => d.Define == QueryModel.Define);
-        if (QueryModel.Name != "") data = data.Where(d => d.Name == QueryModel.Name);
-        if (QueryModel.Category != "") data = data.Where(d => d.Category == QueryModel.Category);
-        ItemsCount = data.Count();
-
-        var pageItems = Pagination?.PageItems ?? 20;
-        Items = data.Skip((pageIndex - 1) * pageItems).Take(pageItems);
-        PageCount = (int)Math.Ceiling(data.Count() * 1.0d / pageItems);
-        PageIndex = pageIndex;
-    }
-
-    protected void Save()
-    {
-        if (DataAccess.DictHelper.Save(Model))
-        {
-            JSRuntime.ToggleModal("#DialogDict");
-        }
-    }
 }
