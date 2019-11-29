@@ -7,19 +7,15 @@
             <div class="row">
                 <div class="form-group col-sm-6 col-md-auto">
                     <label class="control-label" for="txt_dict_name">字典名称</label>
-                    <input type="text" class="form-control" id="txt_dict_name" />
+                    <input type="text" class="form-control" @bind="QueryModel.Name" />
                 </div>
                 <div class="form-group col-sm-6 col-md-auto">
                     <label class="control-label" for="txt_dict_cate">字典标签</label>
-                    <input type="text" class="form-control" id="txt_dict_cate" data-provide="typeahead" />
+                    <input type="text" class="form-control" @bind="QueryModel.Category" data-provide="typeahead" />
                 </div>
                 <div class="form-group col-sm-6 col-md-auto">
-                    <label class="control-label" for="txt_dict_define">字典类别</label>
-                    <Select @ref="DictCate">
-                        <SelectItem Text="全部" Value="" Active="true"></SelectItem>
-                        <SelectItem Text="系统使用" Value="0"></SelectItem>
-                        <SelectItem Text="自定义" Value="1"></SelectItem>
-                    </Select>
+                    <label class="control-label" for="txt_dict_define">字典类型</label>
+                    <Select Items="QueryDefine" TItem="int" SelectedItemChanged="@(item=>QueryModel.Define = int.Parse(item.Value))"></Select>
                 </div>
                 <div class="form-group col-sm-6 col-md-auto flex-sm-fill justify-content-sm-end align-self-sm-end">
                     <button type="button" id="btn_query" class="btn btn-primary btn-fill" @onclick="e => Query(1)"><i class="fa fa-search" aria-hidden="true"></i><span>查询</span></button>
@@ -65,23 +61,19 @@
             <div class="row">
                 <div class="form-group col-sm-6">
                     <label class="control-label" for="dictCate">字典标签</label>
-                    <input type="text" class="form-control" id="dictCate" @bind="Model.Category" placeholder="不可为空，50字以内" maxlength="50" data-valid="true" />
+                    <input type="text" class="form-control" @bind="Model.Category" placeholder="不可为空，50字以内" maxlength="50" data-valid="true" />
                 </div>
                 <div class="form-group col-sm-6">
                     <label class="control-label" for="dictDefine">字典类型</label>
-                    <Select Id="dictDefine" @bind-SelectedValue="Model.Define">
-                        <SelectItem Text="系统使用" Value="0" Active="true"></SelectItem>
-                        <SelectItem Text="自定义" Value="1"></SelectItem>
-                    </Select>
-
+                    <Select Items="DefineItems" TItem="int" @bind-SelectedValue="Model.Define" SelectedItemChanged="@(item=>Model.Define = int.Parse(item.Value))"></Select>
                 </div>
                 <div class="form-group col-sm-6">
                     <label class="control-label" for="dictName">字典名称</label>
-                    <input type="text" class="form-control" id="dictName" @bind="Model.Name" placeholder="不可为空，50字以内" maxlength="50" data-valid="true" />
+                    <input type="text" class="form-control" @bind="Model.Name" placeholder="不可为空，50字以内" maxlength="50" data-valid="true" />
                 </div>
                 <div class="form-group col-sm-6">
                     <label class="control-label" for="dictCode">字典代码</label>
-                    <input type="text" class="form-control" id="dictCode" @bind="Model.Code" placeholder="不可为空，2000字以内" maxlength="2000" data-valid="true" />
+                    <input type="text" class="form-control" @bind="Model.Code" placeholder="不可为空，2000字以内" maxlength="2000" data-valid="true" />
                 </div>
             </div>
         </form>
@@ -111,13 +103,19 @@
     [Parameter]
     public int PageIndex { get; set; } = 1;
 
-    protected Select? DictCate { get; set; }
+    protected Select<int>? DictCate { get; set; }
 
     protected Pagination? Pagination { get; set; }
 
     protected Table<BootstrapDict>? Table { get; set; }
 
     protected BootstrapDict Model { get; set; } = new BootstrapDict();
+
+    protected BootstrapDict QueryModel { get; set; } = new BootstrapDict() { Define = -1 };
+
+    protected List<SelectedItem> DefineItems { get; set; } = new List<SelectedItem>(new SelectedItem[] { new SelectedItem() { Text = "系统使用", Value = "0" }, new SelectedItem() { Text = "自定义", Value = "1" } });
+
+    protected List<SelectedItem> QueryDefine { get; set; } = new List<SelectedItem>(new SelectedItem[] { new SelectedItem() { Text = "全部", Value = "-1", Active = true }, new SelectedItem() { Text = "系统使用", Value = "0" }, new SelectedItem() { Text = "自定义", Value = "1" } });
 
     protected override void OnInitialized()
     {
@@ -164,6 +162,14 @@
                         StateHasChanged();
                     }
                 };
+                Table.DeleteCallback = () =>
+                {
+                    if (Table.SelectedItems.Count > 0)
+                    {
+                        DataAccess.DictHelper.Delete(Table.SelectedItems.Select(t => t.Id ?? ""));
+                        Query(PageIndex);
+                    }
+                };
             }
         }
         if (showModal)
@@ -176,7 +182,9 @@
     protected void Query(int pageIndex)
     {
         var data = DataAccess.DictHelper.RetrieveDicts();
-        if (!string.IsNullOrEmpty(DictCate?.SelectedItem?.Value)) data = data.Where(d => d.Define.ToString() == DictCate?.SelectedItem?.Value);
+        if (QueryModel.Define != -1) data = data.Where(d => d.Define == QueryModel.Define);
+        if (QueryModel.Name != "") data = data.Where(d => d.Name == QueryModel.Name);
+        if (QueryModel.Category != "") data = data.Where(d => d.Category == QueryModel.Category);
         ItemsCount = data.Count();
 
         var pageItems = Pagination?.PageItems ?? 20;
@@ -187,6 +195,9 @@
 
     protected void Save()
     {
-        JSRuntime.ToggleModal("#DialogDict");
+        if (DataAccess.DictHelper.Save(Model))
+        {
+            JSRuntime.ToggleModal("#DialogDict");
+        }
     }
 }
