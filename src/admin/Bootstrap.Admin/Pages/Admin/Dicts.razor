@@ -34,16 +34,14 @@
     </div>
     <div class="card-body">
         <div class="bootstrap-table">
-            <Table @ref="Table" Items="Items" TItem="Bootstrap.Security.BootstrapDict">
+            <Table @ref="Table" Items="Items" TItem="Bootstrap.Security.BootstrapDict" ShowCheckbox="true" ShowToolBar="true">
                 <TableHeader>
-                    <th><Checkbox ToggleCallback="SelectAll"></Checkbox></th>
                     <th>字典标签</th>
                     <th>字典名称</th>
                     <th>字典代码</th>
                     <th>字典类型</th>
                 </TableHeader>
                 <RowTemplate>
-                    <td><Checkbox Id="@context.Id" ToggleCallback="ToggleCheck"></Checkbox></td>
                     <td>@context.Category</td>
                     <td>@context.Name</td>
                     <td>@context.Code</td>
@@ -126,6 +124,7 @@
         Query(1);
     }
 
+    private bool showModal;
     protected override void OnAfterRender(bool firstRender)
     {
         if (firstRender)
@@ -137,12 +136,14 @@
                     if (pageIndex != PageIndex)
                     {
                         Query(pageIndex);
+                        Table?.ClearCheck();
                         StateHasChanged();
                     }
                 };
                 Pagination.PageItemsChangeCallback = () =>
                 {
                     Query(1);
+                    Table?.ClearCheck();
                     StateHasChanged();
                 };
             }
@@ -150,13 +151,25 @@
             {
                 Table.AddCallback = () =>
                 {
-                    JSRuntime.ToggleModal("#DialogDict");
+                    Model = new BootstrapDict();
+                    showModal = true;
+                    StateHasChanged();
                 };
                 Table.EditCallback = () =>
                 {
-
+                    if (Table.SelectedItems.Count == 1)
+                    {
+                        Model = Table.SelectedItems[0];
+                        showModal = true;
+                        StateHasChanged();
+                    }
                 };
             }
+        }
+        if (showModal)
+        {
+            showModal = false;
+            JSRuntime.ToggleModal("#DialogDict");
         }
     }
 
@@ -176,8 +189,4 @@
     {
         JSRuntime.ToggleModal("#DialogDict");
     }
-
-    protected Action<string, bool> SelectAll = new Action<string, bool>((val, c) => { });
-
-    protected Action<string, bool> ToggleCheck = new Action<string, bool>((val, c) => { });
 }

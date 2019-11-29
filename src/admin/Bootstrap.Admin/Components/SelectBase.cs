@@ -37,7 +37,7 @@ namespace Bootstrap.Admin.Components
         [Parameter]
         public int SelectedValue { get; set; }
 
-        /// <summary>
+        ///<summary>
         /// 
         /// </summary>
         [Parameter]
@@ -73,6 +73,8 @@ namespace Bootstrap.Admin.Components
         protected void UpdateItem(SelectItemBase item)
         {
             SelectedItem = item;
+            if (int.TryParse(item.Value, out var val)) SelectedValue = val;
+            SelectedValueChanged.InvokeAsync(SelectedValue);
             StateHasChanged();
         }
     }
