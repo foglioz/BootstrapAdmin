@@ -55,7 +55,23 @@
     </div>
 </div>
 
-<Modal @ref="Modal" Id="DialogDict" Title="字典编辑窗口">
+<Modal @ref="ConfirmModal" Id="ConfirmDict" Title="数据删除">
+    <ModalBody>
+        <div class="modal-confirm-body">您确定要删除选中的所有数据吗？</div>
+    </ModalBody>
+    <ModalFooter>
+        <button type="button" class="btn btn-danger" @onclick="DeleteConfirm">
+            <i class="fa fa-trash-o"></i>
+            <span>我要删除</span>
+        </button>
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">
+            <i class="fa fa-times"></i>
+            <span>取消</span>
+        </button>
+    </ModalFooter>
+</Modal>
+
+<Modal @ref="Modal" Id="DialogDict" Title="字典编辑窗口" Size="ModalSize.ExtraLarge">
     <ModalBody>
         <form class="form-inline">
             <div class="row">

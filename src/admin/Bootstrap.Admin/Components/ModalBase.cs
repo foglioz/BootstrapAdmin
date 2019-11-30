@@ -1,6 +1,7 @@
 ﻿using Bootstrap.Admin.Extensions;
 using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
+using System.Threading.Tasks;
 
 namespace Bootstrap.Admin.Components
 {
@@ -116,11 +117,7 @@ namespace Bootstrap.Admin.Components
         /// <summary>
         /// 
         /// </summary>
-        ExtraLarge,
-        /// <summary>
-        /// 
-        /// </summary>
-        Large,
+        Default,
         /// <summary>
         /// 
         /// </summary>
@@ -128,6 +125,10 @@ namespace Bootstrap.Admin.Components
         /// <summary>
         /// 
         /// </summary>
-        Default,
+        Large,
+        /// <summary>
+        /// 
+        /// </summary>
+        ExtraLarge,
     }
 }

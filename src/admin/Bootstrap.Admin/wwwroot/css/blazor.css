@@ -203,3 +203,8 @@ nav .dropdown .nav-link-close.dropdown-toggle:after {
 .showing .toast-progress, .show .toast-progress {
     width: 100%;
 }
+
+.modal-confirm-body {
+    margin-bottom: 15px;
+    font-size: 1.125rem;
+}

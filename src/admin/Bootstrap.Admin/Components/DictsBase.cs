@@ -49,6 +49,11 @@ namespace Bootstrap.Admin.Components
         /// <summary>
         /// 
         /// </summary>
+        protected Modal ConfirmModal { get; set; } = new Modal();
+
+        /// <summary>
+        /// 
+        /// </summary>
         protected Pagination? Pagination { get; set; }
 
         /// <summary>
@@ -136,18 +141,7 @@ namespace Bootstrap.Admin.Components
                     {
                         if (Table.SelectedItems.Count > 0)
                         {
-                            if (DataAccess.DictHelper.Delete(Table.SelectedItems.Select(t => t.Id ?? "")))
-                            {
-                                Model = new BootstrapDict();
-                                Table.SelectedItems.Clear();
-                                Toast.Show("删除数据", "删除数据成功");
-                            }
-                            else
-                            {
-                                Toast.Show("删除数据", "删除数据成功", ToastCategory.Error);
-                            }
-                            Query(PageIndex);
-                            StateHasChanged();
+                            ConfirmModal.Show();
                         }
                         else
                         {
@@ -218,6 +212,29 @@ namespace Bootstrap.Admin.Components
                 Table.SelectedItems.Clear();
                 Table.SelectedItems.Add(dict);
                 Table.DeleteCallback();
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        protected void DeleteConfirm()
+        {
+            if (Table != null)
+            {
+                ConfirmModal.Show();
+                if (DataAccess.DictHelper.Delete(Table.SelectedItems.Select(t => t.Id ?? "")))
+                {
+                    Model = new BootstrapDict();
+                    Table.SelectedItems.Clear();
+                    Toast.Show("删除数据", "删除数据成功");
+                }
+                else
+                {
+                    Toast.Show("删除数据", "删除数据成功", ToastCategory.Error);
+                }
+                Query(PageIndex);
+                StateHasChanged();
             }
         }
     }
