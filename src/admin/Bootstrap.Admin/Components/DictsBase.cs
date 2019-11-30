@@ -161,7 +161,7 @@ namespace Bootstrap.Admin.Components
         /// 
         /// </summary>
         /// <param name="pageIndex"></param>
-        protected void Query(int pageIndex)
+        protected void Query(int pageIndex = 1)
         {
             var data = DataAccess.DictHelper.RetrieveDicts();
             if (QueryModel.Define != -1) data = data.Where(d => d.Define == QueryModel.Define);

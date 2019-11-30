@@ -18,7 +18,7 @@
                     <Select Items="QueryDefine" TItem="int" SelectedItemChanged="@(item=>QueryModel.Define = int.Parse(item.Value))"></Select>
                 </div>
                 <div class="form-group col-sm-6 col-md-auto flex-sm-fill justify-content-sm-end align-self-sm-end">
-                    <button type="button" id="btn_query" class="btn btn-primary btn-fill" @onclick="e => Query(1)"><i class="fa fa-search" aria-hidden="true"></i><span>查询</span></button>
+                    <button type="button" id="btn_query" class="btn btn-primary btn-fill" @onclick="e => Query()"><i class="fa fa-search" aria-hidden="true"></i><span>查询</span></button>
                 </div>
             </div>
         </form>

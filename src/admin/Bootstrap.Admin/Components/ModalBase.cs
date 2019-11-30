@@ -1,7 +1,6 @@
 ﻿using Bootstrap.Admin.Extensions;
 using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
-using System.Threading.Tasks;
 
 namespace Bootstrap.Admin.Components
 {
