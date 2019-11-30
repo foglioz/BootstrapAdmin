@@ -136,8 +136,16 @@ namespace Bootstrap.Admin.Components
                     {
                         if (Table.SelectedItems.Count > 0)
                         {
-                            DataAccess.DictHelper.Delete(Table.SelectedItems.Select(t => t.Id ?? ""));
+                            if (DataAccess.DictHelper.Delete(Table.SelectedItems.Select(t => t.Id ?? "")))
+                            {
+                                Toast.Show("删除数据", "删除数据成功");
+                            }
+                            else
+                            {
+                                Toast.Show("删除数据", "删除数据成功", ToastCategory.Error);
+                            }
                             Query(PageIndex);
+                            StateHasChanged();
                         }
                         else
                         {
