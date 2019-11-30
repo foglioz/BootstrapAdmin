@@ -29,16 +29,16 @@ namespace Bootstrap.Admin.Components
         public RenderFragment<TItem>? RowTemplate { get; set; }
 
         /// <summary>
-        /// 
+        /// 按钮模板
         /// </summary>
         [Parameter]
-        public RenderFragment? TableFooter { get; set; }
+        public RenderFragment<TItem>? ButtonTemplate { get; set; }
 
         /// <summary>
         /// 
         /// </summary>
         [Parameter]
-        public bool ShowToolBar { get; set; } = true;
+        public RenderFragment? TableFooter { get; set; }
 
         /// <summary>
         /// 
@@ -52,10 +52,28 @@ namespace Bootstrap.Admin.Components
         public List<TItem> SelectedItems { get; protected set; } = new List<TItem>();
 
         /// <summary>
-        /// 获得/设置 是否显示选择列
+        /// 获得/设置 是否显示选择列 默认为 true
         /// </summary>
         [Parameter]
-        public bool ShowCheckbox { get; set; }
+        public bool ShowCheckbox { get; set; } = true;
+
+        /// <summary>
+        /// 获得/设置 是否显示按钮列 默认为 true
+        /// </summary>
+        [Parameter]
+        public bool ShowButtons { get; set; } = true;
+
+        /// <summary>
+        /// 获得/设置 是否显示工具栏 默认为 true
+        /// </summary>
+        [Parameter]
+        public bool ShowToolBar { get; set; } = true;
+
+        /// <summary>
+        /// 获得/设置 按钮列 Header 文本 默认为 操作
+        /// </summary>
+        [Parameter]
+        public string ButtonTemplateHeaderText { get; set; } = "操作";
 
         /// <summary>
         /// 新建按钮回调方法

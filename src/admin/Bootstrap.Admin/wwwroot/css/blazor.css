@@ -96,6 +96,11 @@ nav .dropdown .nav-link-close.dropdown-toggle:after {
     margin-bottom: 0;
 }
 
+    .bootstrap-table .table td .btn-sm {
+        font-size: 0.75rem;
+        padding: 1px 5px;
+    }
+
 .pagination-bar {
     flex: 1 1 auto;
     margin-bottom: 1rem;

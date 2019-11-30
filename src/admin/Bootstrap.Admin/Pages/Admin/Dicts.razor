@@ -30,7 +30,7 @@
     </div>
     <div class="card-body">
         <div class="bootstrap-table">
-            <Table @ref="Table" Items="Items" TItem="Bootstrap.Security.BootstrapDict" ShowCheckbox="true" ShowToolBar="true">
+            <Table @ref="Table" Items="Items" TItem="Bootstrap.Security.BootstrapDict">
                 <TableHeader>
                     <th>字典标签</th>
                     <th>字典名称</th>
@@ -43,15 +43,15 @@
                     <td>@context.Code</td>
                     <td>@context.Define</td>
                 </RowTemplate>
+                <ButtonTemplate>
+                    <div class='btn-group'>
+                        <button class='btn btn-sm btn-success' asp-auth="edit" @onclick="@(e => Edit(context))"><i class='fa fa-edit'></i><span>编辑</span></button>
+                        <button class='btn btn-sm btn-danger' asp-auth="del" @onclick="@(e => Delete(context))"><i class='fa fa-remove'></i><span>删除</span></button>
+                    </div>
+                </ButtonTemplate>
             </Table>
             <Pagination @ref="Pagination" PageCount="PageCount" PageIndex="PageIndex" ItemsCount="ItemsCount"></Pagination>
         </div>
-    </div>
-</div>
-<div id="tableButtons" class="d-none">
-    <div class='btn-group'>
-        <button class='edit btn btn-sm btn-success' asp-auth="edit"><i class='fa fa-edit'></i><span>编辑</span></button>
-        <button class='del btn btn-sm btn-danger' asp-auth="del"><i class='fa fa-remove'></i><span>删除</span></button>
     </div>
 </div>
 

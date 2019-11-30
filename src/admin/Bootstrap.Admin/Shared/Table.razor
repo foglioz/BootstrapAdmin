@@ -20,16 +20,30 @@
 <table class="table table-striped table-bordered table-hover table-selected">
     <thead>
         <tr>
-            <th><Checkbox TItem="TItem" SetCheckCallback="(item => SelectedItems.Count == Items.Count())" ToggleCallback="ToggleCheck"></Checkbox></th>
+            @if (ShowCheckbox)
+            {
+                <th><Checkbox TItem="TItem" SetCheckCallback="(item => SelectedItems.Count == Items.Count())" ToggleCallback="ToggleCheck"></Checkbox></th>
+            }
             @TableHeader
+            @if (ShowButtons)
+            {
+                <th>@ButtonTemplateHeaderText</th>
+            }
         </tr>
     </thead>
     <tbody>
         @foreach (var item in Items)
         {
             <tr>
-                <td><Checkbox TItem="TItem" Item="item" SetCheckCallback="(item => SelectedItems.Contains(item))" ToggleCallback="ToggleCheck"></Checkbox></td>
+                @if (ShowCheckbox)
+                {
+                    <td><Checkbox TItem="TItem" Item="item" SetCheckCallback="(item => SelectedItems.Contains(item))" ToggleCallback="ToggleCheck"></Checkbox></td>
+                }
                 @RowTemplate?.Invoke(item)
+                @if (ShowButtons)
+                {
+                    <td>@ButtonTemplate?.Invoke(item)</td>
+                }
             </tr>
         }
     </tbody>

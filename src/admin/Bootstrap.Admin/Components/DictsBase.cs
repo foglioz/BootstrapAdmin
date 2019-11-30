@@ -190,5 +190,33 @@ namespace Bootstrap.Admin.Components
                 Toast.Show("保存数据", "保存数据成功");
             }
         }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="dict"></param>
+        protected void Edit(BootstrapDict dict)
+        {
+            if (Table != null)
+            {
+                Table.SelectedItems.Clear();
+                Table.SelectedItems.Add(dict);
+                Table.EditCallback();
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="dict"></param>
+        protected void Delete(BootstrapDict dict)
+        {
+            if (Table != null)
+            {
+                Table.SelectedItems.Clear();
+                Table.SelectedItems.Add(dict);
+                Table.DeleteCallback();
+            }
+        }
     }
 }
