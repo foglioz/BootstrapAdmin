@@ -71,6 +71,15 @@ nav .dropdown .nav-link-close.dropdown-toggle:after {
     padding: 0.5rem;
 }
 
+.table .btn.btn-sm {
+    font-size: 0.75rem;
+    padding: 1px 5px;
+}
+
+.table .btn-group {
+    white-space: nowrap;
+}
+
 .table-selected tr th:first-child, .table-selected tr td:first-child {
     width: 32px;
 }
@@ -95,11 +104,6 @@ nav .dropdown .nav-link-close.dropdown-toggle:after {
 .bootstrap-table {
     margin-bottom: 0;
 }
-
-    .bootstrap-table .table td .btn-sm {
-        font-size: 0.75rem;
-        padding: 1px 5px;
-    }
 
 .pagination-bar {
     flex: 1 1 auto;

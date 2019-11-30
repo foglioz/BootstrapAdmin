@@ -138,6 +138,8 @@ namespace Bootstrap.Admin.Components
                         {
                             if (DataAccess.DictHelper.Delete(Table.SelectedItems.Select(t => t.Id ?? "")))
                             {
+                                Model = new BootstrapDict();
+                                Table.SelectedItems.Clear();
                                 Toast.Show("删除数据", "删除数据成功");
                             }
                             else
