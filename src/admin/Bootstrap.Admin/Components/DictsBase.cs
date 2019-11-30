@@ -1,8 +1,6 @@
-﻿using Bootstrap.Admin.Extensions;
-using Bootstrap.Admin.Shared;
+﻿using Bootstrap.Admin.Shared;
 using Bootstrap.Security;
 using Microsoft.AspNetCore.Components;
-using Microsoft.JSInterop;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -14,12 +12,6 @@ namespace Bootstrap.Admin.Components
     /// </summary>
     public class DictsBase : ComponentBase
     {
-        /// <summary>
-        /// 
-        /// </summary>
-        [Inject]
-        protected IJSRuntime? JSRuntime { get; set; }
-
         /// <summary>
         /// 
         /// </summary>
@@ -47,12 +39,7 @@ namespace Bootstrap.Admin.Components
         /// <summary>
         /// 
         /// </summary>
-        protected Select<int>? DictCate { get; set; }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        protected Alert Alert { get; set; } = new Alert();
+        protected Toast Toast { get; set; } = new Toast();
 
         /// <summary>
         /// 
@@ -142,7 +129,7 @@ namespace Bootstrap.Admin.Components
                         }
                         else
                         {
-                            Alert.Show("字典表编辑");
+                            Toast.Show("字典表编辑", "请选择要编辑的数据", ToastCategory.Information);
                         }
                     };
                     Table.DeleteCallback = () =>
@@ -154,7 +141,7 @@ namespace Bootstrap.Admin.Components
                         }
                         else
                         {
-                            Alert.Show("字典表删除");
+                            Toast.Show("字典表删除", "请选择要删除的数据", ToastCategory.Information);
                         }
                     };
                 }
@@ -189,7 +176,11 @@ namespace Bootstrap.Admin.Components
         /// </summary>
         protected void Save()
         {
-            if (DataAccess.DictHelper.Save(Model)) Modal.Show();
+            if (DataAccess.DictHelper.Save(Model))
+            {
+                Modal.Show();
+                Toast.Show("保存数据", "保存数据成功");
+            }
         }
     }
 }

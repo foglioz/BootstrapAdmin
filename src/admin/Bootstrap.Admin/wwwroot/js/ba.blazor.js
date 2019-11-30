@@ -119,13 +119,23 @@
         initModal: function () {
             $('.modal').appendTo($('body'));
         },
+        initToast: function () {
+            $('.toast').appendTo($('body'));
+        },
         toggleModal: function (modalId) {
             $(modalId).modal('toggle');
+        },
+        showToast: function () {
+            $('.toast').toast('show');
         }
     });
 
     $(function () {
+        // hack toast fix close method
         $(document)
+            .on('hidden.bs.toast', '.toast', function () {
+                $(this).removeClass('hide');
+            })
             .on('click', '.nav-tabs .nav-link', function (e) {
 
             });

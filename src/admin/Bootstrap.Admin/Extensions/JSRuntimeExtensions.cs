@@ -1,4 +1,5 @@
-﻿using Microsoft.JSInterop;
+﻿using Bootstrap.Admin.Components;
+using Microsoft.JSInterop;
 using System.Threading.Tasks;
 
 namespace Bootstrap.Admin.Extensions
@@ -54,10 +55,71 @@ namespace Bootstrap.Admin.Extensions
         public static void InitModal(this IJSRuntime? jSRuntime) => jSRuntime.InvokeVoidAsync("$.initModal");
 
         /// <summary>
+        /// 修复 Modal 组件
+        /// </summary>
+        /// <param name="jSRuntime"></param>
+        public static void InitToast(this IJSRuntime? jSRuntime) => jSRuntime.InvokeVoidAsync("$.initToast");
+
+        /// <summary>
         /// 弹出 Modal 组件
         /// </summary>
         /// <param name="jSRuntime"></param>
         /// <param name="modalId"></param>
         public static void ToggleModal(this IJSRuntime? jSRuntime, string modalId) => jSRuntime.InvokeVoidAsync("$.toggleModal", modalId);
+
+        /// <summary>
+        /// 弹出 Toast 组件
+        /// </summary>
+        /// <param name="jSRuntime"></param>
+        public static void ShowToast(this IJSRuntime? jSRuntime) => jSRuntime.InvokeVoidAsync("$.showToast");
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="placement"></param>
+        /// <param name="prefix"></param>
+        /// <returns></returns>
+        public static string ToCss(this Placement placement, string prefix = "")
+        {
+            string ret = "";
+            switch (placement)
+            {
+                case Placement.Center:
+                    ret = "center";
+                    break;
+                case Placement.Top:
+                    ret = "top";
+                    break;
+                case Placement.TopLeft:
+                    ret = "top-left";
+                    break;
+                case Placement.TopRight:
+                    ret = "top-right";
+                    break;
+                case Placement.Bottom:
+                    ret = "bottom";
+                    break;
+                case Placement.BottomLeft:
+                    ret = "bottom-left";
+                    break;
+                case Placement.BottomRight:
+                case Placement.Default:
+                    ret = "bottom-right";
+                    break;
+            }
+            return string.IsNullOrEmpty(prefix) ? ret : $"{prefix}-{ret}";
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="color"></param>
+        /// <param name="prefix"></param>
+        /// <returns></returns>
+        public static string ToCss(this Color color, string prefix = "")
+        {
+            string ret = color.ToString().ToLowerInvariant();
+            return string.IsNullOrEmpty(prefix) ? ret : $"{prefix}-{ret}";
+        }
     }
 }
