@@ -71,40 +71,28 @@
     </ModalFooter>
 </Modal>
 
-<Modal @ref="Modal" Id="DialogDict" Title="字典编辑窗口" Size="ModalSize.ExtraLarge">
+<SubmitModal @ref="EditModal" Id="DialogDict" TItem="EditDict" Title="字典编辑窗口" Size="ModalSize.ExtraLarge" Model="@Model" OnValidSubmit="@(e => Save(e))">
     <ModalBody>
-        <form class="form-inline">
-            <div class="row">
-                <div class="form-group col-sm-6">
-                    <label class="control-label" for="dictCate">字典标签</label>
-                    <input type="text" class="form-control" @bind="Model.Category" placeholder="不可为空，50字以内" maxlength="50" data-valid="true" />
-                </div>
-                <div class="form-group col-sm-6">
-                    <label class="control-label" for="dictDefine">字典类型</label>
-                    <Select Items="DefineItems" TItem="int" @bind-SelectedValue="Model.Define" SelectedItemChanged="@(item=>Model.Define = int.Parse(item.Value))"></Select>
-                </div>
-                <div class="form-group col-sm-6">
-                    <label class="control-label" for="dictName">字典名称</label>
-                    <input type="text" class="form-control" @bind="Model.Name" placeholder="不可为空，50字以内" maxlength="50" data-valid="true" />
-                </div>
-                <div class="form-group col-sm-6">
-                    <label class="control-label" for="dictCode">字典代码</label>
-                    <input type="text" class="form-control" @bind="Model.Code" placeholder="不可为空，2000字以内" maxlength="2000" data-valid="true" />
-                </div>
+        <div class="row">
+            <div class="form-group col-sm-6">
+                <label class="control-label" for="dictCate">字典标签</label>
+                <LgbInputText Id="dictCate" type="text" class="form-control" data-toggle="tooltip" @bind-Value="Model.Category" placeholder="不可为空，50字以内" />
             </div>
-        </form>
+            <div class="form-group col-sm-6">
+                <label class="control-label" for="dictDefine">字典类型</label>
+                <Select Id="dictDefine" Items="DefineItems" TItem="int" @bind-SelectedValue="Model.Define" SelectedItemChanged="@(item=>Model.Define = int.Parse(item.Value))"></Select>
+            </div>
+            <div class="form-group col-sm-6">
+                <label class="control-label" for="dictName">字典名称</label>
+                <LgbInputText Id="dictName" type="text" class="form-control" @bind-Value="Model.Name" placeholder="不可为空，50字以内" maxlength="50" data-valid="true" />
+            </div>
+            <div class="form-group col-sm-6">
+                <label class="control-label" for="dictCode">字典代码</label>
+                <LgbInputText Id="dictCode" type="text" class="form-control" @bind-Value="Model.Code" placeholder="不可为空，2000字以内" maxlength="2000" data-valid="true" />
+            </div>
+        </div>
     </ModalBody>
-    <ModalFooter>
-        <button type="button" class="btn btn-secondary" data-dismiss="modal">
-            <i class="fa fa-times"></i>
-            <span>关闭</span>
-        </button>
-        <button type="button" class="btn btn-primary" @onclick="Save">
-            <i class="fa fa-save"></i>
-            <span>保存</span>
-        </button>
-    </ModalFooter>
-</Modal>
+</SubmitModal>
 <Toast @ref="Toast"></Toast>
 
 @code {

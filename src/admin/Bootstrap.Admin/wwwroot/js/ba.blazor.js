@@ -106,8 +106,9 @@
             var $curTab = $navBar.find('.active').first();
             return $curTab.next().attr('url');
         },
-        enableAnimation: function () {
+        initDocument: function () {
             $('body').removeClass('trans-mute');
+            $('[data-toggle="tooltip"]').tooltip();
         },
         initSidebar: function () {
             $('.sidebar').addNiceScroll().autoScrollSidebar();
@@ -127,17 +128,22 @@
         },
         showToast: function () {
             $('.toast').toast('show');
+        },
+        tooltip: function (id, method) {
+            $(id).tooltip(method);
+        },
+        submitForm: function (btn) {
+            $(btn).parent().prev().find('form :submit').click();
         }
     });
 
     $(function () {
-        // hack toast fix close method
         $(document)
             .on('hidden.bs.toast', '.toast', function () {
                 $(this).removeClass('hide');
             })
-            .on('click', '.nav-tabs .nav-link', function (e) {
-
+            .on('inserted.bs.tooltip', '.is-invalid', function () {
+                $('#' + $(this).attr('aria-describedby')).addClass('is-invalid');
             });
     });
 })(jQuery);

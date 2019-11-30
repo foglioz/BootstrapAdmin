@@ -1,4 +1,5 @@
 ﻿using Bootstrap.Admin.Components;
+using Bootstrap.Security;
 using Microsoft.JSInterop;
 using System.Threading.Tasks;
 
@@ -46,7 +47,7 @@ namespace Bootstrap.Admin.Extensions
         /// 启用动画
         /// </summary>
         /// <param name="jSRuntime"></param>
-        public static void EnableAnimation(this IJSRuntime? jSRuntime) => jSRuntime.InvokeVoidAsync("$.enableAnimation");
+        public static void EnableAnimation(this IJSRuntime? jSRuntime) => jSRuntime.InvokeVoidAsync("$.initDocument");
 
         /// <summary>
         /// 修复 Modal 组件
@@ -72,6 +73,14 @@ namespace Bootstrap.Admin.Extensions
         /// </summary>
         /// <param name="jSRuntime"></param>
         public static void ShowToast(this IJSRuntime? jSRuntime) => jSRuntime.InvokeVoidAsync("$.showToast");
+
+        /// <summary>
+        /// 弹出 Tooltip 组件
+        /// </summary>
+        /// <param name="jSRuntime"></param>
+        /// <param name="id"></param>
+        /// <param name="method"></param>
+        public static void Tooltip(this IJSRuntime? jSRuntime, string id, string method) => jSRuntime.InvokeVoidAsync("$.tooltip", $"#{id}", method);
 
         /// <summary>
         /// 
@@ -120,6 +129,16 @@ namespace Bootstrap.Admin.Extensions
         {
             string ret = color.ToString().ToLowerInvariant();
             return string.IsNullOrEmpty(prefix) ? ret : $"{prefix}-{ret}";
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="dict"></param>
+        /// <returns></returns>
+        public static EditDict ToEditDict(this BootstrapDict dict)
+        {
+            return new EditDict() { Category = dict.Category, Code = dict.Code, Define = dict.Define, Id = dict.Id ?? "", Name = dict.Name };
         }
     }
 }

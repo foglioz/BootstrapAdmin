@@ -1,6 +1,8 @@
-﻿using Bootstrap.Admin.Shared;
+﻿using Bootstrap.Admin.Extensions;
+using Bootstrap.Admin.Shared;
 using Bootstrap.Security;
 using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.Forms;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -44,7 +46,7 @@ namespace Bootstrap.Admin.Components
         /// <summary>
         /// 
         /// </summary>
-        protected Modal Modal { get; set; } = new Modal();
+        protected SubmitModal<EditDict> EditModal { get; set; } = new SubmitModal<EditDict>();
 
         /// <summary>
         /// 
@@ -64,7 +66,12 @@ namespace Bootstrap.Admin.Components
         /// <summary>
         /// 
         /// </summary>
-        protected BootstrapDict Model { get; set; } = new BootstrapDict();
+        protected EditDict Model { get; set; } = new EditDict();
+
+        /// <summary>
+        /// 
+        /// </summary>
+        protected LgbEditForm EditForm { get; set; } = new LgbEditForm();
 
         /// <summary>
         /// 
@@ -120,7 +127,7 @@ namespace Bootstrap.Admin.Components
                 {
                     Table.AddCallback = () =>
                     {
-                        Model = new BootstrapDict();
+                        Model = new EditDict();
                         showModal = true;
                         StateHasChanged();
                     };
@@ -128,7 +135,7 @@ namespace Bootstrap.Admin.Components
                     {
                         if (Table.SelectedItems.Count == 1)
                         {
-                            Model = Table.SelectedItems[0];
+                            Model = Table.SelectedItems[0].ToEditDict();
                             showModal = true;
                             StateHasChanged();
                         }
@@ -153,7 +160,7 @@ namespace Bootstrap.Admin.Components
             if (showModal)
             {
                 showModal = false;
-                Modal.Show();
+                EditModal.Show();
             }
         }
 
@@ -178,11 +185,12 @@ namespace Bootstrap.Admin.Components
         /// <summary>
         /// 
         /// </summary>
-        protected void Save()
+        protected void Save(EditContext context)
         {
-            if (DataAccess.DictHelper.Save(Model))
+            var valid = false;
+            if (valid)  //DataAccess.DictHelper.Save(Model))
             {
-                Modal.Show();
+                EditModal.Show();
                 Toast.Show("保存数据", "保存数据成功");
             }
         }
@@ -225,7 +233,7 @@ namespace Bootstrap.Admin.Components
                 ConfirmModal.Show();
                 if (DataAccess.DictHelper.Delete(Table.SelectedItems.Select(t => t.Id ?? "")))
                 {
-                    Model = new BootstrapDict();
+                    Model = new EditDict();
                     Table.SelectedItems.Clear();
                     Toast.Show("删除数据", "删除数据成功");
                 }
@@ -236,6 +244,14 @@ namespace Bootstrap.Admin.Components
                 Query(PageIndex);
                 StateHasChanged();
             }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        protected void HandleValidSubmit()
+        {
+            Console.WriteLine("OnValidSubmit");
         }
     }
 }

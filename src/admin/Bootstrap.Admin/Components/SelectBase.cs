@@ -11,6 +11,12 @@ namespace Bootstrap.Admin.Components
     public class SelectBase<TItem> : ComponentBase
     {
         /// <summary>
+        /// 获得/设置 控件 ID
+        /// </summary>
+        [Parameter]
+        public string Id { get; set; } = "";
+
+        /// <summary>
         /// 获得/设置 背景显示文字
         /// </summary>
         [Parameter]
