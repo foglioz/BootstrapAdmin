@@ -25,7 +25,7 @@ namespace Bootstrap.Admin.Components
         /// <summary>
         /// Toast 组件实例
         /// </summary>
-        protected Toast Toast { get; set; }
+        protected Toast Toast { get; set; } = new Toast();
 
         /// <summary>
         /// 

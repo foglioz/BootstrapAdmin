@@ -60,7 +60,7 @@ namespace Bootstrap.Admin.Components
         /// <summary>
         /// 
         /// </summary>
-        public List<TItem> SelectedItems { get; protected set; } = new List<TItem>();
+        public List<TItem> SelectedItems { get; } = new List<TItem>();
 
         /// <summary>
         /// 获得/设置 是否显示行号
@@ -239,6 +239,7 @@ namespace Bootstrap.Admin.Components
         public void Add()
         {
             if (OnAdd != null) EditModel = OnAdd.Invoke();
+            SelectedItems.Clear();
             showModal = true;
             StateHasChanged();
         }
