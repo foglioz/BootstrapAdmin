@@ -80,11 +80,18 @@ nav .dropdown .nav-link-close.dropdown-toggle:after {
     white-space: nowrap;
 }
 
-.table-selected tr th:first-child, .table-selected tr td:first-child {
-    width: 32px;
+.table-col-lineno {
+    width: 46px;
+    text-align: right;
+    white-space: nowrap;
 }
 
-    .table-selected tr th:first-child .checkbox-label, .table-selected tr td:first-child .checkbox-label {
+.table-col-checkbox {
+    width: 32px;
+    text-align: center;
+}
+
+    .table-col-checkbox .checkbox-label {
         display: none;
     }
 
