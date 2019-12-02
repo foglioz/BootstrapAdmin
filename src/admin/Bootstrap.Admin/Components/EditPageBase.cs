@@ -88,6 +88,14 @@ namespace Bootstrap.Admin.Components
         public Func<IEnumerable<TItem>, bool>? OnDelete { get; set; }
 
         /// <summary>
+        /// 组件初始化方法
+        /// </summary>
+        protected override void OnInitialized()
+        {
+            if (string.IsNullOrEmpty(Id)) throw new InvalidOperationException($"The property {nameof(Id)} can't set to Null");
+        }
+
+        /// <summary>
         /// 数据表格内删除按钮方法
         /// </summary>
         /// <param name="item"></param>
