@@ -21,7 +21,6 @@ namespace Bootstrap.Admin.Components
         [CascadingParameter]
         public LgbEditFormBase? EditForm { get; set; }
 
-
         /// <summary>
         /// 初始化方法
         /// </summary>

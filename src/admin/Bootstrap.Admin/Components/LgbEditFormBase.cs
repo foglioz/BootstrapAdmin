@@ -52,31 +52,68 @@ namespace Bootstrap.Admin.Components
         [Parameter] public EventCallback<EditContext> OnInvalidSubmit { get; set; }
 
         /// <summary>
-        /// 
+        /// 验证组件缓存 静态全局提高性能
         /// </summary>
-        private static ConcurrentDictionary<(Type ModelType, string FieldName), IValidComponent> _componentsCache = new ConcurrentDictionary<(Type, string), IValidComponent>();
+        private static ConcurrentDictionary<(Type ModelType, string FieldName), IValidateComponent> _validatorCache = new ConcurrentDictionary<(Type, string), IValidateComponent>();
 
         /// <summary>
-        /// 
+        /// 添加数据验证组件到 EditForm 中
         /// </summary>
         /// <param name="key"></param>
         /// <param name="comp"></param>
-        public void Add((Type ModelType, string FieldName) key, IValidComponent comp)
+        public void AddValidator((Type ModelType, string FieldName) key, IValidateComponent comp) => _validatorCache.AddOrUpdate(key, k => comp, (k, c) => c = comp);
+
+        /// <summary>
+        /// EditModel 数据模型验证方法
+        /// </summary>
+        /// <param name="model"></param>
+        /// <param name="context"></param>
+        /// <param name="results"></param>
+        public void ValidateObject(object model, ValidationContext context, List<ValidationResult> results)
         {
-            _componentsCache.AddOrUpdate(key, k => comp, (k, c) => c = comp);
+            // 遍历所有可验证组件进行数据验证
+            foreach (var key in _validatorCache)
+            {
+                if (key.Key.ModelType == context.ObjectType)
+                {
+                    if (BootstrapAdminEditContextDataAnnotationsExtensions.TryGetValidatableProperty(new FieldIdentifier(model, key.Key.FieldName), out var propertyInfo))
+                    {
+                        // 设置其关联属性字段
+                        var propertyValue = propertyInfo.GetValue(model);
+                        context.MemberName = propertyInfo.Name;
+
+                        var validator = _validatorCache[key.Key];
+
+                        // 数据验证
+                        validator.ValidateProperty(propertyValue, context, results);
+                        validator.ToggleMessage(results, false);
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// 字段验证方法
+        /// </summary>
+        /// <param name="propertyValue"></param>
+        /// <param name="context"></param>
+        /// <param name="results"></param>
+        public void ValidateProperty(object? propertyValue, ValidationContext context, List<ValidationResult> results)
+        {
+            if (_validatorCache.TryGetValue((context.ObjectType, context.MemberName), out var validator))
+            {
+                validator.ValidateProperty(propertyValue, context, results);
+                validator.ToggleMessage(results, true);
+            }
         }
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="fieldIdentifier"></param>
-        /// <param name="results"></param>
-        public void Validate(FieldIdentifier fieldIdentifier, IEnumerable<ValidationResult> results)
+        /// <param name="firstRender"></param>
+        protected override void OnAfterRender(bool firstRender)
         {
-            if (_componentsCache.TryGetValue((fieldIdentifier.Model.GetType(), fieldIdentifier.FieldName), out var comp))
-            {
-                comp.Validate(results);
-            }
+            base.OnAfterRender(firstRender);
         }
     }
 }

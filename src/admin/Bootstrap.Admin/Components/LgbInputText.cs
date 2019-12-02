@@ -12,7 +12,7 @@ namespace Bootstrap.Admin.Components
     /// <summary>
     /// LgbInputText 组件
     /// </summary>
-    public class LgbInputText : InputText, IValidComponent
+    public class LgbInputText : InputText, IValidateComponent
     {
         /// <summary>
         /// 
@@ -24,7 +24,7 @@ namespace Bootstrap.Admin.Components
         /// 
         /// </summary>
         [CascadingParameter]
-        public LgbEditFormBase EditForm { get; set; } = new LgbEditFormBase();
+        public LgbEditFormBase? EditForm { get; set; }
 
         /// <summary>
         /// 
@@ -36,7 +36,12 @@ namespace Bootstrap.Admin.Components
         /// 
         /// </summary>
         [Parameter]
-        public string ValidateMessage { get; set; } = "";
+        public RenderFragment? ChildContent { get; set; }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        protected string ErrorMessage { get; set; } = "";
 
         /// <summary>
         /// 
@@ -47,21 +52,33 @@ namespace Bootstrap.Admin.Components
         /// <summary>
         /// 
         /// </summary>
-        public void Validate(IEnumerable<ValidationResult> results)
+        /// <param name="propertyValue"></param>
+        /// <param name="context"></param>
+        /// <param name="results"></param>
+        public void ValidateProperty(object? propertyValue, ValidationContext context, List<ValidationResult> results)
         {
-            if (results.Any())
+            Rules.ToList().ForEach(validator => validator.Validate(propertyValue, context, results));
+        }
+
+        /// <summary>
+        /// 显示/隐藏验证结果方法
+        /// </summary>
+        /// <param name="results"></param>
+        /// <param name="validProperty">是否对本属性进行数据验证</param>
+        public void ToggleMessage(IEnumerable<ValidationResult> results, bool validProperty)
+        {
+            if (results.Where(r => r.MemberNames.Any(m => m == FieldIdentifier.FieldName)).Any())
             {
-                ValidateMessage = results.First().ErrorMessage;
+                ErrorMessage = results.First().ErrorMessage;
                 ValidCss = "is-invalid";
-                _tooltipMethod = "show";
+                _tooltipMethod = validProperty ? "show" : "enable";
             }
             else
             {
-                ValidateMessage = "";
+                ErrorMessage = "";
                 ValidCss = "is-valid";
                 _tooltipMethod = "dispose";
             }
-            StateHasChanged();
         }
 
         /// <summary>
@@ -69,7 +86,7 @@ namespace Bootstrap.Admin.Components
         /// </summary>
         protected override void OnInitialized()
         {
-            EditForm.Add((FieldIdentifier.Model.GetType(), FieldIdentifier.FieldName), this);
+            EditForm?.AddValidator((FieldIdentifier.Model.GetType(), FieldIdentifier.FieldName), this);
         }
 
         /// <summary>
@@ -78,12 +95,17 @@ namespace Bootstrap.Admin.Components
         /// <param name="firstRender"></param>
         protected override void OnAfterRender(bool firstRender)
         {
-            if (!string.IsNullOrEmpty(_tooltipMethod))
+            if (!string.IsNullOrEmpty(_tooltipMethod) && !string.IsNullOrEmpty(Id))
             {
                 JSRuntime.Tooltip(Id, _tooltipMethod);
                 _tooltipMethod = "";
             }
         }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public ICollection<ValidatorComponentBase> Rules { get; } = new HashSet<ValidatorComponentBase>();
 
         /// <summary>
         /// 
@@ -96,8 +118,13 @@ namespace Bootstrap.Admin.Components
             builder.AddAttribute(2, "class", $"{CssClass} {ValidCss}");
             builder.AddAttribute(3, "value", BindConverter.FormatValue(CurrentValue));
             builder.AddAttribute(4, "oninput", EventCallback.Factory.CreateBinder<string>(this, __value => CurrentValueAsString = __value, CurrentValueAsString));
-            if (!string.IsNullOrEmpty(ValidateMessage)) builder.AddAttribute(5, "data-original-title", ValidateMessage);
+            if (!string.IsNullOrEmpty(ErrorMessage)) builder.AddAttribute(5, "data-original-title", ErrorMessage);
             if (!string.IsNullOrEmpty(Id)) builder.AddAttribute(6, "id", Id);
+            builder.OpenComponent<CascadingValue<LgbInputText>>(7);
+            builder.AddAttribute(8, "IsFixed", true);
+            builder.AddAttribute(9, "Value", this);
+            builder.AddAttribute(10, "ChildContent", ChildContent);
+            builder.CloseComponent();
             builder.CloseElement();
         }
     }

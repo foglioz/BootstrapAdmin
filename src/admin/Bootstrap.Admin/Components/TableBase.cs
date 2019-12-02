@@ -257,7 +257,7 @@ namespace Bootstrap.Admin.Components
             }
             else
             {
-                ShowMessage("字典表编辑", "请选择一个要编辑的数据", ToastCategory.Information);
+                ShowMessage("编辑数据", "请选择一个要编辑的数据", ToastCategory.Information);
             }
         }
 
@@ -305,7 +305,7 @@ namespace Bootstrap.Admin.Components
             }
             else
             {
-                ShowMessage("字典表删除", "请选择要删除的数据", ToastCategory.Information);
+                ShowMessage("删除数据", "请选择要删除的数据", ToastCategory.Information);
             }
         }
 

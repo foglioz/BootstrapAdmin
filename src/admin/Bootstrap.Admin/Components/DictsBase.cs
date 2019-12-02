@@ -1,7 +1,6 @@
 ﻿using Bootstrap.Admin.Shared;
 using Bootstrap.Security;
 using Microsoft.AspNetCore.Components;
-using Microsoft.AspNetCore.Components.Forms;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -54,7 +53,7 @@ namespace Bootstrap.Admin.Components
         /// <returns></returns>
         protected BootstrapDict Add()
         {
-            return new EditDict();
+            return new BootstrapDict();
         }
 
         /// <summary>
