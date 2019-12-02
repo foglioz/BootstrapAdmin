@@ -1,5 +1,4 @@
-﻿using Bootstrap.Admin.Shared;
-using Bootstrap.Security;
+﻿using Bootstrap.Security;
 using Microsoft.AspNetCore.Components;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,11 +10,6 @@ namespace Bootstrap.Admin.Components
     /// </summary>
     public class DictsBase : ComponentBase
     {
-        /// <summary>
-        /// 
-        /// </summary>
-        protected EditPage<BootstrapDict>? Dict { get; set; }
-
         /// <summary>
         /// 
         /// </summary>
