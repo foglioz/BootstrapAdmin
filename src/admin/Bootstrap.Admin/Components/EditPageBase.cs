@@ -16,11 +16,19 @@ namespace Bootstrap.Admin.Components
         [Parameter]
         public string Id { get; set; } = "";
 
+#nullable disable
+        /// <summary>
+        /// 
+        /// </summary>
+        [Parameter]
+        public TItem QueryModel { get; set; }
+#nullable restore
+
         /// <summary>
         /// 查询模板
         /// </summary>
         [Parameter]
-        public RenderFragment? QueryBody { get; set; }
+        public RenderFragment<TItem>? QueryBody { get; set; }
 
         /// <summary>
         /// 查询按钮回调方法

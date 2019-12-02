@@ -6,7 +6,7 @@ namespace Bootstrap.Admin.Components
     /// <summary>
     /// 查询组件
     /// </summary>
-    public class QueryBase : ComponentBase
+    public class QueryBase<TItem> : ComponentBase
     {
         private readonly string _defaultTitle = "查询条件";
         private readonly string _defaultText = "查询";
@@ -27,7 +27,21 @@ namespace Bootstrap.Admin.Components
         /// 查询组件模板
         /// </summary>
         [Parameter]
-        public RenderFragment? ChildContent { get; set; }
+        public RenderFragment<TItem>? ChildContent { get; set; }
+
+#nullable disable
+        /// <summary>
+        /// 
+        /// </summary>
+        [Parameter]
+        public TItem QueryModel { get; set; }
+#nullable restore
+
+        /// <summary>
+        /// 
+        /// </summary>
+        [Parameter]
+        public EventCallback<TItem> QueryModelChanged { get; set; }
 
         /// <summary>
         /// 查询按钮回调方法

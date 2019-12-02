@@ -1,8 +1,8 @@
 ﻿@typeparam TItem
 @inherits EditPageBase<TItem>
 
-<Query OnQuery="Query">
-    @QueryBody
+<Query OnQuery="Query" TItem="TItem" @bind-QueryModel="QueryModel">
+    @QueryBody?.Invoke(context)
 </Query>
 <div class="card">
     <div class="card-header">
