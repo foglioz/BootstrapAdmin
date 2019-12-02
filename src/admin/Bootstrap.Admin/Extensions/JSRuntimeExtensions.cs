@@ -1,6 +1,4 @@
-﻿using Bootstrap.Admin.Components;
-using Bootstrap.Security;
-using Microsoft.JSInterop;
+﻿using Microsoft.JSInterop;
 using System.Threading.Tasks;
 
 namespace Bootstrap.Admin.Extensions
@@ -81,64 +79,5 @@ namespace Bootstrap.Admin.Extensions
         /// <param name="id"></param>
         /// <param name="method"></param>
         public static void Tooltip(this IJSRuntime? jSRuntime, string id, string method) => jSRuntime.InvokeVoidAsync("$.tooltip", $"#{id}", method);
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="placement"></param>
-        /// <param name="prefix"></param>
-        /// <returns></returns>
-        public static string ToCss(this Placement placement, string prefix = "")
-        {
-            string ret = "";
-            switch (placement)
-            {
-                case Placement.Center:
-                    ret = "center";
-                    break;
-                case Placement.Top:
-                    ret = "top";
-                    break;
-                case Placement.TopLeft:
-                    ret = "top-left";
-                    break;
-                case Placement.TopRight:
-                    ret = "top-right";
-                    break;
-                case Placement.Bottom:
-                    ret = "bottom";
-                    break;
-                case Placement.BottomLeft:
-                    ret = "bottom-left";
-                    break;
-                case Placement.BottomRight:
-                case Placement.Default:
-                    ret = "bottom-right";
-                    break;
-            }
-            return string.IsNullOrEmpty(prefix) ? ret : $"{prefix}-{ret}";
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="color"></param>
-        /// <param name="prefix"></param>
-        /// <returns></returns>
-        public static string ToCss(this Color color, string prefix = "")
-        {
-            string ret = color.ToString().ToLowerInvariant();
-            return string.IsNullOrEmpty(prefix) ? ret : $"{prefix}-{ret}";
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="dict"></param>
-        /// <returns></returns>
-        public static EditDict ToEditDict(this BootstrapDict dict)
-        {
-            return new EditDict() { Category = dict.Category, Code = dict.Code, Define = dict.Define, Id = dict.Id ?? "", Name = dict.Name };
-        }
     }
 }

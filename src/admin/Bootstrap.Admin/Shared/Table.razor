@@ -23,11 +23,11 @@
             <tr>
                 @if (ShowLineNo)
                 {
-                    <th>行号</th>
+                    <th class="table-col-lineno">行号</th>
                 }
                 @if (ShowCheckbox)
                 {
-                    <th class="table-col-checkbox"><Checkbox TItem="TItem" SetCheckCallback="(item => SelectedItems.Count == Items.Count())" ToggleCallback="ToggleCheck"></Checkbox></th>
+                    <th class="table-col-checkbox"><Checkbox TItem="TItem" SetCheckCallback="CheckState" ToggleCallback="ToggleCheck"></Checkbox></th>
                 }
                 @TableHeader
                 @if (ShowButtons)
@@ -46,7 +46,7 @@
                     }
                     @if (ShowCheckbox)
                     {
-                        <td class="table-col-checkbox"><Checkbox TItem="TItem" Item="Items.ElementAt(index)" SetCheckCallback="(item => SelectedItems.Contains(item))" ToggleCallback="ToggleCheck"></Checkbox></td>
+                        <td class="table-col-checkbox"><Checkbox TItem="TItem" Item="Items.ElementAt(index)" SetCheckCallback="item => SelectedItems.Contains(item) ? CheckBoxState.Checked : CheckBoxState.UnChecked" ToggleCallback="ToggleCheck"></Checkbox></td>
                     }
                     @RowTemplate?.Invoke(Items.ElementAt(index))
                     @if (ShowButtons)

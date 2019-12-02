@@ -46,4 +46,22 @@
         /// </summary>
         Transparent
     }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    public static class ColorExtensions
+    {
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="color"></param>
+        /// <param name="prefix"></param>
+        /// <returns></returns>
+        public static string ToCss(this Color color, string prefix = "")
+        {
+            string ret = color.ToString().ToLowerInvariant();
+            return string.IsNullOrEmpty(prefix) ? ret : $"{prefix}-{ret}";
+        }
+    }
 }

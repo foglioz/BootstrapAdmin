@@ -26,8 +26,7 @@ namespace Bootstrap.Admin.Components
         /// <summary>
         /// 获得/设置 是否被选中
         /// </summary>
-        [Parameter]
-        public bool Checked { get; set; }
+        protected bool Checked { get; set; }
 
         /// <summary>
         /// 勾选回调方法
@@ -36,23 +35,45 @@ namespace Bootstrap.Admin.Components
         public Action<TItem, bool> ToggleCallback { get; set; } = new Action<TItem, bool>((v, c) => { });
 
         /// <summary>
-        /// 点击控件方法
+        /// 
         /// </summary>
-        public void Toggle()
+        [Parameter]
+        public Func<TItem, CheckBoxState> SetCheckCallback { get; set; } = new Func<TItem, CheckBoxState>(item => CheckBoxState.UnChecked);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        protected override void OnParametersSet()
         {
-            Checked = !Checked;
-            ToggleCallback(Item, Checked);
+            State = SetCheckCallback(Item);
+            Checked = State == CheckBoxState.Checked;
         }
 
         /// <summary>
         /// 
         /// </summary>
         [Parameter]
-        public Func<TItem, bool> SetCheckCallback { get; set; } = new Func<TItem, bool>(v => false);
+        public CheckBoxState State { get; set; }
 
         /// <summary>
         /// 
         /// </summary>
-        protected override void OnParametersSet() => Checked = SetCheckCallback(Item);
+        /// <returns></returns>
+        protected string RenderStateCss()
+        {
+            var ret = "form-checkbox";
+            switch (State)
+            {
+                case CheckBoxState.Mixed:
+                    ret = "form-checkbox is-indeterminate";
+                    break;
+                case CheckBoxState.Checked:
+                    ret = "form-checkbox is-checked";
+                    break;
+                case CheckBoxState.UnChecked:
+                    break;
+            }
+            return ret;
+        }
     }
 }

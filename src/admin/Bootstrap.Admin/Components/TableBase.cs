@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Forms;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace Bootstrap.Admin.Components
 {
@@ -217,6 +218,21 @@ namespace Bootstrap.Admin.Components
                 else SelectedItems.Remove(item);
             }
             StateHasChanged();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="item"></param>
+        /// <returns></returns>
+        protected CheckBoxState CheckState(TItem item)
+        {
+            var ret = CheckBoxState.UnChecked;
+            if (SelectedItems.Count > 0)
+            {
+                ret = SelectedItems.Count == Items.Count() ? CheckBoxState.Checked : CheckBoxState.Mixed;
+            }
+            return ret;
         }
 
         /// <summary>

@@ -38,4 +38,47 @@
         /// </summary>
         Center
     }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    public static class PlacementExtensions
+    {
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="placement"></param>
+        /// <param name="prefix"></param>
+        /// <returns></returns>
+        public static string ToCss(this Placement placement, string prefix = "")
+        {
+            string ret = "";
+            switch (placement)
+            {
+                case Placement.Center:
+                    ret = "center";
+                    break;
+                case Placement.Top:
+                    ret = "top";
+                    break;
+                case Placement.TopLeft:
+                    ret = "top-left";
+                    break;
+                case Placement.TopRight:
+                    ret = "top-right";
+                    break;
+                case Placement.Bottom:
+                    ret = "bottom";
+                    break;
+                case Placement.BottomLeft:
+                    ret = "bottom-left";
+                    break;
+                case Placement.BottomRight:
+                case Placement.Default:
+                    ret = "bottom-right";
+                    break;
+            }
+            return string.IsNullOrEmpty(prefix) ? ret : $"{prefix}-{ret}";
+        }
+    }
 }
