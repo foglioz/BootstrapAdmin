@@ -1,6 +1,4 @@
-﻿using Bootstrap.Admin.Extensions;
-using Bootstrap.Admin.Shared;
-using Microsoft.AspNetCore.Components;
+﻿using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Forms;
 
 namespace Bootstrap.Admin.Components

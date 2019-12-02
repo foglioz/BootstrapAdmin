@@ -1,5 +1,6 @@
-﻿using Microsoft.AspNetCore.Components;
-using Microsoft.JSInterop;
+﻿using Bootstrap.Admin.Shared;
+using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.Forms;
 using System;
 using System.Collections.Generic;
 
@@ -8,13 +9,13 @@ namespace Bootstrap.Admin.Components
     /// <summary>
     /// 表格组件类
     /// </summary>
-    public class TableBase<TItem> : ComponentBase
+    public class TableBase<TItem> : BootstrapComponentBase
     {
         /// <summary>
         /// 
         /// </summary>
-        [Inject]
-        protected IJSRuntime? JSRuntime { get; set; }
+        [Parameter]
+        public string Id { get; set; } = "";
 
         /// <summary>
         /// 
@@ -38,7 +39,19 @@ namespace Bootstrap.Admin.Components
         /// 
         /// </summary>
         [Parameter]
+        public RenderFragment? EditTemplate { get; set; }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        [Parameter]
         public RenderFragment? TableFooter { get; set; }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        [Parameter]
+        public TItem Model { get; set; }
 
         /// <summary>
         /// 
@@ -76,23 +89,92 @@ namespace Bootstrap.Admin.Components
         public string ButtonTemplateHeaderText { get; set; } = "操作";
 
         /// <summary>
+        /// 
+        /// </summary>
+        protected Pagination? Pagination { get; set; }
+
+        /// <summary>
+        /// 点击翻页回调方法
+        /// </summary>
+        [Parameter]
+        public Func<int, int, QueryData<TItem>>? OnQuery { get; set; }
+
+        /// <summary>
         /// 新建按钮回调方法
         /// </summary>
-        public Action AddCallback { get; set; } = new Action(() => { });
+        [Parameter]
+        public Func<TItem>? OnAdd { get; set; }
+
         /// <summary>
         /// 编辑按钮回调方法
         /// </summary>
-        public Action EditCallback { get; set; } = new Action(() => { });
+        [Parameter]
+        public Action<TItem>? OnEdit { get; set; }
+
+        /// <summary>
+        /// 保存按钮回调方法
+        /// </summary>
+        [Parameter]
+        public Func<EditContext, bool>? OnSave { get; set; }
 
         /// <summary>
         /// 删除按钮回调方法
         /// </summary>
-        public Action DeleteCallback { get; set; } = new Action(() => { });
+        [Parameter]
+        public Func<IEnumerable<TItem>, bool>? OnDelete { get; set; }
+
+        /// <summary>
+        /// 确认删除弹窗
+        /// </summary>
+        protected Modal? ConfirmModal { get; set; }
+
+        /// <summary>
+        /// 编辑数据弹窗
+        /// </summary>
+        protected SubmitModal<TItem>? EditModal { get; set; }
 
         /// <summary>
         /// 清除勾选项
         /// </summary>
         public void ClearCheck() => SelectedItems.Clear();
+
+        private bool showModal;
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="firstRender"></param>
+        protected override void OnAfterRender(bool firstRender)
+        {
+            if (showModal)
+            {
+                showModal = false;
+                EditModal?.Show();
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="pageIndex"></param>
+        /// <param name="pageItems"></param>
+        protected void PageClick(int pageIndex, int pageItems)
+        {
+            if (Pagination != null && pageIndex != Pagination.PageIndex && OnQuery != null)
+            {
+                Query(OnQuery.Invoke(pageIndex, pageItems));
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        protected void PageItemsChange(int pageIndex, int pageItems)
+        {
+            if (OnQuery != null)
+            {
+                Query(OnQuery.Invoke(1, pageItems));
+            }
+        }
 
         /// <summary>
         /// 
@@ -112,6 +194,78 @@ namespace Bootstrap.Admin.Components
                 else SelectedItems.Remove(item);
             }
             StateHasChanged();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public void Add()
+        {
+            if (OnAdd != null) Model = OnAdd.Invoke();
+            showModal = true;
+            StateHasChanged();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public void Edit()
+        {
+            if (SelectedItems.Count == 1)
+            {
+                Model = SelectedItems[0];
+                showModal = true;
+                StateHasChanged();
+            }
+            else
+            {
+                ShowMessage("字典表编辑", "请选择一个要编辑的数据", ToastCategory.Information);
+            }
+        }
+
+        /// <summary>
+        /// 更新查询数据
+        /// </summary>
+        /// <param name="queryData"></param>
+        public void Query(QueryData<TItem> queryData)
+        {
+            Items = queryData.Items;
+            Pagination?.Update(queryData.TotalCount, queryData.PageIndex, queryData.PageItems);
+            StateHasChanged();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="context"></param>
+        protected void Save(EditContext context)
+        {
+            var valid = OnSave?.Invoke(context) ?? false;
+            ShowMessage("保存数据", "保存数据" + (valid ? "成功" : "失败"), valid ? ToastCategory.Success : ToastCategory.Error);
+        }
+
+        /// <summary>
+        /// 删除按钮方法
+        /// </summary>
+        public void Delete()
+        {
+            if (SelectedItems.Count > 0)
+            {
+                ConfirmModal?.Show();
+            }
+            else
+            {
+                ShowMessage("字典表删除", "请选择要删除的数据", ToastCategory.Information);
+            }
+        }
+
+        /// <summary>
+        /// 确认删除方法
+        /// </summary>
+        public void Confirm()
+        {
+            var result = OnDelete?.Invoke(SelectedItems) ?? false;
+            ShowMessage("删除数据", "删除数据" + (result ? "成功" : "失败"), result ? ToastCategory.Success : ToastCategory.Error);
         }
     }
 }

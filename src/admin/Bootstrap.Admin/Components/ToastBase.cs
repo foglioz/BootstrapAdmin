@@ -80,7 +80,7 @@ namespace Bootstrap.Admin.Components
         /// <summary>
         /// 
         /// </summary>
-        public void Show(string title, string text, ToastCategory category = ToastCategory.Success)
+        public void ShowMessage(string title, string text, ToastCategory category = ToastCategory.Success)
         {
             Title = title;
             Text = text;

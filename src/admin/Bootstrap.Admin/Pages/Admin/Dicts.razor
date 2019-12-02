@@ -1,100 +1,50 @@
 ﻿@inherits DictsBase
 
-<div class="card">
-    <div class="card-header">查询条件</div>
-    <div class="card-body">
-        <form class="form-inline">
-            <div class="row">
-                <div class="form-group col-sm-6 col-md-auto">
-                    <label class="control-label" for="txt_dict_name">字典名称</label>
-                    <input type="text" class="form-control" @bind="QueryModel.Name" />
-                </div>
-                <div class="form-group col-sm-6 col-md-auto">
-                    <label class="control-label" for="txt_dict_cate">字典标签</label>
-                    <input type="text" class="form-control" @bind="QueryModel.Category" data-provide="typeahead" />
-                </div>
-                <div class="form-group col-sm-6 col-md-auto">
-                    <label class="control-label" for="txt_dict_define">字典类型</label>
-                    <Select Items="QueryDefine" TItem="int" SelectedItemChanged="@(item=>QueryModel.Define = int.Parse(item.Value))"></Select>
-                </div>
-                <div class="form-group col-sm-6 col-md-auto flex-sm-fill justify-content-sm-end align-self-sm-end">
-                    <button type="button" id="btn_query" class="btn btn-primary btn-fill" @onclick="e => Query()"><i class="fa fa-search" aria-hidden="true"></i><span>查询</span></button>
-                </div>
-            </div>
-        </form>
-    </div>
-</div>
-<div class="card">
-    <div class="card-header">
-        查询结果
-    </div>
-    <div class="card-body">
-        <div class="bootstrap-table">
-            <Table @ref="Table" Items="Items" TItem="Bootstrap.Security.BootstrapDict">
-                <TableHeader>
-                    <th>字典标签</th>
-                    <th>字典名称</th>
-                    <th>字典代码</th>
-                    <th>字典类型</th>
-                </TableHeader>
-                <RowTemplate>
-                    <td>@context.Category</td>
-                    <td>@context.Name</td>
-                    <td>@context.Code</td>
-                    <td>@context.Define</td>
-                </RowTemplate>
-                <ButtonTemplate>
-                    <div class='btn-group'>
-                        <button class='btn btn-sm btn-success' asp-auth="edit" @onclick="@(e => Edit(context))"><i class='fa fa-edit'></i><span>编辑</span></button>
-                        <button class='btn btn-sm btn-danger' asp-auth="del" @onclick="@(e => Delete(context))"><i class='fa fa-remove'></i><span>删除</span></button>
-                    </div>
-                </ButtonTemplate>
-            </Table>
-            <Pagination @ref="Pagination" PageCount="PageCount" PageIndex="PageIndex" ItemsCount="ItemsCount"></Pagination>
+<EditPage @ref="Dict" Id="dict" TItem="Bootstrap.Security.BootstrapDict" EditModel="EditModel" OnQuery="Query" OnAdd="Add" OnDelete="Delete" OnSave="Save">
+    <QueryBody>
+        <div class="form-group col-sm-6 col-md-auto">
+            <label class="control-label" for="txt_dict_name">字典名称</label>
+            <input type="text" class="form-control" @bind="QueryModel.Name" />
         </div>
-    </div>
-</div>
-
-<Modal @ref="ConfirmModal" Id="ConfirmDict" Title="数据删除">
-    <ModalBody>
-        <div class="modal-confirm-body">您确定要删除选中的所有数据吗？</div>
-    </ModalBody>
-    <ModalFooter>
-        <button type="button" class="btn btn-danger" @onclick="DeleteConfirm">
-            <i class="fa fa-trash-o"></i>
-            <span>我要删除</span>
-        </button>
-        <button type="button" class="btn btn-secondary" data-dismiss="modal">
-            <i class="fa fa-times"></i>
-            <span>取消</span>
-        </button>
-    </ModalFooter>
-</Modal>
-
-<SubmitModal @ref="EditModal" Id="DialogDict" TItem="EditDict" Title="字典编辑窗口" Size="ModalSize.ExtraLarge" Model="@Model" OnValidSubmit="@(e => Save(e))">
-    <ModalBody>
+        <div class="form-group col-sm-6 col-md-auto">
+            <label class="control-label" for="txt_dict_cate">字典标签</label>
+            <input type="text" class="form-control" @bind="QueryModel.Category" data-provide="typeahead" />
+        </div>
+        <div class="form-group col-sm-6 col-md-auto">
+            <label class="control-label" for="txt_dict_define">字典类型</label>
+            <Select Items="QueryDefine" TItem="int" SelectedItemChanged="@(item=>QueryModel.Define = int.Parse(item.Value))"></Select>
+        </div>
+    </QueryBody>
+    <TableHeader>
+        <th>字典标签</th>
+        <th>字典名称</th>
+        <th>字典代码</th>
+        <th>字典类型</th>
+    </TableHeader>
+    <RowTemplate>
+        <td>@context.Category</td>
+        <td>@context.Name</td>
+        <td>@context.Code</td>
+        <td>@context.Define</td>
+    </RowTemplate>
+    <EditTemplate>
         <div class="row">
             <div class="form-group col-sm-6">
                 <label class="control-label" for="dictCate">字典标签</label>
-                <LgbInputText Id="dictCate" type="text" class="form-control" data-toggle="tooltip" @bind-Value="Model.Category" placeholder="不可为空，50字以内" />
+                <LgbInputText Id="dictCate" type="text" class="form-control" data-toggle="tooltip" @bind-Value="EditModel.Category" placeholder="不可为空，50字以内" />
             </div>
             <div class="form-group col-sm-6">
                 <label class="control-label" for="dictDefine">字典类型</label>
-                <Select Id="dictDefine" Items="DefineItems" TItem="int" @bind-SelectedValue="Model.Define" SelectedItemChanged="@(item=>Model.Define = int.Parse(item.Value))"></Select>
+                <Select Id="dictDefine" Items="DefineItems" TItem="int" @bind-SelectedValue="EditModel.Define" SelectedItemChanged="@(item=>EditModel.Define = int.Parse(item.Value))"></Select>
             </div>
             <div class="form-group col-sm-6">
                 <label class="control-label" for="dictName">字典名称</label>
-                <LgbInputText Id="dictName" type="text" class="form-control" @bind-Value="Model.Name" placeholder="不可为空，50字以内" maxlength="50" data-valid="true" />
+                <LgbInputText Id="dictName" type="text" class="form-control" @bind-Value="EditModel.Name" placeholder="不可为空，50字以内" maxlength="50" />
             </div>
             <div class="form-group col-sm-6">
                 <label class="control-label" for="dictCode">字典代码</label>
-                <LgbInputText Id="dictCode" type="text" class="form-control" @bind-Value="Model.Code" placeholder="不可为空，2000字以内" maxlength="2000" data-valid="true" />
+                <LgbInputText Id="dictCode" type="text" class="form-control" @bind-Value="EditModel.Code" placeholder="不可为空，2000字以内" maxlength="2000" />
             </div>
         </div>
-    </ModalBody>
-</SubmitModal>
-<Toast @ref="Toast"></Toast>
-
-@code {
-
-}
+    </EditTemplate>
+</EditPage>

@@ -1,5 +1,4 @@
-﻿using Bootstrap.Admin.Shared;
-using Microsoft.AspNetCore.Components;
+﻿using Microsoft.AspNetCore.Components;
 
 namespace Bootstrap.Admin.Components
 {
