@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Components;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace Bootstrap.Admin.Components
 {
@@ -82,15 +83,14 @@ namespace Bootstrap.Admin.Components
         /// <returns></returns>
         protected IEnumerable<int> GetPages()
         {
-            var pages = new List<int>();
-            var prev = 10;
-            do
+            var pages = new List<int>() { 20, 40, 80, 100, 200 };
+            var ret = new List<int>();
+            for (int i = 0; i < pages.Count; i++)
             {
-                prev *= 2;
-                pages.Add(prev);
+                ret.Add(pages[i]);
+                if (pages[i] >= TotalCount) break;
             }
-            while (prev < TotalCount);
-            return pages;
+            return ret;
         }
 
         /// <summary>
