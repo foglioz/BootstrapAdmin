@@ -158,11 +158,6 @@ namespace Bootstrap.Admin.Components
         protected SubmitModal<TItem>? EditModal { get; set; }
 
         /// <summary>
-        /// 清除勾选项
-        /// </summary>
-        public void ClearCheck() => SelectedItems.Clear();
-
-        /// <summary>
         /// 
         /// </summary>
         protected override void OnInitialized()
@@ -271,6 +266,7 @@ namespace Bootstrap.Admin.Components
         /// <param name="queryData"></param>
         public void Query(QueryData<TItem> queryData)
         {
+            SelectedItems.Clear();
             Items = queryData.Items;
             TotalCount = queryData.TotalCount;
             StateHasChanged();
