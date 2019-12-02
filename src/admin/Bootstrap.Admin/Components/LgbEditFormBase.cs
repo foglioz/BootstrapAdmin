@@ -71,11 +71,11 @@ namespace Bootstrap.Admin.Components
         /// </summary>
         /// <param name="fieldIdentifier"></param>
         /// <param name="results"></param>
-        public void ShowResults(FieldIdentifier fieldIdentifier, IEnumerable<ValidationResult> results)
+        public void Validate(FieldIdentifier fieldIdentifier, IEnumerable<ValidationResult> results)
         {
             if (_componentsCache.TryGetValue((fieldIdentifier.Model.GetType(), fieldIdentifier.FieldName), out var comp))
             {
-                comp.ShowResults(results);
+                comp.Validate(results);
             }
         }
     }

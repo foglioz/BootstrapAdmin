@@ -30,6 +30,8 @@ namespace Bootstrap.Admin.Components
         /// <summary>
         /// 
         /// </summary>
+        [Required(AllowEmptyStrings = false, ErrorMessage = "这是必填字段")]
+        [StringLength(2, ErrorMessage = "不可为空，50字以内 23")]
         public new string Code { get; set; } = "";
 
         /// <summary>

@@ -54,7 +54,7 @@ namespace Bootstrap.Admin.Components
         /// <returns></returns>
         protected BootstrapDict Add()
         {
-            return new BootstrapDict();
+            return new EditDict();
         }
 
         /// <summary>

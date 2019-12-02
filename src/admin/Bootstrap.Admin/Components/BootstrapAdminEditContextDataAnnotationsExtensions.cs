@@ -51,7 +51,7 @@ namespace Bootstrap.Admin.Components
                 // Transfer results to the ValidationMessageStore
                 messages.Clear();
 
-                var showError = false;
+                var valid = false;
                 foreach (var validationResult in validationResults)
                 {
                     if (!validationResult.MemberNames.Any())
@@ -62,10 +62,10 @@ namespace Bootstrap.Admin.Components
 
                     foreach (var memberName in validationResult.MemberNames)
                     {
-                        if (!showError)
+                        if (!valid)
                         {
-                            showError = true;
-                            editForm.ShowResults(editContext.Field(memberName), validationResults.Where(v => v.MemberNames.Any(m => m == memberName)));
+                            valid = true;
+                            editForm.Validate(editContext.Field(memberName), validationResults.Where(v => v.MemberNames.Any(m => m == memberName)));
                         }
                         messages.Add(editContext.Field(memberName), validationResult.ErrorMessage);
                     }
@@ -88,7 +88,7 @@ namespace Bootstrap.Admin.Components
                 Validator.TryValidateProperty(propertyValue, validationContext, results);
                 messages.Clear(fieldIdentifier);
                 messages.Add(fieldIdentifier, results.Select(result => result.ErrorMessage));
-                editForm.ShowResults(fieldIdentifier, results);
+                editForm.Validate(fieldIdentifier, results);
 
                 // We have to notify even if there were no messages before and are still no messages now,
                 // because the "state" that changed might be the completion of some async validation task

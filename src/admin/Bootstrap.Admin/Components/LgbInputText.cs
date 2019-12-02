@@ -47,7 +47,7 @@ namespace Bootstrap.Admin.Components
         /// <summary>
         /// 
         /// </summary>
-        public void ShowResults(IEnumerable<ValidationResult> results)
+        public void Validate(IEnumerable<ValidationResult> results)
         {
             if (results.Any())
             {

@@ -12,6 +12,6 @@ namespace Bootstrap.Admin.Components
         /// 
         /// </summary>
         /// <param name="results"></param>
-        void ShowResults(IEnumerable<ValidationResult> results);
+        void Validate(IEnumerable<ValidationResult> results);
     }
 }
