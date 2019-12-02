@@ -44,19 +44,13 @@ namespace Bootstrap.Admin.Components
         /// 
         /// </summary>
         [Parameter]
-        public RenderFragment? EditTemplate { get; set; }
+        public RenderFragment<TItem>? EditTemplate { get; set; }
 
         /// <summary>
         /// 
         /// </summary>
         [Parameter]
         public RenderFragment? TableFooter { get; set; }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        [Parameter]
-        public TItem Model { get; set; }
 
         /// <summary>
         /// 
@@ -151,6 +145,13 @@ namespace Bootstrap.Admin.Components
         /// </summary>
         protected Modal? ConfirmModal { get; set; }
 
+#nullable disable
+        /// <summary>
+        /// 
+        /// </summary>
+        protected TItem EditModel { get; set; }
+#nullable restore
+
         /// <summary>
         /// 编辑数据弹窗
         /// </summary>
@@ -166,6 +167,7 @@ namespace Bootstrap.Admin.Components
         /// </summary>
         protected override void OnInitialized()
         {
+            if (OnAdd != null) EditModel = OnAdd.Invoke();
             if (OnQuery != null)
             {
                 var queryData = OnQuery.Invoke(1, DefaultPageItems);
@@ -241,7 +243,7 @@ namespace Bootstrap.Admin.Components
         /// </summary>
         public void Add()
         {
-            if (OnAdd != null) Model = OnAdd.Invoke();
+            if (OnAdd != null) EditModel = OnAdd.Invoke();
             showModal = true;
             StateHasChanged();
         }
@@ -253,7 +255,7 @@ namespace Bootstrap.Admin.Components
         {
             if (SelectedItems.Count == 1)
             {
-                Model = SelectedItems[0];
+                EditModel = SelectedItems[0];
                 showModal = true;
                 StateHasChanged();
             }

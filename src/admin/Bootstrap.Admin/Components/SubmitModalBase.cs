@@ -17,6 +17,12 @@ namespace Bootstrap.Admin.Components
 #nullable restore
 
         /// <summary>
+        /// 
+        /// </summary>
+        [Parameter]
+        public EventCallback<TItem> ModelChanged { get; set; }
+
+        /// <summary>
         /// A callback that will be invoked when the form is submitted.
         /// If using this parameter, you are responsible for triggering any validation
         /// manually, e.g., by calling <see cref="EditContext.Validate"/>.

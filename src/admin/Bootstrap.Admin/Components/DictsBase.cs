@@ -20,11 +20,6 @@ namespace Bootstrap.Admin.Components
         /// <summary>
         /// 
         /// </summary>
-        protected BootstrapDict EditModel { get; set; } = new BootstrapDict();
-
-        /// <summary>
-        /// 
-        /// </summary>
         protected BootstrapDict QueryModel { get; set; } = new BootstrapDict() { Define = -1 };
 
         /// <summary>

@@ -30,12 +30,6 @@ namespace Bootstrap.Admin.Components
         public Func<int, int, QueryData<TItem>>? OnQuery { get; set; }
 
         /// <summary>
-        /// 编辑 Model 实例
-        /// </summary>
-        [Parameter]
-        public TItem EditModel { get; set; }
-
-        /// <summary>
         /// 
         /// </summary>
         [Parameter]
@@ -63,7 +57,7 @@ namespace Bootstrap.Admin.Components
         /// 
         /// </summary>
         [Parameter]
-        public RenderFragment? EditTemplate { get; set; }
+        public RenderFragment<TItem>? EditTemplate { get; set; }
 
         /// <summary>
         /// 
@@ -97,13 +91,13 @@ namespace Bootstrap.Admin.Components
         /// <summary>
         /// 数据表格内删除按钮方法
         /// </summary>
-        /// <param name="dict"></param>
-        protected void Delete(TItem dict)
+        /// <param name="item"></param>
+        protected void Delete(TItem item)
         {
             if (Table != null)
             {
                 Table.SelectedItems.Clear();
-                Table.SelectedItems.Add(dict);
+                Table.SelectedItems.Add(item);
                 Table.Delete();
             }
         }
@@ -111,7 +105,15 @@ namespace Bootstrap.Admin.Components
         /// <summary>
         /// 
         /// </summary>
-        protected void Edit() => Table?.Edit();
+        protected void Edit(TItem item)
+        {
+            if (Table != null)
+            {
+                Table.SelectedItems.Clear();
+                Table.SelectedItems.Add(item);
+                Table.Edit();
+            }
+        }
 
         /// <summary>
         /// 

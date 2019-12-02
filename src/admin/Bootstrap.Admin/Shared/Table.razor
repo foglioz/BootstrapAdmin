@@ -79,9 +79,9 @@
     </ModalFooter>
 </Modal>
 
-<SubmitModal @ref="EditModal" Id="@($"{Id}_submit")" TItem="TItem" Title="字典编辑窗口" Size="ModalSize.ExtraLarge" Model="@Model" OnValidSubmit="Save">
+<SubmitModal @ref="EditModal" Id="@($"{Id}_submit")" TItem="TItem" Title="字典编辑窗口" Size="ModalSize.ExtraLarge" @bind-Model="EditModel" OnValidSubmit="Save">
     <ModalBody>
-        @EditTemplate
+        @EditTemplate?.Invoke(EditModel)
     </ModalBody>
 </SubmitModal>
 

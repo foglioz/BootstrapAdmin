@@ -1,5 +1,6 @@
 ﻿@typeparam TItem
 @inherits EditPageBase<TItem>
+
 <Query OnQuery="Query">
     @QueryBody
 </Query>
@@ -8,7 +9,7 @@
         查询结果
     </div>
     <div class="card-body">
-        <Table @ref="Table" Id="Id" TItem="TItem" Model="EditModel" OnQuery="QueryData" OnAdd="OnAdd" OnDelete="OnDelete" OnSave="OnSave">
+        <Table @ref="Table" Id="Id" TItem="TItem" OnQuery="QueryData" OnAdd="OnAdd" OnDelete="OnDelete" OnSave="OnSave">
             <TableHeader>
                 @TableHeader
             </TableHeader>
@@ -17,13 +18,13 @@
             </RowTemplate>
             <ButtonTemplate>
                 <div class='btn-group'>
-                    <button class='btn btn-sm btn-success' asp-auth="edit" @onclick="Edit"><i class='fa fa-edit'></i><span>编辑</span></button>
-                    <button class='btn btn-sm btn-danger' asp-auth="del" @onclick="@(e => Delete(context))"><i class='fa fa-remove'></i><span>删除</span></button>
+                    <button class='btn btn-sm btn-success' asp-auth="edit" @onclick="e => Edit(context)"><i class='fa fa-edit'></i><span>编辑</span></button>
+                    <button class='btn btn-sm btn-danger' asp-auth="del" @onclick="e => Delete(context)"><i class='fa fa-remove'></i><span>删除</span></button>
                     @ButtonTemplate
                 </div>
             </ButtonTemplate>
             <EditTemplate>
-                @EditTemplate
+                @EditTemplate?.Invoke(context)
             </EditTemplate>
         </Table>
     </div>
