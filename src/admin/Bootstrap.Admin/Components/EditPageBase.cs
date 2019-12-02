@@ -121,9 +121,9 @@ namespace Bootstrap.Admin.Components
         protected void Query()
         {
             // 查询控件按钮触发此事件
-            if (OnQuery != null)
+            if (OnQuery != null && Table != null)
             {
-                Table?.Query(OnQuery.Invoke(1, 20));
+                Table.Query(OnQuery.Invoke(1, Table.PageItems));
             }
         }
 

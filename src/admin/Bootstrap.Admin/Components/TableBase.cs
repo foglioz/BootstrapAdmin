@@ -252,6 +252,7 @@ namespace Bootstrap.Admin.Components
         public void Query(QueryData<TItem> queryData)
         {
             SelectedItems.Clear();
+            PageIndex = queryData.PageIndex;
             Items = queryData.Items;
             TotalCount = queryData.TotalCount;
             StateHasChanged();
