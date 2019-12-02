@@ -42,7 +42,7 @@ namespace Bootstrap.Admin.Components
             if (_show)
             {
                 _show = false;
-                Show();
+                Toggle();
             }
         }
 

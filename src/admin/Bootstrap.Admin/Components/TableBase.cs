@@ -181,7 +181,7 @@ namespace Bootstrap.Admin.Components
             if (showModal)
             {
                 showModal = false;
-                EditModal?.Show();
+                EditModal?.Toggle();
             }
         }
 
@@ -192,24 +192,24 @@ namespace Bootstrap.Admin.Components
         /// <param name="pageItems"></param>
         protected void PageClick(int pageIndex, int pageItems)
         {
-            if (pageIndex != PageIndex && OnQuery != null)
+            if (pageIndex != PageIndex)
             {
                 PageIndex = pageIndex;
                 PageItems = pageItems;
-                Query(OnQuery.Invoke(pageIndex, pageItems));
+                Query();
             }
         }
 
         /// <summary>
         /// 
         /// </summary>
-        protected void PageItemsChange(int pageIndex, int pageItems)
+        protected void PageItemsChange(int pageItems)
         {
             if (OnQuery != null)
             {
                 PageIndex = 1;
                 PageItems = pageItems;
-                Query(OnQuery.Invoke(PageIndex, pageItems));
+                Query();
             }
         }
 
@@ -272,6 +272,11 @@ namespace Bootstrap.Admin.Components
             StateHasChanged();
         }
 
+        private void Query()
+        {
+            if (OnQuery != null) Query(OnQuery.Invoke(PageIndex, PageItems));
+        }
+
         /// <summary>
         /// 
         /// </summary>
@@ -289,7 +294,7 @@ namespace Bootstrap.Admin.Components
         {
             if (SelectedItems.Count > 0)
             {
-                ConfirmModal?.Show();
+                ConfirmModal?.Toggle();
             }
             else
             {
@@ -303,6 +308,11 @@ namespace Bootstrap.Admin.Components
         public void Confirm()
         {
             var result = OnDelete?.Invoke(SelectedItems) ?? false;
+            if (result)
+            {
+                ConfirmModal?.Toggle();
+                Query();
+            }
             ShowMessage("删除数据", "删除数据" + (result ? "成功" : "失败"), result ? ToastCategory.Success : ToastCategory.Error);
         }
     }

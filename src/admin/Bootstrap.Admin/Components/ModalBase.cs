@@ -102,7 +102,7 @@ namespace Bootstrap.Admin.Components
         /// <summary>
         /// 
         /// </summary>
-        public void Show()
+        public void Toggle()
         {
             JSRuntime.ToggleModal($"#{Id}");
         }

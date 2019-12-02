@@ -69,9 +69,6 @@ namespace Bootstrap.Admin.Components
         /// <summary>
         /// 
         /// </summary>
-        protected bool Delete(IEnumerable<BootstrapDict> items)
-        {
-            return false;
-        }
+        protected bool Delete(IEnumerable<BootstrapDict> items) => DataAccess.DictHelper.Delete(items.Select(item => item.Id ?? ""));
     }
 }

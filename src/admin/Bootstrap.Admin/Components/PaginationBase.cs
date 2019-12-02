@@ -48,7 +48,7 @@ namespace Bootstrap.Admin.Components
         /// 
         /// </summary>
         [Parameter]
-        public Action<int, int> OnPageItemsChange { get; set; } = new Action<int, int>((pageIndex, pageItems) => { });
+        public Action<int> OnPageItemsChange { get; set; } = new Action<int>((pageItems) => { });
 
         /// <summary>
         /// 
@@ -73,7 +73,7 @@ namespace Bootstrap.Admin.Components
         protected void ClickItem(int pageItems)
         {
             PageItems = pageItems;
-            OnPageItemsChange(PageIndex, PageItems);
+            OnPageItemsChange(PageItems);
         }
 
         /// <summary>
