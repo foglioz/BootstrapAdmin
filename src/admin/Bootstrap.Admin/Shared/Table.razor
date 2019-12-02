@@ -52,7 +52,7 @@
             <tr>@TableFooter</tr>
         </tfoot>
     </table>
-    <Pagination @ref="Pagination" OnPageClick="PageClick" OnPageItemsChange="PageItemsChange"></Pagination>
+    <Pagination PageItems="PageItems" TotalCount="TotalCount" PageIndex="PageIndex" OnPageClick="PageClick" OnPageItemsChange="PageItemsChange"></Pagination>
 </div>
 
 <Modal @ref="ConfirmModal" Id="@($"{Id}_confirm")" Title="数据删除">

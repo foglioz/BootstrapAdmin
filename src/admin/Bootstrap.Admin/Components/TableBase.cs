@@ -14,6 +14,11 @@ namespace Bootstrap.Admin.Components
         /// <summary>
         /// 
         /// </summary>
+        public const int DefaultPageItems = 20;
+
+        /// <summary>
+        /// 
+        /// </summary>
         [Parameter]
         public string Id { get; set; } = "";
 
@@ -56,8 +61,7 @@ namespace Bootstrap.Admin.Components
         /// <summary>
         /// 
         /// </summary>
-        [Parameter]
-        public IEnumerable<TItem> Items { get; set; } = new TItem[0];
+        protected IEnumerable<TItem> Items { get; set; } = new TItem[0];
 
         /// <summary>
         /// 
@@ -87,11 +91,6 @@ namespace Bootstrap.Admin.Components
         /// </summary>
         [Parameter]
         public string ButtonTemplateHeaderText { get; set; } = "操作";
-
-        /// <summary>
-        /// 
-        /// </summary>
-        protected Pagination? Pagination { get; set; }
 
         /// <summary>
         /// 点击翻页回调方法
@@ -124,6 +123,24 @@ namespace Bootstrap.Admin.Components
         public Func<IEnumerable<TItem>, bool>? OnDelete { get; set; }
 
         /// <summary>
+        /// 
+        /// </summary>
+        [Parameter]
+        public int TotalCount { get; set; }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        [Parameter]
+        public int PageIndex { get; set; } = 1;
+
+        /// <summary>
+        /// 
+        /// </summary>
+        [Parameter]
+        public int PageItems { get; set; } = DefaultPageItems;
+
+        /// <summary>
         /// 确认删除弹窗
         /// </summary>
         protected Modal? ConfirmModal { get; set; }
@@ -137,6 +154,19 @@ namespace Bootstrap.Admin.Components
         /// 清除勾选项
         /// </summary>
         public void ClearCheck() => SelectedItems.Clear();
+
+        /// <summary>
+        /// 
+        /// </summary>
+        protected override void OnInitialized()
+        {
+            if (OnQuery != null)
+            {
+                var queryData = OnQuery.Invoke(1, DefaultPageItems);
+                Items = queryData.Items;
+                TotalCount = queryData.TotalCount;
+            }
+        }
 
         private bool showModal;
         /// <summary>
@@ -159,8 +189,10 @@ namespace Bootstrap.Admin.Components
         /// <param name="pageItems"></param>
         protected void PageClick(int pageIndex, int pageItems)
         {
-            if (Pagination != null && pageIndex != Pagination.PageIndex && OnQuery != null)
+            if (pageIndex != PageIndex && OnQuery != null)
             {
+                PageIndex = pageIndex;
+                PageItems = pageItems;
                 Query(OnQuery.Invoke(pageIndex, pageItems));
             }
         }
@@ -172,7 +204,9 @@ namespace Bootstrap.Admin.Components
         {
             if (OnQuery != null)
             {
-                Query(OnQuery.Invoke(1, pageItems));
+                PageIndex = 1;
+                PageItems = pageItems;
+                Query(OnQuery.Invoke(PageIndex, pageItems));
             }
         }
 
@@ -230,7 +264,7 @@ namespace Bootstrap.Admin.Components
         public void Query(QueryData<TItem> queryData)
         {
             Items = queryData.Items;
-            Pagination?.Update(queryData.TotalCount, queryData.PageIndex, queryData.PageItems);
+            TotalCount = queryData.TotalCount;
             StateHasChanged();
         }
 

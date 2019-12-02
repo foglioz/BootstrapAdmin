@@ -12,17 +12,20 @@ namespace Bootstrap.Admin.Components
         /// <summary>
         /// 
         /// </summary>
+        [Parameter]
         public int TotalCount { get; set; }
 
         /// <summary>
         /// 
         /// </summary>
+        [Parameter]
         public int PageIndex { get; set; } = 1;
 
         /// <summary>
         /// 
         /// </summary>
-        public int PageItems { get; set; } = 20;
+        [Parameter]
+        public int PageItems { get; set; }
 
         /// <summary>
         /// 获得/设置 页码总数
