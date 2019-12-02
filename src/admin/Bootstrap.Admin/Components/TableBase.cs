@@ -171,20 +171,6 @@ namespace Bootstrap.Admin.Components
             }
         }
 
-        private bool showModal;
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="firstRender"></param>
-        protected override void OnAfterRender(bool firstRender)
-        {
-            if (showModal)
-            {
-                showModal = false;
-                EditModal?.Toggle();
-            }
-        }
-
         /// <summary>
         /// 
         /// </summary>
@@ -240,8 +226,7 @@ namespace Bootstrap.Admin.Components
         {
             if (OnAdd != null) EditModel = OnAdd.Invoke();
             SelectedItems.Clear();
-            showModal = true;
-            StateHasChanged();
+            EditModal?.Toggle();
         }
 
         /// <summary>
@@ -252,8 +237,7 @@ namespace Bootstrap.Admin.Components
             if (SelectedItems.Count == 1)
             {
                 EditModel = SelectedItems[0];
-                showModal = true;
-                StateHasChanged();
+                EditModal?.Toggle();
             }
             else
             {
@@ -285,6 +269,11 @@ namespace Bootstrap.Admin.Components
         protected void Save(EditContext context)
         {
             var valid = OnSave?.Invoke((TItem)context.Model) ?? false;
+            if (valid)
+            {
+                EditModal?.Toggle();
+                Query();
+            }
             ShowMessage("保存数据", "保存数据" + (valid ? "成功" : "失败"), valid ? ToastCategory.Success : ToastCategory.Error);
         }
 

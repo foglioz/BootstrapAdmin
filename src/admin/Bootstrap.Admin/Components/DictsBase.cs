@@ -61,10 +61,7 @@ namespace Bootstrap.Admin.Components
         /// <summary>
         /// 
         /// </summary>
-        protected bool Save(BootstrapDict dict)
-        {
-            return true;
-        }
+        protected bool Save(BootstrapDict dict) => DataAccess.DictHelper.Save(dict);
 
         /// <summary>
         /// 
