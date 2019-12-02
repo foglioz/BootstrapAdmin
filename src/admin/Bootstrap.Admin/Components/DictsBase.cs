@@ -61,7 +61,7 @@ namespace Bootstrap.Admin.Components
         /// <summary>
         /// 
         /// </summary>
-        protected bool Save(EditContext context)
+        protected bool Save(BootstrapDict dict)
         {
             return true;
         }

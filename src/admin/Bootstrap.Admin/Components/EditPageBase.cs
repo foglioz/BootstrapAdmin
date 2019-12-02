@@ -80,7 +80,7 @@ namespace Bootstrap.Admin.Components
         /// 保存按钮回调方法
         /// </summary>
         [Parameter]
-        public Func<EditContext, bool>? OnSave { get; set; }
+        public Func<TItem, bool>? OnSave { get; set; }
 
         /// <summary>
         /// 删除按钮回调方法

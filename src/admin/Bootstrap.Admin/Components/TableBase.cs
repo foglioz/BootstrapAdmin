@@ -114,7 +114,7 @@ namespace Bootstrap.Admin.Components
         /// 保存按钮回调方法
         /// </summary>
         [Parameter]
-        public Func<EditContext, bool>? OnSave { get; set; }
+        public Func<TItem, bool>? OnSave { get; set; }
 
         /// <summary>
         /// 删除按钮回调方法
@@ -284,7 +284,7 @@ namespace Bootstrap.Admin.Components
         /// <param name="context"></param>
         protected void Save(EditContext context)
         {
-            var valid = OnSave?.Invoke(context) ?? false;
+            var valid = OnSave?.Invoke((TItem)context.Model) ?? false;
             ShowMessage("保存数据", "保存数据" + (valid ? "成功" : "失败"), valid ? ToastCategory.Success : ToastCategory.Error);
         }
 
