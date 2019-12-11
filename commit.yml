@@ -2,10 +2,10 @@
 branches: {
   }
 fileChange:
-  /README.zh-CN.md:
-    newFile: !uuid '8837d6d9f06efec5f6f65104e31caea12ae15fd6'
-    oldFile: !uuid 'ef2c8bcae73c8cacd0433ba8d634ad0c8a374d31'
-gitCommitId: !uuid '81347cd0e6e71be4fb15d1dce8bb0663fd2933a3'
+  /appveyor.yml:
+    newFile: !uuid '6b684e57ff408de3c170b9c011e81cb03f88f2fa'
+    oldFile: !uuid '388eced8026f56d1222ee3b56ba91ef293d3b415'
+gitCommitId: !uuid '642616c4245354db06a5755ecf9df223fb7eea2f'
 renames: {
   }
-revisionId: 2123
+revisionId: 2124
