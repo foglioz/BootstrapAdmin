@@ -2,19 +2,46 @@
 branches: {
   }
 fileChange:
-  /test:
-    newFile: !uuid '4da8b2be52c807fe32d20977203e9a0986c6a310'
-    oldFile: !uuid '6647ea1c87ba432fe3d2ad2b47ce8be7896abead'
-  /test/UnitTest:
-    newFile: !uuid '429e4ded16f593c1f60be096a9e2bc852a6bb5dd'
-    oldFile: !uuid 'd472037a9d621af4e6f23f1a713b2e4d5a2cec55'
-  /test/UnitTest/Bootstrap.Admin:
-    newFile: !uuid '5f9957f6a93c117a1a0d097073f64d0870c719e6'
-    oldFile: !uuid '86a541b847324e8143e84b1b7ee555e378bc0a3c'
-  /test/UnitTest/Bootstrap.Admin/HttpClientExtensions.cs:
-    newFile: !uuid '6bfaf7691a55e8b6723d5cddd8add970f9423a61'
-    oldFile: !uuid '9ca0f76195c5222c0cecf715dd5677f4e53bfe5e'
-gitCommitId: !uuid '924b9871566f7ba657475c674e196aa0629870cc'
+  /src:
+    newFile: !uuid '868fc62f1f26c3578d21c13a7f4ba507f3b6fc3d'
+    oldFile: !uuid '12ed9cb5741a647336173dc69bb2adfc6719d6a0'
+  /src/admin:
+    newFile: !uuid 'b2d58b7d9e3dbdf149d940fd5bd70351bb49233f'
+    oldFile: !uuid '38b993af9b6b0c2607307a507bea523db115f4ff'
+  /src/admin/Bootstrap.Admin:
+    newFile: !uuid '18a3ce770ad4aec4bf5dce8d0a65d491e80d935e'
+    oldFile: !uuid '5b03fc1d2b235e82ab0cffdc259abb11dd89ec69'
+  /src/admin/Bootstrap.Admin/libman.json:
+    newFile: !uuid 'eae637a3a8ac55a86f98c829bb814f46cb285e5b'
+    oldFile: !uuid 'afa1220848af94d0ac390084a3b870f604461f8b'
+  /src/admin/Bootstrap.Admin/wwwroot:
+    newFile: !uuid 'de95fc2ced5df46298e1ada248388f1b811165e8'
+    oldFile: !uuid '0976f653c19935a1e474e669edc7539910a1dd1c'
+  /src/admin/Bootstrap.Admin/wwwroot/lib:
+    newFile: !uuid 'e5bf0ca635144198592f7ebaab8c409b3c51361a'
+    oldFile: !uuid '1d4f5cd08a8ba08776fdd3753a83323a2aae0948'
+  /src/admin/Bootstrap.Admin/wwwroot/lib/signalr:
+    newFile: !uuid 'db0a339311737eaf7e5a8adaf7a675ef4cf75c3a'
+    oldFile: !uuid '9194b857d2c07005ae111cf13d1b682ca4f894a0'
+  /src/admin/Bootstrap.Admin/wwwroot/lib/signalr/dist:
+    newFile: !uuid '023f5bed6a5ac6486efadce6923cdb369fcfc4fe'
+    oldFile: !uuid '2f29bda6e335f00e9a3d8a75e13f7a482c0ff43c'
+  /src/admin/Bootstrap.Admin/wwwroot/lib/signalr/dist/browser:
+    newFile: !uuid '808ba60488523cf87319839b654fdae3c7e66835'
+    oldFile: !uuid 'f88541df3571cdd89bb640667169270b9ff38f83'
+  /src/admin/Bootstrap.Admin/wwwroot/lib/signalr/dist/browser/signalr.js:
+    newFile: !uuid '5761b7a7461b778ac73ab642cd31ffe1e791571f'
+    oldFile: !uuid '116e313ef3a1766af58b72f123b379168622f6a2'
+  /src/admin/Bootstrap.Admin/wwwroot/lib/signalr/dist/browser/signalr.js.map:
+    newFile: !uuid '1be55aa0954d68a22bd54129e88a72c972426cc8'
+    oldFile: !uuid '1cfeae6e2d83db026fa3e7e8156ba6adc303e23c'
+  /src/admin/Bootstrap.Admin/wwwroot/lib/signalr/dist/browser/signalr.min.js:
+    newFile: !uuid '930feb8d3381478f6cc45edfc237c042887f67f8'
+    oldFile: !uuid '966ee2cb8d887959c39e798ae61aeec1edeb02fa'
+  /src/admin/Bootstrap.Admin/wwwroot/lib/signalr/dist/browser/signalr.min.js.map:
+    newFile: !uuid '36af9fed2efd5018ec30a99888a10664906d7a74'
+    oldFile: !uuid '5a77c8e6f0d9b38690b23413b2ba4763b4b6141b'
+gitCommitId: !uuid '350b0dc3a28404f9c875cf87678d32695d36caf8'
 renames: {
   }
-revisionId: 2129
+revisionId: 2130
