@@ -2,10 +2,22 @@
 branches: {
   }
 fileChange:
-  /appveyor.yml:
-    newFile: !uuid '766e7da305580aaddcc5a502ce126e5c1f3ff173'
-    oldFile: !uuid '6b684e57ff408de3c170b9c011e81cb03f88f2fa'
-gitCommitId: !uuid '325301acf74adcda7225181f4aad5305d45384b6'
+  /src:
+    newFile: !uuid '58588d18031ade36fba8725e3f94520e1472e864'
+    oldFile: !uuid '8313dcda52529133f73567f556615e2129b26e72'
+  /src/admin:
+    newFile: !uuid '971fefe734dc56cd633eb13f78bb0f1f7aeab17b'
+    oldFile: !uuid '8087b3885a82dfad4d309b9ce17a2d16b34aaae4'
+  /src/admin/Bootstrap.Admin:
+    newFile: !uuid '3f85400400e5f1d99c77d0743b30d054b9005137'
+    oldFile: !uuid '99fd0b367250630149d41ea40bc8d3edac73d513'
+  /src/admin/Bootstrap.Admin/Pages:
+    newFile: !uuid '0e6cda34967242a16a34e569ea4fa1f7e1e68f2b'
+    oldFile: !uuid '461f4715095d203eac25ef403add03aa58224ab0'
+  /src/admin/Bootstrap.Admin/Pages/Index.razor:
+    newFile: !uuid '37e21b355c36ae456812fb210235da18056b5c59'
+    oldFile: !uuid 'a5ee51cbac527e2e808d5a83e98a8b5019ec8cc9'
+gitCommitId: !uuid '62d4051ec85471b9d4a0a4b8ad921cacf6323037'
 renames: {
   }
-revisionId: 2134
+revisionId: 2135
