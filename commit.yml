@@ -3,27 +3,39 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid '1aa90bb9c961c291bca4da03626a9c7de856af6a'
-    oldFile: !uuid 'fc09f64d8d030a7b61061bbfc85978be0a5f33e6'
+    newFile: !uuid 'd781c2ab6b790577092eec8293fed2e86beca38f'
+    oldFile: !uuid '1aa90bb9c961c291bca4da03626a9c7de856af6a'
   /src/admin:
-    newFile: !uuid '7b34f18230fedd70c1297e08eda9bd8a9c93d4cb'
-    oldFile: !uuid '726271eeb5864d6d30532baafd7eb2d3e2c5bbf1'
+    newFile: !uuid '81d3063529f6dd0c2fb3c7b80bf13bd93f5ab13d'
+    oldFile: !uuid '7b34f18230fedd70c1297e08eda9bd8a9c93d4cb'
   /src/admin/Bootstrap.Admin:
-    newFile: !uuid 'e71445a5f16a107fade0d19fa29c25840c860d5b'
-    oldFile: !uuid 'de5cf2405254eb6d6c07e9618668d466e04e134f'
+    newFile: !uuid 'c0a7754666f6e53e3b10b9c698c2c0dd17e1ba2a'
+    oldFile: !uuid 'e71445a5f16a107fade0d19fa29c25840c860d5b'
   /src/admin/Bootstrap.Admin/Pages:
-    newFile: !uuid 'fde38e6005eb231e4a6f59a0ebcac3a1f2ac4b42'
-    oldFile: !uuid '81c0aadb7e71a3b2cb3977431d57f35d8c9d26fc'
+    newFile: !uuid '06d28fb0c278a345b47e28181a380112199505ef'
+    oldFile: !uuid 'fde38e6005eb231e4a6f59a0ebcac3a1f2ac4b42'
   /src/admin/Bootstrap.Admin/Pages/Components:
-    newFile: !uuid '1a9ebb1404c0fb6999c11829aa6b79ede9f124c2'
-    oldFile: !uuid 'bca3f526a71e812a06c25e1b2408654a9f814f31'
-  /src/admin/Bootstrap.Admin/Pages/Components/DictsBase.cs:
-    newFile: !uuid '9778ad867fe8b7cc4c1952441dec134344f55473'
-    oldFile: !uuid '985f423723c4ff2d48dc71f4760e31fb8748d209'
-  /src/admin/Bootstrap.Admin/Pages/Components/GroupsBase.cs:
-    newFile: !uuid 'fc064a837718537ff72f306a1a56a3202db419f6'
-    oldFile: !uuid '7cd597cd8ebf3e3d83dc62b81c0a70a547783f8e'
-gitCommitId: !uuid '9341dc10898334fb7d939ec1edd668153ef8ba83'
+    newFile: !uuid '8a657d9d29717e8530ff0d6cfc9f4165f9409eda'
+    oldFile: !uuid '1a9ebb1404c0fb6999c11829aa6b79ede9f124c2'
+  /src/admin/Bootstrap.Admin/Pages/Components/RolesBase.cs:
+    newFile: !uuid '5e60a9d243ee11be51a4e783f82b6b5f0de293e9'
+    oldFile: null
+  /src/admin/Bootstrap.Admin/Views:
+    newFile: !uuid '4cf52f4e421515eaff72b96dbe8623f5de4e9d80'
+    oldFile: !uuid '716d86449cd743bd5544ebcdc2d620ee7dca4e87'
+  /src/admin/Bootstrap.Admin/Views/Admin:
+    newFile: !uuid 'f62026970cd00fcf9846c6deafabe5b90641547b'
+    oldFile: !uuid 'd3f4f5aa3602d7d51665ef533e3bc88951c3f7dd'
+  /src/admin/Bootstrap.Admin/Views/Admin/Roles.cshtml:
+    newFile: !uuid 'fe78fd5deea8f3b7d61046037b3277812d59f5f1'
+    oldFile: !uuid 'b4ca6f5c3782efde334a739739e2292ebb264caf'
+  /src/admin/Bootstrap.DataAccess:
+    newFile: !uuid '31b161ab08d2f023107264d8aaae5d45cd14c522'
+    oldFile: !uuid '0a18ace2bd236d4b21d421ded3ff999b7c0196d9'
+  /src/admin/Bootstrap.DataAccess/Role.cs:
+    newFile: !uuid 'e73c1ab4ef59ce901a845c79f22aa83be5fbef0b'
+    oldFile: !uuid 'ee0e5df3efe1f8d4918386ab3dcc11869c399717'
+gitCommitId: !uuid '01b9dd7a1e60c1fc0286116f85d36af315a413fb'
 renames: {
   }
-revisionId: 2143
+revisionId: 2144
