@@ -3,24 +3,24 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid '25867577ee717fa7fbdc9978f3ed82c718d635a9'
-    oldFile: !uuid '8972b77f6530becd267bf11ab6b6197e9c5c8704'
+    newFile: !uuid 'e5670944b6097d2e4b9cdc092994ed40f8552890'
+    oldFile: !uuid '25867577ee717fa7fbdc9978f3ed82c718d635a9'
   /src/admin:
-    newFile: !uuid '3e7b67886168b55b8cdf601d5908614cc598fdc4'
-    oldFile: !uuid 'fc4e7bcf1a25119bb314590eafbeb164431f076b'
+    newFile: !uuid '4d9450b5203f058ffd2c64289f50873afbc9443c'
+    oldFile: !uuid '3e7b67886168b55b8cdf601d5908614cc598fdc4'
   /src/admin/Bootstrap.Admin:
-    newFile: !uuid 'd909c3a76497670a6b22fe6af24608ef057dd183'
-    oldFile: !uuid 'ee63cc48a736326364bcab95b20e64b4899a6bb0'
-  /src/admin/Bootstrap.Admin/Views:
-    newFile: !uuid 'ffda70b204da8af1f4ed40c37278d0e32550cfa0'
-    oldFile: !uuid '93b08e83399fda584d6248eb14fb23e2b867f56d'
-  /src/admin/Bootstrap.Admin/Views/Admin:
-    newFile: !uuid 'fbd771288a5b34ba3df56a0708ec77610fd7e79d'
-    oldFile: !uuid '53816cb53d0f2204de878cdc72b80cbb5307a566'
-  /src/admin/Bootstrap.Admin/Views/Admin/Exceptions.cshtml:
-    newFile: !uuid 'cf8d8e705181b720a9bbe20270fa3a848c15fe60'
-    oldFile: !uuid '38c9d87220e034c6f0f9def8ecf6edfa1236ac9f'
-gitCommitId: !uuid 'b03289d10f6708f710546e8551986feccd5c697c'
+    newFile: !uuid '50cd0562beae7c9a59fbb330b694e876a4396b03'
+    oldFile: !uuid 'd909c3a76497670a6b22fe6af24608ef057dd183'
+  /src/admin/Bootstrap.Admin/wwwroot:
+    newFile: !uuid 'a951e6577de5ec737704940a9c60c70d48c426cf'
+    oldFile: !uuid 'b07ecf32bb19a5abfefb844c984d957616945c91'
+  /src/admin/Bootstrap.Admin/wwwroot/js:
+    newFile: !uuid '1a349318da6f27a14affb8809ca630976058039e'
+    oldFile: !uuid '821f48445234fb2b8e40349c6644b419f28cc264'
+  /src/admin/Bootstrap.Admin/wwwroot/js/tasks.js:
+    newFile: !uuid '6819269b9600e277c1c0fd4a6130404f71103da2'
+    oldFile: !uuid 'dbb2ab3953bf9904b9769715caa623c8bd9ecc88'
+gitCommitId: !uuid '3f72af3757b3c8bd31ad6bfb57f703fd8cebcc86'
 renames: {
   }
-revisionId: 2175
+revisionId: 2176
