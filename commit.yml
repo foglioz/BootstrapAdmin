@@ -2,34 +2,22 @@
 branches: {
   }
 fileChange:
-  /src:
-    newFile: !uuid '5374a87af385092f6e3381e2ed77ccda1bcc534b'
-    oldFile: !uuid '27496bfa2a826e4f4989ee2d6e66ff803374574d'
-  /src/admin:
-    newFile: !uuid 'd63f0c228fa1c6211d0e78d48864a2a0321b49ce'
-    oldFile: !uuid '10c06325e9daee2b3e7c1a1e156adff4d3f2e460'
-  /src/admin/Bootstrap.Admin:
-    newFile: !uuid '7af9a51608fb86ce0b7a94c6baf51d8abdfa673b'
-    oldFile: !uuid '46c4a6a67c505223a7bb185afc705496d8c4bdca'
-  /src/admin/Bootstrap.Admin/wwwroot:
-    newFile: !uuid '76ba85cbaaf19dbbc2ec803d8a1d64035a260e24'
-    oldFile: !uuid 'd3f54865f660710db357b6548319654b097c7487'
-  /src/admin/Bootstrap.Admin/wwwroot/js:
-    newFile: !uuid '45aad6978e4d86626b5d6f68a766a59e16694615'
-    oldFile: !uuid '5aa87d6a1fdaad7293c0708da2f7e7dad0bc2cf2'
-  /src/admin/Bootstrap.Admin/wwwroot/js/logins.js:
-    newFile: !uuid '1c7b5b28c4279285519ee6fb7671c348d9bd712a'
-    oldFile: !uuid 'e3dfd7469bd99afe9789a6302eab5d9f5b08b4ca'
-  /src/admin/Bootstrap.Admin/wwwroot/js/logs.js:
-    newFile: !uuid '8edcda3bf0e50848a1622531ec1ee6c6c4bf803b'
-    oldFile: !uuid '82abfe45b97998685b3b70baca708e34a2e19167'
-  /src/admin/Bootstrap.Admin/wwwroot/js/sql.js:
-    newFile: !uuid '3036975898f1258f7f8b197949335b4529bf50bd'
-    oldFile: !uuid '5e0ab2bace83d0f8e7886e6f1e13bd7ec2d77360'
-  /src/admin/Bootstrap.Admin/wwwroot/js/traces.js:
-    newFile: !uuid '0cfd6ac3d887b516f5eb361d42cbea64f247398e'
-    oldFile: !uuid '4154e763492167d0ef863d8b1ab0159d707b89ef'
-gitCommitId: !uuid 'b0ac8c854567c08caf15171da3517bef405c034f'
+  /test:
+    newFile: !uuid '1d5c99f5f46a2ada9655735f71234dc3e958cd4d'
+    oldFile: !uuid 'e92bd733315cd9def6cf5e9ce19ef09d2f0b2cd7'
+  /test/UnitTest:
+    newFile: !uuid '639f2c9e19cd8d52ba1ed777430c5fcb222f5668'
+    oldFile: !uuid '51c49e522adf77fe7c58047aefab91f61fb33276'
+  /test/UnitTest/Bootstrap.DataAccess:
+    newFile: !uuid 'c0e419eba14dc28cadf2ccefdd3c9e3d1eb54b52'
+    oldFile: !uuid 'd58326dc9cfd6069e65c4978048f6bae86960a3a'
+  /test/UnitTest/Bootstrap.DataAccess/SQLServer:
+    newFile: !uuid '45125b50dde91cfd68b4989efa3436ac933c7eb4'
+    oldFile: !uuid '3da615e083322c7c5a05bbfce032bfde6d7288d3'
+  /test/UnitTest/Bootstrap.DataAccess/SQLServer/DictsTest.cs:
+    newFile: !uuid '276addbf55970e8c1cba91e3dbb512bf7c71fc1a'
+    oldFile: !uuid '5340cd19d138edcb6d52ef91005cead367213d0e'
+gitCommitId: !uuid 'f66aac9d304967492dbe2e76aba37770e96fc9f2'
 renames: {
   }
-revisionId: 2182
+revisionId: 2183
