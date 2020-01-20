@@ -3,36 +3,24 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid '81253699ead041aeaa5afd6eb566de68a7787f7a'
-    oldFile: !uuid '51fe4fc27970df1e91803c68236e50f73b6ab170'
+    newFile: !uuid '345206cb0f4a834bf151e1e309fe4d4c74bdfd2e'
+    oldFile: !uuid '81253699ead041aeaa5afd6eb566de68a7787f7a'
   /src/admin:
-    newFile: !uuid 'e7fcef50233b0cd9311ee406233fd05effa76ce5'
-    oldFile: !uuid '843d74f8cd12a03a662c3da0807808dfbc0fb2cc'
+    newFile: !uuid 'ec206bdcff6b41bd5c13aeb8d15c7a619658bc8d'
+    oldFile: !uuid 'e7fcef50233b0cd9311ee406233fd05effa76ce5'
   /src/admin/Bootstrap.Admin:
-    newFile: !uuid 'adfd24ea744f95052f19970c8d42db8422d31f3f'
-    oldFile: !uuid '6e1d73c32c780f96a9628890f3b6873dad6ec76d'
+    newFile: !uuid 'b7819b7d10911abdbe592770eda8e372a6fc6a22'
+    oldFile: !uuid 'adfd24ea744f95052f19970c8d42db8422d31f3f'
   /src/admin/Bootstrap.Admin/Components:
-    newFile: !uuid '0c6a034aaee5094412b63d59869ee25037caec32'
-    oldFile: !uuid '10fcf43a9225b6e2f212e9a9e8b887266eb329e1'
-  /src/admin/Bootstrap.Admin/Components/ToastBase.cs:
-    newFile: !uuid 'bb6dffeffc6a542de3bfc4da2f726cffbae84b88'
-    oldFile: !uuid '5edfaeeb0d8573fd47fe6ed039d412002ad78fc5'
-  /src/admin/Bootstrap.Admin/Extensions:
-    newFile: !uuid '95d4f9e2fa93beeff66d6c33c7fd645eee580139'
-    oldFile: !uuid '860182365523c0bbf1b9cf479cde6607abeedd79'
-  /src/admin/Bootstrap.Admin/Extensions/JSRuntimeExtensions.cs:
-    newFile: !uuid '8bfa3dde1b60e663abc81780b0a3875728e65082'
-    oldFile: !uuid '8aab85957d2f2ed7d676fd5071d54897d8a3f1c4'
-  /src/admin/Bootstrap.Admin/wwwroot:
-    newFile: !uuid 'a80147269d01f6c2a001e16b62518177e2ec9736'
-    oldFile: !uuid '04601a0f22467ec2e22b2644ecc266959cb909f6'
-  /src/admin/Bootstrap.Admin/wwwroot/js:
-    newFile: !uuid 'a4ef339886349710aa327bcec5003345b16678b5'
-    oldFile: !uuid '4d58e8f17f4c759b47350a60aeb95cfbbddcdd74'
-  /src/admin/Bootstrap.Admin/wwwroot/js/ba.blazor.js:
-    newFile: !uuid '9e13acf569c10f7733748528ab83b469853fe77e'
-    oldFile: !uuid 'b21a56756a9eb2b96edfcfd2b13004955c00d2e6'
-gitCommitId: !uuid '5159ed3f196a57ef08e9f812d79508f043480b80'
+    newFile: !uuid '9637fa0aea6aea6917ef64feda00a5a906ec8397'
+    oldFile: !uuid '0c6a034aaee5094412b63d59869ee25037caec32'
+  /src/admin/Bootstrap.Admin/Components/PageContent.cs:
+    newFile: !uuid 'bd179f710c2c84512f2a512685b07ee181afd9e7'
+    oldFile: !uuid 'd2495c649235a8b5cdb2672a69bbe35aad116053'
+  /src/admin/Bootstrap.Admin/Components/TabSetBase.cs:
+    newFile: !uuid 'a1a89c95c2f311e78920edff853828342cc58184'
+    oldFile: !uuid '8262c476d104fb8fbde5e6dd7bae12998691b4fb'
+gitCommitId: !uuid 'e2cb79b4ec7998146de0dcaf8faf4c1dd49eba7f'
 renames: {
   }
-revisionId: 2190
+revisionId: 2191
