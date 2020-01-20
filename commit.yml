@@ -3,21 +3,79 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid 'b3876055393ba7eb2992b0dacaf0235ead2e85dd'
-    oldFile: !uuid '2f8f437e91382285f4a695c17bff211fbf8f4320'
+    newFile: !uuid '51fe4fc27970df1e91803c68236e50f73b6ab170'
+    oldFile: !uuid 'b3876055393ba7eb2992b0dacaf0235ead2e85dd'
   /src/admin:
-    newFile: !uuid '4c3f755326eec5bb229734d696ab45bf866f76ed'
-    oldFile: !uuid '6572e21e69450368dc8cc2f1193b4b5b91b4b9d0'
+    newFile: !uuid '843d74f8cd12a03a662c3da0807808dfbc0fb2cc'
+    oldFile: !uuid '4c3f755326eec5bb229734d696ab45bf866f76ed'
   /src/admin/Bootstrap.Admin:
-    newFile: !uuid '9cbc1a94ff3e198766c199b85a40fd7b6396b36e'
-    oldFile: !uuid '872ddbe779837fb24d5cb22f67f11c48fd49f917'
+    newFile: !uuid '6e1d73c32c780f96a9628890f3b6873dad6ec76d'
+    oldFile: !uuid '9cbc1a94ff3e198766c199b85a40fd7b6396b36e'
   /src/admin/Bootstrap.Admin/Components:
-    newFile: !uuid 'b219269631a5d59616b13e5e7a8af5d92e57079e'
-    oldFile: !uuid 'b5e96c2499c9097a4eed1084057a307e482cb9e8'
-  /src/admin/Bootstrap.Admin/Components/PageContent.cs:
-    newFile: !uuid 'd2495c649235a8b5cdb2672a69bbe35aad116053'
-    oldFile: !uuid '2b576bdfee8d078849a2dc0a1bb32e028a5b478b'
-gitCommitId: !uuid '4b3e6fd04c4157839db97c824904792a0d6954c3'
-renames: {
-  }
-revisionId: 2188
+    newFile: !uuid '10fcf43a9225b6e2f212e9a9e8b887266eb329e1'
+    oldFile: !uuid 'b219269631a5d59616b13e5e7a8af5d92e57079e'
+  /src/admin/Bootstrap.Admin/Components/IRules.cs:
+    newFile: !uuid '3a1e672dd207ee81ebc23f8a9953fadf7a5acd45'
+    oldFile: null
+  /src/admin/Bootstrap.Admin/Components/LgbInputBase.cs:
+    newFile: !uuid 'f706352e49c698b22e071845ab1ed5c37afae34b'
+    oldFile: null
+  /src/admin/Bootstrap.Admin/Components/LgbInputText.cs:
+    newFile: !uuid '1e9890a0949b0c09ab151f916c492b9fb5a9e8e4'
+    oldFile: null
+  /src/admin/Bootstrap.Admin/Components/LgbInputTextBase.cs:
+    newFile: null
+    oldFile: !uuid 'da9796cfc60805eb6494b094dd1f5cb031c9aa40'
+  /src/admin/Bootstrap.Admin/Components/QueryInputTextBase.cs:
+    newFile: null
+    oldFile: !uuid '527e5c058ec849cb62e19c12998155b391a3106f'
+  /src/admin/Bootstrap.Admin/Components/SelectBase.cs:
+    newFile: !uuid 'bb5fa7c3ca9b5cc5bd4678f912e52301708546b3'
+    oldFile: !uuid '4b790b9e9ad95e1030b43a872c43959cb7feab05'
+  /src/admin/Bootstrap.Admin/Components/ValidateInputBase.cs:
+    newFile: !uuid 'b956506dce46a28c418112857c0ad5288f947df8'
+    oldFile: !uuid 'f38b61eb21564f9f83d6a017544a5748cdcf6653'
+  /src/admin/Bootstrap.Admin/Components/ValidatorComponentBase.cs:
+    newFile: !uuid 'f4eace287a529e0060ddad6bd4cb113836927412'
+    oldFile: !uuid 'a1528270b7f773935b2c0df84b84c4077a1454de'
+  /src/admin/Bootstrap.Admin/Extensions:
+    newFile: !uuid '860182365523c0bbf1b9cf479cde6607abeedd79'
+    oldFile: !uuid 'c71ba91ac7990723c7d69f1920f4475057f7cae3'
+  /src/admin/Bootstrap.Admin/Extensions/DisplayNamesExtensions.cs:
+    newFile: !uuid '9eab8d6ddba78e20d25f8d088eeb2fbecbe8f385'
+    oldFile: !uuid 'ba419bdca6a5f5ccef688a1c09f87f30ad8ca826'
+  /src/admin/Bootstrap.Admin/Pages:
+    newFile: !uuid 'e017b3ae98d103af79027b54fb29e61b242e0125'
+    oldFile: !uuid 'fac74e80dfa5515568e8ca93528d380fc2bbff79'
+  /src/admin/Bootstrap.Admin/Pages/Admin:
+    newFile: !uuid 'b25fd5c4ac628800a7d2fff28cbd261bcb17738b'
+    oldFile: !uuid '97d0c144241258544e249623f46dbb1f047b5729'
+  /src/admin/Bootstrap.Admin/Pages/Admin/Menus.razor:
+    newFile: !uuid 'a3100691545c3bfa46f991a1ee3b55cfef09b4a9'
+    oldFile: !uuid 'fecf0af70e92875e18e373ff61b2df6b9904404d'
+  /src/admin/Bootstrap.Admin/Pages/Components:
+    newFile: !uuid '642d04fde6786026e2af92a9b942e59c997c5d96'
+    oldFile: !uuid '5b7864ea53b7d12aa44891c43848bd0705645519'
+  /src/admin/Bootstrap.Admin/Pages/Components/MenusBase.cs:
+    newFile: !uuid '56701589383b7d7cb3e6ab74381905ef08f6d620'
+    oldFile: null
+  /src/admin/Bootstrap.Admin/Pages/Components/QueryPageBase.cs:
+    newFile: !uuid '00c0101dadb099f9bdae323e68d00bd344f69475'
+    oldFile: !uuid '19870852276a9e4283963d2a26305f938d2913ba'
+  /src/admin/Bootstrap.Admin/Shared:
+    newFile: !uuid 'b00037bee2e49001d021a04b6d4bfcfd868ca1cb'
+    oldFile: !uuid 'fd6e901450857dcbda63d87a2770372a3a97fb8f'
+  /src/admin/Bootstrap.Admin/Shared/LgbInput.razor:
+    newFile: !uuid 'f984585290589938962749ff201b4e40b4551102'
+    oldFile: null
+  /src/admin/Bootstrap.Admin/Shared/LgbInputText.razor:
+    newFile: null
+    oldFile: !uuid '61d08f6cafb4df66a05e4e11d5afbe7c217c5248'
+  /src/admin/Bootstrap.Admin/Shared/Select.razor:
+    newFile: !uuid 'fc3d990030e939cf1e852e71cc415b3303faa90b'
+    oldFile: !uuid 'fb3b295e0869bf19d5856acc5fa03ce4ede87418'
+gitCommitId: !uuid 'eb7ccebf90d072c8da6c8004be14aa5c8c982140'
+renames:
+  /src/admin/Bootstrap.Admin/Components/LgbInputBase.cs: /src/admin/Bootstrap.Admin/Components/LgbInputTextBase.cs
+  /src/admin/Bootstrap.Admin/Shared/LgbInput.razor: /src/admin/Bootstrap.Admin/Shared/LgbInputText.razor
+revisionId: 2189
