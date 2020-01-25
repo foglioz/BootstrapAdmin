@@ -3,27 +3,24 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid 'bcda8b5826ad92cf8f21be4bba3785ca3c38f2cb'
-    oldFile: !uuid 'd50a21f0c790cb211ec6c63ce8804d84e7c93fa7'
-  /src/admin:
-    newFile: !uuid 'd7ee25a522a2514cca9a0a27be9be4c21709e5cb'
-    oldFile: !uuid '9d5079d5efbf2a5698d7c2199788f378c1d5eab3'
-  /src/admin/Bootstrap.Admin:
-    newFile: !uuid 'd8605a766762128f369fe9432b816345d3070298'
-    oldFile: !uuid '0d9e1f48a0fa30cd65fa899a6504eb9a67c61841'
-  /src/admin/Bootstrap.Admin/wwwroot:
-    newFile: !uuid 'c44daf3b5392127eb1c69fb25872de0c3e25a9b0'
-    oldFile: !uuid '063d24cf03b7a4461a2ec39b370a6d6029a0a2f6'
-  /src/admin/Bootstrap.Admin/wwwroot/lib:
-    newFile: !uuid '782beebfd305fa807d763186feb8e6df711a2871'
-    oldFile: !uuid '62014fa84712106895e1f25cb94b2e96dca04426'
-  /src/admin/Bootstrap.Admin/wwwroot/lib/longbow:
-    newFile: !uuid 'bd68000bc1462892ac106f985b50b8c20638d2ad'
-    oldFile: !uuid 'bb7a565d0b4bad0763c0462e882ba455534b199e'
-  /src/admin/Bootstrap.Admin/wwwroot/lib/longbow/longbow.common.js:
-    newFile: !uuid '52ae9187010d7ad3cd2118e5a02ec17a15f305f2'
-    oldFile: !uuid 'ef18e1cd1479caddd2ea28168ceb266581975f97'
-gitCommitId: !uuid 'f171685d1cdb2fc3c24e81adef5f817124598164'
+    newFile: !uuid '26741b980bde9c76787eb73f2204065ca9a573c0'
+    oldFile: !uuid 'bcda8b5826ad92cf8f21be4bba3785ca3c38f2cb'
+  /src/client:
+    newFile: !uuid 'f87a62ccc8f317b660384e1e625fcafbfafe1fa1'
+    oldFile: !uuid '95ff86ca40a4f225726c5b656140ac8a302e1812'
+  /src/client/Bootstrap.Client:
+    newFile: !uuid '0bdd4d6a1b78d6b5a176e7f9172e8330592d9cba'
+    oldFile: !uuid '2f7a1930f738290a7be671d48d152ccfc82e05c1'
+  /src/client/Bootstrap.Client/wwwroot:
+    newFile: !uuid '558b484c2c0bdd8f32d18d906f74232c4759072c'
+    oldFile: !uuid '04489c499d7cf1e68ac8babcbf67a91bd8088316'
+  /src/client/Bootstrap.Client/wwwroot/css:
+    newFile: !uuid 'd6d35f150363c7637c73b97824e3f8f173d4921a'
+    oldFile: !uuid 'b2112354edcb86889b3095b49908389e6552f15d'
+  /src/client/Bootstrap.Client/wwwroot/css/site.css:
+    newFile: !uuid '58ff7379c629d8eb73b38c623cd086d8070d5d20'
+    oldFile: !uuid 'bed2bf45d2496fc6dba8ded5c0334dc7a45bcf7b'
+gitCommitId: !uuid '09e72eb0ee0d0b2f5d69363626a6902070043d66'
 renames: {
   }
-revisionId: 2199
+revisionId: 2200
