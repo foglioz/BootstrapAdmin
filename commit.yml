@@ -3,60 +3,27 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid '07f653a84987151ca6d8849453b502a556c69079'
-    oldFile: !uuid 'b8a98fdff0a2cd19830c0b93ccd6139d5307f3b5'
+    newFile: !uuid '07923edd3ee5dadf4ebd7875154878dc0ce229f8'
+    oldFile: !uuid '07f653a84987151ca6d8849453b502a556c69079'
   /src/admin:
-    newFile: !uuid 'af50a158a87d2bf8cc46403f9211a802671f7eab'
-    oldFile: !uuid '9ef08ef09a1e6d65ccabb4f40f34f19f5458af22'
+    newFile: !uuid 'c1612b4cd5e444b67a580dfeaf97bd679e236496'
+    oldFile: !uuid 'af50a158a87d2bf8cc46403f9211a802671f7eab'
   /src/admin/Bootstrap.Admin:
-    newFile: !uuid 'f3e5e48ec829a84927cac458e29d1cfd1285d8a6'
-    oldFile: !uuid 'f79b114fc37e2f57cccebede5c6a0ed328f17da0'
-  /src/admin/Bootstrap.Admin/Bootstrap.Admin.csproj:
-    newFile: !uuid '177f1eb38023350f0658b8a194686abcab7d9a9e'
-    oldFile: !uuid '9e7c2d752d4d09a8a6265236230e87f57b7faf5b'
-  /src/admin/Bootstrap.DataAccess:
-    newFile: !uuid '5d16de62f04f572ca2989d0e2357b461bc8fd59e'
-    oldFile: !uuid '6c7c7c3bcd0d4b6271ef44924e52651ba0d41544'
-  /src/admin/Bootstrap.DataAccess.MongoDB:
-    newFile: !uuid '496eaca7237adb1ed297e14c7bc76c255f36d5d7'
-    oldFile: !uuid 'f59589529c31d877d8cb6baaa476427f6884b555'
-  /src/admin/Bootstrap.DataAccess.MongoDB/Bootstrap.DataAccess.MongoDB.csproj:
-    newFile: !uuid 'd42e75ad4761960a1de7587bd0a5619fdc8f5486'
-    oldFile: !uuid '27f112c13d6da89974c9033976a7a1269d3468cd'
-  /src/admin/Bootstrap.DataAccess/Bootstrap.DataAccess.csproj:
-    newFile: !uuid 'd0e73627326b78c1fb6c10ed0dc7d82adf4f4943'
-    oldFile: !uuid '5442cfcd61070d2128725fa13fae50c55a449ab7'
-  /src/client:
-    newFile: !uuid '5243821f0ed3c955712840c629d8ab5361cb6ce3'
-    oldFile: !uuid 'f87a62ccc8f317b660384e1e625fcafbfafe1fa1'
-  /src/client/Bootstrap.Client:
-    newFile: !uuid '2dd285b37fa1a942ab1b4fe00edd8c71ddda81f2'
-    oldFile: !uuid '0bdd4d6a1b78d6b5a176e7f9172e8330592d9cba'
-  /src/client/Bootstrap.Client.DataAccess:
-    newFile: !uuid '00d654854fc06ed8bce1355c8dd231abfa739c57'
-    oldFile: !uuid '97d103be2c12309b25e5cf3bb8b471295c20f1d8'
-  /src/client/Bootstrap.Client.DataAccess.MongoDB:
-    newFile: !uuid '99803575e345b2fc0d90a20c86c77e3fd11702d0'
-    oldFile: !uuid '3d28e16704bfc3b23b3174ee61082f5bb0e2e9c3'
-  /src/client/Bootstrap.Client.DataAccess.MongoDB/Bootstrap.Client.DataAccess.MongoDB.csproj:
-    newFile: !uuid '7a36c5b3fe333ae8a0d2cf5c6c18f28488ea5930'
-    oldFile: !uuid '42c6d4cb2d10bb3e29921a5d286fbb7fc2044947'
-  /src/client/Bootstrap.Client.DataAccess/Bootstrap.Client.DataAccess.csproj:
-    newFile: !uuid 'f3f01068e6a47e52d85210df1ce623cfb236f542'
-    oldFile: !uuid '6591aaf3069e91c309ae57ddfdf63cfb0782b5f8'
-  /src/client/Bootstrap.Client/Bootstrap.Client.csproj:
-    newFile: !uuid '06f5553a878fac943ebf9988233661d1665bd1df'
-    oldFile: !uuid '2ec200a9a8a6cf1b52b4f327d16905241f2c7c73'
-  /test:
-    newFile: !uuid 'f61421c9cb64991ec0b1a010782c470573a7fe43'
-    oldFile: !uuid '1d5c99f5f46a2ada9655735f71234dc3e958cd4d'
-  /test/UnitTest:
-    newFile: !uuid '273659c0ff721186c615c17002261ca1c4147fac'
-    oldFile: !uuid '639f2c9e19cd8d52ba1ed777430c5fcb222f5668'
-  /test/UnitTest/UnitTest.csproj:
-    newFile: !uuid '1201c7472bb8945e57dc875d1a1232d85132fd87'
-    oldFile: !uuid 'b9d297df4498fc1edc83b3fa11986562e2883f8d'
-gitCommitId: !uuid 'cd3817dfb3e77b4cc6ed8ecb0f967783303e35f0'
-renames: {
-  }
-revisionId: 2208
+    newFile: !uuid 'b875d31029c1a48e4a8b278e77d4a06dd4cfea7c'
+    oldFile: !uuid 'f3e5e48ec829a84927cac458e29d1cfd1285d8a6'
+  /src/admin/Bootstrap.Admin/Startup.cs:
+    newFile: !uuid '6a286ea3ddc27e7be9278aeb3e2e64e4ae346f76'
+    oldFile: !uuid 'ef6c324314a7b60a827531844bff5d9c9c7d89a9'
+  /src/admin/Bootstrap.Admin/TaskLogHub.cs:
+    newFile: null
+    oldFile: !uuid '53e618e89574510bd4be0aac8313a6cae7983c26'
+  /src/admin/Bootstrap.Admin/Tasks:
+    newFile: !uuid '903f85bf88a84be66e83f617224aa0d2e530623d'
+    oldFile: !uuid '93668e4eb6f682971df65be930ef5cabe2363424'
+  /src/admin/Bootstrap.Admin/Tasks/TaskLogHub.cs:
+    newFile: !uuid '0e4df27efd50bae27549c19e215efbb703d49846'
+    oldFile: null
+gitCommitId: !uuid 'fdfce4e56d2b0806bc37eeb1e46c2ec9e939de25'
+renames:
+  /src/admin/Bootstrap.Admin/Tasks/TaskLogHub.cs: /src/admin/Bootstrap.Admin/TaskLogHub.cs
+revisionId: 2209
