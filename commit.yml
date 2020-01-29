@@ -3,27 +3,24 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid '07923edd3ee5dadf4ebd7875154878dc0ce229f8'
-    oldFile: !uuid '07f653a84987151ca6d8849453b502a556c69079'
+    newFile: !uuid 'ff4081c1b9b8ffa9d26ecdaf70d36e5d1c71a2e8'
+    oldFile: !uuid '07923edd3ee5dadf4ebd7875154878dc0ce229f8'
   /src/admin:
-    newFile: !uuid 'c1612b4cd5e444b67a580dfeaf97bd679e236496'
-    oldFile: !uuid 'af50a158a87d2bf8cc46403f9211a802671f7eab'
+    newFile: !uuid 'cd154c8dbb35b1541eb74a9d8a0b3b1d7dfc8251'
+    oldFile: !uuid 'c1612b4cd5e444b67a580dfeaf97bd679e236496'
   /src/admin/Bootstrap.Admin:
-    newFile: !uuid 'b875d31029c1a48e4a8b278e77d4a06dd4cfea7c'
-    oldFile: !uuid 'f3e5e48ec829a84927cac458e29d1cfd1285d8a6'
+    newFile: !uuid 'f8a9382f6c7200e15dd76bd7a6bab86b63c9f9e6'
+    oldFile: !uuid 'b875d31029c1a48e4a8b278e77d4a06dd4cfea7c'
   /src/admin/Bootstrap.Admin/Startup.cs:
-    newFile: !uuid '6a286ea3ddc27e7be9278aeb3e2e64e4ae346f76'
-    oldFile: !uuid 'ef6c324314a7b60a827531844bff5d9c9c7d89a9'
-  /src/admin/Bootstrap.Admin/TaskLogHub.cs:
-    newFile: null
-    oldFile: !uuid '53e618e89574510bd4be0aac8313a6cae7983c26'
+    newFile: !uuid 'f8921ebcd0c2e62109cd8aab0e46b50551113a54'
+    oldFile: !uuid '6a286ea3ddc27e7be9278aeb3e2e64e4ae346f76'
   /src/admin/Bootstrap.Admin/Tasks:
-    newFile: !uuid '903f85bf88a84be66e83f617224aa0d2e530623d'
-    oldFile: !uuid '93668e4eb6f682971df65be930ef5cabe2363424'
+    newFile: !uuid '0d14c2240e0a1038623feef3a9d82ac0ccab7806'
+    oldFile: !uuid '903f85bf88a84be66e83f617224aa0d2e530623d'
   /src/admin/Bootstrap.Admin/Tasks/TaskLogHub.cs:
-    newFile: !uuid '0e4df27efd50bae27549c19e215efbb703d49846'
-    oldFile: null
-gitCommitId: !uuid 'fdfce4e56d2b0806bc37eeb1e46c2ec9e939de25'
-renames:
-  /src/admin/Bootstrap.Admin/Tasks/TaskLogHub.cs: /src/admin/Bootstrap.Admin/TaskLogHub.cs
-revisionId: 2209
+    newFile: !uuid '3b4d66c607a3ceb63b391cbb41e3094bee2cb98a'
+    oldFile: !uuid '0e4df27efd50bae27549c19e215efbb703d49846'
+gitCommitId: !uuid 'b7bede89213395362a11e52ca4814de3734fe05c'
+renames: {
+  }
+revisionId: 2210
