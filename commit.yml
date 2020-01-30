@@ -3,24 +3,24 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid 'ff4081c1b9b8ffa9d26ecdaf70d36e5d1c71a2e8'
-    oldFile: !uuid '07923edd3ee5dadf4ebd7875154878dc0ce229f8'
+    newFile: !uuid 'fdbb8ec18b6c9aa942304f4f7ffa8c3eb272371b'
+    oldFile: !uuid 'ff4081c1b9b8ffa9d26ecdaf70d36e5d1c71a2e8'
   /src/admin:
-    newFile: !uuid 'cd154c8dbb35b1541eb74a9d8a0b3b1d7dfc8251'
-    oldFile: !uuid 'c1612b4cd5e444b67a580dfeaf97bd679e236496'
+    newFile: !uuid '2c2e62c84f7966f21dc4bbb1d71062c9fb9efbe7'
+    oldFile: !uuid 'cd154c8dbb35b1541eb74a9d8a0b3b1d7dfc8251'
   /src/admin/Bootstrap.Admin:
-    newFile: !uuid 'f8a9382f6c7200e15dd76bd7a6bab86b63c9f9e6'
-    oldFile: !uuid 'b875d31029c1a48e4a8b278e77d4a06dd4cfea7c'
-  /src/admin/Bootstrap.Admin/Startup.cs:
-    newFile: !uuid 'f8921ebcd0c2e62109cd8aab0e46b50551113a54'
-    oldFile: !uuid '6a286ea3ddc27e7be9278aeb3e2e64e4ae346f76'
-  /src/admin/Bootstrap.Admin/Tasks:
-    newFile: !uuid '0d14c2240e0a1038623feef3a9d82ac0ccab7806'
-    oldFile: !uuid '903f85bf88a84be66e83f617224aa0d2e530623d'
-  /src/admin/Bootstrap.Admin/Tasks/TaskLogHub.cs:
-    newFile: !uuid '3b4d66c607a3ceb63b391cbb41e3094bee2cb98a'
-    oldFile: !uuid '0e4df27efd50bae27549c19e215efbb703d49846'
-gitCommitId: !uuid 'b7bede89213395362a11e52ca4814de3734fe05c'
+    newFile: !uuid '80d71640f12285a784b73335d81386bae6e23746'
+    oldFile: !uuid 'f8a9382f6c7200e15dd76bd7a6bab86b63c9f9e6'
+  /src/admin/Bootstrap.Admin/Pages:
+    newFile: !uuid '15c69ddfda2460da7f19ea9ef362499b67503e74'
+    oldFile: !uuid '3d94f2578a6e531b059187be531b551d8fa8e621'
+  /src/admin/Bootstrap.Admin/Pages/Components:
+    newFile: !uuid 'b30bcab17f80e95e86671edc4bba3be26bf6aa06'
+    oldFile: !uuid '13e761ea251402d06f74eb62731f181175225a4f'
+  /src/admin/Bootstrap.Admin/Pages/Components/PageContent.cs:
+    newFile: !uuid '73204e778d4b5f9f99babe95f785be59f51674c5'
+    oldFile: !uuid '58bdafd11ecf32d4522084dd9b0991aab5fbf533'
+gitCommitId: !uuid '4010fb8efb175251bbaaf74136a388b3bcf5e198'
 renames: {
   }
-revisionId: 2210
+revisionId: 2211
