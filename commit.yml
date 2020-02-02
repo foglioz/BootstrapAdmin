@@ -3,30 +3,24 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid '513620e2895205ce33304746e631b2d386cff4ff'
-    oldFile: !uuid 'fa60b2e2d43f81ad57ea20f9eafbe8488dfcb780'
+    newFile: !uuid '4a3e07993d9546286d92309fd758f8d3dff2827f'
+    oldFile: !uuid '513620e2895205ce33304746e631b2d386cff4ff'
   /src/admin:
-    newFile: !uuid '06276095770934e41c60f0452c3d6735adb3ca42'
-    oldFile: !uuid '4bb421e66b528ad87aee2da1f94f2f4f3546faa4'
+    newFile: !uuid '420654df5ad53563f33edf8cc4ee84b7d337a14c'
+    oldFile: !uuid '06276095770934e41c60f0452c3d6735adb3ca42'
   /src/admin/Bootstrap.Admin:
-    newFile: !uuid 'c8934e12c35143dca321d585160c79a537f1ec94'
-    oldFile: !uuid '0f36b3de15d437d01d67a01411800362dee7ab58'
+    newFile: !uuid '999bbfa3e40184e65ea3505558365dbb3890270b'
+    oldFile: !uuid 'c8934e12c35143dca321d585160c79a537f1ec94'
   /src/admin/Bootstrap.Admin/Pages:
-    newFile: !uuid 'c91121aeb11d85ee23e54c258cc8d5ee51341c13'
-    oldFile: !uuid '8e0ff7545df4014c85b5d83b2351372b59289bc3'
+    newFile: !uuid '22674b710a4a4be0981e3e18dad0752430830b71'
+    oldFile: !uuid 'c91121aeb11d85ee23e54c258cc8d5ee51341c13'
   /src/admin/Bootstrap.Admin/Pages/Components:
-    newFile: !uuid '9384d6ed6e41e0fa06ab71a132df663341c44436'
-    oldFile: !uuid '0bf61ccc071521f762d90d93e4892ffdebb46337'
-  /src/admin/Bootstrap.Admin/Pages/Components/TableBase.cs:
-    newFile: !uuid '840a80665db73c97eac3b399735e91baff8ceedd'
-    oldFile: !uuid '2764a8c4e431d4208a2ff2265f8f78f05cf634a8'
-  /src/admin/Bootstrap.Admin/Pages/Shared:
-    newFile: !uuid 'e4f0862e273baa1edb8b70cbf408476db428fced'
-    oldFile: !uuid '4922b377b3b1e7a868569fcef742027bee0c2b86'
-  /src/admin/Bootstrap.Admin/Pages/Shared/EditPage.razor:
-    newFile: !uuid '12633ec6fc283d7c99a0b8cac951d81c80ff680e'
-    oldFile: !uuid '6945807621387b0cdf7eef63ca8c62dbf16129f6'
-gitCommitId: !uuid 'e1c6cf7a1ef62ba3a398ad0246a13d9d5d851a9d'
+    newFile: !uuid 'c5a6aeea5ebb595d60a6ea5eb27d059d18f19332'
+    oldFile: !uuid '9384d6ed6e41e0fa06ab71a132df663341c44436'
+  /src/admin/Bootstrap.Admin/Pages/Components/TableToolbarContent.cs:
+    newFile: !uuid 'c6dd27993dbefbf09f664c82b04deb0ae354d698'
+    oldFile: !uuid '92a3c7595e71223a969b37d2def6e8adf4bcce8e'
+gitCommitId: !uuid 'f0fff56a6b7daf164dda172010595c5c4296a401'
 renames: {
   }
-revisionId: 2221
+revisionId: 2222
