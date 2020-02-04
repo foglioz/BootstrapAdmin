@@ -3,24 +3,24 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid 'bba3f16adbccdb6d197146c4826dc0569694c9d7'
-    oldFile: !uuid '92ba90bd75645b21cad557e629ce4dabccdfc3d1'
+    newFile: !uuid 'b76caec4a319f6233a468760695157c17ccb5700'
+    oldFile: !uuid 'bba3f16adbccdb6d197146c4826dc0569694c9d7'
   /src/admin:
-    newFile: !uuid 'aa26704e28e9849a6a9f7774fea19ffa134c40a8'
-    oldFile: !uuid 'f5da8f0bb2b1e5ed1dd2143ac70bdfc2b248162d'
+    newFile: !uuid 'becf7163083a47ac09c5e9dba2e46b3891063c8d'
+    oldFile: !uuid 'aa26704e28e9849a6a9f7774fea19ffa134c40a8'
   /src/admin/Bootstrap.Admin:
-    newFile: !uuid 'd7507fa6ac1d87650d1f4f63263b9da9e01a0538'
-    oldFile: !uuid 'c497146a1e62e06e45ec07e3d21475139511b35b'
-  /src/admin/Bootstrap.Admin/Pages:
-    newFile: !uuid 'ef9ef3ed33462cd0f456fa84df961291440a4746'
-    oldFile: !uuid '00ca7cdd0201e8c01809d0d07cf21ae86f8d65ef'
-  /src/admin/Bootstrap.Admin/Pages/Extensions:
-    newFile: !uuid '148ad37b4691325ceda4502b32ae8c71642bbdd8'
-    oldFile: !uuid '34236e4d38a851faebb820a15f628be1bf28d5d5'
-  /src/admin/Bootstrap.Admin/Pages/Extensions/FieldIdentifierExtensions.cs:
-    newFile: !uuid '07380c51701914acc4b094a1caeb1dac2c3bac59'
-    oldFile: !uuid '2dfe35c9652ebdf2ccbc70b7f4c23951775e3b3c'
-gitCommitId: !uuid '4202871c298046abe7e5167dd7e1033a600db696'
+    newFile: !uuid '6ec419700b907e70bc77872438c6cd7f44ff58e9'
+    oldFile: !uuid 'd7507fa6ac1d87650d1f4f63263b9da9e01a0538'
+  /src/admin/Bootstrap.Admin/wwwroot:
+    newFile: !uuid '67b929b6dc791fc09d55f21c4b4e2746516e104e'
+    oldFile: !uuid 'a5efb50f04eca88e36aa0b479eb8e68c78aa78b7'
+  /src/admin/Bootstrap.Admin/wwwroot/css:
+    newFile: !uuid 'cbbfdc4fdb3fc1c3d080b11c9a121dfbfa68908d'
+    oldFile: !uuid 'dbcaeeea3ab32b65077e62a0c678310ea0673969'
+  /src/admin/Bootstrap.Admin/wwwroot/css/blazor.css:
+    newFile: !uuid 'b2797054988a4d1ec9e036be22dd54e1c65594dd'
+    oldFile: !uuid 'e667e34206fcb8b54b5ed52006d893d637d78dc7'
+gitCommitId: !uuid '45bf73114eba933567c781ae96f8a1123dd5f9dc'
 renames: {
   }
-revisionId: 2241
+revisionId: 2242
