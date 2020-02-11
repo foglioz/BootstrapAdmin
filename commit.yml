@@ -3,36 +3,30 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid 'c175376f727c14f95f33b9d54f331eeaa1218893'
-    oldFile: !uuid 'fc6421775047953ca25ef354535640d3440441c9'
+    newFile: !uuid '7fce1d31aa6660676a899247a620578522ded630'
+    oldFile: !uuid 'c175376f727c14f95f33b9d54f331eeaa1218893'
   /src/admin:
-    newFile: !uuid 'f174a2b5d09c34f96bbc251b30b8d73ed65df45b'
-    oldFile: !uuid '9086b2f97b8dc9e28079e5273254dff97a120f1e'
+    newFile: !uuid 'd9b85cc56f00cd1c707e5f7a4b496fe6058c2df9'
+    oldFile: !uuid 'f174a2b5d09c34f96bbc251b30b8d73ed65df45b'
   /src/admin/Bootstrap.Admin:
-    newFile: !uuid '23d4ec7f5551adfbfd97d44ff14d6f533d4dd9c8'
-    oldFile: !uuid '4f22119e9a2de61b141f0dedced646e73da77c30'
+    newFile: !uuid '5d11591a44d9f66ba004440f78b69ac12b77c05d'
+    oldFile: !uuid '23d4ec7f5551adfbfd97d44ff14d6f533d4dd9c8'
   /src/admin/Bootstrap.Admin/Pages:
-    newFile: !uuid '5f561f2d54bbd33d103cc3d5a3dae1959b346cfe'
-    oldFile: !uuid '9497fd0a83f7dd3a3a6a936cd2fdf528dfcb3c38'
+    newFile: !uuid '3cf6ca96da7bf9c3a3a0d0f39e49bdc10b308ed9'
+    oldFile: !uuid '5f561f2d54bbd33d103cc3d5a3dae1959b346cfe'
   /src/admin/Bootstrap.Admin/Pages/Components:
-    newFile: !uuid '35a953733faa4ad874049eff97ce6eddf342bd8c'
-    oldFile: !uuid '0857b99ee0c6973afc4d55fc44f8db6448249c12'
-  /src/admin/Bootstrap.Admin/Pages/Components/HeaderBase.cs:
-    newFile: !uuid '809084f85355465707c3498a5821cbd89728f542'
-    oldFile: !uuid '828c1b95de92c2bbda42e0886effc112b382fc06'
-  /src/admin/Bootstrap.Admin/Pages/Extensions:
-    newFile: !uuid '4bdcb540ef305a71be214c96f34faf418a64f152'
-    oldFile: !uuid '11ff2f9d77fb06119438200222cc223b6d294b4a'
-  /src/admin/Bootstrap.Admin/Pages/Extensions/UrlHelperExtensions.cs:
-    newFile: !uuid 'c9d1d51926b5832c1239b2bf7788f4dec200f66e'
-    oldFile: !uuid '26ab35d184c3e6f1fc0b94f8f8760a8325cb6998'
+    newFile: !uuid 'c55be2cd42d60f26316b1ecebc6d23dfa9f83db1'
+    oldFile: !uuid '35a953733faa4ad874049eff97ce6eddf342bd8c'
+  /src/admin/Bootstrap.Admin/Pages/Components/SideBarBase.cs:
+    newFile: !uuid '26f718ab0de55c9090ad4b576ca20f17b7c4c35a'
+    oldFile: !uuid '01ebdbc7dae2f8b5d4a98ffb2b1f6a959b147044'
   /src/admin/Bootstrap.Admin/Pages/Shared:
-    newFile: !uuid 'c7f3427b5729d926cb64d7bb9cfdbdea3e4641bc'
-    oldFile: !uuid 'ebf99a6abe1e1bb95a6ce74d8ba29775be907947'
-  /src/admin/Bootstrap.Admin/Pages/Shared/Header.razor:
-    newFile: !uuid '63918d1b115fdf34b80c564fede62e2839d7cce6'
-    oldFile: !uuid '262dc297266edf998528ce1a664f4e52ed9533d5'
-gitCommitId: !uuid '4bb1612b3f56e189b21e21debe7b57e00f0b34ec'
+    newFile: !uuid 'ce455b177a4d9d6d153cc30149098952a0fe1957'
+    oldFile: !uuid 'c7f3427b5729d926cb64d7bb9cfdbdea3e4641bc'
+  /src/admin/Bootstrap.Admin/Pages/Shared/SideBar.razor:
+    newFile: !uuid '0a3ed0d48d6510ef8f151ff786358449c798044b'
+    oldFile: !uuid 'a584fc657c028fdc2d29e4e24f5bc388c266cd57'
+gitCommitId: !uuid '186765376782de3d992ca249ce98604d250f8b07'
 renames: {
   }
-revisionId: 2263
+revisionId: 2264
