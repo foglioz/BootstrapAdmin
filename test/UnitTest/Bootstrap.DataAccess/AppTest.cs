@@ -2,9 +2,8 @@
 using System.Linq;
 using Xunit;
 
-namespace Bootstrap.DataAccess.SqlServer
+namespace Bootstrap.DataAccess
 {
-    [Collection("SQLServerContext")]
     public class AppTest
     {
         [Fact]

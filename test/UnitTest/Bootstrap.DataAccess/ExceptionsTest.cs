@@ -5,7 +5,6 @@ using Xunit;
 
 namespace Bootstrap.DataAccess.SqlServer
 {
-    [Collection("SQLServerContext")]
     public class ExceptionsTest
     {
         [Fact]

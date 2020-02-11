@@ -7,9 +7,8 @@ using System.Net.Http;
 using System.Text.Json;
 using Xunit;
 
-namespace Bootstrap.DataAccess.SqlServer
+namespace Bootstrap.DataAccess
 {
-    [Collection("SQLServerContext")]
     public class DictsTest
     {
         protected virtual string DatabaseName { get; set; } = "SQLServer";

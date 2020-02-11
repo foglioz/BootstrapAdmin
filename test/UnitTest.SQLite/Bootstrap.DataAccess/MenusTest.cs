@@ -2,9 +2,9 @@
 using System.Linq;
 using Xunit;
 
-namespace Bootstrap.DataAccess.SqlServer
+namespace Bootstrap.DataAccess
 {
-    [Collection("SQLServerContext")]
+    [Collection("Login")]
     public class MenusTest
     {
         [Fact]

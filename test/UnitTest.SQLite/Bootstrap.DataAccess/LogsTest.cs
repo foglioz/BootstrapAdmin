@@ -2,9 +2,9 @@
 using Xunit;
 using System;
 
-namespace Bootstrap.DataAccess.SqlServer
+namespace Bootstrap.DataAccess
 {
-    [Collection("SQLServerContext")]
+    [Collection("Login")]
     public class LogsTest
     {
         [Fact]
