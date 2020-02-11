@@ -33,6 +33,16 @@ namespace Bootstrap.Admin.Api
             Assert.Single(qd.rows);
         }
 
+        [Theory()]
+        [InlineData("个人中心")]
+        [InlineData("首页")]
+        public async void Search_Ok(string search)
+        {
+            // 菜单 系统菜单 系统使用条件
+            var qd = await Client.GetAsJsonAsync<QueryData<object>>($"?search={search}&sort=&order=&offset=0&limit=20&category=&name=&define=0&_=1547608210979");
+            Assert.NotEmpty(qd.rows);
+        }
+
         [Fact]
         public async void PostAndDelete_Ok()
         {
