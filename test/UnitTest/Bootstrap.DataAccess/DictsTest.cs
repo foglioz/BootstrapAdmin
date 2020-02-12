@@ -9,10 +9,9 @@ using Xunit;
 
 namespace Bootstrap.DataAccess
 {
+    [Collection("Login")]
     public class DictsTest
     {
-        protected virtual string DatabaseName { get; set; } = "SQLServer";
-
         [Fact]
         public void SaveAndDelete_Ok()
         {
@@ -186,6 +185,38 @@ namespace Bootstrap.DataAccess
         public void RetrieveEnableBlazor_Ok()
         {
             Assert.False(DictHelper.RetrieveEnableBlazor());
+        }
+
+        [Fact]
+        public void RetrieveHomeUrl_Ok()
+        {
+            Assert.Equal("~/Home/Index", DictHelper.RetrieveHomeUrl("Admin", ""));
+            Assert.Equal("http://localhost:49185/", DictHelper.RetrieveHomeUrl("Admin", "Demo"));
+            Assert.Equal("~/Home/Index", DictHelper.RetrieveHomeUrl("Admin", "BA"));
+
+            // 开启默认程序功能
+            DictHelper.SaveSettings(new BootstrapDict[] {
+                new BootstrapDict()
+                {
+                    Category = "网站设置",
+                    Name = "默认应用程序",
+                    Code = "1"
+                }
+            });
+
+            var defaultApp = DictHelper.RetrieveDefaultApp();
+            Assert.True(defaultApp);
+
+            // 关闭默认程序功能
+            DictHelper.SaveSettings(new BootstrapDict[] {
+                new BootstrapDict()
+                {
+                    Category = "网站设置",
+                    Name = "默认应用程序",
+                    Code = "0"
+                }
+            });
+            Assert.Equal("~/Home/Index", DictHelper.RetrieveHomeUrl("Admin", "BA"));
         }
 
         #region Private Class For Test

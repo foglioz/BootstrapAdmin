@@ -1,8 +1,9 @@
 ﻿using System.Linq;
 using Xunit;
 
-namespace Bootstrap.DataAccess.SqlServer
+namespace Bootstrap.DataAccess
 {
+    [Collection("Login")]
     public class GroupsTest
     {
         [Fact]

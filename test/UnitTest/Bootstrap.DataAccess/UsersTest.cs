@@ -3,12 +3,12 @@ using System;
 using System.Linq;
 using Xunit;
 
-namespace Bootstrap.DataAccess.SqlServer
+namespace Bootstrap.DataAccess
 {
     /// <summary>
     /// 
     /// </summary>
-    [Collection("SQLServerContext")]
+    [Collection("Login")]
     public class UsersTest
     {
         /// <summary>

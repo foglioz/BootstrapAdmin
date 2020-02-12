@@ -1,8 +1,9 @@
 ﻿using System;
 using Xunit;
 
-namespace Bootstrap.DataAccess.SqlServer
+namespace Bootstrap.DataAccess
 {
+    [Collection("Login")]
     public class MessagesTest
     {
         [Fact]

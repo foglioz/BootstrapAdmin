@@ -4,6 +4,7 @@ using Xunit;
 
 namespace Bootstrap.DataAccess
 {
+    [Collection("Login")]
     public class AppTest
     {
         [Fact]

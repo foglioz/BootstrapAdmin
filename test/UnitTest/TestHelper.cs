@@ -1,10 +1,6 @@
 ﻿using Bootstrap.DataAccess;
-using Longbow.Data;
-using Microsoft.AspNetCore.Hosting;
-using Microsoft.Extensions.Configuration;
 using PetaPoco;
 using System;
-using System.Collections.Generic;
 using System.IO;
 
 namespace UnitTest
@@ -31,36 +27,6 @@ namespace UnitTest
         {
             var soluFolder = RetrieveSolutionPath();
             return Path.Combine(soluFolder, folder);
-        }
-
-        public static void ConfigureWebHost(IWebHostBuilder builder, DatabaseProviderType providerName = DatabaseProviderType.SqlServer)
-        {
-            if (providerName == DatabaseProviderType.SQLite)
-            {
-                builder.ConfigureAppConfiguration(app => app.AddInMemoryCollection(new KeyValuePair<string, string>[] {
-                    new KeyValuePair<string, string>("DB:0:Enabled", "false"),
-                    new KeyValuePair<string, string>("DB:1:Enabled", "true")
-                }));
-            }
-
-            if (providerName == DatabaseProviderType.MySql)
-            {
-                builder.ConfigureAppConfiguration(app => app.AddInMemoryCollection(new KeyValuePair<string, string>[] {
-                    new KeyValuePair<string, string>("DB:0:Enabled", "false"),
-                    new KeyValuePair<string, string>("DB:1:Enabled", "false"),
-                    new KeyValuePair<string, string>("DB:2:Enabled", "true")
-                }));
-            }
-
-            if (providerName == DatabaseProviderType.Npgsql)
-            {
-                builder.ConfigureAppConfiguration(app => app.AddInMemoryCollection(new KeyValuePair<string, string>[] {
-                    new KeyValuePair<string, string>("DB:0:Enabled", "false"),
-                    new KeyValuePair<string, string>("DB:1:Enabled", "false"),
-                    new KeyValuePair<string, string>("DB:2:Enabled", "false"),
-                    new KeyValuePair<string, string>("DB:3:Enabled", "true")
-                }));
-            }
         }
 
         /// <summary>
