@@ -1,12 +1,10 @@
-﻿using Longbow.Data;
-using Longbow.Web.SMS;
+﻿using Longbow.Web.SMS;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.Mvc.Testing.Handlers;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using System;
-using System.Collections.Generic;
 using System.IO;
 using System.Net;
 using System.Net.Http;
@@ -68,41 +66,6 @@ namespace Bootstrap.Admin
             {
                 services.AddTransient<ISMSProvider, DefaultSMSProvider>();
             });
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="builder"></param>
-        /// <param name="providerName"></param>
-        protected void ConfigureWebHost(IWebHostBuilder builder, DatabaseProviderType providerName = DatabaseProviderType.SQLite)
-        {
-            if (providerName == DatabaseProviderType.SqlServer)
-            {
-                builder.ConfigureAppConfiguration(app => app.AddInMemoryCollection(new KeyValuePair<string, string>[] {
-                    new KeyValuePair<string, string>("DB:0:Enabled", "false"),
-                    new KeyValuePair<string, string>("DB:1:Enabled", "true")
-                }));
-            }
-
-            if (providerName == DatabaseProviderType.MySql)
-            {
-                builder.ConfigureAppConfiguration(app => app.AddInMemoryCollection(new KeyValuePair<string, string>[] {
-                    new KeyValuePair<string, string>("DB:0:Enabled", "false"),
-                    new KeyValuePair<string, string>("DB:1:Enabled", "false"),
-                    new KeyValuePair<string, string>("DB:2:Enabled", "true")
-                }));
-            }
-
-            if (providerName == DatabaseProviderType.Npgsql)
-            {
-                builder.ConfigureAppConfiguration(app => app.AddInMemoryCollection(new KeyValuePair<string, string>[] {
-                    new KeyValuePair<string, string>("DB:0:Enabled", "false"),
-                    new KeyValuePair<string, string>("DB:1:Enabled", "false"),
-                    new KeyValuePair<string, string>("DB:2:Enabled", "false"),
-                    new KeyValuePair<string, string>("DB:3:Enabled", "true")
-                }));
-            }
         }
     }
 }

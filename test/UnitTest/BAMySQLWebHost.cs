@@ -24,9 +24,9 @@ namespace Bootstrap.Admin
         /// <param name="builder"></param>
         protected override void ConfigureWebHost(IWebHostBuilder builder)
         {
-            ConfigureWebHost(builder);
+            base.ConfigureWebHost(builder);
 
-            ConfigureWebHost(builder, DatabaseProviderType.MySql);
+            builder.ConfigureDatabase(DatabaseProviderType.MySql);
         }
     }
 }

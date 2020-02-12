@@ -19,7 +19,7 @@ namespace Bootstrap.Admin
 
         protected override void ConfigureWebHost(IWebHostBuilder builder)
         {
-            ConfigureWebHost(builder);
+            base.ConfigureWebHost(builder);
 
             builder.ConfigureAppConfiguration(app => app.AddInMemoryCollection(new KeyValuePair<string, string>[] {
                 new KeyValuePair<string, string>("DB:0:Enabled", "false"),
