@@ -2,25 +2,16 @@
 branches: {
   }
 fileChange:
-  /src:
-    newFile: !uuid '8bd25e99651eb00d59ee5e64cc5a20930d9fa786'
-    oldFile: !uuid '80014c944be7de99efd80efb6b78da62f383011b'
-  /src/admin:
-    newFile: !uuid '646f88c1066de2b99f7582ad8edf84c724241f68'
-    oldFile: !uuid 'b0167e18d47564eb06dc8a0a46be8608cb169a2d'
-  /src/admin/Bootstrap.Admin:
-    newFile: !uuid '695556853e4a53a1706239fdcb4924ca700cac23'
-    oldFile: !uuid '4902d93c1e448021a16a993e7593cf95a10ee14d'
-  /src/admin/Bootstrap.Admin/Pages:
-    newFile: !uuid '1b1bbd9a24b0214823c01f73c1dc4cc049de850c'
-    oldFile: !uuid '97542343f4d028a355638c017f94aba7e4c3e14b'
-  /src/admin/Bootstrap.Admin/Pages/Components:
-    newFile: !uuid '99d22ced30225f230e2b8f47c1b7cb947dbc8f27'
-    oldFile: !uuid '91e720ca1146085e1d9e88412e7795ddf767e9e2'
-  /src/admin/Bootstrap.Admin/Pages/Components/DefaultLayoutComponentBase.cs:
-    newFile: !uuid 'b53b7c84f2d9838066c88c54d106d3e898e61fe4'
-    oldFile: !uuid '4625a2eef88f60d59705edb0076268d2460283ce'
-gitCommitId: !uuid '6321500dd7b105e01726bbb3ebebce910fd2b97c'
+  /README.zh-CN.md:
+    newFile: !uuid '2aba5048350f65992e582b92fce0360ef5a4dd4b'
+    oldFile: !uuid '38acc6e224cd9c6aa540680892ea106e220d1b0d'
+  /appveyor.test.ps1:
+    newFile: !uuid '72e8251bc0e7306be9ebae0a38609133299a13f4'
+    oldFile: !uuid 'd882cd0f268faa050153edf39652060705d6c232'
+  /appveyor.yml:
+    newFile: !uuid 'd14e408e8600bde614c59f8cf3cb3cdac5241431'
+    oldFile: !uuid '6b684e57ff408de3c170b9c011e81cb03f88f2fa'
+gitCommitId: !uuid '78f41e4aa072a9eb1b14d7bb6d554107c06cf372'
 renames: {
   }
-revisionId: 2268
+revisionId: 2269
