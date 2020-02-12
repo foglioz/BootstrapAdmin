@@ -153,7 +153,7 @@ namespace Bootstrap.Admin.Controllers
         public async void Mobile_Ok()
         {
             using (var db = DbManager.Create()) db.Execute("delete from Users where UserName = @0", "18910001000");
-            var r = await client.GetAsync("/Account/Login");
+            var r = await client.GetAsync("/Account/Logout");
             var view = await r.Content.ReadAsStringAsync();
             var tokenTag = "<input name=\"__RequestVerificationToken\" type=\"hidden\" value=\"";
             var index = view.IndexOf(tokenTag);
@@ -189,7 +189,7 @@ namespace Bootstrap.Admin.Controllers
         public async void Mobile_Fail()
         {
             using (var db = DbManager.Create()) db.Execute("delete from Users where UserName = @0", "18910001000");
-            var r = await client.GetAsync("/Account/Login");
+            var r = await client.GetAsync("/Account/Logout");
             var view = await r.Content.ReadAsStringAsync();
             var tokenTag = "<input name=\"__RequestVerificationToken\" type=\"hidden\" value=\"";
             var index = view.IndexOf(tokenTag);
