@@ -206,6 +206,7 @@ namespace Bootstrap.DataAccess
 
             var defaultApp = DictHelper.RetrieveDefaultApp();
             Assert.True(defaultApp);
+            DictHelper.RetrieveHomeUrl("Admin", "BA");
 
             // 关闭默认程序功能
             DictHelper.SaveSettings(new BootstrapDict[] {
