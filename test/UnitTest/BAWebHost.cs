@@ -8,7 +8,6 @@ using System;
 using System.IO;
 using System.Net;
 using System.Net.Http;
-using UnitTest;
 using Xunit;
 
 namespace Bootstrap.Admin
