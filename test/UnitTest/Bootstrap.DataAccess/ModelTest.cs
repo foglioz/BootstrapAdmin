@@ -98,9 +98,10 @@ namespace Bootstrap.DataAccess
             var dict = DictHelper.RetrieveDicts().FirstOrDefault(d => d.Category == "网站设置" && d.Name == "IP地理位置接口" && d.Define == 0);
             Assert.NotNull(dict);
             dict.Code = "JuheIPSvr";
-            DictHelper.Save(dict);
-            DictHelper.ConfigIPLocator(op);
-            Assert.NotNull(op.Url);
+
+            // 演示模式下不能保存
+            Assert.True(DictHelper.Save(dict));
+            Assert.Equal("None", DictHelper.RetrieveLocaleIPSvr());
         }
 
         [Fact]
