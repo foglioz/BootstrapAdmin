@@ -2,16 +2,40 @@
 branches: {
   }
 fileChange:
-  /README.zh-CN.md:
-    newFile: !uuid '2aba5048350f65992e582b92fce0360ef5a4dd4b'
-    oldFile: !uuid '38acc6e224cd9c6aa540680892ea106e220d1b0d'
+  /BootstrapAdmin.sln:
+    newFile: !uuid 'a491a0ddb2e6cbd2c28ccbf61446c3ddaa561642'
+    oldFile: !uuid '21168b09c17ce014d48c5c1ef7df1b67c8046e67'
+  /appveyor.install.ps1:
+    newFile: !uuid '0e17713797d9fcf6d314838c578afb60beca96d7'
+    oldFile: null
   /appveyor.test.ps1:
-    newFile: !uuid '72e8251bc0e7306be9ebae0a38609133299a13f4'
-    oldFile: !uuid 'd882cd0f268faa050153edf39652060705d6c232'
+    newFile: !uuid '97b11f0a859148441a0cefdce62f0e8a51536943'
+    oldFile: !uuid '72e8251bc0e7306be9ebae0a38609133299a13f4'
   /appveyor.yml:
-    newFile: !uuid 'd14e408e8600bde614c59f8cf3cb3cdac5241431'
-    oldFile: !uuid '6b684e57ff408de3c170b9c011e81cb03f88f2fa'
-gitCommitId: !uuid '78f41e4aa072a9eb1b14d7bb6d554107c06cf372'
+    newFile: !uuid '153800ffd2f96d9d7a2586c0fd21e0a7c19869a5'
+    oldFile: !uuid 'd14e408e8600bde614c59f8cf3cb3cdac5241431'
+  /db:
+    newFile: !uuid '1501ef399aebdb5f4b429440716c73bab766532d'
+    oldFile: !uuid '530eae40abc901a9abaef20df90b39fad291ba7f'
+  /db/MySQL:
+    newFile: !uuid '7312a0c0139d9592d2f8fc2fa073c0571e49da64'
+    oldFile: !uuid '2609b4a0fbfd32d5735e3d92a1c225ba310c59fa'
+  /db/MySQL/my.ini:
+    newFile: !uuid '777c2b0d79645fa919194d89fe1bce0de931a24f'
+    oldFile: !uuid '9f4ad7e2ce343917b2039ad748897cb7248daf44'
+  /test:
+    newFile: !uuid 'bf3161ff59d1f6163e3c50e4b0559cb83dd25c08'
+    oldFile: !uuid 'bd9f282e3a77bca75ab2579f76326e067ba08bcc'
+  /test/UnitTest:
+    newFile: !uuid 'df2d29e3dff7973b12000d821942f5a6ba974ecd'
+    oldFile: !uuid '6095fba174491375aef1a9b81f389517461b5895'
+  /test/UnitTest/appsettings.appveyor.json:
+    newFile: !uuid '95d5a93d5a2ebe784d6ea0d72e45247567a2131c'
+    oldFile: !uuid 'c425e0dd4ab58e198a1c78ee9c057b605d726c33'
+  /test/UnitTest/appsettings.json:
+    newFile: !uuid '32d0183bec92c3f36dfb6d1920f2e7392660a86f'
+    oldFile: !uuid 'ea2a423c1d88a0ae4efd07a27a83c9ccb233034a'
+gitCommitId: !uuid '722b2e1a5288bd9af9e20e68ce96427cb11c64df'
 renames: {
   }
-revisionId: 2269
+revisionId: 2270
