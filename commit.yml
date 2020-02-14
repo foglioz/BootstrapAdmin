@@ -2,149 +2,52 @@
 branches: {
   }
 fileChange:
-  /BootstrapAdmin.sln:
-    newFile: !uuid '5a2061ffbc25bead9183021da30f51a86c1e9bea'
-    oldFile: !uuid 'a491a0ddb2e6cbd2c28ccbf61446c3ddaa561642'
-  /appveyor.build.ps1:
-    newFile: null
-    oldFile: !uuid 'd291b044061d204ba3414b46dea08074193c76cb'
-  /appveyor.install.ps1:
-    newFile: null
-    oldFile: !uuid '0e17713797d9fcf6d314838c578afb60beca96d7'
-  /appveyor.test.ps1:
-    newFile: null
-    oldFile: !uuid '97b11f0a859148441a0cefdce62f0e8a51536943'
-  /appveyor.yml:
-    newFile: !uuid 'b24084aa9b6987d6cf86d333867b3c63aeea6fc0'
-    oldFile: !uuid '153800ffd2f96d9d7a2586c0fd21e0a7c19869a5'
-  /deploy-admin.sh:
-    newFile: null
-    oldFile: !uuid 'be67931c3fa0f9b1d24ca0b940886c912984a943'
-  /deploy-client.sh:
-    newFile: null
-    oldFile: !uuid 'b8ec3bae5b2b392eda8ace5fdc1a729774711738'
-  /init.sh:
-    newFile: null
-    oldFile: !uuid 'ca40e22f2b7e68b2bdc845473f8cc0b73a4d053f'
-  /publish-admin.cmd:
-    newFile: null
-    oldFile: !uuid 'f22cb3edf4e297b50dde19470c31005819d6076d'
-  /publish-admin.sh:
-    newFile: null
-    oldFile: !uuid '08200ca81a1de89f92a00a0a8694f28c646d02c1'
-  /publish-client.cmd:
-    newFile: null
-    oldFile: !uuid '2d3b5113e3d0dbf41ef400cd6265b4230eefebf4'
-  /publish-client.sh:
-    newFile: null
-    oldFile: !uuid '130ba9b0df9cd486dd58f2979f11dadddb545504'
-  /scripts:
-    newFile: !uuid '2fb6b10dee038ea9be8b2b5ba65d92ad2e81b625'
-    oldFile: null
-  /scripts/appveyor:
-    newFile: !uuid 'a3fb46927247fb498ac6059aa0ce5c33979cc21c'
-    oldFile: null
-  /scripts/appveyor/appveyor.build.ps1:
-    newFile: !uuid 'd291b044061d204ba3414b46dea08074193c76cb'
-    oldFile: null
-  /scripts/appveyor/appveyor.install.ps1:
-    newFile: !uuid '0e17713797d9fcf6d314838c578afb60beca96d7'
-    oldFile: null
-  /scripts/appveyor/appveyor.test.ps1:
-    newFile: !uuid '4bbf89de50ed37db4d83acef1da77b736eb52829'
-    oldFile: null
-  /scripts/linux:
-    newFile: !uuid '26d57060304313e919e760f641115e674ac9144e'
-    oldFile: null
-  /scripts/linux/deploy-admin.sh:
-    newFile: !uuid 'be67931c3fa0f9b1d24ca0b940886c912984a943'
-    oldFile: null
-  /scripts/linux/deploy-client.sh:
-    newFile: !uuid 'b8ec3bae5b2b392eda8ace5fdc1a729774711738'
-    oldFile: null
-  /scripts/linux/init.sh:
-    newFile: !uuid 'ca40e22f2b7e68b2bdc845473f8cc0b73a4d053f'
-    oldFile: null
-  /scripts/linux/publish-admin.sh:
-    newFile: !uuid '08200ca81a1de89f92a00a0a8694f28c646d02c1'
-    oldFile: null
-  /scripts/linux/publish-client.sh:
-    newFile: !uuid '130ba9b0df9cd486dd58f2979f11dadddb545504'
-    oldFile: null
-  /scripts/linux/services:
-    newFile: !uuid '4a03fe9712d435c6e7c4da9befdef14d8e71a715'
-    oldFile: null
-  /scripts/linux/services/ba.admin.service:
-    newFile: !uuid '4a34bb4d4753648d8d9dd18b7ac40204767e78d9'
-    oldFile: null
-  /scripts/linux/services/ba.client.service:
-    newFile: !uuid 'b74ca8901222626c140fda27b87c7832896c0af6'
-    oldFile: null
-  /scripts/linux/services/nginx.service:
-    newFile: !uuid '98e13b94640606489a9d810c93feca5a6dbaa144'
-    oldFile: null
-  /scripts/linux/watch-run-admin.sh:
-    newFile: !uuid 'f6aa9f20179be5c533b1e11df25cef5366c63556'
-    oldFile: null
-  /scripts/linux/watch-run-client.sh:
-    newFile: !uuid '0457f7278d6b52cb64a54c5a8947b45784fb6acd'
-    oldFile: null
-  /scripts/windows:
-    newFile: !uuid 'b6b0e161e7fbfbab7251dbfcee85b39d2b6c7e2f'
-    oldFile: null
-  /scripts/windows/publish-admin.cmd:
-    newFile: !uuid 'f22cb3edf4e297b50dde19470c31005819d6076d'
-    oldFile: null
-  /scripts/windows/publish-client.cmd:
-    newFile: !uuid '2d3b5113e3d0dbf41ef400cd6265b4230eefebf4'
-    oldFile: null
-  /scripts/windows/watch-run-admin.cmd:
-    newFile: !uuid '571158d409023b3aaa534005bdb4236b64d02b9c'
-    oldFile: null
-  /scripts/windows/watch-run-client.cmd:
-    newFile: !uuid '058db3e73a23541ba9da66d5cb679dc973dbf336'
-    oldFile: null
-  /services:
-    newFile: null
-    oldFile: !uuid '4a03fe9712d435c6e7c4da9befdef14d8e71a715'
-  /services/ba.admin.service:
-    newFile: null
-    oldFile: !uuid '4a34bb4d4753648d8d9dd18b7ac40204767e78d9'
-  /services/ba.client.service:
-    newFile: null
-    oldFile: !uuid 'b74ca8901222626c140fda27b87c7832896c0af6'
-  /services/nginx.service:
-    newFile: null
-    oldFile: !uuid '98e13b94640606489a9d810c93feca5a6dbaa144'
-  /watch-run-admin.cmd:
-    newFile: null
-    oldFile: !uuid '571158d409023b3aaa534005bdb4236b64d02b9c'
-  /watch-run-admin.sh:
-    newFile: null
-    oldFile: !uuid 'f6aa9f20179be5c533b1e11df25cef5366c63556'
-  /watch-run-client.cmd:
-    newFile: null
-    oldFile: !uuid '058db3e73a23541ba9da66d5cb679dc973dbf336'
-  /watch-run-client.sh:
-    newFile: null
-    oldFile: !uuid '0457f7278d6b52cb64a54c5a8947b45784fb6acd'
-gitCommitId: !uuid '29a776694511acc9f082f2647f792adb59cbe22c'
-renames:
-  /scripts/appveyor/appveyor.build.ps1: /appveyor.build.ps1
-  /scripts/appveyor/appveyor.install.ps1: /appveyor.install.ps1
-  /scripts/appveyor/appveyor.test.ps1: /appveyor.test.ps1
-  /scripts/linux/deploy-admin.sh: /deploy-admin.sh
-  /scripts/linux/deploy-client.sh: /deploy-client.sh
-  /scripts/linux/init.sh: /init.sh
-  /scripts/linux/publish-admin.sh: /publish-admin.sh
-  /scripts/linux/publish-client.sh: /publish-client.sh
-  /scripts/linux/services/ba.admin.service: /services/ba.admin.service
-  /scripts/linux/services/ba.client.service: /services/ba.client.service
-  /scripts/linux/services/nginx.service: /services/nginx.service
-  /scripts/linux/watch-run-admin.sh: /watch-run-admin.sh
-  /scripts/linux/watch-run-client.sh: /watch-run-client.sh
-  /scripts/windows/publish-admin.cmd: /publish-admin.cmd
-  /scripts/windows/publish-client.cmd: /publish-client.cmd
-  /scripts/windows/watch-run-admin.cmd: /watch-run-admin.cmd
-  /scripts/windows/watch-run-client.cmd: /watch-run-client.cmd
-revisionId: 2271
+  /src:
+    newFile: !uuid 'ce6eb32b7a33261e24f52826e0fcf80a9603024a'
+    oldFile: !uuid '8bd25e99651eb00d59ee5e64cc5a20930d9fa786'
+  /src/admin:
+    newFile: !uuid '8f2a975fc143f6ed10ba481da305732d382aa6ae'
+    oldFile: !uuid '646f88c1066de2b99f7582ad8edf84c724241f68'
+  /src/admin/Bootstrap.Admin:
+    newFile: !uuid '0a5bf12233e060637dc6549c2b6ef0cf29ab226a'
+    oldFile: !uuid '695556853e4a53a1706239fdcb4924ca700cac23'
+  /src/admin/Bootstrap.Admin/Models:
+    newFile: !uuid 'f092db23270192fd244a74f962d067b60cea825d'
+    oldFile: !uuid 'e41988d8da2b21d689dfe238c702e436454a86fa'
+  /src/admin/Bootstrap.Admin/Models/SettingsModel.cs:
+    newFile: !uuid '3e5d9327cb4372e4440e92130ac19771aa9c4e54'
+    oldFile: !uuid '0d0a53752f861f2e2a6743e153bc1d6fa2e99d31'
+  /src/admin/Bootstrap.Admin/Views:
+    newFile: !uuid '014bab0af7aaa03a594eaab6c6c5f310c5fa65c5'
+    oldFile: !uuid 'b4c168c8c2a9f78935c2d82899d21d611028e0bd'
+  /src/admin/Bootstrap.Admin/Views/Admin:
+    newFile: !uuid 'eb78adb49ce9004b4ca9aef2b94374c2005b9590'
+    oldFile: !uuid 'a211b5eed66a6d043283351c707cf8078763cb4f'
+  /src/admin/Bootstrap.Admin/Views/Admin/Settings.cshtml:
+    newFile: !uuid '680990f90d803d06dfaa90f336edb96902e1aa83'
+    oldFile: !uuid 'dca14ca3457b5b7f650f267057ce745aada5190b'
+  /src/admin/Bootstrap.Admin/wwwroot:
+    newFile: !uuid '000d5d216ab433ba1110a8c7c7fd12d0410b3932'
+    oldFile: !uuid '56e16ee1ba88d0ea38c70b11e9d81e67cc4b9449'
+  /src/admin/Bootstrap.Admin/wwwroot/js:
+    newFile: !uuid '0ec5efcbc885591e995ccd00b0eb91040f72186f'
+    oldFile: !uuid '3d15b750751af27063dc8ee3c42164e4d2608575'
+  /src/admin/Bootstrap.Admin/wwwroot/js/settings.js:
+    newFile: !uuid '0bf4f310fd76afd534a241bb0d876e5c5a4eafe5'
+    oldFile: !uuid 'ff253a2fd25ff0fbab45d556c2e08be62e2537f2'
+  /src/admin/Bootstrap.DataAccess:
+    newFile: !uuid '590cf0f8541e2b2c38473325956066890688255c'
+    oldFile: !uuid 'a15d395853ebb2f1c55819306f3d0c545d0a1f74'
+  /src/admin/Bootstrap.DataAccess/Dict.cs:
+    newFile: !uuid 'f8255dbdc2ee4314660ba0e7f598419af7858dd9'
+    oldFile: !uuid '1ff3eece0ed76a1f84d4bdea913a631241692c6c'
+  /src/admin/Bootstrap.DataAccess/Helper:
+    newFile: !uuid '88138fcf727a1c9a732a0b7d82e032a5af7807a1'
+    oldFile: !uuid 'f44e52f86034b6e4c1e396b20aedc5958ec83045'
+  /src/admin/Bootstrap.DataAccess/Helper/DictHelper.cs:
+    newFile: !uuid '7e736799dfe581b7cddb3af0088f0f71459e8bfb'
+    oldFile: !uuid 'b6216c136aca9724e648b6666d5e5a313d21db5a'
+gitCommitId: !uuid '37c74dfeee01cf214948ca72ec0daeb3eaee4955'
+renames: {
+  }
+revisionId: 2272
