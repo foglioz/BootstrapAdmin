@@ -3,33 +3,51 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid '68eb1a20820695e5f1d51b450f3ef966e5814a0c'
-    oldFile: !uuid 'a2b8a7f42aa10325180455c0200870332dc5f932'
+    newFile: !uuid 'ca1ea1e8934b38eb762d1f0f9130d0e56c849ebb'
+    oldFile: !uuid '68eb1a20820695e5f1d51b450f3ef966e5814a0c'
   /src/admin:
-    newFile: !uuid '828e7ac3baf374ea12e4b452acdd47e3dade118e'
-    oldFile: !uuid 'a6896ccd3fdde1ecc308babeece35391cf3319c8'
+    newFile: !uuid 'f332f2e3f9b47a733d8f0172b4554fb1b8e0be13'
+    oldFile: !uuid '828e7ac3baf374ea12e4b452acdd47e3dade118e'
   /src/admin/Bootstrap.Admin:
-    newFile: !uuid '5f4aab54019eac621fece72579972006a9ee802a'
-    oldFile: !uuid '4c9698a64e1142b73a79eb93c2e6e0d0bfee3821'
-  /src/admin/Bootstrap.Admin/Pages:
-    newFile: !uuid '04f5a597923874a7e290e9786a9ce39139d05a50'
-    oldFile: !uuid '2ff8b670c9c34056cbd48fcfc274e8a3c2250f0e'
-  /src/admin/Bootstrap.Admin/Pages/Views:
-    newFile: !uuid '7a92c4ea899c87e62162439c9dd619faab6b042e'
-    oldFile: !uuid 'c5636edb8fdfe92ce84407559506e58ba3ef6b0b'
-  /src/admin/Bootstrap.Admin/Pages/Views/Admin:
-    newFile: !uuid '071d2aa9d09de2e91d155ea415ca063684dae003'
-    oldFile: !uuid 'bf9061d3c1de26a813765e54f559a427a6f0743f'
-  /src/admin/Bootstrap.Admin/Pages/Views/Admin/Settings.razor:
-    newFile: !uuid '6c4a33f9ea730a3fb371872b038f46c7521bbbe4'
-    oldFile: !uuid '2eb3556dd73b2ae5c6f3ac9660595275ab167384'
-  /src/admin/Bootstrap.Admin/Pages/Views/Components:
-    newFile: !uuid '1ee3b38a205c2e7b2799769290ab2c02a665d113'
-    oldFile: !uuid '3bd79f2d12ec940bd82b2ba5ed0060343d57c71f'
-  /src/admin/Bootstrap.Admin/Pages/Views/Components/SettingsBase.cs:
-    newFile: !uuid '9c0d892a5659aa668550e7125248a73664a34e8e'
-    oldFile: !uuid '2241829babb82164c4213b4d8934ff603e04fa4a'
-gitCommitId: !uuid 'ec692efaa3d8a354bfbf0ce59be0c3fe06ca0a44'
+    newFile: !uuid 'ef7bef44ef142625d8d708ae5e2ce6864a70a2bd'
+    oldFile: !uuid '5f4aab54019eac621fece72579972006a9ee802a'
+  /src/admin/Bootstrap.Admin/Controllers:
+    newFile: !uuid '1587b46ea21dfe9a125a738d18e02d5cdc2a44fe'
+    oldFile: !uuid '296eee2d8429bcf9a3fe09340766bede39dea2a9'
+  /src/admin/Bootstrap.Admin/Controllers/AccountController.cs:
+    newFile: !uuid 'd51c16cc6f1ea57b2d3f070af31041bcb3b4dcac'
+    oldFile: !uuid 'f938f512afae6190dee7bb7de2cf8e4a9ec8a24e'
+  /src/admin/Bootstrap.Admin/Startup.cs:
+    newFile: !uuid 'ea31d3351400eb7806d1088746993753580b347b'
+    oldFile: !uuid 'f8921ebcd0c2e62109cd8aab0e46b50551113a54'
+  /src/admin/Bootstrap.Admin/Views:
+    newFile: !uuid 'b772f321681bbeb74dd9c8dea7932e6488dd26df'
+    oldFile: !uuid '49373d7f36cc94702c9422b019648c2c4ad25ec4'
+  /src/admin/Bootstrap.Admin/Views/Account:
+    newFile: !uuid 'e24c26ea10af58647cd07e59b69d096bee13d940'
+    oldFile: !uuid '6ab3e155ad78568fced2d2099ec0678b93ef1b14'
+  /src/admin/Bootstrap.Admin/Views/Account/Login.cshtml:
+    newFile: !uuid 'ec70fbc72b3d9a878fe24a5afeb33b2356ac4f7e'
+    oldFile: !uuid 'f1335e31c8cf8a44fe061e43aeee0a6f742e65ee'
+  /src/admin/Bootstrap.Admin/appsettings.Development.json:
+    newFile: !uuid '4c2a11c3ad9d7351ae66ebc67f1e171236513f48'
+    oldFile: !uuid '49b3ba22b41cfaefdb8cdbb839fd820daf13026f'
+  /src/admin/Bootstrap.Admin/appsettings.json:
+    newFile: !uuid '28a24d44717cf6c9bc9be18a0da6d308baf1083f'
+    oldFile: !uuid 'de8ea9cd4bea3ce4450595ff08de064ec8ec7e4a'
+  /src/admin/Bootstrap.DataAccess:
+    newFile: !uuid 'df14bbe6949e25a380756dbf1696c389963f62dd'
+    oldFile: !uuid '8a9dff3848b540501a66d80e185d606ed8b834fa'
+  /src/admin/Bootstrap.DataAccess/Bootstrap.DataAccess.csproj:
+    newFile: !uuid 'b7bed3187d418a8f2bf9150c1c71e3cb47522c5d'
+    oldFile: !uuid '950f1108a111c64a8a66e3e8da2ed3befaab9aaf'
+  /src/admin/Bootstrap.DataAccess/Helper:
+    newFile: !uuid '37432d9065f3385e1a0293ca86c10b50ac6df689'
+    oldFile: !uuid '4578b75139a8346f5863f0f6cfad5c80bb544159'
+  /src/admin/Bootstrap.DataAccess/Helper/OAuthHelper.cs:
+    newFile: !uuid '5352533492230e1741ff11162ef38ba3d58bd6d6'
+    oldFile: !uuid '17cc24e4a38eb0b531103b2a706ccf1ffbb054a4'
+gitCommitId: !uuid '0d64c69596baec15270ab69a296be4e9f42a8a30'
 renames: {
   }
-revisionId: 2285
+revisionId: 2286
