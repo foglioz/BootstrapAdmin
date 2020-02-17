@@ -3,39 +3,36 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid 'de03c824d22f5bf864b8d409762472799df7c39f'
-    oldFile: !uuid '4e0511c73003c12eb71e833f2fc1f138c71ccf5f'
+    newFile: !uuid 'a2b8a7f42aa10325180455c0200870332dc5f932'
+    oldFile: !uuid 'de03c824d22f5bf864b8d409762472799df7c39f'
   /src/admin:
-    newFile: !uuid '55e3d026d035cd26bc186583779ceff1fdd7c404'
-    oldFile: !uuid '4db02d38ad2cf6ce6327f77c0c56f735a4850f8b'
-  /src/admin/Bootstrap.Admin:
-    newFile: !uuid '4c9698a64e1142b73a79eb93c2e6e0d0bfee3821'
-    oldFile: !uuid '3aeebeb90549a8cd54d84df40688979544792f02'
-  /src/admin/Bootstrap.Admin/Controllers:
-    newFile: !uuid '296eee2d8429bcf9a3fe09340766bede39dea2a9'
-    oldFile: !uuid 'afd5706e149eaf237fc9a800984e16dc7984bc18'
-  /src/admin/Bootstrap.Admin/Controllers/Api:
-    newFile: !uuid '2c4d735c89b5cd12d98fffface3f68ee9b4969cd'
-    oldFile: !uuid 'bd5a33b3a3a872beff7d3aaf8735075b3065cca5'
-  /src/admin/Bootstrap.Admin/Controllers/Api/GiteeController.cs:
-    newFile: !uuid 'bdf5617d2c0897f4633f4acc8baf32f96baf5b9d'
-    oldFile: !uuid '4bf9709507038714ef05d9022a9fb80d28cc3f82'
+    newFile: !uuid 'a6896ccd3fdde1ecc308babeece35391cf3319c8'
+    oldFile: !uuid '55e3d026d035cd26bc186583779ceff1fdd7c404'
+  /src/admin/Bootstrap.DataAccess:
+    newFile: !uuid '8a9dff3848b540501a66d80e185d606ed8b834fa'
+    oldFile: !uuid '5e1b21b0c47c2beee0f6eeef9652bc68c4d9b417'
+  /src/admin/Bootstrap.DataAccess/Helper:
+    newFile: !uuid '4578b75139a8346f5863f0f6cfad5c80bb544159'
+    oldFile: !uuid '587cb2d007a01a38ea558f370917e026a40f5dc3'
+  /src/admin/Bootstrap.DataAccess/Helper/DictHelper.cs:
+    newFile: !uuid '51b3fbdcaa8c94959eabe9e848222ac0bd6469e4'
+    oldFile: !uuid 'b92c2ca9f8bf221bdd26c86bc230e5ca56d858e0'
   /test:
-    newFile: !uuid '39f4e47b5de8500ca0d124cad8f3cbffd276f8e9'
-    oldFile: !uuid 'ec27b72e01f202ba513d8351594d8cc05781f064'
+    newFile: !uuid 'f76d5bd2777e19519fffc7cec91696a797b30a2c'
+    oldFile: !uuid '39f4e47b5de8500ca0d124cad8f3cbffd276f8e9'
   /test/UnitTest:
-    newFile: !uuid '11278139d34df647a577b5774908a24149aa9d96'
-    oldFile: !uuid '8687d836b98436952d7fa5aa4fadbe46164f4603'
+    newFile: !uuid '1fa31272a059a4338cee07d23c9f3d913b20cc3b'
+    oldFile: !uuid '11278139d34df647a577b5774908a24149aa9d96'
   /test/UnitTest/Bootstrap.Admin:
-    newFile: !uuid 'eaff554f4f79b79a9091033a893435b4c5988aa0'
-    oldFile: !uuid 'e23a73ec22b06c7859ff600c2a0c1fd7291e637a'
+    newFile: !uuid 'e0db1784dffc508d83465cea0959e9596288c6cf'
+    oldFile: !uuid 'eaff554f4f79b79a9091033a893435b4c5988aa0'
   /test/UnitTest/Bootstrap.Admin/Api:
-    newFile: !uuid 'fbc7617cf2be4af8ceeea58c9c46ca419533ed89'
-    oldFile: !uuid 'a838906cd5802524fa65dd866331a55572145afb'
-  /test/UnitTest/Bootstrap.Admin/Api/GiteeTest.cs:
-    newFile: !uuid 'c7cdc3e15b309396847a54cf56e86bb38bfcbfb0'
-    oldFile: !uuid '27267bdbb01a9532c98188065e24049396029e8b'
-gitCommitId: !uuid 'ac3eaa58b6efbd7ece7d4ef1a57db142fbd27dc7'
+    newFile: !uuid 'b2f8633bfc1eace596832bae38f353ab5afee2e6'
+    oldFile: !uuid 'fbc7617cf2be4af8ceeea58c9c46ca419533ed89'
+  /test/UnitTest/Bootstrap.Admin/Api/SettingsTest.cs:
+    newFile: !uuid '9aeba955716e0995b4fbbb73fe9e4ea14bb714cb'
+    oldFile: !uuid 'cde85402b906d25bd56a666d562afe5852c2dde6'
+gitCommitId: !uuid 'c9bd585d57c2ad3f9d949eee9078c6bf780f1bb1'
 renames: {
   }
-revisionId: 2283
+revisionId: 2284
