@@ -227,7 +227,7 @@ namespace Bootstrap.Admin.Controllers
         [HttpGet]
         public IActionResult Alipay([FromServices]IConfiguration config)
         {
-            var enabled = config.GetValue($"{nameof(TencentOptions)}:Enabled", false);
+            var enabled = config.GetValue($"{nameof(AlipayOptions)}:Enabled", false);
             return Challenge(enabled ? AlipayDefaults.AuthenticationScheme : CookieAuthenticationDefaults.AuthenticationScheme);
         }
 
