@@ -1,4 +1,4 @@
-﻿using Longbow.AlipayAuth;
+﻿//using Longbow.AlipayAuth;
 using Longbow.OAuth;
 using Longbow.Security.Cryptography;
 using Longbow.TencentAuth;
@@ -64,7 +64,7 @@ namespace Bootstrap.DataAccess
             {
                 WeChatDefaults.DisplayName => context.User.ToWeChatUser(),
                 TencentDefaults.DisplayName => context.User.ToTencentUser(),
-                AlipayDefaults.DisplayName => context.User.ToAlipayUser(),
+                //AlipayDefaults.DisplayName => context.User.ToAlipayUser(),
                 _ => context.User.ToAuthUser()
             };
             return new User()

@@ -62,8 +62,8 @@ namespace Bootstrap.Admin
             services.AddBootstrapAdminAuthentication(Configuration)
                 .AddGitee(OAuthHelper.Configure)
                 .AddGitHub(OAuthHelper.Configure)
-                .AddTencent(OAuthHelper.Configure)
-                .AddAlipay(OAuthHelper.Configure);
+                .AddTencent(OAuthHelper.Configure);
+                //.AddAlipay(OAuthHelper.Configure);
             services.AddAuthorization(options => options.DefaultPolicy = new AuthorizationPolicyBuilder().RequireBootstrapAdminAuthorizate().Build());
             services.AddButtonAuthorization(MenuHelper.AuthorizateButtons);
             services.AddBootstrapAdminBackgroundTask();

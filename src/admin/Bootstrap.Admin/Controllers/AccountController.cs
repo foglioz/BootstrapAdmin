@@ -1,7 +1,7 @@
 ﻿using Bootstrap.Admin.Models;
 using Bootstrap.DataAccess;
 using Bootstrap.Security.Mvc;
-using Longbow.AlipayAuth;
+//using Longbow.AlipayAuth;
 using Longbow.GiteeAuth;
 using Longbow.GitHubAuth;
 using Longbow.TencentAuth;
@@ -227,8 +227,9 @@ namespace Bootstrap.Admin.Controllers
         [HttpGet]
         public IActionResult Alipay([FromServices]IConfiguration config)
         {
-            var enabled = config.GetValue($"{nameof(AlipayOptions)}:Enabled", false);
-            return Challenge(enabled ? AlipayDefaults.AuthenticationScheme : CookieAuthenticationDefaults.AuthenticationScheme);
+            //var enabled = config.GetValue($"{nameof(AlipayOptions)}:Enabled", false);
+            //return Challenge(enabled ? AlipayDefaults.AuthenticationScheme : CookieAuthenticationDefaults.AuthenticationScheme);
+            return Ok();
         }
 
         /// <summary>
