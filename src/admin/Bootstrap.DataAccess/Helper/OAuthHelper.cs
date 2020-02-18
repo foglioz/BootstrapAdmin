@@ -1,4 +1,5 @@
-﻿using Longbow.OAuth;
+﻿using Longbow.AlipayAuth;
+using Longbow.OAuth;
 using Longbow.Security.Cryptography;
 using Longbow.TencentAuth;
 using Microsoft.AspNetCore.Authentication.OAuth;
@@ -80,6 +81,24 @@ namespace Bootstrap.DataAccess
             return user;
         }
 
+        private static OAuthUser? ToAlipayUser(this System.Text.Json.JsonElement element)
+        {
+            var target = element.EnumerateObject();
+            var ret = target.TryGetValue("code");
+            OAuthUser? user = null;
+            if (ret == "10000")
+            {
+                user = new OAuthUser
+                {
+                    Id = target.TryGetValue("Id"),
+                    Login = target.TryGetValue("user_id"),
+                    Name = target.TryGetValue("nick_name"),
+                    Avatar_Url = target.TryGetValue("avatar")
+                };
+            }
+            return user;
+        }
+
         private static string TryGetValue(this System.Text.Json.JsonElement.ObjectEnumerator target, string propertyName)
         {
             var ret = string.Empty;
@@ -95,7 +114,12 @@ namespace Bootstrap.DataAccess
         /// <returns></returns>
         private static User ParseUser(OAuthCreatingTicketContext context)
         {
-            var user = context.Scheme.DisplayName == TencentDefaults.DisplayName ? context.User.ToTencentUser() : context.User.ToObject<OAuthUser>();
+            var user = context.Scheme.DisplayName switch
+            {
+                TencentDefaults.DisplayName => context.User.ToTencentUser(),
+                AlipayDefaults.DisplayName => context.User.ToAlipayUser(),
+                _ => context.User.ToObject<OAuthUser>()
+            };
             return new User()
             {
                 ApprovedBy = "OAuth",
