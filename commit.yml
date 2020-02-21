@@ -2,25 +2,25 @@
 branches: {
   }
 fileChange:
-  /test:
-    newFile: !uuid '2c556c72ab73d5facf186c9ab7125f73f6722866'
-    oldFile: !uuid 'ea01a7e5750e33410d31f6290cee6142aac57bab'
-  /test/UnitTest:
-    newFile: !uuid '820f31304b4245ee10cf47800e7981af09572188'
-    oldFile: !uuid '3e3962e8c55b4c5da9fa35857455613c047bb0c9'
-  /test/UnitTest/Bootstrap.Admin:
-    newFile: !uuid 'fd7e05a32f758988da593170774ee2a7da7018ea'
-    oldFile: !uuid 'e0db1784dffc508d83465cea0959e9596288c6cf'
-  /test/UnitTest/Bootstrap.Admin/Controllers:
-    newFile: !uuid 'd126d172729b82d5ebb49105fb2455b4f4d1428b'
-    oldFile: !uuid '5d155dc208c445f002cf5a5262c725de6521364a'
-  /test/UnitTest/Bootstrap.Admin/Controllers/LoginTest.cs:
-    newFile: !uuid 'd39bbb3a26a02c59cd5d04dc3cf74a49768c3e14'
-    oldFile: !uuid 'faefbd6cb038830d1eb59d142ed0e504897868c0'
-  /test/UnitTest/appsettings.json:
-    newFile: !uuid '8c1a9d8a958b1a3007f4c0efabb02ce3105fd899'
-    oldFile: !uuid '32d0183bec92c3f36dfb6d1920f2e7392660a86f'
-gitCommitId: !uuid '97ebce39acc089981002b1b67276503aceb31516'
+  /src:
+    newFile: !uuid '1de11e83ddcd32c5c131f86a96db55dc65f8a6ad'
+    oldFile: !uuid '2d93e1639f2c5004c45f6fbd73803f776715f2b0'
+  /src/admin:
+    newFile: !uuid '4ced002d1bc5a78278f93bbad16ef360a13f2e00'
+    oldFile: !uuid '1e725e1f18493e0ffc0275ca05b88a8bca1f2160'
+  /src/admin/Bootstrap.Admin:
+    newFile: !uuid 'a87c85d1c8bd4fdd19d8578a33f4084f72c6528c'
+    oldFile: !uuid '7ddd24fea6b2e0df9b8f5a6fbc25533e51710a81'
+  /src/admin/Bootstrap.Admin/Pages:
+    newFile: !uuid '3b3ed663a65277d9393f6b799e45ae0905e8b375'
+    oldFile: !uuid 'd714ee7c0e0d81c5c71b64e1a28bde4f4768b9d4'
+  /src/admin/Bootstrap.Admin/Pages/Extensions:
+    newFile: !uuid 'aaf85471a3237bfd364c7b89463d468f3612f586'
+    oldFile: !uuid '4bdcb540ef305a71be214c96f34faf418a64f152'
+  /src/admin/Bootstrap.Admin/Pages/Extensions/UrlHelperExtensions.cs:
+    newFile: !uuid '4f49d67a04e3bddba4f5c376f86875c295e86884'
+    oldFile: !uuid 'c9d1d51926b5832c1239b2bf7788f4dec200f66e'
+gitCommitId: !uuid '2454ea3684e39df0a6430568484be89267dbb855'
 renames: {
   }
-revisionId: 2291
+revisionId: 2292
