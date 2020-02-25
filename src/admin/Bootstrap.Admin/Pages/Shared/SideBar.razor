@@ -9,7 +9,7 @@
         </a>
     </div>
     <div class="nav-header flex-fill align-items-center">
-        <a href="Pages/Admin/Profiles">
+        <a href="@("~/Admin/Profiles".ToBlazorMenuUrl())">
             <img src="@Model.Icon.ToBlazorLink()" />
             <span class="username d-inline-block text-truncate flex-fill">@DisplayName</span>
         </a>
