@@ -3,30 +3,30 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid '8b2073723b90aa05e367c8025613d448defdac55'
-    oldFile: !uuid 'a972f04562da011137e11875bd32c3a8b55b4dcf'
-  /src/admin:
-    newFile: !uuid '296591c16246390590894a03564b83017f8d38f7'
-    oldFile: !uuid '72988836f08c0a5f03703752a940b1b274ef3bdc'
-  /src/admin/Bootstrap.Admin:
-    newFile: !uuid '4b3fcf80ae015c737931fdb71c2749c3160f5796'
-    oldFile: !uuid '0e6bed139c52f523c1679112a786a5ad1b428949'
-  /src/admin/Bootstrap.Admin/wwwroot:
-    newFile: !uuid '05eab11921ae4b38d11ee668a8c47e33668adb89'
-    oldFile: !uuid '4378876c9790dcf059235f42ba3714bb90362675'
-  /src/admin/Bootstrap.Admin/wwwroot/lib:
-    newFile: !uuid '6fd45d8251a1d45b3794070776e1b4265a384327'
-    oldFile: !uuid 'c227dd636f025a9e97609dff78ee4dec13d5491e'
-  /src/admin/Bootstrap.Admin/wwwroot/lib/longbow:
-    newFile: !uuid 'ef1e1db406fa1c92079361c79646171cf681bdcf'
-    oldFile: !uuid 'c09813248aa6fd41f9e8a843c288a7c96c7dd476'
-  /src/admin/Bootstrap.Admin/wwwroot/lib/longbow/longbow.common.js:
-    newFile: !uuid '2ba5dd014656c86196bc42767e881bd483fccc37'
-    oldFile: !uuid '153e38dd8dbf3f0d4265ff6c37701fbfa51c1fee'
-  /src/admin/Bootstrap.Admin/wwwroot/lib/longbow/longbow.dataentity.js:
-    newFile: !uuid 'a78e2cb0b3a06046a117d6b4073ccbfdcf21fb6b'
-    oldFile: !uuid 'fdc0ab1396ce236a3e71bbc8718581950cc23bef'
-gitCommitId: !uuid 'b02d5ad53c5c847f7d5675d0a31f2d987911045f'
+    newFile: !uuid '7be3c28a4840a3d772d1455f6da44a570a6eca2d'
+    oldFile: !uuid '8b2073723b90aa05e367c8025613d448defdac55'
+  /src/client:
+    newFile: !uuid '6d4b2c21f1e922dac359432cb284816fe289d3f4'
+    oldFile: !uuid '122de125e5106f03a6e9f0b50860e17548547b4e'
+  /src/client/Bootstrap.Client:
+    newFile: !uuid 'd12fa0adbc80881b577597bbf9863ae3e178cc6e'
+    oldFile: !uuid '4b61a11149dfbbff0481792ffaf59c199be7f3b0'
+  /src/client/Bootstrap.Client/Controllers:
+    newFile: !uuid 'e416f5cc4a9a229fbd216481852c457c960a9a39'
+    oldFile: !uuid 'ed5f0fd1e62d4bebe7bdc471215e85019ac60bf3'
+  /src/client/Bootstrap.Client/Controllers/Api:
+    newFile: !uuid '66cb1dec41b4fdc4488fafaed93347a695049451'
+    oldFile: !uuid '6ed6ca3219aba66e0aba2f8d5b3eefebce26a331'
+  /src/client/Bootstrap.Client/Controllers/Api/InterfaceController.cs:
+    newFile: !uuid '37c7ce889de5e2c940831a4d49ca02ba9224668c'
+    oldFile: !uuid '7c5832ed154b4e3afbac362871fc714a66694877'
+  /src/client/Bootstrap.Client/Extensions:
+    newFile: !uuid '8bb441cbcc551557eb03e531399eefd822ce9e69'
+    oldFile: !uuid 'f17a9df2ac87c016e1fc19c5b8196c04d3b95652'
+  /src/client/Bootstrap.Client/Extensions/SmtpExtensions.cs:
+    newFile: !uuid '9feaa30d8ea89154553e418b84922d5b47e4b524'
+    oldFile: !uuid '98b5adf20512bf8d10cd88e199ee1a2468e55df1'
+gitCommitId: !uuid '181fd03e17d65eae41d04d413b4cd14f307b98bb'
 renames: {
   }
-revisionId: 2308
+revisionId: 2309
