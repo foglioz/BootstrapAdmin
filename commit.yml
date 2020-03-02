@@ -3,27 +3,21 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid '96a84ae2b34665f2c436e393cd0d59dc84bc4beb'
-    oldFile: !uuid 'dd51609899f8331737b951e9bd699d45cfb7d606'
+    newFile: !uuid '4f48e06d04b483f179d3151e715eb7b75272d43b'
+    oldFile: !uuid '96a84ae2b34665f2c436e393cd0d59dc84bc4beb'
   /src/admin:
-    newFile: !uuid 'c98708a9edb903babb9ed422024d02892f61e1ad'
-    oldFile: !uuid '02bac7b329946aff2f0b8be10c7dbbdbf609c935'
-  /src/admin/Bootstrap.Admin:
-    newFile: !uuid '9aa545a9a715cf86f070fc9963b3bd767d5eee4c'
-    oldFile: !uuid '87bf88037d170f3685790255473d7ce9f7c81281'
-  /src/admin/Bootstrap.Admin/Pages:
-    newFile: !uuid 'e23d128dadea23bf2f8ed12a2a01882a87c864e8'
-    oldFile: !uuid 'fa5642e7578cdc7b4e7dfe51cdebd70f1f1e74b1'
-  /src/admin/Bootstrap.Admin/Pages/Views:
-    newFile: !uuid '07c3216f80e60b179ef318c640acca2639a26e92'
-    oldFile: !uuid '2ce19da7a89b692744182ea30114f8072d4fdb4d'
-  /src/admin/Bootstrap.Admin/Pages/Views/Admin:
-    newFile: !uuid '28c92180c3f1706227ecde967e280afc98294e9d'
-    oldFile: !uuid '8dcb88e41f115ef7074a48665772140685df1fd3'
-  /src/admin/Bootstrap.Admin/Pages/Views/Admin/Settings.razor:
-    newFile: !uuid 'd41a207126e8eaf631ae0fa6ba286a61ce791bc3'
-    oldFile: !uuid 'c762f004935b3641df1fd2314f54aa2e5af4ed6a'
-gitCommitId: !uuid '819890dff29e742fe78f2c283d46e2ddeacd46cd'
+    newFile: !uuid '84bf86b47d44d54da35a11fe4eb3d8055b2fc4d3'
+    oldFile: !uuid 'c98708a9edb903babb9ed422024d02892f61e1ad'
+  /src/admin/Bootstrap.DataAccess:
+    newFile: !uuid '02f33e955b247d888f1baeb136dec0cf26436088'
+    oldFile: !uuid '05787bb35cb7c1b340a1103cac669f273dcd2e08'
+  /src/admin/Bootstrap.DataAccess/Helper:
+    newFile: !uuid '79c14909948d87c2042e0ee472a30803aa268c8d'
+    oldFile: !uuid 'ead0288648ec7d43e4aaf349e27fa52802f2c34f'
+  /src/admin/Bootstrap.DataAccess/Helper/RoleHelper.cs:
+    newFile: !uuid '5563a8cac9a5973dd7c30d14cea629bd9ccac132'
+    oldFile: !uuid '91bf37959dc44ae3f5fa9f7a70d82123552c99c9'
+gitCommitId: !uuid 'daf3e327246ceffad3c4e528c82f83e58ecce847'
 renames: {
   }
-revisionId: 2322
+revisionId: 2323
