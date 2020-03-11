@@ -3,24 +3,39 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid 'c35dd7ddaf3382b27572d4e4a77a23a8e6144068'
-    oldFile: !uuid 'ee5bff43ee923d39f03a6205580949cb006b9532'
+    newFile: !uuid 'a495bc4a60ccad603af24b62019dd05e62573217'
+    oldFile: !uuid 'c35dd7ddaf3382b27572d4e4a77a23a8e6144068'
   /src/client:
-    newFile: !uuid 'f2856396e930890c21ebd46eec26289eae21c59b'
-    oldFile: !uuid '7fad3401a273534c00923eb7e229b9db136c8f62'
+    newFile: !uuid '9a684b170378a743aa8749018e3f8c3e63685500'
+    oldFile: !uuid 'f2856396e930890c21ebd46eec26289eae21c59b'
   /src/client/Bootstrap.Client:
-    newFile: !uuid 'f394e12a424238ac6a5712845604154acacdc00b'
-    oldFile: !uuid '034e4a34a42397fd3eda592b49407e3b12614319'
+    newFile: !uuid '5e64f5888ba02f63a3113c4f79c9d72f36fb56c1'
+    oldFile: !uuid 'f394e12a424238ac6a5712845604154acacdc00b'
+  /src/client/Bootstrap.Client/Views:
+    newFile: !uuid 'a582af530aafc865f3b44fbac1c1650ac20713d7'
+    oldFile: !uuid 'a1864dd75e6edbe72c9415bd16f924b10907b89a'
+  /src/client/Bootstrap.Client/Views/Home:
+    newFile: !uuid '6256e79219c7fc70d66a17f050c5a718a09c1285'
+    oldFile: !uuid '54fee8c03f98db5ab514dcc32b4167599c7c7b99'
+  /src/client/Bootstrap.Client/Views/Home/Index.cshtml:
+    newFile: !uuid 'e2f1615810b6e91cf962c7da3e3760e2aa703d7e'
+    oldFile: !uuid '3fc2bb60c5f3e61772bbac424420f606c04af65e'
+  /src/client/Bootstrap.Client/Views/Shared:
+    newFile: !uuid 'b3f732cc94bf42bdbc9a1dda1e779b8458f2542e'
+    oldFile: !uuid 'a4dcffeea6648a94db52087663fe9914912dad1a'
+  /src/client/Bootstrap.Client/Views/Shared/_Layout.cshtml:
+    newFile: !uuid '963099a28a5c8bb64d4329930d0b250f7c668c78'
+    oldFile: !uuid '3557d7bbfba15653ed5f9268313ff61ec36f8525'
   /src/client/Bootstrap.Client/wwwroot:
-    newFile: !uuid 'fbd89a0d68973f605409f12e426e24464c26c159'
-    oldFile: !uuid 'e2634ee118059bf0dcca39537d859bd57ae2ef03'
+    newFile: !uuid '85efe0b1233283f457b6fc915431554c0395136f'
+    oldFile: !uuid 'fbd89a0d68973f605409f12e426e24464c26c159'
   /src/client/Bootstrap.Client/wwwroot/css:
-    newFile: !uuid '7ea35edcd8470510bf95ef09ec227af4a3d02bfe'
-    oldFile: !uuid 'f4490e10668a65ffd3d913cbba1ffceabddc4c9c'
-  /src/client/Bootstrap.Client/wwwroot/css/site.css:
-    newFile: !uuid '00b0f59fc9f06c95d8832d00b8048c7de000a05d'
-    oldFile: !uuid '232a8d218113d67769d8cfec9e7f88dcf5f512e4'
-gitCommitId: !uuid '98b6f3d9d9cc213acbe87831ec59f8eec66f8c9b'
+    newFile: !uuid '27efa2577e1499b0bff7515fcc8ffdd7a10c0700'
+    oldFile: !uuid '7ea35edcd8470510bf95ef09ec227af4a3d02bfe'
+  /src/client/Bootstrap.Client/wwwroot/css/lte.css:
+    newFile: !uuid '00db95264ef2f5e45b1dad36b63660af249e645e'
+    oldFile: !uuid '73042d19d40a60fafd2fbf48c98febc8fdd4f75c'
+gitCommitId: !uuid 'fb49d646ef4d3236452fd2b0e1e3145fe6589d30'
 renames: {
   }
-revisionId: 2341
+revisionId: 2342
