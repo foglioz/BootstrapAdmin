@@ -3,33 +3,18 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid '12a7ac8ab86fe8012e4b40bc221d1ca66c993e5c'
-    oldFile: !uuid 'fa16ae64cfa370be27b41a473e0f87baa8247238'
-  /src/client:
-    newFile: !uuid 'c74e8e2840a928c1817f786cebe7a3855572c6b7'
-    oldFile: !uuid 'b91863e4fe0b2f100b736551274089362a4caf34'
-  /src/client/Bootstrap.Client:
-    newFile: !uuid '95db49d794038c3574da6acad27ea1b250395213'
-    oldFile: !uuid '2527384fbca91ea613c4dab9db7844922784f34e'
-  /src/client/Bootstrap.Client/Models:
-    newFile: !uuid 'e7879b2a1a4f162c648bef23e1c2cf01dc5537a8'
-    oldFile: !uuid '8f194c52ee236ebabfdb28663453d53a8066c383'
-  /src/client/Bootstrap.Client/Models/ModelBase.cs:
-    newFile: !uuid '98a81dbf6e7f22ed8f5dde7e1ab46b379ac8bd0c'
-    oldFile: !uuid '63117b9b909dc1370c59c0b570ca2a61b2ff2fa6'
-  /src/client/Bootstrap.Client/Views:
-    newFile: !uuid '35c6509fe5298867bbfeb861b3919274c014c34a'
-    oldFile: !uuid '0989eba40de4fd759b85751a126ad7977a684dca'
-  /src/client/Bootstrap.Client/Views/Shared:
-    newFile: !uuid '5f71b2a6d2e84bc71d029c0ceabfb4343155f825'
-    oldFile: !uuid 'b3f732cc94bf42bdbc9a1dda1e779b8458f2542e'
-  /src/client/Bootstrap.Client/Views/Shared/Footer.cshtml:
-    newFile: !uuid '396d3687a4c12e131b0b7176c3a427e7dca3a163'
-    oldFile: !uuid '7b8a5232587fb8aedb924f1e044987cafa57c549'
-  /src/client/Bootstrap.Client/Views/_ViewImports.cshtml:
-    newFile: !uuid '21187bdc29b3b43987f12f5d0e2f1a3e8109918c'
-    oldFile: !uuid 'eae714bc04dc57886484e085495185a68a921e8e'
-gitCommitId: !uuid 'f65cbcb461b863280acf4b3b05c14bf451bf423e'
+    newFile: !uuid 'cd9b4673a2f2f644eaa5e88b0f1abb8f8e580e54'
+    oldFile: !uuid '12a7ac8ab86fe8012e4b40bc221d1ca66c993e5c'
+  /src/admin:
+    newFile: !uuid 'a06b6ea006bac58ac63dc41022177eba6cb7a1f0'
+    oldFile: !uuid '52520861ced37fd622f6ead7d52484a48cb2380a'
+  /src/admin/Bootstrap.DataAccess:
+    newFile: !uuid 'd67e0fe597645d1fd3c7bf064fa514ec4e38cf97'
+    oldFile: !uuid '4ec74341c4ddc3a66db40f8492c4ce876f11e05c'
+  /src/admin/Bootstrap.DataAccess/CacheCleanUtility.cs:
+    newFile: !uuid 'df73d73073181e39b96d33565cd48501cd25d25b'
+    oldFile: !uuid '3f34ce75050a0a0db38804744f4bdf2a27affde5'
+gitCommitId: !uuid '28c75232236d771ad4fbc3bf28d98ca1f8789526'
 renames: {
   }
-revisionId: 2344
+revisionId: 2345
