@@ -2,16 +2,22 @@
 branches: {
   }
 fileChange:
-  /scripts:
-    newFile: !uuid '9b37561426735531f82c95d8880ec3422371748d'
-    oldFile: !uuid '2963425940a1a5ba4fcd0ce3bbc4118de300ef2f'
-  /scripts/appveyor:
-    newFile: !uuid '63e6059ab003d3d5dba22eb1ec659b1baf9b237a'
-    oldFile: !uuid 'a3fb46927247fb498ac6059aa0ce5c33979cc21c'
-  /scripts/appveyor/appveyor.test.ps1:
-    newFile: !uuid '64e8a14131eb2d32e6fa5368eb895bd47f0f822f'
-    oldFile: !uuid '4bbf89de50ed37db4d83acef1da77b736eb52829'
-gitCommitId: !uuid 'd42bfba824503f40b247fcb420b8c140b4e6dff5'
+  /test:
+    newFile: !uuid '40c1f60142d33989910968b027a557a5985261b8'
+    oldFile: !uuid 'db6599e5d4a8af0421c8c20dc33ce876251346f4'
+  /test/UnitTest:
+    newFile: !uuid '6fb99f7e0405910b4e592ac8a8cf9919862b1e06'
+    oldFile: !uuid '511b9661e9161e115374da47028e40aeb8282a67'
+  /test/UnitTest/Bootstrap.Admin:
+    newFile: !uuid 'b81386b2742a5a3e36a10a43a96219c5ddc9dd40'
+    oldFile: !uuid 'ea777124d333f7750ccf5cc565aa322f0bef3c59'
+  /test/UnitTest/Bootstrap.Admin/Controllers:
+    newFile: !uuid 'a1bbb949ae6bf685005fd53565cab43a811f53d0'
+    oldFile: !uuid '00347d5366ff76dd9fdd8b8571bbd352e078229e'
+  /test/UnitTest/Bootstrap.Admin/Controllers/LoginTest.cs:
+    newFile: !uuid 'b986bee8fb20c3916962c209cecfc67f14b6a9ad'
+    oldFile: !uuid '404e1726aa94cbd47839724c7bacf8d144860bb4'
+gitCommitId: !uuid '9ae9d5ccf443505563c3697394f4910f33053345'
 renames: {
   }
-revisionId: 2354
+revisionId: 2355
