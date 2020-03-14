@@ -2,19 +2,49 @@
 branches: {
   }
 fileChange:
-  /test:
-    newFile: !uuid '1352529f91ce2892bb931b4b479051d3c5bdcf36'
-    oldFile: !uuid '40c1f60142d33989910968b027a557a5985261b8'
-  /test/UnitTest:
-    newFile: !uuid 'abf2579b7837ea4c7555828078f0f2824509e7fc'
-    oldFile: !uuid '6fb99f7e0405910b4e592ac8a8cf9919862b1e06'
-  /test/UnitTest/CollectionOrder:
-    newFile: !uuid '79611a058bc72f23c2e2e76269327c2d721f3735'
-    oldFile: !uuid '32b887def9f2e7e7e1ee5f2bc66a7b353883cd6d'
-  /test/UnitTest/CollectionOrder/DisplayNameOrder.cs:
-    newFile: !uuid '756d38297c6bce87e87eedbb4de95b4c30bf6990'
-    oldFile: !uuid '0dc2f10479598223fff752efaff6d014d7094c76'
-gitCommitId: !uuid 'e83c02e1619bcc4ad7d47c1644815c88993f07d6'
+  /src:
+    newFile: !uuid '41626accdbcafa7bfee9df704bd508bc7f28f78f'
+    oldFile: !uuid '007dc16811531aed004b065301086c31b908fb15'
+  /src/admin:
+    newFile: !uuid '387cede956516e6c935fb536d3b78ac50aa0484f'
+    oldFile: !uuid '22c443529353e627030f7c9cb730de8f35ece755'
+  /src/admin/Bootstrap.Admin:
+    newFile: !uuid 'e590f8158fbe481af3e42dba3c7a6cee02f0a209'
+    oldFile: !uuid '600a697c453a0aa8fac91dd2dc642779e6cfb9df'
+  /src/admin/Bootstrap.Admin/Views:
+    newFile: !uuid 'f58f93b631298300ce1c7b2478aa10bad283ca9b'
+    oldFile: !uuid 'fe5d6ab9d13366f8e4d21598745d2ef071d25faa'
+  /src/admin/Bootstrap.Admin/Views/Account:
+    newFile: !uuid '083b360a534875554ad9621cbb946a5e15e26e70'
+    oldFile: !uuid 'f0fe73a75ccf8a1eaf5b2e1d3345f81e9932b383'
+  /src/admin/Bootstrap.Admin/Views/Account/Login-Gitee.cshtml:
+    newFile: !uuid '02fdcf96d5845908200fb758377865315372ade8'
+    oldFile: !uuid 'cda75d4f4326a10735153882d4136a552524ec2c'
+  /src/admin/Bootstrap.Admin/Views/Account/Login.cshtml:
+    newFile: !uuid '763e4f653d2e50ef659f8770d3eec0bd880e5e1c'
+    oldFile: !uuid 'ddfff2045ff8c39128141c99bf00865f5d96c8af'
+  /src/admin/Bootstrap.Admin/Views/Shared:
+    newFile: !uuid '5c6912ae5babfadc586a40d2b605cafe6d6bc315'
+    oldFile: !uuid '61a600774228546e7314af5ebc60835373572a8f'
+  /src/admin/Bootstrap.Admin/Views/Shared/LoginFooter.cshtml:
+    newFile: !uuid '10c4c447c571f2da0fbf2ebf82afee9894a5fcd3'
+    oldFile: null
+  /src/admin/Bootstrap.Admin/wwwroot:
+    newFile: !uuid '7d419540ba9c9ac641dd3bf8d45740e70c27e293'
+    oldFile: !uuid 'cef04e8689c880ec83756421ccf168511da20744'
+  /src/admin/Bootstrap.Admin/wwwroot/css:
+    newFile: !uuid '5db9aa47ae4e3e450f8d5c2d7121409526f0de18'
+    oldFile: !uuid '6d7128c95782d3b08dc3ee27c26767099b7c9677'
+  /src/admin/Bootstrap.Admin/wwwroot/css/login-footer.css:
+    newFile: !uuid '9fdf3cae752807b47bf6292b9e03b5e5767a34a5'
+    oldFile: null
+  /src/admin/Bootstrap.Admin/wwwroot/css/login-gitee.css:
+    newFile: !uuid 'da462ea7b287590a810bfb47337a0d68d171ccfa'
+    oldFile: !uuid '60585bd69cb7647c099236a2e4be8bbb72753280'
+  /src/admin/Bootstrap.Admin/wwwroot/css/login.css:
+    newFile: !uuid '7240f1677e7ba7c941a668071876aabd5b755994'
+    oldFile: !uuid '52fa3e82e32b70e3d432457221265f0ecb106c94'
+gitCommitId: !uuid 'bcf426bfda9f20553af6b47fdbfcefbae9a82794'
 renames: {
   }
-revisionId: 2356
+revisionId: 2357
