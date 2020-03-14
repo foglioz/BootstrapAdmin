@@ -2,43 +2,16 @@
 branches: {
   }
 fileChange:
-  /src:
-    newFile: !uuid '007dc16811531aed004b065301086c31b908fb15'
-    oldFile: !uuid '11f381627af6c78afe73206aba86a7e84fac434e'
-  /src/admin:
-    newFile: !uuid '22c443529353e627030f7c9cb730de8f35ece755'
-    oldFile: !uuid '9be472bd304639e21c448507bb156fb6a7efe40d'
-  /src/admin/Bootstrap.Admin:
-    newFile: !uuid '600a697c453a0aa8fac91dd2dc642779e6cfb9df'
-    oldFile: !uuid 'b31fdc9e00252a3994fae0492fedeaebd5b5de61'
-  /src/admin/Bootstrap.Admin/Bootstrap.Admin.csproj:
-    newFile: !uuid 'c60bd64efcdcfa0108b32c8f469794cba9995980'
-    oldFile: !uuid '922e0fbc438aa6a2b00c4bc2b81e2a0aba3f6549'
-  /src/admin/Bootstrap.Admin/Controllers:
-    newFile: !uuid 'fdace5d42372a204db1f1f7b7ae4b5cc64d39274'
-    oldFile: !uuid '295e85a7f32f5947775d72d07ac4e1c7237e80a0'
-  /src/admin/Bootstrap.Admin/Controllers/Api:
-    newFile: !uuid 'd1d2bb0a8481a9e14f1b5346aa552db117e3818d'
-    oldFile: !uuid '704bce0eb4a4fb19fef1272d4c7c40be41f45984'
-  /src/admin/Bootstrap.Admin/Controllers/Api/LoginController.cs:
-    newFile: !uuid 'fca3795eeee9cda06db87797fddb40e8f0dbb435'
-    oldFile: !uuid 'f196215e2b4d36cddb45f07ce93790e5c1090524'
-  /src/admin/Bootstrap.DataAccess:
-    newFile: !uuid 'd8ff136dcaa88d021a5bf6da892d0f2d3305a1df'
-    oldFile: !uuid '3a32e4a35560746fa867a705b4aacb6a3fad8f3a'
-  /src/admin/Bootstrap.DataAccess/Bootstrap.DataAccess.csproj:
-    newFile: !uuid 'd0873eeedacc8eb679eb56d9585b9518e48f2fee'
-    oldFile: !uuid '59ff7c1a30647988242a76daa47ecaf085a15fe9'
-  /src/client:
-    newFile: !uuid 'df24a7a6e8410c66646aba570920b963fd7146d9'
-    oldFile: !uuid 'c74e8e2840a928c1817f786cebe7a3855572c6b7'
-  /src/client/Bootstrap.Client.DataAccess:
-    newFile: !uuid '3f5a8da4cb4db7496bdca229d0809499650a1773'
-    oldFile: !uuid 'b4e6579cd668fc4890d07d23cffe3bf9c9738bf3'
-  /src/client/Bootstrap.Client.DataAccess/Bootstrap.Client.DataAccess.csproj:
-    newFile: !uuid '35c49cf010e2f5d5a19433e0afd0164b19794600'
-    oldFile: !uuid 'df42d9549263c5140ce728ef8970e4401637efba'
-gitCommitId: !uuid '03cc7d445c67375659a2ddec2a59e37f6c1c6dec'
+  /db:
+    newFile: !uuid '2b75c34eeecdab07b5eedd0c8554cd227398d5f0'
+    oldFile: !uuid 'bf8862ff14e3a45427ae254d881df8707c6db77f'
+  /db/MongoDB:
+    newFile: !uuid '1f3f9b246d52265e670fa2df35687b2802683df6'
+    oldFile: !uuid '3995feb491c9ea11593ba53027f9c57e439e2531'
+  /db/MongoDB/Dicts.js:
+    newFile: !uuid 'd60980a43998740a5f251cfac77db1309747d213'
+    oldFile: !uuid '2853f411ea841b7338bc600a0a961fda9a7afe96'
+gitCommitId: !uuid 'a320208253d1bbd9fcfd0d0ff09a7e36efd4dd30'
 renames: {
   }
-revisionId: 2352
+revisionId: 2353
