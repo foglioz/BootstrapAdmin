@@ -3,48 +3,42 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid '41626accdbcafa7bfee9df704bd508bc7f28f78f'
-    oldFile: !uuid '007dc16811531aed004b065301086c31b908fb15'
+    newFile: !uuid '85c0077c3ea0338083085c9a4d32473925837624'
+    oldFile: !uuid '41626accdbcafa7bfee9df704bd508bc7f28f78f'
   /src/admin:
-    newFile: !uuid '387cede956516e6c935fb536d3b78ac50aa0484f'
-    oldFile: !uuid '22c443529353e627030f7c9cb730de8f35ece755'
+    newFile: !uuid '297f94d6e4844f98e74281b2224804f4955e294e'
+    oldFile: !uuid '387cede956516e6c935fb536d3b78ac50aa0484f'
   /src/admin/Bootstrap.Admin:
-    newFile: !uuid 'e590f8158fbe481af3e42dba3c7a6cee02f0a209'
-    oldFile: !uuid '600a697c453a0aa8fac91dd2dc642779e6cfb9df'
+    newFile: !uuid 'bc235523e42c35fdf99b0877f0444b36f9ced719'
+    oldFile: !uuid 'e590f8158fbe481af3e42dba3c7a6cee02f0a209'
   /src/admin/Bootstrap.Admin/Views:
-    newFile: !uuid 'f58f93b631298300ce1c7b2478aa10bad283ca9b'
-    oldFile: !uuid 'fe5d6ab9d13366f8e4d21598745d2ef071d25faa'
-  /src/admin/Bootstrap.Admin/Views/Account:
-    newFile: !uuid '083b360a534875554ad9621cbb946a5e15e26e70'
-    oldFile: !uuid 'f0fe73a75ccf8a1eaf5b2e1d3345f81e9932b383'
-  /src/admin/Bootstrap.Admin/Views/Account/Login-Gitee.cshtml:
-    newFile: !uuid '02fdcf96d5845908200fb758377865315372ade8'
-    oldFile: !uuid 'cda75d4f4326a10735153882d4136a552524ec2c'
-  /src/admin/Bootstrap.Admin/Views/Account/Login.cshtml:
-    newFile: !uuid '763e4f653d2e50ef659f8770d3eec0bd880e5e1c'
-    oldFile: !uuid 'ddfff2045ff8c39128141c99bf00865f5d96c8af'
+    newFile: !uuid 'fc6d8a2888bf158750febe20cc0c34d39cad9c7f'
+    oldFile: !uuid 'f58f93b631298300ce1c7b2478aa10bad283ca9b'
   /src/admin/Bootstrap.Admin/Views/Shared:
-    newFile: !uuid '5c6912ae5babfadc586a40d2b605cafe6d6bc315'
-    oldFile: !uuid '61a600774228546e7314af5ebc60835373572a8f'
+    newFile: !uuid 'c7af2e42373d57e1ab8382c3d69dd97982c8d044'
+    oldFile: !uuid '5c6912ae5babfadc586a40d2b605cafe6d6bc315'
   /src/admin/Bootstrap.Admin/Views/Shared/LoginFooter.cshtml:
-    newFile: !uuid '10c4c447c571f2da0fbf2ebf82afee9894a5fcd3'
-    oldFile: null
+    newFile: !uuid '81ae971a9190a13387983b161fa90e00c6a0be01'
+    oldFile: !uuid '10c4c447c571f2da0fbf2ebf82afee9894a5fcd3'
   /src/admin/Bootstrap.Admin/wwwroot:
-    newFile: !uuid '7d419540ba9c9ac641dd3bf8d45740e70c27e293'
-    oldFile: !uuid 'cef04e8689c880ec83756421ccf168511da20744'
+    newFile: !uuid '3f2cfae5ead5172f77fa581f424d315e968ce678'
+    oldFile: !uuid '7d419540ba9c9ac641dd3bf8d45740e70c27e293'
   /src/admin/Bootstrap.Admin/wwwroot/css:
-    newFile: !uuid '5db9aa47ae4e3e450f8d5c2d7121409526f0de18'
-    oldFile: !uuid '6d7128c95782d3b08dc3ee27c26767099b7c9677'
+    newFile: !uuid '4f709ebb09486eeb9a95433fddb4c9d381142fec'
+    oldFile: !uuid '5db9aa47ae4e3e450f8d5c2d7121409526f0de18'
   /src/admin/Bootstrap.Admin/wwwroot/css/login-footer.css:
-    newFile: !uuid '9fdf3cae752807b47bf6292b9e03b5e5767a34a5'
-    oldFile: null
+    newFile: !uuid '4891233b870344b694b511c4d42971f5bd5ad5cd'
+    oldFile: !uuid '9fdf3cae752807b47bf6292b9e03b5e5767a34a5'
   /src/admin/Bootstrap.Admin/wwwroot/css/login-gitee.css:
-    newFile: !uuid 'da462ea7b287590a810bfb47337a0d68d171ccfa'
-    oldFile: !uuid '60585bd69cb7647c099236a2e4be8bbb72753280'
+    newFile: !uuid 'f2a23746e07d003729b7a605dbaedd22ecac5ebf'
+    oldFile: !uuid 'da462ea7b287590a810bfb47337a0d68d171ccfa'
+  /src/admin/Bootstrap.Admin/wwwroot/css/login-responsive.css:
+    newFile: !uuid 'c0d356edaf80674b8d6a6498be185ddef7fda400'
+    oldFile: !uuid 'dd7353e6f2ba6989382d19577be6de43ad80b9fe'
   /src/admin/Bootstrap.Admin/wwwroot/css/login.css:
-    newFile: !uuid '7240f1677e7ba7c941a668071876aabd5b755994'
-    oldFile: !uuid '52fa3e82e32b70e3d432457221265f0ecb106c94'
-gitCommitId: !uuid 'bcf426bfda9f20553af6b47fdbfcefbae9a82794'
+    newFile: !uuid '52fa3e82e32b70e3d432457221265f0ecb106c94'
+    oldFile: !uuid '7240f1677e7ba7c941a668071876aabd5b755994'
+gitCommitId: !uuid 'efb02ff3bb8a5d68eab884b73453617b59f3ce93'
 renames: {
   }
-revisionId: 2357
+revisionId: 2358
