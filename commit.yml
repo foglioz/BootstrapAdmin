@@ -3,21 +3,18 @@ branches: {
   }
 fileChange:
   /test:
-    newFile: !uuid '40c1f60142d33989910968b027a557a5985261b8'
-    oldFile: !uuid 'db6599e5d4a8af0421c8c20dc33ce876251346f4'
+    newFile: !uuid '1352529f91ce2892bb931b4b479051d3c5bdcf36'
+    oldFile: !uuid '40c1f60142d33989910968b027a557a5985261b8'
   /test/UnitTest:
-    newFile: !uuid '6fb99f7e0405910b4e592ac8a8cf9919862b1e06'
-    oldFile: !uuid '511b9661e9161e115374da47028e40aeb8282a67'
-  /test/UnitTest/Bootstrap.Admin:
-    newFile: !uuid 'b81386b2742a5a3e36a10a43a96219c5ddc9dd40'
-    oldFile: !uuid 'ea777124d333f7750ccf5cc565aa322f0bef3c59'
-  /test/UnitTest/Bootstrap.Admin/Controllers:
-    newFile: !uuid 'a1bbb949ae6bf685005fd53565cab43a811f53d0'
-    oldFile: !uuid '00347d5366ff76dd9fdd8b8571bbd352e078229e'
-  /test/UnitTest/Bootstrap.Admin/Controllers/LoginTest.cs:
-    newFile: !uuid 'b986bee8fb20c3916962c209cecfc67f14b6a9ad'
-    oldFile: !uuid '404e1726aa94cbd47839724c7bacf8d144860bb4'
-gitCommitId: !uuid '9ae9d5ccf443505563c3697394f4910f33053345'
+    newFile: !uuid 'abf2579b7837ea4c7555828078f0f2824509e7fc'
+    oldFile: !uuid '6fb99f7e0405910b4e592ac8a8cf9919862b1e06'
+  /test/UnitTest/CollectionOrder:
+    newFile: !uuid '79611a058bc72f23c2e2e76269327c2d721f3735'
+    oldFile: !uuid '32b887def9f2e7e7e1ee5f2bc66a7b353883cd6d'
+  /test/UnitTest/CollectionOrder/DisplayNameOrder.cs:
+    newFile: !uuid '756d38297c6bce87e87eedbb4de95b4c30bf6990'
+    oldFile: !uuid '0dc2f10479598223fff752efaff6d014d7094c76'
+gitCommitId: !uuid 'e83c02e1619bcc4ad7d47c1644815c88993f07d6'
 renames: {
   }
-revisionId: 2355
+revisionId: 2356
