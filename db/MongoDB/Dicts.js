@@ -379,6 +379,12 @@
         "Define": NumberInt(0)
     },
     {
+        "Category": "系统首页",
+        "Name": "科技动感",
+        "Code": "Login-Tec",
+        "Define": NumberInt(0)
+    },
+    {
         "Category": "网站设置",
         "Name": "登录界面",
         "Code": "Login",
