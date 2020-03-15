@@ -24,6 +24,7 @@ namespace Bootstrap.Admin.Controllers
         [InlineData("Login")]
         [InlineData("Login-Gitee")]
         [InlineData("Login-Blue")]
+        [InlineData("Login-Green")]
         public async void Login_UI_Ok(string view)
         {
             var r = await client.GetAsync("/Account/Logout");
