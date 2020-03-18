@@ -2,40 +2,22 @@
 branches: {
   }
 fileChange:
-  /src:
-    newFile: !uuid 'f2178478204da6fcabac00ad10949b80489f4f39'
-    oldFile: !uuid '7473f3d36dfd58cbc500e1c018066bec09763591'
-  /src/admin:
-    newFile: !uuid '911f61b6695c7727fc4b6fa331c34fda7779b5f9'
-    oldFile: !uuid '72f1327ff8107b5cea7dde7985cb2a90e28723a1'
-  /src/admin/Bootstrap.Admin:
-    newFile: !uuid '97c2d7e4454f5788d29dd52fff42db9ccd5db81a'
-    oldFile: !uuid '18e412a33ba5521b363702441fbeeb45718881c9'
-  /src/admin/Bootstrap.Admin/Views:
-    newFile: !uuid 'a328f6277e4778333f0dfaa0bd40a08eaa830409'
-    oldFile: !uuid 'a0514df9c23bd44bc3aac276cb8a3418905c31e7'
-  /src/admin/Bootstrap.Admin/Views/Account:
-    newFile: !uuid 'ca7cbe0b1b2e0b7506d57e924e73feb78666a099'
-    oldFile: !uuid 'c3f2f49009813287bac7ee6025c4fa9b37f72440'
-  /src/admin/Bootstrap.Admin/Views/Account/Login-LTE.cshtml:
-    newFile: !uuid 'd9be80a592c231f7bf7d32bb0f992676025666d1'
-    oldFile: !uuid 'b29e125366793f5a34c0505591a58e3309a92f13'
-  /src/admin/Bootstrap.Admin/Views/Shared:
-    newFile: !uuid '20844a2e4afe8a4d5120185433c83767666cacc0'
-    oldFile: !uuid 'a47b9a0c0e2d2a1c354c61f03b47de4e21817bdd'
-  /src/admin/Bootstrap.Admin/Views/Shared/LoginFooter.cshtml:
-    newFile: !uuid '727fe80c5c067652d73be51f5d1c327a5632b2a9'
-    oldFile: !uuid '9c00adfeff79765f9e994c2fc791825ae5dfb5ca'
-  /src/admin/Bootstrap.Admin/wwwroot:
-    newFile: !uuid '433acc219769c498490e55544ad5ed153d538dd2'
-    oldFile: !uuid '5ea015024c70af9584182ee90a3f3a85be8393e7'
-  /src/admin/Bootstrap.Admin/wwwroot/css:
-    newFile: !uuid '4e2ec8bc37bfc943a116471f4a005a458d44e278'
-    oldFile: !uuid '2397d7637afa405f82fa7d3932a907dd240b9824'
-  /src/admin/Bootstrap.Admin/wwwroot/css/login-lte.css:
-    newFile: !uuid 'b40d8d93bc00e489c83fce0bd09de156646af998'
-    oldFile: !uuid 'ed373edf0f9cfd391324a8d7143c5ef0379c7bac'
-gitCommitId: !uuid 'c0b601130bbf0867e620959d31e107adfb563ce6'
+  /test:
+    newFile: !uuid 'd79ecfe511b3599884c2797be02342129f02c61c'
+    oldFile: !uuid '03a7603e4db9119467ca517427565d80147209a6'
+  /test/UnitTest:
+    newFile: !uuid '5cf3130bbd1ed7277a91295d88767a302091e0b4'
+    oldFile: !uuid '7edf35d409c4937bf85fc8da88b0f425725f437c'
+  /test/UnitTest/Bootstrap.Admin:
+    newFile: !uuid '755c31555459c697832e4a3cdaeb8a4469f0c45a'
+    oldFile: !uuid '52b2302151aef49d9c4698c66456bc62535825d0'
+  /test/UnitTest/Bootstrap.Admin/Controllers:
+    newFile: !uuid '434bb7cac65583935582b441b26f9d480ceec28f'
+    oldFile: !uuid 'e3027318a065b22cec4d2f5e58fa14e48fad578b'
+  /test/UnitTest/Bootstrap.Admin/Controllers/LoginTest.cs:
+    newFile: !uuid 'fd9fa60e53caa3412aee61b44dbf874459b28f25'
+    oldFile: !uuid '3c8f385edc8228a916bdb1ff0fc30bd9d700e7e1'
+gitCommitId: !uuid 'd10e2ec4fa1912c964acbaa7ba9af1437c08bb07'
 renames: {
   }
-revisionId: 2363
+revisionId: 2364
