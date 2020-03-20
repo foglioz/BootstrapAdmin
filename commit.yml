@@ -2,46 +2,10 @@
 branches: {
   }
 fileChange:
-  /src:
-    newFile: !uuid '7a02ddbc16acf6e22c4d786d63307a8dcb37d3ee'
-    oldFile: !uuid '63a6e3496124906204906ebde5d32a471926d350'
-  /src/admin:
-    newFile: !uuid '5e1fd06b06f9bb460be021b93fc92711e939c363'
-    oldFile: !uuid '9150c8961643dcb3961c56f09952f8c25e0680a4'
-  /src/admin/Bootstrap.Admin:
-    newFile: !uuid '7f6a3fe81924da129f6a76bbafa15f6d3581ec64'
-    oldFile: !uuid '2757554448ca7fe3c71be3a90ff6b9517729eb71'
-  /src/admin/Bootstrap.Admin/Pages:
-    newFile: !uuid '2430a827ccf7cac35048e668891ff79cebce4f37'
-    oldFile: !uuid '856bde5efb4257300908c211e565855a6e954870'
-  /src/admin/Bootstrap.Admin/Pages/Shared:
-    newFile: !uuid '3c44f720ec54658af3bd892e2519c57b5ffa2b5a'
-    oldFile: !uuid 'd6445702d3eab77a37e7e809bad802bcc7ba3424'
-  /src/admin/Bootstrap.Admin/Pages/Shared/Header.razor:
-    newFile: !uuid '2e4e29e0058d35f74bcb5cd5de945c5993ef1605'
-    oldFile: !uuid '2049c3ea1210038a9560b600aa3c87e68c694315'
-  /src/admin/Bootstrap.Admin/Views:
-    newFile: !uuid '102a69a182e64a4c6200f2541ce86e6b881d58fc'
-    oldFile: !uuid '0c86926104656bacfea2a922b322cd7d7c22840e'
-  /src/admin/Bootstrap.Admin/Views/Shared:
-    newFile: !uuid 'abc10f45000c3fbad6a8f2b6a4c1072cbe4469f4'
-    oldFile: !uuid '20844a2e4afe8a4d5120185433c83767666cacc0'
-  /src/admin/Bootstrap.Admin/Views/Shared/Header.cshtml:
-    newFile: !uuid '62d15916fdc726ffb72b0d6f9af0397b43e7f82f'
-    oldFile: !uuid '7b3523767d6e050dd7b1b75bdcacb0e5f1cc9894'
-  /src/admin/Bootstrap.Admin/wwwroot:
-    newFile: !uuid '72281bd7852cc211854582cdd2eb793763f3d1a4'
-    oldFile: !uuid '433acc219769c498490e55544ad5ed153d538dd2'
-  /src/admin/Bootstrap.Admin/wwwroot/js:
-    newFile: !uuid '88af0a95294c3b16cd49fa46b827318778ff7905'
-    oldFile: !uuid '1ccce5522a39b04097e1e620c6d209c68b862120'
-  /src/admin/Bootstrap.Admin/wwwroot/js/ba.blazor.js:
-    newFile: !uuid '48396ba600c76960eddfc78dc9e2107322b6a1a1'
-    oldFile: !uuid '744d138941c6d09a8f448393edf109df2e2e3438'
-  /src/admin/Bootstrap.Admin/wwwroot/js/common-scripts.js:
-    newFile: !uuid '3ebc9e69878cefd1d8ec9aec700a12d653132628'
-    oldFile: !uuid 'c797f52a105d6fcaa8f1a090fc89c2b6395f49e8'
-gitCommitId: !uuid '33641b85d852f9310a86b9df9b011162f4cbc126'
+  /README.zh-CN.md:
+    newFile: !uuid '81b228d9ccd2efea884c07295695b3c2723885ee'
+    oldFile: !uuid 'f1eab51a2e07d3972a92066e1d61299edd17f77e'
+gitCommitId: !uuid 'be7a2f80bdaeec546acf9a279c259dc85f53a4cd'
 renames: {
   }
-revisionId: 2371
+revisionId: 2372
