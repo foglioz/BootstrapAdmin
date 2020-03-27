@@ -2,73 +2,28 @@
 branches: {
   }
 fileChange:
-  /src:
-    newFile: !uuid '010c3860203a219b84bff2607364bdaead9350ff'
-    oldFile: !uuid '7a02ddbc16acf6e22c4d786d63307a8dcb37d3ee'
-  /src/client:
-    newFile: !uuid 'c7dc944113caaaba87494647c2bb98db0c935ca0'
-    oldFile: !uuid '3d37f890574bda3e59259f704bfbbd36533d4d46'
-  /src/client/Bootstrap.Client:
-    newFile: !uuid '37b9c8f6013ad3fd6d97e54a464b51a86a82a844'
-    oldFile: !uuid 'ae3fead99fd95d3176a58f2819da90022b791450'
-  /src/client/Bootstrap.Client/Controllers:
-    newFile: !uuid '79da488c60484254b92ab1e4273a4e43210dfe1a'
-    oldFile: !uuid '9a4c92382c60ba458dbd4570fb94942a379a518c'
-  /src/client/Bootstrap.Client/Controllers/Api:
-    newFile: !uuid 'a4e25379053cd23934efa81b0662022a8a86daed'
-    oldFile: !uuid '6dcf441499418bc79eaf7fc48ebf58b3bc69210e'
-  /src/client/Bootstrap.Client/Controllers/Api/InterfaceController.cs:
-    newFile: !uuid 'c8ecd5a391b98180c11992d8997c6b0af89b9b6f'
-    oldFile: !uuid '37c7ce889de5e2c940831a4d49ca02ba9224668c'
-  /src/client/Bootstrap.Client/Controllers/ToolsController.cs:
-    newFile: !uuid '0cb2e0edae9bcb640ac69d29c552e53a83a9493c'
-    oldFile: !uuid 'c60406c86a5dbc9daede6fb48c7d4dce3a3b65b5'
-  /src/client/Bootstrap.Client/Extensions:
-    newFile: !uuid '4c3776f4d4e1c99e59c49cefdaab8888be7ff9d9'
-    oldFile: !uuid '8bb441cbcc551557eb03e531399eefd822ce9e69'
-  /src/client/Bootstrap.Client/Extensions/SendMail:
-    newFile: !uuid 'a2dfc4b9019e2ebe3b0e2e6bf8db6fc5b2633f89'
+  /BootstrapAdmin.sln:
+    newFile: !uuid '23a468a03434e5819f98c614a62acae8e537c7cb'
+    oldFile: !uuid '5a2061ffbc25bead9183021da30f51a86c1e9bea'
+  /scripts:
+    newFile: !uuid '73cbd11877fdd056bc1977584f0aa823f02c280f'
+    oldFile: !uuid '9b37561426735531f82c95d8880ec3422371748d'
+  /scripts/git:
+    newFile: !uuid '79a3371daaac901114b9b38cddaffe8f1ac907a7'
     oldFile: null
-  /src/client/Bootstrap.Client/Extensions/SendMail/DefaultSendMail.cs:
-    newFile: !uuid '87495ed4924372adcbb717a0def8d8844decc55d'
+  /scripts/git/commit_msg_template.txt:
+    newFile: !uuid 'f7a63602ca55b6b7728fb6c471d08d1046ba0a24'
     oldFile: null
-  /src/client/Bootstrap.Client/Extensions/SendMail/ISendMail.cs:
-    newFile: !uuid 'cd2a32f22e5eda33c6599686493fdf51b3b6bd3b'
+  /scripts/git/readme.md:
+    newFile: !uuid '049d712c08c6d5f619006e7e70c3148d997e7020'
     oldFile: null
-  /src/client/Bootstrap.Client/Extensions/SendMail/MessageFormat.cs:
-    newFile: !uuid '783e93d024b09298518bda7957eced336fbc4714'
+  /scripts/git/run.cmd:
+    newFile: !uuid 'ec23875ec3ac18a6044f1dbba062d6d0c894b7d5'
     oldFile: null
-  /src/client/Bootstrap.Client/Extensions/SendMail/MessageFormatExtensions.cs:
-    newFile: !uuid 'bf96f7a3da2b4bc19ceb7c1e637a52d7946b1bc9'
+  /scripts/git/run.sh:
+    newFile: !uuid 'a4702b6cf8d7e2611324b520fdaeb2c6e9128d7d'
     oldFile: null
-  /src/client/Bootstrap.Client/Extensions/SendMail/SendMailServicesCollectionExtensions.cs:
-    newFile: !uuid '23cad12e51c986594988c2c15004aa49d2b69fd4'
-    oldFile: null
-  /src/client/Bootstrap.Client/Extensions/SendMail/SmtpConfigureOptions.cs:
-    newFile: !uuid 'bfb6b778aa231721a2e2053e703a1ae6e1b815fb'
-    oldFile: null
-  /src/client/Bootstrap.Client/Extensions/SendMail/SmtpExtensions.cs:
-    newFile: !uuid '0627a845d772ac914ba9f9986b97231831d8adad'
-    oldFile: null
-  /src/client/Bootstrap.Client/Extensions/SendMail/SmtpMessage.cs:
-    newFile: !uuid '5145cd0400a0a8808fe69059eaec395fd8b1d79d'
-    oldFile: null
-  /src/client/Bootstrap.Client/Extensions/SendMail/SmtpOption.cs:
-    newFile: !uuid 'b902391dcdda7ffad82d4a7e090bb447e6596ed5'
-    oldFile: null
-  /src/client/Bootstrap.Client/Extensions/SmtpExtensions.cs:
-    newFile: null
-    oldFile: !uuid '9feaa30d8ea89154553e418b84922d5b47e4b524'
-  /src/client/Bootstrap.Client/Startup.cs:
-    newFile: !uuid '50d314c31fd4ddd6ae55a67a96085350224aa474'
-    oldFile: !uuid '49009d267aeeb2772f4fc2fb8f4be301bfd5b8da'
-  /src/client/Bootstrap.Client/appsettings.Development.json:
-    newFile: !uuid '7ba7c45593472083ba79b1559fc2e7d9ef904fa5'
-    oldFile: !uuid 'ad711c70bb815efd5b9c104435216db845a74f61'
-  /src/client/Bootstrap.Client/appsettings.json:
-    newFile: !uuid 'd0852061edf3f22528fa798a3880878fea460216'
-    oldFile: !uuid '26ecb2e5ff8e7ff4c9db20e4fd000421a1045bb0'
-gitCommitId: !uuid '62e3d6b54a1c260be7883db8037cef2aa3006255'
+gitCommitId: !uuid 'b6324ba2b977b598f65835028716981f40d1cb30'
 renames: {
   }
-revisionId: 2373
+revisionId: 2374
