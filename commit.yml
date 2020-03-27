@@ -3,27 +3,9 @@ branches: {
   }
 fileChange:
   /README.zh-CN.md:
-    newFile: !uuid 'd11a309733c3df49ae37ceb23c906336c7500a31'
-    oldFile: !uuid '81b228d9ccd2efea884c07295695b3c2723885ee'
-  /src:
-    newFile: !uuid '56018645da09dc1a2076a07cc223fa14f62688b7'
-    oldFile: !uuid '010c3860203a219b84bff2607364bdaead9350ff'
-  /src/client:
-    newFile: !uuid '513633a840656c3532fadb4dd08ae801886f4223'
-    oldFile: !uuid 'c7dc944113caaaba87494647c2bb98db0c935ca0'
-  /src/client/Bootstrap.Client:
-    newFile: !uuid 'eb6dd8b24857bb7891b2efe63fed391414e98e21'
-    oldFile: !uuid '37b9c8f6013ad3fd6d97e54a464b51a86a82a844'
-  /src/client/Bootstrap.Client/Controllers:
-    newFile: !uuid '67a6a11c97941af5a9426554d4b588f4356dce64'
-    oldFile: !uuid '79da488c60484254b92ab1e4273a4e43210dfe1a'
-  /src/client/Bootstrap.Client/Controllers/ToolsController.cs:
-    newFile: !uuid '8303e0d419c58a39b79b5be5c638447192b3f32e'
-    oldFile: !uuid '0cb2e0edae9bcb640ac69d29c552e53a83a9493c'
-  /src/client/Bootstrap.Client/appsettings.json:
-    newFile: !uuid '5367e7340a22925cb682ad8e192f7337b6c228f3'
-    oldFile: !uuid 'd0852061edf3f22528fa798a3880878fea460216'
-gitCommitId: !uuid 'e0563c17c8bfecca31a220b79db4114cbfbb22ad'
+    newFile: !uuid '923b02deff33b35f88e86612b795b9759631e8c6'
+    oldFile: !uuid 'd11a309733c3df49ae37ceb23c906336c7500a31'
+gitCommitId: !uuid '7b6dac9bd51997005976c4be6844a99df8259afa'
 renames: {
   }
-revisionId: 2375
+revisionId: 2376
