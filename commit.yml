@@ -3,9 +3,9 @@ branches: {
   }
 fileChange:
   /README.zh-CN.md:
-    newFile: !uuid '923b02deff33b35f88e86612b795b9759631e8c6'
-    oldFile: !uuid 'd11a309733c3df49ae37ceb23c906336c7500a31'
-gitCommitId: !uuid '7b6dac9bd51997005976c4be6844a99df8259afa'
+    newFile: !uuid 'a85c145a1e1c947678ea1e66d72f7a58a24c1994'
+    oldFile: !uuid '923b02deff33b35f88e86612b795b9759631e8c6'
+gitCommitId: !uuid '144151fc0caf5b41eff6fbc0bcfee708c42206d8'
 renames: {
   }
-revisionId: 2376
+revisionId: 2377
