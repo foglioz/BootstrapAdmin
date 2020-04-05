@@ -3,39 +3,27 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid 'b24282b7aea868806234589fc23b7b779ab8280e'
-    oldFile: !uuid '9b9ae1a9d084ee1534ba5412653496da1d83de7c'
-  /src/client:
-    newFile: !uuid 'd0171ca000dd3725d267ebe46a11f7b52b1ff98e'
-    oldFile: !uuid 'b744d18ff76105e54e08d5944c9ddec2a6d97580'
-  /src/client/Bootstrap.Client:
-    newFile: !uuid '88751cc5fbd299e9f7e8ebe57cb17a84f2f0b7cf'
-    oldFile: !uuid '0217d691b56ec16785cfcd64333879b3f4ffb859'
-  /src/client/Bootstrap.Client/Controllers:
-    newFile: !uuid '39ef38274457378d1cd4616addbee90ff9fb66da'
-    oldFile: !uuid '67a6a11c97941af5a9426554d4b588f4356dce64'
-  /src/client/Bootstrap.Client/Controllers/ToolsController.cs:
-    newFile: !uuid 'bf77461e570d1ac2b623fa230f924da79d0d9f16'
-    oldFile: !uuid '8303e0d419c58a39b79b5be5c638447192b3f32e'
-  /src/client/Bootstrap.Client/Extensions:
-    newFile: !uuid '0a65057d5a56039d1e07cfa2500c9dcde6025cb9'
-    oldFile: !uuid '4c3776f4d4e1c99e59c49cefdaab8888be7ff9d9'
-  /src/client/Bootstrap.Client/Extensions/SendMail:
-    newFile: !uuid '0d64a6ca24e666ffb074d13d72d8c0b866e3b79c'
-    oldFile: !uuid 'a2dfc4b9019e2ebe3b0e2e6bf8db6fc5b2633f89'
-  /src/client/Bootstrap.Client/Extensions/SendMail/DefaultSendMail.cs:
-    newFile: !uuid '9c950a1a470f6b05293ff6ed2c3b0856c94cfe40'
-    oldFile: !uuid '87495ed4924372adcbb717a0def8d8844decc55d'
-  /src/client/Bootstrap.Client/Extensions/SendMail/SmtpOption.cs:
-    newFile: !uuid 'ea705c4b5a9dfb897b03cf3c4f3b9b2d35c2adf4'
-    oldFile: !uuid 'b902391dcdda7ffad82d4a7e090bb447e6596ed5'
-  /src/client/Bootstrap.Client/appsettings.Development.json:
-    newFile: !uuid '11fcd7dd0637013b2ab41f901bbefc717756c32e'
-    oldFile: !uuid '7ba7c45593472083ba79b1559fc2e7d9ef904fa5'
-  /src/client/Bootstrap.Client/appsettings.json:
-    newFile: !uuid '9848e16acb2686f1eb93d5617c17fda6d64836a3'
-    oldFile: !uuid '5367e7340a22925cb682ad8e192f7337b6c228f3'
-gitCommitId: !uuid '612331e5e913d80004767180cad3e6f12cc3ff4a'
+    newFile: !uuid '0771baff0451697284f4f3c828f3b36fb86b04ac'
+    oldFile: !uuid 'b24282b7aea868806234589fc23b7b779ab8280e'
+  /src/admin:
+    newFile: !uuid 'f22e4e8a4a09edc9ded90d7527a32ebd196d4ce9'
+    oldFile: !uuid '8e5679210cceb28a1c24228d87ab92986a370ff9'
+  /src/admin/Bootstrap.Admin:
+    newFile: !uuid '8ce1811a3f2e3988babe2f501e05cd25e0e62cd0'
+    oldFile: !uuid '7f6a3fe81924da129f6a76bbafa15f6d3581ec64'
+  /src/admin/Bootstrap.Admin/wwwroot:
+    newFile: !uuid 'fad3e47ae26658885d65cdd36561968095e3da83'
+    oldFile: !uuid '72281bd7852cc211854582cdd2eb793763f3d1a4'
+  /src/admin/Bootstrap.Admin/wwwroot/lib:
+    newFile: !uuid '1aec49178740991a2c6c21fda6a1cf9070494643'
+    oldFile: !uuid 'd2e1fe9f2cdf7468a7ce3280a728ef6ab6c61fd3'
+  /src/admin/Bootstrap.Admin/wwwroot/lib/longbow:
+    newFile: !uuid 'd155c35422be0b639e318835a97b57e9573502ea'
+    oldFile: !uuid '6f71e77276c1ed8cbb465e925bc34350e1d4969b'
+  /src/admin/Bootstrap.Admin/wwwroot/lib/longbow/longbow.dataentity.js:
+    newFile: !uuid '2f6fb8bd7621992bc3819a077cfc38cb81eb057f'
+    oldFile: !uuid 'a78e2cb0b3a06046a117d6b4073ccbfdcf21fb6b'
+gitCommitId: !uuid '78c82af2dc1ca5152dcc4947e4fbdf88f16b15d4'
 renames: {
   }
-revisionId: 2381
+revisionId: 2382
