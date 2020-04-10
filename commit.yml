@@ -3,27 +3,24 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid '0771baff0451697284f4f3c828f3b36fb86b04ac'
-    oldFile: !uuid 'b24282b7aea868806234589fc23b7b779ab8280e'
-  /src/admin:
-    newFile: !uuid 'f22e4e8a4a09edc9ded90d7527a32ebd196d4ce9'
-    oldFile: !uuid '8e5679210cceb28a1c24228d87ab92986a370ff9'
-  /src/admin/Bootstrap.Admin:
-    newFile: !uuid '8ce1811a3f2e3988babe2f501e05cd25e0e62cd0'
-    oldFile: !uuid '7f6a3fe81924da129f6a76bbafa15f6d3581ec64'
-  /src/admin/Bootstrap.Admin/wwwroot:
-    newFile: !uuid 'fad3e47ae26658885d65cdd36561968095e3da83'
-    oldFile: !uuid '72281bd7852cc211854582cdd2eb793763f3d1a4'
-  /src/admin/Bootstrap.Admin/wwwroot/lib:
-    newFile: !uuid '1aec49178740991a2c6c21fda6a1cf9070494643'
-    oldFile: !uuid 'd2e1fe9f2cdf7468a7ce3280a728ef6ab6c61fd3'
-  /src/admin/Bootstrap.Admin/wwwroot/lib/longbow:
-    newFile: !uuid 'd155c35422be0b639e318835a97b57e9573502ea'
-    oldFile: !uuid '6f71e77276c1ed8cbb465e925bc34350e1d4969b'
-  /src/admin/Bootstrap.Admin/wwwroot/lib/longbow/longbow.dataentity.js:
-    newFile: !uuid '2f6fb8bd7621992bc3819a077cfc38cb81eb057f'
-    oldFile: !uuid 'a78e2cb0b3a06046a117d6b4073ccbfdcf21fb6b'
-gitCommitId: !uuid '78c82af2dc1ca5152dcc4947e4fbdf88f16b15d4'
+    newFile: !uuid 'fe45e8812a4d7f57456b34745cd8ac5684dfe5ce'
+    oldFile: !uuid '0771baff0451697284f4f3c828f3b36fb86b04ac'
+  /src/client:
+    newFile: !uuid '65156734e5c8dfbe80797109354112efdc680251'
+    oldFile: !uuid 'd0171ca000dd3725d267ebe46a11f7b52b1ff98e'
+  /src/client/Bootstrap.Client:
+    newFile: !uuid 'cf273ca3ebcf5688e6f5dbc260b68fb13a8f38ae'
+    oldFile: !uuid '88751cc5fbd299e9f7e8ebe57cb17a84f2f0b7cf'
+  /src/client/Bootstrap.Client/wwwroot:
+    newFile: !uuid '1a8dff43ed6e01c589f49eb6b95b60f3f68ce808'
+    oldFile: !uuid '85efe0b1233283f457b6fc915431554c0395136f'
+  /src/client/Bootstrap.Client/wwwroot/css:
+    newFile: !uuid 'e9a9c0c0875815455900a08e5ce5a43e248ece2d'
+    oldFile: !uuid '27efa2577e1499b0bff7515fcc8ffdd7a10c0700'
+  /src/client/Bootstrap.Client/wwwroot/css/site.css:
+    newFile: !uuid 'f84f977492accfe00c21289b8c94b103458bcda1'
+    oldFile: !uuid '00b0f59fc9f06c95d8832d00b8048c7de000a05d'
+gitCommitId: !uuid '4131b5e51d171fbd8dbf884e79564563074ce728'
 renames: {
   }
-revisionId: 2382
+revisionId: 2383
