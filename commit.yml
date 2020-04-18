@@ -2,40 +2,16 @@
 branches: {
   }
 fileChange:
-  /src:
-    newFile: !uuid '73467eddfa84bad2325a6161e51d8ba57353db37'
-    oldFile: !uuid 'fe45e8812a4d7f57456b34745cd8ac5684dfe5ce'
-  /src/client:
-    newFile: !uuid 'f0f57415b0251a94c3f1bd884993da0ab59c9276'
-    oldFile: !uuid '65156734e5c8dfbe80797109354112efdc680251'
-  /src/client/Bootstrap.Client:
-    newFile: !uuid '3f42ca646efc7918a863c4aae41413069b92b5c2'
-    oldFile: !uuid 'cf273ca3ebcf5688e6f5dbc260b68fb13a8f38ae'
-  /src/client/Bootstrap.Client/Controllers:
-    newFile: !uuid '23095c9ed64025600153edcc39b6a9e669a2a0ef'
-    oldFile: !uuid '39ef38274457378d1cd4616addbee90ff9fb66da'
-  /src/client/Bootstrap.Client/Controllers/HomeController.cs:
-    newFile: !uuid '1272eabbd3b490f566331f229a38953cd4f3ff58'
-    oldFile: !uuid '25717e70bcdc45552079907363e869684b64bf7a'
-  /src/client/Bootstrap.Client/Views:
-    newFile: !uuid '47e809000bb21bbafbebcc3164e961cdcfeec027'
-    oldFile: !uuid '708288faf21d47fb6db0a47fb1d82e254cdb2b57'
-  /src/client/Bootstrap.Client/Views/Home:
-    newFile: !uuid '0bbe5db4f88ff09dd8eb00c099929787486d9df9'
-    oldFile: !uuid 'f090f013a18c111c18978c357d48f700dddcaa5e'
-  /src/client/Bootstrap.Client/Views/Home/Table.cshtml:
-    newFile: !uuid 'ad212a928c7c94c922550f69826abae53fb6cd48'
-    oldFile: null
-  /src/client/Bootstrap.Client/wwwroot:
-    newFile: !uuid 'd7ed75ced374f63845ad41e7dc0448ae0aa01ba6'
-    oldFile: !uuid '1a8dff43ed6e01c589f49eb6b95b60f3f68ce808'
-  /src/client/Bootstrap.Client/wwwroot/js:
-    newFile: !uuid 'f58054aa1dc9f0c21a0ed007f361c300d46a5f77'
-    oldFile: !uuid '6f9d7d02c1e30fcd91ea637985065016009a71af'
-  /src/client/Bootstrap.Client/wwwroot/js/table.js:
-    newFile: !uuid '9e4f916d99b72dfac704e68b81b2ed42e8a6498a'
-    oldFile: null
-gitCommitId: !uuid '842827ad22741d57800b64d3ec0be70dfb93ed6f'
+  /db:
+    newFile: !uuid '5d1576db59ef234573e14a0ba96f0edcff985028'
+    oldFile: !uuid '7c49b152893f729338559000f7aa974d54480876'
+  /db/MySQL:
+    newFile: !uuid 'da40be2e773e09f62d633a3155efb1523880b71a'
+    oldFile: !uuid '137294c06ed0bc0ae29ee9c6bb411e845bbef7a4'
+  /db/MySQL/install.sql:
+    newFile: !uuid 'e83dc096d27db3151d37eaad414bb90b144e6c6a'
+    oldFile: !uuid 'cb11865602e51c8ded9a255d16014e9c155e436f'
+gitCommitId: !uuid '004e591076432109abcf40b2183adae42288a419'
 renames: {
   }
-revisionId: 2384
+revisionId: 2385
