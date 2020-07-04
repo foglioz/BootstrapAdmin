@@ -3,39 +3,18 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid 'd85dd0a535b8599917e2b6973461f31dc755a812'
-    oldFile: !uuid 'ec9795a66eef27db45c9d73d7efd9b22e3c0e15d'
+    newFile: !uuid '1b5a5d8bcea8ae7831440e10ec001cc5303dc817'
+    oldFile: !uuid 'd85dd0a535b8599917e2b6973461f31dc755a812'
   /src/client:
-    newFile: !uuid 'a1733e5f4113ca33c8ea762f851c2327f29e64fd'
-    oldFile: !uuid 'fc6afea8daa86bb867f958d122dd0aebb7c1d97d'
+    newFile: !uuid '4b76f86845cae736c934906bb3088f1e65438a7c'
+    oldFile: !uuid 'a1733e5f4113ca33c8ea762f851c2327f29e64fd'
   /src/client/Bootstrap.Client:
-    newFile: !uuid '021f8bbf9e7de2b8150ba55667af4d40d743756d'
-    oldFile: !uuid '63c583a88fc269c343ccc45c66cc033f135e3ae3'
-  /src/client/Bootstrap.Client/Controllers:
-    newFile: !uuid 'bd8258749d38d880ad75b809f7e677795ddb49ed'
-    oldFile: !uuid '8b904d9904a6da4913765a760723744a8cab1ae4'
-  /src/client/Bootstrap.Client/Controllers/Api:
-    newFile: !uuid 'd987a9e9fde1bd3aeb37ddcbef3a0f09d74f0769'
-    oldFile: !uuid '1457bdb7b805eebe2897e34d66b6158698c8de1e'
-  /src/client/Bootstrap.Client/Controllers/Api/GitController.cs:
-    newFile: !uuid 'e0babaa742f0775671633b24c1b584cab40cbf96'
-    oldFile: !uuid 'c4a89190847867ced08172e052bea68a779c5891'
-  /src/client/Bootstrap.Client/HttpClientExtensions.cs:
-    newFile: !uuid '0c80014d95705b80e9ce86daa0a634f63c2f17e9'
-    oldFile: !uuid '8aa053ae593b0d812200260d0c6cd6633c0a1e76'
-  /src/client/Bootstrap.Client/Tasks:
-    newFile: !uuid 'cc06c1059c6b5de6bba5b3a54fad3d6e2cf847b5'
-    oldFile: !uuid 'ae9c40e8d7c6378a2090551b90030f6c0e22ccd6'
-  /src/client/Bootstrap.Client/Tasks/AppVeyorHttpClient.cs:
-    newFile: !uuid 'bb649e7e91029d667892f6495d1e05cb01b36909'
-    oldFile: null
-  /src/client/Bootstrap.Client/Tasks/GiteeHttpClient.cs:
-    newFile: null
-    oldFile: !uuid '6ccc6dd4e1d5b4dee1151601f53eeb310050761f'
-  /src/client/Bootstrap.Client/Tasks/GiteePushBody.cs:
-    newFile: !uuid 'e170ece3fe36c3e67208d15cbc1d16c8191124ea'
-    oldFile: !uuid '87c1bb92f3b317b8caebeccaec95e1c3417709af'
-gitCommitId: !uuid 'e9dc4404ca397377355859d3180e86bd4d39a3e1'
+    newFile: !uuid '349425c0e340a9c3d408af7c3cf47668d9e6416f'
+    oldFile: !uuid '021f8bbf9e7de2b8150ba55667af4d40d743756d'
+  /src/client/Bootstrap.Client/appsettings.json:
+    newFile: !uuid 'd93e07ae4054432ccbd450f4f99cf332afffcfdc'
+    oldFile: !uuid '967e526a60684143b602d3d3af14bfb0eb5769eb'
+gitCommitId: !uuid '0a94117088a34faea1d637f25a1e598897296697'
 renames: {
   }
-revisionId: 2390
+revisionId: 2391
