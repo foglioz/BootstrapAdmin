@@ -2,40 +2,22 @@
 branches: {
   }
 fileChange:
-  /db:
-    newFile: !uuid '9edfc4190202621cea73175d85fe1c0f2d609c8a'
-    oldFile: !uuid '5d1576db59ef234573e14a0ba96f0edcff985028'
-  /db/MySQL:
-    newFile: !uuid 'e9a511912286cad92a59be30359f74b573f6e773'
-    oldFile: !uuid 'da40be2e773e09f62d633a3155efb1523880b71a'
-  /db/MySQL/install.sql:
-    newFile: !uuid '4f7b5ec34fbc49e47697821244f11c5032ba0fb4'
-    oldFile: !uuid 'e83dc096d27db3151d37eaad414bb90b144e6c6a'
-  /db/Oracle:
-    newFile: !uuid '649b88e5d8f95bf17b157345cd991c8cb1bdc45e'
-    oldFile: !uuid 'de4a7ed7b6471da9c849a1caaa9c20deeba5aa26'
-  /db/Oracle/Install.sql:
-    newFile: !uuid 'b315d219c91ce4e583efcfdef61b1002c4dcacd0'
-    oldFile: !uuid 'b06ac81151fd0752a62a024188ca7238d3231c81'
-  /db/Postgresql:
-    newFile: !uuid 'd5ff87d3b35194943cf8d3889e6e1bcc2c5e8318'
-    oldFile: !uuid 'cf59f39e09c1dd413d2a80ecd05fcd1312487512'
-  /db/Postgresql/install.sql:
-    newFile: !uuid 'df7c4e2702a9663bf72d051c77deefa2fd23797a'
-    oldFile: !uuid '6a5fca70792770c1bde88cc12ae113cd904afe26'
-  /db/SQLite:
-    newFile: !uuid '8a0c22a1ada42086605a96a1b28e40d29863f9c8'
-    oldFile: !uuid 'e401f4419559124682844311300f415f8838a361'
-  /db/SQLite/Install.sql:
-    newFile: !uuid '70d6fa8f2dd1703e351893e9dad716835f0a06e3'
-    oldFile: !uuid 'a37a8318cbfd5d135eae56d3562e8b2737ad8e30'
-  /db/SqlServer:
-    newFile: !uuid '913d146b63204669077d8e1b5d92d59f74437e9d'
-    oldFile: !uuid '5c3dc1bac6c555947d8a28b5ae707840a51900ab'
-  /db/SqlServer/Install.sql:
-    newFile: !uuid '3597972396da9ce89878997e7b3af14fb4e4202f'
-    oldFile: !uuid '62115ac815cf76d0c0cfe488bcc854f752c23a3b'
-gitCommitId: !uuid '9e963aba7b83278b3a45775816915306a0707187'
+  /src:
+    newFile: !uuid '0a3d7ccabf684ed0a32381c8d930f6cf4031883c'
+    oldFile: !uuid '5bb2c2393b8d8399192914762ec95de1773cf9b6'
+  /src/admin:
+    newFile: !uuid 'f1707fd4f23e0911ddd28c048ebcb2ee48cc8c19'
+    oldFile: !uuid '704a280b399fabd5b5f0c5daa5a6ee3a9661b60e'
+  /src/admin/Bootstrap.Admin:
+    newFile: !uuid '2ca7109b8b31107b3fdfc4acca547b539836e06f'
+    oldFile: !uuid '838f968adc16b06ed46305b7572066d4048e3108'
+  /src/admin/Bootstrap.Admin/Controllers:
+    newFile: !uuid '88921db8a01883f7dd52f7c91da421b93c892b55'
+    oldFile: !uuid 'fdace5d42372a204db1f1f7b7ae4b5cc64d39274'
+  /src/admin/Bootstrap.Admin/Controllers/AccountController.cs:
+    newFile: !uuid 'dfd8ad132d68a17e958de63eb36973419765bac8'
+    oldFile: !uuid '3d1888b4a4d6e1d391c717e95c9605e8a29bf41e'
+gitCommitId: !uuid '4814786ab33dbf18aae6548b8c8a62040deb7883'
 renames: {
   }
-revisionId: 2393
+revisionId: 2394
