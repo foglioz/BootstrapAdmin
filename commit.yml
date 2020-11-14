@@ -3,18 +3,60 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid '3f81a9a2db94aa33a07bed58cc12be8ef695f18e'
-    oldFile: !uuid 'acc414d309ae34d1bf4dfc303feb010eeaea27bd'
-  /src/admin:
-    newFile: !uuid '6b36ff9e6515565e974b4038512bae5c43ccc590'
-    oldFile: !uuid '380e0321ee339fd6a66246deca2828c2c3767033'
-  /src/admin/Bootstrap.DataAccess.MongoDB:
-    newFile: !uuid '8f27ba10c49d630b819cbbb0e419bff41bb24f68'
-    oldFile: !uuid '7d4989355edec455c3c407e1fe6757e35860766b'
-  /src/admin/Bootstrap.DataAccess.MongoDB/User.cs:
-    newFile: !uuid '0d931cd728b8fb6ced307e1db66e08c494e199f2'
-    oldFile: !uuid '1588c7b6f45ffb917fce26e553f9e460f199dfc8'
-gitCommitId: !uuid '188709e4a58885009481dd5ccd41a185309f1825'
+    newFile: !uuid '9df15a7b57d29b7ab0155c3044bd2d9df9a4e48a'
+    oldFile: !uuid '3f81a9a2db94aa33a07bed58cc12be8ef695f18e'
+  /src/client:
+    newFile: !uuid '79978e6adddf4824af1eef1f5ea13270bdd257fc'
+    oldFile: !uuid '757b5a8a54ceee47b113c75badc990ad90aeadb9'
+  /src/client/Bootstrap.Client:
+    newFile: !uuid '69d27808d45f1844d6602ab29a8bcba71c7ab422'
+    oldFile: !uuid 'a7d2effb0a634c750d537180750b834e851d4231'
+  /src/client/Bootstrap.Client.DataAccess:
+    newFile: !uuid 'b34bcef1872c3e930605a5fe4ba17fcfb77a3b28'
+    oldFile: !uuid 'b0e763b5e925d046b9ef1832f5e18bbc2a0311f1'
+  /src/client/Bootstrap.Client.DataAccess.MongoDB:
+    newFile: !uuid '1c4150c05d9484463a691af11517e33d76fade82'
+    oldFile: !uuid 'c2a12373277077f89f793d7c49da0b3ec257a35c'
+  /src/client/Bootstrap.Client.DataAccess.MongoDB/Bootstrap.Client.DataAccess.MongoDB.csproj:
+    newFile: !uuid '0ff90d7c2e7e2fcd0db5239b01caa53b106d553d'
+    oldFile: !uuid '1a41d2a9aadf0f47f721ef384e38cd012867273a'
+  /src/client/Bootstrap.Client.DataAccess/Bootstrap.Client.DataAccess.csproj:
+    newFile: !uuid 'dd95044106d417fe22e327fbc3b68db29e2f1d6a'
+    oldFile: !uuid '6d9e8950032d49f77a028fe07159709fafc1a46f'
+  /src/client/Bootstrap.Client.DataAccess/Helper:
+    newFile: !uuid '8685dfca2db6d01bb160265eef110cfa691d8a2b'
+    oldFile: !uuid '41036d06ed971b32eee2178a319b9e979e11df05'
+  /src/client/Bootstrap.Client.DataAccess/Helper/DummyHelper.cs:
+    newFile: !uuid '5f99d9fcf28759e08575e907bfb76a681c6a3dd2'
+    oldFile: !uuid '50a19727443900721f00ebe6b7fb0bf2ab917ec9'
+  /src/client/Bootstrap.Client.DataAccess/Helper/TraceHelper.cs:
+    newFile: !uuid '662f23825e7c23f5b87e7ef08e95886489dab032'
+    oldFile: !uuid 'f6cfadabd6b920ce10da74f8a5f6ac7e09868153'
+  /src/client/Bootstrap.Client.DataAccess/Helper/TraceHttpClient.cs:
+    newFile: !uuid '9ede4831b970b3cdbcc6db365a70301578dbcc93'
+    oldFile: !uuid '1be906d793952ed7e8f5ab2cf153dec3f8124f2c'
+  /src/client/Bootstrap.Client/Bootstrap.Client.csproj:
+    newFile: !uuid 'e6f7af45d2cb1c764f2f4906eda69693d6289ceb'
+    oldFile: !uuid '58bd699ce251964764286d29618500c81761c300'
+  /src/client/Bootstrap.Client/Extensions:
+    newFile: !uuid '758d75293b69e20d8237a398a4f206360e07deb2'
+    oldFile: !uuid '0a65057d5a56039d1e07cfa2500c9dcde6025cb9'
+  /src/client/Bootstrap.Client/Extensions/SendMail:
+    newFile: !uuid 'bdb0382174074c5148d13ce0b32aafcf091eed5b'
+    oldFile: !uuid '0d64a6ca24e666ffb074d13d72d8c0b866e3b79c'
+  /src/client/Bootstrap.Client/Extensions/SendMail/SmtpExtensions.cs:
+    newFile: !uuid '91eae2eca660095c285ffeb5c378dfb6b721dcb4'
+    oldFile: !uuid '0627a845d772ac914ba9f9986b97231831d8adad'
+  /src/client/Bootstrap.Client/HttpClientExtensions.cs:
+    newFile: !uuid 'cf2acbd5e2367ebf32f6ed5af5ea8b6c085199c7'
+    oldFile: !uuid '0c80014d95705b80e9ce86daa0a634f63c2f17e9'
+  /src/client/Bootstrap.Client/Models:
+    newFile: !uuid 'bc69b792fbf0ad435fe28623f26caa97471ba994'
+    oldFile: !uuid 'e7879b2a1a4f162c648bef23e1c2cf01dc5537a8'
+  /src/client/Bootstrap.Client/Models/HeaderBarModel.cs:
+    newFile: !uuid 'b7cb70ab9046a08df194707a9ce50aeb1b3a055b'
+    oldFile: !uuid '24b7348303f8c72cc2c529e5c70d15d95b294061'
+gitCommitId: !uuid '3f49c7fecd281ae9dcc7825baaffcd8a30fff953'
 renames: {
   }
-revisionId: 2398
+revisionId: 2399
