@@ -2,10 +2,31 @@
 branches: {
   }
 fileChange:
-  /appveyor.yml:
-    newFile: !uuid 'e151373c177bf4bd22432ec635e423b22656c9df'
-    oldFile: !uuid 'b24084aa9b6987d6cf86d333867b3c63aeea6fc0'
-gitCommitId: !uuid 'f608d88c9da0a649708c539554c9cf8040ee2efd'
+  /src:
+    newFile: !uuid '4008f1bfa96a39e416108189c28fdfc9b2bdb74a'
+    oldFile: !uuid '0f323a7180f148cc00cbb24df94e3382134742ab'
+  /src/client:
+    newFile: !uuid '1fbb6e606134fc29695626774bd9b55dc246c8ba'
+    oldFile: !uuid '79978e6adddf4824af1eef1f5ea13270bdd257fc'
+  /src/client/Bootstrap.Client:
+    newFile: !uuid '21a4a4517bc745e2318747848d463e69a4155cbc'
+    oldFile: !uuid '69d27808d45f1844d6602ab29a8bcba71c7ab422'
+  /src/client/Bootstrap.Client.DataAccess:
+    newFile: !uuid '35cd3da96f4b78b302689d89e18db06c92357e75'
+    oldFile: !uuid 'b34bcef1872c3e930605a5fe4ba17fcfb77a3b28'
+  /src/client/Bootstrap.Client.DataAccess/Bootstrap.Client.DataAccess.csproj:
+    newFile: !uuid 'beb8a7466038a0f93819ea5da8608d3938b7c404'
+    oldFile: !uuid 'dd95044106d417fe22e327fbc3b68db29e2f1d6a'
+  /src/client/Bootstrap.Client/Bootstrap.Client.csproj:
+    newFile: !uuid 'e160ae5a104811ef142a21880dd851a14bd8cb6a'
+    oldFile: !uuid 'e6f7af45d2cb1c764f2f4906eda69693d6289ceb'
+  /src/client/Bootstrap.Client/Extensions:
+    newFile: !uuid 'c67e5606ba910df0a4a2d29b889a71027a3950fd'
+    oldFile: !uuid '758d75293b69e20d8237a398a4f206360e07deb2'
+  /src/client/Bootstrap.Client/Extensions/ConfigurationExtensions.cs:
+    newFile: null
+    oldFile: !uuid 'f331057b0a7cf6f23c2cbaf0be5e2b1056359a5f'
+gitCommitId: !uuid '829bbcd588359196d0efe6c882b4fe939b15693c'
 renames: {
   }
-revisionId: 2402
+revisionId: 2403
