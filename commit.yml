@@ -2,16 +2,25 @@
 branches: {
   }
 fileChange:
+  /.gitignore:
+    newFile: !uuid 'f0b1e3536e0036abfadbe136c759081f2f6b7358'
+    oldFile: !uuid 'f4f24c36e2e8ac7d52c677f7b248d72f84741431'
   /test:
-    newFile: !uuid '06adb15d0b6718ac6c4ebbd2a96190a524bef184'
-    oldFile: !uuid 'b861349fa0e69bf35e665ae733d86097e6a37ce1'
+    newFile: !uuid '96de84b9e4646eee484f93278861b4de172102e8'
+    oldFile: !uuid '06adb15d0b6718ac6c4ebbd2a96190a524bef184'
   /test/UnitTest:
-    newFile: !uuid 'ca6f4f674a1a35cd05089080a317f9497ff081a9'
-    oldFile: !uuid '6494df5725fd69c78d48acb01ea2b6f5ab0c1409'
-  /test/UnitTest/TestHelper.cs:
-    newFile: !uuid 'c9847db885c21350fd31f5fb8f966bb5cfb02d47'
-    oldFile: !uuid '5a9b96e8645f3e6ee3107acb476154578320c309'
-gitCommitId: !uuid '763061caf8e6a81236fbbc0c3971e5c1e202af44'
+    newFile: !uuid '1abb7a188af764944e11a77fbcfbd52e13f352b9'
+    oldFile: !uuid 'ca6f4f674a1a35cd05089080a317f9497ff081a9'
+  /test/UnitTest/Error:
+    newFile: !uuid '6239f7c11d5aa8cbd600ca3524638b51ac0d50c0'
+    oldFile: null
+  /test/UnitTest/Error/Log-20201118.log:
+    newFile: !uuid '5f2180209f5881dca20218310631b4c6a34fe753'
+    oldFile: null
+  /test/UnitTest/UnitTest.csproj:
+    newFile: !uuid '01f280c6d326d4a5934d17c71408caa5ece414f8'
+    oldFile: !uuid '7db6c9ee3d5997db308dd1e5eb7adea1ef57941a'
+gitCommitId: !uuid '5728ee898363df6da2b1b7222d396d1a583c0231'
 renames: {
   }
-revisionId: 2407
+revisionId: 2408
