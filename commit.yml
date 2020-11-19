@@ -2,34 +2,13 @@
 branches: {
   }
 fileChange:
-  /src:
-    newFile: !uuid '65e6dd026e51a8f8f51d1e7b619183902ea7e677'
-    oldFile: !uuid '7adf5912351a2918557b8f941fcb7c691721b0a1'
-  /src/admin:
-    newFile: !uuid 'fdab9d35b3e8ebc99fa186869333dea482fc1865'
-    oldFile: !uuid '1b96ba6c484625bc04a3ab5c98929bef25a6f6d7'
-  /src/admin/Bootstrap.DataAccess:
-    newFile: !uuid '5aa70eab5cc3b7d8d227eaac1d051530d99b4c78'
-    oldFile: !uuid 'e64047fb7fa357d4b6d8eca97f4588be51649c10'
-  /src/admin/Bootstrap.DataAccess/Bootstrap.DataAccess.csproj:
-    newFile: !uuid '662976f1561ff11fd26fc840beebab0a6e39ad1b'
-    oldFile: !uuid 'de913beef8b751b877f40e1da091fb98ddfca760'
-  /src/admin/keys:
-    newFile: !uuid '3c680fee5899b5a8ce85dc5b83edf95b446550cf'
-    oldFile: !uuid 'a77aa7df7c212f4bb2a396fb3919d3560ea70751'
-  /src/admin/keys/Longbow.lic:
-    newFile: !uuid '644853abb256a573d8ef56bf06354551fdbb36cf'
-    oldFile: !uuid '83b70e147310ac9a8bf9aaddca6046f15f3580b2'
-  /src/client:
-    newFile: !uuid '7a5fd1dbf8059a81ec8fc2672de988c09aa54eeb'
-    oldFile: !uuid '1fbb6e606134fc29695626774bd9b55dc246c8ba'
-  /src/client/Bootstrap.Client.DataAccess:
-    newFile: !uuid '6f31fbb5d4c8fc100556e8a825136bdd5e9d214e'
-    oldFile: !uuid '35cd3da96f4b78b302689d89e18db06c92357e75'
-  /src/client/Bootstrap.Client.DataAccess/Bootstrap.Client.DataAccess.csproj:
-    newFile: !uuid '1c199d6632349d1d82e2215ead407546789af4d7'
-    oldFile: !uuid 'beb8a7466038a0f93819ea5da8608d3938b7c404'
-gitCommitId: !uuid '582b5a0aee2cda0f1fd1fa387c1eef9267a392fc'
+  /README.md:
+    newFile: !uuid 'b52a97582e5fd831ed7fa8e6f9ce677aa9274969'
+    oldFile: !uuid 'e8a54ac61166bde06e8b105bb3b477cba4b5a20a'
+  /README.zh-CN.md:
+    newFile: !uuid '727bffa3a93a5677cb83a04e75afc48dbb15f538'
+    oldFile: !uuid 'a85c145a1e1c947678ea1e66d72f7a58a24c1994'
+gitCommitId: !uuid '2e13e2c5b72031fdbd39aab15792e3a2eec80d25'
 renames: {
   }
-revisionId: 2411
+revisionId: 2412
