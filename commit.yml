@@ -3,18 +3,18 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid 'b11f9ee75b575191610a75fa08db9cedde7ad826'
-    oldFile: !uuid '65e6dd026e51a8f8f51d1e7b619183902ea7e677'
+    newFile: !uuid 'c8ef2aa198ba69b463f3e7f017a1dcd0d87cc22a'
+    oldFile: !uuid 'b11f9ee75b575191610a75fa08db9cedde7ad826'
   /src/admin:
-    newFile: !uuid 'a60c1ba9919be8a4aa3cbf9218cd1666b2f9dc22'
-    oldFile: !uuid 'fdab9d35b3e8ebc99fa186869333dea482fc1865'
+    newFile: !uuid '4c46461be3dba603b2e1a738af9d7eb794d9988b'
+    oldFile: !uuid 'a60c1ba9919be8a4aa3cbf9218cd1666b2f9dc22'
   /src/admin/Bootstrap.Admin:
-    newFile: !uuid '2974893563506ca0627fb6a8aa0deda5c7e28a5c'
-    oldFile: !uuid '3741fdbe48961e965936149fdd03455a45091c8d'
-  /src/admin/Bootstrap.Admin/Dockerfile:
+    newFile: !uuid '49906c318c8409d40f5196579cdada0714cc911c'
+    oldFile: !uuid '2974893563506ca0627fb6a8aa0deda5c7e28a5c'
+  /src/admin/Bootstrap.Admin/Linux.Dockerfile:
     newFile: !uuid '0b82e3250e5ef53dde1eb7f72a32533eaaaf99b7'
-    oldFile: !uuid '562baa96f5ac3b1774102553eff7a38e71f5e0fa'
-gitCommitId: !uuid 'e800937321dbc44d55f593ae5addad74bb5f05bf'
+    oldFile: !uuid 'dc18813ca68ee7557e6e12c912f0d3d77082be92'
+gitCommitId: !uuid 'b513d19b60b903125196071dd9a95b72369d668a'
 renames: {
   }
-revisionId: 2414
+revisionId: 2415
