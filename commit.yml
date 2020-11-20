@@ -2,22 +2,19 @@
 branches: {
   }
 fileChange:
-  /test:
-    newFile: !uuid 'c349faa65e97f5ee8109f502bbb1a90b51c644f9'
-    oldFile: !uuid '96de84b9e4646eee484f93278861b4de172102e8'
-  /test/UnitTest:
-    newFile: !uuid '25fd4b9f0309ada09284268c20a1d1b339bde676'
-    oldFile: !uuid '1abb7a188af764944e11a77fbcfbd52e13f352b9'
-  /test/UnitTest/Bootstrap.DataAccess:
-    newFile: !uuid 'c2aa68f70e50d1d6456836ff9100b4e14597383b'
-    oldFile: !uuid 'b470971b5497b73f7550ea4d785e254c0b8a7cc9'
-  /test/UnitTest/Bootstrap.DataAccess/DictsTest.cs:
-    newFile: !uuid '5ae125a9c2ddf87e03d319670b8701ff2d473d8e'
-    oldFile: !uuid 'ecc126e4bd84ae0862b10f754b204e9ccf37a343'
-  /test/UnitTest/UnitTest.csproj:
-    newFile: !uuid 'f3fccbc3938eddb01b1183b9c9a1b292bedd4f05'
-    oldFile: !uuid '01f280c6d326d4a5934d17c71408caa5ece414f8'
-gitCommitId: !uuid '1c0e5f05d568481557b22b1dda69b5acdc2e13ea'
+  /src:
+    newFile: !uuid 'b11f9ee75b575191610a75fa08db9cedde7ad826'
+    oldFile: !uuid '65e6dd026e51a8f8f51d1e7b619183902ea7e677'
+  /src/admin:
+    newFile: !uuid 'a60c1ba9919be8a4aa3cbf9218cd1666b2f9dc22'
+    oldFile: !uuid 'fdab9d35b3e8ebc99fa186869333dea482fc1865'
+  /src/admin/Bootstrap.Admin:
+    newFile: !uuid '2974893563506ca0627fb6a8aa0deda5c7e28a5c'
+    oldFile: !uuid '3741fdbe48961e965936149fdd03455a45091c8d'
+  /src/admin/Bootstrap.Admin/Dockerfile:
+    newFile: !uuid '0b82e3250e5ef53dde1eb7f72a32533eaaaf99b7'
+    oldFile: !uuid '562baa96f5ac3b1774102553eff7a38e71f5e0fa'
+gitCommitId: !uuid 'e800937321dbc44d55f593ae5addad74bb5f05bf'
 renames: {
   }
-revisionId: 2413
+revisionId: 2414
