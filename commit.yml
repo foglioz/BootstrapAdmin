@@ -2,55 +2,16 @@
 branches: {
   }
 fileChange:
-  /README.md:
-    newFile: !uuid '8dc7048b605b192420ee98ee6422c07e5c38b163'
-    oldFile: !uuid 'b52a97582e5fd831ed7fa8e6f9ce677aa9274969'
-  /README.zh-CN.md:
-    newFile: !uuid '1470f7b1e8d2b934a1f8f5fcc11bf3213dce7289'
-    oldFile: !uuid '727bffa3a93a5677cb83a04e75afc48dbb15f538'
-  /src:
-    newFile: !uuid 'b2bb4b8669d76b6b22a66a0e5daeb7564e1b2537'
-    oldFile: !uuid 'c8ef2aa198ba69b463f3e7f017a1dcd0d87cc22a'
-  /src/admin:
-    newFile: !uuid '58dc2bea7ce3818869db4bd81a4e2acd244c5542'
-    oldFile: !uuid '4c46461be3dba603b2e1a738af9d7eb794d9988b'
-  /src/admin/Bootstrap.Admin:
-    newFile: !uuid '5a3a24fffae854a99aeab311f89234d921fae3ca'
-    oldFile: !uuid '49906c318c8409d40f5196579cdada0714cc911c'
-  /src/admin/Bootstrap.Admin/appsettings.Development.json:
-    newFile: !uuid '79c120fd58e2b0269df8e6ac81bd6a7ac99ac8fc'
-    oldFile: !uuid 'bb425b49a6eb3ffa2b25c700a6d2804b1c91e1c8'
-  /src/admin/Bootstrap.Admin/appsettings.json:
-    newFile: !uuid 'e7805ebd2d864ec1b59392476448b6e1e6edafbc'
-    oldFile: !uuid 'd72a21be71ab31b8e1b8d7f332cfe9640e7c36b6'
-  /src/admin/Bootstrap.Admin/wwwroot:
-    newFile: !uuid 'cde0474bdfae6ddb86df02d14f0bebf86d22d2b6'
-    oldFile: !uuid '713cc1824c6332cd42382b372f970e2defc3d8b9'
-  /src/admin/Bootstrap.Admin/wwwroot/html:
-    newFile: !uuid 'ef9235468593c96810bed7bc1512544f699ad688'
-    oldFile: !uuid '860dc41efea51d012ba5b6d88cee30809deb8c65'
-  /src/admin/Bootstrap.Admin/wwwroot/html/index.html:
-    newFile: !uuid '06ba5639cbd4a6e9eb4912ba1021a8039a1fd6a8'
-    oldFile: !uuid 'c046f1e7349042032f2ac9360c54e66c44deb772'
-  /src/client:
-    newFile: !uuid 'e4d7da53ca96c6fe81a0952a8b4598e5d4ef461c'
-    oldFile: !uuid '7a5fd1dbf8059a81ec8fc2672de988c09aa54eeb'
-  /src/client/Bootstrap.Client:
-    newFile: !uuid '08dd970045bf58c001673bf745e6addb872ec9f4'
-    oldFile: !uuid '21a4a4517bc745e2318747848d463e69a4155cbc'
-  /src/client/Bootstrap.Client/Views:
-    newFile: !uuid 'de28cf7a7a2424230251ef4343a2b2bc88e33293'
-    oldFile: !uuid '66b4a9c7c2326b39013cbec3a64cf0855725d530'
-  /src/client/Bootstrap.Client/Views/Home:
-    newFile: !uuid '6ee5ca3ee6f8d8322e363cc9f7cee45e0822ac56'
-    oldFile: !uuid '078141a1bd7425aa2fe59ad0262ed17bdae3f3d7'
-  /src/client/Bootstrap.Client/Views/Home/Index.cshtml:
-    newFile: !uuid 'b73e5a34625cb2609217fd6e075356a6524efdc2'
-    oldFile: !uuid '1056034cc3d6d361d1b6904f8221448a2bac646a'
-  /src/client/Bootstrap.Client/appsettings.json:
-    newFile: !uuid 'fdc954b8aa41fae241b738e0720732241c4f4ae6'
-    oldFile: !uuid 'd93e07ae4054432ccbd450f4f99cf332afffcfdc'
-gitCommitId: !uuid '76b7043bdf60f9cce6c8a9a11e5ab026d512872c'
+  /.github:
+    newFile: !uuid '33ee2f3e8c6779767fdaa7a28cfbdd81758a637f'
+    oldFile: !uuid '2279210992183220329c540b5a6d3d0a69d6c4e3'
+  /.github/workflows:
+    newFile: !uuid '112d0f0e0d3b8f0efa96f7d84001be56409991d3'
+    oldFile: !uuid 'af374bcd27ab1775dad047c9e47cf01e10d5154b'
+  /.github/workflows/build.yml:
+    newFile: !uuid '45e75342f8f62f7564934a26a2502263d0aa1e00'
+    oldFile: !uuid '59fcdea8b7b42beb3bb77be292a8e3e0317c47d0'
+gitCommitId: !uuid '549cd8ff487b45b8f12819d8ebac07fef26a3fdd'
 renames: {
   }
-revisionId: 2416
+revisionId: 2417
