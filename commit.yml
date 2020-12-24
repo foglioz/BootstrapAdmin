@@ -3,27 +3,353 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid '200b9f52d52378871c79adbcb334a0e1605cc957'
-    oldFile: !uuid '6d31e2ee8f686063a03a2db100be963714a7da15'
+    newFile: !uuid 'a442500959748e38934951661d3ca91173ff35f0'
+    oldFile: !uuid '200b9f52d52378871c79adbcb334a0e1605cc957'
   /src/admin:
-    newFile: !uuid 'de30144b2a3382211ffa180c558711d14017b96d'
-    oldFile: !uuid '93f8e9bbee358954c493cc7a0dcda026ffe8755a'
+    newFile: !uuid '4502cb0c499507e5f0755e8e4dbad5851851e6b2'
+    oldFile: !uuid 'de30144b2a3382211ffa180c558711d14017b96d'
   /src/admin/Bootstrap.Admin:
-    newFile: !uuid 'ceabe9355cfae9d8f7331b64e38ff59e21c265a6'
-    oldFile: !uuid '5a3a24fffae854a99aeab311f89234d921fae3ca'
-  /src/admin/Bootstrap.Admin/Bootstrap.Admin.csproj:
-    newFile: !uuid 'def71c154eb9af6dbd4c6b1c1ad016ec42ddea76'
-    oldFile: !uuid '00c262dac4223154eede181e08fdd486c8edcc98'
-  /src/client:
-    newFile: !uuid 'ef9c64056eac67fe96d69eb00ac9fa33305bd305'
-    oldFile: !uuid 'e4d7da53ca96c6fe81a0952a8b4598e5d4ef461c'
-  /src/client/Bootstrap.Client:
-    newFile: !uuid '2d07a791b45d204aac87f0f7790fb545c4f44e6d'
-    oldFile: !uuid '08dd970045bf58c001673bf745e6addb872ec9f4'
-  /src/client/Bootstrap.Client/Bootstrap.Client.csproj:
-    newFile: !uuid 'e3622a55e469c31db83ea43ec4aa478d4e87a1cd'
-    oldFile: !uuid 'e160ae5a104811ef142a21880dd851a14bd8cb6a'
-gitCommitId: !uuid '7762b36e37cb8ed20441887a545d16e6efec36dd'
-renames: {
-  }
-revisionId: 2420
+    newFile: !uuid '7eaf3d82af0d2ede9ac9ffe87e6794571676c184'
+    oldFile: !uuid 'ceabe9355cfae9d8f7331b64e38ff59e21c265a6'
+  /src/admin/Bootstrap.Admin/Pages:
+    newFile: !uuid 'be88bea1756f0eb12e49e6011bfa33cfb87938e1'
+    oldFile: !uuid '18bbddd70682f08b035129682aaa54d095c46d3f'
+  /src/admin/Bootstrap.Admin/Pages/Components:
+    newFile: !uuid 'c296eeb7785f37df393ba44c0f3771b2a8874d58'
+    oldFile: !uuid '8ee7307e2f0ea4ca18c50998c45ced60f7bf0363'
+  /src/admin/Bootstrap.Admin/Pages/Components/AdminLayoutComponentBase.cs:
+    newFile: null
+    oldFile: !uuid '1494b59c0b2384f75ea57f1b79b77fd1ac12f909'
+  /src/admin/Bootstrap.Admin/Pages/Components/Alert.razor:
+    newFile: !uuid '5bdd0e72146ff2c144c329b085ef56b506910646'
+    oldFile: null
+  /src/admin/Bootstrap.Admin/Pages/Components/AssignModal.razor:
+    newFile: !uuid '69ad4b7c9f55f80b1a70f4ef745e21fbae4a87e0'
+    oldFile: null
+  /src/admin/Bootstrap.Admin/Pages/Components/Checkbox.razor:
+    newFile: !uuid 'c2c3c5f593f644574811f32fba53fbb042cf4309'
+    oldFile: null
+  /src/admin/Bootstrap.Admin/Pages/Components/DefaultLayoutComponentBase.cs:
+    newFile: null
+    oldFile: !uuid 'd82b47e6b071b37e1720e06b47a554224f6bf902'
+  /src/admin/Bootstrap.Admin/Pages/Components/Dropdown.razor:
+    newFile: !uuid '41fdc40c50dc9aeb5c6c8d44a3f79fe287b68bb9'
+    oldFile: null
+  /src/admin/Bootstrap.Admin/Pages/Components/EditPage.razor:
+    newFile: !uuid 'bfe7b9d03d7fe8956db3f8b106423d2249d1cbee'
+    oldFile: null
+  /src/admin/Bootstrap.Admin/Pages/Components/Footer.razor:
+    newFile: !uuid '2f1007338e01ae2832a0dade1a89d010f1924680'
+    oldFile: null
+  /src/admin/Bootstrap.Admin/Pages/Components/Header.razor:
+    newFile: !uuid '2e4e29e0058d35f74bcb5cd5de945c5993ef1605'
+    oldFile: null
+  /src/admin/Bootstrap.Admin/Pages/Components/LgbEditForm.razor:
+    newFile: !uuid 'bd086b6718c01c2f2e078d3ce510b96d798087a5'
+    oldFile: null
+  /src/admin/Bootstrap.Admin/Pages/Components/LgbInput.razor:
+    newFile: !uuid '6287e95a03f55bad366fba23dff25fd7b7503345'
+    oldFile: null
+  /src/admin/Bootstrap.Admin/Pages/Components/Modal.razor:
+    newFile: !uuid '761fa6b03623827a781bfd703ec0e51d93d3f9f2'
+    oldFile: null
+  /src/admin/Bootstrap.Admin/Pages/Components/NavItem.razor:
+    newFile: !uuid 'f76454d6c360112583c212b00985b93e8cc4aaf1'
+    oldFile: null
+  /src/admin/Bootstrap.Admin/Pages/Components/NavItems.razor:
+    newFile: !uuid 'fbcd617cd4017255af11a1779cef37604ebbb739'
+    oldFile: null
+  /src/admin/Bootstrap.Admin/Pages/Components/Pagination.razor:
+    newFile: !uuid '38d536e10962655b417e2843378ddff97f687442'
+    oldFile: null
+  /src/admin/Bootstrap.Admin/Pages/Components/PaginationItem.razor:
+    newFile: !uuid '441ee4ed55155843e28a49d914e348cbda7a3f40'
+    oldFile: null
+  /src/admin/Bootstrap.Admin/Pages/Components/Query.razor:
+    newFile: !uuid '8b0343c23e96bb978122e7d5c61bafb6aa79e8ff'
+    oldFile: null
+  /src/admin/Bootstrap.Admin/Pages/Components/Section.razor:
+    newFile: !uuid 'd33fed0f8dd3aa92f856ddd3f3154a5675b2ebeb'
+    oldFile: null
+  /src/admin/Bootstrap.Admin/Pages/Components/Select.razor:
+    newFile: !uuid 'fc3d990030e939cf1e852e71cc415b3303faa90b'
+    oldFile: null
+  /src/admin/Bootstrap.Admin/Pages/Components/SelectItem.razor:
+    newFile: !uuid 'f372f76db2480e18d5bcf38c46bfcedfc150f052'
+    oldFile: null
+  /src/admin/Bootstrap.Admin/Pages/Components/SideBar.razor:
+    newFile: !uuid '483b2aa116fd2f503b308c706d4f0c5f8236d21c'
+    oldFile: null
+  /src/admin/Bootstrap.Admin/Pages/Components/SubmitModal.razor:
+    newFile: !uuid '38d186fceea1cc86623348caee5ed36de6a616e4'
+    oldFile: null
+  /src/admin/Bootstrap.Admin/Pages/Components/Tab.razor:
+    newFile: !uuid 'e4051383d467c9a50686bc6440f1b019090bd5c3'
+    oldFile: null
+  /src/admin/Bootstrap.Admin/Pages/Components/TabSet.razor:
+    newFile: !uuid '3a2f5513b34b50101a3a888e4fc378346e263f32'
+    oldFile: null
+  /src/admin/Bootstrap.Admin/Pages/Components/Table.razor:
+    newFile: !uuid '6854d1a4fb7c910a6c1b8127051b8942e0a0d7f8'
+    oldFile: null
+  /src/admin/Bootstrap.Admin/Pages/Components/TableHeader.razor:
+    newFile: !uuid '64af3f2b764dbf47009dd3399a3948f96d2bbbbc'
+    oldFile: null
+  /src/admin/Bootstrap.Admin/Pages/Components/TableToolbar.razor:
+    newFile: !uuid 'e721c868d067a287fe6d4d309602dad98c3f9bdd'
+    oldFile: null
+  /src/admin/Bootstrap.Admin/Pages/Components/Toggle.razor:
+    newFile: !uuid '4016ac604a476e29acb53a0c6ebcc291d1a683a1'
+    oldFile: null
+  /src/admin/Bootstrap.Admin/Pages/Extensions:
+    newFile: !uuid 'd8aa08a3971d12ca9b8c6efd57303607cd8c28da'
+    oldFile: !uuid '34e2e1043b2262bcdb8cb2312b8cacd75ffcfecd'
+  /src/admin/Bootstrap.Admin/Pages/Extensions/FieldIdentifierExtensions.cs:
+    newFile: null
+    oldFile: !uuid 'c9804dda40fa9f5f8f02497fe80743838edc21a7'
+  /src/admin/Bootstrap.Admin/Pages/Shared:
+    newFile: !uuid '06cee1ebe17bc58887181ebf6e1e932203c4fbb3'
+    oldFile: !uuid '8fb0cbb4abc157f01b728a22f89163401586b167'
+  /src/admin/Bootstrap.Admin/Pages/Shared/AdminLayoutComponentBase.cs:
+    newFile: !uuid '1494b59c0b2384f75ea57f1b79b77fd1ac12f909'
+    oldFile: null
+  /src/admin/Bootstrap.Admin/Pages/Shared/Alert.razor:
+    newFile: null
+    oldFile: !uuid '5bdd0e72146ff2c144c329b085ef56b506910646'
+  /src/admin/Bootstrap.Admin/Pages/Shared/AssignModal.razor:
+    newFile: null
+    oldFile: !uuid '69ad4b7c9f55f80b1a70f4ef745e21fbae4a87e0'
+  /src/admin/Bootstrap.Admin/Pages/Shared/Checkbox.razor:
+    newFile: null
+    oldFile: !uuid 'c2c3c5f593f644574811f32fba53fbb042cf4309'
+  /src/admin/Bootstrap.Admin/Pages/Shared/DefaultLayoutComponentBase.cs:
+    newFile: !uuid 'd82b47e6b071b37e1720e06b47a554224f6bf902'
+    oldFile: null
+  /src/admin/Bootstrap.Admin/Pages/Shared/Dropdown.razor:
+    newFile: null
+    oldFile: !uuid '41fdc40c50dc9aeb5c6c8d44a3f79fe287b68bb9'
+  /src/admin/Bootstrap.Admin/Pages/Shared/EditPage.razor:
+    newFile: null
+    oldFile: !uuid 'bfe7b9d03d7fe8956db3f8b106423d2249d1cbee'
+  /src/admin/Bootstrap.Admin/Pages/Shared/Footer.razor:
+    newFile: null
+    oldFile: !uuid '2f1007338e01ae2832a0dade1a89d010f1924680'
+  /src/admin/Bootstrap.Admin/Pages/Shared/Header.razor:
+    newFile: null
+    oldFile: !uuid '2e4e29e0058d35f74bcb5cd5de945c5993ef1605'
+  /src/admin/Bootstrap.Admin/Pages/Shared/LgbEditForm.razor:
+    newFile: null
+    oldFile: !uuid 'bd086b6718c01c2f2e078d3ce510b96d798087a5'
+  /src/admin/Bootstrap.Admin/Pages/Shared/LgbInput.razor:
+    newFile: null
+    oldFile: !uuid '6287e95a03f55bad366fba23dff25fd7b7503345'
+  /src/admin/Bootstrap.Admin/Pages/Shared/Modal.razor:
+    newFile: null
+    oldFile: !uuid '761fa6b03623827a781bfd703ec0e51d93d3f9f2'
+  /src/admin/Bootstrap.Admin/Pages/Shared/NavItem.razor:
+    newFile: null
+    oldFile: !uuid 'f76454d6c360112583c212b00985b93e8cc4aaf1'
+  /src/admin/Bootstrap.Admin/Pages/Shared/NavItems.razor:
+    newFile: null
+    oldFile: !uuid 'fbcd617cd4017255af11a1779cef37604ebbb739'
+  /src/admin/Bootstrap.Admin/Pages/Shared/Pagination.razor:
+    newFile: null
+    oldFile: !uuid '38d536e10962655b417e2843378ddff97f687442'
+  /src/admin/Bootstrap.Admin/Pages/Shared/PaginationItem.razor:
+    newFile: null
+    oldFile: !uuid '441ee4ed55155843e28a49d914e348cbda7a3f40'
+  /src/admin/Bootstrap.Admin/Pages/Shared/Query.razor:
+    newFile: null
+    oldFile: !uuid '8b0343c23e96bb978122e7d5c61bafb6aa79e8ff'
+  /src/admin/Bootstrap.Admin/Pages/Shared/Section.razor:
+    newFile: null
+    oldFile: !uuid 'd33fed0f8dd3aa92f856ddd3f3154a5675b2ebeb'
+  /src/admin/Bootstrap.Admin/Pages/Shared/Select.razor:
+    newFile: null
+    oldFile: !uuid 'fc3d990030e939cf1e852e71cc415b3303faa90b'
+  /src/admin/Bootstrap.Admin/Pages/Shared/SelectItem.razor:
+    newFile: null
+    oldFile: !uuid 'f372f76db2480e18d5bcf38c46bfcedfc150f052'
+  /src/admin/Bootstrap.Admin/Pages/Shared/SideBar.razor:
+    newFile: null
+    oldFile: !uuid '483b2aa116fd2f503b308c706d4f0c5f8236d21c'
+  /src/admin/Bootstrap.Admin/Pages/Shared/SubmitModal.razor:
+    newFile: null
+    oldFile: !uuid '38d186fceea1cc86623348caee5ed36de6a616e4'
+  /src/admin/Bootstrap.Admin/Pages/Shared/Tab.razor:
+    newFile: null
+    oldFile: !uuid 'e4051383d467c9a50686bc6440f1b019090bd5c3'
+  /src/admin/Bootstrap.Admin/Pages/Shared/TabSet.razor:
+    newFile: null
+    oldFile: !uuid '3a2f5513b34b50101a3a888e4fc378346e263f32'
+  /src/admin/Bootstrap.Admin/Pages/Shared/Table.razor:
+    newFile: null
+    oldFile: !uuid '6854d1a4fb7c910a6c1b8127051b8942e0a0d7f8'
+  /src/admin/Bootstrap.Admin/Pages/Shared/TableHeader.razor:
+    newFile: null
+    oldFile: !uuid '64af3f2b764dbf47009dd3399a3948f96d2bbbbc'
+  /src/admin/Bootstrap.Admin/Pages/Shared/TableToolbar.razor:
+    newFile: null
+    oldFile: !uuid 'e721c868d067a287fe6d4d309602dad98c3f9bdd'
+  /src/admin/Bootstrap.Admin/Pages/Shared/Toggle.razor:
+    newFile: null
+    oldFile: !uuid '4016ac604a476e29acb53a0c6ebcc291d1a683a1'
+  /src/admin/Bootstrap.Admin/Pages/Views:
+    newFile: !uuid 'd03306394a129f01d025a6a3dff09d85673caa36'
+    oldFile: !uuid 'bfbcda254ebdbcd5b55b65955df48b8738b15a3c'
+  /src/admin/Bootstrap.Admin/Pages/Views/Admin:
+    newFile: !uuid 'af543948e8d468132c118e7f7954b4bc4f441161'
+    oldFile: !uuid 'ccc6dbea4768f8a63a7c4cc0434a4015e0aadfc7'
+  /src/admin/Bootstrap.Admin/Pages/Views/Admin/DictsBase.cs:
+    newFile: !uuid 'cf36b6e745ea77f14238235ce4c0941dc92de535'
+    oldFile: null
+  /src/admin/Bootstrap.Admin/Pages/Views/Admin/ExceptionsBase.cs:
+    newFile: !uuid '54f7ce7e0345bd4192b9e5a081649f9784664f60'
+    oldFile: null
+  /src/admin/Bootstrap.Admin/Pages/Views/Admin/GroupsBase.cs:
+    newFile: !uuid '8ecfc6a206cb152aed06eb609218b1dccc484aa2'
+    oldFile: null
+  /src/admin/Bootstrap.Admin/Pages/Views/Admin/LoginsBase.cs:
+    newFile: !uuid '2232cd436e3e68d63a3f0e8d33e0161be9ddfa1a'
+    oldFile: null
+  /src/admin/Bootstrap.Admin/Pages/Views/Admin/LogsBase.cs:
+    newFile: !uuid '893b6a3215701e9952678e3c7996949fbe28b24c'
+    oldFile: null
+  /src/admin/Bootstrap.Admin/Pages/Views/Admin/MenusBase.cs:
+    newFile: !uuid 'c70a701de0fb261765b4a2241650083cda525126'
+    oldFile: null
+  /src/admin/Bootstrap.Admin/Pages/Views/Admin/NotificationsBase.cs:
+    newFile: !uuid '9fb8365e106e3bacb8302aa8be83b6528d8e1bf4'
+    oldFile: null
+  /src/admin/Bootstrap.Admin/Pages/Views/Admin/OnlineBase.cs:
+    newFile: !uuid '6c51dfd2827218e26e73bb0586eed5b30240990e'
+    oldFile: null
+  /src/admin/Bootstrap.Admin/Pages/Views/Admin/PageBase.cs:
+    newFile: !uuid 'e6ebe4060bddf418c052da0ee43b9ef4d6473848'
+    oldFile: null
+  /src/admin/Bootstrap.Admin/Pages/Views/Admin/ProfilesBase.cs:
+    newFile: !uuid '6049c704585094f92e3346382722008808497809'
+    oldFile: null
+  /src/admin/Bootstrap.Admin/Pages/Views/Admin/QueryPageBase.cs:
+    newFile: !uuid '004c44db34260c2793146915749a662eed14e154'
+    oldFile: null
+  /src/admin/Bootstrap.Admin/Pages/Views/Admin/RolesBase.cs:
+    newFile: !uuid '9d6288376ea990dd264667e969966e23de7b5275'
+    oldFile: null
+  /src/admin/Bootstrap.Admin/Pages/Views/Admin/SQL.cs:
+    newFile: !uuid '925fc67d82dd851aaa71211297e639ed60b71879'
+    oldFile: null
+  /src/admin/Bootstrap.Admin/Pages/Views/Admin/SettingsBase.cs:
+    newFile: !uuid '824bb040760d8cf5f389f50fbd96c504f543dee6'
+    oldFile: null
+  /src/admin/Bootstrap.Admin/Pages/Views/Admin/TasksBase.cs:
+    newFile: !uuid 'b870164f14daf83629c1fb7563cb3ada343e4682'
+    oldFile: null
+  /src/admin/Bootstrap.Admin/Pages/Views/Admin/TracesBase.cs:
+    newFile: !uuid 'f38fe8b0405f72a469608ed59fab5e9e33364ec6'
+    oldFile: null
+  /src/admin/Bootstrap.Admin/Pages/Views/Admin/UsersBase.cs:
+    newFile: !uuid '195afea1a3a22bd6341cff1fd349c1f5f3d8ba4d'
+    oldFile: null
+  /src/admin/Bootstrap.Admin/Pages/Views/Components:
+    newFile: null
+    oldFile: !uuid 'fea48b0a123884ac93e87573480a8d992cc9313f'
+  /src/admin/Bootstrap.Admin/Pages/Views/Components/DictsBase.cs:
+    newFile: null
+    oldFile: !uuid 'cf36b6e745ea77f14238235ce4c0941dc92de535'
+  /src/admin/Bootstrap.Admin/Pages/Views/Components/ExceptionsBase.cs:
+    newFile: null
+    oldFile: !uuid '54f7ce7e0345bd4192b9e5a081649f9784664f60'
+  /src/admin/Bootstrap.Admin/Pages/Views/Components/GroupsBase.cs:
+    newFile: null
+    oldFile: !uuid '8ecfc6a206cb152aed06eb609218b1dccc484aa2'
+  /src/admin/Bootstrap.Admin/Pages/Views/Components/LoginsBase.cs:
+    newFile: null
+    oldFile: !uuid '2232cd436e3e68d63a3f0e8d33e0161be9ddfa1a'
+  /src/admin/Bootstrap.Admin/Pages/Views/Components/LogsBase.cs:
+    newFile: null
+    oldFile: !uuid '893b6a3215701e9952678e3c7996949fbe28b24c'
+  /src/admin/Bootstrap.Admin/Pages/Views/Components/MenusBase.cs:
+    newFile: null
+    oldFile: !uuid 'c70a701de0fb261765b4a2241650083cda525126'
+  /src/admin/Bootstrap.Admin/Pages/Views/Components/NotificationsBase.cs:
+    newFile: null
+    oldFile: !uuid '9fb8365e106e3bacb8302aa8be83b6528d8e1bf4'
+  /src/admin/Bootstrap.Admin/Pages/Views/Components/OnlineBase.cs:
+    newFile: null
+    oldFile: !uuid '6c51dfd2827218e26e73bb0586eed5b30240990e'
+  /src/admin/Bootstrap.Admin/Pages/Views/Components/PageBase.cs:
+    newFile: null
+    oldFile: !uuid 'e6ebe4060bddf418c052da0ee43b9ef4d6473848'
+  /src/admin/Bootstrap.Admin/Pages/Views/Components/ProfilesBase.cs:
+    newFile: null
+    oldFile: !uuid '6049c704585094f92e3346382722008808497809'
+  /src/admin/Bootstrap.Admin/Pages/Views/Components/QueryPageBase.cs:
+    newFile: null
+    oldFile: !uuid '004c44db34260c2793146915749a662eed14e154'
+  /src/admin/Bootstrap.Admin/Pages/Views/Components/RolesBase.cs:
+    newFile: null
+    oldFile: !uuid '9d6288376ea990dd264667e969966e23de7b5275'
+  /src/admin/Bootstrap.Admin/Pages/Views/Components/SQL.cs:
+    newFile: null
+    oldFile: !uuid '925fc67d82dd851aaa71211297e639ed60b71879'
+  /src/admin/Bootstrap.Admin/Pages/Views/Components/SettingsBase.cs:
+    newFile: null
+    oldFile: !uuid '824bb040760d8cf5f389f50fbd96c504f543dee6'
+  /src/admin/Bootstrap.Admin/Pages/Views/Components/TasksBase.cs:
+    newFile: null
+    oldFile: !uuid 'b870164f14daf83629c1fb7563cb3ada343e4682'
+  /src/admin/Bootstrap.Admin/Pages/Views/Components/TracesBase.cs:
+    newFile: null
+    oldFile: !uuid 'f38fe8b0405f72a469608ed59fab5e9e33364ec6'
+  /src/admin/Bootstrap.Admin/Pages/Views/Components/UsersBase.cs:
+    newFile: null
+    oldFile: !uuid '195afea1a3a22bd6341cff1fd349c1f5f3d8ba4d'
+gitCommitId: !uuid '531cafc11c67a20247d36a3ab706249fd265e36b'
+renames:
+  /src/admin/Bootstrap.Admin/Pages/Components/Alert.razor: /src/admin/Bootstrap.Admin/Pages/Shared/Alert.razor
+  /src/admin/Bootstrap.Admin/Pages/Components/AssignModal.razor: /src/admin/Bootstrap.Admin/Pages/Shared/AssignModal.razor
+  /src/admin/Bootstrap.Admin/Pages/Components/Checkbox.razor: /src/admin/Bootstrap.Admin/Pages/Shared/Checkbox.razor
+  /src/admin/Bootstrap.Admin/Pages/Components/Dropdown.razor: /src/admin/Bootstrap.Admin/Pages/Shared/Dropdown.razor
+  /src/admin/Bootstrap.Admin/Pages/Components/EditPage.razor: /src/admin/Bootstrap.Admin/Pages/Shared/EditPage.razor
+  /src/admin/Bootstrap.Admin/Pages/Components/Footer.razor: /src/admin/Bootstrap.Admin/Pages/Shared/Footer.razor
+  /src/admin/Bootstrap.Admin/Pages/Components/Header.razor: /src/admin/Bootstrap.Admin/Pages/Shared/Header.razor
+  /src/admin/Bootstrap.Admin/Pages/Components/LgbEditForm.razor: /src/admin/Bootstrap.Admin/Pages/Shared/LgbEditForm.razor
+  /src/admin/Bootstrap.Admin/Pages/Components/LgbInput.razor: /src/admin/Bootstrap.Admin/Pages/Shared/LgbInput.razor
+  /src/admin/Bootstrap.Admin/Pages/Components/Modal.razor: /src/admin/Bootstrap.Admin/Pages/Shared/Modal.razor
+  /src/admin/Bootstrap.Admin/Pages/Components/NavItem.razor: /src/admin/Bootstrap.Admin/Pages/Shared/NavItem.razor
+  /src/admin/Bootstrap.Admin/Pages/Components/NavItems.razor: /src/admin/Bootstrap.Admin/Pages/Shared/NavItems.razor
+  /src/admin/Bootstrap.Admin/Pages/Components/Pagination.razor: /src/admin/Bootstrap.Admin/Pages/Shared/Pagination.razor
+  /src/admin/Bootstrap.Admin/Pages/Components/PaginationItem.razor: /src/admin/Bootstrap.Admin/Pages/Shared/PaginationItem.razor
+  /src/admin/Bootstrap.Admin/Pages/Components/Query.razor: /src/admin/Bootstrap.Admin/Pages/Shared/Query.razor
+  /src/admin/Bootstrap.Admin/Pages/Components/Section.razor: /src/admin/Bootstrap.Admin/Pages/Shared/Section.razor
+  /src/admin/Bootstrap.Admin/Pages/Components/Select.razor: /src/admin/Bootstrap.Admin/Pages/Shared/Select.razor
+  /src/admin/Bootstrap.Admin/Pages/Components/SelectItem.razor: /src/admin/Bootstrap.Admin/Pages/Shared/SelectItem.razor
+  /src/admin/Bootstrap.Admin/Pages/Components/SideBar.razor: /src/admin/Bootstrap.Admin/Pages/Shared/SideBar.razor
+  /src/admin/Bootstrap.Admin/Pages/Components/SubmitModal.razor: /src/admin/Bootstrap.Admin/Pages/Shared/SubmitModal.razor
+  /src/admin/Bootstrap.Admin/Pages/Components/Tab.razor: /src/admin/Bootstrap.Admin/Pages/Shared/Tab.razor
+  /src/admin/Bootstrap.Admin/Pages/Components/TabSet.razor: /src/admin/Bootstrap.Admin/Pages/Shared/TabSet.razor
+  /src/admin/Bootstrap.Admin/Pages/Components/Table.razor: /src/admin/Bootstrap.Admin/Pages/Shared/Table.razor
+  /src/admin/Bootstrap.Admin/Pages/Components/TableHeader.razor: /src/admin/Bootstrap.Admin/Pages/Shared/TableHeader.razor
+  /src/admin/Bootstrap.Admin/Pages/Components/TableToolbar.razor: /src/admin/Bootstrap.Admin/Pages/Shared/TableToolbar.razor
+  /src/admin/Bootstrap.Admin/Pages/Components/Toggle.razor: /src/admin/Bootstrap.Admin/Pages/Shared/Toggle.razor
+  /src/admin/Bootstrap.Admin/Pages/Shared/AdminLayoutComponentBase.cs: /src/admin/Bootstrap.Admin/Pages/Components/AdminLayoutComponentBase.cs
+  /src/admin/Bootstrap.Admin/Pages/Shared/DefaultLayoutComponentBase.cs: /src/admin/Bootstrap.Admin/Pages/Components/DefaultLayoutComponentBase.cs
+  /src/admin/Bootstrap.Admin/Pages/Views/Admin/DictsBase.cs: /src/admin/Bootstrap.Admin/Pages/Views/Components/DictsBase.cs
+  /src/admin/Bootstrap.Admin/Pages/Views/Admin/ExceptionsBase.cs: /src/admin/Bootstrap.Admin/Pages/Views/Components/ExceptionsBase.cs
+  /src/admin/Bootstrap.Admin/Pages/Views/Admin/GroupsBase.cs: /src/admin/Bootstrap.Admin/Pages/Views/Components/GroupsBase.cs
+  /src/admin/Bootstrap.Admin/Pages/Views/Admin/LoginsBase.cs: /src/admin/Bootstrap.Admin/Pages/Views/Components/LoginsBase.cs
+  /src/admin/Bootstrap.Admin/Pages/Views/Admin/LogsBase.cs: /src/admin/Bootstrap.Admin/Pages/Views/Components/LogsBase.cs
+  /src/admin/Bootstrap.Admin/Pages/Views/Admin/MenusBase.cs: /src/admin/Bootstrap.Admin/Pages/Views/Components/MenusBase.cs
+  /src/admin/Bootstrap.Admin/Pages/Views/Admin/NotificationsBase.cs: /src/admin/Bootstrap.Admin/Pages/Views/Components/NotificationsBase.cs
+  /src/admin/Bootstrap.Admin/Pages/Views/Admin/OnlineBase.cs: /src/admin/Bootstrap.Admin/Pages/Views/Components/OnlineBase.cs
+  /src/admin/Bootstrap.Admin/Pages/Views/Admin/PageBase.cs: /src/admin/Bootstrap.Admin/Pages/Views/Components/PageBase.cs
+  /src/admin/Bootstrap.Admin/Pages/Views/Admin/ProfilesBase.cs: /src/admin/Bootstrap.Admin/Pages/Views/Components/ProfilesBase.cs
+  /src/admin/Bootstrap.Admin/Pages/Views/Admin/QueryPageBase.cs: /src/admin/Bootstrap.Admin/Pages/Views/Components/QueryPageBase.cs
+  /src/admin/Bootstrap.Admin/Pages/Views/Admin/RolesBase.cs: /src/admin/Bootstrap.Admin/Pages/Views/Components/RolesBase.cs
+  /src/admin/Bootstrap.Admin/Pages/Views/Admin/SQL.cs: /src/admin/Bootstrap.Admin/Pages/Views/Components/SQL.cs
+  /src/admin/Bootstrap.Admin/Pages/Views/Admin/SettingsBase.cs: /src/admin/Bootstrap.Admin/Pages/Views/Components/SettingsBase.cs
+  /src/admin/Bootstrap.Admin/Pages/Views/Admin/TasksBase.cs: /src/admin/Bootstrap.Admin/Pages/Views/Components/TasksBase.cs
+  /src/admin/Bootstrap.Admin/Pages/Views/Admin/TracesBase.cs: /src/admin/Bootstrap.Admin/Pages/Views/Components/TracesBase.cs
+  /src/admin/Bootstrap.Admin/Pages/Views/Admin/UsersBase.cs: /src/admin/Bootstrap.Admin/Pages/Views/Components/UsersBase.cs
+revisionId: 2421
