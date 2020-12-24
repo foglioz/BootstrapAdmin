@@ -2,10 +2,28 @@
 branches: {
   }
 fileChange:
-  /.editorconfig:
-    newFile: !uuid '0e167c281cdb200819712e145c97fa634e804466'
-    oldFile: !uuid '4db563b463da146c7a5c2af7a8446c0a7479be17'
-gitCommitId: !uuid '30fd07591ecfe9e127d8f4288683933c60733ab1'
+  /src:
+    newFile: !uuid '200b9f52d52378871c79adbcb334a0e1605cc957'
+    oldFile: !uuid '6d31e2ee8f686063a03a2db100be963714a7da15'
+  /src/admin:
+    newFile: !uuid 'de30144b2a3382211ffa180c558711d14017b96d'
+    oldFile: !uuid '93f8e9bbee358954c493cc7a0dcda026ffe8755a'
+  /src/admin/Bootstrap.Admin:
+    newFile: !uuid 'ceabe9355cfae9d8f7331b64e38ff59e21c265a6'
+    oldFile: !uuid '5a3a24fffae854a99aeab311f89234d921fae3ca'
+  /src/admin/Bootstrap.Admin/Bootstrap.Admin.csproj:
+    newFile: !uuid 'def71c154eb9af6dbd4c6b1c1ad016ec42ddea76'
+    oldFile: !uuid '00c262dac4223154eede181e08fdd486c8edcc98'
+  /src/client:
+    newFile: !uuid 'ef9c64056eac67fe96d69eb00ac9fa33305bd305'
+    oldFile: !uuid 'e4d7da53ca96c6fe81a0952a8b4598e5d4ef461c'
+  /src/client/Bootstrap.Client:
+    newFile: !uuid '2d07a791b45d204aac87f0f7790fb545c4f44e6d'
+    oldFile: !uuid '08dd970045bf58c001673bf745e6addb872ec9f4'
+  /src/client/Bootstrap.Client/Bootstrap.Client.csproj:
+    newFile: !uuid 'e3622a55e469c31db83ea43ec4aa478d4e87a1cd'
+    oldFile: !uuid 'e160ae5a104811ef142a21880dd851a14bd8cb6a'
+gitCommitId: !uuid '7762b36e37cb8ed20441887a545d16e6efec36dd'
 renames: {
   }
-revisionId: 2419
+revisionId: 2420
