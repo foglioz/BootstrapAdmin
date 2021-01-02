@@ -3,60 +3,27 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid 'ca1c4f0ebebfb69c4c99e594d440471823317907'
-    oldFile: !uuid '9a65993f05bd9fa848146b7a4f9968b63b9d90ea'
+    newFile: !uuid '089726e9420b6b6fa7ac9ddddc943b52fb663c41'
+    oldFile: !uuid 'ca1c4f0ebebfb69c4c99e594d440471823317907'
   /src/admin:
-    newFile: !uuid 'ed38a45cf2d6fecbbe7894d52acc6e3725ae60bd'
-    oldFile: !uuid 'abc00f317020bb80642aefbb99d761639655c292'
+    newFile: !uuid '7026415bc47cd1d75194d7414e6efaf485e640bd'
+    oldFile: !uuid 'ed38a45cf2d6fecbbe7894d52acc6e3725ae60bd'
   /src/admin/Bootstrap.Admin:
-    newFile: !uuid '83aca85899c2fe79970e21480c96bf6b71bd4055'
-    oldFile: !uuid 'f170e353019f1b4e796a7f75e221ced751d122cb'
+    newFile: !uuid 'fbc92b8cb85973729b1b47982ab345d54009f31d'
+    oldFile: !uuid '83aca85899c2fe79970e21480c96bf6b71bd4055'
   /src/admin/Bootstrap.Admin/Bootstrap.Admin.csproj:
-    newFile: !uuid '92586bea8d8cd043e99d2a49c3abfe70b82cb62f'
-    oldFile: !uuid 'def71c154eb9af6dbd4c6b1c1ad016ec42ddea76'
-  /src/admin/Bootstrap.DataAccess:
-    newFile: !uuid '7c2407dcf1a7a6604d240ab6dbe988fd7edb1db0'
-    oldFile: !uuid '5aa70eab5cc3b7d8d227eaac1d051530d99b4c78'
-  /src/admin/Bootstrap.DataAccess.MongoDB:
-    newFile: !uuid '9082e5f7638af3288e3869367e7e1ba413f92835'
-    oldFile: !uuid '482cc8099cc901ed2392d9c7f5c073ce5ec8d04f'
-  /src/admin/Bootstrap.DataAccess.MongoDB/Bootstrap.DataAccess.MongoDB.csproj:
-    newFile: !uuid '5d630236af3fc0babe2a2eccd24842689e9920c2'
-    oldFile: !uuid '5097f7d79713c82e9166b707d04fe854c6efe12e'
-  /src/admin/Bootstrap.DataAccess/Bootstrap.DataAccess.csproj:
-    newFile: !uuid '12c3990479d43692c5dae1841ace390f7776423e'
-    oldFile: !uuid '662976f1561ff11fd26fc840beebab0a6e39ad1b'
+    newFile: !uuid '426c424e7937b4870ee33593d1b43daeb2416b8f'
+    oldFile: !uuid '92586bea8d8cd043e99d2a49c3abfe70b82cb62f'
   /src/client:
-    newFile: !uuid '1c040c5d68fc440f25804015dc2695e65dfdbce8'
-    oldFile: !uuid 'ef9c64056eac67fe96d69eb00ac9fa33305bd305'
+    newFile: !uuid '60756c10a04c56d7c65967b2cad4848d37164b8e'
+    oldFile: !uuid '1c040c5d68fc440f25804015dc2695e65dfdbce8'
   /src/client/Bootstrap.Client:
-    newFile: !uuid 'c4538ac90d07dffc101b25b679e604cee27a3cb6'
-    oldFile: !uuid '2d07a791b45d204aac87f0f7790fb545c4f44e6d'
-  /src/client/Bootstrap.Client.DataAccess:
-    newFile: !uuid 'b967a2ecd7f7ccf6d936674402192b64b9ef9156'
-    oldFile: !uuid '6f31fbb5d4c8fc100556e8a825136bdd5e9d214e'
-  /src/client/Bootstrap.Client.DataAccess.MongoDB:
-    newFile: !uuid 'ad9ef8fbb8d9e4257969883b6e67fe31a3427d2f'
-    oldFile: !uuid '1c4150c05d9484463a691af11517e33d76fade82'
-  /src/client/Bootstrap.Client.DataAccess.MongoDB/Bootstrap.Client.DataAccess.MongoDB.csproj:
-    newFile: !uuid '0020d301d489c8f4f047319b82793d738a6caacc'
-    oldFile: !uuid '0ff90d7c2e7e2fcd0db5239b01caa53b106d553d'
-  /src/client/Bootstrap.Client.DataAccess/Bootstrap.Client.DataAccess.csproj:
-    newFile: !uuid '3273f855b241fbdbf23fc5f8e4304d33c5c3b325'
-    oldFile: !uuid '1c199d6632349d1d82e2215ead407546789af4d7'
+    newFile: !uuid 'c2c9a8092805d3c41a0173c9d786115447a309b1'
+    oldFile: !uuid 'c4538ac90d07dffc101b25b679e604cee27a3cb6'
   /src/client/Bootstrap.Client/Bootstrap.Client.csproj:
-    newFile: !uuid 'a1633e884b644942c82beb4e5923ffee6c5d90d7'
-    oldFile: !uuid 'e3622a55e469c31db83ea43ec4aa478d4e87a1cd'
-  /test:
-    newFile: !uuid 'd0c623374ab954945d10e7ded5ecef877f05923f'
-    oldFile: !uuid 'c349faa65e97f5ee8109f502bbb1a90b51c644f9'
-  /test/UnitTest:
-    newFile: !uuid 'd209fb4929a630089f97f0d2cdb9f9e1f357d8f2'
-    oldFile: !uuid '25fd4b9f0309ada09284268c20a1d1b339bde676'
-  /test/UnitTest/UnitTest.csproj:
-    newFile: !uuid 'bd00f89d86d8db47eec78de10d0c0529c68d04ac'
-    oldFile: !uuid 'f3fccbc3938eddb01b1183b9c9a1b292bedd4f05'
-gitCommitId: !uuid '2f2bb8f440aa86c44207098e8073cb3bb8741b01'
+    newFile: !uuid '5a771a06f7ef8a2efa4dd0bdb29d131edf3a33d8'
+    oldFile: !uuid 'a1633e884b644942c82beb4e5923ffee6c5d90d7'
+gitCommitId: !uuid '23c9db651c2db478a101006e731678620be0ee70'
 renames: {
   }
-revisionId: 2423
+revisionId: 2424
