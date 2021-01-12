@@ -170,7 +170,7 @@ docker pull reg.qiniu.com/argozhang/ba
 [![Gitee license](https://img.shields.io/github/license/argozhang/bootstrapadmin.svg?logo=git&logoColor=red)](https://gitee.com/LongbowEnterprise/BootstrapAdmin/blob/master/LICENSE)
 
 ## GVP 奖杯
-<img src="https://images.gitee.com/uploads/images/2021/0112/112021_9d570be1_554725.png" width="382px;" />
+![项目奖杯](https://images.gitee.com/uploads/images/2021/0112/112021_9d570be1_554725.png "CUP.png")
 
 ## 项目截图
 
