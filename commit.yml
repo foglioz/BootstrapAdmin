@@ -2,16 +2,28 @@
 branches: {
   }
 fileChange:
-  /.github:
-    newFile: !uuid 'b4f8d488509dc565b724fa0dfdb095b0fb167958'
-    oldFile: !uuid '33ee2f3e8c6779767fdaa7a28cfbdd81758a637f'
-  /.github/workflows:
-    newFile: !uuid '9837965f6e57536de00d49f6e660f48a2b2f5dbe'
-    oldFile: !uuid '112d0f0e0d3b8f0efa96f7d84001be56409991d3'
-  /.github/workflows/build.yml:
-    newFile: !uuid '346b6968fc9afba385620edeeac29406aca7dbbf'
-    oldFile: !uuid '45e75342f8f62f7564934a26a2502263d0aa1e00'
-gitCommitId: !uuid '1b59098fa48ff316abceefdbad052d25b6d47924'
+  /src:
+    newFile: !uuid '39c56916f7c7ee34281d3bcd0b0d535758088d09'
+    oldFile: !uuid '607b97535a6c157fa67114e72549080d5be53e9a'
+  /src/admin:
+    newFile: !uuid 'dfaaa1bb925c4cc592e532383c40741af7bb656b'
+    oldFile: !uuid '0c250ccde9f7bc94592e1bdd28c562456c7029a1'
+  /src/admin/Bootstrap.Admin:
+    newFile: !uuid 'fd7da942c993c0da0ebad4592d4341e039bef050'
+    oldFile: !uuid '0cf57dacf4eb1f1b3dbc66d0f07a9dfeecb9acc6'
+  /src/admin/Bootstrap.Admin/Bootstrap.Admin.csproj:
+    newFile: !uuid '93b4ded532bf705905689adc8c2ab25a0ae618ef'
+    oldFile: !uuid '68aa176dc654a96081d88e7056e163bae585c2a4'
+  /src/client:
+    newFile: !uuid '12f647aa22d985d9e605a896fa8f459bd006af8a'
+    oldFile: !uuid '3cb35dcb0f0c527cfe3f10cfa71ee68cd04f2d4b'
+  /src/client/Bootstrap.Client:
+    newFile: !uuid '805f0963cb84aad17a03bd6e52f83a36d669664a'
+    oldFile: !uuid 'aa0ee4266beffa1f2b3028f5f4776c96417b3c9f'
+  /src/client/Bootstrap.Client/Bootstrap.Client.csproj:
+    newFile: !uuid 'cded10d8560d5d58871ba35b0429cf88667e9f41'
+    oldFile: !uuid 'ef700840c6f8e24505fed2b8e1a61c02877377af'
+gitCommitId: !uuid '6d814a2e2d27ba4ba862031057f997d7a25c27e4'
 renames: {
   }
-revisionId: 2432
+revisionId: 2433
