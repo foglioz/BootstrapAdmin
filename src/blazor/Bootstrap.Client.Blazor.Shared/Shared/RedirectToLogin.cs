@@ -17,6 +17,19 @@ namespace Bootstrap.Client.Blazor.Shared.Shared
         [NotNull]
         private NavigationManager? Navigator { get; set; }
 
+#if DEBUG
+        /// <summary>
+        /// OnAfterRender 方法
+        /// </summary>
+        /// <param name="firstRender"></param>
+        protected override void OnAfterRender(bool firstRender)
+        {
+            base.OnAfterRender(firstRender);
+
+            var option = Configuration.GetBootstrapAdminAuthenticationOptions();
+            Navigator.NavigateTo(option.AuthHost, true);
+        }
+#else
         /// <summary>
         /// OnInitialized 方法
         /// </summary>
@@ -27,5 +40,6 @@ namespace Bootstrap.Client.Blazor.Shared.Shared
             var option = Configuration.GetBootstrapAdminAuthenticationOptions();
             Navigator.NavigateTo(option.AuthHost, true);
         }
+#endif
     }
 }
