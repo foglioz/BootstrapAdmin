@@ -129,6 +129,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "git", "git", "{64EACBD1-23D
 		scripts\git\run.sh = scripts\git\run.sh
 	EndProjectSection
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Bootstrap.Client.Blazor", "src\client\Bootstrap.Client.Blazor\Bootstrap.Client.Blazor.csproj", "{0496C7FC-B915-43ED-9779-1BC725064C60}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -163,6 +165,10 @@ Global
 		{BC1C6D63-ADA9-4C3B-89F0-CEB191A86BF5}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{BC1C6D63-ADA9-4C3B-89F0-CEB191A86BF5}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{BC1C6D63-ADA9-4C3B-89F0-CEB191A86BF5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0496C7FC-B915-43ED-9779-1BC725064C60}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0496C7FC-B915-43ED-9779-1BC725064C60}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0496C7FC-B915-43ED-9779-1BC725064C60}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0496C7FC-B915-43ED-9779-1BC725064C60}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -188,6 +194,7 @@ Global
 		{68F7C160-3FB2-4129-8F89-96F78B2DA0A9} = {FDCFC3E3-14CF-40B2-9FE5-5BC239AAC110}
 		{41E078CA-F005-4B66-B440-FD7EB731AD61} = {586410F2-C1F0-47CD-AB28-2CF506DED2C8}
 		{64EACBD1-23DD-4168-BEED-55D47DB1A8BB} = {72C103DB-E1D3-449F-97C2-DF12CA111FD4}
+		{0496C7FC-B915-43ED-9779-1BC725064C60} = {C7F51A14-2D89-4D1F-AD78-C42B79AB0BF0}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {221EAE38-5F75-4391-9A48-E462A9F3B8FC}
