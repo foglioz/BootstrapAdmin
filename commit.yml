@@ -3,33 +3,21 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid 'b09d67d68d98fa25af1d5339b223d5354f752ae8'
-    oldFile: !uuid '800bf9b9e3879178ccb4ef3f71eb36d15b66a450'
-  /src/blazor:
-    newFile: !uuid '5e0f734d410a5a2d881220af2ba3f8640a7fc64f'
-    oldFile: !uuid '4136432dda3dd41a42914eb66d2801555ca41db7'
-  /src/blazor/Bootstrap.Client.Blazor.Shared:
-    newFile: !uuid 'f70afe590166089034b374b0c831685e8420ebb8'
-    oldFile: !uuid '91228089a9dc75cbaca0ba4707c2f4f20117595a'
-  /src/blazor/Bootstrap.Client.Blazor.Shared/Shared:
-    newFile: !uuid 'dd24f7fa882acf1a6bf1b10ddd8ad8c3ce52d763'
-    oldFile: !uuid '3fbd426682a2796fc09d7cd4bc8ea424536ffce8'
-  /src/blazor/Bootstrap.Client.Blazor.Shared/Shared/MainLayout.razor.cs:
-    newFile: !uuid '7ef89af9ea1120b1b75d87f64166c725c767fa6b'
-    oldFile: !uuid 'e853b53c8753e7844337769e93332a7d07107abd'
-  /src/client:
-    newFile: !uuid 'a80261ded8365e9720c3081fe8c812039f6f366b'
-    oldFile: !uuid 'c49ff90dfcec11affabd711e50f5626aa23791af'
-  /src/client/Bootstrap.Client.DataAccess:
-    newFile: !uuid '47dd1eb4ebe41479663540073298533ab7dce739'
-    oldFile: !uuid '065987a4ab58103f48850cb488b74dc61ce25e19'
-  /src/client/Bootstrap.Client.DataAccess/Helper:
-    newFile: !uuid '179d9531c2d52b499067cf6346d2caac832e5fd9'
-    oldFile: !uuid '7e22e3fe052e06c4fd40bd1d6cf3a7e3c2ae21da'
-  /src/client/Bootstrap.Client.DataAccess/Helper/MenuHelper.cs:
-    newFile: !uuid '9e05950432d576af651e31b9a251b89bc4f1e083'
-    oldFile: !uuid '5f917db0056dd9523cce182820daffbeaa8607c6'
-gitCommitId: !uuid 'd31b056292be211fb51dea8776f65c43d4276932'
+    newFile: !uuid 'e6de92c3172f64f57da4434474fd71c9550c8ebb'
+    oldFile: !uuid 'b09d67d68d98fa25af1d5339b223d5354f752ae8'
+  /src/admin:
+    newFile: !uuid '7a1c337ef4cc5a824e12d6385165e6b43530f8f0'
+    oldFile: !uuid '7abd29aba8b392c024041ead17b9871679c3a579'
+  /src/admin/Bootstrap.Admin:
+    newFile: !uuid 'c41b6748bfb6cbcf7e141fc19c062d713ed93ebd'
+    oldFile: !uuid 'ea1b9507c9df7e6d3f61dc57ff935ae15d2ebb74'
+  /src/admin/Bootstrap.Admin/Dockerfile:
+    newFile: !uuid 'df76216b3864ddfb91922e719d95e55af2ab2bb3'
+    oldFile: !uuid '0b82e3250e5ef53dde1eb7f72a32533eaaaf99b7'
+  /src/admin/Bootstrap.Admin/Linux.Dockerfile:
+    newFile: null
+    oldFile: !uuid '0b82e3250e5ef53dde1eb7f72a32533eaaaf99b7'
+gitCommitId: !uuid '1f2865807a44bc0da84dcd3e45ed71cf3abba499'
 renames: {
   }
-revisionId: 2449
+revisionId: 2450
