@@ -3,21 +3,18 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid 'e6de92c3172f64f57da4434474fd71c9550c8ebb'
-    oldFile: !uuid 'b09d67d68d98fa25af1d5339b223d5354f752ae8'
-  /src/admin:
-    newFile: !uuid '7a1c337ef4cc5a824e12d6385165e6b43530f8f0'
-    oldFile: !uuid '7abd29aba8b392c024041ead17b9871679c3a579'
-  /src/admin/Bootstrap.Admin:
-    newFile: !uuid 'c41b6748bfb6cbcf7e141fc19c062d713ed93ebd'
-    oldFile: !uuid 'ea1b9507c9df7e6d3f61dc57ff935ae15d2ebb74'
-  /src/admin/Bootstrap.Admin/Dockerfile:
-    newFile: !uuid 'df76216b3864ddfb91922e719d95e55af2ab2bb3'
-    oldFile: !uuid '0b82e3250e5ef53dde1eb7f72a32533eaaaf99b7'
-  /src/admin/Bootstrap.Admin/Linux.Dockerfile:
-    newFile: null
-    oldFile: !uuid '0b82e3250e5ef53dde1eb7f72a32533eaaaf99b7'
-gitCommitId: !uuid '1f2865807a44bc0da84dcd3e45ed71cf3abba499'
+    newFile: !uuid '31d9267d67662c9693924a393d03412d43c69c40'
+    oldFile: !uuid 'e6de92c3172f64f57da4434474fd71c9550c8ebb'
+  /src/blazor:
+    newFile: !uuid 'c7421fe7e90abd67cccb6a511121c64a129e3725'
+    oldFile: !uuid '5e0f734d410a5a2d881220af2ba3f8640a7fc64f'
+  /src/blazor/Bootstrap.Client.Blazor:
+    newFile: !uuid '32061f85c922239736c12fbf1f4962eecba80615'
+    oldFile: !uuid 'b92a9592369d4a521f1b35bcc56aae2e66a8053e'
+  /src/blazor/Bootstrap.Client.Blazor/appsettings.Development.json:
+    newFile: !uuid '6a0dfc4b5fadc8e42af682c88076193f25566373'
+    oldFile: !uuid '5c8ae3325747bee1b7dfdbb82358add2a28975f4'
+gitCommitId: !uuid '5daeab89dd5c241336dea34ed2deeb6ddabe9d95'
 renames: {
   }
-revisionId: 2450
+revisionId: 2451
