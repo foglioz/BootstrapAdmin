@@ -2,28 +2,22 @@
 branches: {
   }
 fileChange:
-  /BootstrapAdmin.sln:
-    newFile: !uuid '77eef7be3a7c4b06127bdeb106f072e4bf697098'
-    oldFile: !uuid 'a180cbb12ce74278c5ae84c2f55975dadbb1c145'
   /src:
-    newFile: !uuid 'f0c0ee1a20b7c6f6402c156b01f4192bc1e8064c'
-    oldFile: !uuid 'cba220924a17b343904794970125eb9a2406d6e9'
+    newFile: !uuid 'e00673ecae4874c2a92850294cc2e0752572ed85'
+    oldFile: !uuid 'f0c0ee1a20b7c6f6402c156b01f4192bc1e8064c'
   /src/blazor:
-    newFile: !uuid 'e7419bfd79990404e858cf7e70686ef598dfa0ae'
-    oldFile: !uuid '1f9bf6a35b91472fc7e1e3f803d888648ab03dfd'
+    newFile: !uuid '973c6dbb122869c73f62e8637eb0db9a9d797b61'
+    oldFile: !uuid 'e7419bfd79990404e858cf7e70686ef598dfa0ae'
   /src/blazor/Bootstrap.Client.Blazor:
-    newFile: !uuid '52df2919c1381184b14e108b970f5a6e97ee59cb'
-    oldFile: !uuid '9c22d53a55d9f491d0ebd4fe23782823101f9085'
-  /src/blazor/Bootstrap.Client.Blazor.Shared:
-    newFile: !uuid 'ad7b2dcb46ec731b74e0a18afca5460d49c41016'
-    oldFile: !uuid '872b96b4a3d8a26f5c855fb4db3554a64bf2ff1b'
-  /src/blazor/Bootstrap.Client.Blazor.Shared/Bootstrap.Client.Blazor.Shared.csproj:
-    newFile: !uuid '86b6a354f9fb1e6aab73445bd3644f99ca70542e'
-    oldFile: !uuid 'e0458afe268db06e64eac3447fae1508910a22d6'
-  /src/blazor/Bootstrap.Client.Blazor/Program.cs:
-    newFile: !uuid '3fc9544c332d80bbef482c770e0cb57eee5cca81'
-    oldFile: !uuid '9e1d68dc6e7aa47aff7ca69a515bf51a58b38cdd'
-gitCommitId: !uuid '2819af41e25334d25db1c5cec1d9e52820d91858'
+    newFile: !uuid 'e76cb7db20ae7687a2c742124e36f3eed6549f38'
+    oldFile: !uuid '52df2919c1381184b14e108b970f5a6e97ee59cb'
+  /src/blazor/Bootstrap.Client.Blazor/Pages:
+    newFile: !uuid '3909d40c4cfee8584f6fddd7bd4b420190856650'
+    oldFile: !uuid '79266484125a1c5a75b8103ca1be564c11cc13bf'
+  /src/blazor/Bootstrap.Client.Blazor/Pages/_Host.cshtml:
+    newFile: !uuid '22a8182c37e0e963fe909bcab705ae132eaee255'
+    oldFile: !uuid '3936824a3e17c4b5e4866a41c5730590f51af857'
+gitCommitId: !uuid '0157c571adfb11924f812c30acb43703f0819192'
 renames: {
   }
-revisionId: 2454
+revisionId: 2455
