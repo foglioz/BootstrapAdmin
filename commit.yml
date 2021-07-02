@@ -3,21 +3,21 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid 'e00673ecae4874c2a92850294cc2e0752572ed85'
-    oldFile: !uuid 'f0c0ee1a20b7c6f6402c156b01f4192bc1e8064c'
+    newFile: !uuid 'e56462906f40ce3bc38da47211603c74763768fe'
+    oldFile: !uuid 'e00673ecae4874c2a92850294cc2e0752572ed85'
   /src/blazor:
-    newFile: !uuid '973c6dbb122869c73f62e8637eb0db9a9d797b61'
-    oldFile: !uuid 'e7419bfd79990404e858cf7e70686ef598dfa0ae'
-  /src/blazor/Bootstrap.Client.Blazor:
-    newFile: !uuid 'e76cb7db20ae7687a2c742124e36f3eed6549f38'
-    oldFile: !uuid '52df2919c1381184b14e108b970f5a6e97ee59cb'
-  /src/blazor/Bootstrap.Client.Blazor/Pages:
-    newFile: !uuid '3909d40c4cfee8584f6fddd7bd4b420190856650'
-    oldFile: !uuid '79266484125a1c5a75b8103ca1be564c11cc13bf'
-  /src/blazor/Bootstrap.Client.Blazor/Pages/_Host.cshtml:
-    newFile: !uuid '22a8182c37e0e963fe909bcab705ae132eaee255'
-    oldFile: !uuid '3936824a3e17c4b5e4866a41c5730590f51af857'
-gitCommitId: !uuid '0157c571adfb11924f812c30acb43703f0819192'
+    newFile: !uuid '0735e878960054c6473cb6823987dffbe87ace96'
+    oldFile: !uuid '973c6dbb122869c73f62e8637eb0db9a9d797b61'
+  /src/blazor/Bootstrap.Client.Blazor.Shared:
+    newFile: !uuid '855a4e45ebcc819c43faed0f3edf374c9d2d9479'
+    oldFile: !uuid 'ad7b2dcb46ec731b74e0a18afca5460d49c41016'
+  /src/blazor/Bootstrap.Client.Blazor.Shared/Shared:
+    newFile: !uuid '6eaecb95e4c03bd166e0bf3671ef87757d6fd32d'
+    oldFile: !uuid 'fc9c37357734533c6e2085caf4ec61e4aff89617'
+  /src/blazor/Bootstrap.Client.Blazor.Shared/Shared/Widget.razor:
+    newFile: !uuid 'a23af23b0700e001e5d5b58ffdaa2272094c0ede'
+    oldFile: !uuid '5b7602b0e1e3f200a3cc330057ec22b677716292'
+gitCommitId: !uuid 'b12d75f2cddea5261aeef1bac076ee863366deb1'
 renames: {
   }
-revisionId: 2455
+revisionId: 2456
