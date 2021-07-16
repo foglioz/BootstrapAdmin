@@ -2,43 +2,10 @@
 branches: {
   }
 fileChange:
-  /test:
-    newFile: !uuid 'c53706cfdeeb36ecb6fba4977b6ff2d8768fd47c'
-    oldFile: !uuid '8a378be8db59a5b50922a2f6aaba0c1e37784a2b'
-  /test/UnitTest:
-    newFile: !uuid 'ce827b2244079803ec076e6a28fd4e723b35d279'
-    oldFile: !uuid 'eb535b1ed657785cd4a8bb57e1d38d10315d1233'
-  /test/UnitTest/Bootstrap.Admin:
-    newFile: !uuid '63acca3714a9e0068a8937bcb3a977f4d39c942d'
-    oldFile: !uuid 'acdd4276cf8d4f40f2638f5e963d8dd81fa0acd8'
-  /test/UnitTest/Bootstrap.Admin/Api:
-    newFile: !uuid '506dad4a6001bb8776a799f16e5232b548b076c5'
-    oldFile: !uuid '9498f4d5489b266674dcd8b34b377a67213073c8'
-  /test/UnitTest/Bootstrap.Admin/Api/ExceptionsTest.cs:
-    newFile: !uuid 'f42efd94f131e5baf7f9a1636814b19a2a98d6b0'
-    oldFile: !uuid 'f9b04f7d641d72d6edaf4afd2e2fa4747987337c'
-  /test/UnitTest/Bootstrap.Admin/Api/GiteeTest.cs:
-    newFile: !uuid '13c10166d2b2d68682c38db4d3dcf96ea60d3fed'
-    oldFile: !uuid 'ffacca0555b4ad52f636db8b4e5b3c6fa6ec2063'
-  /test/UnitTest/Bootstrap.Admin/Api/InterfaceTest.cs:
-    newFile: !uuid '9d7e3f5b5a76b3bef1a442d4cab96ae0983e4f76'
-    oldFile: !uuid '8cfe2211fad372e8d251f24451908f350408c236'
-  /test/UnitTest/Bootstrap.Admin/Api/LoginTest.cs:
-    newFile: !uuid 'abac303693dae0a0c374f73a843c7ac43c0099c2'
-    oldFile: !uuid 'f3b3a9537cec64d9cc6042a92b9795a45ab55659'
-  /test/UnitTest/Bootstrap.Admin/Api/LogsTest.cs:
-    newFile: !uuid '3a969a520d70e53d5dcd0dba1b7ba64d44269556'
-    oldFile: !uuid '9a93992c93b2cdc7b46a26c84b8a993897e5b50b'
-  /test/UnitTest/Bootstrap.Admin/Api/OnlineTest.cs:
-    newFile: !uuid '31bfbcad034ad28a30bd7d11adf0cb0cbda0e58e'
-    oldFile: !uuid 'd3d49033f6d93635a5aceb894d46c0ca47755ba3'
-  /test/UnitTest/Bootstrap.Admin/Api/TasksTest.cs:
-    newFile: !uuid '07cc8f5fddaaa1dc0db897185cd61e7530be5747'
-    oldFile: !uuid 'ce3ca526292ea9d641fbfcf9af2c181c6aba52eb'
-  /test/UnitTest/Bootstrap.Admin/Api/TracesTest.cs:
-    newFile: !uuid '79ee4107c9a0b65247ef564ee8788f12ccb52b4a'
-    oldFile: !uuid '07479c0f93cbd16af54ab973c12d63af30a262f0'
-gitCommitId: !uuid '0442af36abc0988e7d34bc69a88ac2ffa359c216'
+  /README.zh-CN.md:
+    newFile: !uuid '37608f3e7461510519a57a535fd67f49c741a994'
+    oldFile: !uuid '00e56910167aabdd833938f052d7ca97ed6c20f4'
+gitCommitId: !uuid '4d15c8ffa461dc79f110406053dc332b190ed664'
 renames: {
   }
-revisionId: 2458
+revisionId: 2459
