@@ -1,4 +1,10 @@
-﻿# BootstrapAdmin
+# BootstrapBlazor 与 开源驰骋ccflow 合作声明
+-----------------------------------------------------
+1. 驰骋工作流引擎、表单引擎、快速开发平台系统采用GPL协议.
+2. 驰骋.net版本称为ccflow, java版本称为flow,两个版本代码100%开源.
+3. 与 BootstrapAdmin 签订服务合同的客户使用ccflow不开源系统代码受到法律保护.
+4. 驰骋BPM代码下载地址: http://ccflow.org/down.htm
+
 
 <a href="README.md">English</a> | <span>中文</span>
 
