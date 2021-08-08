@@ -2,10 +2,19 @@
 branches: {
   }
 fileChange:
-  /README.zh-CN.md:
-    newFile: !uuid '6d19c3e50fce30667a622e029237b2b91ace059e'
-    oldFile: !uuid '511a14e652e0d8bdd30ab69e8e650ec080014731'
-gitCommitId: !uuid 'd79ad95f6f2ebac2f996836498fccdcc75a22b6c'
+  /.github:
+    newFile: !uuid '662cf0ef633cc51cfab401bb21caeac3d2cda8ec'
+    oldFile: !uuid 'b4f8d488509dc565b724fa0dfdb095b0fb167958'
+  /.github/workflows:
+    newFile: !uuid 'bd7112fb5b403ad80ae9911ae51607779dc42825'
+    oldFile: !uuid '9837965f6e57536de00d49f6e660f48a2b2f5dbe'
+  /.github/workflows/docker.yml:
+    newFile: !uuid '56e6b314981278e0318959c2d50f90e6881a7f20'
+    oldFile: !uuid '42fc1fc4c9fdb6ffec7b278d775baa246a937760'
+  /BootstrapAdmin.sln:
+    newFile: !uuid 'de9922d2602dd7a6266d8f93a13aa4f313841819'
+    oldFile: !uuid '77eef7be3a7c4b06127bdeb106f072e4bf697098'
+gitCommitId: !uuid 'c0fb0a7beb556b7e1da5e93fdaed902e5781a8d9'
 renames: {
   }
-revisionId: 2464
+revisionId: 2465
