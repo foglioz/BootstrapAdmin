@@ -3,21 +3,18 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid '24fb938f4a2f07865d9f241a0a199afb9eec3dbd'
-    oldFile: !uuid '23667937a04230ca3db84b6450678bfdbd9ff6d7'
+    newFile: !uuid '07eaeda21a6c829cb87c9d7be84adb5f08258bff'
+    oldFile: !uuid '24fb938f4a2f07865d9f241a0a199afb9eec3dbd'
   /src/admin:
-    newFile: !uuid '9c737a80ab8c813aa13c815b2e9105c715a414c2'
-    oldFile: !uuid '30b2f49d4712e7eac71fcd5328bf83c676699b3d'
+    newFile: !uuid '8b0694aaf2fde44c30edc66e50a3c33c9dd8ced1'
+    oldFile: !uuid '9c737a80ab8c813aa13c815b2e9105c715a414c2'
   /src/admin/Bootstrap.Admin:
-    newFile: !uuid '75482f3d28ba65d287213bc87152a50c65f519e6'
-    oldFile: !uuid '17b604678d2b1a55d94e14844d4b7f15e33bc1c4'
-  /src/admin/Bootstrap.Admin/HealthChecks:
-    newFile: !uuid '6cd8eb0c20074af4be101e48b20ed420108565bb'
-    oldFile: !uuid '7492b99e05ff162d1c9c940e6fb3bf967b12dc2f'
-  /src/admin/Bootstrap.Admin/HealthChecks/GiteeHttpHealthCheck.cs:
-    newFile: !uuid '6187d82e610f8b6697d7fea0f78f4a196a90bad3'
-    oldFile: !uuid '7b78631261c51fbd8d41b69d722e81c2d9a1a7d1'
-gitCommitId: !uuid '03ceefcd11ee72425140bcf0f69ca895d3ba4b07'
+    newFile: !uuid 'd2df8e6a158962ae2d5cfe9b26a85f99feb36a46'
+    oldFile: !uuid '75482f3d28ba65d287213bc87152a50c65f519e6'
+  /src/admin/Bootstrap.Admin/appsettings.Development.json:
+    newFile: !uuid 'f17c4800b957742331d20786220f2c4b4b143cfc'
+    oldFile: !uuid '79c120fd58e2b0269df8e6ac81bd6a7ac99ac8fc'
+gitCommitId: !uuid '5c3be3a19f0d31a7a9594e702dcfe2cd385701c8'
 renames: {
   }
-revisionId: 2475
+revisionId: 2476
