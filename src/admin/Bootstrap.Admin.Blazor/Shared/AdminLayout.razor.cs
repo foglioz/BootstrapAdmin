@@ -1,5 +1,4 @@
-﻿using Bootstrap.Admin.Blazor.Components;
-using Microsoft.AspNetCore.Components;
+﻿using BootstrapBlazor.Components;
 
 namespace Bootstrap.Admin.Blazor.Shared
 {
@@ -8,15 +7,16 @@ namespace Bootstrap.Admin.Blazor.Shared
     /// </summary>
     public partial class AdminLayout
     {
-        /// <summary>
-        /// 
-        /// </summary>
-        public TabSet? TabSet { get; set; }
+        private IEnumerable<MenuItem>? MenuItems { get; set; }
 
         /// <summary>
         /// 
         /// </summary>
-        [CascadingParameter(Name = "Default")]
-        public DefaultLayout RootLayout { get; protected set; } = new DefaultLayout();
+        protected override void OnInitialized()
+        {
+            base.OnInitialized();
+
+            MenuItems = DataAccess.MenuHelper.RetrieveSystemMenus("Admin", "admin/dicts").Select(s => new MenuItem() { Url = s.Url.Replace("~", "").ToLower(), Text = s.Name, Icon = s.Icon, Items = s.Menus.Select(x => new MenuItem { Url = x.Url.Replace("~", "").ToLower(), Text = x.Name, Icon = x.Icon }) });
+        }
     }
 }
