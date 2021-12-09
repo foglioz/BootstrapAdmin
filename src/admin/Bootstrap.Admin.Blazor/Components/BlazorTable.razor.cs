@@ -17,12 +17,15 @@ namespace Bootstrap.Admin.Blazor.Components
         /// 
         /// </summary>
         [Parameter]
-        public Func<QueryPageOptions, Task<(IEnumerable<TItem> Items, int Total)>>? OnQueryAsync { get; set; }
+        [NotNull]
+        [EditorRequired]
+        public Func<Task<QueryData<TItem>>>? OnQueryAsync { get; set; }
 
         /// <summary>
         /// 
         /// </summary>
         [Parameter]
+        [NotNull]
         public Func<IEnumerable<TItem>, Task<bool>>? OnDeleteAsync { get; set; }
 
         /// <summary>
@@ -30,7 +33,7 @@ namespace Bootstrap.Admin.Blazor.Components
         /// </summary>
         [NotNull]
         [Parameter]
-        public Func<TItem, ItemChangedType, Task<bool>>? OnAddOrUpdateAsync { get; set; }
+        public Func<TItem, Task<bool>>? OnAddOrUpdateAsync { get; set; }
 
         /// <summary>
         /// 
@@ -52,6 +55,13 @@ namespace Bootstrap.Admin.Blazor.Components
         [NotNull]
         [Parameter]
         public RenderFragment<ITableSearchModel>? CustomerSearchTemplate { get; set; }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        [NotNull]
+        [Parameter]
+        public RenderFragment? TableToolbarTemplate { get; set; }
 
         /// <summary>
         /// 
@@ -78,10 +88,16 @@ namespace Bootstrap.Admin.Blazor.Components
 
             if (DataService is BlazorTableDataService<TItem> tableService)
             {
-                tableService.OnQueryAsync = OnQueryAsync;
-                tableService.OnDeleteAsync = OnDeleteAsync;
-                tableService.OnAddOrUpdateAsync = OnAddOrUpdateAsync;
+                tableService.OnQueryAsync = OnQueryBaseAsync;
+                tableService.OnDeleteAsync = OnDeleteBaseAsync;
+                tableService.OnAddOrUpdateAsync = OnAddOrUpdateBaseAsync;
             }
         }
+
+        private Task<QueryData<TItem>> OnQueryBaseAsync(QueryPageOptions options) => OnQueryAsync();
+
+        private Task<bool> OnDeleteBaseAsync(IEnumerable<TItem> items) => OnDeleteAsync(items);
+
+        private Task<bool> OnAddOrUpdateBaseAsync(TItem item, ItemChangedType changedType) => OnAddOrUpdateAsync(item);
     }
 }
