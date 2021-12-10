@@ -3,7 +3,7 @@
 
 <CascadingValue Value="this" Name="Admin" IsFixed="true">
     <Layout SideWidth="0" IsPage="true" IsFullSide="true" IsFixedHeader="true" IsFixedFooter="false"
-            ShowFooter="true" ShowGotoTop="true" ShowCollapseBar="true"
+            ShowFooter="true" ShowGotoTop="true" ShowCollapseBar="true" Menus="@MenuItems"
             UseTabSet="true" TabDefaultUrl="/Admin/Index">
         <Header>
             <span class="ms-3 flex-fill">Bootstrap of Blazor</span>
@@ -24,9 +24,6 @@
                     <span>管理员</span>
                 </div>
                 <div class="layout-user-state"></div>
-            </div>
-            <div class="menu">
-                <Menu Items="@MenuItems"></Menu>
             </div>
         </Side>
         <Main>
