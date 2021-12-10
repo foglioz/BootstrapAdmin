@@ -4,6 +4,7 @@
 
 using PetaPoco;
 using PetaPoco.Extensions;
+using PetaPoco.Providers;
 
 namespace BootstrapBlazor.DataAcces.PetaPoco
 {
@@ -17,9 +18,10 @@ namespace BootstrapBlazor.DataAcces.PetaPoco
         /// <summary>
         /// 构造函数
         /// </summary>
-        public DefaultDataService(IDatabase db)
+        public DefaultDataService(IConfiguration configuration)
         {
-            _db = db;
+            var connString = configuration.GetConnectionString("bb");
+            _db = new Database<SQLiteDatabaseProvider>(connString);
         }
 
         /// <summary>
@@ -68,16 +70,17 @@ namespace BootstrapBlazor.DataAcces.PetaPoco
                 IsSearch = true
             };
 
+            var filters = option.Filters.Concat(option.Searchs).Concat(option.CustomerSearchs);
             if (option.IsPage)
             {
-                var items = await _db.PageAsync<TModel>(option.PageIndex, option.PageItems, option.Filters.Concat(option.Searchs), option.SortName, option.SortOrder);
+                var items = await _db.PageAsync<TModel>(option.PageIndex, option.PageItems, filters, option.SortName, option.SortOrder);
 
                 ret.TotalCount = Convert.ToInt32(items.TotalItems);
                 ret.Items = items.Items;
             }
             else
             {
-                var items = await _db.FetchAsync<TModel>(option.Filters.Concat(option.Searchs), option.SortName, option.SortOrder);
+                var items = await _db.FetchAsync<TModel>(filters, option.SortName, option.SortOrder);
                 ret.TotalCount = items.Count;
                 ret.Items = items;
             }

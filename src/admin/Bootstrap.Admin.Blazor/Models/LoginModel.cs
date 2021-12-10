@@ -5,13 +5,13 @@ namespace Bootstrap.Admin.Blazor.Models
     /// <summary>
     /// 登陆页面 Model
     /// </summary>
-    public class LoginModel : AdminModel
+    public class LoginModel
     {
         /// <summary>
         /// 默认构造函数
         /// </summary>
         /// <param name="appId"></param>
-        public LoginModel(string? appId = null) : base(appId)
+        public LoginModel(string? appId = null)
         {
             ImageLibUrl = DictHelper.RetrieveImagesLibUrl();
         }

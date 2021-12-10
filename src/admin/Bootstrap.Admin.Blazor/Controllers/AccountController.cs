@@ -1,10 +1,8 @@
 ﻿using Bootstrap.DataAccess;
-using Bootstrap.Security.Mvc;
 using Longbow.AlipayAuth;
 using Longbow.GiteeAuth;
 using Longbow.GitHubAuth;
 using Longbow.TencentAuth;
-using Longbow.Web.SMS;
 using Longbow.WeChatAuth;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
@@ -168,25 +166,25 @@ namespace Bootstrap.Admin.Controllers
             return Redirect(originUrl);
         }
 
-        /// <summary>
-        /// Logout this instance.
-        /// </summary>
-        /// <param name="appId"></param>
-        /// <returns>The logout.</returns>
-        [HttpGet]
-        public async Task<IActionResult> Logout([FromQuery] string appId)
-        {
-            await HttpContext.SignOutAsync();
-            return Redirect(QueryHelpers.AddQueryString(Request.PathBase + CookieAuthenticationDefaults.LoginPath, "AppId", appId ?? BootstrapAppContext.AppId));
-        }
+        ///// <summary>
+        ///// Logout this instance.
+        ///// </summary>
+        ///// <param name="appId"></param>
+        ///// <returns>The logout.</returns>
+        //[HttpGet]
+        //public async Task<IActionResult> Logout([FromQuery] string appId)
+        //{
+        //    await HttpContext.SignOutAsync();
+        //    return Redirect(QueryHelpers.AddQueryString(Request.PathBase + CookieAuthenticationDefaults.LoginPath, "AppId", appId ?? BootstrapAppContext.AppId));
+        //}
 
-        /// <summary>
-        /// Accesses the denied.
-        /// </summary>
-        /// <returns>The denied.</returns>
-        [ResponseCache(Duration = 600)]
-        [HttpGet]
-        public ActionResult AccessDenied() => View("Error", ErrorModel.CreateById(403));
+        ///// <summary>
+        ///// Accesses the denied.
+        ///// </summary>
+        ///// <returns>The denied.</returns>
+        //[ResponseCache(Duration = 600)]
+        //[HttpGet]
+        //public ActionResult AccessDenied() => View("Error", ErrorModel.CreateById(403));
 
         /// <summary>
         /// Gitee 认证

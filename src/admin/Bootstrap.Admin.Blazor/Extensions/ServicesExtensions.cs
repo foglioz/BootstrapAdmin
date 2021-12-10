@@ -1,4 +1,8 @@
 ﻿using Bootstrap.DataAccess;
+using BootstrapBlazor.DataAcces.PetaPoco;
+using Microsoft.Extensions.DependencyInjection.Extensions;
+using PetaPoco;
+using PetaPoco.Providers;
 using System.Text;
 
 namespace Microsoft.Extensions.DependencyInjection
@@ -62,13 +66,10 @@ namespace Microsoft.Extensions.DependencyInjection
             services.AddBootstrapBlazor();
 
             // 增加数据服务
-            services.AddScoped(typeof(IDataService<>), typeof(BlazorTableDataService<>));
+            services.AddSingleton(typeof(IDataService<>), typeof(DefaultDataService<>));
 
             // 增加 BootstrapApp 上下文服务
             services.AddSingleton<BootstrapAppContext>();
-
-            // 增加 PetaPoco 数据服务
-            services.AddPetaPoco();
 
             return services;
         }
