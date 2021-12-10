@@ -1,0 +1,11 @@
+{
+  "solution": {
+    "path": "BootstrapAdmin.sln",
+    "projects": [
+      "src\\admin\\Bootstrap.Admin.Blazor\\Bootstrap.Admin.Blazor.csproj",
+      "src\\admin\\Bootstrap.Admin\\Bootstrap.Admin.csproj",
+      "src\\admin\\Bootstrap.DataAccess\\Bootstrap.DataAccess.csproj",
+      "test\\UnitTest\\UnitTest.csproj"
+    ]
+  }
+}
