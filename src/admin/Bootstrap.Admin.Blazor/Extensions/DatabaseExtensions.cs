@@ -2,11 +2,7 @@
 // Licensed under the Apache License, Version 2.0. See License.txt in the project root for license information.
 // Website: https://www.blazor.zone or https://argozhang.github.io/
 
-using BootstrapBlazor.Components;
 using PetaPoco;
-using System.Collections.Generic;
-using System.Threading.Tasks;
-using System.Linq;
 using System.Linq.Expressions;
 using System.Reflection;
 
@@ -58,24 +54,32 @@ namespace BootstrapBlazor.DataAcces.PetaPoco
             switch (expression.NodeType)
             {
                 case ExpressionType.Lambda:
-                    var exp = expression as LambdaExpression;
-                    AnalysisExpression(exp!.Body, db, sql);
+                    if (expression is LambdaExpression exp)
+                    {
+                        AnalysisExpression(exp.Body, db, sql);
+                    }
                     break;
                 case ExpressionType.AndAlso:
-                    var andExp = expression as BinaryExpression;
-                    AnalysisExpression(andExp!.Left, db, sql);
-                    AnalysisExpression(andExp!.Right, db, sql);
+                    if (expression is BinaryExpression andExp)
+                    {
+                        AnalysisExpression(andExp.Left, db, sql);
+                        AnalysisExpression(andExp.Right, db, sql);
+                    }
                     break;
                 case ExpressionType.Call:
-                    var callExp = expression as MethodCallExpression;
-                    if (callExp!.Method.Name == "Contains")
+                    if (expression is MethodCallExpression callExp)
                     {
-                        var callLeft = callExp!.Object as MemberExpression;
-                        var callColName = GetColumnName(callLeft!.Member) ?? callLeft!.Member.Name;
-                        var p = (callExp.Arguments[0] as ConstantExpression)?.Value;
-                        if (p != null)
+                        if (callExp.Method.Name == "Contains")
                         {
-                            sql.Where($"{db.Provider.EscapeSqlIdentifier(callColName)} like @0", $"%{p}%");
+                            if (callExp.Object is MemberExpression callLeft)
+                            {
+                                var callColName = GetColumnName(callLeft.Member) ?? callLeft.Member.Name;
+                                var p = (callExp.Arguments[0] as ConstantExpression)?.Value;
+                                if (p != null)
+                                {
+                                    sql.Where($"{db.Provider.EscapeSqlIdentifier(callColName)} like @0", $"%{p}%");
+                                }
+                            }
                         }
                     }
                     break;

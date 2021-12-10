@@ -1,7 +1,4 @@
-﻿@using System.Diagnostics.CodeAnalysis
-@using Bootstrap.Admin.Blazor.Models
-
-<div class="row g-3">
+﻿<div class="row g-3">
     <div class="col-sm-6 col-md-6">
         <BootstrapInput @bind-Value="Value.Name" ShowLabel="true" DisplayText="字典名称" />
     </div>
@@ -13,10 +10,7 @@
     </div>
 </div>
 
-
-
-@code{
-
+@code {
     private IEnumerable<SelectedItem>? Items { get; set; } = new List<SelectedItem>()
     {
        new SelectedItem("","全部"),
@@ -30,5 +24,4 @@
 
     [Parameter]
     public EventCallback<DictsSearchModel> ValueChanged { get; set; }
-
 }
