@@ -1,6 +1,6 @@
 ﻿@page "/admin/users"
 
-<BlazorTable TItem="User" IsPagination="true" OnQueryAsync="@OnQueryAsync">
+<BlazorTable TItem="User">
     <TableToolbarTemplate>
         <TableToolbarButton TItem="User" Color="Color.Info" Icon="fa fa-bank" Text="分配部门" OnClickCallback="@OnAssignmentDept" />
         <TableToolbarButton TItem="User" Color="Color.Warning" Icon="fa fa-sitemap" Text="分配角色" OnClickCallback="@OnAssignmentRoles" />

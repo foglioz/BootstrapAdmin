@@ -16,19 +16,9 @@ namespace Bootstrap.Admin.Blazor.Pages.Admin
         [NotNull]
         private ToastService? ToastService { get; set; }
 
-        private static Task<QueryData<User>> OnQueryAsync()
-        {
-            var items = UserHelper.Retrieves();
-            return Task.FromResult(new QueryData<User>()
-            {
-                Items = items,
-                TotalCount = items.Count()
-            });
-        }
-
         private async Task OnAssignmentDept(IEnumerable<User> users)
         {
-            if (users.Count() != 0)
+            if (users.Count() == 1)
             {
                 var option = new DialogOption()
                 {

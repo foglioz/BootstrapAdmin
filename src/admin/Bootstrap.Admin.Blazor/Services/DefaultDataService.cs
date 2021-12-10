@@ -20,6 +20,7 @@ namespace BootstrapBlazor.DataAcces.PetaPoco
         /// </summary>
         public DefaultDataService(IConfiguration configuration)
         {
+            //TODO: 后期改造成自定适配 
             var connString = configuration.GetConnectionString("bb");
             _db = new Database<SQLiteDatabaseProvider>(connString);
         }

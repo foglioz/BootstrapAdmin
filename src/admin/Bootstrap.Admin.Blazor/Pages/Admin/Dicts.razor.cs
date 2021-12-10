@@ -31,26 +31,5 @@ namespace Bootstrap.Admin.Blazor.Pages.Admin
 
             LookUp = EditDefines;
         }
-
-        private static Task<QueryData<BootstrapDict>> OnQueryAsync()
-        {
-            var items = DictHelper.RetrieveDicts();
-            return Task.FromResult(new QueryData<BootstrapDict>()
-            {
-                Items = items,
-                TotalCount = items.Count()
-            });
-        }
-
-        //private Task<bool> OnDeleteAsync(IEnumerable<BootstrapDict> dicts)
-        //{
-        //    var ids = dicts.Select(s => s.Id!);
-        //    return Task.FromResult(DictHelper.Delete(ids));
-        //}
-
-        //private Task<bool> OnAddOrUpdateAsync(BootstrapDict dict)
-        //{
-        //    return Task.FromResult(DictHelper.Save(dict));
-        //}
     }
 }

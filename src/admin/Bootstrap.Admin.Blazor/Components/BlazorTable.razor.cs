@@ -6,37 +6,11 @@
     [CascadingTypeParameter(nameof(TItem))]
     public partial class BlazorTable<TItem> where TItem : class, new()
     {
-
-        private int[] PageSource { get; set; } = { 5, 20, 40 };
-
         /// <summary>
         /// 
         /// </summary>
         [Parameter]
-        [NotNull]
-        [EditorRequired]
-        public Func<Task<QueryData<TItem>>>? OnQueryAsync { get; set; }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        [Parameter]
-        [NotNull]
-        public Func<IEnumerable<TItem>, Task<bool>>? OnDeleteAsync { get; set; }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        [NotNull]
-        [Parameter]
-        public Func<TItem, Task<bool>>? OnAddOrUpdateAsync { get; set; }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        [NotNull]
-        [Parameter]
-        public Func<List<ITableColumn>, Task>? OnCustomterColumnCreating { get; set; }
+        public IEnumerable<int>? PageItemsSource { get; set; }
 
         /// <summary>
         /// 
@@ -63,7 +37,7 @@
         /// 
         /// </summary>
         [Parameter]
-        public bool IsPagination { get; set; }
+        public bool IsPagination { get; set; } = true;
 
         /// <summary>
         /// 
@@ -76,26 +50,5 @@
         /// </summary>
         [Parameter]
         public IDataService<TItem>? DataService { get; set; }
-
-        ///// <summary>
-        ///// 
-        ///// </summary>
-        //protected override void OnInitialized()
-        //{
-        //    base.OnInitialized();
-
-        //    if (DataService is BlazorTableDataService<TItem> tableService)
-        //    {
-        //        tableService.OnQueryAsync = OnQueryBaseAsync;
-        //        tableService.OnDeleteAsync = OnDeleteBaseAsync;
-        //        tableService.OnAddOrUpdateAsync = OnAddOrUpdateBaseAsync;
-        //    }
-        //}
-
-        //private Task<QueryData<TItem>> OnQueryBaseAsync(QueryPageOptions options) => OnQueryAsync();
-
-        //private Task<bool> OnDeleteBaseAsync(IEnumerable<TItem> items) => OnDeleteAsync(items);
-
-        //private Task<bool> OnAddOrUpdateBaseAsync(TItem item, ItemChangedType changedType) => OnAddOrUpdateAsync(item);
     }
 }

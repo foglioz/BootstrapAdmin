@@ -1,8 +1,6 @@
 ﻿@page "/admin/dicts"
-@using Bootstrap.Admin.Blazor.Models
 
-<BlazorTable TItem="BootstrapDict" IsPagination="false" TableSearchModel="@DictsSearchModel"
-             OnQueryAsync="@OnQueryAsync">
+<BlazorTable TItem="Dict" IsPagination="false" TableSearchModel="@DictsSearchModel">
     <ColumnsTemplete>
         <TableColumn @bind-Field="context.Category" Text="字典标签" Filterable="true" Searchable="true" Sortable="true"></TableColumn>
         <TableColumn @bind-Field="context.Name" Text="字典名称" Filterable="true" Searchable="true" Sortable="true"></TableColumn>
