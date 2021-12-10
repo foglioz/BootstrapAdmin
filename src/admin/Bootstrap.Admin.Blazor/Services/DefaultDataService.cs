@@ -52,7 +52,7 @@ namespace BootstrapBlazor.DataAcces.PetaPoco
             }
             else
             {
-                await _db.SaveAsync(model);
+                await _db.UpdateAsync(model);
             }
             return true;
         }
