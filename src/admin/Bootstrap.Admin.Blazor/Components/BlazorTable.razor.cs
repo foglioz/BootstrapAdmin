@@ -71,29 +71,31 @@
         [Parameter]
         public ITableSearchModel? TableSearchModel { get; set; }
 
-        [NotNull]
-        [Inject]
-        private IDataService<TItem>? DataService { get; set; }
-
         /// <summary>
         /// 
         /// </summary>
-        protected override void OnInitialized()
-        {
-            base.OnInitialized();
+        [Parameter]
+        public IDataService<TItem>? DataService { get; set; }
 
-            if (DataService is BlazorTableDataService<TItem> tableService)
-            {
-                tableService.OnQueryAsync = OnQueryBaseAsync;
-                tableService.OnDeleteAsync = OnDeleteBaseAsync;
-                tableService.OnAddOrUpdateAsync = OnAddOrUpdateBaseAsync;
-            }
-        }
+        ///// <summary>
+        ///// 
+        ///// </summary>
+        //protected override void OnInitialized()
+        //{
+        //    base.OnInitialized();
 
-        private Task<QueryData<TItem>> OnQueryBaseAsync(QueryPageOptions options) => OnQueryAsync();
+        //    if (DataService is BlazorTableDataService<TItem> tableService)
+        //    {
+        //        tableService.OnQueryAsync = OnQueryBaseAsync;
+        //        tableService.OnDeleteAsync = OnDeleteBaseAsync;
+        //        tableService.OnAddOrUpdateAsync = OnAddOrUpdateBaseAsync;
+        //    }
+        //}
 
-        private Task<bool> OnDeleteBaseAsync(IEnumerable<TItem> items) => OnDeleteAsync(items);
+        //private Task<QueryData<TItem>> OnQueryBaseAsync(QueryPageOptions options) => OnQueryAsync();
 
-        private Task<bool> OnAddOrUpdateBaseAsync(TItem item, ItemChangedType changedType) => OnAddOrUpdateAsync(item);
+        //private Task<bool> OnDeleteBaseAsync(IEnumerable<TItem> items) => OnDeleteAsync(items);
+
+        //private Task<bool> OnAddOrUpdateBaseAsync(TItem item, ItemChangedType changedType) => OnAddOrUpdateAsync(item);
     }
 }

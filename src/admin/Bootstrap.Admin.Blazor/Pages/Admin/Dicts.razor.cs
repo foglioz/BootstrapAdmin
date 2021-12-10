@@ -42,15 +42,15 @@ namespace Bootstrap.Admin.Blazor.Pages.Admin
             });
         }
 
-        private Task<bool> OnDeleteAsync(IEnumerable<BootstrapDict> dicts)
-        {
-            var ids = dicts.Select(s => s.Id!);
-            return Task.FromResult(DictHelper.Delete(ids));
-        }
+        //private Task<bool> OnDeleteAsync(IEnumerable<BootstrapDict> dicts)
+        //{
+        //    var ids = dicts.Select(s => s.Id!);
+        //    return Task.FromResult(DictHelper.Delete(ids));
+        //}
 
-        private Task<bool> OnAddOrUpdateAsync(BootstrapDict dict)
-        {
-            return Task.FromResult(DictHelper.Save(dict));
-        }
+        //private Task<bool> OnAddOrUpdateAsync(BootstrapDict dict)
+        //{
+        //    return Task.FromResult(DictHelper.Save(dict));
+        //}
     }
 }

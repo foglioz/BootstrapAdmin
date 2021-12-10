@@ -67,6 +67,9 @@ namespace Microsoft.Extensions.DependencyInjection
             // 增加 BootstrapApp 上下文服务
             services.AddSingleton<BootstrapAppContext>();
 
+            // 增加 PetaPoco 数据服务
+            services.AddPetaPoco();
+
             return services;
         }
     }
