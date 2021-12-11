@@ -3,36 +3,21 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid '231b876d6b8ba16690ed87391d63784cae766cb5'
-    oldFile: !uuid 'b0a19218e334f166a935fdf7d756e628c1fea42e'
+    newFile: !uuid 'c9a351b25abca49f0629922952302c32387cd4a4'
+    oldFile: !uuid '231b876d6b8ba16690ed87391d63784cae766cb5'
   /src/blazor:
-    newFile: !uuid 'b967b384ce12834c9c5ccd3a81fde59b749a4d8b'
-    oldFile: !uuid '9d804ead9814fa1b1b08ea8a7ba8341ac0304acc'
+    newFile: !uuid 'c7924f3d954751c26e8a34b140d63d99a264843f'
+    oldFile: !uuid 'b967b384ce12834c9c5ccd3a81fde59b749a4d8b'
   /src/blazor/admin:
-    newFile: !uuid '3880fc2d9d6ff6a6eaf02503902e1a00c07d26cc'
-    oldFile: !uuid '0f59b8e2f22a2ef97838e71ad903094421ac1808'
-  /src/blazor/admin/BootstrapAdmin.DataAccess.EFCore:
-    newFile: !uuid 'b5ff2b772124971e3b5f3477114c9f0fcf83a113'
-    oldFile: !uuid 'b8225ce2997c06e22d787da14144e41f212aed67'
-  /src/blazor/admin/BootstrapAdmin.DataAccess.EFCore/Services:
-    newFile: !uuid '61cac8cd42863e38aa62fb30b7d7d248bcc1a1c3'
-    oldFile: !uuid '73dd0c288c06dea4ee8b27be992292d97c2946d9'
-  /src/blazor/admin/BootstrapAdmin.DataAccess.EFCore/Services/DefaultDataService.cs:
-    newFile: !uuid 'abf6c91b54874a5ab845727a2217a16e55950ba9'
-    oldFile: !uuid '9e20112a724ee2f070a25897388989ca0ded0954'
-  /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco:
-    newFile: !uuid '798a33ec96112e3ff6c32edb85bfa5870227dc6b'
-    oldFile: !uuid '0369c3812d47b6901c58fdb0f7a4e6d56ab3eda6'
-  /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco/Services:
-    newFile: !uuid '07a0a3c0bafccaff7049e2fdc69669a9557d43a1'
-    oldFile: !uuid 'c392002c9296346ac493d120506f3395bb3a7d94'
-  /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco/Services/DefaultDataService.cs:
-    newFile: !uuid '06d3bc9e9ca22437b52f6294989a3687777e44e1'
-    oldFile: !uuid '565ee69437dfcb35c4f5dcc0e8222f202cf31023'
-  /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco/Services/NavigationsService.cs:
-    newFile: !uuid 'f0bda276073221287b0cc04837725eb3ac0f2700'
-    oldFile: !uuid '0a175bbe3166a67332b42f78cb66a7df65ef7a8f'
-gitCommitId: !uuid '8ed5a6981f1962665068f6ffdb461e1691e1bf12'
+    newFile: !uuid '398b075d615ee91dc39e9a6d3fa76af345bce34f'
+    oldFile: !uuid '3880fc2d9d6ff6a6eaf02503902e1a00c07d26cc'
+  /src/blazor/admin/BootstrapAdmin.Web:
+    newFile: !uuid '5971efcb87b3c3f28291010d90513c1bc5e8bd53'
+    oldFile: !uuid '2c7646eb426ac934bfc3e8daac40cc9194da4586'
+  /src/blazor/admin/BootstrapAdmin.Web/BootstrapAdmin.Web.csproj:
+    newFile: !uuid '38f9a134c335a440dc94dfcdee99952a4919117e'
+    oldFile: !uuid '51ecc5a32fce3266d99634d6090c27526d81b7ed'
+gitCommitId: !uuid '1ccd30b3375c7b09fc0c77b82005e5d98c78a77e'
 renames: {
   }
-revisionId: 2495
+revisionId: 2496
