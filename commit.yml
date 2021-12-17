@@ -3,51 +3,60 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid 'bf2b203650b207ecd5d7aa4fb085837756ffba6a'
-    oldFile: !uuid 'b3b42171bbe5cf878d42f50de1c52ba33b733bf8'
+    newFile: !uuid '7af8db50e337f0609354d1e618ae3fa4cb2568a9'
+    oldFile: !uuid 'bf2b203650b207ecd5d7aa4fb085837756ffba6a'
   /src/blazor:
-    newFile: !uuid 'c113a0f950fd18e64f41f0b6335038c77628272e'
-    oldFile: !uuid '10c14888cbe19708c1e8730da6d4cbf951d16b33'
+    newFile: !uuid '1b41522e5525fabd652e61f1e0bd9c9d8bbf3404'
+    oldFile: !uuid 'c113a0f950fd18e64f41f0b6335038c77628272e'
   /src/blazor/admin:
-    newFile: !uuid 'c652a95efbe7c176c2c3a50dc12042cd40bcab89'
-    oldFile: !uuid '7425e80e01816b3270c6bcaa1c8b10bab4a18086'
+    newFile: !uuid 'fe8bc3ac72d06a3bc2be32c6b5f8352a6b53cf29'
+    oldFile: !uuid 'c652a95efbe7c176c2c3a50dc12042cd40bcab89'
   /src/blazor/admin/BootstrapAdmin.Web:
-    newFile: !uuid 'd585cd8817b8b86106b886f25946cba34d8d8fed'
-    oldFile: !uuid '853a077644d308e0d127a11d7a316e2513e6a547'
+    newFile: !uuid '0477f6d4b4ed998f9582268ba95d6adfad520ae6'
+    oldFile: !uuid 'd585cd8817b8b86106b886f25946cba34d8d8fed'
+  /src/blazor/admin/BootstrapAdmin.Web/Pages:
+    newFile: !uuid '9f8d276ebe7177fe79b7169f08967976ce668d74'
+    oldFile: !uuid 'c0706681c3b2eab40b3cc254b2c7f578e4705042'
+  /src/blazor/admin/BootstrapAdmin.Web/Pages/_Layout.cshtml:
+    newFile: !uuid 'f680b58edd6f65a6b009e7643a492791496dbdf6'
+    oldFile: !uuid 'ce2f390985195c6a931077289a0324a7b69c800c'
   /src/blazor/admin/BootstrapAdmin.Web/wwwroot:
-    newFile: !uuid '27a10314a6dec3e7a9d9e1823b41b64d01d398c2'
-    oldFile: !uuid '71b88129252b5cb98196fc14ea182a389b5a21c2'
-  /src/blazor/admin/BootstrapAdmin.Web/wwwroot/lib:
-    newFile: null
-    oldFile: !uuid '56a3bd9d09ad5e39c1c2ec29bc86f7eae55d866f'
-  /src/blazor/admin/BootstrapAdmin.Web/wwwroot/lib/captcha:
-    newFile: null
-    oldFile: !uuid 'dfe48baa78c9a9c2c307bcf460479f6ca40cb27c'
-  /src/blazor/admin/BootstrapAdmin.Web/wwwroot/lib/captcha/images:
-    newFile: null
-    oldFile: !uuid '84461150073ab01f4308a63f608c277074c9032b'
-  /src/blazor/admin/BootstrapAdmin.Web/wwwroot/lib/captcha/images/Pic0.jpg:
-    newFile: null
-    oldFile: !uuid 'ccfbedd1a2fafc06b09a150c4841b7f4d049cbef'
-  /src/blazor/admin/BootstrapAdmin.Web/wwwroot/lib/captcha/images/Pic1.jpg:
-    newFile: null
-    oldFile: !uuid '689cc20c001092eeea6830f8bf79ad6709533316'
-  /src/blazor/admin/BootstrapAdmin.Web/wwwroot/lib/captcha/images/Pic2.jpg:
-    newFile: null
-    oldFile: !uuid '6ec8425581f6d414452105daf8fb2f813f21d3d0'
-  /src/blazor/admin/BootstrapAdmin.Web/wwwroot/lib/captcha/images/Pic3.jpg:
-    newFile: null
-    oldFile: !uuid 'd1d1553de194a60e20ea3ec18c811e6b0154bcc2'
-  /src/blazor/admin/BootstrapAdmin.Web/wwwroot/lib/captcha/images/Pic4.jpg:
-    newFile: null
-    oldFile: !uuid 'd718c2bb9899bb7cb3902bfb179e7f37a4ddcad3'
-  /src/blazor/admin/BootstrapAdmin.Web/wwwroot/lib/captcha/longbow.slidercaptcha.js:
-    newFile: null
-    oldFile: !uuid '45297020329a57ae7bd86412fdc9c391784b71be'
-  /src/blazor/admin/BootstrapAdmin.Web/wwwroot/lib/captcha/slidercaptcha.css:
-    newFile: null
-    oldFile: !uuid 'cf3e91be6c79bb84df6c3ce8c6182fade5f2ee60'
-gitCommitId: !uuid '92bc630e4f36303006352d2550957265ed8bc30b'
+    newFile: !uuid '8f77836139be3a56b0be43604ab11562a5904703'
+    oldFile: !uuid '27a10314a6dec3e7a9d9e1823b41b64d01d398c2'
+  /src/blazor/admin/BootstrapAdmin.Web/wwwroot/libs:
+    newFile: !uuid 'f9e44328c1b8c3dfa8380b870eeb6840ebe93099'
+    oldFile: null
+  /src/blazor/admin/BootstrapAdmin.Web/wwwroot/libs/font-awesome:
+    newFile: !uuid '0958410085b8fae4aeb5cdcae1c8dc222f621d9a'
+    oldFile: null
+  /src/blazor/admin/BootstrapAdmin.Web/wwwroot/libs/font-awesome/css:
+    newFile: !uuid 'de690d8457e1b51a053dacb1ca479528d2625334'
+    oldFile: null
+  /src/blazor/admin/BootstrapAdmin.Web/wwwroot/libs/font-awesome/css/font-awesome.min.css:
+    newFile: !uuid '540440ce89f2a408aa699b65100e18f15e0f09ca'
+    oldFile: null
+  /src/blazor/admin/BootstrapAdmin.Web/wwwroot/libs/font-awesome/fonts:
+    newFile: !uuid 'fd865ec4ce5d0161aa1800bc9af3053752818f54'
+    oldFile: null
+  /src/blazor/admin/BootstrapAdmin.Web/wwwroot/libs/font-awesome/fonts/FontAwesome.otf:
+    newFile: !uuid '401ec0f36e4f73b8efa40bd6f604fe80d286db70'
+    oldFile: null
+  /src/blazor/admin/BootstrapAdmin.Web/wwwroot/libs/font-awesome/fonts/fontawesome-webfont.eot:
+    newFile: !uuid 'e9f60ca953f93e35eab4108bd414bc02ddcf3928'
+    oldFile: null
+  /src/blazor/admin/BootstrapAdmin.Web/wwwroot/libs/font-awesome/fonts/fontawesome-webfont.svg:
+    newFile: !uuid '855c845e538b65548118279537a04eab2ec6ef0d'
+    oldFile: null
+  /src/blazor/admin/BootstrapAdmin.Web/wwwroot/libs/font-awesome/fonts/fontawesome-webfont.ttf:
+    newFile: !uuid '35acda2fa1196aad98c2adf4378a7611dd713aa3'
+    oldFile: null
+  /src/blazor/admin/BootstrapAdmin.Web/wwwroot/libs/font-awesome/fonts/fontawesome-webfont.woff:
+    newFile: !uuid '400014a4b06eee3d0c0d54402a47ab2601b2862b'
+    oldFile: null
+  /src/blazor/admin/BootstrapAdmin.Web/wwwroot/libs/font-awesome/fonts/fontawesome-webfont.woff2:
+    newFile: !uuid '4d13fc60404b91e398a37200c4a77b645cfd9586'
+    oldFile: null
+gitCommitId: !uuid '0109e5fbb951f12d85596b6814a24b6da2dc256e'
 renames: {
   }
-revisionId: 2538
+revisionId: 2539
