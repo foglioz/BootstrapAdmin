@@ -3,27 +3,585 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid '2a6c5272fa3f4b41c07f9cc085b503224ffc4e63'
-    oldFile: !uuid '1b6d298d98a8335ed435a96280db88bcaa199e4e'
+    newFile: !uuid '6a4e5c0aa812c0ab71cfb1bb23a5738f46aeac57'
+    oldFile: !uuid '2a6c5272fa3f4b41c07f9cc085b503224ffc4e63'
   /src/blazor:
-    newFile: !uuid 'b1677aa3bb781f43d171b7cbb631d573e3fc00dc'
-    oldFile: !uuid '04175f50bc5c47b1ab74ebff4d40ae9463c1afb4'
+    newFile: !uuid '2444a13537150a07f4e128d79308c38a5312134f'
+    oldFile: !uuid 'b1677aa3bb781f43d171b7cbb631d573e3fc00dc'
+  /src/blazor/Directory.Build.props:
+    newFile: !uuid '56fe008d7a4255bda550198c1b826c6148ee5b22'
+    oldFile: null
   /src/blazor/admin:
-    newFile: !uuid '3954850a0295c4a6e65645e52891bb13d66205af'
-    oldFile: !uuid 'a6869aa786b96c268ab6af663f5e7edd1ebc6049'
+    newFile: !uuid '2ba2e338d99fe91d769dab340c24748ac7d587c2'
+    oldFile: !uuid '3954850a0295c4a6e65645e52891bb13d66205af'
   /src/blazor/admin/BootstrapAdmin.Web:
-    newFile: !uuid '0941bd98f036e8f3dc3234aaf93bcf213227a98f'
-    oldFile: !uuid '8cd3a1522b09bf997ee5462b61c06536fedc23e0'
+    newFile: !uuid '372f7aa92b902b568f444c7158f91478b640c4f8'
+    oldFile: !uuid '0941bd98f036e8f3dc3234aaf93bcf213227a98f'
   /src/blazor/admin/BootstrapAdmin.Web.Core:
-    newFile: !uuid '5cedbe619c64874669f1e86e0460279276613cb7'
-    oldFile: !uuid 'a2efa5e1799edafd1cee7996fa25ccc03b7a7d1e'
-  /src/blazor/admin/BootstrapAdmin.Web.Core/BootstrapAdmin.Web.Core.csproj:
-    newFile: !uuid '613c9ab79688b4494a1acded6f9d3bd2e2e5746c'
-    oldFile: !uuid '36466df5b918bc62eb4587eafd47bd0fa93555d8'
+    newFile: !uuid '41a735601bda14ac3c012a1b4e7a5a7373d19782'
+    oldFile: !uuid '5cedbe619c64874669f1e86e0460279276613cb7'
+  /src/blazor/admin/BootstrapAdmin.Web.Core/AdminService.cs:
+    newFile: !uuid '907c25f6436a9b96770ec17e1f6f99b37a4b928b'
+    oldFile: null
+  /src/blazor/admin/BootstrapAdmin.Web.Core/MenuExtensions.cs:
+    newFile: !uuid '371dd1c7a30a9543b0bfab9b415cb29d0d865f76'
+    oldFile: null
   /src/blazor/admin/BootstrapAdmin.Web/BootstrapAdmin.Web.csproj:
-    newFile: !uuid 'e97f27ae1a2bb44bf8155a4e840be233b681b1b0'
-    oldFile: !uuid '5526665ff70827a689785ea295d162a18d6f303f'
-gitCommitId: !uuid 'e63226e7554c318e660ac0ad7c34ebbe8abd850b'
-renames: {
-  }
-revisionId: 2545
+    newFile: !uuid '38f125b373ca5f784ddea180b7e7e9ca7bed094d'
+    oldFile: !uuid 'e97f27ae1a2bb44bf8155a4e840be233b681b1b0'
+  /src/blazor/admin/BootstrapAdmin.Web/Extensions:
+    newFile: !uuid 'f2eb5c83ff7a25ada536e9f096e84fc183563037'
+    oldFile: !uuid 'a0361da4301bb392a29ecb814e68c368424e39ce'
+  /src/blazor/admin/BootstrapAdmin.Web/Extensions/MenuExtensions.cs:
+    newFile: null
+    oldFile: !uuid 'ec9f96c0124d5ed51847829f2ae4a444c8452cd2'
+  /src/blazor/admin/BootstrapAdmin.Web/Services:
+    newFile: !uuid 'efff898b338c6f3c2c28ee71fe7defea556adf12'
+    oldFile: !uuid '623a72f8f72f3e5121329993c171cf27e4a9fca5'
+  /src/blazor/admin/BootstrapAdmin.Web/Services/AdminService.cs:
+    newFile: null
+    oldFile: !uuid '54ba2b916b3225711adde96194dc946507782b0a'
+  /src/blazor/admin/BootstrapAdmin.Web/Shared:
+    newFile: !uuid 'dad0e56a0bca88aa85c26684fc761b02f1c90de2'
+    oldFile: !uuid '97d36f19b9bb9f9a648055c65522e45bc36a1317'
+  /src/blazor/admin/BootstrapAdmin.Web/Shared/MainLayout.razor.cs:
+    newFile: !uuid '35887bc15be3ceb6aeff844a66de582501ac64b3'
+    oldFile: !uuid 'ea4094a1f34d42c519e8f26b1cc1bde10b88141f'
+  /src/blazor/admin/BootstrapAdmin.Web/appsettings.Development.json:
+    newFile: !uuid '00ae15b6caf19a417ea77a4f9dfc84b268c760a7'
+    oldFile: !uuid '730930964912255cf07d298a75e9ea63c530a8c9'
+  /src/blazor/admin/Directory.Build.props:
+    newFile: null
+    oldFile: !uuid 'e85446f3d7bb24929b1a12271ec5a790d5ab1d1f'
+  /src/blazor/client:
+    newFile: !uuid 'cb08ef697cc664c364d169591dc0211df98fbcb7'
+    oldFile: !uuid 'ec16c1fa0272e500bbbccc41cef6aca2a3ad71c7'
+  /src/blazor/client/Bootstrap.Client.Blazor:
+    newFile: null
+    oldFile: !uuid '1a20e871aec567be52632b556b8e9f4ecef98c38'
+  /src/blazor/client/Bootstrap.Client.Blazor.Shared:
+    newFile: null
+    oldFile: !uuid '8a71140a4e0526c9ebad90f59c1bd0039ed9a714'
+  /src/blazor/client/Bootstrap.Client.Blazor.Shared/App.razor:
+    newFile: null
+    oldFile: !uuid '3831325f197056691e5bcede695d299a734fda0b'
+  /src/blazor/client/Bootstrap.Client.Blazor.Shared/Bootstrap.Client.Blazor.Shared.csproj:
+    newFile: null
+    oldFile: !uuid 'ee3662cc7b524474412ebb415b34b80d2a8702bd'
+  /src/blazor/client/Bootstrap.Client.Blazor.Shared/Pages:
+    newFile: null
+    oldFile: !uuid '7f7ae8f35f29acf9247f94f703549bd6f3270086'
+  /src/blazor/client/Bootstrap.Client.Blazor.Shared/Pages/Index.razor:
+    newFile: null
+    oldFile: !uuid '849c0252bdcf6ca09f436fb73c0e8d9fa7c89057'
+  /src/blazor/client/Bootstrap.Client.Blazor.Shared/Pages/Test.razor:
+    newFile: null
+    oldFile: !uuid '5c66abe669f75c6eb551cd7d65afa1bbabb79926'
+  /src/blazor/client/Bootstrap.Client.Blazor.Shared/Shared:
+    newFile: null
+    oldFile: !uuid '6eaecb95e4c03bd166e0bf3671ef87757d6fd32d'
+  /src/blazor/client/Bootstrap.Client.Blazor.Shared/Shared/MainLayout.razor:
+    newFile: null
+    oldFile: !uuid '89e69c5b3472339591e39010375970056d1e6871'
+  /src/blazor/client/Bootstrap.Client.Blazor.Shared/Shared/MainLayout.razor.cs:
+    newFile: null
+    oldFile: !uuid '241c8bf57efc9886d08ac58336476338bb08b82f'
+  /src/blazor/client/Bootstrap.Client.Blazor.Shared/Shared/RedirectToLogin.cs:
+    newFile: null
+    oldFile: !uuid 'f2557eb24d4fc0004113131e7a1f9a55dbf36430'
+  /src/blazor/client/Bootstrap.Client.Blazor.Shared/Shared/Widget.razor:
+    newFile: null
+    oldFile: !uuid 'a23af23b0700e001e5d5b58ffdaa2272094c0ede'
+  /src/blazor/client/Bootstrap.Client.Blazor.Shared/_Imports.razor:
+    newFile: null
+    oldFile: !uuid '19ab29c162eac104539a7d606b0b51c3fbcba48a'
+  /src/blazor/client/Bootstrap.Client.Blazor.Shared/wwwroot:
+    newFile: null
+    oldFile: !uuid '2c813e3c15c61c9c21ade52b13c2cbf72488eb9b'
+  /src/blazor/client/Bootstrap.Client.Blazor.Shared/wwwroot/css:
+    newFile: null
+    oldFile: !uuid '9717e70024ce34c58c788a3e1d8225f379c5f122'
+  /src/blazor/client/Bootstrap.Client.Blazor.Shared/wwwroot/css/site.css:
+    newFile: null
+    oldFile: !uuid '46d7c080416c7e558f81a729d2eacd2896f402e3'
+  /src/blazor/client/Bootstrap.Client.Blazor.Shared/wwwroot/images:
+    newFile: null
+    oldFile: !uuid 'b67f799eec48b3aa22e4f7d5ced024df3568334a'
+  /src/blazor/client/Bootstrap.Client.Blazor.Shared/wwwroot/images/Argo-C.png:
+    newFile: null
+    oldFile: !uuid '47eb84692409432211ddd3ec543554b5d61cf51c'
+  /src/blazor/client/Bootstrap.Client.Blazor.Shared/wwwroot/images/Argo.png:
+    newFile: null
+    oldFile: !uuid 'ba51e0a55a57cb10073b5ac5d70634ed0954a59c'
+  /src/blazor/client/Bootstrap.Client.Blazor.Shared/wwwroot/images/brand.png:
+    newFile: null
+    oldFile: !uuid '05a4ed7ff621451c62c2c09a17d6ce0fee48c911'
+  /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly:
+    newFile: null
+    oldFile: !uuid '8ddc9a01ccb85b66e83cdf1a8d4b671bb35ae10a'
+  /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/App.razor:
+    newFile: null
+    oldFile: !uuid '3a2af5302417a5f7932c34a7ea5b67cf29b84d7a'
+  /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/Bootstrap.Client.Blazor.WebAssembly.csproj:
+    newFile: null
+    oldFile: !uuid 'bfd91355a2691b0606d10b576248f20e23e34986'
+  /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/Pages:
+    newFile: null
+    oldFile: !uuid '778c05a03c71695d445c851097c1887831923854'
+  /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/Pages/Counter.razor:
+    newFile: null
+    oldFile: !uuid '8641f781999a93931e43afc505281ffd0b35400e'
+  /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/Pages/FetchData.razor:
+    newFile: null
+    oldFile: !uuid '4432ee5d90174cac4657947676b0a2994800ffee'
+  /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/Pages/Index.razor:
+    newFile: null
+    oldFile: !uuid 'e54d914390e1d84037c618ed12048b7915a8beeb'
+  /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/Program.cs:
+    newFile: null
+    oldFile: !uuid '07a3c493f81569c4f78c1701fd3fff1ff3188e9a'
+  /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/Properties:
+    newFile: null
+    oldFile: !uuid '6ac893b24b0a3d4b4c4337c9effe6329f0abd2c2'
+  /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/Properties/launchSettings.json:
+    newFile: null
+    oldFile: !uuid '367edc5068366cf03a11ed12e31687e42fd068c5'
+  /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/Shared:
+    newFile: null
+    oldFile: !uuid 'd7ba8ae80801fb4aff3c2ddc674b87d119ff9e06'
+  /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/Shared/MainLayout.razor:
+    newFile: null
+    oldFile: !uuid 'b416cb95698cc1d02a5f423aaf5d204b6205eaad'
+  /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/Shared/MainLayout.razor.css:
+    newFile: null
+    oldFile: !uuid '43c355a47ac73ab61d333a72b05b6df679d24243'
+  /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/Shared/NavMenu.razor:
+    newFile: null
+    oldFile: !uuid '8e27244a4ee3784b4a05ec8c00c9ecf8d31326a9'
+  /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/Shared/NavMenu.razor.css:
+    newFile: null
+    oldFile: !uuid 'acc5f9f819197696f30a2f26511022d69d3fbe1a'
+  /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/Shared/SurveyPrompt.razor:
+    newFile: null
+    oldFile: !uuid '67828b574bb9df9b352d404ec071e7234a76701c'
+  /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/_Imports.razor:
+    newFile: null
+    oldFile: !uuid '2eb1955cbee5a4f8a6775c4a01775dfdb9a13de2'
+  /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/wwwroot:
+    newFile: null
+    oldFile: !uuid 'ca3f9a57df24d02a63243d19697518d198d8c0ea'
+  /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/wwwroot/css:
+    newFile: null
+    oldFile: !uuid 'c6f5da5bd4fcf644eeea528d5ac21094a4efa581'
+  /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/wwwroot/css/app.css:
+    newFile: null
+    oldFile: !uuid '82fc22a39385eba2a095081c6138f5422ffdb3f8'
+  /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/wwwroot/css/bootstrap:
+    newFile: null
+    oldFile: !uuid '387a15c668dfb74096ab169d5a666a34766a485b'
+  /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/wwwroot/css/bootstrap/bootstrap.min.css:
+    newFile: null
+    oldFile: !uuid '92e3fe871295c44f8fa58ddc7ac242463f13e6bd'
+  /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/wwwroot/css/bootstrap/bootstrap.min.css.map:
+    newFile: null
+    oldFile: !uuid '1e9cb78a53be732a9571eba7154b4204b991128d'
+  /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/wwwroot/css/open-iconic:
+    newFile: null
+    oldFile: !uuid '7c928109ca3ddebce77a89ea3c5d699299dd4dc3'
+  /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/wwwroot/css/open-iconic/FONT-LICENSE:
+    newFile: null
+    oldFile: !uuid 'a1dc03f35c1d770bf86c659e3e22a1bcece70fa7'
+  /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/wwwroot/css/open-iconic/ICON-LICENSE:
+    newFile: null
+    oldFile: !uuid '2199f4a694182d660f9080ac80e35334a4364e42'
+  /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/wwwroot/css/open-iconic/README.md:
+    newFile: null
+    oldFile: !uuid '6b810e47966010558a65046d170074f055648768'
+  /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/wwwroot/css/open-iconic/font:
+    newFile: null
+    oldFile: !uuid 'f1e35242547a3dce57af331c6ed64c2fa4c1eac3'
+  /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/wwwroot/css/open-iconic/font/css:
+    newFile: null
+    oldFile: !uuid 'b46578461a5fc2892f7dacbc45c15fb9a3537bb2'
+  /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/wwwroot/css/open-iconic/font/css/open-iconic-bootstrap.min.css:
+    newFile: null
+    oldFile: !uuid '4664f2e8ca606a146ee75a2efea37be88ee9e1c0'
+  /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/wwwroot/css/open-iconic/font/fonts:
+    newFile: null
+    oldFile: !uuid '849388fa9a4fd4e89debec7b66033667e3ac9a7c'
+  /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/wwwroot/css/open-iconic/font/fonts/open-iconic.eot:
+    newFile: null
+    oldFile: !uuid 'f98177dbf711863eff7c90f84d5d419d02d99ba8'
+  /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/wwwroot/css/open-iconic/font/fonts/open-iconic.otf:
+    newFile: null
+    oldFile: !uuid 'f6bd6846a252b4474223c3f62698f53c0746d635'
+  /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/wwwroot/css/open-iconic/font/fonts/open-iconic.svg:
+    newFile: null
+    oldFile: !uuid '32b2c4e99b81ab14ab046e64f2fdc48bfcf41136'
+  /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/wwwroot/css/open-iconic/font/fonts/open-iconic.ttf:
+    newFile: null
+    oldFile: !uuid 'fab604866cd5e55ef4525ea22e420c411f510b01'
+  /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/wwwroot/css/open-iconic/font/fonts/open-iconic.woff:
+    newFile: null
+    oldFile: !uuid 'f9309988aeab3868040d3b322658902098eba27f'
+  /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/wwwroot/favicon.ico:
+    newFile: null
+    oldFile: !uuid '63e859b476eff5055e0e557aaa151ca8223fbeef'
+  /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/wwwroot/index.html:
+    newFile: null
+    oldFile: !uuid '80c8eda3c6cf4eb44067098e1f66a4ac9c6e4fd1'
+  /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/wwwroot/sample-data:
+    newFile: null
+    oldFile: !uuid '0da52f4e508005350b8bfdc37fdd094e1fe03d78'
+  /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/wwwroot/sample-data/weather.json:
+    newFile: null
+    oldFile: !uuid '06463c02f11fdb96b753f0b216df2af65f5c7c2c'
+  /src/blazor/client/Bootstrap.Client.Blazor/Bootstrap.Client.Blazor.csproj:
+    newFile: null
+    oldFile: !uuid '99aeec79e240b0f8a595fc93936677520b82ba56'
+  /src/blazor/client/Bootstrap.Client.Blazor/Pages:
+    newFile: null
+    oldFile: !uuid '3909d40c4cfee8584f6fddd7bd4b420190856650'
+  /src/blazor/client/Bootstrap.Client.Blazor/Pages/_Host.cshtml:
+    newFile: null
+    oldFile: !uuid '22a8182c37e0e963fe909bcab705ae132eaee255'
+  /src/blazor/client/Bootstrap.Client.Blazor/Program.cs:
+    newFile: null
+    oldFile: !uuid '3fc9544c332d80bbef482c770e0cb57eee5cca81'
+  /src/blazor/client/Bootstrap.Client.Blazor/Properties:
+    newFile: null
+    oldFile: !uuid '97443c5d16f339e147e5631c0e5b3ef701cad53b'
+  /src/blazor/client/Bootstrap.Client.Blazor/Properties/launchSettings.json:
+    newFile: null
+    oldFile: !uuid 'd72372586bd329a8a516dc61ea873ce15b5a52ad'
+  /src/blazor/client/Bootstrap.Client.Blazor/Startup.cs:
+    newFile: null
+    oldFile: !uuid 'c2786ababe96aab1f8381ef635b331e087dcf487'
+  /src/blazor/client/Bootstrap.Client.Blazor/_Imports.razor:
+    newFile: null
+    oldFile: !uuid 'c607cc2701c64db998c7db42d24fdd1424164ee3'
+  /src/blazor/client/Bootstrap.Client.Blazor/appsettings.Development.json:
+    newFile: null
+    oldFile: !uuid '6a0dfc4b5fadc8e42af682c88076193f25566373'
+  /src/blazor/client/Bootstrap.Client.Blazor/appsettings.json:
+    newFile: null
+    oldFile: !uuid '4de1613e9fd0e5d63ffa991b742cbd08a9b9468c'
+  /src/blazor/client/Bootstrap.Client.Blazor/wwwroot:
+    newFile: null
+    oldFile: !uuid '5bd1b5fc09417b1a96bd7cfad12db35cacd3287f'
+  /src/blazor/client/Bootstrap.Client.Blazor/wwwroot/favicon.ico:
+    newFile: null
+    oldFile: !uuid 'eb3bb5901cdde8ad86dcd3f7c20e88a08063bdd4'
+  /src/blazor/client/Bootstrap.Client.Blazor/wwwroot/favicon.png:
+    newFile: null
+    oldFile: !uuid '05a4ed7ff621451c62c2c09a17d6ce0fee48c911'
+  /src/blazor/client/BootstrapClient.DataAccess:
+    newFile: !uuid '64451870beb89e21dadb52f029219b9f5364622c'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.DataAccess/BootstrapClient.Web.DataAccess.csproj:
+    newFile: !uuid '64079654ca42e70b34373e7fc41c02edd884ea53'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.Shared:
+    newFile: !uuid '8b62868de46f9e8c941f75c02c0e00a40c2ee562'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.Shared/App.razor:
+    newFile: !uuid 'e04f9784d108513c713eed07ae0f466aff237c13'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.Shared/BootstrapClient.Web.Shared.csproj:
+    newFile: !uuid '186cd90ca0ca918de6f2d1636ceed303f4411cdb'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.Shared/Pages:
+    newFile: !uuid '7f7ae8f35f29acf9247f94f703549bd6f3270086'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.Shared/Pages/Index.razor:
+    newFile: !uuid '849c0252bdcf6ca09f436fb73c0e8d9fa7c89057'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.Shared/Pages/Test.razor:
+    newFile: !uuid '5c66abe669f75c6eb551cd7d65afa1bbabb79926'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.Shared/Shared:
+    newFile: !uuid '3ae5117b4304a753fbe672797842881851e041d6'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.Shared/Shared/MainLayout.razor:
+    newFile: !uuid '63a2518ac9a5774c74642bd42e21096f2679111c'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.Shared/Shared/MainLayout.razor.cs:
+    newFile: !uuid '97b95fc0fc773ab7395b48b0677488bd7428aca5'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.Shared/Shared/Widget.razor:
+    newFile: !uuid 'a23af23b0700e001e5d5b58ffdaa2272094c0ede'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.Shared/_Imports.razor:
+    newFile: !uuid 'd520b8a983fc39ec8397ace68a8b4c2408d53f4c'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.Shared/wwwroot:
+    newFile: !uuid '2c813e3c15c61c9c21ade52b13c2cbf72488eb9b'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.Shared/wwwroot/css:
+    newFile: !uuid '9717e70024ce34c58c788a3e1d8225f379c5f122'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.Shared/wwwroot/css/site.css:
+    newFile: !uuid '46d7c080416c7e558f81a729d2eacd2896f402e3'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.Shared/wwwroot/images:
+    newFile: !uuid 'b67f799eec48b3aa22e4f7d5ced024df3568334a'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.Shared/wwwroot/images/Argo-C.png:
+    newFile: !uuid '47eb84692409432211ddd3ec543554b5d61cf51c'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.Shared/wwwroot/images/Argo.png:
+    newFile: !uuid 'ba51e0a55a57cb10073b5ac5d70634ed0954a59c'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.Shared/wwwroot/images/brand.png:
+    newFile: !uuid '05a4ed7ff621451c62c2c09a17d6ce0fee48c911'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.Web:
+    newFile: !uuid '44f906f2ed56d1134c33cef6da2eaebc1e80ad60'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.Web/BootstrapClient.Web.csproj:
+    newFile: !uuid '8d463cc9dca091226c2e1115649e7aaa3b12ce0e'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.Web/Extensions:
+    newFile: !uuid '6d9766aa0ca4d92f8252df2f0edadeee05ded17c'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.Web/Extensions/ServicesExtensions.cs:
+    newFile: !uuid 'e579c44cd8d3744640d529483a93bc9d0c57e952'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.Web/Pages:
+    newFile: !uuid 'b872d659b8adfefe7b32d09f1eeec63a48f35697'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.Web/Pages/_Host.cshtml:
+    newFile: !uuid 'd05e4bba406341788e5890d1f1d419f37a171d1a'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.Web/Pages/_Layout.cshtml:
+    newFile: !uuid '410b89a0fdbcc92824cca0df89c2333020b2974f'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.Web/Program.cs:
+    newFile: !uuid 'e27a9e679721dc393ddccd2d182ed2fa228aa72f'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.Web/Properties:
+    newFile: !uuid '97443c5d16f339e147e5631c0e5b3ef701cad53b'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.Web/Properties/launchSettings.json:
+    newFile: !uuid 'd72372586bd329a8a516dc61ea873ce15b5a52ad'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.Web/_Imports.razor:
+    newFile: !uuid 'e0c4da13e719b2b1b9bc3297f3aeb96f4865af6f'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.Web/appsettings.Development.json:
+    newFile: !uuid '34808b89c5f62fc775d41c60836577b0c91bac5b'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.Web/appsettings.json:
+    newFile: !uuid '04599cfcaf5ed516328b9fac1db1e7fd3b250ba6'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.Web/wwwroot:
+    newFile: !uuid 'ecac44a69e0437e252d38945174d4f355f6ec28d'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.Web/wwwroot/favicon.ico:
+    newFile: !uuid 'eb3bb5901cdde8ad86dcd3f7c20e88a08063bdd4'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.Web/wwwroot/favicon.png:
+    newFile: !uuid '05a4ed7ff621451c62c2c09a17d6ce0fee48c911'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.Web/wwwroot/libs:
+    newFile: !uuid 'f9e44328c1b8c3dfa8380b870eeb6840ebe93099'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.Web/wwwroot/libs/font-awesome:
+    newFile: !uuid '0958410085b8fae4aeb5cdcae1c8dc222f621d9a'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.Web/wwwroot/libs/font-awesome/css:
+    newFile: !uuid 'de690d8457e1b51a053dacb1ca479528d2625334'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.Web/wwwroot/libs/font-awesome/css/font-awesome.min.css:
+    newFile: !uuid '540440ce89f2a408aa699b65100e18f15e0f09ca'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.Web/wwwroot/libs/font-awesome/fonts:
+    newFile: !uuid 'fd865ec4ce5d0161aa1800bc9af3053752818f54'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.Web/wwwroot/libs/font-awesome/fonts/FontAwesome.otf:
+    newFile: !uuid '401ec0f36e4f73b8efa40bd6f604fe80d286db70'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.Web/wwwroot/libs/font-awesome/fonts/fontawesome-webfont.eot:
+    newFile: !uuid 'e9f60ca953f93e35eab4108bd414bc02ddcf3928'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.Web/wwwroot/libs/font-awesome/fonts/fontawesome-webfont.svg:
+    newFile: !uuid '855c845e538b65548118279537a04eab2ec6ef0d'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.Web/wwwroot/libs/font-awesome/fonts/fontawesome-webfont.ttf:
+    newFile: !uuid '35acda2fa1196aad98c2adf4378a7611dd713aa3'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.Web/wwwroot/libs/font-awesome/fonts/fontawesome-webfont.woff:
+    newFile: !uuid '400014a4b06eee3d0c0d54402a47ab2601b2862b'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.Web/wwwroot/libs/font-awesome/fonts/fontawesome-webfont.woff2:
+    newFile: !uuid '4d13fc60404b91e398a37200c4a77b645cfd9586'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.WebAssembly:
+    newFile: !uuid '8ddc9a01ccb85b66e83cdf1a8d4b671bb35ae10a'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.WebAssembly/App.razor:
+    newFile: !uuid '3a2af5302417a5f7932c34a7ea5b67cf29b84d7a'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.WebAssembly/Bootstrap.Client.Blazor.WebAssembly.csproj:
+    newFile: !uuid 'bfd91355a2691b0606d10b576248f20e23e34986'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.WebAssembly/Pages:
+    newFile: !uuid '778c05a03c71695d445c851097c1887831923854'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.WebAssembly/Pages/Counter.razor:
+    newFile: !uuid '8641f781999a93931e43afc505281ffd0b35400e'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.WebAssembly/Pages/FetchData.razor:
+    newFile: !uuid '4432ee5d90174cac4657947676b0a2994800ffee'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.WebAssembly/Pages/Index.razor:
+    newFile: !uuid 'e54d914390e1d84037c618ed12048b7915a8beeb'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.WebAssembly/Program.cs:
+    newFile: !uuid '07a3c493f81569c4f78c1701fd3fff1ff3188e9a'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.WebAssembly/Properties:
+    newFile: !uuid '6ac893b24b0a3d4b4c4337c9effe6329f0abd2c2'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.WebAssembly/Properties/launchSettings.json:
+    newFile: !uuid '367edc5068366cf03a11ed12e31687e42fd068c5'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.WebAssembly/Shared:
+    newFile: !uuid 'd7ba8ae80801fb4aff3c2ddc674b87d119ff9e06'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.WebAssembly/Shared/MainLayout.razor:
+    newFile: !uuid 'b416cb95698cc1d02a5f423aaf5d204b6205eaad'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.WebAssembly/Shared/MainLayout.razor.css:
+    newFile: !uuid '43c355a47ac73ab61d333a72b05b6df679d24243'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.WebAssembly/Shared/NavMenu.razor:
+    newFile: !uuid '8e27244a4ee3784b4a05ec8c00c9ecf8d31326a9'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.WebAssembly/Shared/NavMenu.razor.css:
+    newFile: !uuid 'acc5f9f819197696f30a2f26511022d69d3fbe1a'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.WebAssembly/Shared/SurveyPrompt.razor:
+    newFile: !uuid '67828b574bb9df9b352d404ec071e7234a76701c'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.WebAssembly/_Imports.razor:
+    newFile: !uuid '2eb1955cbee5a4f8a6775c4a01775dfdb9a13de2'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.WebAssembly/wwwroot:
+    newFile: !uuid 'ca3f9a57df24d02a63243d19697518d198d8c0ea'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.WebAssembly/wwwroot/css:
+    newFile: !uuid 'c6f5da5bd4fcf644eeea528d5ac21094a4efa581'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.WebAssembly/wwwroot/css/app.css:
+    newFile: !uuid '82fc22a39385eba2a095081c6138f5422ffdb3f8'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.WebAssembly/wwwroot/css/bootstrap:
+    newFile: !uuid '387a15c668dfb74096ab169d5a666a34766a485b'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.WebAssembly/wwwroot/css/bootstrap/bootstrap.min.css:
+    newFile: !uuid '92e3fe871295c44f8fa58ddc7ac242463f13e6bd'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.WebAssembly/wwwroot/css/bootstrap/bootstrap.min.css.map:
+    newFile: !uuid '1e9cb78a53be732a9571eba7154b4204b991128d'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.WebAssembly/wwwroot/css/open-iconic:
+    newFile: !uuid '7c928109ca3ddebce77a89ea3c5d699299dd4dc3'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.WebAssembly/wwwroot/css/open-iconic/FONT-LICENSE:
+    newFile: !uuid 'a1dc03f35c1d770bf86c659e3e22a1bcece70fa7'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.WebAssembly/wwwroot/css/open-iconic/ICON-LICENSE:
+    newFile: !uuid '2199f4a694182d660f9080ac80e35334a4364e42'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.WebAssembly/wwwroot/css/open-iconic/README.md:
+    newFile: !uuid '6b810e47966010558a65046d170074f055648768'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.WebAssembly/wwwroot/css/open-iconic/font:
+    newFile: !uuid 'f1e35242547a3dce57af331c6ed64c2fa4c1eac3'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.WebAssembly/wwwroot/css/open-iconic/font/css:
+    newFile: !uuid 'b46578461a5fc2892f7dacbc45c15fb9a3537bb2'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.WebAssembly/wwwroot/css/open-iconic/font/css/open-iconic-bootstrap.min.css:
+    newFile: !uuid '4664f2e8ca606a146ee75a2efea37be88ee9e1c0'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.WebAssembly/wwwroot/css/open-iconic/font/fonts:
+    newFile: !uuid '849388fa9a4fd4e89debec7b66033667e3ac9a7c'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.WebAssembly/wwwroot/css/open-iconic/font/fonts/open-iconic.eot:
+    newFile: !uuid 'f98177dbf711863eff7c90f84d5d419d02d99ba8'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.WebAssembly/wwwroot/css/open-iconic/font/fonts/open-iconic.otf:
+    newFile: !uuid 'f6bd6846a252b4474223c3f62698f53c0746d635'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.WebAssembly/wwwroot/css/open-iconic/font/fonts/open-iconic.svg:
+    newFile: !uuid '32b2c4e99b81ab14ab046e64f2fdc48bfcf41136'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.WebAssembly/wwwroot/css/open-iconic/font/fonts/open-iconic.ttf:
+    newFile: !uuid 'fab604866cd5e55ef4525ea22e420c411f510b01'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.WebAssembly/wwwroot/css/open-iconic/font/fonts/open-iconic.woff:
+    newFile: !uuid 'f9309988aeab3868040d3b322658902098eba27f'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.WebAssembly/wwwroot/favicon.ico:
+    newFile: !uuid '63e859b476eff5055e0e557aaa151ca8223fbeef'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.WebAssembly/wwwroot/index.html:
+    newFile: !uuid '80c8eda3c6cf4eb44067098e1f66a4ac9c6e4fd1'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.WebAssembly/wwwroot/sample-data:
+    newFile: !uuid '0da52f4e508005350b8bfdc37fdd094e1fe03d78'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.WebAssembly/wwwroot/sample-data/weather.json:
+    newFile: !uuid '06463c02f11fdb96b753f0b216df2af65f5c7c2c'
+    oldFile: null
+gitCommitId: !uuid 'd106b8eeb40c8411daa4eea1fe92c8e8ac5d9575'
+renames:
+  /src/blazor/Directory.Build.props: /src/blazor/admin/Directory.Build.props
+  /src/blazor/admin/BootstrapAdmin.Web.Core/AdminService.cs: /src/blazor/admin/BootstrapAdmin.Web/Services/AdminService.cs
+  /src/blazor/admin/BootstrapAdmin.Web.Core/MenuExtensions.cs: /src/blazor/admin/BootstrapAdmin.Web/Extensions/MenuExtensions.cs
+  /src/blazor/client/BootstrapClient.Shared/Pages/Index.razor: /src/blazor/client/Bootstrap.Client.Blazor.Shared/Pages/Index.razor
+  /src/blazor/client/BootstrapClient.Shared/Pages/Test.razor: /src/blazor/client/Bootstrap.Client.Blazor.Shared/Pages/Test.razor
+  /src/blazor/client/BootstrapClient.Shared/Shared/MainLayout.razor: /src/blazor/client/Bootstrap.Client.Blazor.Shared/Shared/MainLayout.razor
+  /src/blazor/client/BootstrapClient.Shared/Shared/Widget.razor: /src/blazor/client/Bootstrap.Client.Blazor.Shared/Shared/Widget.razor
+  /src/blazor/client/BootstrapClient.Shared/_Imports.razor: /src/blazor/client/Bootstrap.Client.Blazor.Shared/_Imports.razor
+  /src/blazor/client/BootstrapClient.Shared/wwwroot/css/site.css: /src/blazor/client/Bootstrap.Client.Blazor.Shared/wwwroot/css/site.css
+  /src/blazor/client/BootstrapClient.Shared/wwwroot/images/Argo-C.png: /src/blazor/client/Bootstrap.Client.Blazor.Shared/wwwroot/images/Argo-C.png
+  /src/blazor/client/BootstrapClient.Shared/wwwroot/images/Argo.png: /src/blazor/client/Bootstrap.Client.Blazor.Shared/wwwroot/images/Argo.png
+  /src/blazor/client/BootstrapClient.Shared/wwwroot/images/brand.png: /src/blazor/client/Bootstrap.Client.Blazor.Shared/wwwroot/images/brand.png
+  /src/blazor/client/BootstrapClient.Web/Properties/launchSettings.json: /src/blazor/client/Bootstrap.Client.Blazor/Properties/launchSettings.json
+  /src/blazor/client/BootstrapClient.Web/_Imports.razor: /src/blazor/client/Bootstrap.Client.Blazor/_Imports.razor
+  /src/blazor/client/BootstrapClient.Web/appsettings.Development.json: /src/blazor/client/Bootstrap.Client.Blazor/appsettings.Development.json
+  /src/blazor/client/BootstrapClient.Web/appsettings.json: /src/blazor/client/Bootstrap.Client.Blazor/appsettings.json
+  /src/blazor/client/BootstrapClient.Web/wwwroot/favicon.ico: /src/blazor/client/Bootstrap.Client.Blazor/wwwroot/favicon.ico
+  /src/blazor/client/BootstrapClient.Web/wwwroot/favicon.png: /src/blazor/client/Bootstrap.Client.Blazor/wwwroot/favicon.png
+  /src/blazor/client/BootstrapClient.WebAssembly/App.razor: /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/App.razor
+  /src/blazor/client/BootstrapClient.WebAssembly/Bootstrap.Client.Blazor.WebAssembly.csproj: /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/Bootstrap.Client.Blazor.WebAssembly.csproj
+  /src/blazor/client/BootstrapClient.WebAssembly/Pages/Counter.razor: /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/Pages/Counter.razor
+  /src/blazor/client/BootstrapClient.WebAssembly/Pages/FetchData.razor: /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/Pages/FetchData.razor
+  /src/blazor/client/BootstrapClient.WebAssembly/Pages/Index.razor: /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/Pages/Index.razor
+  /src/blazor/client/BootstrapClient.WebAssembly/Program.cs: /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/Program.cs
+  /src/blazor/client/BootstrapClient.WebAssembly/Properties/launchSettings.json: /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/Properties/launchSettings.json
+  /src/blazor/client/BootstrapClient.WebAssembly/Shared/MainLayout.razor: /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/Shared/MainLayout.razor
+  /src/blazor/client/BootstrapClient.WebAssembly/Shared/MainLayout.razor.css: /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/Shared/MainLayout.razor.css
+  /src/blazor/client/BootstrapClient.WebAssembly/Shared/NavMenu.razor: /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/Shared/NavMenu.razor
+  /src/blazor/client/BootstrapClient.WebAssembly/Shared/NavMenu.razor.css: /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/Shared/NavMenu.razor.css
+  /src/blazor/client/BootstrapClient.WebAssembly/Shared/SurveyPrompt.razor: /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/Shared/SurveyPrompt.razor
+  /src/blazor/client/BootstrapClient.WebAssembly/_Imports.razor: /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/_Imports.razor
+  /src/blazor/client/BootstrapClient.WebAssembly/wwwroot/css/app.css: /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/wwwroot/css/app.css
+  /src/blazor/client/BootstrapClient.WebAssembly/wwwroot/css/bootstrap/bootstrap.min.css: /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/wwwroot/css/bootstrap/bootstrap.min.css
+  /src/blazor/client/BootstrapClient.WebAssembly/wwwroot/css/bootstrap/bootstrap.min.css.map: /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/wwwroot/css/bootstrap/bootstrap.min.css.map
+  /src/blazor/client/BootstrapClient.WebAssembly/wwwroot/css/open-iconic/FONT-LICENSE: /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/wwwroot/css/open-iconic/FONT-LICENSE
+  /src/blazor/client/BootstrapClient.WebAssembly/wwwroot/css/open-iconic/ICON-LICENSE: /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/wwwroot/css/open-iconic/ICON-LICENSE
+  /src/blazor/client/BootstrapClient.WebAssembly/wwwroot/css/open-iconic/README.md: /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/wwwroot/css/open-iconic/README.md
+  /src/blazor/client/BootstrapClient.WebAssembly/wwwroot/css/open-iconic/font/css/open-iconic-bootstrap.min.css: /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/wwwroot/css/open-iconic/font/css/open-iconic-bootstrap.min.css
+  /src/blazor/client/BootstrapClient.WebAssembly/wwwroot/css/open-iconic/font/fonts/open-iconic.eot: /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/wwwroot/css/open-iconic/font/fonts/open-iconic.eot
+  /src/blazor/client/BootstrapClient.WebAssembly/wwwroot/css/open-iconic/font/fonts/open-iconic.otf: /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/wwwroot/css/open-iconic/font/fonts/open-iconic.otf
+  /src/blazor/client/BootstrapClient.WebAssembly/wwwroot/css/open-iconic/font/fonts/open-iconic.svg: /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/wwwroot/css/open-iconic/font/fonts/open-iconic.svg
+  /src/blazor/client/BootstrapClient.WebAssembly/wwwroot/css/open-iconic/font/fonts/open-iconic.ttf: /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/wwwroot/css/open-iconic/font/fonts/open-iconic.ttf
+  /src/blazor/client/BootstrapClient.WebAssembly/wwwroot/css/open-iconic/font/fonts/open-iconic.woff: /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/wwwroot/css/open-iconic/font/fonts/open-iconic.woff
+  /src/blazor/client/BootstrapClient.WebAssembly/wwwroot/favicon.ico: /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/wwwroot/favicon.ico
+  /src/blazor/client/BootstrapClient.WebAssembly/wwwroot/index.html: /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/wwwroot/index.html
+  /src/blazor/client/BootstrapClient.WebAssembly/wwwroot/sample-data/weather.json: /src/blazor/client/Bootstrap.Client.Blazor.WebAssembly/wwwroot/sample-data/weather.json
+revisionId: 2546
