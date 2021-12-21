@@ -3,24 +3,24 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid '523ae1c65b2cf6c51b50176e1e64b81da5bb059e'
-    oldFile: !uuid '43dfd7884450c04f582033d1850d879eec21245a'
+    newFile: !uuid '4e72b3700253b823306279cc96040c2aa82ebd73'
+    oldFile: !uuid '523ae1c65b2cf6c51b50176e1e64b81da5bb059e'
   /src/blazor:
-    newFile: !uuid '1f1b6c20f3d24d338e34a56829dbdcadd64ade7e'
-    oldFile: !uuid 'fb3ffce3c86d4fe5fd98e91fc8e82c3d6c7755ed'
+    newFile: !uuid '946bd74dc6bfd7bd61dac9b6917cbe2182860358'
+    oldFile: !uuid '1f1b6c20f3d24d338e34a56829dbdcadd64ade7e'
   /src/blazor/admin:
-    newFile: !uuid '7154f2d046e14de6293236d0fcb33028422a866e'
-    oldFile: !uuid 'b68c95dfa2e4f375659011374aea23e1e5d25bce'
-  /src/blazor/admin/BootstrapAdmin.Web:
-    newFile: !uuid 'bbcc39ba763f8300a5318209d4b7d2d0b031ab4b'
-    oldFile: !uuid 'c997cb86a7cf17276f4b144c3a4c2130f2821108'
-  /src/blazor/admin/BootstrapAdmin.Web/Components:
-    newFile: !uuid 'b10dcfc715bf48c1dfef054a2e3ee8613297929c'
-    oldFile: !uuid '404d7182be203ac8a9dfe819f658fcd09b6d282d'
-  /src/blazor/admin/BootstrapAdmin.Web/Components/BlazorTable.razor:
-    newFile: !uuid '89d060ea43bcb8a60b541133289310d14227d08f'
-    oldFile: !uuid '185e946a848c8e2fad1f9c3ba46cd3456f4e2fa8'
-gitCommitId: !uuid '5eddf6ad244a73a13dd854bb4406d64735a8b5e8'
+    newFile: !uuid '2cb1e6033cab949f16abe679b43d974e20d4509c'
+    oldFile: !uuid '7154f2d046e14de6293236d0fcb33028422a866e'
+  /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco:
+    newFile: !uuid 'bcaac379d2d054b6547aa1dc1b7f48b39ae80ed6'
+    oldFile: !uuid '4402c485bf81616e6ab77b6712fe6fa1c8c752ee'
+  /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco/Extensions:
+    newFile: !uuid 'b64ac3a03d4866aa1363dabf72d76093bf038727'
+    oldFile: !uuid '75d23723ad80896ace1c1863cca1edc4e7e007ae'
+  /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco/Extensions/ServicesExtensions.cs:
+    newFile: !uuid '16659b3efbd3e641e93588df46934879565e62b4'
+    oldFile: !uuid '7b09bd2665f25fa591486112303a6a95fd6aa0ee'
+gitCommitId: !uuid 'fe36e7d88898df89adeb87f8cb86751317d74858'
 renames: {
   }
-revisionId: 2573
+revisionId: 2574
