@@ -2,43 +2,10 @@
 branches: {
   }
 fileChange:
-  /src:
-    newFile: !uuid '4b8be8a1090b94668eea5c0638671f5f2d212163'
-    oldFile: !uuid 'a51339394ea7a3433d960b59b9fdf61f93baa8fd'
-  /src/blazor:
-    newFile: !uuid '13a685534920f4e71364ee176b803a8ca42ea0e0'
-    oldFile: !uuid 'f7e844839156cdd0ed37acfa32228b125e8c6468'
-  /src/blazor/admin:
-    newFile: !uuid '6e9ea545ddcb3267423cc53d801800ed9382f12c'
-    oldFile: !uuid '6e8085552e4aa15b3c6b48e2085fd4ac503eafdd'
-  /src/blazor/admin/BootstrapAdmin.Web:
-    newFile: !uuid 'd7769339ce916226355e12a144bc0d8c4f151f99'
-    oldFile: !uuid 'f55a1d28567373ee01c6b01bc00c011ff3cd31b8'
-  /src/blazor/admin/BootstrapAdmin.Web/Components:
-    newFile: !uuid 'f751318307244cc779974b373ee5dc5e234347fa'
-    oldFile: !uuid '46c1f89306c38022fe169e03789ac30327b211db'
-  /src/blazor/admin/BootstrapAdmin.Web/Components/SMSButton.razor:
-    newFile: !uuid 'a1e6971df190575b1455df915031c227e5adad59'
-    oldFile: !uuid 'b3a59274f08dbcb61bc7817db7efdd7838f92faa'
-  /src/blazor/admin/BootstrapAdmin.Web/Components/SMSButton.razor.cs:
-    newFile: !uuid 'b4e045b27a9474dbb2843166bb0ed53db178efd0'
-    oldFile: !uuid '5893dfab88656d5079ee0000f9121e9ec435ac22'
-  /src/blazor/admin/BootstrapAdmin.Web/Controllers:
-    newFile: !uuid '2bd2134968190340c5fc1ae254223285e858689f'
-    oldFile: !uuid '8b1d48a115d2ee4dce28a00491c6220f3657341c'
-  /src/blazor/admin/BootstrapAdmin.Web/Controllers/AccountController.cs:
-    newFile: !uuid '4c3703744d2fde765b4b316438556e1c10b70f47'
-    oldFile: !uuid 'e0958c65b494fc32ddd914a90fc313f96f19e25b'
-  /src/blazor/admin/BootstrapAdmin.Web/Pages:
-    newFile: !uuid '8a68fe74fafff112166a2199e6ef04fbdfa94f09'
-    oldFile: !uuid '9de14abd407f030f69685e73c9ff5d86cd9ee1b4'
-  /src/blazor/admin/BootstrapAdmin.Web/Pages/Account:
-    newFile: !uuid '3ea853e8d2b259d6c2ea339eaf50f8142ca9a21c'
-    oldFile: !uuid '29d55d8c0b83b780aef6f22a3fe4c3f692a49430'
-  /src/blazor/admin/BootstrapAdmin.Web/Pages/Account/Login.razor:
-    newFile: !uuid 'f98d659a65a79bc95f94c038871278020a4817ba'
-    oldFile: !uuid '8dde33781828493ba5821ad863d4cce824442824'
-gitCommitId: !uuid 'a395512a242a8400311492ab10d563bcb6d1f2a2'
+  /.editorconfig:
+    newFile: !uuid '403bdd03513bf34febaa474d23ac8911ac93084e'
+    oldFile: !uuid '2ef31da6aac3edb6583d7b76f3c44059d966a6df'
+gitCommitId: !uuid '7fdef045caa0a252c661534a03126936e5ecfe83'
 renames: {
   }
-revisionId: 2585
+revisionId: 2586
