@@ -3,30 +3,21 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid 'f88c3b5e8ede912e010f8b116a6562dcf5858dc8'
-    oldFile: !uuid '9a8147bd640988fdf2d9a0b46763fcbb6ece057a'
+    newFile: !uuid '17adc0e9e5c8a058b3087f11b7b453ebdd4be1f4'
+    oldFile: !uuid 'f88c3b5e8ede912e010f8b116a6562dcf5858dc8'
   /src/blazor:
-    newFile: !uuid '75573fd8e1e2bf6fd3ff730e427d40669d876021'
-    oldFile: !uuid '493ca072deebe9a15a634bb65c717cbfc37e3ebc'
+    newFile: !uuid '3d31529fd97ff1f6131af1cdb8864419bf736eab'
+    oldFile: !uuid '75573fd8e1e2bf6fd3ff730e427d40669d876021'
   /src/blazor/admin:
-    newFile: !uuid 'e6eaa009324ce2082dd94443b7ffaf55411aff87'
-    oldFile: !uuid '13bd3787be9349367653bff77c60c20c82b4ab27'
-  /src/blazor/admin/BootstrapAdmin.Web:
-    newFile: !uuid '9efa7a2ba04b0cafa3d27ebe6e2f60e99edd0de9'
-    oldFile: !uuid '1dfd95f8df33a82b53fe55f184ffb298081e3ef5'
-  /src/blazor/admin/BootstrapAdmin.Web/Pages:
-    newFile: !uuid 'f718ecc66c1b628cfc5f68d078e0c99b5c7f423a'
-    oldFile: !uuid 'f7379de39f10469ff15786b5228dbcb6ab9dc146'
-  /src/blazor/admin/BootstrapAdmin.Web/Pages/Admin:
-    newFile: !uuid 'db4fb597a127659c8e15d82da979a8961c286d3d'
-    oldFile: !uuid '9a3939ffc501502d36a2a1b5e8330e87ab91abf5'
-  /src/blazor/admin/BootstrapAdmin.Web/Pages/Admin/Profiles.razor:
-    newFile: !uuid '3ea476d290a8e12bc305254d44b5230ba8838160'
-    oldFile: !uuid '1a51b5f1ce585c9f7ba7e13dbce30dcdee8911fa'
-  /src/blazor/admin/BootstrapAdmin.Web/Pages/Admin/Profiles.razor.cs:
-    newFile: !uuid '5b44dd31d8ee8fecfa047b589c437dacce404e78'
-    oldFile: !uuid 'aed931130f35e650cc128e324e067aa5a5f59cbd'
-gitCommitId: !uuid 'c15de686c0debafe20b4aa9f63c2867379eed05d'
+    newFile: !uuid '2022726c1a256ebe4d52e174a12eb34856d120df'
+    oldFile: !uuid 'e6eaa009324ce2082dd94443b7ffaf55411aff87'
+  /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco:
+    newFile: !uuid '9c011d4126351eca60b6500b9f7ea1f37167f07b'
+    oldFile: !uuid 'a8b6a8fe7f0da0acbe6ca9581dac6cdab8845db6'
+  /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco/BootstrapAdmin.DataAccess.PetaPoco.csproj:
+    newFile: !uuid 'a8e98d3dc2ffa0df41bacecadb2e2ca1e4971d6f'
+    oldFile: !uuid '88ee99c4dd014936bf5e7afbc133217d4683b7c0'
+gitCommitId: !uuid 'd542c4675eb9a5344e006a6eccb492d9079416db'
 renames: {
   }
-revisionId: 2595
+revisionId: 2596
