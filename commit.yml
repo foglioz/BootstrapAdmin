@@ -3,24 +3,27 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid '2618e621ec13b2aef783b880675e9bf0ddde1f59'
-    oldFile: !uuid 'f73ee204dc5649c59b76479b1663c8e7f869e0b8'
+    newFile: !uuid '71de609b1248fb55e445e56db2ba96cf84b17075'
+    oldFile: !uuid '2618e621ec13b2aef783b880675e9bf0ddde1f59'
   /src/blazor:
-    newFile: !uuid '4075989db0f97cca4668d38127e9b1a992ee41b0'
-    oldFile: !uuid '2aa45f424fe850478e9dafa7f1acb1aa0b24198d'
+    newFile: !uuid 'c57671c26f64b3db62c8dbc0f02dc0a6c38b8e60'
+    oldFile: !uuid '4075989db0f97cca4668d38127e9b1a992ee41b0'
   /src/blazor/admin:
-    newFile: !uuid 'ac585407dbc33e9e2237c368d683f75dca284674'
-    oldFile: !uuid 'f26570d00e3f4b3a7f140b3c6110a5032c296588'
+    newFile: !uuid '45cdb3254852a48706e163a46c5679446d1c95b2'
+    oldFile: !uuid 'ac585407dbc33e9e2237c368d683f75dca284674'
   /src/blazor/admin/BootstrapAdmin.Web:
-    newFile: !uuid 'ec5609d33b908818595567abfd3f0ccf73d1733a'
-    oldFile: !uuid '672838f98591367b9b6b1d2b1c7e36a6271dcdb0'
+    newFile: !uuid 'c7f2a42726a7c2d31864f7e613bc752f5153a4a9'
+    oldFile: !uuid 'ec5609d33b908818595567abfd3f0ccf73d1733a'
   /src/blazor/admin/BootstrapAdmin.Web/Components:
-    newFile: !uuid '09dc85b9dcbdd8028b40fae0b04aabdb4650b033'
-    oldFile: !uuid 'a8f9b20b1f1138ee0bf878a5d115d7539739e06b'
-  /src/blazor/admin/BootstrapAdmin.Web/Components/SubmitButton.razor:
-    newFile: !uuid '60b13eb6f9462e9b165c70751f476dc6b9434bcd'
+    newFile: !uuid '826e903745ac5a36a5b7d8aa8673ad3b5140375b'
+    oldFile: !uuid '09dc85b9dcbdd8028b40fae0b04aabdb4650b033'
+  /src/blazor/admin/BootstrapAdmin.Web/Components/AdminCard.razor:
+    newFile: !uuid 'e18575b6a6061980e623b98688d3acc603843cbe'
     oldFile: null
-gitCommitId: !uuid 'edf50b0a7aa4e426f7d11b2eceb42dbcb40530b1'
+  /src/blazor/admin/BootstrapAdmin.Web/Components/AdminCard.razor.cs:
+    newFile: !uuid 'e1fe28cb8a986b948c58a65372c3626c6ed44821'
+    oldFile: null
+gitCommitId: !uuid '874b45b29ba9c97ad9f374675d64dbace148c945'
 renames: {
   }
-revisionId: 2598
+revisionId: 2599
