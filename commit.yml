@@ -3,27 +3,21 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid '3f75375610a08f576a3a338a58ae54246b963fba'
-    oldFile: !uuid 'eed980bb725584f1902382ff80b391cab45a8daf'
+    newFile: !uuid '8db54de47a77594270bef06dc7d268a0a9436c55'
+    oldFile: !uuid '3f75375610a08f576a3a338a58ae54246b963fba'
   /src/blazor:
-    newFile: !uuid 'a4b5817eca2020a646a6315692c82471305a4d39'
-    oldFile: !uuid 'e14f43d7d49ac6b07d0bd9112cf5f103f4aeb3b7'
+    newFile: !uuid 'ef26ad0950f750558efac781a2c687197ed112d3'
+    oldFile: !uuid 'a4b5817eca2020a646a6315692c82471305a4d39'
   /src/blazor/admin:
-    newFile: !uuid '19b97ea0a7b7bef5c6b91cd4c3fd98c0c2880e7d'
-    oldFile: !uuid '95a56bcf4dbf9ce433d9471dccb230cff248d077'
-  /src/blazor/admin/BootstrapAdmin.Web:
-    newFile: !uuid 'afc764b3a3a80b2b00e05e4767f0ea75b743a1b1'
-    oldFile: !uuid 'f5f2a980490d61a73df0f9d96a612093b628d385'
-  /src/blazor/admin/BootstrapAdmin.Web/Components:
-    newFile: !uuid '96d72b94f1ce2f3e419ad52d943027f5b0214697'
-    oldFile: !uuid 'a26909ece6e63f0600484e6e1ae9641cc2c49905'
-  /src/blazor/admin/BootstrapAdmin.Web/Components/AdminAlert.razor:
-    newFile: !uuid 'fcd94edc789dfb02128e2805584daa3f41fa8d74'
-    oldFile: null
-  /src/blazor/admin/BootstrapAdmin.Web/Components/AdminAlert.razor.cs:
-    newFile: !uuid '5f47fd2a6912f8f2812c6160889129c63a2dce60'
-    oldFile: null
-gitCommitId: !uuid '578bfc67105048de35416555954a5c2391d56521'
+    newFile: !uuid 'd37e909236e88fc8ecd65ba0691b4046479a9561'
+    oldFile: !uuid '19b97ea0a7b7bef5c6b91cd4c3fd98c0c2880e7d'
+  /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco:
+    newFile: !uuid 'a8b6a8fe7f0da0acbe6ca9581dac6cdab8845db6'
+    oldFile: !uuid '5f5c5f6c6076d3d741f603314a6a80e7590aa023'
+  /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco/BootstrapAdminConventionMapper.cs:
+    newFile: !uuid '8b57b4a29461e397bf991e5c6ca6cdec3365d360'
+    oldFile: !uuid '637590f5d42b0294d64fbcaa39edd7b34694f1c4'
+gitCommitId: !uuid 'b0a3a353966d7656589b5d08d3b5b90753f92c0b'
 renames: {
   }
-revisionId: 2592
+revisionId: 2593
