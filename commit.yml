@@ -3,45 +3,48 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid 'd57dec7897af4c33101e9f67af4120e9fe7b1030'
-    oldFile: !uuid 'eab925e5ae03dfbddc86b916cef87e98a211304f'
+    newFile: !uuid '65ac88ce7abaa65229d9e452bbd19bbfb5d8e444'
+    oldFile: !uuid 'd57dec7897af4c33101e9f67af4120e9fe7b1030'
   /src/blazor:
-    newFile: !uuid '053f5498e6711bdd2e349cfd42150b95cba40083'
-    oldFile: !uuid '8046f34729d9136b3d6eee04fc7ebb222f2e7f46'
+    newFile: !uuid 'e7a98743c1aeee303ca540102e6f09d5ebda554e'
+    oldFile: !uuid '053f5498e6711bdd2e349cfd42150b95cba40083'
   /src/blazor/admin:
-    newFile: !uuid '1838b603142ab230379cf55ccab542ed1da26099'
-    oldFile: !uuid '4e06f33e65221c04c8f6173d0e65322331bfefc2'
-  /src/blazor/admin/BootstrapAdmin.Web:
-    newFile: !uuid 'bfcdb26e7a956b7ff1cf2d9fce9810bf178aac07'
-    oldFile: !uuid '74c13755d4a45b8119f3337ea9683d3b1dab946a'
-  /src/blazor/admin/BootstrapAdmin.Web/Extensions:
-    newFile: !uuid 'af9bd73d4d30ba0eec0a226273f4b779ee4cf6d3'
-    oldFile: !uuid '166ee46eb16a8eaad0846942f15bc941e5fefca9'
-  /src/blazor/admin/BootstrapAdmin.Web/Extensions/ServicesExtensions.cs:
-    newFile: !uuid '76dbd1740d8de30dc241bbc8ee3fd494319f0128'
-    oldFile: !uuid '36b2c6a01fdb42d71617e648eced0b2ce960bd87'
-  /src/blazor/admin/BootstrapAdmin.Web/Extensions/TasksExtensions.cs:
-    newFile: !uuid 'deb6913861efdd925d8c41d1537f41f32f372288'
-    oldFile: !uuid '58cbbdc7bfd0afec4953dc050206398aa583abbb'
-  /src/blazor/admin/BootstrapAdmin.Web/Pages:
-    newFile: !uuid 'b3619623e69accda185dddad9dd5474651946218'
-    oldFile: !uuid '1ba424554a00d80e90b409225b15e9e17a839d76'
-  /src/blazor/admin/BootstrapAdmin.Web/Pages/Admin:
-    newFile: !uuid '1c0377508a09fff6dec2a2378e4e89990e3a0b29'
-    oldFile: !uuid '8e642147ed44f03eaadf0cb214a91940eeeb653c'
-  /src/blazor/admin/BootstrapAdmin.Web/Pages/Admin/Tasks.razor:
-    newFile: !uuid '82b1a12609acadff58821422ddb5248f06f2a6d4'
-    oldFile: !uuid '91555c0d27888f05aaefae8627df2cf41bac2288'
-  /src/blazor/admin/BootstrapAdmin.Web/Pages/Admin/Tasks.razor.cs:
-    newFile: !uuid 'df4e3858c48a04f41191a9904dfa3abeb7592d7a'
-    oldFile: !uuid '1927da88483db355f12b76466abb72dcb7856af3'
-  /src/blazor/admin/BootstrapAdmin.Web/Services:
-    newFile: !uuid 'd82102fd5882173881fecf5858ab95a945d484f1'
-    oldFile: !uuid 'e0c12e29f1fd2192f558e200041dbf31abbe127f'
-  /src/blazor/admin/BootstrapAdmin.Web/Services/AdminTaskService.cs:
-    newFile: !uuid 'c965e79a8e048f4b68ede496ffa3dc10df2649e6'
+    newFile: !uuid '231d5e488a6b7550abfcdc651b25a1cfaa9f1c71'
+    oldFile: !uuid '1838b603142ab230379cf55ccab542ed1da26099'
+  /src/blazor/admin/BootstrapAdmin.DataAccess.Models:
+    newFile: !uuid 'baa80f4cc22806c1ab14820d5db9904cd6bb2765'
+    oldFile: !uuid '98a4f972d7561f8cddf8571fc6395d6ffa5baae0'
+  /src/blazor/admin/BootstrapAdmin.DataAccess.Models/DBLog.cs:
+    newFile: !uuid 'c410bf13dceedf3f234ef1a8c057b19c0801dddc'
     oldFile: null
-gitCommitId: !uuid '5a61625f6feb4719e0c6e34ce41ddb4ddd7a9d74'
+  /src/blazor/admin/BootstrapAdmin.Web:
+    newFile: !uuid 'f97b1e71a0fb60a71ebb86f991090d31686c35de'
+    oldFile: !uuid 'bfcdb26e7a956b7ff1cf2d9fce9810bf178aac07'
+  /src/blazor/admin/BootstrapAdmin.Web/Jobs:
+    newFile: !uuid '91300e660b322826180abd26cd851bbab52f4103'
+    oldFile: null
+  /src/blazor/admin/BootstrapAdmin.Web/Jobs/DBLogTask.cs:
+    newFile: !uuid '806cd8a6e614f7072cb49fcb02e38fa11aeeea8c'
+    oldFile: null
+  /src/mvc:
+    newFile: !uuid 'ec1dc27227e4f0631a1cf03fef29289258c0ee7f'
+    oldFile: !uuid '6cf9ae9c36b1a99bdd17040975ca77a1600bc01d'
+  /src/mvc/admin:
+    newFile: !uuid '8458c4f73c615fec0948668d15740a7d2e7b8217'
+    oldFile: !uuid 'dc2290de9b7749be29650b0d58d490114b0c53d0'
+  /src/mvc/admin/Bootstrap.Admin:
+    newFile: !uuid '1e7812596ccc03821c7ea9eac4031374eba99e1d'
+    oldFile: !uuid 'fd77e493b987cce1c678212dd81606e8d2f6b81e'
+  /src/mvc/admin/Bootstrap.Admin/Extensions:
+    newFile: !uuid '870ad48e3eb79f720d26c3e972d09ed3973899bc'
+    oldFile: !uuid '38d1ff637d21f8d72d02458bfdbd80c67d9b2dde'
+  /src/mvc/admin/Bootstrap.Admin/Extensions/TasksExtensions.cs:
+    newFile: !uuid 'b5281143b36a33c19c06cfda50992aaf9c71078c'
+    oldFile: !uuid '704b5a2dc6ad2f70d4f5cc87e93310773ab825c8'
+  /src/mvc/admin/Bootstrap.Admin/Startup.cs:
+    newFile: !uuid '2d840b1b0389c2fec867cd15a732a4506844a982'
+    oldFile: !uuid 'c604d3aea7023a6240235c2d1eecae7920e41200'
+gitCommitId: !uuid '3ef333f6ecc18c100196e97a814473a2e33cfe70'
 renames: {
   }
-revisionId: 2620
+revisionId: 2621
