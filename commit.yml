@@ -3,54 +3,27 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid 'fd52f320fa8d64f573331553a5adc8ed78e3d67d'
-    oldFile: !uuid '5856d78a101b184e4a25b22277a97d69ee812dde'
+    newFile: !uuid '47b2b85b6752d8e9fc1953263df61bff3cd647f6'
+    oldFile: !uuid 'fd52f320fa8d64f573331553a5adc8ed78e3d67d'
   /src/blazor:
-    newFile: !uuid 'dd351ab6e7226de256b2e1140bf5bf7ee9083fa0'
-    oldFile: !uuid '88f4d6b5411bec792c100b1e723d290cc9afa419'
+    newFile: !uuid '42023d76c9e5a483f5f0f1d9111819a51d6e2e84'
+    oldFile: !uuid 'dd351ab6e7226de256b2e1140bf5bf7ee9083fa0'
   /src/blazor/admin:
-    newFile: !uuid '28ba8ee99c30b4f9c6cfab360156582ce88fcb41'
-    oldFile: !uuid '003390d8d56a7c537b7a1cbe553c9a5a9f4d8e3e'
-  /src/blazor/admin/BootstrapAdmin.DataAccess.EFCore:
-    newFile: !uuid 'f7e3097162e61e25de34eebba3984d7ae32e16f5'
-    oldFile: !uuid 'a4e16094ebb7b406545040cb20c6e8877a73457b'
-  /src/blazor/admin/BootstrapAdmin.DataAccess.EFCore/Services:
-    newFile: !uuid '2c95368e5a90d17244fd1cf4f2eb8ca3f1120586'
-    oldFile: !uuid '909bb7a13bbb4d1bc406c78fff35fc9eadf18f45'
-  /src/blazor/admin/BootstrapAdmin.DataAccess.EFCore/Services/DictService.cs:
-    newFile: !uuid 'a801c1e43b5c5584e3f2cda9fce17d267f23967e'
-    oldFile: !uuid 'f578b6d6d9c249edd81bc25075ef77b496a12143'
+    newFile: !uuid 'adf287a8390963206229e4e31634767f65639981'
+    oldFile: !uuid '28ba8ee99c30b4f9c6cfab360156582ce88fcb41'
   /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco:
-    newFile: !uuid '19eecaffd2b9be4db883929cb7c45efef96a903b'
-    oldFile: !uuid '9b6f78d7c664134f1ecddda48b1ce441893447e3'
-  /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco/Services:
-    newFile: !uuid '48a2502cd4248c8eb4ceca3a1b64158ecafc5384'
-    oldFile: !uuid 'c15d556b4eac58d043fe9694cda1ffe19dc521cd'
-  /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco/Services/DictService.cs:
-    newFile: !uuid 'af7bf38369cf7aa3843dbf79442e055b753f1762'
-    oldFile: !uuid '3735acbe9f39b7d6fb377063a665a8e7b07437a7'
+    newFile: !uuid 'b5c40a786e4b7ee263505f11f6eb35958cbf5194'
+    oldFile: !uuid '19eecaffd2b9be4db883929cb7c45efef96a903b'
+  /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco/BootstrapAdmin.DataAccess.PetaPoco.csproj:
+    newFile: !uuid '60a6aa58e070d566fcdf7001ce641b9da8af91d7'
+    oldFile: !uuid 'cb3fe3fa36870e5c9046b361e153f7a4b02ad543'
   /src/blazor/admin/BootstrapAdmin.Web:
-    newFile: !uuid '934c732b80e297e859ea2dec59c324ee1ebca844'
-    oldFile: !uuid '9cc316bae9b54ebd51e64f0a5a7a4b3d246aeb9f'
-  /src/blazor/admin/BootstrapAdmin.Web.Core:
-    newFile: !uuid '3e01af09e3a3002e0261a28600d752a62c34f3e8'
-    oldFile: !uuid '2bbff8582be0759ac271359f262b1240f7c99a38'
-  /src/blazor/admin/BootstrapAdmin.Web.Core/IDict.cs:
-    newFile: !uuid '496b973a5b37f36db3d17056f6c8627913a2a02a'
-    oldFile: !uuid '62d62365b9a7b57aec1b63e3b5f8fc14cedae931'
-  /src/blazor/admin/BootstrapAdmin.Web/Pages:
-    newFile: !uuid 'fe16ed377708ceef7419a1531e4de47d1c6c85de'
-    oldFile: !uuid '1f92038086c56106170dcdc93ca92daa13f21841'
-  /src/blazor/admin/BootstrapAdmin.Web/Pages/Admin:
-    newFile: !uuid '48a791987ca95459a4085cd0e6b8578b6b07c9da'
-    oldFile: !uuid '4e2bf853bff8ac007426f4b1727d4b54d58eac97'
-  /src/blazor/admin/BootstrapAdmin.Web/Pages/Admin/Dicts.razor:
-    newFile: !uuid '8daa438ad6178dbf025bb4518c6287c08720de91'
-    oldFile: !uuid 'ecf167d9b8866c4be9d48af0a3e4296aac229ebe'
-  /src/blazor/admin/BootstrapAdmin.Web/Pages/Admin/Dicts.razor.cs:
-    newFile: !uuid '740fe7fab38b834fc4b26fc7b9a6f3a4c259d597'
-    oldFile: !uuid '3ef64fa1ef9b649d8b24ce07f652bdad688d7cff'
-gitCommitId: !uuid '3c7ce9cf24d20836821c8bb69b97cfdc89d1e3d0'
+    newFile: !uuid '0c856dea9042e36ce0e59f28f2796fe697eca3a5'
+    oldFile: !uuid '934c732b80e297e859ea2dec59c324ee1ebca844'
+  /src/blazor/admin/BootstrapAdmin.Web/BootstrapAdmin.db:
+    newFile: !uuid 'f4d823b34c7c753311fe89df06b4b097b54ecaff'
+    oldFile: !uuid '7f013fa1b02d97a278dea9e0c1e3fe7fa3f4a9af'
+gitCommitId: !uuid '541a2714b799bf9a7f1f8d3ea753fa66e58c0b45'
 renames: {
   }
-revisionId: 2633
+revisionId: 2634
