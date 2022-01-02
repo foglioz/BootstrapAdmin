@@ -3,27 +3,27 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid '85299a94023033dab9f3937c44678369ab68f0c1'
-    oldFile: !uuid '560c019aecc08dfc9df82b9034e0a5d6ba94de53'
+    newFile: !uuid '5190e086f13d88cd1a8a294c8434e19bec56bac5'
+    oldFile: !uuid '85299a94023033dab9f3937c44678369ab68f0c1'
   /src/blazor:
-    newFile: !uuid 'dcffc5317a4f825f52e59bf6f87058e8eadf5bb7'
-    oldFile: !uuid '579cc02d17d58fcc91addf6dc00b31859d1fe68b'
+    newFile: !uuid 'de1703eb299eb4c2ab1f269dd0939d02612fbb4a'
+    oldFile: !uuid 'dcffc5317a4f825f52e59bf6f87058e8eadf5bb7'
   /src/blazor/admin:
-    newFile: !uuid '08682489ce1c80d06701e48bf278e856f3520d68'
-    oldFile: !uuid '5977a21f79b50f5a7d587163f166b1fc352e711e'
+    newFile: !uuid '220764d2f44e56f25a5f45e93351e97d6141b09b'
+    oldFile: !uuid '08682489ce1c80d06701e48bf278e856f3520d68'
   /src/blazor/admin/BootstrapAdmin.Web:
-    newFile: !uuid '180b12a810af638365d3d164bed0dc5293fa004c'
-    oldFile: !uuid '343c102adac3b927d63d380fdbfffdfcb3c00f8d'
-  /src/blazor/admin/BootstrapAdmin.Web/Pages:
-    newFile: !uuid '701140e6ac267805b33e93476f7187016d4622a5'
-    oldFile: !uuid 'cd157f2363ce039c7c2dba79aeda5bf320245737'
-  /src/blazor/admin/BootstrapAdmin.Web/Pages/Admin:
-    newFile: !uuid 'bc6ce4d90b0707954863e03d90f1ee4b411cd633'
-    oldFile: !uuid 'c3b4f54a70482d9f5bf53793eb4295ae27044fa5'
-  /src/blazor/admin/BootstrapAdmin.Web/Pages/Admin/Healths.razor.cs:
-    newFile: !uuid '520e1ea545fe047ec4e28bdf2b88e57a200fc532'
-    oldFile: !uuid '4d7246af082b75b43657736f45313ca5a0645ee6'
-gitCommitId: !uuid 'c633dd4a8127ce4a5a272a29ea4fe72479ac3158'
+    newFile: !uuid '14dbdaea02ee5365065bb3152804aea2c34dbb33'
+    oldFile: !uuid '180b12a810af638365d3d164bed0dc5293fa004c'
+  /src/blazor/admin/BootstrapAdmin.Web/Components:
+    newFile: !uuid '195934883c448fa0762bdd310ba6ffdac76aed24'
+    oldFile: !uuid '07d32055572f62aefac6f41a1b23814853ff885f'
+  /src/blazor/admin/BootstrapAdmin.Web/Components/HealthCheckDetails.razor:
+    newFile: !uuid 'be86d4c06e325e5ee773d06be3c8e7ac9d6e670d'
+    oldFile: null
+  /src/blazor/admin/BootstrapAdmin.Web/Components/HealthCheckDetails.razor.cs:
+    newFile: !uuid '7bf37ee5ad779ca12c929e6c244fdd5d3dc224bf'
+    oldFile: null
+gitCommitId: !uuid '383eaaf14e31f8e0b3a751497d6d08e83b548d26'
 renames: {
   }
-revisionId: 2671
+revisionId: 2672
