@@ -3,51 +3,27 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid '9851d36be4ea166387ee30b80753ade1c06cc7df'
-    oldFile: !uuid '41bd4631039bf3a42cb57723b4007c1b12ba480e'
+    newFile: !uuid '560c019aecc08dfc9df82b9034e0a5d6ba94de53'
+    oldFile: !uuid '9851d36be4ea166387ee30b80753ade1c06cc7df'
   /src/blazor:
-    newFile: !uuid '7307e61682dfd728519cc0e1f7b6cbdef0783679'
-    oldFile: !uuid 'c785c8fd0003530f5883f43159325ab714bad206'
+    newFile: !uuid '579cc02d17d58fcc91addf6dc00b31859d1fe68b'
+    oldFile: !uuid '7307e61682dfd728519cc0e1f7b6cbdef0783679'
   /src/blazor/admin:
-    newFile: !uuid '65944344aed591119a252ad37622ebec76835401'
-    oldFile: !uuid '1aeea9f10e8dd0948da7f02219b5c243bbbde59e'
+    newFile: !uuid '5977a21f79b50f5a7d587163f166b1fc352e711e'
+    oldFile: !uuid '65944344aed591119a252ad37622ebec76835401'
   /src/blazor/admin/BootstrapAdmin.Web:
-    newFile: !uuid '722b9540ab72ac8f7ec1a1a3fe6498533f800206'
-    oldFile: !uuid 'fa8d6351ad62d6c2477150243234f6dce733109c'
-  /src/blazor/admin/BootstrapAdmin.Web/wwwroot:
-    newFile: !uuid '553e117a957a7ca3bac5d5227e34b3c082e40440'
-    oldFile: !uuid 'e4c7ce109833ab803ce056bd69584791ffafe07f'
-  /src/blazor/admin/BootstrapAdmin.Web/wwwroot/html:
-    newFile: !uuid 'afd565aa354da69c54e55ffdfcf4925ecb5f7c81'
-    oldFile: null
-  /src/blazor/admin/BootstrapAdmin.Web/wwwroot/html/Healths-UI.html:
-    newFile: !uuid 'cef3b71015ccd6c492c6798444fb3bbe39d27196'
-    oldFile: null
-  /src/blazor/admin/BootstrapAdmin.Web/wwwroot/libs:
-    newFile: !uuid 'bb0c682413712636f74ed71cb6b35e0694f96294'
-    oldFile: !uuid 'f9e44328c1b8c3dfa8380b870eeb6840ebe93099'
-  /src/blazor/admin/BootstrapAdmin.Web/wwwroot/libs/bootstrap-table:
-    newFile: !uuid '06f802a56d630670175494ad963fe6461002383e'
-    oldFile: null
-  /src/blazor/admin/BootstrapAdmin.Web/wwwroot/libs/bootstrap-table/bootstrap-table.css:
-    newFile: !uuid 'c2e84a247e5d2c034a8bf0cbca6c6ebbf4ebef93'
-    oldFile: null
-  /src/blazor/admin/BootstrapAdmin.Web/wwwroot/libs/bootstrap-table/bootstrap-table.js:
-    newFile: !uuid '41e7c68099bd8fc2ed200689b2b65ad768b3af01'
-    oldFile: null
-  /src/blazor/admin/BootstrapAdmin.Web/wwwroot/libs/bootstrap-table/bootstrap-table.min.css:
-    newFile: !uuid 'ed99570880c1246428f95082c5823e3ba8ad9cb3'
-    oldFile: null
-  /src/blazor/admin/BootstrapAdmin.Web/wwwroot/libs/bootstrap-table/bootstrap-table.min.js:
-    newFile: !uuid 'f15f3bef30101b9a75dc6da55362a45e1f560de5'
-    oldFile: null
-  /src/blazor/admin/BootstrapAdmin.Web/wwwroot/libs/healths.js:
-    newFile: !uuid '66b4197a864a782f7f94c569b35006bf86d22f12'
-    oldFile: null
-  /src/blazor/admin/BootstrapAdmin.Web/wwwroot/libs/longbow.common.js:
-    newFile: !uuid '8661857c3b8cb3b512d28326c642ac94d3314dec'
-    oldFile: null
-gitCommitId: !uuid '0bf9f2a4b50ee271b727af1434cf26dfb85d6833'
+    newFile: !uuid '343c102adac3b927d63d380fdbfffdfcb3c00f8d'
+    oldFile: !uuid '722b9540ab72ac8f7ec1a1a3fe6498533f800206'
+  /src/blazor/admin/BootstrapAdmin.Web/HealthChecks:
+    newFile: !uuid '82a32f6cfd718c6881e387cc51dc991bdfec96cb'
+    oldFile: !uuid 'c01dc363d920a34e5653f84c2c47da722b533a66'
+  /src/blazor/admin/BootstrapAdmin.Web/HealthChecks/GiteeHttpClient.cs:
+    newFile: !uuid '1621c6f69e2cbb48abc0e0046d7ae19d6ebeb108'
+    oldFile: !uuid 'd3b543663cf5799c283a0b9f5195779103fff8ec'
+  /src/blazor/admin/BootstrapAdmin.Web/HealthChecks/GiteeHttpHealthCheck.cs:
+    newFile: !uuid 'ab753a44b75b309b88e74be9a7c426d327014ae4'
+    oldFile: !uuid '65196565d9fd018498ab90c8576f9a2c5af829db'
+gitCommitId: !uuid '490c8f87ebf7242657396430013c7e93e1c5c873'
 renames: {
   }
-revisionId: 2669
+revisionId: 2670
