@@ -3,27 +3,21 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid '45d8073a7fd7399fbf6bb97c0bb3071120864704'
-    oldFile: !uuid '05db6a45afe47ed6a3603f3d213c0db0b325f426'
+    newFile: !uuid '5a92fb805a9f0bcce759dd019f9761e2fa61cc16'
+    oldFile: !uuid '45d8073a7fd7399fbf6bb97c0bb3071120864704'
   /src/blazor:
-    newFile: !uuid '74c735f640e3e0e0893b071459f7b9b912b562b7'
-    oldFile: !uuid '2220eece14009d7f921478fe225700d1d6d74942'
+    newFile: !uuid 'eb91d9e3b0a8eaa56230ff0b52bb7154fda6d0fb'
+    oldFile: !uuid '74c735f640e3e0e0893b071459f7b9b912b562b7'
   /src/blazor/admin:
-    newFile: !uuid '895650e3c95f265033b7491e888f205b1b887b0e'
-    oldFile: !uuid 'f9583e7013c3cb4b8d7e8d5ff1ca3c456205064f'
-  /src/blazor/admin/BootstrapAdmin.Web:
-    newFile: !uuid 'e40186e9d1c8d6ad663ae6599674b820571346ba'
-    oldFile: !uuid '9a231fce39e84a66f8f6e817d665c93bfc58bcf7'
-  /src/blazor/admin/BootstrapAdmin.Web/Pages:
-    newFile: !uuid 'c9bc3fadc54fce5f12f0a1dec1ba1101065c417d'
-    oldFile: !uuid '8da8cf8fd2fb9ce8bed775a11f9a667aedf80a87'
-  /src/blazor/admin/BootstrapAdmin.Web/Pages/Admin:
-    newFile: !uuid '9e2bda2065ef70b4427dddf8dab6e4fe8c17e3bb'
-    oldFile: !uuid 'f45a1899a8e350b06300b1ab810ff0e52b5598d1'
-  /src/blazor/admin/BootstrapAdmin.Web/Pages/Admin/Healths.razor.cs:
-    newFile: !uuid '6a7afd4ce29e479f9bf623c2a150ef2a88a3689f'
-    oldFile: !uuid '50dbc2c009f37ae02fd8c0c731c735f2cc68532e'
-gitCommitId: !uuid '8e4066e6e235b51901c1157e273bca821bc3e598'
+    newFile: !uuid 'ea73545b8778dec9530d5d1c08169b0c91c8e269'
+    oldFile: !uuid '895650e3c95f265033b7491e888f205b1b887b0e'
+  /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco:
+    newFile: !uuid 'd90f5c5f95687ae2bff9e005e8736068d222cd17'
+    oldFile: !uuid '1feec7cfa59685b5aead9dd7f819614726e7c0a3'
+  /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco/BootstrapAdminConventionMapper.cs:
+    newFile: !uuid 'ace911fb3b15d2d0ac97598e25cd0395358e258b'
+    oldFile: !uuid 'e8e7f13a9f831801e9ce8adf775986724b0b7862'
+gitCommitId: !uuid '794d90731a7ba0e8daa35af0a43c2795a9011d11'
 renames: {
   }
-revisionId: 2683
+revisionId: 2684
