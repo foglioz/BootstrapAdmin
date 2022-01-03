@@ -3,33 +3,24 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid '035ca746d4112afe48da75d808aedbafff28b5b1'
-    oldFile: !uuid '94c95ca3e2955492c3944ea10d1043a7941fb0fe'
+    newFile: !uuid '25868ea929003ac0d325a4287791c8c24bfd9f93'
+    oldFile: !uuid '035ca746d4112afe48da75d808aedbafff28b5b1'
   /src/blazor:
-    newFile: !uuid '7a81eb40dddcb07dd195bc2d7e0968776e9c79db'
-    oldFile: !uuid 'b38eddf02fb9f65ed11deafa847d7628a4dc281c'
+    newFile: !uuid '858be35885c5a899d3fb3fb1c167e10d37d5aa3e'
+    oldFile: !uuid '7a81eb40dddcb07dd195bc2d7e0968776e9c79db'
   /src/blazor/admin:
-    newFile: !uuid 'fc7030086ef33cd882a661f31077094937bc7239'
-    oldFile: !uuid '0b794d7954835077771f2bdeb616d9b793223d45'
+    newFile: !uuid '3bcef663ffdd7f752e07b65c84602c2f592e9c1e'
+    oldFile: !uuid 'fc7030086ef33cd882a661f31077094937bc7239'
   /src/blazor/admin/BootstrapAdmin.Web:
-    newFile: !uuid 'df1668063b38205a3f015892f8881cf69233b609'
-    oldFile: !uuid 'cd397c603a92a7d2fb9dd3d2b3aaf9d91df8cb5f'
+    newFile: !uuid '78aceb734c4d0aa82588b1182c55daee27873d92'
+    oldFile: !uuid 'df1668063b38205a3f015892f8881cf69233b609'
   /src/blazor/admin/BootstrapAdmin.Web/Components:
-    newFile: !uuid 'e7c52f6a7717de95f4083457ca2106b3c5cefab8'
-    oldFile: !uuid '5a73987950860afe2ee35af7c2cd735319e619f7'
+    newFile: !uuid '099f305b92f18a155e10950f3ff0848615f0569e'
+    oldFile: !uuid 'e7c52f6a7717de95f4083457ca2106b3c5cefab8'
   /src/blazor/admin/BootstrapAdmin.Web/Components/AdminTable.razor:
-    newFile: !uuid '82476f6612f63181f82c2602f7498a3eae78ecc9'
-    oldFile: !uuid '885993a0a3598d05ce576752ba852f7763d25c0c'
-  /src/blazor/admin/BootstrapAdmin.Web/wwwroot:
-    newFile: !uuid 'aa5b98563205c41b5a7f6079ef7c1e7fb85cd8e6'
-    oldFile: !uuid '8a43e05fa88a421687891700b5430923c96202bd'
-  /src/blazor/admin/BootstrapAdmin.Web/wwwroot/images:
-    newFile: !uuid '1e6dd2ccabc5a20b7615d1f44b723c16cf4f8db3'
-    oldFile: !uuid '7064ad5bcb72b9519d5aff7ca57946436e477616'
-  /src/blazor/admin/BootstrapAdmin.Web/wwwroot/images/empty.svg:
-    newFile: !uuid 'bac1d28e023ae9af9b9f7d531be53d704fd0a53f'
-    oldFile: null
-gitCommitId: !uuid 'b062a01afb32ca5904779400a6b23c470f1a2b0a'
+    newFile: !uuid '083cc82a6faa914169215897d1cd5bcd83fd825d'
+    oldFile: !uuid '82476f6612f63181f82c2602f7498a3eae78ecc9'
+gitCommitId: !uuid '56733878da115f0fa1acad6d2f367b743e89c3d2'
 renames: {
   }
-revisionId: 2678
+revisionId: 2679
