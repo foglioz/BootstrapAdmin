@@ -3,27 +3,24 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid 'facdefb640d914d5e2c0f77660fdc85478d9b481'
-    oldFile: !uuid 'dce6a3e4fe992e475cd6f3f09fbccea757688a44'
+    newFile: !uuid '718ab1d09ba19cfaeba781ac87370c2f8eeaf4c8'
+    oldFile: !uuid 'facdefb640d914d5e2c0f77660fdc85478d9b481'
   /src/blazor:
-    newFile: !uuid '3b91ad4af23b6e8d1f927155e73a9af9e09d6e0d'
-    oldFile: !uuid 'fe50cb6a0e9feb38f46bdf4d4345eb2e6522286a'
+    newFile: !uuid 'e2c4739def2912d4548f2cb47b6e0e5dbb742a11'
+    oldFile: !uuid '3b91ad4af23b6e8d1f927155e73a9af9e09d6e0d'
   /src/blazor/admin:
-    newFile: !uuid '233e7e463810bb774c470b323eafb6aa0742a1e3'
-    oldFile: !uuid '89990b63f14ea932bc674e485794e50a7336680a'
-  /src/blazor/admin/BootStarpAdmin.DataAccess.FreeSql:
-    newFile: !uuid '3d117292a1b5cd771c3dd4cb9d9fa17e6c5ffff5'
-    oldFile: !uuid 'edd6304a2f9259cc4b4c452f4b0e492bc43a2d10'
-  /src/blazor/admin/BootStarpAdmin.DataAccess.FreeSql/Extensions:
-    newFile: !uuid 'd07bf597f4f0ce03fbd893adea51704a775974d9'
-    oldFile: !uuid '00c7b99d682a9d6f587c34c54238e87ac39596e2'
-  /src/blazor/admin/BootStarpAdmin.DataAccess.FreeSql/Extensions/ServiceCollectionExtensions.cs:
-    newFile: !uuid 'abba9dcb46326b412ef944651a987a35ceecb5a5'
-    oldFile: null
-  /src/blazor/admin/BootStarpAdmin.DataAccess.FreeSql/Extensions/ServicesExtensions.cs:
-    newFile: null
-    oldFile: !uuid '92f63853207f939c135e883e3b1074178e187f2e'
-gitCommitId: !uuid 'b281d05c5dc5f554218f0b9eab49c8565a518b9b'
-renames:
-  /src/blazor/admin/BootStarpAdmin.DataAccess.FreeSql/Extensions/ServiceCollectionExtensions.cs: /src/blazor/admin/BootStarpAdmin.DataAccess.FreeSql/Extensions/ServicesExtensions.cs
-revisionId: 2728
+    newFile: !uuid '5e80dc4560f9c1aea23e046ddffbc9d8af6b9d18'
+    oldFile: !uuid '233e7e463810bb774c470b323eafb6aa0742a1e3'
+  /src/blazor/admin/BootstrapAdmin.Web.Core:
+    newFile: !uuid 'bff3c7dd0e39db9489af8ae2ccbd8678b2645eaa'
+    oldFile: !uuid 'ba037272acf49a61f4aa09fd78e376a43f130564'
+  /src/blazor/admin/BootstrapAdmin.Web.Core/Services:
+    newFile: !uuid '32b4919de9068a01afd4e9ca03c311361ad91661'
+    oldFile: !uuid 'd2adbc2897e42580cebb2725927ef5bf6d25154a'
+  /src/blazor/admin/BootstrapAdmin.Web.Core/Services/DefaultCacheManager.cs:
+    newFile: !uuid '2e0d6899c81b106b7c6ed6e3da552761f11b1f8d'
+    oldFile: !uuid 'ef2116537a625b94178b39db051ce129d31a4b77'
+gitCommitId: !uuid 'f712b0ab0e2a643adf6164d4c3e33dcd7b916cca'
+renames: {
+  }
+revisionId: 2729
