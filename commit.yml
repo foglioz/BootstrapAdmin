@@ -3,24 +3,27 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid '3e066b2e0a6f3c4065841e15e2adbe1e197c7d3f'
-    oldFile: !uuid '1479fc0a98c024e9dd70ee8d5e2e9a9490d57fd2'
+    newFile: !uuid 'a9a1b009b9cf1c728866209608cd0b7bf0357aee'
+    oldFile: !uuid '3e066b2e0a6f3c4065841e15e2adbe1e197c7d3f'
   /src/blazor:
-    newFile: !uuid 'f134b323fb5f72ca929edc466b7b9130628cd416'
-    oldFile: !uuid '7325ef5980d73ab04adc3ac2d38d3201682f1214'
+    newFile: !uuid 'f5c7521cf1f729c1288d844c7042085f0b02d9d4'
+    oldFile: !uuid 'f134b323fb5f72ca929edc466b7b9130628cd416'
   /src/blazor/admin:
-    newFile: !uuid '1a68523de074748aa120c942d6cac85752456d37'
-    oldFile: !uuid '93978688c2f5381892703a7816cd6e91f50eb90b'
-  /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco:
-    newFile: !uuid '590ae56e3027fd383da20b6239d69017c445d449'
-    oldFile: !uuid 'cc15813c18a4bfecf2bb1ae6b0b29c83da0bc6c0'
-  /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco/Services:
-    newFile: !uuid '844e4c5557a30ee2e3448e7de2922bd6f2a8e461'
-    oldFile: !uuid 'f2d2f676d932177ca015d30ec3daf9fd99e8d515'
-  /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco/Services/DictService.cs:
-    newFile: !uuid '548bd090588e9451d4b891f91ae3e4b242ccd822'
-    oldFile: !uuid '88dc145a8c23ea9174be7ce053d5cc41c24a5217'
-gitCommitId: !uuid 'bb6aa0723e49246a91ce23ccd1c3d80ae60a71ef'
+    newFile: !uuid '93dce12d2796a2e07430998177a0a42ecc440263'
+    oldFile: !uuid '1a68523de074748aa120c942d6cac85752456d37'
+  /src/blazor/admin/BootstrapAdmin.Web:
+    newFile: !uuid '81a5969edb1a1bf0c622aca7f0dc0626094d5293'
+    oldFile: !uuid '7bda78d647b44ddecf24222221bacab1cabb6489'
+  /src/blazor/admin/BootstrapAdmin.Web/wwwroot:
+    newFile: !uuid 'e24bcc9ab6fb38ecca5de223d3b226c52a75774d'
+    oldFile: !uuid '2a868b9640c4a8f37dd468d4f0fd214fbe4dc2b8'
+  /src/blazor/admin/BootstrapAdmin.Web/wwwroot/js:
+    newFile: !uuid 'f85b2451b7c7ec3d4702d5107f7190f1693a47d3'
+    oldFile: !uuid '92c0752772e435fddb0b7e67d05978f3f1432a5f'
+  /src/blazor/admin/BootstrapAdmin.Web/wwwroot/js/admin.js:
+    newFile: !uuid '40f4de8480bc6ef6c20e226291a9c69a77a2465d'
+    oldFile: !uuid '009b2fc7a7516b56b921c795b26bd7012aa4423b'
+gitCommitId: !uuid '81ce2b70e02e29edd970bf548bcfc440ecc2a3de'
 renames: {
   }
-revisionId: 2731
+revisionId: 2732
