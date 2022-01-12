@@ -3,21 +3,27 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid '8cff34b66271fd0e562e569d80bf19ec7aadc8d4'
-    oldFile: !uuid 'be14769230e9327c199b670c65d9e851d7acef5e'
+    newFile: !uuid 'd81786a8827bc4b4c5ac70d06e3e35732a9ad6e7'
+    oldFile: !uuid '8cff34b66271fd0e562e569d80bf19ec7aadc8d4'
   /src/blazor:
-    newFile: !uuid '4310533df721606d150211f917754acb3c7cafd6'
-    oldFile: !uuid 'e41280f3d6b8361493aa85635c0825c7c477e9f0'
+    newFile: !uuid 'b5a1d93b5e252b7ddab860168d24b94091215d30'
+    oldFile: !uuid '4310533df721606d150211f917754acb3c7cafd6'
   /src/blazor/admin:
-    newFile: !uuid 'd483e769fb1bc7eadcf2b0f91fbff40766b0aa5c'
-    oldFile: !uuid '8d619fcaae199da4be9205fecb9a5acda28ed530'
+    newFile: !uuid '087e283f12a1e2540fa0f20a9b59352d1e2599fe'
+    oldFile: !uuid 'd483e769fb1bc7eadcf2b0f91fbff40766b0aa5c'
   /src/blazor/admin/BootstrapAdmin.Web:
-    newFile: !uuid '780142d9da885bc48be6b019b0a56b673f0c1331'
-    oldFile: !uuid '1d250d84e1d3d3f574ffeaf67b338d976d6d7612'
-  /src/blazor/admin/BootstrapAdmin.Web/BootstrapAdmin.db:
-    newFile: !uuid '86d51b253039f5686db93a38b25283b3928ac13e'
-    oldFile: !uuid '661b75a4f3807d4268c89589154db6a1b884f66a'
-gitCommitId: !uuid 'e148aa5c575df58980c95520040d726e2b44a993'
+    newFile: !uuid '71375497e100e970587d1549c232567727cb7652'
+    oldFile: !uuid '780142d9da885bc48be6b019b0a56b673f0c1331'
+  /src/blazor/admin/BootstrapAdmin.Web/Pages:
+    newFile: !uuid 'fd43c72111eba4b7f7a75357c3d138eb43125f0d'
+    oldFile: !uuid 'e5540efac2953d98b223990b31482a2256ea97a9'
+  /src/blazor/admin/BootstrapAdmin.Web/Pages/Admin:
+    newFile: !uuid '4a669ccec9315c36ac18d13522b6e07032ec550e'
+    oldFile: !uuid 'b02a20e1eed67aa9d9a3725f6f44ab8bf4325cb4'
+  /src/blazor/admin/BootstrapAdmin.Web/Pages/Admin/Settings.razor:
+    newFile: !uuid '1939683cf7327c855051640be433f91ab18f8191'
+    oldFile: !uuid '1bbfce7e990d563042341f8d950c111b30a9cc9e'
+gitCommitId: !uuid 'e79b2d30070269f909b8442782a33db91c1d504a'
 renames: {
   }
-revisionId: 2738
+revisionId: 2739
