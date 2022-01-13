@@ -3,30 +3,21 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid '9edbcf8fb50b445b88c80c81e24f3438d84857d4'
-    oldFile: !uuid '11f713f9f34b192965ebd3fac968239d1d9b5b88'
+    newFile: !uuid 'fe125628a90d98a4b5a2906e433a53038f45448c'
+    oldFile: !uuid '9edbcf8fb50b445b88c80c81e24f3438d84857d4'
   /src/blazor:
-    newFile: !uuid 'df6eb2bf18a65ae6170ea2f099e9638d853ba3d9'
-    oldFile: !uuid '7bddcff8bfcbb3978799876ddcc2e814bdac9c85'
+    newFile: !uuid 'a2ea4a004a946a17ebe0cb97a71b4e93464f4c9b'
+    oldFile: !uuid 'df6eb2bf18a65ae6170ea2f099e9638d853ba3d9'
   /src/blazor/admin:
-    newFile: !uuid 'a55439029cb7b91739bfbba007db351c84f6c80a'
-    oldFile: !uuid '945de51a1335d14de53a5fb6a7a6904bba25ddf3'
-  /src/blazor/admin/BootStarpAdmin.DataAccess.FreeSql:
-    newFile: !uuid '3aee91f58b7ca7b2a3f428610b51e82497aae7a4'
-    oldFile: !uuid '497644fad47d2bcc6c583787f5ff263ba9e64627'
-  /src/blazor/admin/BootStarpAdmin.DataAccess.FreeSql/BootStarpAdmin.DataAccess.FreeSql.csproj:
-    newFile: !uuid '07f8fdc11e03b6cbf0ced9e589b1824d31f67ca1'
-    oldFile: !uuid '442f934fdac94c39b6235dd8897a86e923e1c45e'
-  /src/blazor/admin/BootStarpAdmin.DataAccess.FreeSql/Service:
-    newFile: !uuid 'a91c5d28563eec90749eec6783fbde05ea31dd14'
-    oldFile: !uuid 'd0309d8adcb7638a425056207baffdc6d7b23426'
-  /src/blazor/admin/BootStarpAdmin.DataAccess.FreeSql/Service/DictService.cs:
-    newFile: !uuid '00397f82fe188d30b0fc6a39b7e2d95c58e280b9'
-    oldFile: !uuid 'dfa7b993ca81a1cb4efe259e2eaf98db8cb99116'
-  /src/blazor/admin/BootStarpAdmin.DataAccess.FreeSql/Service/UserService.cs:
-    newFile: !uuid '01d3128c0fa780c9b95781fa4ab58963c3c0f7d4'
-    oldFile: !uuid '1fac461a9a951c12067edd86bbd87130d83cbf59'
-gitCommitId: !uuid '5bd40bd4873d955ff09288c8c07799dbbcbb228e'
+    newFile: !uuid '58f98f293cfe36544d3a4623c6fea9be8ae4ca42'
+    oldFile: !uuid 'a55439029cb7b91739bfbba007db351c84f6c80a'
+  /src/blazor/admin/BootStarpAdmin.DataAccess.SqlSugar:
+    newFile: !uuid '666a0d80843f64ee8c2cf01cebe6c77f562c5aa4'
+    oldFile: !uuid '1406cc0e8b32143fa03d5913280e65b7dc0d57a3'
+  /src/blazor/admin/BootStarpAdmin.DataAccess.SqlSugar/BootStarpAdmin.DataAccess.SqlSugar.csproj:
+    newFile: !uuid '062977ea9720e321db6313f99f05fe8b82d219ce'
+    oldFile: !uuid 'd0f276648f015ff9e6c34d88ff36876e7a19a2f8'
+gitCommitId: !uuid '01c2857be6b95551baaf01dac34dc8af9ead2906'
 renames: {
   }
-revisionId: 2744
+revisionId: 2745
