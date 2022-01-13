@@ -3,21 +3,30 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid 'fe125628a90d98a4b5a2906e433a53038f45448c'
-    oldFile: !uuid '9edbcf8fb50b445b88c80c81e24f3438d84857d4'
+    newFile: !uuid '67f71447b604bc6139200835d1ae9a4247518f42'
+    oldFile: !uuid 'fe125628a90d98a4b5a2906e433a53038f45448c'
   /src/blazor:
-    newFile: !uuid 'a2ea4a004a946a17ebe0cb97a71b4e93464f4c9b'
-    oldFile: !uuid 'df6eb2bf18a65ae6170ea2f099e9638d853ba3d9'
+    newFile: !uuid 'f89f802f042a07655db4539d51be7341010e5d64'
+    oldFile: !uuid 'a2ea4a004a946a17ebe0cb97a71b4e93464f4c9b'
   /src/blazor/admin:
-    newFile: !uuid '58f98f293cfe36544d3a4623c6fea9be8ae4ca42'
-    oldFile: !uuid 'a55439029cb7b91739bfbba007db351c84f6c80a'
-  /src/blazor/admin/BootStarpAdmin.DataAccess.SqlSugar:
-    newFile: !uuid '666a0d80843f64ee8c2cf01cebe6c77f562c5aa4'
-    oldFile: !uuid '1406cc0e8b32143fa03d5913280e65b7dc0d57a3'
-  /src/blazor/admin/BootStarpAdmin.DataAccess.SqlSugar/BootStarpAdmin.DataAccess.SqlSugar.csproj:
-    newFile: !uuid '062977ea9720e321db6313f99f05fe8b82d219ce'
-    oldFile: !uuid 'd0f276648f015ff9e6c34d88ff36876e7a19a2f8'
-gitCommitId: !uuid '01c2857be6b95551baaf01dac34dc8af9ead2906'
+    newFile: !uuid '1a5e40d46b5abafa1db66e21d5335948a7a80202'
+    oldFile: !uuid '58f98f293cfe36544d3a4623c6fea9be8ae4ca42'
+  /src/blazor/admin/BootstrapAdmin.Caching:
+    newFile: !uuid 'b3f3fcd22de6e6dc485e76949935e28c3c065d71'
+    oldFile: !uuid '8a3cf4b3180ebf00d0eacc39cb28440b2b8c2559'
+  /src/blazor/admin/BootstrapAdmin.Caching/CacheManager.cs:
+    newFile: !uuid '550d7337ddea7812da54df3a9981db086285492d'
+    oldFile: !uuid 'eb1dcd509511ed73df945f4284a6b6fe8b34ca8d'
+  /src/blazor/admin/BootstrapAdmin.Caching/ICacheManager.cs:
+    newFile: !uuid '90806355e6dc14f700e537eb23328c2fffe37a3e'
+    oldFile: !uuid 'f58d6df85726f2c69e4e567ad830ed3ee4e9d9d2'
+  /src/blazor/admin/BootstrapAdmin.Caching/Services:
+    newFile: !uuid 'e8e759394aaad5f0407c5c62a99d6ee0effd6a2f'
+    oldFile: !uuid '759b8abe45e64c9c83dd93a7ee654046138f574e'
+  /src/blazor/admin/BootstrapAdmin.Caching/Services/DefaultCacheManager.cs:
+    newFile: !uuid '8c089b0539c63816ea67c6f12b18cb245e40ef79'
+    oldFile: !uuid '30232489bac1f92baa804aedfb30a043282cf92c'
+gitCommitId: !uuid '4695b8e17e52fdaf86e14a3f954e18fc62f8814c'
 renames: {
   }
-revisionId: 2745
+revisionId: 2746
