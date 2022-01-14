@@ -3,51 +3,33 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid 'c693719d3aa81685aedb31573c5663ec6f1aa2c7'
-    oldFile: !uuid 'f58682f54ea8ab5fbf2a12ce9248d1567ca0962f'
+    newFile: !uuid '9b2d29b740c47d0d446c85e8868780cb63647d8b'
+    oldFile: !uuid 'c693719d3aa81685aedb31573c5663ec6f1aa2c7'
   /src/blazor:
-    newFile: !uuid 'cd0ec9e0562ad7e6aa72c96bb4cbe55bc124727e'
-    oldFile: !uuid '08b980d683797ab6d07df588480361a834094f38'
+    newFile: !uuid 'ecc4d1f9f10894aff16992b689b20853c486ba4f'
+    oldFile: !uuid 'cd0ec9e0562ad7e6aa72c96bb4cbe55bc124727e'
   /src/blazor/admin:
-    newFile: !uuid 'c4f38ec87beac2c31520d3a15bd08f05b0494c7b'
-    oldFile: !uuid '6f4726fa3285eac56833c8e548c873e43ac0384e'
-  /src/blazor/admin/BootstrapAdmin.DataAccess.Models:
-    newFile: !uuid '71aae3191dac640b20babe98c3507d9c9e1670a2'
-    oldFile: !uuid 'de92fbcc9ffb621007a1461e879feb2939d50ef6'
-  /src/blazor/admin/BootstrapAdmin.DataAccess.Models/AppInfo.cs:
-    newFile: !uuid '20c952df0384f88a23fd3496cde880371b5d0c42'
-    oldFile: !uuid '8e2e49d2d8fbb5c65415659fcd1da8af8d7fb75c'
-  /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco:
-    newFile: !uuid '4f0d7d54e68fbb133230da88332d37cab75bbd2a'
-    oldFile: !uuid 'c18d25b04fe99d5548071adb929357d4a1a7d902'
-  /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco/Services:
-    newFile: !uuid '9cfcc98e7332aa43a4586d9acd0ef9a8995a8669'
-    oldFile: !uuid '988f3b6ff4ddd04bea1345d05a8c5b25ab5c5034'
-  /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco/Services/DictService.cs:
-    newFile: !uuid 'b0980a4dd88daea6ff6e9f7556451d573df5dbc5'
-    oldFile: !uuid '06936fc4b3a28477a6761eb4ad0b12ff2ac7a1b9'
+    newFile: !uuid 'c7adf7b52802f170e8b1d85a255cf67a1b67fc68'
+    oldFile: !uuid 'c4f38ec87beac2c31520d3a15bd08f05b0494c7b'
   /src/blazor/admin/BootstrapAdmin.Web:
-    newFile: !uuid 'c75ff3d896c7952d816f177683475eaf7c6ec2c6'
-    oldFile: !uuid '4d12fd5b49353721ebc13165c1b6bfd7a232c157'
-  /src/blazor/admin/BootstrapAdmin.Web.Core:
-    newFile: !uuid '4002c9675792e437906b3b8fd07b24f156133603'
-    oldFile: !uuid '28f8e3b158065298a4c4a6602856dccf18b477df'
-  /src/blazor/admin/BootstrapAdmin.Web.Core/IDict.cs:
-    newFile: !uuid '1bab27a819395ad8710729db1422b1393e2baa06'
-    oldFile: !uuid '66289deb3c95771667d3b0694ef7c4521e6cc55e'
+    newFile: !uuid '58db06047dc84c719ad8516fdee1b4ef16608bd4'
+    oldFile: !uuid 'c75ff3d896c7952d816f177683475eaf7c6ec2c6'
+  /src/blazor/admin/BootstrapAdmin.Web/Extensions:
+    newFile: !uuid '9df9423f69a19b88fc9410df7ef3130c68503c6e'
+    oldFile: !uuid '366ea96d9df2df1b9ae2815d4195d0620b8717aa'
+  /src/blazor/admin/BootstrapAdmin.Web/Extensions/WebHostExtensions.cs:
+    newFile: !uuid 'bc999ad61b0736a55e2f74d5d7bdfc1d422d1265'
+    oldFile: null
   /src/blazor/admin/BootstrapAdmin.Web/Pages:
-    newFile: !uuid '74f39810daeabce6d18105915de70ee742dfe938'
-    oldFile: !uuid '7a1026284e8e318a9d6ef31525c83ed2a6d70b14'
+    newFile: !uuid '65c1e7ac62690e6a82402904ad0d81eb7af4c4cc'
+    oldFile: !uuid '74f39810daeabce6d18105915de70ee742dfe938'
   /src/blazor/admin/BootstrapAdmin.Web/Pages/Admin:
-    newFile: !uuid '9b4b4971d7e064331d34d8a954e4b00777290188'
-    oldFile: !uuid 'fcab52166b95a7cd7a5857d3c133357d0db27443'
-  /src/blazor/admin/BootstrapAdmin.Web/Pages/Admin/Settings.razor:
-    newFile: !uuid 'a8fcba0ceb46dae7da0541eb97b4733d52050a75'
-    oldFile: !uuid '8316264b98e80aab658d51f86b31c165df5dfa2b'
-  /src/blazor/admin/BootstrapAdmin.Web/Pages/Admin/Settings.razor.cs:
-    newFile: !uuid 'd6567291eb3281fab2096ff2bdca64e88a532edb'
-    oldFile: !uuid '652c71af5787cfb64e29fdc70a67188331b37fe2'
-gitCommitId: !uuid 'fb0d42b02ea089bcb7b4e8c91a82df703072b31b'
+    newFile: !uuid '9e1e3cf6afe09c5bb264510f85ec34f2ef5189b6'
+    oldFile: !uuid '9b4b4971d7e064331d34d8a954e4b00777290188'
+  /src/blazor/admin/BootstrapAdmin.Web/Pages/Admin/Profiles.razor.cs:
+    newFile: !uuid '953a5a486b49ecb5fed1956d007e20658103c927'
+    oldFile: !uuid 'b425e73fafbf8c48f110338fa9aafdda583852a2'
+gitCommitId: !uuid 'a4599b835ecb8689393f9f4e9553636aa0734314'
 renames: {
   }
-revisionId: 2759
+revisionId: 2760
