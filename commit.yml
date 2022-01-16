@@ -3,30 +3,30 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid '4a34b24bf9b5d11dd085531ccc1345d726d7c0a7'
-    oldFile: !uuid 'a01de7c93a6594c832dc4f9224643b0eb3419f65'
+    newFile: !uuid 'fa74ec2f73c81667672966e05084fe8a56818d6c'
+    oldFile: !uuid '4a34b24bf9b5d11dd085531ccc1345d726d7c0a7'
   /src/blazor:
-    newFile: !uuid '02469c92b5e4ead76f7712b1913391b7d48b2eaf'
-    oldFile: !uuid '861c803d8f6c9f093de935277b3e2424f4ccff00'
+    newFile: !uuid '8c9b170a4ce0dda7b692f0e4be41e560ffe8c4f7'
+    oldFile: !uuid '02469c92b5e4ead76f7712b1913391b7d48b2eaf'
   /src/blazor/admin:
-    newFile: !uuid '60df9c32d76ffe0b81182c16831cadfb5165faee'
-    oldFile: !uuid '94da31396965473c219f31f7db688a293aafe354'
+    newFile: !uuid 'fb29fe86f02625233c5fe9eafc112036364186d0'
+    oldFile: !uuid '60df9c32d76ffe0b81182c16831cadfb5165faee'
   /src/blazor/admin/BootstrapAdmin.Web:
-    newFile: !uuid '35d4948a4854fbef1f7ec3813ba07a9bd3924090'
-    oldFile: !uuid 'd68659dc6196fe8678406750d18df892f47faf17'
+    newFile: !uuid '4c2cccd2c467fb8e36d9f93fe35ec9280fbecb57'
+    oldFile: !uuid '35d4948a4854fbef1f7ec3813ba07a9bd3924090'
   /src/blazor/admin/BootstrapAdmin.Web/Pages:
-    newFile: !uuid 'd8d258355062b96240c854237c90192c9a7847af'
-    oldFile: !uuid '4ac16037271760cb945e58bfefafe101baa781d9'
+    newFile: !uuid '7357b93856754a0dd95ef4cabe37af4bf99a9a83'
+    oldFile: !uuid 'd8d258355062b96240c854237c90192c9a7847af'
   /src/blazor/admin/BootstrapAdmin.Web/Pages/Admin:
-    newFile: !uuid '156287c40921af957b474d4844811aa803d0c384'
-    oldFile: !uuid '46f752086e3152dabd54b9a5b41a335e76a6a5de'
-  /src/blazor/admin/BootstrapAdmin.Web/Pages/Admin/SQL.razor:
-    newFile: !uuid '121a9b5a2db1649dadf0306cffceeea314b16079'
+    newFile: !uuid '3cd3fd9f642ef3ca6b5b3bce398aac6fce88b667'
+    oldFile: !uuid '156287c40921af957b474d4844811aa803d0c384'
+  /src/blazor/admin/BootstrapAdmin.Web/Pages/Admin/Logs.razor:
+    newFile: !uuid '9b6b2b59848c9bc33bd36a2cf676566baa049500'
     oldFile: null
-  /src/blazor/admin/BootstrapAdmin.Web/Pages/Admin/SQL.razor.cs:
-    newFile: !uuid '7d5634bec9e5e01e3089bc48751985f4d1eb5b2f'
+  /src/blazor/admin/BootstrapAdmin.Web/Pages/Admin/Logs.razor.cs:
+    newFile: !uuid 'cd250f2239ce479a88e22910595c545395a2cce0'
     oldFile: null
-gitCommitId: !uuid '09146b9acf56ae75bbee0412ce0316787c3aac5d'
+gitCommitId: !uuid 'b04d45b62448b0f29b2054aea54cccc4191acb5d'
 renames: {
   }
-revisionId: 2784
+revisionId: 2785
