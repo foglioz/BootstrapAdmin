@@ -3,30 +3,24 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid '446dc113af95ad30b4b11f41ad0ab0ffbbdb2f0c'
-    oldFile: !uuid '67ccf7a6a9dd14b46ae47890dac49113b07c5da1'
+    newFile: !uuid '9cef4f2b537df0ea97c8280e935c90e97a380d6c'
+    oldFile: !uuid '446dc113af95ad30b4b11f41ad0ab0ffbbdb2f0c'
   /src/blazor:
-    newFile: !uuid '830d276bc415d64195e377bdcd393f2f10b282c1'
-    oldFile: !uuid 'e4e38ed05574424f08e8a747cb0eef969b48adaf'
+    newFile: !uuid 'e3bc8a1fe42ded454c47e566d305394df4c5d2ff'
+    oldFile: !uuid '830d276bc415d64195e377bdcd393f2f10b282c1'
   /src/blazor/admin:
-    newFile: !uuid '98bea89ce4439a1c0d24dd3d338db17e59321c98'
-    oldFile: !uuid '21f5c45a3490371a746a7e7889c1fa9028b82e6c'
+    newFile: !uuid '4e4874e48a0170653dd51846b0f686de157cbddf'
+    oldFile: !uuid '98bea89ce4439a1c0d24dd3d338db17e59321c98'
   /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco:
-    newFile: !uuid 'c882b4adeef4ffc92d440c99139f1248e4627637'
-    oldFile: !uuid '3e5411bf95b64c1e748531598a9bcd6d5f2b07c7'
+    newFile: !uuid 'c2b38dc68b309caff155fb44e842fe3ab345353a'
+    oldFile: !uuid 'c882b4adeef4ffc92d440c99139f1248e4627637'
   /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco/Services:
-    newFile: !uuid '3321c6d18b21d3c0e9c3703602d4e4e1249b78dc'
-    oldFile: !uuid '1e61d1d049567bf62c14a49931a43949f25a7bb4'
+    newFile: !uuid '54fdbda4e5ea5ff4c0c503163647011cd21f4be8'
+    oldFile: !uuid '3321c6d18b21d3c0e9c3703602d4e4e1249b78dc'
   /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco/Services/DictService.cs:
-    newFile: !uuid '04739d33ce69f55b83878917e238d8476930f382'
-    oldFile: !uuid 'c68e7c306a95a1a03a63b42d02c08d0c088a69fe'
-  /src/blazor/admin/BootstrapAdmin.Web.Core:
-    newFile: !uuid '344d85fbb5ca6ec9d334cb25b1fe198d0f459b60'
-    oldFile: !uuid 'bd1c20c9d42778f1ac7d4ead0f7661cf9400beee'
-  /src/blazor/admin/BootstrapAdmin.Web.Core/IDict.cs:
-    newFile: !uuid '07400e33f0c30470338decbd67f04f6c8b992786'
-    oldFile: !uuid '5d313262c10d749b13c4721b8eeaf101b357c0fb'
-gitCommitId: !uuid '35ed1f654ff10915cb7cb5c3d62960d47350d71f'
+    newFile: !uuid '1f929fa293ae54b5863f07495b415a8746fffa10'
+    oldFile: !uuid '04739d33ce69f55b83878917e238d8476930f382'
+gitCommitId: !uuid '6840c1d851cf64f9c7c63f77fb3e848dc23cc348'
 renames: {
   }
-revisionId: 2794
+revisionId: 2795
