@@ -3,21 +3,30 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid '7545dfd6be194d01d5a1d498cdc354dcfcf62300'
-    oldFile: !uuid '9cef4f2b537df0ea97c8280e935c90e97a380d6c'
+    newFile: !uuid '32a0e0dd9b5ac82241e14d135b3549bfb9b46523'
+    oldFile: !uuid '7545dfd6be194d01d5a1d498cdc354dcfcf62300'
   /src/blazor:
-    newFile: !uuid '4b1bd178b6e47abcf26cbc06079f05807a1628df'
-    oldFile: !uuid 'e3bc8a1fe42ded454c47e566d305394df4c5d2ff'
+    newFile: !uuid '17ac113ca9c3a36e61bca47d72e612d4d12f1429'
+    oldFile: !uuid '4b1bd178b6e47abcf26cbc06079f05807a1628df'
   /src/blazor/admin:
-    newFile: !uuid '9c73e14899c9b44c2ef21c379e3c227c13855a1f'
-    oldFile: !uuid '4e4874e48a0170653dd51846b0f686de157cbddf'
-  /src/blazor/admin/BootstrapAdmin.Web:
-    newFile: !uuid '4b91a611d639b36393e5be0c42bed9c986b2dc2f'
-    oldFile: !uuid 'bbaa14fa973eaecbf363594e33e3ef9bb6081500'
-  /src/blazor/admin/BootstrapAdmin.Web/BootstrapAdmin.db:
-    newFile: !uuid 'a3aede9278cb9964aea364b8bc5aa0a139012dc8'
-    oldFile: !uuid '72ad3894c90c907a51326704631cc8a68ad3eb3e'
-gitCommitId: !uuid '05f0d1d344f9aaf901c89ee3d050e1221a7f5a53'
+    newFile: !uuid '0a413296149d7a4403a70803b44710c98837d3b9'
+    oldFile: !uuid '9c73e14899c9b44c2ef21c379e3c227c13855a1f'
+  /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco:
+    newFile: !uuid 'da5d50f3e5d68b5f6fb95a776fd39193e6dbc4af'
+    oldFile: !uuid 'c2b38dc68b309caff155fb44e842fe3ab345353a'
+  /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco/Services:
+    newFile: !uuid 'f0eaa9f91ed86e7a0dc1e83623a3a4293d19c3f8'
+    oldFile: !uuid '54fdbda4e5ea5ff4c0c503163647011cd21f4be8'
+  /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco/Services/NavigationService.cs:
+    newFile: !uuid '967112a75f283a03f0bead7e671cdac297843e4a'
+    oldFile: !uuid '820d1d17bf3166aae23c0ce1941a5db46f816a30'
+  /src/blazor/admin/BootstrapAdmin.Web.Core:
+    newFile: !uuid '1f0795be80e2c1b1838e73daad9dabba173543f1'
+    oldFile: !uuid '344d85fbb5ca6ec9d334cb25b1fe198d0f459b60'
+  /src/blazor/admin/BootstrapAdmin.Web.Core/INavigation.cs:
+    newFile: !uuid '4ed9007480d453eb553c01e11911a170e34dc40e'
+    oldFile: !uuid 'b54e246f4f552f117a1e0842c30f389f4b67d837'
+gitCommitId: !uuid '267d0e68bde6ca8d1b9df15672ee9bd7e508006c'
 renames: {
   }
-revisionId: 2796
+revisionId: 2797
