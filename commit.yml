@@ -3,27 +3,27 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid 'a0891d400d05e283703f5af43e0a9c6399880c03'
-    oldFile: !uuid '32a0e0dd9b5ac82241e14d135b3549bfb9b46523'
+    newFile: !uuid 'b1dc54782557b3f95fe1c39ed6f005ad564ab50b'
+    oldFile: !uuid 'a0891d400d05e283703f5af43e0a9c6399880c03'
   /src/blazor:
-    newFile: !uuid '4972642a705ce5f94b34d32aec8d732e64b75c4b'
-    oldFile: !uuid '17ac113ca9c3a36e61bca47d72e612d4d12f1429'
+    newFile: !uuid '49032bb8dbd692ef77e979912c662b0749da4dd2'
+    oldFile: !uuid '4972642a705ce5f94b34d32aec8d732e64b75c4b'
   /src/blazor/admin:
-    newFile: !uuid 'b48714d765f509c8d8d0cc97fa516f5781245a16'
-    oldFile: !uuid '0a413296149d7a4403a70803b44710c98837d3b9'
+    newFile: !uuid '64a44c6a812b8ed8ce24b44ef026bc7dbffaa655'
+    oldFile: !uuid 'b48714d765f509c8d8d0cc97fa516f5781245a16'
   /src/blazor/admin/BootstrapAdmin.Web:
-    newFile: !uuid '8499042dcc73c59ef94a992a4d5ea025f6272df3'
-    oldFile: !uuid '4b91a611d639b36393e5be0c42bed9c986b2dc2f'
+    newFile: !uuid 'b9155e25c238fac5564e5c8c7be728c0fb0951c5'
+    oldFile: !uuid '8499042dcc73c59ef94a992a4d5ea025f6272df3'
   /src/blazor/admin/BootstrapAdmin.Web/Components:
-    newFile: !uuid '7397d3e9defdf49abbdff4b3625c300f484c3f57'
-    oldFile: !uuid '40cdd24c1abe106b6105457057c78159ac3ae6b5'
-  /src/blazor/admin/BootstrapAdmin.Web/Components/AdminCard.razor:
-    newFile: !uuid '0682ea0dea6df9c535179e441c534e25d6536626'
-    oldFile: !uuid 'a7aefadcd76982cc2604d04bc7d117fa6669caee'
-  /src/blazor/admin/BootstrapAdmin.Web/Components/AdminCard.razor.cs:
-    newFile: !uuid '1f6cedcdaf47bbe1a9d69f93fa1e7e8b7150823f'
-    oldFile: !uuid 'e1fe28cb8a986b948c58a65372c3626c6ed44821'
-gitCommitId: !uuid 'cacea459c13af8bc05c9691c8048ea4f527def28'
+    newFile: !uuid 'a7cb93457d53508886c05412785980c5aab22f0f'
+    oldFile: !uuid '7397d3e9defdf49abbdff4b3625c300f484c3f57'
+  /src/blazor/admin/BootstrapAdmin.Web/Components/AdminTable.razor:
+    newFile: !uuid 'a28c1749537c076dac42df6c80eae1750b8167f3'
+    oldFile: !uuid '1877309591f04db4f30b796c6faa9c7c12495d33'
+  /src/blazor/admin/BootstrapAdmin.Web/Components/AdminTable.razor.cs:
+    newFile: !uuid 'c779eeb0a53492adcfb5d6a7a9c213322766a283'
+    oldFile: !uuid '9b81072587855ae9797c86ff6c944b39ae25467d'
+gitCommitId: !uuid '3a0525f11f1d8b6d7610655dfb2f0d56b142d05d'
 renames: {
   }
-revisionId: 2798
+revisionId: 2799
