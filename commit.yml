@@ -3,24 +3,21 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid '9cef4f2b537df0ea97c8280e935c90e97a380d6c'
-    oldFile: !uuid '446dc113af95ad30b4b11f41ad0ab0ffbbdb2f0c'
+    newFile: !uuid '7545dfd6be194d01d5a1d498cdc354dcfcf62300'
+    oldFile: !uuid '9cef4f2b537df0ea97c8280e935c90e97a380d6c'
   /src/blazor:
-    newFile: !uuid 'e3bc8a1fe42ded454c47e566d305394df4c5d2ff'
-    oldFile: !uuid '830d276bc415d64195e377bdcd393f2f10b282c1'
+    newFile: !uuid '4b1bd178b6e47abcf26cbc06079f05807a1628df'
+    oldFile: !uuid 'e3bc8a1fe42ded454c47e566d305394df4c5d2ff'
   /src/blazor/admin:
-    newFile: !uuid '4e4874e48a0170653dd51846b0f686de157cbddf'
-    oldFile: !uuid '98bea89ce4439a1c0d24dd3d338db17e59321c98'
-  /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco:
-    newFile: !uuid 'c2b38dc68b309caff155fb44e842fe3ab345353a'
-    oldFile: !uuid 'c882b4adeef4ffc92d440c99139f1248e4627637'
-  /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco/Services:
-    newFile: !uuid '54fdbda4e5ea5ff4c0c503163647011cd21f4be8'
-    oldFile: !uuid '3321c6d18b21d3c0e9c3703602d4e4e1249b78dc'
-  /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco/Services/DictService.cs:
-    newFile: !uuid '1f929fa293ae54b5863f07495b415a8746fffa10'
-    oldFile: !uuid '04739d33ce69f55b83878917e238d8476930f382'
-gitCommitId: !uuid '6840c1d851cf64f9c7c63f77fb3e848dc23cc348'
+    newFile: !uuid '9c73e14899c9b44c2ef21c379e3c227c13855a1f'
+    oldFile: !uuid '4e4874e48a0170653dd51846b0f686de157cbddf'
+  /src/blazor/admin/BootstrapAdmin.Web:
+    newFile: !uuid '4b91a611d639b36393e5be0c42bed9c986b2dc2f'
+    oldFile: !uuid 'bbaa14fa973eaecbf363594e33e3ef9bb6081500'
+  /src/blazor/admin/BootstrapAdmin.Web/BootstrapAdmin.db:
+    newFile: !uuid 'a3aede9278cb9964aea364b8bc5aa0a139012dc8'
+    oldFile: !uuid '72ad3894c90c907a51326704631cc8a68ad3eb3e'
+gitCommitId: !uuid '05f0d1d344f9aaf901c89ee3d050e1221a7f5a53'
 renames: {
   }
-revisionId: 2795
+revisionId: 2796
