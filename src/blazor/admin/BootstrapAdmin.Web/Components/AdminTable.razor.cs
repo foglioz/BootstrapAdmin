@@ -1,4 +1,6 @@
-﻿using BootstrapAdmin.Web.Models;
+﻿using Bootstrap.Security.Blazor;
+using BootstrapAdmin.Web.Core.Services;
+using BootstrapAdmin.Web.Services;
 
 namespace BootstrapAdmin.Web.Components
 {
@@ -24,7 +26,7 @@ namespace BootstrapAdmin.Web.Components
         /// 
         /// </summary>
         [Parameter]
-        public List<string>? SortList { get; set; }
+        public string? SortString { get; set; }
 
         /// <summary>
         /// 
@@ -189,5 +191,23 @@ namespace BootstrapAdmin.Web.Components
         /// <returns></returns>
         /// <exception cref="NotImplementedException"></exception>
         public Task QueryAsync() => Instance.QueryAsync();
+
+        [Inject]
+        [NotNull]
+        private IBootstrapAdminService? AdminService { get; set; }
+
+        [Inject]
+        [NotNull]
+        private NavigationManager? NavigationManager { get; set; }
+
+        [Inject]
+        [NotNull]
+        private BootstrapAppContext? AppContext { get; set; }
+
+        private bool AuthorizeButton(string operate)
+        {
+            var url = NavigationManager.ToBaseRelativePath(NavigationManager.Uri);
+            return AdminService.AuhorizingBlock(AppContext.UserName, url, operate);
+        }
     }
 }

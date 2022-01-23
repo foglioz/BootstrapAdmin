@@ -14,6 +14,19 @@ public interface IDict
     List<Dict> GetAll();
 
     /// <summary>
+    /// 
+    /// </summary>
+    /// <returns></returns>
+    string? GetIpLocatorName();
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="name"></param>
+    /// <returns></returns>
+    string? GetIpLocatorUrl(string? name);
+
+    /// <summary>
     /// 获得 配置所有的 App 集合
     /// </summary>
     /// <returns></returns>
@@ -148,18 +161,246 @@ public interface IDict
     /// 
     /// </summary>
     /// <returns></returns>
-    string RetrieveIconFolderPath();
+    string GetIconFolderPath();
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <returns></returns>
+    string GetDefaultIcon();
 
     /// <summary>
     /// 通过指定 appId 获得配置首页地址
     /// </summary>
     /// <param name="appId"></param>
     /// <returns></returns>
-    string? GetHomeUrlByAppId(string? appId = null);
+    string? GetHomeUrlByAppId(string appId);
 
     /// <summary>
     /// 是否开启默认应用
     /// </summary>
     /// <returns></returns>
     bool GetEnableDefaultApp();
+
+    /// <summary>
+    /// 是否开启侧边栏设置
+    /// </summary>
+    /// <returns></returns>
+    bool GetAppSiderbar();
+
+    /// <summary>
+    /// 保存侧边栏设置
+    /// </summary>
+    /// <returns></returns>
+    bool SaveAppSiderbar(bool value);
+
+    /// <summary>
+    /// 是否开启标题设置
+    /// </summary>
+    /// <returns></returns>
+    bool GetAppTitle();
+
+    /// <summary>
+    /// 保存标题设置
+    /// </summary>
+    /// <returns></returns>
+    bool SaveAppTitle(bool value);
+
+    /// <summary>
+    /// 是否开启固定表头设置
+    /// </summary>
+    /// <returns></returns>
+    bool GetAppFixHeader();
+
+    /// <summary>
+    /// 保存固定表头设置
+    /// </summary>
+    /// <returns></returns>
+    bool SaveAppFixHeader(bool value);
+
+    /// <summary>
+    /// 是否开启健康检查设置
+    /// </summary>
+    /// <returns></returns>
+    bool GetAppHealthCheck();
+
+    /// <summary>
+    /// 保存健康检查设置
+    /// </summary>
+    /// <returns></returns>
+    bool SaveAppHealthCheck(bool value);
+
+    /// <summary>
+    /// 是否开启手机认证设置
+    /// </summary>
+    /// <returns></returns>
+    bool GetAppMobileLogin();
+
+    /// <summary>
+    /// 保存手机认证设置
+    /// </summary>
+    /// <returns></returns>
+    bool SaveAppMobileLogin(bool value);
+
+    /// <summary>
+    /// 是否开启 OAuth 认证设置
+    /// </summary>
+    /// <returns></returns>
+    bool GetAppOAuthLogin();
+
+    /// <summary>
+    /// 保存 OAuth 认证设置
+    /// </summary>
+    /// <returns></returns>
+    bool SaveAppOAuthLogin(bool value);
+
+    /// <summary>
+    /// 是否开启自动锁屏设置
+    /// </summary>
+    /// <returns></returns>
+    bool GetAutoLockScreen();
+
+    /// <summary>
+    /// 保存自动锁屏设置
+    /// </summary>
+    /// <returns></returns>
+    bool SaveAutoLockScreen(bool value);
+
+    /// <summary>
+    /// 获得自动锁屏间隔时间
+    /// </summary>
+    /// <returns></returns>
+    int GetAutoLockScreenInterval();
+
+    /// <summary>
+    /// 保存自动锁屏间隔时间
+    /// </summary>
+    /// <returns></returns>
+    bool SaveAutoLockScreenInterval(int value);
+
+    /// <summary>
+    /// 获得地理位置服务
+    /// </summary>
+    /// <returns></returns>
+    Dictionary<string, string> GetIpLocators();
+
+    /// <summary>
+    /// 获得当前地理位置服务
+    /// </summary>
+    /// <returns></returns>
+    string? GetIpLocator();
+
+    /// <summary>
+    /// 设置当前地理位置服务
+    /// </summary>
+    /// <returns></returns>
+    bool SaveCurrentIp(string value);
+
+    /// <summary>
+    /// 获得 Cookie 过期时间
+    /// </summary>
+    /// <returns></returns>
+    int GetCookieExpired();
+
+    /// <summary>
+    /// 设置 Cookie 过期时间
+    /// </summary>
+    /// <returns></returns>
+    bool SaveCookieExpired(int value);
+
+    /// <summary>
+    /// 获得程序异常保留时长
+    /// </summary>
+    /// <returns></returns>
+    int GetExceptionExpired();
+
+    /// <summary>
+    /// 设置程序异常保留时长
+    /// </summary>
+    /// <returns></returns>
+    bool SaveExceptionExpired(int value);
+
+    /// <summary>
+    /// 获得操作日志保留时长
+    /// </summary>
+    /// <returns></returns>
+    int GetOperateExpired();
+
+    /// <summary>
+    /// 设置操作日志保留时长
+    /// </summary>
+    /// <returns></returns>
+    bool SaveOperateExpired(int value);
+
+    /// <summary>
+    /// 获得登录日志保留时长
+    /// </summary>
+    /// <returns></returns>
+    int GetLoginExpired();
+
+    /// <summary>
+    /// 设置登录日志保留时长
+    /// </summary>
+    /// <returns></returns>
+    bool SaveLoginExpired(int value);
+
+    /// <summary>
+    /// 获得访问日志保留时长
+    /// </summary>
+    /// <returns></returns>
+    int GetAccessExpired();
+
+    /// <summary>
+    /// 设置访问日志保留时长
+    /// </summary>
+    /// <returns></returns>
+    bool SaveAccessExpired(int value);
+
+    /// <summary>
+    /// 获得 IP 请求缓存时长
+    /// </summary>
+    /// <returns></returns>
+    int GetIPCacheExpired();
+
+    /// <summary>
+    /// 设置 IP 请求缓存时长
+    /// </summary>
+    /// <returns></returns>
+    bool SaveIPCacheExpired(int value);
+
+    /// <summary>
+    /// 获得前台应用
+    /// </summary>
+    /// <returns></returns>
+    Dictionary<string, string>? GetClients();
+
+    /// <summary>
+    /// 获得前台应用
+    /// </summary>
+    /// <returns></returns>
+    string GetClientUrl(string name);
+
+    /// <summary>
+    /// 获得前台应用
+    /// </summary>
+    /// <returns></returns>
+    bool ExistsAppId(string appId);
+
+    /// <summary>
+    /// 添加前台应用
+    /// </summary>
+    /// <returns></returns>
+    bool SaveClient(ClientApp client);
+
+    /// <summary>
+    /// 获得前台应用配置
+    /// </summary>
+    /// <returns></returns>
+    ClientApp GetClient(string appId);
+
+    /// <summary>
+    /// 删除前台应用配置
+    /// </summary>
+    /// <returns></returns>
+    bool DeleteClient(string appId);
 }

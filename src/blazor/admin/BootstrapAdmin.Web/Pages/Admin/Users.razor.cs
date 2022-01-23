@@ -1,6 +1,7 @@
 ﻿using BootstrapAdmin.DataAccess.Models;
 using BootstrapAdmin.Web.Core;
 using BootstrapAdmin.Web.Extensions;
+using BootstrapAdmin.Web.Services;
 using BootstrapAdmin.Web.Validators;
 
 namespace BootstrapAdmin.Web.Pages.Admin;
@@ -29,6 +30,19 @@ public partial class Users
     [Inject]
     [NotNull]
     private IUser? UserService { get; set; }
+
+
+    [Inject]
+    [NotNull]
+    private INavigation? NavigationService { get; set; }
+
+    [Inject]
+    [NotNull]
+    private NavigationManager? NavigationManager { get; set; }
+
+    [Inject]
+    [NotNull]
+    private BootstrapAppContext? AppContext { get; set; }
 
     private static bool GetDisabled(string? id) => !string.IsNullOrEmpty(id);
 

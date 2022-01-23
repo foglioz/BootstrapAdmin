@@ -1,4 +1,5 @@
-﻿using BootstrapAdmin.Web.Core.Services;
+﻿using BootstrapAdmin.Web;
+using BootstrapAdmin.Web.Core.Services;
 using BootstrapAdmin.Web.HealthChecks;
 using BootstrapAdmin.Web.Services;
 using BootstrapAdmin.Web.Services.SMS;
@@ -23,13 +24,11 @@ namespace Microsoft.Extensions.DependencyInjection
             services.AddLogging(logging => logging.AddFileLogger().AddCloudLogger().AddDBLogger(ExceptionsHelper.Log));
             services.AddCors();
             services.AddResponseCompression();
+            services.AddControllers();
 
             // 增加后台任务
             services.AddTaskServices();
             services.AddHostedService<AdminTaskService>();
-
-            // 增加 缓存管理服务
-            services.AddCacheManager();
 
             // 增加 健康检查服务
             services.AddAdminHealthChecks();
@@ -42,6 +41,8 @@ namespace Microsoft.Extensions.DependencyInjection
 
             // 增加认证授权服务
             services.AddBootstrapAdminSecurity<AdminService>();
+
+            services.AddSwagger();
 
             // 增加 BootstrapApp 上下文服务
             services.AddScoped<BootstrapAppContext>();

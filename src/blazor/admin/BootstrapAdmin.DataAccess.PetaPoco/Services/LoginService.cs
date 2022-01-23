@@ -1,23 +1,40 @@
-﻿using BootstrapAdmin.Web.Core;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using BootstrapAdmin.DataAccess.Models;
+using BootstrapAdmin.Web.Core;
+using PetaPoco;
 
 namespace BootstrapAdmin.DataAccess.PetaPoco.Services;
 
 class LoginService : ILogin
 {
+    private IDatabase Database { get; }
+
+    public LoginService(IDatabase database) => Database = database;
+
     /// <summary>
     /// 
     /// </summary>
     /// <param name="userName"></param>
+    /// <param name="IP"></param>
+    /// <param name="OS"></param>
+    /// <param name="browser"></param>
+    /// <param name="address"></param>
+    /// <param name="userAgent"></param>
     /// <param name="result"></param>
     /// <returns></returns>
-    /// <exception cref="NotImplementedException"></exception>
-    public Task<bool> Log(string userName, bool result)
+    public bool Log(string userName, string? IP, string? OS, string? browser, string? address, string? userAgent, bool result)
     {
-        return Task.FromResult(true);
+        var loginUser = new LoginLog()
+        {
+            UserName = userName,
+            LoginTime = DateTime.Now,
+            Ip = IP,
+            City = address,
+            OS = OS,
+            Browser = browser,
+            UserAgent = userAgent,
+            Result = result ? "登录成功" : "登录失败"
+        };
+        Database.Insert(loginUser);
+        return true;
     }
 }

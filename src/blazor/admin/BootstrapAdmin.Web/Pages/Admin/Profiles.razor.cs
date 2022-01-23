@@ -37,7 +37,20 @@ public partial class Profiles
     [NotNull]
     private IUser? UserService { get; set; }
 
-    private List<UploadFile> PreviewFileList { get; } = new(new[] { new UploadFile { PrevUrl = "/images/Argo.png" } });
+    [Inject]
+    [NotNull]
+    private ToastService? ToastService { get; set; }
+
+    [Inject]
+    [NotNull]
+    private IWebHostEnvironment? WebHost { get; set; }
+
+    private List<UploadFile> PreviewFileList { get; } = new();
+
+    private string? DefaultLogo { get; set; }
+
+    [NotNull]
+    private string? DefaultLogoFolder { get; set; }
 
     /// <summary>
     /// 
@@ -51,39 +64,113 @@ public partial class Profiles
         {
             App = user?.App ?? AppContext.AppId,
             UserName = AppContext.UserName,
-            DisplayName = AppContext.DisplayName
+            DisplayName = AppContext.DisplayName,
+            Css = user?.Css
         };
         IsDemo = DictService.IsDemo();
         Apps = DictService.GetApps().ToSelectedItemList();
         Themes = DictService.GetThemes().ToSelectedItemList();
-    }
 
-    private Task OnSaveDisplayName(EditContext context)
-    {
-        return Task.CompletedTask;
-    }
+        DefaultLogo = DictService.GetDefaultIcon();
+        DefaultLogoFolder = DictService.GetIconFolderPath();
 
-    private Task OnSavePassword(EditContext context)
-    {
-        return Task.CompletedTask;
-    }
-
-    private Task OnSaveApp()
-    {
-        if (CurrentUser.App != null)
+        var logoFile = user?.Icon ?? DefaultLogo;
+        var logoFolder = DefaultLogoFolder;
+        CurrentUser.Icon = Path.Combine(logoFolder, logoFile);
+        var fileName = Path.Combine(WebHost.WebRootPath, logoFolder.Replace("/", "\\").TrimStart('\\'), logoFile);
+        if (File.Exists(fileName))
         {
-            UserService.SaveApp(AppContext.UserName, CurrentUser.App);
+            var uploadFile = new UploadFile()
+            {
+                FileName = logoFile,
+                PrevUrl = CurrentUser.Icon
+            };
+            var fi = new FileInfo(fileName);
+            uploadFile.Size = fi.Length;
+            PreviewFileList.Add(uploadFile);
         }
-        return Task.CompletedTask;
     }
 
-    private Task OnSaveTheme()
+    private async Task ShowToast(bool result, string title, string? content = "保存")
     {
-        return Task.CompletedTask;
+        if (result)
+        {
+            await ToastService.Success(title, $"{content}{title}成功");
+        }
+        else
+        {
+            await ToastService.Error(title, $"{content}{title}失败");
+        }
     }
 
-    private Task OnSaveIcon()
+    private async Task OnSaveDisplayName(EditContext context)
     {
-        return Task.CompletedTask;
+        var ret = UserService.SaveDisplayName(CurrentUser.DisplayName, CurrentUser.UserName);
+        await ShowToast(ret, "显示名称");
+    }
+
+    private async Task OnSavePassword(EditContext context)
+    {
+        var ret = UserService.ChangePassword(CurrentUser.UserName, CurrentUser.Password, CurrentUser.NewPassword);
+        await ShowToast(ret, "密码");
+    }
+
+    private async Task OnSaveApp()
+    {
+        var ret = UserService.SaveApp(AppContext.UserName, CurrentUser.App);
+        await ShowToast(ret, "默认应用");
+    }
+
+    private async Task OnSaveTheme()
+    {
+        var ret = string.IsNullOrEmpty(CurrentUser.Css) ? false : UserService.SaveTheme(AppContext.UserName, CurrentUser.Css);
+        await ShowToast(ret, "网站样式");
+    }
+
+    private async Task OnSaveIcon(UploadFile file)
+    {
+        // 保存到物理文件
+        var logoFile = $"{CurrentUser.UserName}{Path.GetExtension(file.OriginFileName)}";
+        var fileName = WebHost.CombineLogoFile(DefaultLogoFolder, logoFile);
+        if (File.Exists(fileName))
+        {
+            File.Delete(fileName);
+        }
+
+        // 文件大小 10 M
+        var ret = await file.SaveToFile(fileName, 10 * 1024 * 1000);
+
+        // 更新用户信息
+        if (ret)
+        {
+            ret = UserService.SaveLogo(CurrentUser.UserName, logoFile);
+
+            CurrentUser.Icon = Path.Combine(DefaultLogoFolder, logoFile);
+            PreviewFileList.Clear();
+            PreviewFileList.Add(new UploadFile()
+            {
+                PrevUrl = $"{CurrentUser.Icon}?v={DateTime.Now.Ticks}",
+                Size = file.Size,
+                FileName = logoFile
+            });
+        }
+        await ShowToast(ret, "用户头像");
+    }
+
+    private async Task<bool> OnDeleteIcon(UploadFile file)
+    {
+        var ret = false;
+        var logoFile = file.FileName;
+        if (!string.IsNullOrEmpty(logoFile))
+        {
+            var fileName = WebHost.CombineLogoFile(DefaultLogoFolder, logoFile);
+            if (!logoFile.Equals(DefaultLogo, StringComparison.OrdinalIgnoreCase) && File.Exists(fileName))
+            {
+                File.Delete(fileName);
+            }
+            ret = UserService.SaveLogo(CurrentUser.UserName, null);
+        }
+        await ShowToast(ret, "用户头像", "删除");
+        return ret;
     }
 }

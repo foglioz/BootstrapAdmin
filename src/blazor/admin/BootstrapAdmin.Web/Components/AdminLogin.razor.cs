@@ -1,4 +1,5 @@
 ﻿using BootstrapAdmin.Web.Core;
+using BootstrapAdmin.Web.Services;
 using Microsoft.JSInterop;
 
 namespace BootstrapAdmin.Web.Components;
@@ -6,7 +7,7 @@ namespace BootstrapAdmin.Web.Components;
 /// <summary>
 /// 
 /// </summary>
-public partial class AdminLogin
+public partial class AdminLogin : IDisposable
 {
     private string? Title { get; set; }
 
@@ -21,6 +22,8 @@ public partial class AdminLogin
     private ElementReference LoginForm { get; set; }
 
     private string? PostUrl { get; set; }
+
+    private JSInterop<AdminLogin>? Interop { get; set; }
 
     /// <summary>
     /// 
@@ -40,7 +43,25 @@ public partial class AdminLogin
 
     [Inject]
     [NotNull]
+    private ILogin? LoginService { get; set; }
+
+    [Inject]
+    [NotNull]
     private IJSRuntime? JSRuntime { get; set; }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    [Inject]
+    [NotNull]
+    private WebClientService? WebClientService { get; set; }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    [Inject]
+    [NotNull]
+    private IIPLocatorProvider? IPLocatorProvider { get; set; }
 
     private string? ClassString => CssBuilder.Default("login-wrap")
         .AddClass("is-mobile", UseMobileLogin)
@@ -85,7 +106,8 @@ public partial class AdminLogin
         if (firstRender)
         {
             // register javascript
-            await JSRuntime.InvokeVoidAsync("$.login", LoginForm, "api/Login");
+            Interop = new JSInterop<AdminLogin>(JSRuntime);
+            await Interop.InvokeVoidAsync(this, LoginForm, "login", "api/Login", nameof(Log));
         }
     }
 
@@ -103,5 +125,43 @@ public partial class AdminLogin
     void OnForgotPassword()
     {
 
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="userName"></param>
+    /// <param name="result"></param>
+    [JSInvokable]
+    public async Task Log(string userName, bool result)
+    {
+        var clientInfo = await WebClientService.GetClientInfo();
+        var city = "XX XX";
+        if (!string.IsNullOrEmpty(clientInfo.Ip))
+        {
+            city = await IPLocatorProvider.Locate(clientInfo.Ip);
+        }
+        LoginService.Log(userName, clientInfo.Ip, clientInfo.OS, clientInfo.Browser, city, clientInfo.UserAgent, result);
+    }
+
+    private void Dispose(bool disposing)
+    {
+        if (disposing)
+        {
+            if (Interop != null)
+            {
+                Interop.Dispose();
+                Interop = null;
+            }
+        }
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    public void Dispose()
+    {
+        Dispose(true);
+        GC.SuppressFinalize(this);
     }
 }

@@ -1,4 +1,6 @@
-﻿namespace Microsoft.AspNetCore.Builder;
+﻿using BootstrapAdmin.Web;
+
+namespace Microsoft.AspNetCore.Builder;
 
 /// <summary>
 /// 
@@ -15,8 +17,12 @@ public static class ApplicationBuilderExtensions
         // 开启健康检查
         builder.MapBootstrapHealthChecks();
 
+        builder.UseBootstrapBlazor();
+
         builder.UseAuthentication();
         builder.UseAuthorization();
+
+        builder.UseSwagger(builder.Configuration["SwaggerPathBase"].TrimEnd('/'));
 
         return builder;
     }
