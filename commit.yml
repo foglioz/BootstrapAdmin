@@ -3,30 +3,21 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid '16d177183383a6c2ff1d44ffc977bb275d17ff23'
-    oldFile: !uuid 'a99968ed8e258152148fc564f8c966ba4f716c72'
+    newFile: !uuid '80aa69baee671574d91e192bc14fd7327b8b9877'
+    oldFile: !uuid '16d177183383a6c2ff1d44ffc977bb275d17ff23'
   /src/blazor:
-    newFile: !uuid '4771cf4cc99587d9cc9ac6be5df1eb99237c887b'
-    oldFile: !uuid 'f1839bc23f48e663b97cc5fdc4ef1b5dd64bcf9e'
+    newFile: !uuid 'b00f8e6c40156ee9d5a3164cf730699a06363184'
+    oldFile: !uuid '4771cf4cc99587d9cc9ac6be5df1eb99237c887b'
   /src/blazor/admin:
-    newFile: !uuid '6e162ce1c2ac36712a0680d7506f77920de50a40'
-    oldFile: !uuid 'b85533d526c6ffeb63c3818cff18ba2c525c564b'
-  /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco:
-    newFile: !uuid 'd208ef1c503e9efae98f1ab4eca4e00b9f05a29e'
-    oldFile: !uuid '441a7d8e829fb7eb92a906076e8e75a2042ad6e6'
-  /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco/BootstrapAdmin.DataAccess.PetaPoco.csproj:
-    newFile: !uuid 'b73e89b78733487e1ac496ff6679e274b6db2576'
-    oldFile: !uuid 'd3b8ebe3ea106c63d6fd5206febb772570f1d45f'
-  /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco/BootstrapAdminConventionMapper.cs:
-    newFile: !uuid '429c737f3197b8e41640095977985822a5be887f'
-    oldFile: !uuid '0bbaa2da21573053c92559db2a0934ef0c0befd5'
-  /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco/Coverters:
-    newFile: null
-    oldFile: !uuid 'cebdb960c493ddaeb9d0253a78d2e9fda7f9352d'
-  /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco/Coverters/StringToEnumConverter.cs:
-    newFile: null
-    oldFile: !uuid '437ce0a5d4dce1fe95833b314d20764afb3a6c3d'
-gitCommitId: !uuid '8536fadf2cda4d1ec1437ea4b8ed9c5c929f24a8'
+    newFile: !uuid '342c4097ae4a1678387c8377b74235d9a5355785'
+    oldFile: !uuid '6e162ce1c2ac36712a0680d7506f77920de50a40'
+  /src/blazor/admin/BootstrapAdmin.Web:
+    newFile: !uuid 'c836cc71e7442c78422ea62c0b2a550914e29165'
+    oldFile: !uuid '8e37494c50eb8d124b388ccb378796886188d156'
+  /src/blazor/admin/BootstrapAdmin.Web/BootstrapAdmin.db:
+    newFile: !uuid '079d3c5bab170f970cee4e7aa6f9c849f7a32d89'
+    oldFile: !uuid '71c4a65b9a928be343a5c30660393fe03a40707e'
+gitCommitId: !uuid '65756b458c7d37ec52b6121bc9dfc727d7bf4ee6'
 renames: {
   }
-revisionId: 2828
+revisionId: 2829
