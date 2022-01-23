@@ -3,21 +3,30 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid 'a99968ed8e258152148fc564f8c966ba4f716c72'
-    oldFile: !uuid '0c78473c6548e58f56fe9159657e7bb3dd5c36d2'
+    newFile: !uuid '16d177183383a6c2ff1d44ffc977bb275d17ff23'
+    oldFile: !uuid 'a99968ed8e258152148fc564f8c966ba4f716c72'
   /src/blazor:
-    newFile: !uuid 'f1839bc23f48e663b97cc5fdc4ef1b5dd64bcf9e'
-    oldFile: !uuid 'b8c9acdf107b01ad29974d87f6aa623eadc1f72f'
+    newFile: !uuid '4771cf4cc99587d9cc9ac6be5df1eb99237c887b'
+    oldFile: !uuid 'f1839bc23f48e663b97cc5fdc4ef1b5dd64bcf9e'
   /src/blazor/admin:
-    newFile: !uuid 'b85533d526c6ffeb63c3818cff18ba2c525c564b'
-    oldFile: !uuid 'd76205a63a3591180f2960a9edbb479ca808d0eb'
+    newFile: !uuid '6e162ce1c2ac36712a0680d7506f77920de50a40'
+    oldFile: !uuid 'b85533d526c6ffeb63c3818cff18ba2c525c564b'
   /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco:
-    newFile: !uuid '441a7d8e829fb7eb92a906076e8e75a2042ad6e6'
-    oldFile: !uuid '6ada3c3bac0cce434a5d19725c2cec4cbf79be8f'
+    newFile: !uuid 'd208ef1c503e9efae98f1ab4eca4e00b9f05a29e'
+    oldFile: !uuid '441a7d8e829fb7eb92a906076e8e75a2042ad6e6'
   /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco/BootstrapAdmin.DataAccess.PetaPoco.csproj:
-    newFile: !uuid 'd3b8ebe3ea106c63d6fd5206febb772570f1d45f'
-    oldFile: !uuid 'ff308f6eabac5fd68fca182cd2a756efa6e4d8f6'
-gitCommitId: !uuid 'f0a3c85f435dd409543cfe15955abbefe09d1b29'
+    newFile: !uuid 'b73e89b78733487e1ac496ff6679e274b6db2576'
+    oldFile: !uuid 'd3b8ebe3ea106c63d6fd5206febb772570f1d45f'
+  /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco/BootstrapAdminConventionMapper.cs:
+    newFile: !uuid '429c737f3197b8e41640095977985822a5be887f'
+    oldFile: !uuid '0bbaa2da21573053c92559db2a0934ef0c0befd5'
+  /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco/Coverters:
+    newFile: null
+    oldFile: !uuid 'cebdb960c493ddaeb9d0253a78d2e9fda7f9352d'
+  /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco/Coverters/StringToEnumConverter.cs:
+    newFile: null
+    oldFile: !uuid '437ce0a5d4dce1fe95833b314d20764afb3a6c3d'
+gitCommitId: !uuid '8536fadf2cda4d1ec1437ea4b8ed9c5c929f24a8'
 renames: {
   }
-revisionId: 2827
+revisionId: 2828
