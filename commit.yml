@@ -3,27 +3,24 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid '49527c21f4340865de775c0e9aee689530ceb58b'
-    oldFile: !uuid 'bc543ad93666a9daa31731af08fff67c16b37c01'
+    newFile: !uuid 'a249374ca94d129a80da8d77891ef3d83031b004'
+    oldFile: !uuid '49527c21f4340865de775c0e9aee689530ceb58b'
   /src/blazor:
-    newFile: !uuid '6e39f4e17cc45800d9e4f10d5cc671233dfaa01b'
-    oldFile: !uuid 'aa8e537a767fbb0f56dc1049eaa28e2d7c4fa15a'
+    newFile: !uuid 'b0d55183f83b70ecb6302830e89e2acb9f247072'
+    oldFile: !uuid '6e39f4e17cc45800d9e4f10d5cc671233dfaa01b'
   /src/blazor/admin:
-    newFile: !uuid '9f22d8bef5e904aeb27a6892653d478ce7c6af88'
-    oldFile: !uuid '90cd2d6591a7c9945e643ebac9ccc88332db17ab'
-  /src/blazor/admin/BootstrapAdmin.Web:
-    newFile: !uuid '63852ed454053eac8e3d589ef1af8e04d8e5e591'
-    oldFile: !uuid '0ca12a0b2d5841e63391fcf4fdca072804402dc9'
-  /src/blazor/admin/BootstrapAdmin.Web/Shared:
-    newFile: !uuid '7b92a3ffc474601a584afb8db2236ca69337ae33'
-    oldFile: !uuid '3734f32ab420d89fc81315f4474bc3416fa16d83'
-  /src/blazor/admin/BootstrapAdmin.Web/Shared/MainLayout.razor:
-    newFile: !uuid '8bad306b8b798d9318d8e1232eab0c786cc3850e'
-    oldFile: !uuid '407c8d2aed8ef78c584eb7871a30d18093ae3656'
-  /src/blazor/admin/BootstrapAdmin.Web/Shared/MainLayout.razor.cs:
-    newFile: !uuid '2fffd42ed2aefb230c4ec8ef7bbb4c122375b93e'
-    oldFile: !uuid '38e49370a086dd430364f28841a0043854e7552b'
-gitCommitId: !uuid '2107b70d94b61b1d543f26ec4517abe338e66c6f'
+    newFile: !uuid '258a322d79d08da24f467b3574510d51892e218d'
+    oldFile: !uuid '9f22d8bef5e904aeb27a6892653d478ce7c6af88'
+  /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco:
+    newFile: !uuid '6ed78f90cca2ef9a53f166a60a5300a64644927e'
+    oldFile: !uuid 'ec0a2d673ac08761246952934703f23579986a11'
+  /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco/Services:
+    newFile: !uuid 'e9d7192e7dafe29659017ef41ec6e23e2c33d0ff'
+    oldFile: !uuid '1eed98572cdab9f8615d49b00e1fb90b409d8ab9'
+  /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco/Services/DictService.cs:
+    newFile: !uuid '692d5641c74d25b354ed8a38c733733a2d92a912'
+    oldFile: !uuid 'cae8d1d9e517f85395e207161ac37a2db4f8e16a'
+gitCommitId: !uuid '1a896cf9943a040eb1fd139cc3e250f3a8237f69'
 renames: {
   }
-revisionId: 2840
+revisionId: 2841
