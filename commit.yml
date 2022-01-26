@@ -3,24 +3,24 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid '092a4cfa71a9da83a2a5989fb2b1d0cf0fb9f6da'
-    oldFile: !uuid '5d6adf1a0843ebcaa16d456f6713e0cf86186688'
+    newFile: !uuid '73e845681717e244544229e492a2e1191470e630'
+    oldFile: !uuid '092a4cfa71a9da83a2a5989fb2b1d0cf0fb9f6da'
   /src/blazor:
-    newFile: !uuid '3809e6f477d7a23f2d90248f7adf1adc8068dd63'
-    oldFile: !uuid '08a9372201dddad0b1a15440ceff42443fcfcf01'
+    newFile: !uuid '656b3d3741f342769cd5892321423bc13b392820'
+    oldFile: !uuid '3809e6f477d7a23f2d90248f7adf1adc8068dd63'
   /src/blazor/admin:
-    newFile: !uuid '23c45dc0ba6f75d3ee37c2bc8ef44e527026c79a'
-    oldFile: !uuid '96e954a4a075c3767ba059b131c9e5ca30bad7e1'
+    newFile: !uuid '9a645a9b53f75df1b8b6cafa4fb5f097c8a2449f'
+    oldFile: !uuid '23c45dc0ba6f75d3ee37c2bc8ef44e527026c79a'
   /src/blazor/admin/BootstrapAdmin.DataAccess.EFCore:
-    newFile: !uuid 'c804735e81d64755138a63ba589692379a9b313a'
-    oldFile: !uuid '1b545985f8f3115792fd5398c10ff1b9ae4e4cb9'
+    newFile: !uuid 'af183cb6297d3c775ea16a3aa0d68e70d63ea6f3'
+    oldFile: !uuid 'c804735e81d64755138a63ba589692379a9b313a'
   /src/blazor/admin/BootstrapAdmin.DataAccess.EFCore/Services:
-    newFile: !uuid '2694b551f6b32e4c1b2b4e72cbf0e872150f2c62'
-    oldFile: !uuid '0fc55a3fa530ff94008590d5f3ad9b29964de6da'
-  /src/blazor/admin/BootstrapAdmin.DataAccess.EFCore/Services/ExceptionService.cs:
-    newFile: !uuid '656c44f17aaed3022f4074d1b9862d19b9bcf3f0'
+    newFile: !uuid '5a2f091c81976f3a1354d09e895369bda6ab8a72'
+    oldFile: !uuid '2694b551f6b32e4c1b2b4e72cbf0e872150f2c62'
+  /src/blazor/admin/BootstrapAdmin.DataAccess.EFCore/Services/TraceService.cs:
+    newFile: !uuid 'ed0cf1f644ac104331d5e4cfa11862321187ce61'
     oldFile: null
-gitCommitId: !uuid '51ff64fb2af7470f91b441b1e622bc31e4c7ce27'
+gitCommitId: !uuid '88268b450bc8f1b37f1793455fa8b8d16c86647c'
 renames: {
   }
-revisionId: 2853
+revisionId: 2854
