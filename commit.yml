@@ -3,27 +3,24 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid '51d8160410255af0ccaf73ad959bb01820192747'
-    oldFile: !uuid '47fe66f0c1b9473fedc2656914b18e6a5f8654b1'
+    newFile: !uuid 'a1984c2772c674403c01544fd301f28815e5d50c'
+    oldFile: !uuid '51d8160410255af0ccaf73ad959bb01820192747'
   /src/blazor:
-    newFile: !uuid '459de7e3c60d902b6f72046c2d9b57667b47945c'
-    oldFile: !uuid '29b2069ccfd5f287b2a488278673e01af3402558'
+    newFile: !uuid '6a14599322919420bfec88273fd31f26d2662886'
+    oldFile: !uuid '459de7e3c60d902b6f72046c2d9b57667b47945c'
   /src/blazor/admin:
-    newFile: !uuid 'ab95520893d3d408fa3da84877a95dba0217c75d'
-    oldFile: !uuid '5a7e091dda501e2f82b393c2e9c3705e9002ace6'
-  /src/blazor/admin/BootstrapAdmin.Web:
-    newFile: !uuid '03d0c4125e45ca8027610b5295a3dd97824bbd81'
-    oldFile: !uuid '901cb914bcb9cbb6fb0561fdd87a01e5c83638b5'
-  /src/blazor/admin/BootstrapAdmin.Web/Controllers:
-    newFile: !uuid '466042152820446de1bd31f15495b90f4c72cda4'
-    oldFile: !uuid '0e3f224643e78cf6f70dd260bba9974b3289ee9a'
-  /src/blazor/admin/BootstrapAdmin.Web/Controllers/api:
-    newFile: !uuid 'da898461902354df94eab38a5a01958c5441e5a6'
-    oldFile: !uuid 'a1932b161c46ffbdee1c988e3bc73379d272d81c'
-  /src/blazor/admin/BootstrapAdmin.Web/Controllers/api/LoginController.cs:
-    newFile: !uuid '83a34a86c5deffc12a25ceb2963143e22a95eb8e'
-    oldFile: !uuid 'ab5a70d20f24a808e6ba2b9d82ba5e54276277bb'
-gitCommitId: !uuid '919f543cbd8d2209304aa187b8ee2a67d3b8f44d'
+    newFile: !uuid '7ea4bdd8aa4db5ed370e3a97c7765ef489c59c33'
+    oldFile: !uuid 'ab95520893d3d408fa3da84877a95dba0217c75d'
+  /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco:
+    newFile: !uuid 'b93161acf9c8eb2158b7c0e90d3ee8e50e411c93'
+    oldFile: !uuid '05f3128595a4fc1d30d3d589e5e9a81d061f626c'
+  /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco/Services:
+    newFile: !uuid 'faf2d8d9fac5abfff799aa376060ffd34b254a0f'
+    oldFile: !uuid '22216ee2ba113052182dcc607b90dce0931e55c7'
+  /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco/Services/RoleService.cs:
+    newFile: !uuid 'ffd853bf702eff64bc975706c73a4b87c92c11ab'
+    oldFile: !uuid 'cd202412f34107bbb0f99b58948ae65642d4481d'
+gitCommitId: !uuid 'a987e8eda3b888c01402ffd78ef27068128f4d89'
 renames: {
   }
-revisionId: 2869
+revisionId: 2870
