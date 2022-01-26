@@ -3,24 +3,33 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid '7137e7432ab8c8443162eececd1b67e08c861fd8'
-    oldFile: !uuid '09348a0801c14d4073df52a5d56c192de020e2a7'
+    newFile: !uuid '33850509b84cd64f4f808ebd044da85432d96676'
+    oldFile: !uuid '7137e7432ab8c8443162eececd1b67e08c861fd8'
   /src/blazor:
-    newFile: !uuid '690868da3d90bd3e345adc0bb4aa628d5aba99cc'
-    oldFile: !uuid '1920f8084df4ec6410f10684b7efbdba56ef4869'
+    newFile: !uuid '6b1192748ec7f26f189e5cc0169286130bf072fe'
+    oldFile: !uuid '690868da3d90bd3e345adc0bb4aa628d5aba99cc'
   /src/blazor/admin:
-    newFile: !uuid '0c4b676e45c9823eb09e72b1efe4625289739941'
-    oldFile: !uuid 'a29962912aed2739f0daf9db7009add36074d231'
-  /src/blazor/admin/BootstrapAdmin.Web:
-    newFile: !uuid '6a75940c3cb5a696209620985fd49be7eacb567f'
-    oldFile: !uuid '9a5253af4445151ac589601cba7ac91e8a313893'
-  /src/blazor/admin/BootstrapAdmin.Web/Extensions:
-    newFile: !uuid 'b708130d6bbca0c43b188aec1b1b6798ae33aa9c'
-    oldFile: !uuid '8d714871554580bdc499735f1ba1be5714cd2929'
-  /src/blazor/admin/BootstrapAdmin.Web/Extensions/ServiceCollectionExtensions.cs:
-    newFile: !uuid '15f833df61fe348766ea681b070194e020d6f74a'
-    oldFile: !uuid 'e35f3e541d18a60fc0e6dd9cd03e9af13a2c9b6f'
-gitCommitId: !uuid '7eb06c1df6b588582b6e8c24a66eb49814962342'
+    newFile: !uuid 'c9936c80fc0334d0c6a2a574ef6bfba4671f5410'
+    oldFile: !uuid '0c4b676e45c9823eb09e72b1efe4625289739941'
+  /src/blazor/admin/BootstrapAdmin.DataAccess.EFCore:
+    newFile: !uuid '715c26277ee1d56fbe98584b194e09a1bd6e807d'
+    oldFile: !uuid '17a70a1d6fddd13348027215a03ad2cc793b3a71'
+  /src/blazor/admin/BootstrapAdmin.DataAccess.EFCore/Services:
+    newFile: !uuid 'bdef62cdb6041f639d40d453439cadb084a613bf'
+    oldFile: !uuid '5a2f091c81976f3a1354d09e895369bda6ab8a72'
+  /src/blazor/admin/BootstrapAdmin.DataAccess.EFCore/Services/GroupService.cs:
+    newFile: !uuid 'c96df517d0aa2fb54b21236030ad5fdad403879b'
+    oldFile: !uuid '0a5fcfdfbbbe3c9dd4f29bc60fd9a3bf65e1aea7'
+  /src/blazor/admin/BootstrapAdmin.DataAccess.EFCore/Services/NavigationService.cs:
+    newFile: !uuid '5325b1ec2d0f6e23b6213784b4868e9b2faf5448'
+    oldFile: !uuid '2d16c1ae68c619aa0b52c851c7664396d99af272'
+  /src/blazor/admin/BootstrapAdmin.DataAccess.EFCore/Services/RoleService.cs:
+    newFile: !uuid '013bb7ae205100ce58c9188f994916e319924a97'
+    oldFile: !uuid '6bf4c2acfd5cb31bc71900a67350e62976ab4c67'
+  /src/blazor/admin/BootstrapAdmin.DataAccess.EFCore/Services/UserService.cs:
+    newFile: !uuid 'fa3fcef287ca53852b657612517aad4f68341eab'
+    oldFile: !uuid '3eb98d931d20ccb280fdca9b3fd26c9ef030761c'
+gitCommitId: !uuid '889f03189d820ef0cd6e5c29b0d89538bbe5676b'
 renames: {
   }
-revisionId: 2856
+revisionId: 2857
