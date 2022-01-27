@@ -3,24 +3,24 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid 'c1b627de12628c89003bbf0a2c33227bc959db93'
-    oldFile: !uuid 'b7900db02a5493b52379ae7d1052e59cab25e1df'
+    newFile: !uuid '2116ed8a49742724e6908371d172681730e4f2cc'
+    oldFile: !uuid 'c1b627de12628c89003bbf0a2c33227bc959db93'
   /src/blazor:
-    newFile: !uuid '2cea9702279ff40cfa80f27d96d626cdb99d126f'
-    oldFile: !uuid '06266745a5dc809cf3be3a68c70200a03785ce34'
+    newFile: !uuid '22f514cb937e17756fb9b3acec63c178845e8a9b'
+    oldFile: !uuid '2cea9702279ff40cfa80f27d96d626cdb99d126f'
   /src/blazor/admin:
-    newFile: !uuid '9be94729396d21a9e673d281a81c53857ae3b664'
-    oldFile: !uuid '9f91d1af75b6a5a2a0e0ef887863caed756d646a'
+    newFile: !uuid '59acf32822e0f848116eaf64acc29d2d4e030a60'
+    oldFile: !uuid '9be94729396d21a9e673d281a81c53857ae3b664'
   /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco:
-    newFile: !uuid '6a4a99c606eca67475361553f111520d834e092d'
-    oldFile: !uuid 'f295347441be1e3c771aec0b9bb4eb791311262c'
+    newFile: !uuid '91b95cf47241aac0a35455c2aaf21d18c70d2301'
+    oldFile: !uuid '6a4a99c606eca67475361553f111520d834e092d'
   /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco/Services:
-    newFile: !uuid '44e09a7d4e804525f9d952181b48c3ca3ad3cd7f'
-    oldFile: !uuid '0d823297d545598bf670f7fb7bd3a95eb0664ca2'
-  /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco/Services/AppService.cs:
-    newFile: !uuid '47b938e16fdeb75dc76a0d91805cf29e014cfe73'
-    oldFile: !uuid 'f92b15d09b65a29af1f3d08ff61856ef04884138'
-gitCommitId: !uuid '383bec6e2016e684ec78b8c0dde9c9cac5b21bdb'
+    newFile: !uuid '1d405b100f7b3a34bc7c2a35b95f674b89836342'
+    oldFile: !uuid '44e09a7d4e804525f9d952181b48c3ca3ad3cd7f'
+  /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco/Services/UserService.cs:
+    newFile: !uuid '662960bab45c8e962c4f5c0d841e51b445221178'
+    oldFile: !uuid '9e1c3415ebe83ec0e0aa22aa506647b512919320'
+gitCommitId: !uuid 'b6ddd637db897dd92968d2b1711831994c135bc4'
 renames: {
   }
-revisionId: 2875
+revisionId: 2876
