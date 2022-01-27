@@ -3,24 +3,24 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid 'cf4f148c2a52e21ed00412b45cfa5ca4f67cd68a'
-    oldFile: !uuid 'cbd3ace003cbd56540c2d09e8f2e1a6e1adf8f80'
+    newFile: !uuid 'b7900db02a5493b52379ae7d1052e59cab25e1df'
+    oldFile: !uuid 'cf4f148c2a52e21ed00412b45cfa5ca4f67cd68a'
   /src/blazor:
-    newFile: !uuid '41106fac9cc2b5e31a55bbf1f916fbe27941f8a4'
-    oldFile: !uuid '50ee61c714a6715ebccadfaaafa8a300549d9463'
+    newFile: !uuid '06266745a5dc809cf3be3a68c70200a03785ce34'
+    oldFile: !uuid '41106fac9cc2b5e31a55bbf1f916fbe27941f8a4'
   /src/blazor/admin:
-    newFile: !uuid '7c1f99086291ce418886b9460c1152b77bc74f28'
-    oldFile: !uuid '55130e5f13c9e120ef9135be719e75e0bae7b12b'
+    newFile: !uuid '9f91d1af75b6a5a2a0e0ef887863caed756d646a'
+    oldFile: !uuid '7c1f99086291ce418886b9460c1152b77bc74f28'
   /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco:
-    newFile: !uuid 'df7ae02b79c47f7399b93599ef8ce2c2c4dc9104'
-    oldFile: !uuid 'c3a7b954adccd7d37da4589f0114ed8f146494a9'
+    newFile: !uuid 'f295347441be1e3c771aec0b9bb4eb791311262c'
+    oldFile: !uuid 'df7ae02b79c47f7399b93599ef8ce2c2c4dc9104'
   /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco/Services:
-    newFile: !uuid 'a14cc5c1f762970557574a71352994235878477d'
-    oldFile: !uuid '54dfa26645049e997db83c020a4467e46166ee18'
-  /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco/Services/NavigationService.cs:
-    newFile: !uuid 'a67b31d3aa77146be7b36568d447c0a689a530cb'
-    oldFile: !uuid '05326255af28f7a82940d7ea2b0ce4aa34518b4c'
-gitCommitId: !uuid '3c99d1e76a858ce6b57a1b235774e054081ff2b3'
+    newFile: !uuid '0d823297d545598bf670f7fb7bd3a95eb0664ca2'
+    oldFile: !uuid 'a14cc5c1f762970557574a71352994235878477d'
+  /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco/Services/RoleService.cs:
+    newFile: !uuid 'fa549f1a72b5e4b1d0aa4d6dd7ba6259e70ce7e1'
+    oldFile: !uuid 'ffd853bf702eff64bc975706c73a4b87c92c11ab'
+gitCommitId: !uuid '3f0839b12c74c36d8731a61dc985d2131381b6a9'
 renames: {
   }
-revisionId: 2873
+revisionId: 2874
