@@ -3,33 +3,21 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid '46708ade697e24475f43ff6cf4853f9819ea475c'
-    oldFile: !uuid '1229d6456d517e2df99f578f4a5d53a3996f7f3a'
+    newFile: !uuid '89bb08377bbe1361974811f76c62f3662650ef81'
+    oldFile: !uuid '46708ade697e24475f43ff6cf4853f9819ea475c'
   /src/blazor:
-    newFile: !uuid '7585ae01d131ed17a5170cd88c8ba33608a9637b'
-    oldFile: !uuid '8a5a681b6279fad410073e4937d337d6f179ba2c'
-  /src/blazor/admin:
-    newFile: !uuid 'fdf761c94eeffe5d024ede0b65f1cafdcfd59345'
-    oldFile: !uuid '7a4459fc38678a91fd40f8dd7d553434c513b5ec'
-  /src/blazor/admin/BootstrapAdmin.Web:
-    newFile: !uuid '615621b051d8db3f7afcb2388644dfe035fc4d40'
-    oldFile: !uuid '6d99f6ad25fbd6bf6e3bc1279ec804b39978118b'
-  /src/blazor/admin/BootstrapAdmin.Web/BootstrapAdmin.db:
-    newFile: !uuid '0c53e8d4e43e5f6b0e5bf5600e0ccaf67f5d8d36'
-    oldFile: !uuid '7cb39240108e2b2e45ea1909f3819305efe82313'
+    newFile: !uuid 'eed22c0f04008315a1f1651b885876e8f8f477aa'
+    oldFile: !uuid '7585ae01d131ed17a5170cd88c8ba33608a9637b'
   /src/blazor/client:
-    newFile: !uuid '5845f8e9c2947c04b6c5010ab5dc4e3d5215008f'
-    oldFile: !uuid 'f05495b8bcde35ac847009a9b4d0eee9dfec9791'
-  /src/blazor/client/BootstrapClient.Shared:
-    newFile: !uuid 'a3a6ba17d8b4c004aee54b6725b4573ce5df3676'
-    oldFile: !uuid '65eadc2e078fea8e7fefb3d2358e126b9b5fbc29'
-  /src/blazor/client/BootstrapClient.Shared/Pages:
-    newFile: !uuid 'e641063429ce58843a97a1a662ffd73e93ec9d80'
-    oldFile: !uuid '7d047acb3a648a70b3ea12ee6961c8b80e669cf5'
-  /src/blazor/client/BootstrapClient.Shared/Pages/Index.razor:
-    newFile: !uuid '58f92e32b461a83924cee7486ba67aa98e701018'
-    oldFile: !uuid '949a7a994740730ccfca3f8b92bf6a105341d024'
-gitCommitId: !uuid 'eb6abb32feb5f46b4a0c0248fe55b61e87056012'
+    newFile: !uuid '8beb34c6165d1c27a0c9df22578a215194d2c7df'
+    oldFile: !uuid '5845f8e9c2947c04b6c5010ab5dc4e3d5215008f'
+  /src/blazor/client/BootstrapClient.Web:
+    newFile: !uuid '0842d6edb3db1ca499372d59630c2eb50c13d529'
+    oldFile: !uuid '116591b6e1ac08dfae69ce98ba2d9f036d271167'
+  /src/blazor/client/BootstrapClient.Web/appsettings.json:
+    newFile: !uuid '170ac8bf97cccef7c71b337b3362b2bfcc9f408c'
+    oldFile: !uuid '5770234411f0724dda3529fdbef40e5b73fbd592'
+gitCommitId: !uuid '83524b4acc50a6213a18e9d641199982d4b65e7d'
 renames: {
   }
-revisionId: 2898
+revisionId: 2899
