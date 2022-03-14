@@ -3,33 +3,27 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid '31df5d67f367f011cd198fbf8f6aae4dc32445e6'
-    oldFile: !uuid '4fd57b17ae2f4cef42623ad43d77be66ffea4ad4'
+    newFile: !uuid '1229d6456d517e2df99f578f4a5d53a3996f7f3a'
+    oldFile: !uuid '31df5d67f367f011cd198fbf8f6aae4dc32445e6'
   /src/blazor:
-    newFile: !uuid '3e96eabd1cc4e2562901a2b5c031a305dd0d8c76'
-    oldFile: !uuid '2b2469d686ec3b69f7bc85460a503fbb8e0f1122'
+    newFile: !uuid '8a5a681b6279fad410073e4937d337d6f179ba2c'
+    oldFile: !uuid '3e96eabd1cc4e2562901a2b5c031a305dd0d8c76'
   /src/blazor/client:
-    newFile: !uuid '9183c4628a760ef046f16f420116e965184a30d3'
-    oldFile: !uuid '97038cd170662720f909fd397890687470a8caf5'
+    newFile: !uuid 'f05495b8bcde35ac847009a9b4d0eee9dfec9791'
+    oldFile: !uuid '9183c4628a760ef046f16f420116e965184a30d3'
   /src/blazor/client/BootstrapClient.Shared:
-    newFile: !uuid '6281ddcf2e07154f526dc7e00d3b389a4abe26e1'
-    oldFile: !uuid '74fc03e3340b57b254389158680f40d185278eb1'
+    newFile: !uuid '65eadc2e078fea8e7fefb3d2358e126b9b5fbc29'
+    oldFile: !uuid '6281ddcf2e07154f526dc7e00d3b389a4abe26e1'
   /src/blazor/client/BootstrapClient.Shared/Shared:
-    newFile: !uuid 'aaf1c89f55576db3dfb95b955c546c6ebc106f56'
-    oldFile: !uuid '9692357b2576416d9e64c31a0e11070d0a9d6493'
+    newFile: !uuid '771b41866c484ae8a3f7c1c10fda72437969b111'
+    oldFile: !uuid 'aaf1c89f55576db3dfb95b955c546c6ebc106f56'
   /src/blazor/client/BootstrapClient.Shared/Shared/MainLayout.razor:
-    newFile: !uuid '6be69465d576e20b7319563525289c3575087141'
-    oldFile: !uuid 'eb77d52ecbf77f156d0657d5e38e1f01f57ef382'
-  /src/blazor/client/BootstrapClient.Shared/wwwroot:
-    newFile: !uuid '4892c43c0e6a41934eced9c8cacf0f865bebb14a'
-    oldFile: !uuid '3ec41c32d0b2cc040106dcde7bbe09fd0cbf195a'
-  /src/blazor/client/BootstrapClient.Shared/wwwroot/css:
-    newFile: !uuid '6e438554996bddec5908d4e52c5dd25c7145ceb4'
-    oldFile: !uuid '8052fbe10f3ffe7a067a63eea44a5093ac0c8b6d'
-  /src/blazor/client/BootstrapClient.Shared/wwwroot/css/site.css:
-    newFile: !uuid '2a30fe3b34cdfa78d0e94659d5ad1cfe1b59747c'
-    oldFile: !uuid '46d7c080416c7e558f81a729d2eacd2896f402e3'
-gitCommitId: !uuid '5a1b8602dd5cb0d3dc5fb9d80bbfff170f56e6cf'
+    newFile: !uuid 'c8167d27aa9f786e6c9272eebec4b53bff247094'
+    oldFile: !uuid '6be69465d576e20b7319563525289c3575087141'
+  /src/blazor/client/BootstrapClient.Shared/Shared/MainLayout.razor.cs:
+    newFile: !uuid 'abd08730b18e429cccd5252fa7422a95cb59d1a0'
+    oldFile: !uuid '1a9e195349b7059088402153c389a7fc18c8ae2b'
+gitCommitId: !uuid '013c05c74031268b8b731f8634e3754cd26848a6'
 renames: {
   }
-revisionId: 2896
+revisionId: 2897
