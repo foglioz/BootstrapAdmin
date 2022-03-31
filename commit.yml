@@ -3,24 +3,24 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid '1c17a0cb7736fd144bd79cdbdcc68b087e2b98e7'
-    oldFile: !uuid '40d55ce6c73166e0a882d149f898686dcf72b168'
+    newFile: !uuid 'ac8e42428036ffd7a8ff45360d432165201de742'
+    oldFile: !uuid '1c17a0cb7736fd144bd79cdbdcc68b087e2b98e7'
   /src/blazor:
-    newFile: !uuid '0d295e7a89074e3d1fbba2685fa2c4cd58509422'
-    oldFile: !uuid '952d4b8ef2c41e03171e93773fcb3cc4b8aad7cf'
+    newFile: !uuid 'b0583fcede7d783faba6a27aee8d3d30594bf6ae'
+    oldFile: !uuid '0d295e7a89074e3d1fbba2685fa2c4cd58509422'
   /src/blazor/admin:
-    newFile: !uuid 'b81535453eb9f3288b5be088fd982e2f3b5720dd'
-    oldFile: !uuid 'fdf761c94eeffe5d024ede0b65f1cafdcfd59345'
+    newFile: !uuid '3662467ee005de5337a0a4784075338a6a697cd8'
+    oldFile: !uuid 'b81535453eb9f3288b5be088fd982e2f3b5720dd'
   /src/blazor/admin/BootstrapAdmin.Web:
-    newFile: !uuid 'f380a247038291f5286ce6cd748bceda258ef7b3'
-    oldFile: !uuid '615621b051d8db3f7afcb2388644dfe035fc4d40'
-  /src/blazor/admin/BootstrapAdmin.Web/Shared:
-    newFile: !uuid '33f615d3ab4f5303edadfe472951c3b330fd4cd4'
-    oldFile: !uuid 'fae48ebe4435044b5fc81b2c3269c5d2bfe95ad1'
-  /src/blazor/admin/BootstrapAdmin.Web/Shared/MainLayout.razor.cs:
-    newFile: !uuid 'c6ee89d5344f09b7ffd6ce6cc600c953c5d9c8e4'
-    oldFile: !uuid '788d5d2991fe18aed2188c085899396af658a2d5'
-gitCommitId: !uuid '13e5b282e95b143ef392c7696e792eb65e50d6fb'
+    newFile: !uuid 'd07a64b9bb04f8daf60a5add9c49ae6b4c824038'
+    oldFile: !uuid 'f380a247038291f5286ce6cd748bceda258ef7b3'
+  /src/blazor/admin/BootstrapAdmin.Web/Extensions:
+    newFile: !uuid '349ccd08c4988ddba901d517ec48cf3e540d2849'
+    oldFile: !uuid '7034e8098500bb883e08c9aadef3362c05787e14'
+  /src/blazor/admin/BootstrapAdmin.Web/Extensions/DialogExtensions.cs:
+    newFile: !uuid '091886e6f00f927a0218469f1d8670a10dcba2c7'
+    oldFile: !uuid 'afc2cb8328fa3bfb7de508e7d7caa0cb2af98fa1'
+gitCommitId: !uuid 'c516a0064dda09a2e88ffc00a69b31e7d28d8232'
 renames: {
   }
-revisionId: 2901
+revisionId: 2902
