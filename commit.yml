@@ -3,24 +3,30 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid '1a20c4b356cd8c7941244b6710e723af8862ab19'
-    oldFile: !uuid '4e14bb5117597bb0ce8f36266751791382d219e5'
+    newFile: !uuid 'e7d8726793a032c050f3ba1d38657f0391d02097'
+    oldFile: !uuid '1a20c4b356cd8c7941244b6710e723af8862ab19'
   /src/blazor:
-    newFile: !uuid 'c3729d252be17af926694ac1964c9e8255fa6fd9'
-    oldFile: !uuid '1a7f3ca75ba412b4f82a3b3bf5789d4d78c4b89f'
-  /src/blazor/admin:
-    newFile: !uuid 'a997357b55acdc9fdad040f2ab116b9e51350971'
-    oldFile: !uuid '490ed29e914075d7d265db88aaa3d6faca0968cd'
-  /src/blazor/admin/BootstrapAdmin.Web:
-    newFile: !uuid '14d68356bf0a19b09359f10d9e0bab0adce4e627'
-    oldFile: !uuid '41404a686c4d83487f7289a1a163bfb612e445f9'
-  /src/blazor/admin/BootstrapAdmin.Web/Properties:
-    newFile: !uuid '214b818e74126699ae1b50d230199208e4805295'
-    oldFile: !uuid '8ba5f07dda59f78c3a00ef65857261c0e772a891'
-  /src/blazor/admin/BootstrapAdmin.Web/Properties/launchSettings.json:
-    newFile: !uuid '0f313b17b610d812a1e6f83b0c0d855e18febd6a'
-    oldFile: !uuid 'e81ba8b19fc9cc4f26d56e480d38df03875503e4'
-gitCommitId: !uuid '371d188d76e1dccfe07c5f63b2a88fad2b77f33f'
+    newFile: !uuid 'e3540da9e6dc0843eb1d2e095eed4e1cef8bf227'
+    oldFile: !uuid 'c3729d252be17af926694ac1964c9e8255fa6fd9'
+  /src/blazor/client:
+    newFile: !uuid '3c110c9ad8dcee16391a76991412a03833370f4c'
+    oldFile: !uuid 'b43f27c909e5ef6e61588b12af8257d1e396070e'
+  /src/blazor/client/BootstrapClient.DataAccess:
+    newFile: !uuid 'c45ffbde12ae5b452fcd430e38da83b659b68e8e'
+    oldFile: !uuid 'a0ef6dbb857941a17a83333c9ba8c792c8163435'
+  /src/blazor/client/BootstrapClient.DataAccess/Extensions:
+    newFile: !uuid '78ea5fd8980879b1913cc7925e2e85e4f1a1ea90'
+    oldFile: !uuid '492ca86c33b40b01474b5a2c65d9234e9c219890'
+  /src/blazor/client/BootstrapClient.DataAccess/Extensions/ServiceCollectionExtensions.cs:
+    newFile: !uuid 'a67b8ac33126bf715e777313fd9d6535eb68fc02'
+    oldFile: !uuid '641ff77e98f4bceea8d4885ca8bbdd852dc9e65e'
+  /src/blazor/client/BootstrapClient.DataAccess/Services:
+    newFile: !uuid '10455aa411aee17b60faf4e705954833b313fdd8'
+    oldFile: !uuid 'abc240a789af75b189d4613282cdefcdf382c971'
+  /src/blazor/client/BootstrapClient.DataAccess/Services/DBManagerService.cs:
+    newFile: !uuid '02200658e462ed2627e82e6820f3d40d199a71da'
+    oldFile: null
+gitCommitId: !uuid '9dfd95ce41a747c01f785598d8db00979c7f373b'
 renames: {
   }
-revisionId: 2909
+revisionId: 2910
