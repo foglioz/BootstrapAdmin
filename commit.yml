@@ -3,30 +3,36 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid 'e7d8726793a032c050f3ba1d38657f0391d02097'
-    oldFile: !uuid '1a20c4b356cd8c7941244b6710e723af8862ab19'
+    newFile: !uuid 'a0f7e7892acc905736b94e16dfa3660c898b9268'
+    oldFile: !uuid 'e7d8726793a032c050f3ba1d38657f0391d02097'
   /src/blazor:
-    newFile: !uuid 'e3540da9e6dc0843eb1d2e095eed4e1cef8bf227'
-    oldFile: !uuid 'c3729d252be17af926694ac1964c9e8255fa6fd9'
+    newFile: !uuid '058c22e61c200779c258932a3c2b5343f9c2810b'
+    oldFile: !uuid 'e3540da9e6dc0843eb1d2e095eed4e1cef8bf227'
   /src/blazor/client:
-    newFile: !uuid '3c110c9ad8dcee16391a76991412a03833370f4c'
-    oldFile: !uuid 'b43f27c909e5ef6e61588b12af8257d1e396070e'
+    newFile: !uuid '4b222db5249e6e0f7a36e2f0f2b77b081afd9f50'
+    oldFile: !uuid '3c110c9ad8dcee16391a76991412a03833370f4c'
   /src/blazor/client/BootstrapClient.DataAccess:
-    newFile: !uuid 'c45ffbde12ae5b452fcd430e38da83b659b68e8e'
-    oldFile: !uuid 'a0ef6dbb857941a17a83333c9ba8c792c8163435'
+    newFile: !uuid '9a2b27d42a95b6e3eb40f06c5aac95d49e9f6edd'
+    oldFile: !uuid 'c45ffbde12ae5b452fcd430e38da83b659b68e8e'
   /src/blazor/client/BootstrapClient.DataAccess/Extensions:
-    newFile: !uuid '78ea5fd8980879b1913cc7925e2e85e4f1a1ea90'
-    oldFile: !uuid '492ca86c33b40b01474b5a2c65d9234e9c219890'
+    newFile: !uuid '06b81f56707c887ea74e0a266b29b24a98077963'
+    oldFile: !uuid '78ea5fd8980879b1913cc7925e2e85e4f1a1ea90'
   /src/blazor/client/BootstrapClient.DataAccess/Extensions/ServiceCollectionExtensions.cs:
-    newFile: !uuid 'a67b8ac33126bf715e777313fd9d6535eb68fc02'
-    oldFile: !uuid '641ff77e98f4bceea8d4885ca8bbdd852dc9e65e'
+    newFile: !uuid 'dace5804312307b4e9167943b637c90734f50c03'
+    oldFile: !uuid 'a67b8ac33126bf715e777313fd9d6535eb68fc02'
   /src/blazor/client/BootstrapClient.DataAccess/Services:
-    newFile: !uuid '10455aa411aee17b60faf4e705954833b313fdd8'
-    oldFile: !uuid 'abc240a789af75b189d4613282cdefcdf382c971'
-  /src/blazor/client/BootstrapClient.DataAccess/Services/DBManagerService.cs:
-    newFile: !uuid '02200658e462ed2627e82e6820f3d40d199a71da'
+    newFile: !uuid '055a9e94e8ed4a65351bf76ff5ac90fcea0d0469'
+    oldFile: !uuid '10455aa411aee17b60faf4e705954833b313fdd8'
+  /src/blazor/client/BootstrapClient.DataAccess/Services/DummyService.cs:
+    newFile: !uuid '8945ec87d5e2e76e3aac0701cf8ee4a3196ed839'
     oldFile: null
-gitCommitId: !uuid '9dfd95ce41a747c01f785598d8db00979c7f373b'
+  /src/blazor/client/BootstrapClient.Web.Core:
+    newFile: !uuid 'f856ea8e122871b8baecb17b0859b6b049f53e12'
+    oldFile: !uuid 'b7f5ee312303249a28c1071f4ddfe036e9cc5530'
+  /src/blazor/client/BootstrapClient.Web.Core/IDummy.cs:
+    newFile: !uuid '48fbc02e3fb23ff2e3c053df45594c8ef900a235'
+    oldFile: null
+gitCommitId: !uuid '7a95ddc0398d6a7bab65b5b30cddaad56777f5ae'
 renames: {
   }
-revisionId: 2910
+revisionId: 2911
