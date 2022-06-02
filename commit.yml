@@ -3,24 +3,24 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid '9304aeb8036875a4df21221c865a1c44c273289f'
-    oldFile: !uuid '30fde35011a793f11d5494873d32dee65c24bc6f'
+    newFile: !uuid 'fcd524bfa2de29b8b09d4673794902e2de770da9'
+    oldFile: !uuid '9304aeb8036875a4df21221c865a1c44c273289f'
   /src/blazor:
-    newFile: !uuid '58139885afee6545e63962edd96211132f1b4fdc'
-    oldFile: !uuid '6f9ce7c564418adcb5adcc1864d604bd9c094a39'
+    newFile: !uuid 'ec3ba1036a05c7423a3265fef44c388cade39006'
+    oldFile: !uuid '58139885afee6545e63962edd96211132f1b4fdc'
   /src/blazor/admin:
-    newFile: !uuid '8314668c4ca3cfe80a13dd2ce4bb81ade79bf753'
-    oldFile: !uuid '7ce9c1b2b49125cb48992b0badc0ade80af4a3b4'
+    newFile: !uuid '14054d6f2c65da8c4da7b2b4da51e6f917aae83e'
+    oldFile: !uuid '8314668c4ca3cfe80a13dd2ce4bb81ade79bf753'
   /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco:
-    newFile: !uuid '82a4eda4350b8014370c582afc931e7ad99ea26f'
-    oldFile: !uuid 'ef02ee1aa703c1896832f167fe20e86f6c8e6c62'
+    newFile: !uuid 'ddf299287b0c22bed170bce2e437294064a8bc12'
+    oldFile: !uuid '82a4eda4350b8014370c582afc931e7ad99ea26f'
   /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco/Services:
-    newFile: !uuid '6530ee1f0380b01f3af74b7c2239a14e03775ec5'
-    oldFile: !uuid 'bb92f82d7c12aa242030923567912b757fea024f'
-  /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco/Services/RoleService.cs:
-    newFile: !uuid '1a2d10e3e1f0a2629d4512129eb9bb15fb6a3502'
-    oldFile: !uuid 'fa549f1a72b5e4b1d0aa4d6dd7ba6259e70ce7e1'
-gitCommitId: !uuid 'e9c5bd2c08789bb08e2ad138cface6e888fb807c'
+    newFile: !uuid 'db88d5fc030905bbf172b6c58c1892d44ffd1028'
+    oldFile: !uuid '6530ee1f0380b01f3af74b7c2239a14e03775ec5'
+  /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco/Services/LoginService.cs:
+    newFile: !uuid 'c564b35a44ca30454b0f36a64a4b01b395e31664'
+    oldFile: !uuid '9d9d255d058586d1f01503e71884a56ab72e7b4f'
+gitCommitId: !uuid '08df8d8da0623eb131004dc9560dd41354260fad'
 renames: {
   }
-revisionId: 2923
+revisionId: 2924
