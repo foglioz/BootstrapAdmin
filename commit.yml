@@ -3,24 +3,24 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid '0239af966575c5e98fbc63f3359996be94f1c373'
-    oldFile: !uuid 'f1fc6c2b314adbd4226a85ab0643c860cbed8c8b'
+    newFile: !uuid '71b8d27b2fadb6f2eeefaaf3e82169379c2aa98f'
+    oldFile: !uuid '0239af966575c5e98fbc63f3359996be94f1c373'
   /src/blazor:
-    newFile: !uuid '417899110712b8e13bb6ff2c6c92c0b5d2aca2a0'
-    oldFile: !uuid 'f82cd18e6a14285ae0e6fc9bf21c4145ea8615c2'
+    newFile: !uuid '6f24f7fbd5a7eee12683646dad988e4b3575cef4'
+    oldFile: !uuid '417899110712b8e13bb6ff2c6c92c0b5d2aca2a0'
   /src/blazor/admin:
-    newFile: !uuid '130debc07a82a4a5a6143eeb35be7f501bc334c5'
-    oldFile: !uuid 'bf8eb4b005b94fcf389012ad2265f17e14062bf7'
+    newFile: !uuid 'e88910188b58ab9c628185d6d4e47fc96318e252'
+    oldFile: !uuid '130debc07a82a4a5a6143eeb35be7f501bc334c5'
   /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco:
-    newFile: !uuid 'ee62a2822391aef2f6968d830d6126387ef9e4c3'
-    oldFile: !uuid '49212c3c4af695d3b17c4e443339fec87427dbb9'
+    newFile: !uuid '2e6c142349210bce77680edbb1f52b93fa6660ec'
+    oldFile: !uuid 'ee62a2822391aef2f6968d830d6126387ef9e4c3'
   /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco/Services:
-    newFile: !uuid 'a4b962f9df0df90852badcd86ff7ed19528635fe'
-    oldFile: !uuid '811f87980e4110df11df588a0fb40d05029b52c1'
-  /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco/Services/DefaultDataService.cs:
-    newFile: !uuid '31704bc65fae2f50a171797eb94c063790ac2ef3'
-    oldFile: !uuid '79a2113780585791c93d9b402057a76b4dda4790'
-gitCommitId: !uuid '34e376d712339232c1423bf663cc58a976a36b7a'
+    newFile: !uuid '32fb51d5c95a5ce720211a4d3cc75a24c24aa0f9'
+    oldFile: !uuid 'a4b962f9df0df90852badcd86ff7ed19528635fe'
+  /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco/Services/DictService.cs:
+    newFile: !uuid 'e265de2bceca4a6d172baadc722f39cc05dce090'
+    oldFile: !uuid 'ac58a302616c6012952fbebc3e524383222a2e53'
+gitCommitId: !uuid '0e58b81d192e3639080f047ff09f6ba967ca7d09'
 renames: {
   }
-revisionId: 2916
+revisionId: 2917
