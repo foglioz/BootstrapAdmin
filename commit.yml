@@ -2,67 +2,16 @@
 branches: {
   }
 fileChange:
-  /src:
-    newFile: !uuid '79220111f67a9a1e7c716dc59be581e983bf4b84'
-    oldFile: !uuid '17dd16e0b50049ab50b3d3cdf6196a99568b0c1b'
-  /src/blazor:
-    newFile: !uuid 'db8696a2ebee187b5c6081f66b3519cb8e9af661'
-    oldFile: !uuid '66eb9208dd7c34b160466a2765d37b404f4d72e7'
-  /src/blazor/admin:
-    newFile: !uuid 'efb1ad1d0f304bd8336911968b917c8ff48ac93c'
-    oldFile: !uuid '0ad0060fcb35a3761308ee35e36c389bc62a7dcb'
-  /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco:
-    newFile: !uuid 'b6a1b0ce3558c4c33f40a98225a21c72d4ee256b'
-    oldFile: !uuid 'bfb1481551147114d4b582fb0c0bc7afa4de6b2f'
-  /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco/Services:
-    newFile: !uuid 'ca5800205dbb4ffa5fee18e307976f1086a90bdd'
-    oldFile: !uuid '6648035da8dc691a142071c598883e586cdd21e1'
-  /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco/Services/DBManagerService.cs:
-    newFile: !uuid 'ad771796f179b93edecf99a23c53347ff887166a'
-    oldFile: !uuid 'f14ad0e98532e23c664fcbeee03d3e58a78a1c47'
-  /src/blazor/client:
-    newFile: !uuid '2ca602efece255eb65f6dc87df29e57f6e14f1e7'
-    oldFile: !uuid '762cb539f50bc0952cc2e40f958cb82a9a919b7d'
-  /src/blazor/client/BootstrapClient.DataAccess:
-    newFile: !uuid 'ad327f12651a9dda8c45024da1136e23e1d35043'
-    oldFile: !uuid '3ad6b9e5b10572261525b457f17155326c3f6f78'
-  /src/blazor/client/BootstrapClient.DataAccess/Extensions:
-    newFile: !uuid '855a3769d538b3bc259a96f8f2397a77c0f1950d'
-    oldFile: !uuid '06b81f56707c887ea74e0a266b29b24a98077963'
-  /src/blazor/client/BootstrapClient.DataAccess/Extensions/ServiceCollectionExtensions.cs:
-    newFile: !uuid 'bb18ec9b04b8849a3f978c5895ad24c9a2a13545'
-    oldFile: !uuid 'dace5804312307b4e9167943b637c90734f50c03'
-  /src/blazor/client/BootstrapClient.DataAccess/Services:
-    newFile: !uuid '574983dbabc5510b168eab638aaf326c71db1f1e'
-    oldFile: !uuid 'acb994c2312e2cc6e70f5cbad26ad242cdd6f4a8'
-  /src/blazor/client/BootstrapClient.DataAccess/Services/DBManagerService.cs:
-    newFile: !uuid '0586c32d5963444711aaf5a4dcc7df6da0134144'
-    oldFile: !uuid '02200658e462ed2627e82e6820f3d40d199a71da'
-  /src/blazor/client/BootstrapClient.DataAccess/Services/DictService.cs:
-    newFile: !uuid 'b874119f6974febc33cfd02d02a8c950eafcee85'
-    oldFile: !uuid '26515ff287e85aa314107a30bf1df65825adaf08'
-  /src/blazor/client/BootstrapClient.DataAccess/Services/DummyService.cs:
-    newFile: !uuid '6ff0cea8952bbb232631b99cdb34c7679f702e77'
-    oldFile: !uuid '6e487092965b43b05cfcb12c2c55609ff1579c02'
-  /src/blazor/client/BootstrapClient.DataAccess/Services/IDBManager.cs:
-    newFile: !uuid 'c1819f3c752f577a75423be6e71077d8fdb66e33'
-    oldFile: null
-  /src/blazor/client/BootstrapClient.DataAccess/Services/NavigationService.cs:
-    newFile: !uuid '3584865a75e15c9f0f0b07aae356dbe7ae718521'
-    oldFile: !uuid '15a58a9c51408e685c8d10de303bc7701c6f67c4'
-  /src/blazor/client/BootstrapClient.DataAccess/Services/UserService.cs:
-    newFile: !uuid 'c5c8f96f8c4c0eceee170349069c23b39676a66b'
-    oldFile: !uuid '90d26f006ac5ffc343cd80f3a24a4f9ac530e3cb'
-  /src/blazor/client/BootstrapClient.Web:
-    newFile: !uuid '1b73bd6aff4eab37d0471028e0e7d03e2faf5ddd'
-    oldFile: !uuid 'b46a67ecab3d97918dc084c86f6542b66e6e2ab1'
-  /src/blazor/client/BootstrapClient.Web/Extensions:
-    newFile: !uuid 'a582d81b0f53af3a2e7f3b1712444bed759c5755'
-    oldFile: !uuid 'd749540dfc339f3f0c171f3c31e8d7daf04b9270'
-  /src/blazor/client/BootstrapClient.Web/Extensions/ServiceCollectionExtensions.cs:
-    newFile: !uuid '0044bae9e8dc7f63d9d5baadf8b095874bf45756'
-    oldFile: !uuid '41b3d1f54935e66eff7cf07ba4cbc5c639d6e2fb'
-gitCommitId: !uuid 'f030cb4be92e0fc90d9c4a4bee3d584c57bf8cad'
+  /db:
+    newFile: !uuid '4eed57e15648b9d8679bb60f610aefd8424c98c9'
+    oldFile: !uuid 'c690fec178cc13f8568ec14b4ff65a0d77d33eca'
+  /db/Postgresql:
+    newFile: !uuid 'd0b4778b23b36a75c32f59e098076293bbb53800'
+    oldFile: !uuid 'd5ff87d3b35194943cf8d3889e6e1bcc2c5e8318'
+  /db/Postgresql/install.sql:
+    newFile: !uuid '3aa5547d71fe4a7ce66c2ce72686746b7a64004c'
+    oldFile: !uuid 'df7c4e2702a9663bf72d051c77deefa2fd23797a'
+gitCommitId: !uuid '026b1bb990f91140f7a2f9708e105474baf9cf11'
 renames: {
   }
-revisionId: 2926
+revisionId: 2927
