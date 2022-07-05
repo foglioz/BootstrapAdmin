@@ -147,6 +147,8 @@ namespace BootstrapAdmin.Web.Components
         [Parameter]
         public Func<TItem, Task<IEnumerable<TableTreeNode<TItem>>>>? OnTreeExpand { get; set; }
 
+        [Parameter]
+        public Func<IEnumerable<TItem>, Task<IEnumerable<TableTreeNode<TItem>>>>? TreeNodeConverter { get; set; }
         /// <summary>
         /// 
         /// </summary>
