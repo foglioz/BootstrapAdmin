@@ -123,9 +123,9 @@ public partial class Menus
         });
     }
 
-    private Task<IEnumerable<Navigation>> OnTreeExpand(Navigation menu)
+    private Task<IEnumerable<TableTreeNode<Navigation>>> OnTreeExpand(Navigation menu)
     {
         var navs = NavigationService.GetAllMenus(AppContext.UserName);
-        return Task.FromResult(navs.Where(m => m.ParentId == menu.Id).OrderBy(m => m.Order).AsEnumerable());
+        return Task.FromResult(navs.Where(m => m.ParentId == menu.Id).OrderBy(m => m.Order).AsEnumerable().Select(i => new TableTreeNode<Navigation>(i)));
     }
 }
