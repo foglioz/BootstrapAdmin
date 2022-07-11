@@ -2,10 +2,19 @@
 branches: {
   }
 fileChange:
-  /BootstrapAdmin-Blazor.slnf:
-    newFile: !uuid '22aed01b8a45276c14ee57a5b2dd855548392289'
-    oldFile: !uuid '4bdff24d29b50382862447861b8d88799ed32b9a'
-gitCommitId: !uuid 'c8329d5b8404d81f1b8ceb6286338c0ba9799e49'
+  /test:
+    newFile: !uuid '54b87f6dd3f3c14ed62b4f4e89a37370ec5423f8'
+    oldFile: !uuid 'fab3cd3fa48a62ac2d5330c2d2eea9d02213ed5d'
+  /test/Directory.Build.props:
+    newFile: !uuid '5ab4f5f8a9d531e2cf9345094488e6bc5e3a914a'
+    oldFile: !uuid '05c7beaf5f0c9e335fd0e015168523d3a96a3341'
+  /test/UnitTest:
+    newFile: !uuid '6c0891205ca602534237c7e29987acad87bd77ab'
+    oldFile: !uuid 'a9e0859f78fb4fa165178a2a8c2f5ea5835d1058'
+  /test/UnitTest/UnitTest.csproj:
+    newFile: !uuid '679cac8fe8842a2636bd9c897bbc8b3e3dd1232a'
+    oldFile: !uuid '2448c539c4384ad595129e4342bc9478df06c993'
+gitCommitId: !uuid '8bf3f20fa5d1c5907f25a55cf7357a1ae3956614'
 renames: {
   }
-revisionId: 2933
+revisionId: 2934
