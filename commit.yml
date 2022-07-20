@@ -2,16 +2,25 @@
 branches: {
   }
 fileChange:
-  /test:
-    newFile: !uuid 'ea04786eee83b69b3ac4b674b7ca5e2d4cea960d'
-    oldFile: !uuid '54b87f6dd3f3c14ed62b4f4e89a37370ec5423f8'
-  /test/UnitTest:
-    newFile: !uuid '8415cdca4151ea23874387ae388494bb53c072a8'
-    oldFile: !uuid '6c0891205ca602534237c7e29987acad87bd77ab'
-  /test/UnitTest/UnitTest.csproj:
-    newFile: !uuid '75ced1ef67807fe03897e860a64af3967a0a0f28'
-    oldFile: !uuid '679cac8fe8842a2636bd9c897bbc8b3e3dd1232a'
-gitCommitId: !uuid '4686a75744ffbf6dee041c5d1ab9f0a4b8ec44a2'
+  /src:
+    newFile: !uuid '855177e1b4983334b55dd52a32540d75a776e97d'
+    oldFile: !uuid '35c301fc14b365c8daa71ca42159e95e927d8733'
+  /src/blazor:
+    newFile: !uuid 'a093054fe02eb7420aeb8be6dd43e9f7136b88a5'
+    oldFile: !uuid '15b2aea636ce52d6906b6c367959659adf44ee0d'
+  /src/blazor/admin:
+    newFile: !uuid '553517375f8985243eadcc4d9c7e61dbd1166581'
+    oldFile: !uuid 'e0a10fe08f23b9dc15a705dd68bdbdaf574f3773'
+  /src/blazor/admin/BootstrapAdmin.Web:
+    newFile: !uuid '98657ecfc61f981a7e39bcff9bbcc9dfa519ac03'
+    oldFile: !uuid 'c74f54797e51341a7617b62c434746cb15154085'
+  /src/blazor/admin/BootstrapAdmin.Web/Extensions:
+    newFile: !uuid '2e3c495fd6f1347b1c4e769dbbbb5973418d22a3'
+    oldFile: !uuid 'c456dd022deb1c2239d75809ca8536adc5d364e5'
+  /src/blazor/admin/BootstrapAdmin.Web/Extensions/ApplicationBuilderExtensions.cs:
+    newFile: !uuid 'b824885c7ce324284d2bd465dd536de4e889f650'
+    oldFile: !uuid 'ce21afb4da8a10b497fc1cb88f5c4475848bf791'
+gitCommitId: !uuid '544441a5fca542a561ae9ddc030942ca058c6fec'
 renames: {
   }
-revisionId: 2941
+revisionId: 2942
