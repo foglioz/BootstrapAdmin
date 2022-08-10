@@ -3,27 +3,24 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid 'f0c9e3664c019e154c7b44d0011529101a5c397f'
-    oldFile: !uuid 'ff1b54b691e578ccbc3a898c920634e1e67dafbc'
-  /src/mvc:
-    newFile: !uuid 'c5968fd6df535908d9f00b9d150bdac3ee4727d5'
-    oldFile: !uuid 'a67de19492bc17c00c93b65b2fafddec4cffb8f0'
-  /src/mvc/client:
-    newFile: !uuid '26f073deb765eb2040cde003c8c63de26b0f92c9'
-    oldFile: !uuid 'f9cad6483865a480bf75291bc24c612d75382591'
-  /src/mvc/client/Bootstrap.Client:
-    newFile: !uuid '0d405ba5a62370ab8030651dd49bce37e59b9cae'
-    oldFile: !uuid '15efbc86b8a2d5aa5d6203cf1fe3d829d0d7792f'
-  /src/mvc/client/Bootstrap.Client/Views:
-    newFile: !uuid '1994aa521da5018e48021c624cbf117d1f9c9517'
-    oldFile: !uuid '6b9aaee5d388344694bc0fd86e758d9d18af9796'
-  /src/mvc/client/Bootstrap.Client/Views/Home:
-    newFile: !uuid '309c6370676488a1c75499c03582a97d5064c59c'
-    oldFile: !uuid 'd53385c0da0394cdf66aeaa60f8042297efb4cd5'
-  /src/mvc/client/Bootstrap.Client/Views/Home/Index.cshtml:
-    newFile: !uuid '28c8a03a8cbb3f179029d0c0c61cc3129d782e08'
-    oldFile: !uuid 'b99f3a3571e856fe4102a032daa705de12aaaa5c'
-gitCommitId: !uuid '6cf79e513fc6c589b8d7fe9a0f5b8a4c67ba3f75'
+    newFile: !uuid 'eb54a952beb79b3fd928292a804db3be48853346'
+    oldFile: !uuid 'f0c9e3664c019e154c7b44d0011529101a5c397f'
+  /src/blazor:
+    newFile: !uuid '2a1cb7c46ab29d9d5b586d00163deb6823a3d219'
+    oldFile: !uuid '304f1ab885b66a3fd911104e280e8ee05f0ed54f'
+  /src/blazor/client:
+    newFile: !uuid '049f7196c39cb9058278e21bd1e60f1b80af6323'
+    oldFile: !uuid 'b486a5417c217b4c830210338c31259a1bb1aa55'
+  /src/blazor/client/BootstrapClient.Shared:
+    newFile: !uuid '7e11339c5ad0bb07e29cb8ba15bb1f01791147e9'
+    oldFile: !uuid 'a81a7965420e93ff728446a1156cb37b2a501238'
+  /src/blazor/client/BootstrapClient.Shared/Pages:
+    newFile: !uuid '85824576078b1a3858b7da461597fca65c2a6b25'
+    oldFile: !uuid 'cf7e44d610b3e9be05f95352f09be5bbe722d0a5'
+  /src/blazor/client/BootstrapClient.Shared/Pages/Dummy.razor.cs:
+    newFile: !uuid '18ff754e38beca3ca0eee0a8e40076909501d97a'
+    oldFile: !uuid 'e6b6ecfdc4c3e2883c66493af0bcedce797d4c25'
+gitCommitId: !uuid 'd17b0966b4cb852a8e931402ef114077b7232315'
 renames: {
   }
-revisionId: 2945
+revisionId: 2946
