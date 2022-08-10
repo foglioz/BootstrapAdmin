@@ -3,24 +3,27 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid 'ff1b54b691e578ccbc3a898c920634e1e67dafbc'
-    oldFile: !uuid '142a37521e7e40e90bfced1089c0a7e3a9661cf2'
-  /src/blazor:
-    newFile: !uuid '304f1ab885b66a3fd911104e280e8ee05f0ed54f'
-    oldFile: !uuid 'e767cd70d4d830e162b280f3878423116e8e7b48'
-  /src/blazor/admin:
-    newFile: !uuid '5ec90519dbedbc3a48fa334ac362ad4e6e4e930e'
-    oldFile: !uuid 'cf128fad7abb05e710eb542f235aaa0ecff1b167'
-  /src/blazor/admin/BootstrapAdmin.Web:
-    newFile: !uuid 'bcc17e161e68f2bbccf04a7ea966717ef705c930'
-    oldFile: !uuid '6a5f917687d90d59aaa27e0a188ee5fdfd0e4a5a'
-  /src/blazor/admin/BootstrapAdmin.Web/Extensions:
-    newFile: !uuid 'c456dd022deb1c2239d75809ca8536adc5d364e5'
-    oldFile: !uuid '2e3c495fd6f1347b1c4e769dbbbb5973418d22a3'
-  /src/blazor/admin/BootstrapAdmin.Web/Extensions/ApplicationBuilderExtensions.cs:
-    newFile: !uuid 'ce21afb4da8a10b497fc1cb88f5c4475848bf791'
-    oldFile: !uuid 'b824885c7ce324284d2bd465dd536de4e889f650'
-gitCommitId: !uuid '760c83457aa92ca2c1dd1b088d8a45798b23070e'
+    newFile: !uuid 'f0c9e3664c019e154c7b44d0011529101a5c397f'
+    oldFile: !uuid 'ff1b54b691e578ccbc3a898c920634e1e67dafbc'
+  /src/mvc:
+    newFile: !uuid 'c5968fd6df535908d9f00b9d150bdac3ee4727d5'
+    oldFile: !uuid 'a67de19492bc17c00c93b65b2fafddec4cffb8f0'
+  /src/mvc/client:
+    newFile: !uuid '26f073deb765eb2040cde003c8c63de26b0f92c9'
+    oldFile: !uuid 'f9cad6483865a480bf75291bc24c612d75382591'
+  /src/mvc/client/Bootstrap.Client:
+    newFile: !uuid '0d405ba5a62370ab8030651dd49bce37e59b9cae'
+    oldFile: !uuid '15efbc86b8a2d5aa5d6203cf1fe3d829d0d7792f'
+  /src/mvc/client/Bootstrap.Client/Views:
+    newFile: !uuid '1994aa521da5018e48021c624cbf117d1f9c9517'
+    oldFile: !uuid '6b9aaee5d388344694bc0fd86e758d9d18af9796'
+  /src/mvc/client/Bootstrap.Client/Views/Home:
+    newFile: !uuid '309c6370676488a1c75499c03582a97d5064c59c'
+    oldFile: !uuid 'd53385c0da0394cdf66aeaa60f8042297efb4cd5'
+  /src/mvc/client/Bootstrap.Client/Views/Home/Index.cshtml:
+    newFile: !uuid '28c8a03a8cbb3f179029d0c0c61cc3129d782e08'
+    oldFile: !uuid 'b99f3a3571e856fe4102a032daa705de12aaaa5c'
+gitCommitId: !uuid '6cf79e513fc6c589b8d7fe9a0f5b8a4c67ba3f75'
 renames: {
   }
-revisionId: 2944
+revisionId: 2945
