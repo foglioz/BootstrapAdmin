@@ -3,24 +3,42 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid 'eb54a952beb79b3fd928292a804db3be48853346'
-    oldFile: !uuid 'f0c9e3664c019e154c7b44d0011529101a5c397f'
+    newFile: !uuid '1d52e229ec35c57cca5cc0aadbab7ede274a7dac'
+    oldFile: !uuid 'eb54a952beb79b3fd928292a804db3be48853346'
   /src/blazor:
-    newFile: !uuid '2a1cb7c46ab29d9d5b586d00163deb6823a3d219'
-    oldFile: !uuid '304f1ab885b66a3fd911104e280e8ee05f0ed54f'
-  /src/blazor/client:
-    newFile: !uuid '049f7196c39cb9058278e21bd1e60f1b80af6323'
-    oldFile: !uuid 'b486a5417c217b4c830210338c31259a1bb1aa55'
-  /src/blazor/client/BootstrapClient.Shared:
-    newFile: !uuid '7e11339c5ad0bb07e29cb8ba15bb1f01791147e9'
-    oldFile: !uuid 'a81a7965420e93ff728446a1156cb37b2a501238'
-  /src/blazor/client/BootstrapClient.Shared/Pages:
-    newFile: !uuid '85824576078b1a3858b7da461597fca65c2a6b25'
-    oldFile: !uuid 'cf7e44d610b3e9be05f95352f09be5bbe722d0a5'
-  /src/blazor/client/BootstrapClient.Shared/Pages/Dummy.razor.cs:
-    newFile: !uuid '18ff754e38beca3ca0eee0a8e40076909501d97a'
-    oldFile: !uuid 'e6b6ecfdc4c3e2883c66493af0bcedce797d4c25'
-gitCommitId: !uuid 'd17b0966b4cb852a8e931402ef114077b7232315'
+    newFile: !uuid 'ccdb81ce2adf1bcb4b879867099adbcf9386ba1b'
+    oldFile: !uuid '2a1cb7c46ab29d9d5b586d00163deb6823a3d219'
+  /src/blazor/admin:
+    newFile: !uuid 'a7b5569ed8afa33ad956a0ae498fa111ffbb68ad'
+    oldFile: !uuid '5ec90519dbedbc3a48fa334ac362ad4e6e4e930e'
+  /src/blazor/admin/BootstrapAdmin.Web:
+    newFile: !uuid 'b0940e67c265703e336bca89c8fb4475a6bcaad2'
+    oldFile: !uuid 'bcc17e161e68f2bbccf04a7ea966717ef705c930'
+  /src/blazor/admin/BootstrapAdmin.Web/BootstrapAdmin.db:
+    newFile: !uuid '62b5aec2203860c97476156a34a5b5c007a72bb6'
+    oldFile: !uuid 'd0ece1cc27f026de7e510e643a2165b1774c148f'
+  /src/mvc:
+    newFile: !uuid '411fc37382e155dd41a024eefafce0db597ebf35'
+    oldFile: !uuid 'c5968fd6df535908d9f00b9d150bdac3ee4727d5'
+  /src/mvc/admin:
+    newFile: !uuid '098a04af2a334daba0f5f0c13f158c541077cac7'
+    oldFile: !uuid 'ef7229f5f4a146a7792a6143824b9aa6ca08863f'
+  /src/mvc/admin/Bootstrap.Admin:
+    newFile: !uuid 'b001fadcd3ce67f016632251b82cb5be3d3c6986'
+    oldFile: !uuid '9e777053f721d9268b837a78155062d6967f2194'
+  /src/mvc/admin/Bootstrap.Admin/BootstrapAdmin.db:
+    newFile: !uuid '3e1956f66ec7127756d5933eeed1867f30d8048b'
+    oldFile: !uuid 'e05062d8d472c161aca9658f5ce48dfae550d142'
+  /src/mvc/admin/Bootstrap.Admin/appsettings.Development.json:
+    newFile: !uuid 'e9deed009291473f36df294485fadc3e7056fa0d'
+    oldFile: !uuid '40780ff46d8b356639a998a84b252c1cb48a155a'
+  /src/mvc/admin/keys:
+    newFile: !uuid '9852d5a13b193789a104d479d5d540d8f3a9e168'
+    oldFile: !uuid 'c251d52386b744be6a672dcad0035a6c3df6d426'
+  /src/mvc/admin/keys/Longbow.lic:
+    newFile: !uuid 'd13abfc11a80a586f8fd6f7b120a3bbf251c20cc'
+    oldFile: !uuid 'f65073b1bd0002dba58b7b93805a42067d876749'
+gitCommitId: !uuid 'd6ca0e58fe7c55db93c5214e0ba5d0aa007a4999'
 renames: {
   }
-revisionId: 2946
+revisionId: 2947
