@@ -3,27 +3,39 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid 'b79c4293766c10c9f5d3240ce096bc93662b1038'
-    oldFile: !uuid 'edd2fd296bc7a78afece2251638929933cf833d9'
+    newFile: !uuid '81c3a6230a475daf75d95543cd3a16a818141b77'
+    oldFile: !uuid 'b79c4293766c10c9f5d3240ce096bc93662b1038'
   /src/blazor:
-    newFile: !uuid 'e85b25afa4bdb4f8f9e70822d7f31cc9e128ce04'
-    oldFile: !uuid 'a848f12ecab25bb608cb27ccb851728619596047'
+    newFile: !uuid '2ddde38f7279e46897cf106d8cbb8e3660d82fee'
+    oldFile: !uuid 'e85b25afa4bdb4f8f9e70822d7f31cc9e128ce04'
   /src/blazor/admin:
-    newFile: !uuid 'bdb2a96375ed9f383ed6f6d0fd9f99759eaf31fa'
-    oldFile: !uuid 'c94992e4507655a38ccb0637f66f946a97620d2e'
+    newFile: !uuid '634c241786d88aa79151c6b398575ca687eecb57'
+    oldFile: !uuid 'bdb2a96375ed9f383ed6f6d0fd9f99759eaf31fa'
   /src/blazor/admin/BootstrapAdmin.Web:
-    newFile: !uuid 'a5c28514c7a63739c7f7cef6548f04784fa37e72'
-    oldFile: !uuid 'bc6df56580ca620e569c209ff3a59fea7be612dd'
-  /src/blazor/admin/BootstrapAdmin.Web/Pages:
-    newFile: !uuid '3e9c45e75437019a0bf2e014de8cff5b4b02b9fb'
-    oldFile: !uuid '1e916a82bcc09800a929237ef74d0cd67da855ad'
-  /src/blazor/admin/BootstrapAdmin.Web/Pages/Admin:
-    newFile: !uuid 'b8991f6e10e7c812dd3142b1696081e3c63f258f'
-    oldFile: !uuid '113f0379a44f848462a7fbaa6d5657fb0e82ab53'
-  /src/blazor/admin/BootstrapAdmin.Web/Pages/Admin/Settings.razor:
-    newFile: !uuid '34e19905acd24f0f969c2707226cb284fe518830'
-    oldFile: !uuid '6f70c4bdb2962e0881052b5e9cae6d246a5b19b7'
-gitCommitId: !uuid 'fc7e0d6a5c598a2fd3f11cf1496180d7f4a31dd7'
+    newFile: !uuid '32f92a8a2f6baf20c1822d1dfa849d1f98aeb4fe'
+    oldFile: !uuid 'a5c28514c7a63739c7f7cef6548f04784fa37e72'
+  /src/blazor/admin/BootstrapAdmin.Web/Components:
+    newFile: !uuid 'bf608a160697e0e5956af7a36ad25cab2eaf1226'
+    oldFile: !uuid '27c6b6dd3d2f26ed771f37abe61647bfc0e9d8f5'
+  /src/blazor/admin/BootstrapAdmin.Web/Components/NavigationTree.razor:
+    newFile: !uuid '101f5c91e4e00eaed897e9f37820e378032a5040'
+    oldFile: !uuid '9ef05393d20dd2aaed914522d68f450cb0a6d3e9'
+  /src/blazor/admin/BootstrapAdmin.Web/Components/NavigationTree.razor.cs:
+    newFile: !uuid 'bd85f39e9044c9a9969b18bdd6bd5ba603c9d545'
+    oldFile: !uuid '470733ddf35db1bc7c456e90df0dd95638117e4e'
+  /src/blazor/admin/BootstrapAdmin.Web/Components/ParentMenuTree.razor:
+    newFile: !uuid '8137f15f01c328bb91f18cab318316d5953c3e73'
+    oldFile: !uuid 'd6b258e2c412c9a502d8b8a495b46ad0df2184f0'
+  /src/blazor/admin/BootstrapAdmin.Web/Components/ParentMenuTree.razor.cs:
+    newFile: !uuid 'edd43f1662dc6739693be78a5fd7323bed5fe737'
+    oldFile: !uuid 'e59b24f84ea3cfd48b33b5170bd2741cc036dd88'
+  /src/blazor/admin/BootstrapAdmin.Web/Extensions:
+    newFile: !uuid '0a17a07df4e6f61f06e04c924b0bf620637e5a3b'
+    oldFile: !uuid 'a77b439ab9ea3f3f09fc5e9684bb773e2e0813e2'
+  /src/blazor/admin/BootstrapAdmin.Web/Extensions/TreeItemExtensions.cs:
+    newFile: !uuid '0ccb666dbd4b436f95bad65d7ad1c70176f07064'
+    oldFile: !uuid 'f4170c234d6ab7c04e63175a490fab6b49252855'
+gitCommitId: !uuid 'fc78b78eb4517c2ae92bfcdf4d5a3db14e4840d2'
 renames: {
   }
-revisionId: 2953
+revisionId: 2954
