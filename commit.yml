@@ -2,40 +2,28 @@
 branches: {
   }
 fileChange:
+  /BootstrapAdmin.sln:
+    newFile: !uuid '3e9ce59c874df4df14a2fe6624900ea67adba71f'
+    oldFile: !uuid '43c20609c651b8fe5f74be0362b5631939ae8a23'
   /db:
-    newFile: !uuid 'edf9d528c5d4478a59d43696c5dc999e6f3a95ca'
-    oldFile: !uuid '2c064cef0eec83205e330a1a813f4f5d2fe85f73'
-  /db/MongoDB:
-    newFile: !uuid 'fdb400768c8eac7ddabad40150470f619e3723ec'
-    oldFile: !uuid '0ccd1a6cc58d84e2c67c4d5b682c28bb440baf3f'
-  /db/MongoDB/Navigations.js:
-    newFile: !uuid 'ea1132a1c42dd5a2b7cdbb5bf1534a01064715cf'
-    oldFile: !uuid 'fb2c5454dfed515006d7b12e552776ccbe2638a8'
-  /db/MySQL:
-    newFile: !uuid 'b516479b355d6529dea6829960d08d505ad4c40c'
-    oldFile: !uuid 'e5d230efe463262211f04681dd71f8f70a7ef49e'
-  /db/MySQL/initData.sql:
-    newFile: !uuid 'a261cefcd47f9741ddc003925b300b69650e1f7b'
-    oldFile: !uuid '14c0045a9d0ed28b7f986c95c440bff483137204'
-  /db/Oracle:
-    newFile: !uuid '4148583096769d1c630928335bb3d87f22f1d8ab'
-    oldFile: !uuid '7a47b4823ce7095cf01d55a30af958ef03228b30'
-  /db/Oracle/InitData.sql:
-    newFile: !uuid '3bc910f7422eb8a39e807a8c7cc8bdced933848d'
-    oldFile: !uuid '123cad140fc4815f1f8a62f86d10e221d54845a6'
-  /db/SQLite:
-    newFile: !uuid 'b76e21ebe94e494566fe4a3404775065e30f4ba2'
-    oldFile: !uuid '86f92627b5b798065fee4a4c357a80e36f93a713'
-  /db/SQLite/InitData.sql:
-    newFile: !uuid 'df168b7d7a8bc86ef4648a0a5f332cf2ba93cd74'
-    oldFile: !uuid '6fcdfbf2b2a0cb1ea3141f21fdb7af0ebd524634'
-  /db/SqlServer:
-    newFile: !uuid '5b22e6601af68966c5b0c5e2b211b51deaaa309c'
-    oldFile: !uuid 'b8aebcb1d2dc720b78fb3d40e44e0d0c8187e967'
-  /db/SqlServer/InitData.sql:
-    newFile: !uuid '2247e5202f6438f37089daed04ad89273b573813'
-    oldFile: !uuid 'c1411c36798cfa5b2205bc227b5246316167b0f5'
-gitCommitId: !uuid '50b5bb26e9d7566ecdc6219da37dd66bef76bf72'
+    newFile: !uuid '46b0f10c7ea104827c16d368338ccd61ec2d1229'
+    oldFile: !uuid 'edf9d528c5d4478a59d43696c5dc999e6f3a95ca'
+  /db/Postgresql:
+    newFile: !uuid 'faa73d2f433d13a15e677b58ee121c6e4108d1c5'
+    oldFile: !uuid 'd0b4778b23b36a75c32f59e098076293bbb53800'
+  /db/Postgresql/initData.sql:
+    newFile: null
+    oldFile: !uuid '422812eeb8e0e46bb90abcc029cd717da92a7360'
+  /db/Postgresql/install.ps1:
+    newFile: null
+    oldFile: !uuid '50e8d469e2a3bd2604d93be4e26e0ceca4feaeaa'
+  /db/Postgresql/install.sql:
+    newFile: null
+    oldFile: !uuid '3aa5547d71fe4a7ce66c2ce72686746b7a64004c'
+  /db/Postgresql/readme.txt:
+    newFile: !uuid 'e18de1258979dc8e44b0e28ed1c5cd2e4b45e6b5'
+    oldFile: null
+gitCommitId: !uuid '1af503d72c1cf14c511f9ae2db9ac846155a0fca'
 renames: {
   }
-revisionId: 2967
+revisionId: 2968
