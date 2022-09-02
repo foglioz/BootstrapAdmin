@@ -2,25 +2,22 @@
 branches: {
   }
 fileChange:
-  /src:
-    newFile: !uuid '1c212a592d0a7da88e086e917fe22352354053e8'
-    oldFile: !uuid 'fd66a04807513b98a71e91f0e4f1e602da8c2add'
-  /src/blazor:
-    newFile: !uuid 'b4bcf5008a43a79043312888ac86f6ca5296b99c'
-    oldFile: !uuid '7884603c2d443e6babf83b4b4ba0aa04562109f2'
-  /src/blazor/admin:
-    newFile: !uuid 'b1afa18e293b28841bc998a549ea8034ffd7cc39'
-    oldFile: !uuid '3ae844839aa714c6db8d08a1482047623951368f'
-  /src/blazor/admin/BootstrapAdmin.Web:
-    newFile: !uuid 'f55fb592aff688c1fc03de53232d6b0a8de2be7c'
-    oldFile: !uuid '11b21be9002d09978b0fe36492d4c5776e83c57c'
-  /src/blazor/admin/BootstrapAdmin.Web/Components:
-    newFile: !uuid '7881c8a49dac0f4ff54dcca2b93151c9f5c41697'
-    oldFile: !uuid '016574c7983608abd4b6569d1481e04aaa0dc8b8'
-  /src/blazor/admin/BootstrapAdmin.Web/Components/ParentMenuTree.razor.cs:
-    newFile: !uuid '3198aeb19568a826309fa03ec64c206183c815ed'
-    oldFile: !uuid 'edd43f1662dc6739693be78a5fd7323bed5fe737'
-gitCommitId: !uuid 'cf13fbf1e197a1a1ee86373dfb97811a6dbad496'
+  /db:
+    newFile: !uuid '69ff027cefdb7ed2ab3b1b6536ec955416143f65'
+    oldFile: !uuid '4eed57e15648b9d8679bb60f610aefd8424c98c9'
+  /db/SQLite:
+    newFile: !uuid '4185c4a75d83d60096ef001eea66f6121597778f'
+    oldFile: !uuid '838ea7648b6c5ad885dea0637378ce8322ee6755'
+  /db/SQLite/InitData.sql:
+    newFile: !uuid '81c7502781a51b5f0f977a7de8033991c84b3780'
+    oldFile: !uuid '45c392016bc5e2382926623d39f7ab2d869a670a'
+  /db/SqlServer:
+    newFile: !uuid '75e3e1d34e9d260ac15c1ee125f7f8ca979a3c35'
+    oldFile: !uuid '780a4262c0d7a6595459d5677ac044a5ae38e961'
+  /db/SqlServer/InitData.sql:
+    newFile: !uuid '98f8fc462de18f886737df4d4e13cabde18fce13'
+    oldFile: !uuid 'fbf620768a18e8b60045e4d5ad71aefa77413373'
+gitCommitId: !uuid 'a204dbf82f1529f075d22d60a0f8857176c9a0b5'
 renames: {
   }
-revisionId: 2961
+revisionId: 2962
