@@ -2,28 +2,40 @@
 branches: {
   }
 fileChange:
-  /src:
-    newFile: !uuid 'ad9d787ef5e16a8c823f9ad76a73e9fb7143e979'
-    oldFile: !uuid '1c212a592d0a7da88e086e917fe22352354053e8'
-  /src/blazor:
-    newFile: !uuid '3422b4f04a2e5a372480a60d1f4ee22a6b239735'
-    oldFile: !uuid 'b4bcf5008a43a79043312888ac86f6ca5296b99c'
-  /src/blazor/client:
-    newFile: !uuid '7d00817192b91ef2a313d8b3dc0930b7f975aad7'
-    oldFile: !uuid '034840dac76742133d0c33a987e94e8ef0aeebf7'
-  /src/blazor/client/BootstrapClient.Shared:
-    newFile: !uuid '23ab8306f7e6811b85b4782323c89d1a8c26ef59'
-    oldFile: !uuid '15af7941e4d1c63b802a9d28fd1289dce74cae27'
-  /src/blazor/client/BootstrapClient.Shared/Shared:
-    newFile: !uuid '6009387b37c78dfd1fc1d800e8ef9070818b2435'
-    oldFile: !uuid '0a04e6a899c86d4db5ca9b2fec03bc94a813b0e9'
-  /src/blazor/client/BootstrapClient.Shared/Shared/MainLayout.razor:
-    newFile: !uuid '9771f10b556aa3776bcb37d488ccbe0423000a97'
-    oldFile: !uuid 'ff2d29177d364a5c10272e1a38edc1ba8f18fee7'
-  /src/blazor/client/BootstrapClient.Shared/Shared/MainLayout.razor.cs:
-    newFile: !uuid 'd3d8a2f75b6e0788e40ed407d7c609234bd73be3'
-    oldFile: !uuid '2eab1891f4790473c6fdc13d170b2494e002f871'
-gitCommitId: !uuid '200b7678759c954f7b3b15a0e19430222b470e7d'
+  /db:
+    newFile: !uuid '2c064cef0eec83205e330a1a813f4f5d2fe85f73'
+    oldFile: !uuid '58bae0340e77cba6f9bbd718ec12bdfe47586233'
+  /db/MongoDB:
+    newFile: !uuid '0ccd1a6cc58d84e2c67c4d5b682c28bb440baf3f'
+    oldFile: !uuid 'fa59b31892e290197aaa3f23026b25e475c0e31b'
+  /db/MongoDB/Dicts.js:
+    newFile: !uuid 'e177145232704e773b57ace27e86cc1581a1c476'
+    oldFile: !uuid 'd2e6c32eb4e7d1964731183c1f43a3d1d111382f'
+  /db/MySQL:
+    newFile: !uuid 'e5d230efe463262211f04681dd71f8f70a7ef49e'
+    oldFile: !uuid 'bc1bb09d0850cdf4ed854b5f30e63c502e942222'
+  /db/MySQL/initData.sql:
+    newFile: !uuid '14c0045a9d0ed28b7f986c95c440bff483137204'
+    oldFile: !uuid '9f6ebaf7344936bf227e86647d4c0775547571db'
+  /db/Oracle:
+    newFile: !uuid '7a47b4823ce7095cf01d55a30af958ef03228b30'
+    oldFile: !uuid '2b13e59e9be424f1c3c7b284af9589a28bc2609f'
+  /db/Oracle/InitData.sql:
+    newFile: !uuid '123cad140fc4815f1f8a62f86d10e221d54845a6'
+    oldFile: !uuid 'aee123c491df61d79c5478dcf2fd705ae32562d1'
+  /db/SQLite:
+    newFile: !uuid '86f92627b5b798065fee4a4c357a80e36f93a713'
+    oldFile: !uuid '4185c4a75d83d60096ef001eea66f6121597778f'
+  /db/SQLite/InitData.sql:
+    newFile: !uuid '6fcdfbf2b2a0cb1ea3141f21fdb7af0ebd524634'
+    oldFile: !uuid '81c7502781a51b5f0f977a7de8033991c84b3780'
+  /db/SqlServer:
+    newFile: !uuid 'b8aebcb1d2dc720b78fb3d40e44e0d0c8187e967'
+    oldFile: !uuid '4e7044f37f89ccd716679428a5ed9baeb951a636'
+  /db/SqlServer/InitData.sql:
+    newFile: !uuid 'c1411c36798cfa5b2205bc227b5246316167b0f5'
+    oldFile: !uuid '35e6357e648f23ff8f152c8fc59bb8893e1e932c'
+gitCommitId: !uuid 'c0107731961b17699b8046f4cbd66b30b99c5b42'
 renames: {
   }
-revisionId: 2964
+revisionId: 2965
