@@ -2,16 +2,28 @@
 branches: {
   }
 fileChange:
-  /db:
-    newFile: !uuid '58bae0340e77cba6f9bbd718ec12bdfe47586233'
-    oldFile: !uuid '69ff027cefdb7ed2ab3b1b6536ec955416143f65'
-  /db/SqlServer:
-    newFile: !uuid '4e7044f37f89ccd716679428a5ed9baeb951a636'
-    oldFile: !uuid '75e3e1d34e9d260ac15c1ee125f7f8ca979a3c35'
-  /db/SqlServer/InitData.sql:
-    newFile: !uuid '35e6357e648f23ff8f152c8fc59bb8893e1e932c'
-    oldFile: !uuid '98f8fc462de18f886737df4d4e13cabde18fce13'
-gitCommitId: !uuid '8ea2e7031a4ac4e75f50e46be0f694dff9540d40'
+  /src:
+    newFile: !uuid 'ad9d787ef5e16a8c823f9ad76a73e9fb7143e979'
+    oldFile: !uuid '1c212a592d0a7da88e086e917fe22352354053e8'
+  /src/blazor:
+    newFile: !uuid '3422b4f04a2e5a372480a60d1f4ee22a6b239735'
+    oldFile: !uuid 'b4bcf5008a43a79043312888ac86f6ca5296b99c'
+  /src/blazor/client:
+    newFile: !uuid '7d00817192b91ef2a313d8b3dc0930b7f975aad7'
+    oldFile: !uuid '034840dac76742133d0c33a987e94e8ef0aeebf7'
+  /src/blazor/client/BootstrapClient.Shared:
+    newFile: !uuid '23ab8306f7e6811b85b4782323c89d1a8c26ef59'
+    oldFile: !uuid '15af7941e4d1c63b802a9d28fd1289dce74cae27'
+  /src/blazor/client/BootstrapClient.Shared/Shared:
+    newFile: !uuid '6009387b37c78dfd1fc1d800e8ef9070818b2435'
+    oldFile: !uuid '0a04e6a899c86d4db5ca9b2fec03bc94a813b0e9'
+  /src/blazor/client/BootstrapClient.Shared/Shared/MainLayout.razor:
+    newFile: !uuid '9771f10b556aa3776bcb37d488ccbe0423000a97'
+    oldFile: !uuid 'ff2d29177d364a5c10272e1a38edc1ba8f18fee7'
+  /src/blazor/client/BootstrapClient.Shared/Shared/MainLayout.razor.cs:
+    newFile: !uuid 'd3d8a2f75b6e0788e40ed407d7c609234bd73be3'
+    oldFile: !uuid '2eab1891f4790473c6fdc13d170b2494e002f871'
+gitCommitId: !uuid '200b7678759c954f7b3b15a0e19430222b470e7d'
 renames: {
   }
-revisionId: 2963
+revisionId: 2964
