@@ -2,25 +2,10 @@
 branches: {
   }
 fileChange:
-  /src:
-    newFile: !uuid '0f65084e0937b879a784fea3a89c798f019bceef'
-    oldFile: !uuid 'c1864032cdef16ae13a4fe2b883a5e2cef815e99'
-  /src/blazor:
-    newFile: !uuid 'e085a7f2e76286c804f40fc498df2eb9a93636a7'
-    oldFile: !uuid '3b3d8ec33ec47dc0bfe7d65a390ad71ea4264d13'
-  /src/blazor/client:
-    newFile: !uuid '04ffaccb853aa50bd722c89d18280817f48a7a59'
-    oldFile: !uuid '405c4ff604365fb17524e26e1d44c3a9663c02a5'
-  /src/blazor/client/BootstrapClient.Shared:
-    newFile: !uuid '4ef3f6a145ad80d557794179eb87389eb1eab990'
-    oldFile: !uuid '2bd3a03c6eb5f0a837cd4150cc5f54fd014f722f'
-  /src/blazor/client/BootstrapClient.Shared/Services:
-    newFile: !uuid '1f5dd9f74b6addf9262ea21d3c6921b8b967c0bd'
-    oldFile: !uuid 'c38bf6b04c52597e069017f46cc2ffae8705604a'
-  /src/blazor/client/BootstrapClient.Shared/Services/BootstrapAppContext.cs:
-    newFile: !uuid '27a1c7b446b40b68f58021669f546bf755fa29ee'
-    oldFile: !uuid 'dbf9abcfcf6addc8609e7a95ce816ea3dda948a8'
-gitCommitId: !uuid '39d8692952d555dea7ab56c5ac59c1f48562284c'
+  /Directory.Build.props:
+    newFile: !uuid '9a83302cd18919020fb61dcfe3918e9c93637dcd'
+    oldFile: !uuid '265620ec3c4fd619c3308690d78180a11114eea5'
+gitCommitId: !uuid 'e16164cf36b798e0b17d254b1ed7e166910049b1'
 renames: {
   }
-revisionId: 2974
+revisionId: 2975
