@@ -2,6 +2,7 @@
 using System;
 using System.Linq;
 using Xunit;
+using Xunit.Abstractions;
 
 namespace Bootstrap.DataAccess
 {
@@ -17,7 +18,7 @@ namespace Bootstrap.DataAccess
         [Fact]
         public void Authenticate_Ok()
         {
-            Assert.True(UserHelper.Authenticate("Admin", "123789"));
+            Assert.True(UserHelper.Authenticate("Admin", "123789").Item1);
         }
 
         /// <summary>
@@ -26,8 +27,8 @@ namespace Bootstrap.DataAccess
         [Fact]
         public void Authenticate_Fail()
         {
-            Assert.False(UserHelper.Authenticate("Admin-NotExists", "123789"));
-            Assert.False(UserHelper.Authenticate("", ""));
+            Assert.False(UserHelper.Authenticate("Admin-NotExists", "123789").Item1);
+            Assert.False(UserHelper.Authenticate("", "").Item1);
         }
 
         [Fact]
