@@ -91,13 +91,13 @@ namespace Bootstrap.DataAccess
         /// </summary>
         /// <param name="userName"></param>
         /// <param name="password"></param>
-        /// <returns></returns>
-        public virtual bool Authenticate(string userName, string password)
+        /// <returns>T1账号密码是否正确，T2是否通过审核</returns>
+        public virtual Tuple<bool, bool> Authenticate(string userName, string password)
         {
             using var db = DbManager.Create();
             var user = db.SingleOrDefault<User>("select Password, PassSalt from Users where ApprovedTime is not null and UserName = @0", userName);
 
-            return user != null && !string.IsNullOrEmpty(user.PassSalt) && user.Password == LgbCryptography.ComputeHash(password, user.PassSalt);
+            return new Tuple<bool, bool>(user != null && !string.IsNullOrEmpty(user.PassSalt) && user.Password == LgbCryptography.ComputeHash(password, user.PassSalt), true);
         }
 
         /// <summary>
@@ -122,7 +122,7 @@ namespace Bootstrap.DataAccess
         public virtual bool ChangePassword(string userName, string password, string newPass)
         {
             bool ret = false;
-            if (Authenticate(userName, password))
+            if (Authenticate(userName, password).Item1)
             {
                 string sql = "set Password = @0, PassSalt = @1 where UserName = @2";
                 var passSalt = LgbCryptography.GenerateSalt();
