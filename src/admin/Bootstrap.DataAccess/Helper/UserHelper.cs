@@ -56,7 +56,7 @@ namespace Bootstrap.DataAccess
         /// <param name="userName"></param>
         /// <param name="password"></param>
         /// <returns>返回真表示认证通过</returns>
-        public static bool Authenticate(string userName, string password) => DbContextManager.Create<User>()?.Authenticate(userName, password) ?? false;
+        public static Tuple<bool, bool> Authenticate(string userName, string password) => DbContextManager.Create<User>()?.Authenticate(userName, password) ?? new Tuple<bool, bool>(false, false);
 
         /// <summary>
         /// 查询所有的新注册用户

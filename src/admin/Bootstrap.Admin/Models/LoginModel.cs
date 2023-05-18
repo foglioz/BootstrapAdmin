@@ -1,4 +1,5 @@
-﻿using Bootstrap.DataAccess;
+﻿using System;
+using Bootstrap.DataAccess;
 
 namespace Bootstrap.Admin.Models
 {
@@ -24,6 +25,6 @@ namespace Bootstrap.Admin.Models
         /// <summary>
         /// 是否登录认证失败 为真时客户端弹出滑块验证码
         /// </summary>
-        public bool AuthFailed { get; set; }
+        public Tuple<bool, bool> AuthFailed { get; set; }
     }
 }

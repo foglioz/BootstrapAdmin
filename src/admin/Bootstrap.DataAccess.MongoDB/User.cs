@@ -51,12 +51,12 @@ namespace Bootstrap.DataAccess.MongoDB
         /// <param name="userName"></param>
         /// <param name="password"></param>
         /// <returns></returns>
-        public override bool Authenticate(string userName, string password)
+        public override Tuple<bool, bool> Authenticate(string userName, string password)
         {
-            if (string.IsNullOrEmpty(userName) && string.IsNullOrEmpty(password)) return false;
+            if (string.IsNullOrEmpty(userName) && string.IsNullOrEmpty(password)) return new Tuple<bool, bool>(false, false);
 
             var u = DbManager.Users.Find(user => user.UserName.ToLowerInvariant() == userName.ToLowerInvariant()).FirstOrDefault();
-            return u != null && !string.IsNullOrEmpty(u.PassSalt) && u.Password == LgbCryptography.ComputeHash(password, u.PassSalt);
+            return new Tuple<bool, bool>(u != null && !string.IsNullOrEmpty(u.PassSalt) && u.Password == LgbCryptography.ComputeHash(password, u.PassSalt), u != null && u.ApprovedTime != null);
         }
 
         /// <summary>
@@ -151,7 +151,7 @@ namespace Bootstrap.DataAccess.MongoDB
         public override bool ChangePassword(string userName, string password, string newPass)
         {
             bool ret = false;
-            if (Authenticate(userName, password))
+            if (Authenticate(userName, password).Item1)
             {
                 var passSalt = LgbCryptography.GenerateSalt();
                 var newPassword = LgbCryptography.ComputeHash(newPass, passSalt);

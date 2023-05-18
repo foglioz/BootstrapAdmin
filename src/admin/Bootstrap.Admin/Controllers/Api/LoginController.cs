@@ -39,7 +39,7 @@ namespace Bootstrap.Admin.Controllers.Api
             var token = string.Empty;
             string userName = user.UserName;
             string password = user.Password;
-            if (!string.IsNullOrEmpty(userName) && !string.IsNullOrEmpty(password) && UserHelper.Authenticate(userName, password))
+            if (!string.IsNullOrEmpty(userName) && !string.IsNullOrEmpty(password) && UserHelper.Authenticate(userName, password).Item1)
             {
                 token = BootstrapAdminJwtTokenHandler.CreateToken(userName, op =>
                 {
