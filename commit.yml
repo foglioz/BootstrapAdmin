@@ -3,24 +3,24 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid 'a22b290cdab781945bb185d07c6d782aca4e0bdd'
-    oldFile: !uuid '09b0de6bb71370abcf1a4447987fcccfd726621d'
+    newFile: !uuid '8cdd632ac5fcb1d6006b8dbbd94908ae2d96ecd0'
+    oldFile: !uuid 'a22b290cdab781945bb185d07c6d782aca4e0bdd'
   /src/blazor:
-    newFile: !uuid 'a3a6c4f2ec3a9d360ecd71cbad67e8e5ad45c300'
-    oldFile: !uuid '30f0b38fb54ae6ffb0fba2d6bfc32b13f477e716'
+    newFile: !uuid 'f50e700f5663418e7e54614a037f60a4272f3b77'
+    oldFile: !uuid 'a3a6c4f2ec3a9d360ecd71cbad67e8e5ad45c300'
   /src/blazor/admin:
-    newFile: !uuid 'eac7718be521bb228c7be0098c11f297c90f4f09'
-    oldFile: !uuid '1ab78669cb3e9f19ce57b612fee5a76e7a478bce'
+    newFile: !uuid '489f36128a79f9a842ba198172f4ee2298aed4aa'
+    oldFile: !uuid 'eac7718be521bb228c7be0098c11f297c90f4f09'
   /src/blazor/admin/BootstrapAdmin.Web:
-    newFile: !uuid '9456ae3d0fba8ad28374803c260c9a020d054965'
-    oldFile: !uuid 'd8fa4573ee76c0c0fc3db373735ccd675ba3300b'
-  /src/blazor/admin/BootstrapAdmin.Web/Extensions:
-    newFile: !uuid '4c248795adeaff421c56aa485c0be785ebb73b1c'
-    oldFile: !uuid 'a77de26b6ce8b777f650772582e1f79c5bfe5483'
-  /src/blazor/admin/BootstrapAdmin.Web/Extensions/DialogExtensions.cs:
-    newFile: !uuid '69b9f29c7e7f179e63db3474dfb950e653696688'
-    oldFile: !uuid '0bbf71be3fb3a43f13a1384f60cae63cd27289dc'
-gitCommitId: !uuid '57813defce72c4ba86ffdcde83edc12c14094013'
+    newFile: !uuid 'aa28643748a3e7604cf73b664c02743148e85668'
+    oldFile: !uuid '9456ae3d0fba8ad28374803c260c9a020d054965'
+  /src/blazor/admin/BootstrapAdmin.Web/Components:
+    newFile: !uuid 'eff07b8f0a3adfe50ea907b8e478d2ecd1728341'
+    oldFile: !uuid '7576b4526b6712cc07a9ccc118f2a11865eb532c'
+  /src/blazor/admin/BootstrapAdmin.Web/Components/NavigationTree.razor.cs:
+    newFile: !uuid 'ca97d5ad10fbc8fe055376eb7bb8d991d6bd49c3'
+    oldFile: !uuid '9ddcbc1c94f3907d67630f72a808ec0cbb1f26a1'
+gitCommitId: !uuid '5aa1b11fb4372d03c6294f010c37dcae775972ac'
 renames: {
   }
-revisionId: 2989
+revisionId: 2990
