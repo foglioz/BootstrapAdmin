@@ -3,180 +3,21 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid '5121efbb7b3488b97a6371b37db0f029783119fa'
-    oldFile: !uuid '34798c5c6898b1cf480deb26cf064a43e4f80dd1'
+    newFile: !uuid '1122c0b6c05b4f9d070fe4b7d5c454fcca5bc11f'
+    oldFile: !uuid '5121efbb7b3488b97a6371b37db0f029783119fa'
   /src/blazor:
-    newFile: !uuid 'ca5ae5324c137427baed37518bd0025a7493ac7a'
-    oldFile: !uuid 'e8d9c25167110666a99121b85bf373adbde9b135'
+    newFile: !uuid 'b22c8bcb31cd2b1ed91a6d2fdb506347f9eb9596'
+    oldFile: !uuid 'ca5ae5324c137427baed37518bd0025a7493ac7a'
   /src/blazor/admin:
-    newFile: !uuid '7f21fdef974009d86090a1f17f1e89f6611974fb'
-    oldFile: !uuid 'bdde09b507375dacea49cff97ffe09b4f87d2b10'
-  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql:
-    newFile: !uuid '8c40f225a68ab82ae7cd03e19d03369a9f4acc49'
-    oldFile: null
-  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql/BootstrapAdmin.DataAccess.FreeSql.csproj:
-    newFile: !uuid '96013d39f0fb883ce796e7f09cf4b561c21f1d68'
-    oldFile: null
-  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql/Extensions:
-    newFile: !uuid 'd89da1c2643d2fa4a81a29eb7f0f63d69e83a8dc'
-    oldFile: null
-  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql/Extensions/FilterExtensions.cs:
-    newFile: !uuid '5e695208a7109cb846b0ff67f95e2a9046d84471'
-    oldFile: null
-  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql/Extensions/FreeSqlExtensions.cs:
-    newFile: !uuid 'f1d1d3d1814ceb9ed0528500022cbf8be094a6ef'
-    oldFile: null
-  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql/Extensions/ServiceCollectionExtensions.cs:
-    newFile: !uuid 'fd2dd4b5a22a3c706d433a7c2ca8dc8480db27ba'
-    oldFile: null
-  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql/Models:
-    newFile: !uuid '76cfc1819049d3881df2ecb0c90c4b2e0f09ac1e'
-    oldFile: null
-  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql/Models/NavigationRole.cs:
-    newFile: !uuid '6ff0fd2ab6d4393d9c072c6ba2bb143c544ca2b2'
-    oldFile: null
-  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql/Models/RoleApp.cs:
-    newFile: !uuid 'b5210dc9350361b6ef8cc5418740446402e8a5ea'
-    oldFile: null
-  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql/Models/RoleGroup.cs:
-    newFile: !uuid '8ce86c3815a82ab6ba669367893f030c2eafbd60'
-    oldFile: null
-  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql/Models/UserGroup.cs:
-    newFile: !uuid '7bcfc4ccba9d93f3f01aa7bcaa50679d3b354fb4'
-    oldFile: null
-  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql/Models/UserRole.cs:
-    newFile: !uuid 'd8bb5dc908a5d50984577e6cb186bfaf81f66c74'
-    oldFile: null
-  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql/Service:
-    newFile: !uuid '6fb6c718e1698f9a3d7bba442ca6aa7557113016'
-    oldFile: null
-  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql/Service/AppService.cs:
-    newFile: !uuid '81b8e17e4053e642c6e2e60ed1f6fe350b52eeb0'
-    oldFile: null
-  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql/Service/DefaultDataService.cs:
-    newFile: !uuid 'b316b2439a4633b72f8cfdbb7f3b6ed9e0b84420'
-    oldFile: null
-  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql/Service/DictService.cs:
-    newFile: !uuid '34e8691ff95a2977b818ae776e4c9193fe91bc9d'
-    oldFile: null
-  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql/Service/ExceptionService.cs:
-    newFile: !uuid 'c55106ac26d25529963277ee5cd8c9385ece2a5f'
-    oldFile: null
-  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql/Service/GroupService.cs:
-    newFile: !uuid 'bb36a0bd64aad28cddedf33c3a3af5e93ea7f60a'
-    oldFile: null
-  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql/Service/LoginService.cs:
-    newFile: !uuid 'fa8ca16088fcaad1289ded6a58a389236b9b7337'
-    oldFile: null
-  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql/Service/NavigationService.cs:
-    newFile: !uuid '62de3de1206ebf7315ecb3ba7b146d1605a58af4'
-    oldFile: null
-  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql/Service/RoleService.cs:
-    newFile: !uuid '314c626bccf933cb1a4f222860dbe16895c7116b'
-    oldFile: null
-  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql/Service/TraceService.cs:
-    newFile: !uuid '6bae495b13a07b14ecd2c1ea09d489c8e1d93fe9'
-    oldFile: null
-  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql/Service/UserService.cs:
-    newFile: !uuid 'ac6286193bd1a84e508917a447325a475b7be4cd'
-    oldFile: null
-  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql1:
-    newFile: null
-    oldFile: !uuid '2c29137d62b98cd951730a303ac4cd760374acd7'
-  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql1/BootstrapAdmin.DataAccess.FreeSql.csproj:
-    newFile: null
-    oldFile: !uuid '96013d39f0fb883ce796e7f09cf4b561c21f1d68'
-  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql1/Extensions:
-    newFile: null
-    oldFile: !uuid 'd89da1c2643d2fa4a81a29eb7f0f63d69e83a8dc'
-  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql1/Extensions/FilterExtensions.cs:
-    newFile: null
-    oldFile: !uuid '5e695208a7109cb846b0ff67f95e2a9046d84471'
-  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql1/Extensions/FreeSqlExtensions.cs:
-    newFile: null
-    oldFile: !uuid 'f1d1d3d1814ceb9ed0528500022cbf8be094a6ef'
-  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql1/Extensions/ServiceCollectionExtensions.cs:
-    newFile: null
-    oldFile: !uuid 'fd2dd4b5a22a3c706d433a7c2ca8dc8480db27ba'
-  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql1/Models:
-    newFile: null
-    oldFile: !uuid '76cfc1819049d3881df2ecb0c90c4b2e0f09ac1e'
-  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql1/Models/NavigationRole.cs:
-    newFile: null
-    oldFile: !uuid '6ff0fd2ab6d4393d9c072c6ba2bb143c544ca2b2'
-  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql1/Models/RoleApp.cs:
-    newFile: null
-    oldFile: !uuid 'b5210dc9350361b6ef8cc5418740446402e8a5ea'
-  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql1/Models/RoleGroup.cs:
-    newFile: null
-    oldFile: !uuid '8ce86c3815a82ab6ba669367893f030c2eafbd60'
-  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql1/Models/UserGroup.cs:
-    newFile: null
-    oldFile: !uuid '7bcfc4ccba9d93f3f01aa7bcaa50679d3b354fb4'
-  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql1/Models/UserRole.cs:
-    newFile: null
-    oldFile: !uuid 'd8bb5dc908a5d50984577e6cb186bfaf81f66c74'
-  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql1/Service:
-    newFile: null
-    oldFile: !uuid 'be699ef4c1b9e0b444aaf824db45e990da044cfb'
-  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql1/Service/AppService.cs:
-    newFile: null
-    oldFile: !uuid '81b8e17e4053e642c6e2e60ed1f6fe350b52eeb0'
-  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql1/Service/DefaultDataService.cs:
-    newFile: null
-    oldFile: !uuid '13e9c7ff9480a529837b475d6a71b7fbf6f1538d'
-  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql1/Service/DictService.cs:
-    newFile: null
-    oldFile: !uuid '34e8691ff95a2977b818ae776e4c9193fe91bc9d'
-  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql1/Service/ExceptionService.cs:
-    newFile: null
-    oldFile: !uuid 'c55106ac26d25529963277ee5cd8c9385ece2a5f'
-  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql1/Service/GroupService.cs:
-    newFile: null
-    oldFile: !uuid 'bb36a0bd64aad28cddedf33c3a3af5e93ea7f60a'
-  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql1/Service/LoginService.cs:
-    newFile: null
-    oldFile: !uuid 'fa8ca16088fcaad1289ded6a58a389236b9b7337'
-  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql1/Service/NavigationService.cs:
-    newFile: null
-    oldFile: !uuid '62de3de1206ebf7315ecb3ba7b146d1605a58af4'
-  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql1/Service/RoleService.cs:
-    newFile: null
-    oldFile: !uuid '314c626bccf933cb1a4f222860dbe16895c7116b'
-  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql1/Service/TraceService.cs:
-    newFile: null
-    oldFile: !uuid '6bae495b13a07b14ecd2c1ea09d489c8e1d93fe9'
-  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql1/Service/UserService.cs:
-    newFile: null
-    oldFile: !uuid 'ac6286193bd1a84e508917a447325a475b7be4cd'
-  /src/blazor/client:
-    newFile: !uuid 'bee551d4b94459f3368be379eabf87f7671a83c1'
-    oldFile: !uuid '727c45b4ddd3ea73fe46f32bd0c2a5a22efea109'
-  /src/blazor/client/BootstrapClient.DataAccess:
-    newFile: !uuid '64295218301b3b81945ce052b9fae24a0816aa07'
-    oldFile: !uuid '99bca228f6e5dfd4af45c39ecda72c07446f6a7a'
-  /src/blazor/client/BootstrapClient.DataAccess/BootstrapClient.DataAccess.PetaPoco.csproj:
-    newFile: !uuid '33d1aa285453a5847800c6a46f757da910b2ae74'
-    oldFile: !uuid 'ec57c35fa5439c9d4be0205e3051e14bc05ef175'
-gitCommitId: !uuid 'c857d1e4fca32396389abb8df9c3ed9325f18e62'
-renames:
-  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql/BootstrapAdmin.DataAccess.FreeSql.csproj: /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql1/BootstrapAdmin.DataAccess.FreeSql.csproj
-  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql/Extensions/FilterExtensions.cs: /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql1/Extensions/FilterExtensions.cs
-  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql/Extensions/FreeSqlExtensions.cs: /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql1/Extensions/FreeSqlExtensions.cs
-  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql/Extensions/ServiceCollectionExtensions.cs: /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql1/Extensions/ServiceCollectionExtensions.cs
-  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql/Models/NavigationRole.cs: /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql1/Models/NavigationRole.cs
-  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql/Models/RoleApp.cs: /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql1/Models/RoleApp.cs
-  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql/Models/RoleGroup.cs: /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql1/Models/RoleGroup.cs
-  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql/Models/UserGroup.cs: /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql1/Models/UserGroup.cs
-  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql/Models/UserRole.cs: /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql1/Models/UserRole.cs
-  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql/Service/AppService.cs: /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql1/Service/AppService.cs
-  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql/Service/DefaultDataService.cs: /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql1/Service/DefaultDataService.cs
-  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql/Service/DictService.cs: /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql1/Service/DictService.cs
-  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql/Service/ExceptionService.cs: /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql1/Service/ExceptionService.cs
-  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql/Service/GroupService.cs: /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql1/Service/GroupService.cs
-  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql/Service/LoginService.cs: /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql1/Service/LoginService.cs
-  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql/Service/NavigationService.cs: /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql1/Service/NavigationService.cs
-  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql/Service/RoleService.cs: /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql1/Service/RoleService.cs
-  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql/Service/TraceService.cs: /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql1/Service/TraceService.cs
-  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql/Service/UserService.cs: /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql1/Service/UserService.cs
-revisionId: 2998
+    newFile: !uuid '8cf205235d8788d54a5543c4929c2203d18b9493'
+    oldFile: !uuid '7f21fdef974009d86090a1f17f1e89f6611974fb'
+  /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco:
+    newFile: !uuid '29d3b54f121ebb33f04052ced953b7ca1d311f80'
+    oldFile: !uuid 'aa1edc70bb9dd4b57ea77963b89fcfbf3f0843f0'
+  /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco/BootstrapAdmin.DataAccess.PetaPoco.csproj:
+    newFile: !uuid '953051616d6de4880b980dee115042c1b1ecc180'
+    oldFile: !uuid '227d9e4ea246d22f9c331bed6812d6c799aaca34'
+gitCommitId: !uuid '468c96319e89cd53b9889628337996028189be3c'
+renames: {
+  }
+revisionId: 2999
