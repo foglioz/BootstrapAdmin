@@ -57,7 +57,7 @@ namespace Bootstrap.DataAccess
                     else if (BootstrapAppContext.Configuration != null)
                     {
                         var appMenus = BootstrapAppContext.Configuration.GetSection("AppMenus").Get<ICollection<string>>();
-                        if (appMenus.Any(m => m.Equals(menu?.Name, StringComparison.OrdinalIgnoreCase)))
+                        if (appMenus != null && appMenus.Any(m => m.Equals(menu?.Name, StringComparison.OrdinalIgnoreCase)))
                         {
                             ret = true;
                         }
@@ -92,7 +92,7 @@ namespace Bootstrap.DataAccess
                 else if (BootstrapAppContext.Configuration != null)
                 {
                     // 演示系统
-                    var appMenus = BootstrapAppContext.Configuration.GetSection("AppMenus").Get<ICollection<string>>();
+                    var appMenus = BootstrapAppContext.Configuration.GetSection("AppMenus").Get<ICollection<string>>() ?? new List<string>();
                     var appIds = RetrieveAllMenus("Admin")
                         .Where(m => appMenus.Any(app => m.Name.Equals(app, System.StringComparison.OrdinalIgnoreCase)))
                         .Select(m => m.Id);

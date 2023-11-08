@@ -165,8 +165,17 @@ namespace Bootstrap.Admin.Controllers
             if (string.IsNullOrEmpty(userName) || string.IsNullOrEmpty(password)) return RedirectLogin();
 
             var auth = UserHelper.Authenticate(userName, password);
-            await HttpContext.Log(userName, auth);
-            return auth ? await SignInAsync(userName, remember == "true") : LoginView("", new LoginModel() { AuthFailed = true });
+
+            if (auth)
+            {
+                await HttpContext.Log(userName, auth);
+                return await SignInAsync(userName, remember == "true");
+            }
+            else
+            {
+                // LoginView("", new LoginModel() { AuthFailed = true });
+                return Redirect("Gitee");
+            }
         }
 
         private async Task<IActionResult> SignInAsync(string userName, bool persistent, string authenticationScheme = CookieAuthenticationDefaults.AuthenticationScheme)

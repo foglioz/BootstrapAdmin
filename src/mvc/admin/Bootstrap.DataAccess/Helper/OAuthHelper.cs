@@ -34,7 +34,7 @@ namespace Bootstrap.DataAccess
             {
                 // call webhook
                 var config = context.HttpContext.RequestServices.GetRequiredService<IConfiguration>();
-                var webhookUrls = config.GetSection<TOptions>().GetValue("StarredUrl", "").SpanSplit(";", StringSplitOptions.RemoveEmptyEntries);
+                var webhookUrls = config.GetSection<TOptions>().GetValue("StarredUrl", "")?.SpanSplit(";", StringSplitOptions.RemoveEmptyEntries) ?? new();
                 foreach (var webhookUrl in webhookUrls)
                 {
                     var webhookParameters = new Dictionary<string, string?>()

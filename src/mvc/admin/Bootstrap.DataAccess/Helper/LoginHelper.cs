@@ -6,6 +6,7 @@ using Longbow.Web;
 using Longbow.Web.Mvc;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Primitives;
 using PetaPoco;
 using System;
 using System.Collections.Generic;
@@ -31,14 +32,14 @@ namespace Bootstrap.DataAccess
             var ipLocator = context.RequestServices.GetRequiredService<IIPLocatorProvider>();
             var ip = context.Connection.RemoteIpAddress?.ToIPv4String() ?? "";
             var userAgent = context.Request.Headers["User-Agent"];
-            var agent = new UserAgent(userAgent);
+            var agent = new UserAgent(userAgent!);
 
             if (string.IsNullOrEmpty(userName)) userName = ip;
             var loginUser = new LoginUser
             {
                 UserName = userName,
                 LoginTime = DateTime.Now,
-                UserAgent = userAgent,
+                UserAgent = userAgent!,
                 Ip = ip,
                 Browser = $"{agent.Browser?.Name} {agent.Browser?.Version}",
                 OS = $"{agent.OS?.Name} {agent.OS?.Version}",
