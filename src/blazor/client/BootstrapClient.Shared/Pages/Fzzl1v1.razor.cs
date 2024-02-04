@@ -270,10 +270,7 @@ public partial class Fzzl1v1
     //    return Task.CompletedTask;
     //}
 
-    //声明状态布尔值类型
-    private bool _connected;
-
-    private List<int> _cache = new List<int>();
+    private ConcurrentDictionary<int, ISerialPortService> _cache = new();
 
     private async Task OnClickSendAsync(Fzzl1v1Entity entity)
     {
@@ -312,7 +309,7 @@ public partial class Fzzl1v1
                     string crc = total.ToString("X2").PadLeft(4, '0');
                     var dataString = $"{entity.ZLC} {crc.Substring(0, 2)} {crc.Substring(2)}";
                     //获取ID
-                    _cache.Add(entity.ID!);
+                    //_cache.Add(entity.ID!);
                     if (!string.IsNullOrWhiteSpace(dataString))
                     {
                         //格式化数据
@@ -368,7 +365,7 @@ public partial class Fzzl1v1
                         {
                             // 数据包不合规
 
-                            _connected = true;
+                            //_connected = true;
                             return;
                         }
                     }
@@ -377,7 +374,7 @@ public partial class Fzzl1v1
                 {
                     // 错误发生处理
 
-                    _connected = true;
+                    //_connected = true;
                 }
                 // 等待时间
 
@@ -493,7 +490,7 @@ public partial class Fzzl1v1
                 {
                     break;
                 }
-                _connected = true;
+                //_connected = true;
             }
             // 资源释放
             if (_sendCancellationToekSource.IsCancellationRequested)
@@ -519,28 +516,46 @@ public partial class Fzzl1v1
 
     }
 
-    private bool GetState(Fzzl1v1Entity item)
+    private bool GetSendState(Fzzl1v1Entity item)
     {
-        _connected = true;
-        return !_cache.Contains(item.ID!);
+        //_connected = true;
+        //return !_cache.Contains(item.ID!);
+        var ret = true;
+        if (SerialPortFactory.GetServices().Any(i => i.IsOpen) && !_cache.TryGetValue(item.ID, out var service))
+        {
+            ret = false;
+        }
+        return ret;
+    }
+
+    private bool GetStopState(Fzzl1v1Entity item)
+    {
+        //_connected = true;
+        //return !_cache.Contains(item.ID!);
+        var ret = true;
+        if (SerialPortFactory.GetServices().Any(i => i.IsOpen) && _cache.TryGetValue(item.ID, out var service))
+        {
+            ret = false;
+        }
+        return ret;
     }
 
     private Task OnClickAbortAsync(Fzzl1v1Entity item)
     {
-        _cache.Remove(item.ID!);
+        //_cache.Remove(item.ID!);
 
-        if (_cache != null)
-        {
-            _connected = false;
-        }
-        else
-        {
-            _connected = true;
-        }
-        if (_sendCancellationToekSource != null)
-        {
-            _sendCancellationToekSource.Cancel();
-        }
+        //if (_cache != null)
+        //{
+        //    _connected = false;
+        //}
+        //else
+        //{
+        //    _connected = true;
+        //}
+        //if (_sendCancellationToekSource != null)
+        //{
+        //    _sendCancellationToekSource.Cancel();
+        //}
         return Task.CompletedTask;
     }
 
@@ -564,6 +579,7 @@ public partial class Fzzl1v1
             await ToastService.Information("文件下载", "请先查询数据");
         }
     }
+
     private string FileName => $"ZL_Script-{DateTime.Now:yyyyMMddHHmmss}.xlsx";
 
     //private async Task OnLog( )

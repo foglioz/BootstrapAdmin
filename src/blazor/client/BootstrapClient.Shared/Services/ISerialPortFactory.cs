@@ -15,4 +15,10 @@ public interface ISerialPortFactory
     /// <param name="id"></param>
     /// <returns></returns>
     ISerialPortService GetService(string id);
+
+    /// <summary>
+    /// 获得所有串口服务
+    /// </summary>
+    /// <returns></returns>
+    IEnumerable<ISerialPortService> GetServices();
 }

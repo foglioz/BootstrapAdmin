@@ -62,9 +62,9 @@
             </TableColumn>
         </TableColumns>
         <RowButtonTemplate>
-            <TableCellButton Color="Color.Info" Icon="fa-solid fa-paper-plane" Text="发送" OnClick="@(() => OnClickSendAsync(context))" IsDisabled="GetState(context)" />
-            <TableCellButton Color="Color.Danger" Icon="fa-solid fa-stop" Text="停止" OnClick="@(() => OnClickAbortAsync(context))" IsDisabled="GetState(context)" />
-            <TableCellButton Size="Size.ExtraSmall" Color="Color.Info" Icon="fa-solid fa-info-circle" Text="日志" AutoRenderTableWhenClick="true" />
+            <TableCellButton Color="Color.Info" Icon="fa-solid fa-paper-plane" Text="发送" OnClick="@(() => OnClickSendAsync(context))" IsDisabled="GetSendState(context)" />
+            <TableCellButton Color="Color.Danger" Icon="fa-solid fa-stop" Text="停止" OnClick="@(() => OnClickAbortAsync(context))" IsDisabled="GetStopState(context)" />
+            <TableCellButton Size="Size.ExtraSmall" Color="Color.Info" Icon="fa-solid fa-info-circle" Text="日志" />
         </RowButtonTemplate>
         <CustomerSearchTemplate>
             @if (context is Fzzl1v1SearchModel searchModel)
