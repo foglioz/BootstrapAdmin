@@ -1,0 +1,25 @@
+﻿@using BootstrapClient.Web.Core
+@using BootstrapClient.Web.Shared.Components
+@page "/Zdxxhzxa"
+
+<Table TItem="BootstrapClient.DataAccess.Models.ZdxxhzxaEntity" IsPagination="true" IsStriped="true" IsBordered="true"
+       CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true"
+       ShowSearch="true" ShowAdvancedSearch="true" IsFixedHeader="true" ShowColumnList="true" class="table-mesh"
+       ShowToolbar="true" ShowAddButton="false" ShowEditButton="false" ShowDeleteButton="false" ShowExtendButtons="true" OnQueryAsync="@OnQueryAsync" ShowExportButton="true">
+    <CustomerSearchTemplate>
+        @if (context is ZdxxhzxaSearchModel searchModel)
+        {
+            <ZdxxhzxaSearch @bind-Value="@searchModel"></ZdxxhzxaSearch>
+        }
+    </CustomerSearchTemplate>
+    <ExportButtonDropdownTemplate>
+        <div class="dropdown-item" @onclick="@ExportExcelAsync">
+            <i class="fa-regular fa-file-excel"></i>
+            <span>微软 MS-Excel</span>
+        </div>
+        <div class="dropdown-item" @onclick="@ExportCsvAsync">
+            <i class="fa-regular fa-file"></i>
+            <span>微软 MS-CSV</span>
+        </div>
+    </ExportButtonDropdownTemplate>
+</Table>

@@ -1,0 +1,192 @@
+﻿@using BootstrapClient.Web.Core
+@using BootstrapClient.Web.Shared.Components
+@page "/Fzzlupdate1"
+
+<div class="fs-console">
+    <Console Items="Messages"></Console>
+</div>
+<br />
+<Step @ref="Step">
+    <ChildContent>
+        <StepItem Text="升级固件" Title="安全告知">
+            <br />
+            <div class="row g-3">
+                <div class="col-12 col-sm-6 col-lg-4 col-xl-2">
+                    <Card Color="Color.Primary" IsCenter="true">
+                        <HeaderTemplate>
+                            注意事项：1
+                        </HeaderTemplate>
+                        <BodyTemplate>
+                            <h5>准备阶段</h5>
+                            <p class="card-text">操作之前请您详细阅读操作流程与规范；</p>
+                        </BodyTemplate>
+                    </Card>
+                </div>
+                
+                <div class="col-12 col-sm-6 col-lg-4 col-xl-2">
+                    <Card Color="Color.Success" IsCenter="true">
+                        <HeaderTemplate>
+                            注意事项：2
+                        </HeaderTemplate>
+                        <BodyTemplate>
+                            <h5>准备阶段</h5>
+                            <p class="card-text">升级前请准备好 *.bin 文件；</p>
+                        </BodyTemplate>
+                    </Card>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-4 col-xl-2">
+                    <Card Color="Color.Warning" IsCenter="true">
+                        <HeaderTemplate>
+                            注意事项：3
+                        </HeaderTemplate>
+                        <BodyTemplate>
+                            <h5>过程阶段</h5>
+                            <p class="card-text">升级过程可以中断但无法回滚，请确认无误后执行；</p>
+                            <p class="card-text">到第四步之前可以退出，不会对设备进行更改；</p>
+                        </BodyTemplate>
+                    </Card>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-4 col-xl-2">
+                    <Card Color="Color.Danger" IsCenter="true">
+                        <HeaderTemplate>
+                            注意事项：4
+                        </HeaderTemplate>
+                        <BodyTemplate>
+                            <h5>过程阶段</h5>
+                            <p class="card-text">升级过程中，请不要随意切断通讯连接</p>
+                        </BodyTemplate>
+                    </Card>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-4 col-xl-2">
+                    <Card Color="Color.Info" IsCenter="true">
+                        <HeaderTemplate>
+                            注意事项：5
+                        </HeaderTemplate>
+                        <BodyTemplate>
+                            <h5>结束完成</h5>
+                            <p class="card-text">需要看见“完成”后，关闭页面。</p>
+                        </BodyTemplate>
+                    </Card>
+                </div>                
+            </div>
+
+            <br />
+            <Button Text="同意" OnClickWithoutRender="OnClickNext"></Button>
+            <Button Color="Color.Danger" Text="停止通讯" OnClickWithoutRender="OnCloseAsync"></Button>
+        </StepItem>
+        <StepItem Text="第一步" Title="连接RS422通讯">
+            <br />
+            <Table TItem="BootstrapClient.DataAccess.Models.Fzzlupdate1Entity" IsPagination="false" IsStriped="true" IsBordered="true" IsExtendButtonsInRowHeader="true" ShowExtendEditButton="false" ShowExtendDeleteButton="false"
+                   CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true"
+                   ShowSearch="false" ShowAdvancedSearch="true" IsFixedHeader="false" ShowColumnList="true" class="table-mesh" ShowExtendButtons="true" IsMultipleSelect="true"
+                   ShowToolbar="false" ShowAddButton="false" ShowEditButton="false" ShowDeleteButton="false" OnSaveAsync="OnSaveAsync" OnQueryAsync="@OnQueryAsync" ShowExportButton="true" @ref="TableFzzlupdate1">
+                <RowButtonTemplate>
+                    <TableCellButton Color="Color.Info" Icon="fa-solid fa-paper-plane" Text="连接设备" OnClick="@(() => OnConnectAsync(context))" IsDisabled="_connected" />                    
+                    <TableCellButton Color="Color.Danger" Icon="fa-solid fa-stop" Text="停止通讯" OnClick="OnCloseAsync" IsDisabled="!_connected" />
+                </RowButtonTemplate>
+                <CustomerSearchTemplate>
+                    @if (context is Fzzlupdate1SearchModel searchModel)
+                    {
+                        <Fzzlupdate1Search @bind-Value="@searchModel"></Fzzlupdate1Search>
+                    }
+                </CustomerSearchTemplate>
+                <ExportButtonDropdownTemplate>
+                    <DownloadDropdown Context="context" ExportExcelAsync="ExportExcelAsync" DownloadFileName="@FileName" />
+                </ExportButtonDropdownTemplate>
+            </Table>
+            <Button Text="上一步" OnClickWithoutRender="OnClickPrev"></Button>
+            <Button Color="Color.Danger" Text="停止通讯" OnClickWithoutRender="OnCloseAsync"></Button>
+            <Button Text="下一步" OnClickWithoutRender="OnClickNext"></Button>
+        </StepItem>
+        <StepItem Text="第二步" Title="读取设备状态">
+            
+            <br />
+            <GroupBox Title="您的连接信息">
+                <div class="row g-3 form-inline">
+                    <div class="col-12 col-sm-5">
+                        <Display Value="12" DisplayText="连接 ID：" ShowLabel="true" />
+                    </div>
+                    <div class="col-12 col-sm-5">
+                        <Display Value="13" DisplayText="BOOT版本：" ShowLabel="true" />
+                    </div>
+                   
+                   
+                </div>
+            </GroupBox>
+
+
+
+            <br />
+            <Button Text="上一步" OnClickWithoutRender="OnClickPrev"></Button>            
+            <Button Color="Color.Danger" Text="停止通讯" OnClickWithoutRender="OnCloseAsync"></Button>
+            <Button Text="下一步" OnClickWithoutRender="OnClickNext"></Button>
+        </StepItem>
+        <StepItem Text="第三步" Title="加载BIN文件">
+            <br />
+            <Divider Text="请选择要上传的 *.BIN 文件" />
+            <div style="height: 100px;">
+                <div class="file-upload">
+                    <ButtonUpload TValue="string" IsMultiple="true" OnChange="@SaveToFile" OnDelete="@(fileName => Task.FromResult(true))" class="me-3"></ButtonUpload>                                         
+                </div>
+            </div>
+            <br />
+            <Button Text="上一步" OnClickWithoutRender="OnClickPrev"></Button>
+            <Button Color="Color.Danger" Text="停止通讯" OnClickWithoutRender="OnCloseAsync"></Button>
+            <Button Text="下一步" OnClickWithoutRender="OnClickNext"></Button>
+        </StepItem>
+        <StepItem Text="第四步" Title="擦除FLASH">
+            <br />
+            <GroupBox Title="您的设备FLASH状态">
+                <div class="row g-3 form-inline">
+                    <div class="col-12 col-sm-4">
+                        <Display Value="true" DisplayText="写入地址：" ShowLabel="true" />
+                    </div>
+                    <div class="col-12 col-sm-4">
+                        <Display Value="true" DisplayText="读写状态：" ShowLabel="true" />
+                    </div>
+                    <div class="col-12 col-sm-4">
+                        <Display Value="true" DisplayText="擦除状态：" ShowLabel="true" />
+                    </div>
+
+                </div>
+            </GroupBox>
+
+            <br />            
+            <Button Color="Color.Danger" Text="停止通讯" OnClickWithoutRender="OnCloseAsync"></Button>
+            <Button Color="Color.Danger" Text="擦除" OnClickWithoutRender="OnFlashAsync"></Button>
+            <Button Text="下一步" OnClickWithoutRender="OnClickNext"></Button>
+        </StepItem>
+        <StepItem Text="第五步" Title="更新固件">
+            <br />
+            <GroupBox Title="更新固件">
+                <div class="row g-3 form-inline">
+                    <div class="col-12 col-sm-3">
+                        <Display Value="true" DisplayText="固件存储区域：" ShowLabel="true" />
+                    </div>
+                    <div class="col-12 col-sm-3">
+                        <Display Value="true" DisplayText="固件更新中：" ShowLabel="true" />
+                    </div>
+                 
+
+                </div>
+            </GroupBox>
+
+            <br />
+            <Button Color="Color.Danger" Text="停止通讯" OnClickWithoutRender="OnCloseAsync"></Button>
+            <Button Text="下一步" OnClickWithoutRender="OnClickNext"></Button>
+        </StepItem>
+        <StepItem Text="第六步" Title="固件执行">
+            <br />
+
+            <br />
+            
+            <Button Color="Color.Danger" Text="停止通讯" OnClickWithoutRender="OnCloseAsync"></Button>
+            <Button Text="下一步" OnClickWithoutRender="OnClickNext"></Button>
+        </StepItem>
+    </ChildContent>
+    
+    <FinishedTemplate>
+        <br />
+        <div style="height: 100px; margin-top: 1rem;">完成</div>
+    </FinishedTemplate>
+</Step>

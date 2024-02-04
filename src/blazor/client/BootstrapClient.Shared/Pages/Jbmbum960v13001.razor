@@ -1,0 +1,18 @@
+﻿@using BootstrapClient.Web.Core
+@using BootstrapClient.Web.Shared.Components
+@page "/Jbmbum960v13001"
+
+<Table TItem="BootstrapClient.DataAccess.Models.Jbmbum960v13001Entity" IsPagination="true" IsStriped="true" IsBordered="true"
+       CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" PageItemsSource="new int [] { 10, 20, 40, 80,1000,20000,30000,40000}"
+       ShowSearch="true" ShowAdvancedSearch="true" IsFixedHeader="false" ShowColumnList="true" class="table-mesh" ShowExtendButtons="true" IsMultipleSelect="true"
+       ShowToolbar="true" ShowAddButton="true" ShowEditButton="true" ShowDeleteButton="true" OnSaveAsync="OnSaveAsync" OnQueryAsync="@OnQueryAsync" ShowExportButton="true" @ref="TableJbmbum960v13001">
+    <CustomerSearchTemplate>
+        @if (context is Jbmbum960v13001SearchModel searchModel)
+        {
+            <Jbmbum960v13001Search @bind-Value="@searchModel"></Jbmbum960v13001Search>
+        }
+    </CustomerSearchTemplate>
+    <ExportButtonDropdownTemplate>
+        <DownloadDropdown Context="context" ExportExcelAsync="ExportExcelAsync" DownloadFileName="@FileName" />
+    </ExportButtonDropdownTemplate>
+</Table>

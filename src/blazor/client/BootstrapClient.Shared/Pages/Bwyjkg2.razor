@@ -1,0 +1,31 @@
+﻿@page "/Bwyjkg2"
+
+
+
+<Card IsCollapsible="true" HeaderText="钡钨阴极开关点火试验" class="mb-3">
+    <BodyTemplate>
+        <p class="font-weight-bold">阴极激活试验脚本 </p>
+
+        <section class="mb-2">
+            <Button OnClick="() => PrevStep(_step1)">上一步</Button>
+            <Button OnClick="() => NextStep(_step1)">下一步</Button>
+            <Button OnClick="() => ResetStep(_step1)" Color="Color.Warning">重 置</Button>
+            <Button OnClick="() => StopStep(_step1)" Color="Color.Danger">急 停</Button>
+        </section>
+
+        <div>
+            <Button Text="连接" OnClickWithoutRender="OnConnectAsync" IsDisabled="_connected"></Button>
+            <Button Text="断开" OnClickWithoutRender="OnCloseAsync" IsDisabled="!_connected"></Button>
+            <Button Text="发送" OnClickWithoutRender="Test" IsDisabled="!_connected"></Button>
+        </div>
+
+        <div>@_receiveData</div>
+
+        <Step @ref="@_step1" Items="@Items">
+            <StepItem Text="第一步" Title="步骤一"></StepItem>
+            <StepItem Text="第二步" Title="步骤二"></StepItem>
+            <StepItem Text="完成" Title="步骤三"></StepItem>
+        </Step>
+    </BodyTemplate>
+
+</Card>

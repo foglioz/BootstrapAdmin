@@ -1,0 +1,7 @@
+﻿.fs-console {
+    margin-top: 1rem;
+}
+
+::deep .console {
+    height: 300px;
+}

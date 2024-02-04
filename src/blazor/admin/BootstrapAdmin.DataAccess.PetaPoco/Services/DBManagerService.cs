@@ -47,7 +47,7 @@ internal class DBManagerService : IDBManager
         option.UsingConnectionString(conn);
 
         // provider
-        option.UsingProvider<SQLiteDatabaseProvider>();
+        option.UsingProvider<SqlServerDatabaseProvider>();
 
         var db = new Database(option) { KeepConnectionAlive = keepAlive };
 

@@ -24,6 +24,34 @@ class BootstrapAdminConventionMapper : ConventionMapper
 
         ti.TableName = pocoType.Name switch
         {
+            
+            "ZdxxhzxEntity" => "HZX_ZDXX",
+            "ZdxxhzxaEntity" => "HZX_ZDXX",
+            "ZdxxbydEntity" => "BYD_ZDXX",
+            "ZdxxbydaEntity" => "BYD_ZDXX",
+            "ZdxxjlEntity" => "JL_ZDXX",
+            "ZdxxjlaEntity" => "JL_ZDXX",
+            "Jbmbum960v13001Entity" => "UM960_V_1_3_001_FCT_Script",
+            "Um960v13001SampleEXEntity" => "UM960_V_1_3_001_FCT_LOG_Sample_EX",
+            "DjxxEntity" => "DJXX",
+            "BwyjsbztaEntity" => "BWYJSBZT",
+            "BwyjsbztEntity" => "BWYJSBZT",
+            "Bwyjkg1v1Entity" => "BWYJKG_Script",
+            "Bwyjkg2v2Entity" => "BWYJKGDH_Script",
+            "Bwyjkg2Entity" => "BWYJKG_Script",
+            "Fzzl1v1Entity" => "ZL_Script",
+            "Cssc1v1Entity" => "APIDQ_Script",
+            "Cssc2v1Entity" => "APIDS_Script",
+            "Mnfztxcs1Entity" => "MNFZTXCSRS422",
+            "Mnfztxcs2Entity" => "MNFZTXCAN",
+            "Cllxsz1Entity" => "CLLX",
+            "Cxapidqlog1Entity" => "APIDQ_Log",
+            "Cxapidqlog1v1Entity" => "APIDQ_LOG_EX2",
+            "Cxapidqlog2Entity" => "APIDS_Log",
+            "Cxapidqlog2v1Entity" => "APIDS_LOG_EX2",
+            "Fzzlupdate1Entity" => "MNFZTXCSRS422",
+            "Fzzlupdate1v1Entity" => "GJSJZT",
+
             _ => $"{pocoType.Name}s"
         };
         return ti;

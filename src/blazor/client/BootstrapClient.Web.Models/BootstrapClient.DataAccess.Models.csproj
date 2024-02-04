@@ -1,3 +1,6 @@
-<Project Sdk="Microsoft.NET.Sdk">
-
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="BootstrapBlazor" Version="7.10.8-beta10" />
+    <PackageReference Include="PetaPoco.Extensions" Version="6.0.0" />
+  </ItemGroup>
 </Project>

@@ -3,6 +3,7 @@
 // Website: https://admin.blazor.zone
 
 using BootstrapBlazor.Components;
+using BootstrapClient.DataAccess.Models;
 using BootstrapClient.DataAccess.PetaPoco;
 using BootstrapClient.DataAccess.PetaPoco.Services;
 using BootstrapClient.Web.Core;
@@ -36,7 +37,38 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IDict, DictService>();
         services.AddSingleton<INavigation, NavigationService>();
         services.AddSingleton<IUser, UserService>();
-
+        //新增自研
+        services.AddSingleton<IZdxxhzx, ZdxxhzxService>();
+        services.AddSingleton<IZdxxhzxa, ZdxxhzxaService>();
+        services.AddSingleton<IZdxxbyd, ZdxxbydService>();
+        services.AddSingleton<IZdxxbyda, ZdxxbydaService>();
+        services.AddSingleton<IZdxxjl, ZdxxjlService>();
+        services.AddSingleton<IZdxxjla, ZdxxjlaService>();
+        services.AddSingleton<IJbmbum960v13001, Jbmbum960v13001Service>();
+        services.AddSingleton<IJbscum960, Jbscum960Service>();
+        services.AddSingleton<IUm960v13001SampleEX, Um960v13001SampleEXService>();
+        services.AddSingleton<IDjxx, DjxxService>();
+        services.AddSingleton<IBwyjsbzta, BwyjsbztaService>();
+        services.AddSingleton<IBwyjsbzt, BwyjsbztService>();
+        services.AddSingleton<IBwyjkg1, Bwyjkg1Service>();
+        services.AddSingleton<IBwyjkg1v1, Bwyjkg1v1Service>();
+        services.AddSingleton<IBwyjkg2v2, Bwyjkg2v2Service>();
+        services.AddSingleton<IBwyjkg2, Bwyjkg2Service>();
+        services.AddSingleton<IFzzl1, Fzzl1Service>();
+        services.AddSingleton<IFzzl1v1, Fzzl1v1Service>();
+        services.AddSingleton<ICssc1, Cssc1Service>();
+        services.AddSingleton<ICssc1v1, Cssc1v1Service>();
+        services.AddSingleton<ICssc2v1, Cssc2v1Service>();
+        services.AddSingleton<ICssc3v1, Cssc3v1Service>();
+        services.AddSingleton<IMnfztxcs1, Mnfztxcs1Service>();
+        services.AddSingleton<IMnfztxcs2, Mnfztxcs2Service>();
+        services.AddSingleton<ICllxsz1, Cllxsz1Service>();
+        services.AddSingleton<ICxapidqlog1, Cxapidqlog1Service>();
+        services.AddSingleton<ICxapidqlog1v1, Cxapidqlog1v1Service>();
+        services.AddSingleton<ICxapidqlog2, Cxapidqlog2Service>();
+        services.AddSingleton<ICxapidqlog2v1, Cxapidqlog2v1Service>();
+        services.AddSingleton<IFzzlupdate1, Fzzlupdate1Service>();
+        services.AddSingleton<IFzzlupdate1v1, Fzzlupdate1v1Service>();
         // 增加示例数据服务
         services.AddSingleton<IDummy, DummyService>();
         return services;

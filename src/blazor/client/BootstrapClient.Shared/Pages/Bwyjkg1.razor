@@ -1,0 +1,33 @@
+﻿@page "/Bwyjkg1"
+
+<p class="font-weight-bold">点击下载  批量CSV转换Excel工具 EXE格式 <a href="./upload/GJX/CSV_ZH_Excel_win10.exe" target="_blank">下载</a> </p>
+<p class="font-weight-bold">点击下载  批量CSV转换Excel工具 RAR格式 <a href="./upload/GJX/CSV_ZH_Excel_win10.rar" target="_blank">下载</a> </p>
+
+<Card IsCollapsible="true" HeaderText="钡钨阴极开关点火试验" class="mb-3">
+	<BodyTemplate>
+        <p class="font-weight-bold">阴极激活试验脚本 ：Excel导入 </p>
+
+        <Divider Text="阴极激活脚本" />
+		<div style="height: 100px;">
+			<div class="file-upload">
+				<ButtonUpload TValue="string" IsMultiple="true" OnChange="@SaveToFile" OnDelete="@(fileName => Task.FromResult(true))" class="me-3"></ButtonUpload>
+					
+					 
+				<Checkbox @bind-Value="File1Clear" DisplayText=" 第2行 开始 如需清空历史数据，导入新数据，请先勾选，再上传。" ShowLabel="true"> </Checkbox>
+			</div>
+		</div>
+        <p class="font-weight-bold">点火试验脚本 ：Excel导入 </p>
+
+        <Divider Text="阴极点火试验脚本" />
+        <div style="height: 100px;">
+            <div class="file-upload">
+                <ButtonUpload TValue="string" IsMultiple="true" OnChange="@SaveToFile2" OnDelete="@(fileName => Task.FromResult(true))" class="me-3"></ButtonUpload>
+
+
+                <Checkbox @bind-Value="File2Clear" DisplayText=" 第2行 开始 如需清空历史数据，导入新数据，请先勾选，再上传。" ShowLabel="true"> </Checkbox>
+            </div>
+        </div>
+		
+	</BodyTemplate>
+    
+</Card>

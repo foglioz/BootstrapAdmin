@@ -1,0 +1,31 @@
+﻿@page "/Jbscum960"
+
+<p class="font-weight-bold">点击下载  批量CSV转换Excel工具 EXE格式 <a href="./upload/GJX/CSV_ZH_Excel_win10.exe" target="_blank">下载</a> </p>
+<p class="font-weight-bold">点击下载  批量CSV转换Excel工具 RAR格式 <a href="./upload/GJX/CSV_ZH_Excel_win10.rar" target="_blank">下载</a> </p>
+
+<Card IsCollapsible="true" HeaderText="UM960V1.3" class="mb-3">
+	<BodyTemplate>
+        <p class="font-weight-bold">001 ：Excel导入 </p>
+
+        <Divider Text="UM960V1.3-001" />
+		<div style="height: 100px;">
+			<div class="file-upload">
+				<ButtonUpload TValue="string" IsMultiple="true" OnChange="@SaveToFile" OnDelete="@(fileName => Task.FromResult(true))" class="me-3"></ButtonUpload>
+					
+					 
+				<Checkbox @bind-Value="File1Clear" DisplayText=" 第2行 开始 如需清空历史数据，导入新数据，请先勾选，再上传。" ShowLabel="true"> </Checkbox>
+			</div>
+		</div>
+
+		<p class="font-weight-bold">002 ：Excel导入 </p>
+
+        <Divider Text="UM960V1.3-002" />
+		<div style="height: 100px;">
+			<div class="file-upload">
+				<ButtonUpload TValue="string" IsMultiple="true" OnChange="@SaveToFile2" OnDelete="@(fileName => Task.FromResult(true))" class="me-3"></ButtonUpload>
+
+				<Checkbox @bind-Value="File2Clear" ShowLabel="true" DisplayText="第2行 开始 如需清空历史数据，导入新数据，请先勾选，再上传。">  </Checkbox>
+			</div>
+		</div>
+	</BodyTemplate>
+</Card>

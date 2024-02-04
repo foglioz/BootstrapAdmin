@@ -16,4 +16,10 @@ public interface IDBManager
     /// </summary>
     /// <returns></returns>
     IDatabase Create(string connectionName = "ba", bool keepAlive = false);
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <returns></returns>
+    IDatabase CreateClient();
 }

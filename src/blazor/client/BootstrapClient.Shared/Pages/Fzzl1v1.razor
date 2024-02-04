@@ -1,0 +1,80 @@
+﻿@using BootstrapClient.Web.Core
+@using BootstrapClient.Web.Shared.Components
+@page "/Fzzl1v1"
+@* <div class="fs-console">
+    <Console Items="Messages"></Console>
+</div> *@
+
+<div>
+    <div class="mb-3">通讯接口选择- 先连接接口才可发送指令</div>
+    <div class="row g-3">
+        @foreach (var device in Items)
+        {
+            <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
+                <Card Color="Color.Primary" IsCenter="true">
+                    <HeaderTemplate>
+                        @device.ZBBH
+                    </HeaderTemplate>
+                    <BodyTemplate>
+                        <div class="row g-3 form-inline">
+                            <div class="col-12">
+                                <Display Value="@device.TXBMID" DisplayText="连接ID：" ShowLabel="true" />
+                            </div>
+                            <div class="col-12">
+                                <Display Value="@device.TypeCommunication" DisplayText="通讯协议" ShowLabel="true" />
+                            </div>
+                            <div class="col-12">
+                                <Display Value="@device.JKID" DisplayText="物理接口ID" ShowLabel="true" />
+                            </div>
+                            <div class="col-12">
+                                <Display Value="@device.BAUD" DisplayText="比特率" ShowLabel="true" />
+                            </div>
+                            <div class="col-12">
+                                <Display Value="@device.bit" DisplayText="串口波特位" ShowLabel="true" />
+                            </div>
+                            <div class="col-12">
+                                <Display Value="@device.Stopbit" DisplayText="停止位" ShowLabel="true" />
+                            </div>
+                            <div class="col-12">
+                                <Display Value="@device.Parity" DisplayText="Parity" ShowLabel="true" />
+                            </div>
+                            <div class="col-12 justify-content-center">
+                                <Button Text="激活连接" OnClick="() => OnClickOpen(device)" IsDisabled="GetComState(device)"></Button>
+                                <Button Text="断开" OnClick="() => OnClickClose(device)" IsDisabled="!GetComState(device)" Color="Color.Danger" class="ms-3"></Button>
+                            </div>
+                        </div>
+                    </BodyTemplate>
+                </Card>
+            </div>
+        }
+    </div>
+
+    <Table TItem="BootstrapClient.DataAccess.Models.Fzzl1v1Entity" IsPagination="true" IsStriped="true" IsBordered="true" IsExtendButtonsInRowHeader="true"
+           CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" AutoRefreshInterval="200"
+           ShowSearch="true" ShowAdvancedSearch="false" IsFixedHeader="false" ShowColumnList="true" class="table-mesh mt-3" ShowExtendButtons="true" IsMultipleSelect="true"
+           ShowToolbar="true" ShowAddButton="true" ShowEditButton="true" ShowDeleteButton="true" OnQueryAsync="@OnQueryAsync" OnSaveAsync="OnSaveAsync" ShowExportButton="true" @ref="TableFzzl1v1">
+        <TableColumns>
+            <TableColumn @bind-Field="@context.SNAME">
+                <Template Context="v">
+                    <div class="table-cell"><a href="/Cssc1v1">@v.Value</a></div>
+
+                </Template>
+            </TableColumn>
+        </TableColumns>
+        <RowButtonTemplate>
+            <TableCellButton Color="Color.Info" Icon="fa-solid fa-paper-plane" Text="发送" OnClick="@(() => OnClickSendAsync(context))" IsDisabled="GetState(context)" />
+            <TableCellButton Color="Color.Danger" Icon="fa-solid fa-stop" Text="停止" OnClick="@(() => OnClickAbortAsync(context))" IsDisabled="GetState(context)" />
+            <TableCellButton Size="Size.ExtraSmall" Color="Color.Info" Icon="fa-solid fa-info-circle" Text="日志" AutoRenderTableWhenClick="true" />
+        </RowButtonTemplate>
+        <CustomerSearchTemplate>
+            @if (context is Fzzl1v1SearchModel searchModel)
+            {
+                <Fzzl1v1Search @bind-Value="@searchModel"></Fzzl1v1Search>
+            }
+        </CustomerSearchTemplate>
+
+        <ExportButtonDropdownTemplate>
+            <DownloadDropdown Context="context" ExportExcelAsync="ExportExcelAsync" DownloadFileName="@FileName" />
+        </ExportButtonDropdownTemplate>
+    </Table>
+</div>
