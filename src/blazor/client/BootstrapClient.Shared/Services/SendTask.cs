@@ -6,9 +6,22 @@ using BootstrapClient.DataAccess.Models;
 
 namespace BootstrapClient.Web.Shared.Services;
 
-internal class SerialPortItem
+class SendTask
 {
-    public required Mnfztxcs1Entity Entity { get; init; }
+    public required Fzzl1v1Entity Entity { get; init; }
 
-    public required ISerialPortService SerialPortService { get; init; }
+    public required ISerialPortFactory SerialPortFactory { get; init; }
+
+    public void Start()
+    {
+
+    }
+
+    /// <summary>
+    /// 停止发送方法
+    /// </summary>
+    public void Stop()
+    {
+
+    }
 }

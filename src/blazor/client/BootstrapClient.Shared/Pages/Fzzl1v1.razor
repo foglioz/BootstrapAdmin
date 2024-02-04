@@ -62,8 +62,8 @@
             </TableColumn>
         </TableColumns>
         <RowButtonTemplate>
-            <TableCellButton Color="Color.Info" Icon="fa-solid fa-paper-plane" Text="发送" OnClick="@(() => OnClickSendAsync(context))" IsDisabled="GetSendState(context)" />
-            <TableCellButton Color="Color.Danger" Icon="fa-solid fa-stop" Text="停止" OnClick="@(() => OnClickAbortAsync(context))" IsDisabled="GetStopState(context)" />
+            <TableCellButton Color="Color.Info" Icon="fa-solid fa-paper-plane" Text="发送" OnClick="() => OnClickSend(context)" IsDisabled="GetSendState(context)" />
+            <TableCellButton Color="Color.Danger" Icon="fa-solid fa-stop" Text="停止" OnClick="() => OnClickStop(context)" IsDisabled="GetStopState(context)" />
             <TableCellButton Size="Size.ExtraSmall" Color="Color.Info" Icon="fa-solid fa-info-circle" Text="日志" />
         </RowButtonTemplate>
         <CustomerSearchTemplate>
