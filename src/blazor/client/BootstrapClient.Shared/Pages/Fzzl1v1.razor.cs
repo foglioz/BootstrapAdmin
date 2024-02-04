@@ -83,41 +83,33 @@ public partial class Fzzl1v1
         Items = Mnfztxcs1Service.GetAll(new Sql("SELECT * from MNFZTXCSRS422"));
     }
 
-    private static void OnClickOpen(Mnfztxcs1Entity device)
+    private void OnClickOpen(Mnfztxcs1Entity device)
     {
-        var item = SerialPortCache.GetOrAdd(device.ID, key => new()
-        {
-            Entity = device,
-            SerialPortService = new DefaultSerialPortService()
-        });
-
-        if (!item.SerialPortService.IsOpen)
+        var service = SerialPortFactory.GetService(device.ID);
+        if (!service.IsOpen)
         {
             var parity = Parity.None;
-            if (Enum.TryParse<Parity>(item.Entity.Parity, out var p))
+            if (Enum.TryParse<Parity>(device.Parity, out var p))
             {
                 parity = p;
             }
-            item.SerialPortService.Open(item.Entity.JKID, item.Entity.BAUD, parity);
+            service.Open(device.JKID, device.BAUD, parity);
         }
     }
 
-    private static void OnClickClose(Mnfztxcs1Entity device)
+    private void OnClickClose(Mnfztxcs1Entity device)
     {
-        if (SerialPortCache.TryGetValue(device.ID, out var item) && item.SerialPortService.IsOpen)
+        var service = SerialPortFactory.GetService(device.ID);
+        if (service.IsOpen)
         {
-            item.SerialPortService.Close();
+            service.Close();
         }
     }
 
-    private static bool GetComState(Mnfztxcs1Entity device)
+    private bool GetComState(Mnfztxcs1Entity device)
     {
-        var item = SerialPortCache.GetOrAdd(device.ID, key => new()
-        {
-            Entity = device,
-            SerialPortService = new DefaultSerialPortService()
-        });
-        return item.SerialPortService.IsOpen;
+        var service = SerialPortFactory.GetService(device.ID);
+        return service.IsOpen;
     }
 
     private Task<bool> OnSaveAsync(Fzzl1v1Entity itema, ItemChangedType itemChangedType)
