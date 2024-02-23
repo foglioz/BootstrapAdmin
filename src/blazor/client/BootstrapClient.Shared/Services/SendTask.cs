@@ -3,6 +3,8 @@
 // Website: https://admin.blazor.zone
 
 using BootstrapClient.DataAccess.Models;
+using BootstrapClient.Web.Core;
+using BootstrapClient.Web.Shared.Messages;
 
 namespace BootstrapClient.Web.Shared.Services;
 
@@ -10,11 +12,37 @@ class SendTask
 {
     public required Fzzl1v1Entity Entity { get; init; }
 
-    public required ISerialPortFactory SerialPortFactory { get; init; }
+    public required IServiceProvider ServiceProvider { get; init; }
 
-    public void Start()
+    private CancellationTokenSource? _cancellationTokenSource;
+
+    private bool _running;
+
+    /// <summary>
+    /// 发送指令方法
+    /// </summary>
+    public async Task Start()
     {
+        if (_running)
+        {
+            return;
+        }
 
+        _running = true;
+        _cancellationTokenSource = new CancellationTokenSource();
+        if (Entity.SNAME == "快帧遥测")
+        {
+            await Task1ACF5A.Run(Entity, ServiceProvider, _cancellationTokenSource.Token);
+        }
+        if (Entity.SNAME == "慢帧遥测")
+        {
+            await Task1ACF52.Run(Entity, ServiceProvider, _cancellationTokenSource.Token);
+        }
+        else if (Entity.SNAME == "查询包")
+        {
+           await Task1ACF05.Run(Entity, ServiceProvider, _cancellationTokenSource.Token);
+        }
+        _running = false;
     }
 
     /// <summary>
@@ -22,6 +50,11 @@ class SendTask
     /// </summary>
     public void Stop()
     {
-
+        if (_cancellationTokenSource != null)
+        {
+            _cancellationTokenSource.Cancel();
+            _cancellationTokenSource.Dispose();
+            _cancellationTokenSource = null;
+        }
     }
 }

@@ -15,7 +15,7 @@
 
         <div>
             <Button Text="连接" OnClickWithoutRender="OnConnectAsync" IsDisabled="_connected"></Button>
-            <Button Text="断开" OnClickWithoutRender="OnCloseAsync" IsDisabled="!_connected"></Button>
+            <Button Text="断开" OnClickWithoutRender="OnCloseAsync" IsDisabled="!_connected" Color="Color.Danger"></Button>
             <Button Text="发送" OnClickWithoutRender="Test" IsDisabled="!_connected"></Button>
         </div>
 

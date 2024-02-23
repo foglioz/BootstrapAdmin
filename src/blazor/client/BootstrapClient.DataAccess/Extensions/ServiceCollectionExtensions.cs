@@ -67,8 +67,19 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<ICxapidqlog1v1, Cxapidqlog1v1Service>();
         services.AddSingleton<ICxapidqlog2, Cxapidqlog2Service>();
         services.AddSingleton<ICxapidqlog2v1, Cxapidqlog2v1Service>();
+        services.AddSingleton<ICxapidqlog3, Cxapidqlog3Service>();
+        services.AddSingleton<ICxapidqlog3v1, Cxapidqlog3v1Service>();
         services.AddSingleton<IFzzlupdate1, Fzzlupdate1Service>();
         services.AddSingleton<IFzzlupdate1v1, Fzzlupdate1v1Service>();
+        services.AddSingleton<IBdtxszlan1, Bdtxszlan1Service>();
+        services.AddSingleton<IBdyllog1, Bdyllog1Service>();
+        services.AddSingleton<IBdlllog1, Bdlllog1Service>();
+        services.AddSingleton<IBdlllog2, Bdlllog2Service>();
+        services.AddSingleton<IGddzcszr1, Gddzcszr1Service>();
+        services.AddSingleton<IGddzcszr2, Gddzcszr2Service>();
+        services.AddSingleton<IPidkz1, Pidkz1Service>();
+        services.AddSingleton<IPidcjlog1, Pidcjlog1Service>();
+
         // 增加示例数据服务
         services.AddSingleton<IDummy, DummyService>();
         return services;

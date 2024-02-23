@@ -4,6 +4,7 @@
 
 using BootstrapClient.DataAccess.Models;
 using BootstrapClient.Web.Core;
+using BootstrapClient.Web.Shared.Components;
 using BootstrapClient.Web.Shared.Services;
 using PetaPoco;
 using RJCP.IO.Ports;
@@ -42,14 +43,33 @@ public partial class Fzzl1v1
 
     [NotNull]
     private List<Mnfztxcs1Entity>? Items { get; set; }
+    private List<ConsoleMessageItem> Messages { get; } = new();
 
     [Inject]
     [NotNull]
     private ISerialPortFactory? SerialPortFactory { get; set; }
 
+    [Inject]
+    [NotNull]
+    private IServiceProvider? ServiceProvider { get; set; }
+
     private static ConcurrentDictionary<int, SendTask> _cache = new();
 
+
+
+    [Inject]
+    [NotNull]
+    private IGddzcszr1? Gddzcszr1Service { get; set; }
+
+    [Inject]
+    [NotNull]
+    private IGddzcszr2? Gddzcszr2Service { get; set; }
+
+
     private string FileName => $"ZL_Script-{DateTime.Now:yyyyMMddHHmmss}.xlsx";
+
+    [NotNull]
+    private List<BootstrapClient.DataAccess.Models.Gddzcszr1Entity> Items1 { get; set; }
 
     /// <summary>
     /// <inheritdoc/>
@@ -60,6 +80,13 @@ public partial class Fzzl1v1
         base.OnInitialized();
 
         Items = Mnfztxcs1Service.GetAll(new Sql("SELECT * from MNFZTXCSRS422"));
+
+        Items1 = new List<Gddzcszr1Entity>()
+        {
+            new() { ZLDM = "固定地址参数1" },
+            new() { ZLDM = "固定地址参数2" },
+        };
+
     }
 
     private void OnClickOpen(Mnfztxcs1Entity device)
@@ -73,6 +100,10 @@ public partial class Fzzl1v1
                 parity = p;
             }
             service.Open(device.JKID, device.BAUD, parity);
+            Messages.Add(new()
+            {
+                Message = $"  {DateTime.Now} : 激活 串口组别：{device.ZBBH} 串口物理接口：{device.JKID}"
+            });
         }
     }
 
@@ -82,6 +113,10 @@ public partial class Fzzl1v1
         if (service.IsOpen)
         {
             service.Close();
+            Messages.Add(new()
+            {
+                Message = $"  {DateTime.Now} : 断开 串口组别：{device.ZBBH} 串口物理接口：{device.JKID}"
+            });
         }
     }
 
@@ -97,14 +132,14 @@ public partial class Fzzl1v1
         return Task.FromResult(ret);
     }
 
-    private void OnClickSend(Fzzl1v1Entity entity)
+    private async Task OnClickSend(Fzzl1v1Entity entity)
     {
         var task = _cache.GetOrAdd(entity.ID, key => new SendTask
         {
             Entity = entity,
-            SerialPortFactory = SerialPortFactory
+            ServiceProvider = ServiceProvider
         });
-        task.Start();
+        await task.Start();
     }
 
     private static void OnClickStop(Fzzl1v1Entity item)
@@ -112,7 +147,9 @@ public partial class Fzzl1v1
         if (_cache.TryRemove(item.ID, out var task))
         {
             task.Stop();
+
         }
+
     }
 
     private bool GetSendState(Fzzl1v1Entity item)
@@ -182,10 +219,9 @@ public partial class Fzzl1v1
         return Task.CompletedTask;
     }
 
-
     private async Task ExportExcelAsync(ITableExportContext<Fzzl1v1Entity> context)
     {
-        var sql = new Sql("  SELECT * from ZL_Script");
+        var sql = new Sql("SELECT * from ZL_Script");
 
         var options = context.BuildQueryPageOptions();
         foreach (var searchs in options.CustomerSearches)
@@ -240,6 +276,32 @@ public partial class Fzzl1v1
         else
         {
             await ToastService.Information("文件下载", "请先查询数据");
+        }
+    }
+
+    [Inject]
+    [NotNull]
+    private DialogService? DialogService { get; set; }
+
+    private async Task OnClickPackage(Gddzcszr1Entity entity)
+    {
+        if (entity.ZLDM == "固定地址参数1")
+        {
+            await DialogService.Show(new DialogOption()
+            {
+                Title = "固定地址参数1",
+                Component = BootstrapDynamicComponent.CreateComponent<DialogPackage1>(),
+                ShowFooter = false
+            });
+        }
+        if (entity.ZLDM == "固定地址参数2")
+        {
+            await DialogService.Show(new DialogOption()
+            {
+                Title = "固定地址参数2",
+                Component = BootstrapDynamicComponent.CreateComponent<DialogPackage2>(),
+                ShowFooter = false
+            });
         }
     }
 }

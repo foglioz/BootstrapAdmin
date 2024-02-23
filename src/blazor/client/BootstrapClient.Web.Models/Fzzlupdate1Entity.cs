@@ -21,8 +21,13 @@ public class Fzzlupdate1Entity
     /// </summary>
     [Display(Name = "ID序号")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? ID { get; set; }
-
+    public int ID { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "通讯设备组别")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? ZBBH { get; set; }
 
     /// <summary>
     /// 获得/设置 Name

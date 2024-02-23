@@ -39,9 +39,6 @@ namespace Microsoft.Extensions.DependencyInjection
             // 增加 Excel 导出服务
             services.AddBootstrapBlazorTableExcelExport();
 
-            // 增加 TcpClient 服务
-            services.AddTransient<TcpClientService>();
-
             // 增加 Shared 层服务
             services.AddSharedServices();
 

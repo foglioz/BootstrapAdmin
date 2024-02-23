@@ -1,0 +1,8 @@
+﻿.table-package {
+    overflow: hidden;
+    height: calc(100vh - 216px);
+}
+
+::deep .table-container {
+    height: calc(100% - 135px);
+}

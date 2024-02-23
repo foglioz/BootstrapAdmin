@@ -10,7 +10,7 @@ namespace BootstrapClient.Web.Shared.Services;
 /// <summary>
 /// Tcp Client 服务
 /// </summary>
-public class TcpClientService : IDisposable
+class DefaultTcpClientService : ITcpClientService
 {
     private TcpClient? _client;
 
@@ -19,8 +19,9 @@ public class TcpClientService : IDisposable
     /// </summary>
     /// <param name="host"></param>
     /// <param name="port"></param>
+    /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    public async Task ConnectAsync(string host, int port)
+    public async Task ConnectAsync(string host, int port, CancellationToken cancellationToken = default)
     {
         Dispose(true);
 
@@ -28,7 +29,7 @@ public class TcpClientService : IDisposable
         _client = new TcpClient();
 
         // 建立连接
-        await _client.ConnectAsync(host, port);
+        await _client.ConnectAsync(host, port, cancellationToken);
     }
 
     /// <summary>
@@ -36,11 +37,11 @@ public class TcpClientService : IDisposable
     /// </summary>
     /// <returns></returns>
     /// <exception cref="InvalidOperationException"></exception>
-    public async Task SendAsync(string data)
+    public async Task SendAsync(string data, CancellationToken cancellationToken = default)
     {
         // 发送数据
         var buffer = Encoding.ASCII.GetBytes(data);
-        await SendAsync(buffer, 0, buffer.Length);
+        await SendAsync(buffer, cancellationToken);
     }
 
     /// <summary>
@@ -48,7 +49,7 @@ public class TcpClientService : IDisposable
     /// </summary>
     /// <returns></returns>
     /// <exception cref="InvalidOperationException"></exception>
-    public async Task SendAsync(byte[] buffer, int offset, int count, CancellationToken cancellationToken = default)
+    public async Task SendAsync(byte[] buffer, CancellationToken cancellationToken = default)
     {
         if (_client == null)
         {
@@ -57,7 +58,12 @@ public class TcpClientService : IDisposable
 
         // 发送数据
         var stream = _client.GetStream();
-        await stream.WriteAsync(buffer, offset, count, cancellationToken);
+
+        try
+        {
+            await stream.WriteAsync(buffer, cancellationToken);
+        }
+        catch (TaskCanceledException) { }
     }
 
     /// <summary>
@@ -65,7 +71,7 @@ public class TcpClientService : IDisposable
     /// </summary>
     /// <returns></returns>
     /// <exception cref="InvalidOperationException"></exception>
-    public async Task<IEnumerable<byte>> Receive()
+    public async Task<IEnumerable<byte>> Receive(Func<byte[], int>? callback = null, CancellationToken cancellationToken = default)
     {
         if (_client == null)
         {
@@ -79,28 +85,42 @@ public class TcpClientService : IDisposable
         var data = new List<byte>();
         var count = 0;
 
-        while (_client.Connected)
+        try
         {
-            var len = await stream.ReadAsync(buffer, 0, buffer.Length);
-            if (len == 0)
+            while (_client.Connected)
             {
-                // 读取到 0 字节表示设备断开连接
-                break;
-            }
+                var len = await stream.ReadAsync(buffer, cancellationToken);
+                if (len == 0)
+                {
+                    // 读取到 0 字节表示设备断开连接
+                    break;
+                }
 
-            var payload = new byte[len];
-            Buffer.BlockCopy(buffer, 0, payload, 0, len);
-            data.AddRange(payload);
+                var payload = new byte[len];
+                Buffer.BlockCopy(buffer, 0, payload, 0, len);
+                data.AddRange(payload);
 
-            var index = data.IndexOf(0x0A);
-            if (index > -1)
-            {
-                // 查找接受到的数据是否包含 0x0A 字节
-                // 包含时读取完所有数据
-                count = index;
-                break;
+                int index;
+                if (callback != null)
+                {
+                    index = callback([.. data]);
+                }
+                else
+                {
+                    // 使用内置逻辑 0x0D 是结束符
+                    index = data.IndexOf(0x0D);
+                }
+                if (index > 0)
+                {
+                    // 查找接受到的数据是否包含 0x0A 字节
+                    // 包含时读取完所有数据
+                    count = index;
+                    break;
+                }
             }
         }
+        catch (TaskCanceledException) { }
+
         return data.Take(count);
     }
 

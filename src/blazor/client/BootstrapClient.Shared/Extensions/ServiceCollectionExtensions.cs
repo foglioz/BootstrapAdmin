@@ -17,8 +17,11 @@ namespace Microsoft.Extensions.DependencyInjection
         /// <param name="services"></param>
         public static IServiceCollection AddSharedServices(this IServiceCollection services)
         {
-            // 增加 ISerialPortService 服务
+            // 增加 ISerialPortFactory 服务
             services.AddSingleton<ISerialPortFactory, DefaultSerialPortFactory>();
+
+            // 增加 ITcpClientFactory 服务
+            services.AddSingleton<ITcpClientFactory, DefaultTcpClientFactory>();
 
             return services;
         }

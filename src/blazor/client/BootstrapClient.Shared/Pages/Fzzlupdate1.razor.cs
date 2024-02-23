@@ -14,6 +14,7 @@ using System.Data.SqlClient;
 using System.Data;
 using PetaPoco;
 using RJCP.IO.Ports;
+using System.Collections.Concurrent;
 
 namespace BootstrapClient.Web.Shared.Pages;
 /// <summary>
@@ -38,7 +39,7 @@ public partial class Fzzlupdate1
     private ITableExcelExport? ExcelExport { get; set; }
     [Inject]
     [NotNull]
-    private ISerialPortService? SerialPortService { get; set; }
+    private ISerialPortFactory? SerialPortFactory { get; set; }
     [Inject]
     [NotNull]
     private Microsoft.Extensions.Configuration.IConfiguration? Configuration { get; set; }
@@ -342,7 +343,7 @@ public partial class Fzzlupdate1
         {
             parity = p;
         }
-        SerialPortService.Open(JK, BTL, parity);
+        //SerialPortService.Open(JK, BTL, parity);
         Messages.Add(new()
         {
             Message = $"  {DateTime.Now} : 链接打开成功 ，接口ID: {JK}, 接口波特率：{BTL}，校验类型：{parity}"
@@ -359,7 +360,7 @@ public partial class Fzzlupdate1
         //TcpClientService.Close();
 
         //关闭串口通讯链接
-        SerialPortService.Close();
+        //SerialPortService.Close();
         // 关闭串口链接
         Messages.Add(new()
         {

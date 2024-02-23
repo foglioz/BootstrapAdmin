@@ -14,13 +14,10 @@ class DefaultSerialPortFactory : ISerialPortFactory
     /// <inheritdoc/>
     /// </summary>
     /// <param name="id"></param>
-    /// <returns></returns>
-    /// <exception cref="NotImplementedException"></exception>
     public ISerialPortService GetService(string id) => _services.GetOrAdd(id, key => new DefaultSerialPortService());
 
     /// <summary>
     /// <inheritdoc/>
     /// </summary>
-    /// <returns></returns>
     public IEnumerable<ISerialPortService> GetServices() => _services.Values;
 }

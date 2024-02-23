@@ -5,8 +5,8 @@
 <div class="fs-console">
     <Console Items="Messages"></Console>
 </div>
-<br />
-<Step @ref="Step">
+<br /> 
+ <Step @ref="Step">
     <ChildContent>
         <StepItem Text="升级固件" Title="安全告知">
             <br />
@@ -108,14 +108,10 @@
                     </div>
                     <div class="col-12 col-sm-5">
                         <Display Value="13" DisplayText="BOOT版本：" ShowLabel="true" />
-                    </div>
-                   
+                    </div>                 
                    
                 </div>
             </GroupBox>
-
-
-
             <br />
             <Button Text="上一步" OnClickWithoutRender="OnClickPrev"></Button>            
             <Button Color="Color.Danger" Text="停止通讯" OnClickWithoutRender="OnCloseAsync"></Button>
@@ -147,10 +143,8 @@
                     <div class="col-12 col-sm-4">
                         <Display Value="true" DisplayText="擦除状态：" ShowLabel="true" />
                     </div>
-
                 </div>
             </GroupBox>
-
             <br />            
             <Button Color="Color.Danger" Text="停止通讯" OnClickWithoutRender="OnCloseAsync"></Button>
             <Button Color="Color.Danger" Text="擦除" OnClickWithoutRender="OnFlashAsync"></Button>
@@ -165,21 +159,17 @@
                     </div>
                     <div class="col-12 col-sm-3">
                         <Display Value="true" DisplayText="固件更新中：" ShowLabel="true" />
-                    </div>
-                 
+                    </div>                
 
                 </div>
             </GroupBox>
-
             <br />
             <Button Color="Color.Danger" Text="停止通讯" OnClickWithoutRender="OnCloseAsync"></Button>
             <Button Text="下一步" OnClickWithoutRender="OnClickNext"></Button>
         </StepItem>
         <StepItem Text="第六步" Title="固件执行">
             <br />
-
-            <br />
-            
+            <br />            
             <Button Color="Color.Danger" Text="停止通讯" OnClickWithoutRender="OnCloseAsync"></Button>
             <Button Text="下一步" OnClickWithoutRender="OnClickNext"></Button>
         </StepItem>
@@ -189,4 +179,4 @@
         <br />
         <div style="height: 100px; margin-top: 1rem;">完成</div>
     </FinishedTemplate>
-</Step>
+</Step> 

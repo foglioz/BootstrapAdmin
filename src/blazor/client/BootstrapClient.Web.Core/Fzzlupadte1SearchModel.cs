@@ -22,8 +22,13 @@ public class Fzzlupdate1SearchModel : ITableSearchModel
     /// </summary>
     [Display(Name = "ID序号")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? ID { get; set; }
-
+    public int ID { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "通讯设备组别")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? ZBBH { get; set; }
 
     /// <summary>
     /// 获得/设置 Name
@@ -135,10 +140,7 @@ public class Fzzlupdate1SearchModel : ITableSearchModel
             ret.Add(new SearchFilterAction(nameof(Fzzlupdate1Entity.TypeCommunication), TypeCommunication));
         }
 
-        if (!string.IsNullOrEmpty(ID))
-        {
-            ret.Add(new SearchFilterAction(nameof(Fzzlupdate1Entity.ID), ID));
-        }
+        
         if (!string.IsNullOrEmpty(JKID))
         {
             ret.Add(new SearchFilterAction(nameof(Fzzlupdate1Entity.JKID), JKID));
@@ -154,7 +156,7 @@ public class Fzzlupdate1SearchModel : ITableSearchModel
     /// <exception cref="NotImplementedException"></exception>
     public void Reset()
     {
-        ID = null;
+         
         JKID = null;
         TypeCommunication = null;
          

@@ -70,6 +70,7 @@ public class Fzzl1v1Entity
     /// </summary>
     [Display(Name = "指令代码")]
     [AutoGenerateColumn(Sortable = true)]
+    [NotNull]
     public string? ZLC { get; set; }
 
 

@@ -1,0 +1,49 @@
+﻿@page "/Ckbd1"
+@using System.Net.Sockets
+
+<div>
+    <Card IsCollapsible="true" HeaderText="流量标定（阴极）- 压力板" class="mb-3">
+        <BodyTemplate>
+            <div class="position-relative">
+                <img src="/_content/BootstrapClient.Web.Shared/images/ylb1.png" height="400" />
+                <div class="btn-samples">
+                    <Button Icon="fa-solid fa-play" Text="开始采集" class="btn-star" OnClick="OnClickStartButton" IsDisabled="@GetStarButtonState()"></Button>
+                    <Button Icon="fa-solid fa-stop" Text="停止采集" class="btn-stop" Color="Color.Danger" OnClick="OnClickStopButton" IsDisabled="@GetStopButtonState()"></Button>
+                    <a href="/Mnfztxcs3" class="btn btn-primary btn-config"><i class="fa-solid fa-gear"></i><span>配置</span></a>
+                </div>
+                <input type="text" readonly value="@_pressureValue" class="input-pressure" />
+                <input type="text" readonly value="@_flow1Value" class="input-flow1" />
+                <input type="text" readonly value="@_flow2Value" class="input-flow2" />
+            </div>
+        </BodyTemplate>
+    </Card>
+    <Card IsCollapsible="true" HeaderText="流量标定（阴极）- 真空板" class="mb-3">
+        <BodyTemplate>
+            <div>
+                <img src="/_content/BootstrapClient.Web.Shared/images/zkb1.png" height="300" />
+            </div>
+        </BodyTemplate>
+    </Card>
+    <Card IsCollapsible="true" HeaderText="流量标定（阴极）- 曲线表" class="mb-3">
+        <BodyTemplate>
+            <Alert class="mb-3">
+                <div class="d-flex" style="height: 500px;">
+                    <Chart ChartType="ChartType.Bar" OnInitAsync="@OnInit2" Height="500px" Width="750px" />
+                    <Divider IsVertical="true" Alignment="Alignment.Center" />
+                </div>
+            </Alert>
+            <Alert class="mb-3">
+                <div class="d-flex" style="height: 500px;">
+                    <Chart ChartType="ChartType.Bar" OnInitAsync="@OnInit3" Height="500px" Width="750px" />
+                    <Divider IsVertical="true" Alignment="Alignment.Center" />
+                </div>
+            </Alert>
+            <Alert class="mb-3">
+                <div class="d-flex" style="height: 500px;">
+                    <Chart ChartType="ChartType.Bar" OnInitAsync="@OnInit4" Height="500px" Width="750px" />
+                    <Divider IsVertical="true" Alignment="Alignment.Center" />
+                </div>
+            </Alert>
+        </BodyTemplate>
+    </Card>
+</div>

@@ -36,7 +36,7 @@ public partial class Bwyjkg2
 
     [Inject]
     [NotNull]
-    private TcpClientService? TcpClientService { get; set; }
+    private DefaultTcpClientService? TcpClientService { get; set; }
 
 
     private List<UploadFile> PreviewFileList { get; } = new();
@@ -131,7 +131,7 @@ public partial class Bwyjkg2
 
     private async Task OnConnectAsync()
     {
-        await TcpClientService.ConnectAsync("192.168.117.195", 2268);
+        await TcpClientService.ConnectAsync("192.168.117.7", 20001);
         _connected = true;
         StateHasChanged();
     }
