@@ -93,8 +93,8 @@ public partial class ValveList : IDisposable
         if (!string.IsNullOrEmpty(message))
         {
             var data = await ValveService.SendAsync(MessageHelper.ConvertFromString(message), ProcessStopAllValue);
-            var str = MessageHelper.ConvertToString(data);
-            // 返回 OK! 需要解码
+            await Task.Delay(100);
+            await OnReadAllValue();
         }
     }
 
