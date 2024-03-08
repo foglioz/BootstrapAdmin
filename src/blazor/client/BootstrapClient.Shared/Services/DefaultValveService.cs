@@ -5,6 +5,7 @@
 using BootstrapClient.Web.Shared.Components;
 using Microsoft.AspNetCore.DataProtection.KeyManagement;
 using System.Collections.Concurrent;
+using System.Threading;
 
 namespace BootstrapClient.Web.Shared.Services;
 
@@ -47,6 +48,8 @@ class DefaultValveService : IValveService
         }
     }
 
+    private AutoResetEvent _autoResetEvent = new(true);
+
     /// <summary>
     /// <inheritdoc/>
     /// </summary>
@@ -56,12 +59,14 @@ class DefaultValveService : IValveService
     /// <returns></returns>
     public async Task<byte[]> SendAsync(byte[] data, Func<byte[], int> callback, CancellationToken token = default)
     {
+        _autoResetEvent.WaitOne();
         IEnumerable<byte>? result = null;
         if (_client is { IsConnected: true })
         {
             await _client.SendAsync(data, token);
             result = await _client.Receive(callback, token);
         }
+        _autoResetEvent.Set();
         return result?.ToArray() ?? [];
     }
 
