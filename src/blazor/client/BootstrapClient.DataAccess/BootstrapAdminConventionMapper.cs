@@ -42,6 +42,7 @@ class BootstrapAdminConventionMapper : ConventionMapper
             "Fzzl1v1Entity" => "ZL_Script",
             "Cssc1v1Entity" => "APIDQ_Script",
             "Cssc2v1Entity" => "APIDS_Script",
+            "Cssc3v1Entity" => "APIDX1_Script",
             "Mnfztxcs1Entity" => "MNFZTXCSRS422",
             "Mnfztxcs2Entity" => "MNFZTXCAN",
             "Cllxsz1Entity" => "CLLX",
@@ -61,6 +62,10 @@ class BootstrapAdminConventionMapper : ConventionMapper
             "Gddzcszr2Entity" => "GDCSZR2",
             "Pidkz1Entity" => "PIDDYCGQ1",
             "Pidcjlog1Entity" => "PIDCJLOG",
+            "Zllog1Entity" => "ZL_Script_LOG",
+            "Bdkzkg1Entity" => "BDKG",
+            "Bdkzkgsb1Entity" => "BDKGSB",
+            "Bdkzkgsb2Entity" => "BDKGDY",
 
             _ => $"{pocoType.Name}s"
         };

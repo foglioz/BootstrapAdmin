@@ -21,7 +21,7 @@ class SendTask
     /// <summary>
     /// 发送指令方法
     /// </summary>
-    public async Task Start()
+    public void Start()
     {
         if (_running)
         {
@@ -29,19 +29,26 @@ class SendTask
         }
 
         _running = true;
-        _cancellationTokenSource = new CancellationTokenSource();
-        if (Entity.SNAME == "快帧遥测")
+        _ = Task.Run(async () =>
         {
-            await Task1ACF5A.Run(Entity, ServiceProvider, _cancellationTokenSource.Token);
-        }
-        if (Entity.SNAME == "慢帧遥测")
-        {
-            await Task1ACF52.Run(Entity, ServiceProvider, _cancellationTokenSource.Token);
-        }
-        else if (Entity.SNAME == "查询包")
-        {
-           await Task1ACF05.Run(Entity, ServiceProvider, _cancellationTokenSource.Token);
-        }
+            _cancellationTokenSource = new CancellationTokenSource();
+            if (Entity.SNAME == "快帧遥测")
+            {
+                await Task1ACF5A.Run(Entity, ServiceProvider, _cancellationTokenSource.Token);
+            }
+            else if (Entity.SNAME == "慢帧遥测")
+            {
+                await Task1ACF52.Run(Entity, ServiceProvider, _cancellationTokenSource.Token);
+            }
+            else if (Entity.SNAME == "查询包")
+            {
+                await Task1ACF05.Run(Entity, ServiceProvider, _cancellationTokenSource.Token);
+            }
+            else if (Entity.SNAME != "1")
+            {
+                await Task1ACF0520.Run(Entity, ServiceProvider, _cancellationTokenSource.Token);
+            }
+        });
         _running = false;
     }
 

@@ -55,8 +55,6 @@ public partial class Fzzl1v1
 
     private static ConcurrentDictionary<int, SendTask> _cache = new();
 
-
-
     [Inject]
     [NotNull]
     private IGddzcszr1? Gddzcszr1Service { get; set; }
@@ -69,7 +67,7 @@ public partial class Fzzl1v1
     private string FileName => $"ZL_Script-{DateTime.Now:yyyyMMddHHmmss}.xlsx";
 
     [NotNull]
-    private List<BootstrapClient.DataAccess.Models.Gddzcszr1Entity> Items1 { get; set; }
+    private List<BootstrapClient.DataAccess.Models.Gddzcszr1Entity>? Items1 { get; set; }
 
     /// <summary>
     /// <inheritdoc/>
@@ -86,7 +84,6 @@ public partial class Fzzl1v1
             new() { ZLDM = "固定地址参数1" },
             new() { ZLDM = "固定地址参数2" },
         };
-
     }
 
     private void OnClickOpen(Mnfztxcs1Entity device)
@@ -132,14 +129,14 @@ public partial class Fzzl1v1
         return Task.FromResult(ret);
     }
 
-    private async Task OnClickSend(Fzzl1v1Entity entity)
+    private void OnClickSend(Fzzl1v1Entity entity)
     {
         var task = _cache.GetOrAdd(entity.ID, key => new SendTask
         {
             Entity = entity,
             ServiceProvider = ServiceProvider
         });
-        await task.Start();
+        task.Start();
     }
 
     private static void OnClickStop(Fzzl1v1Entity item)
@@ -147,9 +144,7 @@ public partial class Fzzl1v1
         if (_cache.TryRemove(item.ID, out var task))
         {
             task.Stop();
-
         }
-
     }
 
     private bool GetSendState(Fzzl1v1Entity item)
@@ -301,6 +296,23 @@ public partial class Fzzl1v1
                 Title = "固定地址参数2",
                 Component = BootstrapDynamicComponent.CreateComponent<DialogPackage2>(),
                 ShowFooter = false
+            });
+        }
+
+
+    }
+
+    private async Task OnClickLog(Fzzl1v1Entity item)
+    {
+        if (item.TypeS == "XC")
+        {
+            await DialogService.Show(new DialogOption()
+            {
+                Title = $"{item.SNAME} 日志",
+                Component = BootstrapDynamicComponent.CreateComponent<DialogLog1>(new Dictionary<string, object?>
+                {
+                    { "Entity", item }
+                }),
             });
         }
     }

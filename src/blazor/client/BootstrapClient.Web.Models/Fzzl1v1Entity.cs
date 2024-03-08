@@ -35,7 +35,7 @@ public class Fzzl1v1Entity
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "指令代号")]
-    [AutoGenerateColumn(Sortable = true)]
+    [AutoGenerateColumn(Sortable = true, Searchable = true)]
     public string? SIDN { get; set; }
 
    
@@ -44,7 +44,7 @@ public class Fzzl1v1Entity
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "指令名称")]
-    [AutoGenerateColumn(Sortable = true)]
+    [AutoGenerateColumn(Sortable = true, Searchable = true)]
     public string? SNAME { get; set; }
 
 

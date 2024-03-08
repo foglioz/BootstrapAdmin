@@ -1,19 +1,19 @@
 ﻿@page "/Ckbd1"
-@using System.Net.Sockets
 
 <div>
+    <ValveList></ValveList>
     <Card IsCollapsible="true" HeaderText="流量标定（阴极）- 压力板" class="mb-3">
         <BodyTemplate>
             <div class="position-relative">
                 <img src="/_content/BootstrapClient.Web.Shared/images/ylb1.png" height="400" />
                 <div class="btn-samples">
-                    <Button Icon="fa-solid fa-play" Text="开始采集" class="btn-star" OnClick="OnClickStartButton" IsDisabled="@GetStarButtonState()"></Button>
-                    <Button Icon="fa-solid fa-stop" Text="停止采集" class="btn-stop" Color="Color.Danger" OnClick="OnClickStopButton" IsDisabled="@GetStopButtonState()"></Button>
+                    <Button Icon="fa-solid fa-play" Text="开始采集" class="btn-star" OnClick="OnClickStartButton" IsDisabled="@SampleTcpClientService.IsRunning"></Button>
+                    <Button Icon="fa-solid fa-stop" Text="停止采集" class="btn-stop" Color="Color.Danger" OnClick="OnClickStopButton" IsDisabled="@(!SampleTcpClientService.IsRunning)"></Button>
                     <a href="/Mnfztxcs3" class="btn btn-primary btn-config"><i class="fa-solid fa-gear"></i><span>配置</span></a>
                 </div>
-                <input type="text" readonly value="@_pressureValue" class="input-pressure" />
-                <input type="text" readonly value="@_flow1Value" class="input-flow1" />
-                <input type="text" readonly value="@_flow2Value" class="input-flow2" />
+                <input type="text" readonly value="@_sampleValue.Pressure" class="input-pressure" />
+                <input type="text" readonly value="@_sampleValue.Flow1" class="input-flow1" />
+                <input type="text" readonly value="@_sampleValue.Flow2" class="input-flow2" />
             </div>
         </BodyTemplate>
     </Card>
@@ -22,6 +22,7 @@
             <div>
                 <img src="/_content/BootstrapClient.Web.Shared/images/zkb1.png" height="300" />
             </div>
+            <input type="text" readonly value="@_sampleValue.Pump" class="input-flow3" />
         </BodyTemplate>
     </Card>
     <Card IsCollapsible="true" HeaderText="流量标定（阴极）- 曲线表" class="mb-3">

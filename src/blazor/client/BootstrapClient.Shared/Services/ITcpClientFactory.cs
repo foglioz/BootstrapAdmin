@@ -12,8 +12,6 @@ public interface ITcpClientFactory
     /// <summary>
     /// 获得串口通讯服务
     /// </summary>
-    /// <param name="id"></param>
-    /// <returns></returns>
     ITcpClientService GetService(string ip, int port);
 
     /// <summary>

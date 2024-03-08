@@ -1,0 +1,16 @@
+﻿.table-package {
+    overflow: hidden;
+    height: calc(100vh - 216px);
+}
+
+::deep .console {
+    height: 100%;
+}
+
+::deep .msg-send {
+    color: #ddd;
+}
+
+::deep .msg-receive {
+    color: #00ff21;
+}

@@ -1,0 +1,144 @@
+﻿// Copyright (c) Argo Zhang (argo@163.com). All rights reserved.
+// Licensed under the LGPL License, Version 3.0. See License.txt in the project root for license information.
+// Website: https://admin.blazor.zone
+
+using BootstrapClient.DataAccess.Models;
+using BootstrapClient.Web.Core;
+using BootstrapClient.Web.Shared.Services;
+using BootstrapClient.Web.Shared.Utils;
+using System.Collections.Concurrent;
+
+namespace BootstrapClient.Web.Shared.Components;
+
+public partial class ValveList : IDisposable
+{
+    [NotNull]
+    private List<Bdkzkg1Entity>? Valves { get; set; }
+
+    [Inject]
+    [NotNull]
+    private IBdkzkg1? Bdkzkg1Service { get; set; }
+
+    [Inject]
+    [NotNull]
+    private IValveService? ValveService { get; set; }
+
+    private CancellationTokenSource? _valveCancellationTokenSource;
+
+    /// <summary>
+    /// <inheritdoc/>
+    /// </summary>
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+
+        Valves = Bdkzkg1Service.GetAll();
+    }
+
+    /// <summary>
+    /// <inheritdoc/>
+    /// </summary>
+    /// <param name="firstRender"></param>
+    protected override void OnAfterRender(bool firstRender)
+    {
+        base.OnAfterRender(firstRender);
+
+        if (firstRender)
+        {
+            ScanValves();
+        }
+    }
+
+    private async Task OnStatusChanged()
+    {
+        await OnReadAllValue();
+        StateHasChanged();
+    }
+
+    private async Task OnConnectAsync()
+    {
+        await ValveService.ConnectAsync("192.168.117.18", 50000);
+
+        await OnReadAllValue();
+    }
+
+    private async Task OnCloseAsync()
+    {
+        ValveService.Close();
+
+        await Task.Delay(100);
+        await OnReadAllValue();
+    }
+
+    private async Task OnReadAllValue()
+    {
+        if (ValveService.IsConnected)
+        {
+            // 获得读取所有设备状态电文
+            var message = Valves.FirstOrDefault(i => i.KGLX == 3)?.KGDKZL;
+            if (!string.IsNullOrEmpty(message))
+            {
+                var data = await ValveService.SendAsync(MessageHelper.ConvertFromString(message), ProcessReadAllValue);
+                var str = MessageHelper.ConvertToString(data);
+
+                // 返回 AABBB3010000000000000D 需要解码
+                ValveService.ParseValvesState(data);
+            }
+        }
+    }
+
+    private async Task OnStopAll()
+    {
+        var message = Valves.FirstOrDefault(i => i.KGLX == 0)?.KGDKZL;
+        if (!string.IsNullOrEmpty(message))
+        {
+            var data = await ValveService.SendAsync(MessageHelper.ConvertFromString(message), ProcessStopAllValue);
+            var str = MessageHelper.ConvertToString(data);
+            // 返回 OK! 需要解码
+        }
+    }
+
+    private int ProcessReadAllValue(byte[] data) => 11;
+
+    private int ProcessStopAllValue(byte[] data) => 6;
+
+    private void ScanValves()
+    {
+        _valveCancellationTokenSource ??= new();
+        _ = Task.Run(async () =>
+        {
+            while (_valveCancellationTokenSource is { IsCancellationRequested: false })
+            {
+                try
+                {
+                    await OnReadAllValue();
+                    await InvokeAsync(StateHasChanged);
+                    await Task.Delay(2000, _valveCancellationTokenSource.Token);
+                }
+                catch (OperationCanceledException) { }
+            }
+        });
+    }
+
+    private void Dispose(bool disposing)
+    {
+        if (disposing)
+        {
+            if (_valveCancellationTokenSource != null)
+            {
+                _valveCancellationTokenSource.Cancel();
+                _valveCancellationTokenSource.Dispose();
+                _valveCancellationTokenSource = null;
+            }
+        }
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    public void Dispose()
+    {
+        Dispose(true);
+        GC.SuppressFinalize(this);
+    }
+}

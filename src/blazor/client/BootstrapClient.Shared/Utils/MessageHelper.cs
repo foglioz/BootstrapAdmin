@@ -21,5 +21,29 @@ public static class MessageHelper
     /// </summary>
     /// <param name="bytes"></param>
     /// <returns></returns>
-    public static string ConvertToHexString(byte[] bytes) => string.Join("", bytes.Select(i => i.ToString("X2")));
+    public static string ConvertToHexString(byte[] bytes) => string.Join(" ", bytes.Select(i => i.ToString("X2")));
+
+    /// <summary>
+    /// 将 16进制空格分隔字符串转化为数组
+    /// </summary>
+    /// <param name="originalString"></param>
+    /// <returns></returns>
+    public static byte[] ConvertFromString(string originalString)
+    {
+        var ret = new List<byte>();
+        while (originalString.Length > 0)
+        {
+            var seg = originalString[..2];
+            originalString = originalString[2..];
+            ret.Add(Convert.ToByte(seg, 16));
+        }
+        return [.. ret];
+    }
+
+    /// <summary>
+    /// 将 byte[] 转化为 16进制空格分隔的字符串
+    /// </summary>
+    /// <param name="bytes"></param>
+    /// <returns></returns>
+    public static string ConvertToString(byte[] bytes) => string.Join("", bytes.Select(i => i.ToString("X2")));
 }

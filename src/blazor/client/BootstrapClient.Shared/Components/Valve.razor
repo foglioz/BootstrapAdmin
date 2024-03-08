@@ -1,0 +1,10 @@
+﻿<div class="xz-device">
+    <div>@Item.KGMC</div>
+    <div class="my-1">
+        <Light Color="GetStatus()"></Light>
+    </div>
+    <div>
+        <Button Size="Size.ExtraSmall" Text="打开" Icon="fa-regular fa-circle-play" IsDisabled="GetOpenStatus()" OnClickWithoutRender="OnClickOpenAsync"></Button>
+        <Button Size="Size.ExtraSmall" Text="关闭" Icon="fa-regular fa-circle-stop" IsDisabled="GetCloseStatus()" OnClickWithoutRender="OnClickCloseAsync" Color="Color.Danger"></Button>
+    </div>
+</div>

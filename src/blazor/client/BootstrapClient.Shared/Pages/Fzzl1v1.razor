@@ -1,9 +1,10 @@
 ﻿@using BootstrapClient.Web.Core
 @using BootstrapClient.Web.Shared.Components
 @page "/Fzzl1v1"
-@* <div class="fs-console">
+@* <div class="fs-console mb-3">
     <Console Items="Messages"></Console>
-</div> *@
+</div>
+<br /> *@
 
 <div>
     <div class="mb-3">通讯接口选择- 先连接接口才可发送指令</div>
@@ -18,7 +19,7 @@
                     <BodyTemplate>
                         <div class="fs-console">
                             <Console Items="Messages"></Console>
-                        </div>
+                        </div> 
                         <br />
                         <div class="row g-3 form-inline">
                             <div class="col-12">
@@ -54,7 +55,7 @@
     </div>
 
     <Table TItem="BootstrapClient.DataAccess.Models.Fzzl1v1Entity" IsPagination="false" IsStriped="true" IsBordered="true" IsExtendButtonsInRowHeader="true"
-           CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" AutoRefreshInterval="200"
+           CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" AutoRefreshInterval="200" PageItemsSource="new int [] { 400 }"
            ShowSearch="true" ShowAdvancedSearch="false" IsFixedHeader="false" ShowColumnList="true" class="table-mesh mt-3" ShowExtendButtons="true" IsMultipleSelect="true"
            ShowToolbar="true" ShowAddButton="true" ShowEditButton="true" ShowDeleteButton="true" OnQueryAsync="@OnQueryAsync" OnSaveAsync="OnSaveAsync" ShowExportButton="true" @ref="TableFzzl1v1">
         <TableColumns>
@@ -68,7 +69,7 @@
         <RowButtonTemplate>
             <TableCellButton Color="Color.Info" Icon="fa-solid fa-paper-plane" Text="发送" OnClick="() => OnClickSend(context)" IsDisabled="GetSendState(context)" />
             <TableCellButton Color="Color.Danger" Icon="fa-solid fa-stop" Text="停止" OnClick="() => OnClickStop(context)" IsDisabled="GetStopState(context)" />
-            <TableCellButton Size="Size.ExtraSmall" Color="Color.Info" Icon="fa-solid fa-info-circle" Text="日志" />
+            <TableCellButton Size="Size.ExtraSmall" Color="Color.Info" Icon="fa-solid fa-info-circle" Text="日志" OnClick="() => OnClickLog(context)" IsDisabled="GetStopState(context)" />
         </RowButtonTemplate>
         <CustomerSearchTemplate>
             @if (context is Fzzl1v1SearchModel searchModel)

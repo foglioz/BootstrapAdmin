@@ -59,17 +59,4 @@ public class Bdtxszlan1Entity
     [Display(Name = "通讯设备查询指令")]
     [AutoGenerateColumn(Sortable = true)]
     public string? CXZZL { get; set; }
-
-
-
-
-
-
-
-
-
-
-
-
-
 }

@@ -125,17 +125,13 @@ public partial class Fzzl1
         dt.Columns.Add(new DataColumn("ZLC", typeof(string)));
         dt.Columns.Add(new DataColumn("TypeXY", typeof(string)));
         dt.Columns.Add(new DataColumn("PriceXY", typeof(string)));
-        dt.Columns.Add(new DataColumn("RSID", typeof(int)));
-        dt.Columns.Add(new DataColumn("CANID", typeof(int)));
+        dt.Columns.Add(new DataColumn("RSID", typeof(string)));
         dt.Columns.Add(new DataColumn("MessageLength", typeof(int)));
-        dt.Columns.Add(new DataColumn("TypeCommunication", typeof(string)));
-        dt.Columns.Add(new DataColumn("BAUD", typeof(string)));
-        dt.Columns.Add(new DataColumn("bit", typeof(string)));
-        dt.Columns.Add(new DataColumn("Stopbit", typeof(string)));
-        dt.Columns.Add(new DataColumn("Parity", typeof(string)));
-        dt.Columns.Add(new DataColumn("FlowControl", typeof(string)));
-        dt.Columns.Add(new DataColumn("FilterAcceptance", typeof(string)));
-        dt.Columns.Add(new DataColumn("FilteringShielding", typeof(string)));
+        dt.Columns.Add(new DataColumn("MessageLengthkjz", typeof(int)));
+        dt.Columns.Add(new DataColumn("Count", typeof(int)));
+        dt.Columns.Add(new DataColumn("Interval", typeof(int)));
+        dt.Columns.Add(new DataColumn("JYKSW", typeof(string)));
+        dt.Columns.Add(new DataColumn("JYJSW", typeof(string)));
         dt.Columns.Add(new DataColumn("FileName", typeof(string)));
 
         var url1 = fileName.Replace(WebHost.WebRootPath, "").Replace("\\", "/");
@@ -143,7 +139,7 @@ public partial class Fzzl1
 
         for (var index = 0; index < rows.Count; index += 1)
         {
-            dt.Rows.Add(rows[index].A, rows[index].B, rows[index].C, rows[index].D, rows[index].E, rows[index].F, rows[index].G, rows[index].H, rows[index].I, rows[index].J, rows[index].K, rows[index].L, rows[index].M, rows[index].N, rows[index].O, rows[index].P, rows[index].Q, rows[index].R, rows[index].S, rows[index].T, rows[index].u, url1);
+            dt.Rows.Add(rows[index].A, rows[index].B, rows[index].C, rows[index].D, rows[index].E, rows[index].F, rows[index].G, rows[index].H, rows[index].I, rows[index].J, rows[index].K, rows[index].L, rows[index].M, rows[index].N, rows[index].O, rows[index].P, rows[index].Q, url1);
             
         }
         dt.AcceptChanges();

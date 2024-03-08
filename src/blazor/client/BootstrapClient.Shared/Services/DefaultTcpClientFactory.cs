@@ -10,7 +10,17 @@ class DefaultTcpClientFactory : ITcpClientFactory
 {
     private readonly ConcurrentDictionary<string, ITcpClientService> _services = new();
 
+    /// <summary>
+    /// <inheritdoc/>
+    /// </summary>
+    /// <param name="ip"></param>
+    /// <param name="port"></param>
+    /// <returns></returns>
     public ITcpClientService GetService(string ip, int port) => _services.GetOrAdd($"{ip}:{port}", key => new DefaultTcpClientService());
 
+    /// <summary>
+    /// <inheritdoc/>
+    /// </summary>
+    /// <returns></returns>
     public IEnumerable<ITcpClientService> GetServices() => _services.Values;
 }

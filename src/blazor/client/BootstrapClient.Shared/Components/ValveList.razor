@@ -1,0 +1,28 @@
+﻿<Card IsCollapsible="true" HeaderText="流量标定（阴极）- 阀门控制" class="mb-3">
+    <HeaderTemplate>
+        <Button Text="连接" Size="Size.ExtraSmall" Icon="fa-solid fa-play" Color="Color.Success" IsDisabled="ValveService.IsConnected" OnClick="OnConnectAsync"></Button>
+        <Button Text="断开" Size="Size.ExtraSmall" Icon="fa-solid fa-stop" Color="Color.Danger" IsDisabled="!ValveService.IsConnected" OnClick="OnCloseAsync" class="ms-1"></Button>
+        @if (Valves.Count > 0)
+        {
+            <div class="text-end">
+                <Button Text="读取状态" Size="Size.ExtraSmall" Icon="fa-solid fa-arrows-rotate" Color="Color.Success" IsDisabled="!ValveService.IsConnected" class="ms-1" OnClick="OnReadAllValue"></Button>
+                <Button Text="全部关闭" Size="Size.ExtraSmall" Icon="fa-regular fa-circle-stop" Color="Color.Danger" IsDisabled="!ValveService.IsConnected" class="ms-1" OnClick="OnStopAll"></Button>
+            </div>
+        }
+    </HeaderTemplate>
+    <BodyTemplate>
+        <div class="xz-device-container mb-2">
+            @foreach (var item in Valves.Where(i => i.KGLX == 1))
+            {
+                <Valve @key="item" Item="item" OnStatusChanged="OnStatusChanged"></Valve>
+            }
+        </div>
+        <div class="xz-device-container">
+            @foreach (var item in Valves.Where(i => i.KGLX == 2))
+            {
+                <Valve @key="item" Item="item" OnStatusChanged="OnStatusChanged"></Valve>
+            }
+        </div>
+    </BodyTemplate>
+</Card>
+

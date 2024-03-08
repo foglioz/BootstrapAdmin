@@ -20,7 +20,7 @@ public class Cssc2v1Entity
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "ID序号")]
-    [AutoGenerateColumn(Sortable = true)]
+    [AutoGenerateColumn(Sortable = true, Width = 60)]
     public string? ID { get; set; }
 
 
@@ -28,7 +28,7 @@ public class Cssc2v1Entity
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "参数代号")]
-    [AutoGenerateColumn(Sortable = true)]
+    [AutoGenerateColumn(Sortable = true, Width = 150)]
     public string? DSSIDN { get; set; }
 
    
@@ -37,7 +37,7 @@ public class Cssc2v1Entity
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "参数名称")]
-    [AutoGenerateColumn(Sortable = true)]
+    [AutoGenerateColumn(Sortable = true, Width = 300)]
     public string? DSCSMC { get; set; }
 
 

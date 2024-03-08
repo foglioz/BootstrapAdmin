@@ -324,9 +324,17 @@
         height: auto;
         min-height: 100%;
     }
+
 div#bkgdimg {
     background-image: url(/images/ylb1.png);
     background-repeat: no-repeat;
     height: 380px;
     width: 380px;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+    .scroll {
+        scrollbar-color: rgba(0,0,0,0.3) rgba(0,0,0,0);
+        scrollbar-width: thin;
+    }
 }

@@ -33,7 +33,7 @@ public class Message1ACF52 : BaseReceiveMessage
         //获取报文 头部 数据包 长度 数量
         var length = Convert.ToInt32(string.Join("", Header.Skip(6).Select(i => i.ToString("X"))), 16);
         //
-        return _validLength == length;
+        return _validLength == length +1 ;
     }
     /// <summary>
     /// 
@@ -119,7 +119,7 @@ public class Message1ACF52 : BaseReceiveMessage
             // 分组标志 2 bit
             DSYSZ = Header.Skip(6).Take(2).ToBinString()
         });
-        int tmt101 = Convert.ToInt32(Body.Take(2).ToBinString(), 2);
+        int tmt101 = Convert.ToInt32(Body.Skip(1).Take(2).ToBinString(), 2);
         
         items.Add(new Cxapidqlog2v1Entity()
         {
@@ -131,7 +131,7 @@ public class Message1ACF52 : BaseReceiveMessage
             DSYSZ16 = $"{tmt101.ToString("X2")}",
             DSGCZ = $"{tmt101}"
         });
-        int tmt102 = Convert.ToInt32(Body.Skip(2).Take(2).ToBinString(), 2);
+        int tmt102 = Convert.ToInt32(Body.Skip(3).Take(2).ToBinString(), 2);
 
         items.Add(new Cxapidqlog2v1Entity()
         {
@@ -139,22 +139,22 @@ public class Message1ACF52 : BaseReceiveMessage
             DSSIDN = "TMT102",
             DSBBS = "0xC0",
             // 母线电流 16
-            DSYSZ = Body.Skip(2).Take(2).ToBinString(),
+            DSYSZ = Body.Skip(3).Take(2).ToBinString(),
             DSYSZ16 = $"{tmt102.ToString("X2")}",
             DSGCZ = $"{tmt102}"
         });
-        int tmt103 = Convert.ToInt32(Body.Skip(4).Take(2).ToBinString(), 2);
+        int tmt103 = Convert.ToInt32(Body.Skip(5).Take(2).ToBinString(), 2);
         items.Add(new Cxapidqlog2v1Entity()
         {
             ID = "",
             DSSIDN = "TMT103",
             DSBBS = "0xC0",
             // 阳极电源输出电压 16
-            DSYSZ = Body.Skip(4).Take(2).ToBinString(),
+            DSYSZ = Body.Skip(5).Take(2).ToBinString(),
             DSYSZ16 = $"{tmt103.ToString("X2")}",
             DSGCZ = $"{tmt103}"
         });
-        int tmt104 = Convert.ToInt32(Body.Skip(6).Take(2).ToBinString(), 2);
+        int tmt104 = Convert.ToInt32(Body.Skip(7).Take(2).ToBinString(), 2);
 
         items.Add(new Cxapidqlog2v1Entity()
         {
@@ -162,11 +162,11 @@ public class Message1ACF52 : BaseReceiveMessage
             DSSIDN = "TMT104",
             DSBBS = "0xC0",
             // 阳极电源输出电流 16
-            DSYSZ = Body.Skip(6).Take(2).ToBinString(),
+            DSYSZ = Body.Skip(7).Take(2).ToBinString(),
             DSYSZ16 = $"{tmt104.ToString("X2")}",
             DSGCZ = $"{tmt104}"
         });
-        int tmt105 = Convert.ToInt32(Body.Skip(8).Take(2).ToBinString(), 2);
+        int tmt105 = Convert.ToInt32(Body.Skip(9).Take(2).ToBinString(), 2);
         var gcl = "";
         if (tmt105 > 0.00001)
         {
@@ -183,11 +183,11 @@ public class Message1ACF52 : BaseReceiveMessage
             DSSIDN = "TMT105",
             DSBBS = "0xC0",
             //阴极加热电源输出电压  16
-            DSYSZ = Body.Skip(8).Take(2).ToBinString(),
+            DSYSZ = Body.Skip(9).Take(2).ToBinString(),
             DSYSZ16 = $"{tmt105.ToString("X2")}",
             DSGCZ = gcl
         });
-        int tmt106 = Convert.ToInt32(Body.Skip(10).Take(2).ToBinString(), 2);
+        int tmt106 = Convert.ToInt32(Body.Skip(11).Take(2).ToBinString(), 2);
         if (tmt106 > 0.00001)
         {
             float gcln = (float)tmt106 / 1000f;
@@ -204,12 +204,12 @@ public class Message1ACF52 : BaseReceiveMessage
             DSSIDN = "TMT106",
             DSBBS = "0xC0",
             // 阴极加热电源输出电流  16
-            DSYSZ = Body.Skip(10).Take(2).ToBinString(),
+            DSYSZ = Body.Skip(11).Take(2).ToBinString(),
             DSYSZ16 = $"{tmt106.ToString("X2")}",
             DSGCZ = gcl
         });
 
-        int tmt107 = Convert.ToInt32(Body.Skip(12).Take(2).ToBinString(), 2);
+        int tmt107 = Convert.ToInt32(Body.Skip(13).Take(2).ToBinString(), 2);
         if (tmt107 > 0.00001)
         {
             float gcln = (float)tmt107 / 180f;
@@ -225,11 +225,11 @@ public class Message1ACF52 : BaseReceiveMessage
             DSSIDN = "TMT107",
             DSBBS = "0xC0",
             // 阴极点火电源输出电压 16
-            DSYSZ = Body.Skip(12).Take(2).ToBinString(),
+            DSYSZ = Body.Skip(13).Take(2).ToBinString(),
             DSYSZ16 = $"{tmt107.ToString("X2")}",
             DSGCZ = gcl
         });
-        int tmt108 = Convert.ToInt32(Body.Skip(14).Take(2).ToBinString(), 2);
+        int tmt108 = Convert.ToInt32(Body.Skip(15).Take(2).ToBinString(), 2);
         if (tmt108 > 0.00001)
         {
             float gcln = (float)tmt108 / 1000f;
@@ -245,11 +245,11 @@ public class Message1ACF52 : BaseReceiveMessage
             DSSIDN = "TMT108",
             DSBBS = "0xC0",
             // 阴极触持电流 16
-            DSYSZ = Body.Skip(14).Take(2).ToBinString(),
+            DSYSZ = Body.Skip(15).Take(2).ToBinString(),
             DSYSZ16 = $"{tmt108.ToString("X2")}",
             DSGCZ = gcl
         });
-        int tmt109 = Convert.ToInt32(Body.Skip(16).Take(2).ToBinString(), 2);
+        int tmt109 = Convert.ToInt32(Body.Skip(17).Take(2).ToBinString(), 2);
         if (tmt109 > 0.00001)
         {
             float gcln = (float)tmt109 / 180f;
@@ -265,11 +265,11 @@ public class Message1ACF52 : BaseReceiveMessage
             DSSIDN = "TMT109",
             DSBBS = "0xC0",
             // 阴极触持电压 16
-            DSYSZ = Body.Skip(16).Take(2).ToBinString(),
+            DSYSZ = Body.Skip(17).Take(2).ToBinString(),
             DSYSZ16 = $"{tmt109.ToString("X2")}",
             DSGCZ = gcl
         });
-        int tmt110 = Convert.ToInt32(Body.Skip(18).Take(2).ToBinString(), 2);     
+        int tmt110 = Convert.ToInt32(Body.Skip(19).Take(2).ToBinString(), 2);     
 
         if (tmt110 > 0.00001)
         {
@@ -286,58 +286,58 @@ public class Message1ACF52 : BaseReceiveMessage
             DSSIDN = "TMT110",
             DSBBS = "0xC0",
             // 励磁电流 16
-            DSYSZ = Body.Skip(18).Take(2).ToBinString(),
+            DSYSZ = Body.Skip(19).Take(2).ToBinString(),
             DSYSZ16 = $"{tmt110.ToString("X2")}" ,
             DSGCZ = gcl
         });
 
-        int tmt111 = Convert.ToInt32(Body.Skip(20).Take(2).ToBinString(), 2);
+        int tmt111 = Convert.ToInt32(Body.Skip(21).Take(2).ToBinString(), 2);
         items.Add(new Cxapidqlog2v1Entity()
         {
             ID = "",
             DSSIDN = "TMT111",
             DSBBS = "0xC0",
             // 当前有效点火时长 16
-            DSYSZ = Body.Skip(20).Take(2).ToBinString(),
+            DSYSZ = Body.Skip(21).Take(2).ToBinString(),
             DSYSZ16 = $"{tmt111.ToString("X2")}",
             DSGCZ = $"{ tmt111 }"
         });
 
-        int tmt112 = Convert.ToInt32(Body.Skip(22).Take(1).ToBinString(), 2);
+        int tmt112 = Convert.ToInt32(Body.Skip(23).Take(1).ToBinString(), 2);
         items.Add(new Cxapidqlog2v1Entity()
         {
             ID = "",
             DSSIDN = "TMT112",
             DSBBS = "0xC0",
             // 复位次数计数 8
-            DSYSZ = Body.Skip(22).Take(1).ToBinString(),
+            DSYSZ = Body.Skip(23).Take(1).ToBinString(),
             DSYSZ16 = $"{tmt112.ToString("X2")}",
             DSGCZ = $"{tmt112}"
         });
 
-        int tmt113 = Convert.ToInt32(Body.Skip(23).Take(1).ToBinString(), 2);
+        int tmt113 = Convert.ToInt32(Body.Skip(24).Take(1).ToBinString(), 2);
         items.Add(new Cxapidqlog2v1Entity()
         {
             ID = "",
             DSSIDN = "TMT113",
             DSBBS = "0xC0",
             // 流量控制模式 8
-            DSYSZ = Body.Skip(23).Take(1).ToBinString(),
+            DSYSZ = Body.Skip(24).Take(1).ToBinString(),
             DSYSZ16 = $"{tmt113.ToString("X2")}",
             DSGCZ = $"{tmt113}"
         });
-        int tmt114 = Convert.ToInt16(Body.Skip(24).Take(1).ToBinString(), 2);
+        int tmt114 = Convert.ToInt16(Body.Skip(25).Take(1).ToBinString(), 2);
         items.Add(new Cxapidqlog2v1Entity()
         {
             ID = "",
             DSSIDN = "TMT114",
             DSBBS = "0xC0",
             // 当前工作模式 8
-            DSYSZ = Body.Skip(24).Take(1).ToBinString(),
+            DSYSZ = Body.Skip(25).Take(1).ToBinString(),
             DSYSZ16 = $"{tmt114.ToString("X2")}",
             DSGCZ = $"{tmt114}"
         });
-        var dataString2 = Body.Skip(25).Take(1).ToBinString(8);
+        var dataString2 = Body.Skip(26).Take(1).ToBinString(8);
         int tmt115 = Convert.ToInt32(dataString2.Substring(0, 4));
         items.Add(new Cxapidqlog2v1Entity()
         {
@@ -361,7 +361,7 @@ public class Message1ACF52 : BaseReceiveMessage
             DSGCZ = $"{tmt116}"
         });
 
-        var dataString3 = Body.Skip(26).Take(1).ToBinString(8);
+        var dataString3 = Body.Skip(27).Take(1).ToBinString(8);
         int tmt117 = Convert.ToInt32(dataString3.Substring(0, 4));
         
         items.Add(new Cxapidqlog2v1Entity()
@@ -386,7 +386,7 @@ public class Message1ACF52 : BaseReceiveMessage
             DSGCZ = $"{tmt118}"
         });
 
-        int tmt119 = Convert.ToInt32(Body.Skip(27).Take(3).ToBinString(24), 2);
+        int tmt119 = Convert.ToInt32(Body.Skip(28).Take(3).ToBinString(24), 2);
         items.Add(new Cxapidqlog2v1Entity()
         {
             ID = "",
@@ -397,7 +397,7 @@ public class Message1ACF52 : BaseReceiveMessage
             DSYSZ16 = $"{tmt119.ToString("X2")}",
             DSGCZ = $"{tmt119}"
         });
-        int tmt120 = Convert.ToInt32(Body.Skip(30).Take(2).ToBinString(), 2);
+        int tmt120 = Convert.ToInt32(Body.Skip(31).Take(2).ToBinString(), 2);
         if (tmt120 > 0.00001)
         {
             float gcln = (float)tmt120 / 500f;
@@ -417,7 +417,7 @@ public class Message1ACF52 : BaseReceiveMessage
             DSYSZ16 = $"{tmt120.ToString("X2")}",
             DSGCZ = gcl
         });
-        int tmt121 = Convert.ToInt32(Body.Skip(32).Take(2).ToBinString(), 2);
+        int tmt121 = Convert.ToInt32(Body.Skip(33).Take(2).ToBinString(), 2);
         if (tmt121 > 0.00001)
         {
             float gcln = tmt121 / 1000f;
@@ -437,7 +437,7 @@ public class Message1ACF52 : BaseReceiveMessage
             DSYSZ16 = $"{tmt121.ToString("X2")}",
             DSGCZ = gcl
         });
-        int tmt122 = Convert.ToInt32(Body.Skip(34).Take(2).ToBinString(), 2);
+        int tmt122 = Convert.ToInt32(Body.Skip(35).Take(2).ToBinString(), 2);
         if (tmt122 > 0.00001)
         {
             float gcln = (float)tmt122 / 100f;
@@ -457,7 +457,7 @@ public class Message1ACF52 : BaseReceiveMessage
             DSYSZ16 = $"{tmt122.ToString("X2")}",
             DSGCZ = gcl
         });
-        int tmt123 = Convert.ToInt32(Body.Skip(36).Take(2).ToBinString(), 2);
+        int tmt123 = Convert.ToInt32(Body.Skip(37).Take(2).ToBinString(), 2);
         items.Add(new Cxapidqlog2v1Entity()
         {
             ID = "",
@@ -468,7 +468,12 @@ public class Message1ACF52 : BaseReceiveMessage
             DSYSZ16 = $"{tmt123.ToString("X2")}",
             DSGCZ = $"{tmt123}"
         });
-        var dataString4 = Body.Skip(38).Take(1).ToBinString(8);
+
+
+
+
+
+        var dataString4 = Body.Skip(39).Take(1).ToBinString(8);
         int tmt124 = Convert.ToInt32(dataString4.Substring(0, 1));
         if (tmt124 == 1)
         {
@@ -656,7 +661,7 @@ public class Message1ACF52 : BaseReceiveMessage
         });
 
 
-        int tmt132 = Convert.ToInt32(Body.Skip(39).Take(1).ToBinString(8), 2);
+        int tmt132 = Convert.ToInt32(Body.Skip(40).Take(1).ToBinString(8), 2);
         var tmt132_16 = $"{tmt132.ToString("X2")}";
         if (tmt132_16 == "90")
         {
@@ -696,11 +701,11 @@ public class Message1ACF52 : BaseReceiveMessage
             DSSIDN = "TMT132",
             DSBBS = "0xC0",
             // 电推进工作子模式字 8
-            DSYSZ = Body.Skip(39).Take(1).ToBinString(8),
+            DSYSZ = Body.Skip(40).Take(1).ToBinString(8),
             DSYSZ16 = $"{tmt132.ToString("X2")}",
             DSGCZ = gcl
         });
-        int tmt133 = Convert.ToInt32(Body.Skip(40).Take(2).ToBinString(), 2);
+        int tmt133 = Convert.ToInt32(Body.Skip(41).Take(2).ToBinString(), 2);
         if (tmt133 > 0.00001)
         {
             float gcln = (float)tmt133 / 1000f;
@@ -717,12 +722,12 @@ public class Message1ACF52 : BaseReceiveMessage
             DSSIDN = "TMT133",
             DSBBS = "0xC0",
             // 阳极电源输出电流滤波值 16
-            DSYSZ = Body.Skip(40).Take(2).ToBinString(),
+            DSYSZ = Body.Skip(41).Take(2).ToBinString(),
             DSYSZ16 = $"{tmt133.ToString("X2")}",
             DSGCZ = gcl
         });
 
-        int tmt134 = Convert.ToInt32(Body.Skip(42).Take(2).ToBinString(), 2);
+        int tmt134 = Convert.ToInt32(Body.Skip(43).Take(2).ToBinString(), 2);
 
         items.Add(new Cxapidqlog2v1Entity()
         {
@@ -730,11 +735,11 @@ public class Message1ACF52 : BaseReceiveMessage
             DSSIDN = "TMT134",
             DSBBS = "0xC0",
             // 推力器点火累计开机次数 16
-            DSYSZ = Body.Skip(42).Take(2).ToBinString(),
+            DSYSZ = Body.Skip(43).Take(2).ToBinString(),
             DSYSZ16 = $"{tmt134.ToString("X2")}",
             DSGCZ = $"{tmt134}"
         });
-        var dataString5 = Body.Skip(44).Take(1).ToBinString(8);
+        var dataString5 = Body.Skip(45).Take(1).ToBinString(8);
 
         int tmt135 = Convert.ToInt32(dataString5.Substring(0, 1));
         if (tmt135 == 1)
@@ -756,7 +761,7 @@ public class Message1ACF52 : BaseReceiveMessage
             DSBBS = "0xC0",
             //  电磁阀1主备切换
             DSYSZ = dataString5.Substring(0, 1),
-            DSYSZ16 = $"{tmt135.ToString("X2")}",
+            DSYSZ16 = $"{tmt135.ToString("X")}",
             DSGCZ = gcl
         });
         int tmt136 = Convert.ToInt32(dataString5.Substring(1, 1));
@@ -779,7 +784,7 @@ public class Message1ACF52 : BaseReceiveMessage
             DSBBS = "0xC0",
             // 电磁阀2主备切换
             DSYSZ = dataString5.Substring(1, 1),
-            DSYSZ16 = $"{tmt136.ToString("X2")}",
+            DSYSZ16 = $"{tmt136.ToString("X")}",
             DSGCZ = gcl
         });
         int tmt137 = Convert.ToInt32(dataString5.Substring(2, 1));
@@ -802,7 +807,7 @@ public class Message1ACF52 : BaseReceiveMessage
             DSBBS = "0xC0",
             // 电磁阀3主备切换
             DSYSZ = dataString5.Substring(2, 1),
-            DSYSZ16 = $"{tmt137.ToString("X2")}",
+            DSYSZ16 = $"{tmt137.ToString("X")}",
             DSGCZ = gcl
         });
 
@@ -826,7 +831,7 @@ public class Message1ACF52 : BaseReceiveMessage
             DSBBS = "0xC0",
             // 电磁阀1使能/禁止
             DSYSZ = dataString5.Substring(3, 1),
-            DSYSZ16 = $"{tmt138.ToString("X2")}",
+            DSYSZ16 = $"{tmt138.ToString("X")}",
             DSGCZ = gcl
         });
 
@@ -851,7 +856,7 @@ public class Message1ACF52 : BaseReceiveMessage
             DSBBS = "0xC0",
             //  电磁阀2使能/禁止
             DSYSZ = dataString5.Substring(4, 1),
-            DSYSZ16 = $"{tmt139.ToString("X2")}",
+            DSYSZ16 = $"{tmt139.ToString("X")}",
             DSGCZ = gcl
         });
 
@@ -901,7 +906,7 @@ public class Message1ACF52 : BaseReceiveMessage
             DSBBS = "0xC0",
             //  贮供单元使能/禁止
             DSYSZ = dataString5.Substring(6, 1),
-            DSYSZ16 = $"{tmt141.ToString("X2")}",
+            DSYSZ16 = $"{tmt141.ToString("X")}",
             DSGCZ = gcl
         });
 
@@ -926,11 +931,11 @@ public class Message1ACF52 : BaseReceiveMessage
             DSBBS = "0xC0",
             //  PPCU使能/禁止
             DSYSZ = dataString5.Substring(7, 1),
-            DSYSZ16 = $"{tmt142.ToString("X2")}",
+            DSYSZ16 = $"{tmt142.ToString("X")}",
             DSGCZ = gcl
         });
 
-        var dataString6 = Body.Skip(45).Take(1).ToBinString(8);
+        var dataString6 = Body.Skip(46).Take(1).ToBinString(8);
 
         int tmt143 = Convert.ToInt32(dataString6.Substring(0, 1));
         if (tmt143 == 1)
@@ -952,7 +957,7 @@ public class Message1ACF52 : BaseReceiveMessage
             DSBBS = "0xC0",
             // 比例阀输出固定输出使能/禁止
             DSYSZ = dataString6.Substring(0, 1),
-            DSYSZ16 = $"{tmt143.ToString("X2")}",
+            DSYSZ16 = $"{tmt143.ToString("X")}",
             DSGCZ = gcl
         });
         int tmt144 = Convert.ToInt32(dataString6.Substring(1, 1));
@@ -975,7 +980,7 @@ public class Message1ACF52 : BaseReceiveMessage
             DSBBS = "0xC0",
             // 比例阀输出固定输出使能/禁止
             DSYSZ = dataString6.Substring(1, 1),
-            DSYSZ16 = $"{tmt144.ToString("X2")}",
+            DSYSZ16 = $"{tmt144.ToString("X")}",
             DSGCZ = gcl
         });
         int tmt145 = Convert.ToInt32(dataString6.Substring(2, 1));
@@ -998,7 +1003,7 @@ public class Message1ACF52 : BaseReceiveMessage
             DSBBS = "0xC0",
             // 比例阀输出固定输出使能/禁止
             DSYSZ = dataString6.Substring(2, 1),
-            DSYSZ16 = $"{tmt145.ToString("X2")}",
+            DSYSZ16 = $"{tmt145.ToString("X")}",
             DSGCZ = gcl
         });
         int tmt146 = Convert.ToInt32(dataString6.Substring(3, 1));
@@ -1021,7 +1026,7 @@ public class Message1ACF52 : BaseReceiveMessage
             DSBBS = "0xC0",
             // 比例阀输出固定输出使能/禁止
             DSYSZ = dataString6.Substring(3, 1),
-            DSYSZ16 = $"{tmt146.ToString("X2")}",
+            DSYSZ16 = $"{tmt146.ToString("X")}",
             DSGCZ = gcl
         });
         int tmt147 = Convert.ToInt32(dataString6.Substring(4, 4));

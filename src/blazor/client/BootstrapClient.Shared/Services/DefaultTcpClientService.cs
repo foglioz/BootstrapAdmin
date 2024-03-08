@@ -15,6 +15,11 @@ class DefaultTcpClientService : ITcpClientService
     private TcpClient? _client;
 
     /// <summary>
+    /// 
+    /// </summary>
+    public bool IsConnected => _client?.Connected ?? false;
+
+    /// <summary>
     /// 异步连接主机方法
     /// </summary>
     /// <param name="host"></param>
@@ -61,6 +66,7 @@ class DefaultTcpClientService : ITcpClientService
 
         try
         {
+            stream.WriteTimeout = 2000;
             await stream.WriteAsync(buffer, cancellationToken);
         }
         catch (TaskCanceledException) { }
@@ -80,6 +86,7 @@ class DefaultTcpClientService : ITcpClientService
 
         // 接受数据
         var stream = _client.GetStream();
+        stream.ReadTimeout = 5000;
 
         var buffer = new byte[1024];
         var data = new List<byte>();

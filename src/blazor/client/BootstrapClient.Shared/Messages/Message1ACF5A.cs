@@ -35,7 +35,7 @@ public class Message1ACF5A : BaseReceiveMessage
         //获取报文 头部 数据包 长度 数量
         var length = Convert.ToInt32(string.Join("", Header.Skip(6).Select(i => i.ToString("X"))), 16);
         //
-        return _validLength == length;
+        return _validLength == length + 1;
     }
     /// <summary>
     /// 
@@ -121,6 +121,8 @@ public class Message1ACF5A : BaseReceiveMessage
             // 分组标志 2 bit
             DQYSZ = Header.Skip(6).Take(2).ToBinString()
         });
+
+
         int tmt001 = Convert.ToInt32(Body.Take(1).ToBinString(8), 2);
 
         items.Add(new Cxapidqlog1v1Entity()
@@ -207,13 +209,13 @@ public class Message1ACF5A : BaseReceiveMessage
         });
 
         var dataString2 = Body.Skip(9).Take(1).ToBinString(8);
-        int tmt007 = Convert.ToInt32(dataString2.Substring(0, 2));
+        var tmt007 = dataString2.Substring(0, 2);
         
-        if (tmt007 == 01 )
+        if (tmt007 == "01")
         {           
             gcl = $"关";
         }
-        else if (tmt007 == 10)
+        else if (tmt007 == "10")
         {            
             gcl = $"开";
         }
@@ -229,15 +231,18 @@ public class Message1ACF5A : BaseReceiveMessage
             DQBBS = "0xC0",
             // 电磁阀SV1状态遥测
             DQYSZ = dataString2.Substring(0, 2),
-            DQYSZ16 = $"{tmt007.ToString("X2")}",
+            DQYSZ16 = $"{Convert.ToInt16(dataString2.Substring(0, 2),2).ToString("X2")}",
             DQGCZ = gcl
         });
-        int tmt008 = Convert.ToInt32(dataString2.Substring(2, 2));
-        if (tmt008 == 01)
+
+
+        var tmt008 = dataString2.Substring(2, 2);
+
+        if (tmt008 == "01")
         {           
             gcl = $"关";
         }
-        else if (tmt008 == 10)
+        else if (tmt008 == "10")
         {
             
             gcl = $"开";
@@ -253,10 +258,11 @@ public class Message1ACF5A : BaseReceiveMessage
             DQBBS = "0xC0",
             // 电磁阀SV2状态遥测
             DQYSZ = dataString2.Substring(2, 2),
-            DQYSZ16 = $"{tmt008.ToString("X2")}",
+            DQYSZ16 = $"{Convert.ToInt16(dataString2.Substring(2, 2), 2).ToString("X2")}",
             DQGCZ = gcl
         });
-        int tmt009 = Convert.ToInt32(dataString2.Substring(4, 2));
+               
+
         var tmt009_2 =  dataString2.Substring(4, 2) ;
         if (tmt009_2 == "01")
         {            
@@ -277,11 +283,12 @@ public class Message1ACF5A : BaseReceiveMessage
             DQBBS = "0xC0",
             // 电磁阀SV1状态遥测
             DQYSZ = dataString2.Substring(4, 2),
-            DQYSZ16 = $"{tmt009.ToString("X2")}",
+            DQYSZ16 = $"{Convert.ToInt16(dataString2.Substring(4, 2), 2).ToString("X2")}",
             DQGCZ = gcl
         });
         
-        int tmt010 = Convert.ToInt32(dataString2.Substring(6, 2));
+        
+
         var tmt010_2 = dataString2.Substring(6, 2);
         if (tmt010_2 == "01")
         {            
@@ -306,12 +313,15 @@ public class Message1ACF5A : BaseReceiveMessage
             DQBBS = "0xC0",
             // 电磁阀SV2状态遥测
             DQYSZ = dataString2.Substring(6, 2),
-            DQYSZ16 = $"{tmt010.ToString("X2")}",
+            DQYSZ16 = $"{Convert.ToInt16(dataString2.Substring(6, 2), 2).ToString("X2")}",
             DQGCZ = gcl
         });
+
+
+
         var dataString3 = Body.Skip(10).Take(1).ToBinString(8);
         var tmt011 = dataString3.Substring(0, 2);
-        int tmt011_16 = Convert.ToInt32(dataString3.Substring(0, 2));
+        
         if (tmt011 == "01")
         {
             gcl = $"关";
@@ -335,11 +345,11 @@ public class Message1ACF5A : BaseReceiveMessage
             DQBBS = "0xC0",
             // 电磁阀SV5状态遥测
             DQYSZ = dataString3.Substring(0, 2),
-            DQYSZ16 = $"{tmt011_16.ToString("X2")}",
+            DQYSZ16 = $"{Convert.ToInt16(dataString3.Substring(0, 2), 2).ToString("X2")}",
             DQGCZ = gcl
         });
         var tmt012 = dataString3.Substring(2, 2);
-        int tmt012_16 = Convert.ToInt32(dataString3.Substring(2, 2));
+        var tmt012_16 = $"{Convert.ToInt16(dataString3.Substring(2, 2), 2).ToString("X2")}";
         if (tmt012 == "01")
         {
             gcl = $"关";
@@ -364,11 +374,11 @@ public class Message1ACF5A : BaseReceiveMessage
             DQBBS = "0xC0",
             // 截止阀1状态遥测
             DQYSZ = dataString3.Substring(2, 2),
-            DQYSZ16 = $"{tmt012_16.ToString("X2")}",
+            DQYSZ16 =  tmt012_16 ,
             DQGCZ = gcl
         });
          var tmt013 = dataString3.Substring(4, 2);
-        int tmt013_16 = Convert.ToInt32(dataString3.Substring(4, 2));
+        var tmt013_16 = $"{Convert.ToInt16(dataString3.Substring(4, 2), 2).ToString("X2")}";
         if (tmt013 == "01")
         {
             gcl = $"关";
@@ -392,11 +402,11 @@ public class Message1ACF5A : BaseReceiveMessage
             DQBBS = "0xC0",
             // 截止阀2状态遥测
             DQYSZ = dataString3.Substring(4, 2),
-            DQYSZ16 = $"{tmt013_16.ToString("X2")}",
+            DQYSZ16 =  tmt013_16 ,
             DQGCZ = gcl
         });
         var tmt014 = dataString3.Substring(6, 2);
-        int tmt014_16 = Convert.ToInt32(tmt014);
+        var tmt014_16 = $"{Convert.ToInt16(dataString3.Substring(6, 2), 2).ToString("X2")}";
         if (tmt014 == "01")
         {
             gcl = $"关";
@@ -420,7 +430,7 @@ public class Message1ACF5A : BaseReceiveMessage
             DQBBS = "0xC0",
             // PPU待机准备标志位
             DQYSZ = dataString3.Substring(6, 2),
-            DQYSZ16 = $"{tmt014_16.ToString("X2")}",
+            DQYSZ16 =  tmt014_16 ,
             DQGCZ = gcl
         });
          
@@ -438,7 +448,7 @@ public class Message1ACF5A : BaseReceiveMessage
         });
         var dataString4 = Body.Skip(12).Take(1).ToBinString(8);
         var tmt016 = dataString4.Substring(0, 1);
-        int tmt016_16 = Convert.ToInt32(tmt016);
+        var tmt016_16 = $"{Convert.ToInt16(dataString4.Substring(0, 1), 2).ToString("X")}";
         if (tmt016 == "1")
         {
             gcl = $"异常";
@@ -458,11 +468,11 @@ public class Message1ACF5A : BaseReceiveMessage
             DQBBS = "0xC0",
             // TMT016 PPU母线欠压保护状态
             DQYSZ = dataString4.Substring(0, 1),
-            DQYSZ16 = $"{tmt016_16.ToString("X2")}",
+            DQYSZ16 = tmt016_16,
             DQGCZ = gcl
         });
         var tmt017 = dataString4.Substring(1, 1);
-        int tmt017_16 = Convert.ToInt32(tmt017);
+        var tmt017_16 = $"{Convert.ToInt16(dataString4.Substring(1, 1), 2).ToString("X")}";
         if (tmt017 == "1")
         {
             gcl = $"异常";
@@ -482,11 +492,11 @@ public class Message1ACF5A : BaseReceiveMessage
             DQBBS = "0xC0",
             // TMT017 PPU母线过流保护状态
             DQYSZ = dataString4.Substring(1, 1),
-            DQYSZ16 = $"{tmt017_16.ToString("X2")}",
+            DQYSZ16 =  tmt017_16 ,
             DQGCZ = gcl
         });
         var tmt018 = dataString4.Substring(2, 1);
-        int tmt018_16 = Convert.ToInt32(tmt018);
+        var tmt018_16 = $"{Convert.ToInt16(dataString4.Substring(2, 1), 2).ToString("X")}";
         if (tmt018 == "1")
         {
             gcl = $"异常";
@@ -506,11 +516,11 @@ public class Message1ACF5A : BaseReceiveMessage
             DQBBS = "0xC0",
             // TMT018 阳极输出电流异常标志位
             DQYSZ = dataString4.Substring(2, 1),
-            DQYSZ16 = $"{tmt018_16.ToString("X2")}",
+            DQYSZ16 =  tmt018_16 ,
             DQGCZ = gcl
         });
         var tmt019 = dataString4.Substring(3, 1);
-        int tmt019_16 = Convert.ToInt32(tmt019);
+        var tmt019_16 = $"{Convert.ToInt16(dataString4.Substring(3, 1), 2).ToString("X")}";
         if (tmt019 == "1")
         {
             gcl = $"异常";
@@ -530,11 +540,11 @@ public class Message1ACF5A : BaseReceiveMessage
             DQBBS = "0xC0",
             // TMT019 阳极输出电流超限标志位
             DQYSZ = dataString4.Substring(3, 1),
-            DQYSZ16 = $"{tmt019_16.ToString("X2")}",
+            DQYSZ16 = tmt019_16 ,
             DQGCZ = gcl
         });
         var tmt020 = dataString4.Substring(4, 2);
-        int tmt020_16 = Convert.ToInt32(tmt020);
+        var tmt020_16 = $"{Convert.ToInt16(dataString4.Substring(4, 2), 2).ToString("X2")}";
         if (tmt020 == "01")
         {
             gcl = $"异常";
@@ -558,11 +568,11 @@ public class Message1ACF5A : BaseReceiveMessage
             DQBBS = "0xC0",
             // TMT020 低压区压力过高状态遥测
             DQYSZ = dataString4.Substring(4, 2),
-            DQYSZ16 = $"{tmt020_16.ToString("X2")}",
+            DQYSZ16 =  tmt020_16 ,
             DQGCZ = gcl
         });
         var tmt021 = dataString4.Substring(6, 2);
-        int tmt021_16 = Convert.ToInt32(tmt020);
+        var tmt021_16 = $"{Convert.ToInt16(dataString4.Substring(6, 2), 2).ToString("X2")}";
         if (tmt021 == "01")
         {
             gcl = $"异常";
@@ -586,13 +596,13 @@ public class Message1ACF5A : BaseReceiveMessage
             DQBBS = "0xC0",
             // TMT021 低压区压力过低状态遥测
             DQYSZ = dataString4.Substring(6, 2),
-            DQYSZ16 = $"{tmt021_16.ToString("X2")}",
+            DQYSZ16 =  tmt021_16 ,
             DQGCZ = gcl
         });
 
         var dataString5 = Body.Skip(13).Take(1).ToBinString(8);
         var tmt022 = dataString5.Substring(0, 2);
-        int tmt022_16 = Convert.ToInt32(tmt022);
+        var tmt022_16 = $"{Convert.ToInt16(dataString5.Substring(0, 2), 2).ToString("X2")}";
         if (tmt022 == "01")
         {
             gcl = $"关";
@@ -616,11 +626,11 @@ public class Message1ACF5A : BaseReceiveMessage
             DQBBS = "0xC0",
             // TMT022 PPU阳极电源开关机状态量
             DQYSZ = dataString5.Substring(0, 2),
-            DQYSZ16 = $"{tmt022_16.ToString("X2")}",
+            DQYSZ16 =  tmt022_16 ,
             DQGCZ = gcl
         });
         var tmt023 = dataString5.Substring(2, 2);
-        int tmt023_16 = Convert.ToInt32(tmt023);
+        var tmt023_16 = $"{Convert.ToInt16(dataString5.Substring(2, 2), 2).ToString("X2")}";
         if (tmt023 == "01")
         {
             gcl = $"关";
@@ -644,11 +654,11 @@ public class Message1ACF5A : BaseReceiveMessage
             DQBBS = "0xC0",
             // TMT023 PPU阴极加热电源开关机状态量
             DQYSZ = dataString5.Substring(2, 2),
-            DQYSZ16 = $"{tmt023_16.ToString("X2")}",
+            DQYSZ16 =  tmt023_16 ,
             DQGCZ = gcl
         });
         var tmt024 = dataString5.Substring(4, 2);
-        int tmt024_16 = Convert.ToInt32(tmt024);
+        var tmt024_16 = $"{Convert.ToInt16(dataString5.Substring(4, 2), 2).ToString("X2")}";
         if (tmt024 == "01")
         {
             gcl = $"关";
@@ -672,11 +682,11 @@ public class Message1ACF5A : BaseReceiveMessage
             DQBBS = "0xC0",
             // TMT024 PPU阴极点火电源开关机状态量
             DQYSZ = dataString5.Substring(4, 2),
-            DQYSZ16 = $"{tmt024_16.ToString("X2")}",
+            DQYSZ16 =  tmt024_16 ,
             DQGCZ = gcl
         });
         var tmt025 = dataString5.Substring(6, 2);
-        int tmt025_16 = Convert.ToInt32(tmt025);
+        var tmt025_16 = $"{Convert.ToInt16(dataString5.Substring(6, 2), 2).ToString("X2")}";
         if (tmt025 == "01")
         {
             gcl = $"关";
@@ -700,12 +710,12 @@ public class Message1ACF5A : BaseReceiveMessage
             DQBBS = "0xC0",
             // TMT025 触持电源开机状态
             DQYSZ = dataString5.Substring(6, 2),
-            DQYSZ16 = $"{tmt025_16.ToString("X2")}",
+            DQYSZ16 =  tmt025_16 ,
             DQGCZ = gcl
         });
         var dataString6 = Body.Skip(14).Take(1).ToBinString(8);
         var tmt026 = dataString6.Substring(0, 2);
-        int tmt026_16 = Convert.ToInt32(tmt026);
+        var tmt026_16 = $"{Convert.ToInt16(dataString6.Substring(0, 2), 2).ToString("X2")}"; 
         if (tmt026 == "01")
         {
             gcl = $"关";
@@ -729,11 +739,11 @@ public class Message1ACF5A : BaseReceiveMessage
             DQBBS = "0xC0",
             // TMT026 励磁电源开机状态
             DQYSZ = dataString6.Substring(0, 2),
-            DQYSZ16 = $"{tmt026_16.ToString("X2")}",
+            DQYSZ16 =  tmt026_16 ,
             DQGCZ = gcl
         });
         var tmt027 = dataString6.Substring(2, 2);
-        int tmt027_16 = Convert.ToInt32(tmt027);
+        var tmt027_16 = $"{Convert.ToInt16(dataString6.Substring(2, 2), 2).ToString("X2")}";
         if (tmt027 == "01")
         {
             gcl = $"正常";
@@ -757,11 +767,11 @@ public class Message1ACF5A : BaseReceiveMessage
             DQBBS = "0xC0",
             // TMT027 比例阀调压控制异常退出
             DQYSZ = dataString6.Substring(2, 2),
-            DQYSZ16 = $"{tmt027_16.ToString("X2")}",
+            DQYSZ16 =  tmt027_16 ,
             DQGCZ = gcl
         });
         var tmt028 = dataString6.Substring(4, 2);
-        int tmt028_16 = Convert.ToInt32(tmt028);
+        var tmt028_16 = $"{Convert.ToInt16(dataString6.Substring(4, 2), 2).ToString("X2")}";
         if (tmt028 == "01")
         {
             gcl = $"正常";
@@ -785,11 +795,11 @@ public class Message1ACF5A : BaseReceiveMessage
             DQBBS = "0xC0",
             // TMT028 阴极点火时间超时异常退出
             DQYSZ = dataString6.Substring(4, 2),
-            DQYSZ16 = $"{tmt028_16.ToString("X2")}",
+            DQYSZ16 =  tmt028_16 ,
             DQGCZ = gcl
         });
         var tmt029 = dataString6.Substring(6, 2);
-        int tmt029_16 = Convert.ToInt32(tmt029);
+        var tmt029_16 = $"{Convert.ToInt16(dataString6.Substring(6, 2), 2).ToString("X2")}";
         if (tmt029 == "01")
         {
             gcl = $"正常";
@@ -813,12 +823,12 @@ public class Message1ACF5A : BaseReceiveMessage
             DQBBS = "0xC0",
             // TMT029 阴极加热电流异常退出
             DQYSZ = dataString6.Substring(6, 2),
-            DQYSZ16 = $"{tmt029_16.ToString("X2")}",
+            DQYSZ16 =  tmt029_16 ,
             DQGCZ = gcl
         });
         var dataString7 = Body.Skip(15).Take(1).ToBinString(8);
         var tmt030 = dataString7.Substring(0, 2);
-        int tmt030_16 = Convert.ToInt32(tmt030);
+        var tmt030_16 = $"{Convert.ToInt16(dataString7.Substring(0, 2), 2).ToString("X2")}";
         if (tmt030 == "01")
         {
             gcl = $"正常";
@@ -842,11 +852,11 @@ public class Message1ACF5A : BaseReceiveMessage
             DQBBS = "0xC0",
             // TMT030 阴极点火电压异常退出
             DQYSZ = dataString7.Substring(0, 2),
-            DQYSZ16 = $"{tmt030_16.ToString("X2")}",
+            DQYSZ16 =  tmt030_16 ,
             DQGCZ = gcl
         });
         var tmt031 = dataString7.Substring(2, 2);
-        int tmt031_16 = Convert.ToInt32(tmt031);
+        var tmt031_16 = $"{Convert.ToInt16(dataString7.Substring(2, 2), 2).ToString("X2")}";
         if (tmt031 == "01")
         {
             gcl = $"正常";
@@ -870,11 +880,11 @@ public class Message1ACF5A : BaseReceiveMessage
             DQBBS = "0xC0",
             // TMT031 阳极点火时间超时异常退出
             DQYSZ = dataString7.Substring(2, 2),
-            DQYSZ16 = $"{tmt031_16.ToString("X2")}",
+            DQYSZ16 =  tmt031_16 ,
             DQGCZ = gcl
         });
         var tmt032 = dataString7.Substring(4, 2);
-        int tmt032_16 = Convert.ToInt32(tmt032);
+        var tmt032_16 = $"{Convert.ToInt16(dataString7.Substring(4, 2), 2).ToString("X2")}";
         if (tmt032 == "01")
         {
             gcl = $"正常";
@@ -898,11 +908,11 @@ public class Message1ACF5A : BaseReceiveMessage
             DQBBS = "0xC0",
             // TMT032 阳极电压异常退出
             DQYSZ = dataString7.Substring(4, 2),
-            DQYSZ16 = $"{tmt032_16.ToString("X2")}",
+            DQYSZ16 =  tmt032_16 ,
             DQGCZ = gcl
         });
         var tmt033 = dataString7.Substring(6, 2);
-        int tmt033_16 = Convert.ToInt32(tmt033);
+        var tmt033_16 = $"{Convert.ToInt16(dataString7.Substring(6, 2), 2).ToString("X2")}";
         if (tmt033 == "01")
         {
             gcl = $"正常";
@@ -926,12 +936,12 @@ public class Message1ACF5A : BaseReceiveMessage
             DQBBS = "0xC0",
             // TMT033 阳极过流保护退出
             DQYSZ = dataString7.Substring(6, 2),
-            DQYSZ16 = $"{tmt033_16.ToString("X2")}",
+            DQYSZ16 =  tmt033_16 ,
             DQGCZ = gcl
         });
         var dataString8 = Body.Skip(16).Take(1).ToBinString(8);
         var tmt034 = dataString8.Substring(0, 2);
-        int tmt034_16 = Convert.ToInt32(tmt034);
+        var tmt034_16 = $"{Convert.ToInt16(dataString8.Substring(0, 2), 2).ToString("X2")}";
         if (tmt034 == "01")
         {
             gcl = $"正常";
@@ -955,11 +965,11 @@ public class Message1ACF5A : BaseReceiveMessage
             DQBBS = "0xC0",
             // TMT034 阳极电流限流长时间维持退出
             DQYSZ = dataString8.Substring(0, 2),
-            DQYSZ16 = $"{tmt034_16.ToString("X2")}",
+            DQYSZ16 =  tmt034_16 ,
             DQGCZ = gcl
         });
         var tmt035 = dataString8.Substring(2, 2);
-        int tmt035_16 = Convert.ToInt32(tmt035);
+        var tmt035_16 = $"{Convert.ToInt16(dataString8.Substring(2, 2), 2).ToString("X2")}";
         if (tmt035 == "01")
         {
             gcl = $"正常";
@@ -983,11 +993,11 @@ public class Message1ACF5A : BaseReceiveMessage
             DQBBS = "0xC0",
             // TMT035 励磁电流异常退出
             DQYSZ = dataString8.Substring(2, 2),
-            DQYSZ16 = $"{tmt035_16.ToString("X2")}",
+            DQYSZ16 =  tmt035_16 ,
             DQGCZ = gcl
         });
         var tmt036 = dataString8.Substring(4, 2);
-        int tmt036_16 = Convert.ToInt32(tmt036);
+        var tmt036_16 = $"{Convert.ToInt16(dataString8.Substring(4, 2), 2).ToString("X2")}";
         if (tmt036 == "01")
         {
             gcl = $"正常";
@@ -1011,11 +1021,11 @@ public class Message1ACF5A : BaseReceiveMessage
             DQBBS = "0xC0",
             // TMT036 PPCU电源断电退出
             DQYSZ = dataString8.Substring(4, 2),
-            DQYSZ16 = $"{tmt036_16.ToString("X2")}",
+            DQYSZ16 =  tmt036_16 ,
             DQGCZ = gcl
         });
         var tmt037 = dataString8.Substring(6, 2);
-        int tmt037_16 = Convert.ToInt32(tmt037);
+        var tmt037_16 = $"{Convert.ToInt16(dataString8.Substring(6, 2), 2).ToString("X2")}";
         if (tmt037 == "01")
         {
             gcl = $"正常";
@@ -1039,11 +1049,11 @@ public class Message1ACF5A : BaseReceiveMessage
             DQBBS = "0xC0",
             // TMT037 预留1
             DQYSZ = dataString8.Substring(6, 2),
-            DQYSZ16 = $"{tmt037_16.ToString("X2")}",
+            DQYSZ16 =  tmt037_16 ,
             DQGCZ = gcl
         });
         var tmt038 = $"{Convert.ToInt16(Body.Skip(17).Take(1).ToBinString(8), 2).ToString("X2")}";
-        int tmt038_16 = Convert.ToInt32(tmt038);
+        
         if (tmt038 == "11")
         {
             gcl = $"首次阴极加热预处理";
@@ -1056,7 +1066,7 @@ public class Message1ACF5A : BaseReceiveMessage
         {
             gcl = $"正常点火模式";
         }
-        else if (tmt038 == "44")
+        else if (tmt038 == "77")
         {
             gcl = $"待机模式";
         }
@@ -1071,38 +1081,42 @@ public class Message1ACF5A : BaseReceiveMessage
             DQBBS = "0xC0",
             // TMT038 电推进工作模式字
             DQYSZ = Body.Skip(17).Take(1).ToBinString(8),
-            DQYSZ16 = $"{tmt038_16.ToString("X2")}",
+            DQYSZ16 = tmt038,
             DQGCZ = gcl
         });
-        int tmt039 = Convert.ToInt32(Body.Skip(18).Take(1).ToBinString(8), 2);
-        var tmt039_16 = $"{tmt039.ToString("X2")}";
-        if (tmt039_16 == "90")
+        var tmt039 = $"{Convert.ToInt16(Body.Skip(18).Take(1).ToBinString(8), 2).ToString("X2")}";      
+        
+        if (tmt039 == "90")
         {
             gcl = $"下游供气管路放气";
         }
-        else if (tmt039_16 == "91")
+        else if (tmt039 == "91")
         {
             gcl = $"贮供流量调节阶段";
         }
-        else if (tmt039_16 == "92")
+        else if (tmt039 == "92")
         {
-            gcl = $"推力器阴极7.5A/4A加热与阴极暂态";
+            gcl = $"推力器阴极7.5A/4A加热与阴极暂态点火阶段";
         }
-        else if (tmt039_16 == "93")
+        else if (tmt039 == "93")
         {
             gcl = $"推力器阳极暂态点火阶段";
         }
-        else if (tmt039_16 == "94")
+        else if (tmt039 == "94")
         {
             gcl = $"推力器阳极稳态点火，产生推力阶段";
         }
-        else if (tmt039_16 == "96")
+        else if (tmt039 == "96")
         {
             gcl = $"除气稳态";
         }
-        else if (tmt039_16 == "9F")
+        else if (tmt039 == "9F")
         {
             gcl = $"推力器电源与控制阀关闭和点火退出阶段";
+        }
+        else if (tmt039 == "FF")
+        {
+            gcl = $"待机模式";
         }
         else
         {
@@ -1115,7 +1129,7 @@ public class Message1ACF5A : BaseReceiveMessage
             DQBBS = "0xC0",
             // TMT039 工作子模式
             DQYSZ = Body.Skip(18).Take(1).ToBinString(8),
-            DQYSZ16 = $"{tmt039_16}",
+            DQYSZ16 = tmt039,
             DQGCZ = gcl
         });
         int tmt040 = Convert.ToInt32(Body.Skip(19).Take(2).ToBinString(), 2);
@@ -1137,7 +1151,7 @@ public class Message1ACF5A : BaseReceiveMessage
             DQBBS = "0xC0",
             // TMT040 阴极加热输出电流
             DQYSZ = Body.Skip(19).Take(2).ToBinString(),
-            DQYSZ16 = $"{tmt040.ToString("X2")}",
+            DQYSZ16 = $"{Convert.ToInt16(Body.Skip(19).Take(2).ToBinString(), 2).ToString("X2")}"    ,
             DQGCZ = gcl
         });
         int tmt041 = Convert.ToInt32(Body.Skip(21).Take(2).ToBinString(), 2);
@@ -1157,7 +1171,7 @@ public class Message1ACF5A : BaseReceiveMessage
             DQBBS = "0xC0",
             // TMT041 阴极加热输出电压
             DQYSZ = Body.Skip(21).Take(2).ToBinString(),
-            DQYSZ16 = $"{tmt041.ToString("X2")}",
+            DQYSZ16 = $"{Convert.ToInt16(Body.Skip(21).Take(2).ToBinString(), 2).ToString("X2")}",
             DQGCZ = gcl
         });
         int tmt042 = Convert.ToInt32(Body.Skip(23).Take(2).ToBinString(), 2);
@@ -1178,7 +1192,7 @@ public class Message1ACF5A : BaseReceiveMessage
             DQBBS = "0xC0",
             // TMT042 阴极触持电流
             DQYSZ = Body.Skip(23).Take(2).ToBinString(),
-            DQYSZ16 = $"{tmt042.ToString("X2")}",
+            DQYSZ16 = $"{Convert.ToInt16(Body.Skip(23).Take(2).ToBinString(), 2).ToString("X2")}",
             DQGCZ = gcl
         });
         int tmt043 = Convert.ToInt32(Body.Skip(25).Take(2).ToBinString(), 2);
@@ -1198,7 +1212,7 @@ public class Message1ACF5A : BaseReceiveMessage
             DQBBS = "0xC0",
             //TMT043 阴极触持电压
             DQYSZ = Body.Skip(25).Take(2).ToBinString(),
-            DQYSZ16 = $"{tmt043.ToString("X2")}",
+            DQYSZ16 = $"{Convert.ToInt16(Body.Skip(25).Take(2).ToBinString(), 2).ToString("X2")}",
             DQGCZ = gcl
         });
         int tmt044 = Convert.ToInt32(Body.Skip(27).Take(2).ToBinString(), 2);
@@ -1219,7 +1233,7 @@ public class Message1ACF5A : BaseReceiveMessage
             DQBBS = "0xC0",
             //TMT044 阳极电源输出电流
             DQYSZ = Body.Skip(27).Take(2).ToBinString(),
-            DQYSZ16 = $"{tmt044.ToString("X2")}",
+            DQYSZ16 = $"{Convert.ToInt16(Body.Skip(27).Take(2).ToBinString(), 2).ToString("X2")}",
             DQGCZ = gcl
         });
         int tmt045 = Convert.ToInt32(Body.Skip(29).Take(2).ToBinString(), 2);
@@ -1242,7 +1256,7 @@ public class Message1ACF5A : BaseReceiveMessage
             DQBBS = "0xC0",
             //TMT045 阳极电源输出电压
             DQYSZ = Body.Skip(29).Take(2).ToBinString(),
-            DQYSZ16 = $"{tmt045.ToString("X2")}",
+            DQYSZ16 = $"{Convert.ToInt16(Body.Skip(29).Take(2).ToBinString(), 2).ToString("X2")}",
             DQGCZ = gcl
         });
         int tmt046 = Convert.ToInt32(Body.Skip(31).Take(2).ToBinString(), 2);
@@ -1262,7 +1276,7 @@ public class Message1ACF5A : BaseReceiveMessage
             DQBBS = "0xC0",
             // TMT046 阳极励磁电流
             DQYSZ = Body.Skip(31).Take(2).ToBinString(),
-            DQYSZ16 = $"{tmt046.ToString("X2")}",
+            DQYSZ16 = $"{Convert.ToInt16(Body.Skip(31).Take(2).ToBinString(), 2).ToString("X2")}",
             DQGCZ = gcl
         });
         int tmt047 = Convert.ToInt32(Body.Skip(33).Take(2).ToBinString(), 2);
@@ -1282,7 +1296,7 @@ public class Message1ACF5A : BaseReceiveMessage
             DQBBS = "0xC0",
             //TMT047 阳极励磁电压
             DQYSZ = Body.Skip(33).Take(2).ToBinString(),
-            DQYSZ16 = $"{tmt047.ToString("X2")}",
+            DQYSZ16 = $"{Convert.ToInt16(Body.Skip(33).Take(2).ToBinString(), 2).ToString("X2")}",
             DQGCZ = gcl
         });
         int tmt048 = Convert.ToInt32(Body.Skip(35).Take(2).ToBinString(), 2) ;         
@@ -1293,7 +1307,7 @@ public class Message1ACF5A : BaseReceiveMessage
             DQBBS = "0xC0",
             //TMT048 本次阳极点火时长
             DQYSZ = Body.Skip(35).Take(2).ToBinString(),
-            DQYSZ16 = $"{tmt048.ToString("X2")}",
+            DQYSZ16 = $"{Convert.ToInt16(Body.Skip(35).Take(2).ToBinString(), 2).ToString("X2")}",
             DQGCZ = $"{tmt048}"
         });
         int tmt049 = Convert.ToInt32(Body.Skip(37).Take(2).ToBinString(), 2);
@@ -1313,7 +1327,7 @@ public class Message1ACF5A : BaseReceiveMessage
             DQBBS = "0xC0",
             //TMT049 比例阀回采控制电流
             DQYSZ = Body.Skip(37).Take(2).ToBinString(),
-            DQYSZ16 = $"{tmt049.ToString("X2")}",
+            DQYSZ16 = $"{Convert.ToInt16(Body.Skip(37).Take(2).ToBinString(), 2).ToString("X2")}",
             DQGCZ = gcl
         });
 
@@ -1334,7 +1348,7 @@ public class Message1ACF5A : BaseReceiveMessage
             DQBBS = "0xC0",
             //TMT050 比例阀/稳压器控制误差
             DQYSZ = Body.Skip(39).Take(2).ToBinString(),
-            DQYSZ16 = $"{tmt050.ToString("X2")}",
+            DQYSZ16 = $"{Convert.ToInt16(Body.Skip(39).Take(2).ToBinString(), 2).ToString("X2")}",
             DQGCZ = gcl
         });
         int tmt051 = Convert.ToInt32(Body.Skip(41).Take(4).ToBinString(32), 2);
@@ -1345,12 +1359,12 @@ public class Message1ACF5A : BaseReceiveMessage
             DQBBS = "0xC0",
             //TMT051 推力器点火累计时长
             DQYSZ = Body.Skip(41).Take(4).ToBinString(32),
-            DQYSZ16 = $"{tmt051.ToString("X2")}",
+            DQYSZ16 = $"{Convert.ToInt16(Body.Skip(41).Take(4).ToBinString(32), 2).ToString("X2")}",
             DQGCZ = $"{tmt051 }"
         });
         var dataString9 = Body.Skip(45).Take(1).ToBinString(8);
         var tmt052 = dataString9.Substring(0, 2);
-        int tmt052_16 = Convert.ToInt32(tmt052);
+        var tmt052_16 = $"{Convert.ToInt16(dataString9.Substring(0, 2), 2).ToString("X2")}";
         if (tmt052 == "00")
         {
             gcl = $"压传";
@@ -1375,11 +1389,12 @@ public class Message1ACF5A : BaseReceiveMessage
             DQBBS = "0xC0",
             //TMT052 流量控制模式
             DQYSZ = dataString9.Substring(0, 2),
-            DQYSZ16 = $"{tmt052_16.ToString("X2")}",
+            DQYSZ16 =  tmt052_16 ,
             DQGCZ = gcl
         });
+
         var tmt053 = dataString9.Substring(2, 2);
-        int tmt053_16 = Convert.ToInt32(tmt053);
+        var tmt053_16 = $"{Convert.ToInt16(dataString9.Substring(2, 2), 2).ToString("X2")}";
         if (tmt053 == "01")
         {
             gcl = $"PID";
@@ -1399,11 +1414,11 @@ public class Message1ACF5A : BaseReceiveMessage
             DQBBS = "0xC0",
             //TMT053 控制策略类型
             DQYSZ = dataString9.Substring(2, 2),
-            DQYSZ16 = $"{tmt053_16.ToString("X2")}",
+            DQYSZ16 =   tmt053_16 ,
             DQGCZ = gcl
         });
         var tmt054 = dataString9.Substring(4, 2);
-        int tmt054_16 = Convert.ToInt32(tmt054);
+        var tmt054_16 = $"{Convert.ToInt16(dataString9.Substring(4, 2), 2).ToString("X2")}";
         if (tmt054 == "01")
         {
             gcl = $"自锁阀1";
@@ -1424,11 +1439,11 @@ public class Message1ACF5A : BaseReceiveMessage
             DQBBS = "0xC0",
             //TMT054 自锁阀序号
             DQYSZ = dataString9.Substring(4, 2),
-            DQYSZ16 = $"{tmt054_16.ToString("X2")}",
+            DQYSZ16 =  tmt054_16 ,
             DQGCZ = gcl
         });
         var tmt055 = dataString9.Substring(6, 1);
-        int tmt055_16 = Convert.ToInt32(tmt055);
+        var tmt055_16 = $"{Convert.ToInt16(dataString9.Substring(6, 1), 2).ToString("X")}";
         if (tmt055 == "0")
         {
             gcl = $"是";
@@ -1448,11 +1463,11 @@ public class Message1ACF5A : BaseReceiveMessage
             DQBBS = "0xC0",
             //TMT055 阴极加热电源电流有效性标志
             DQYSZ = dataString9.Substring(6, 1),
-            DQYSZ16 = $"{tmt055_16.ToString("X2")}",
+            DQYSZ16 =  tmt055_16 ,
             DQGCZ = gcl
         });
         var tmt056 = dataString9.Substring(7, 1);
-        int tmt056_16 = Convert.ToInt32(tmt056);
+        var tmt056_16 = $"{Convert.ToInt16(dataString9.Substring(7, 1), 2).ToString("X")}";
         if (tmt056 == "0")
         {
             gcl = $"是";
@@ -1472,12 +1487,12 @@ public class Message1ACF5A : BaseReceiveMessage
             DQBBS = "0xC0",
             //TMT056 阳极电源有效性标志
             DQYSZ = dataString9.Substring(7, 1),
-            DQYSZ16 = $"{tmt056_16.ToString("X2")}",
+            DQYSZ16 =  tmt056_16 ,
             DQGCZ = gcl
         });
         var dataString10 = Body.Skip(46).Take(1).ToBinString(8);
         var tmt057 = dataString10.Substring(0, 2);
-        int tmt057_16 = Convert.ToInt32(tmt057);
+        var tmt057_16 = $"{Convert.ToInt16(dataString10.Substring(0, 2), 2).ToString("X2")}";
         if (tmt057 == "01")
         {
             gcl = $"关";
@@ -1498,11 +1513,11 @@ public class Message1ACF5A : BaseReceiveMessage
             DQBBS = "0xC0",
             //TMT057 比例阀加电状态遥测
             DQYSZ = dataString10.Substring(0, 2),
-            DQYSZ16 = $"{tmt057_16.ToString("X2")}",
+            DQYSZ16 =  tmt057_16 ,
             DQGCZ = gcl
         });
         var tmt058 = dataString10.Substring(2, 1);
-        int tmt058_16 = Convert.ToInt32(tmt058);
+        var tmt058_16 = $"{Convert.ToInt16(dataString10.Substring(2, 1), 2).ToString("X")}";
         if (tmt058 == "0")
         {
             gcl = $"是";
@@ -1522,11 +1537,11 @@ public class Message1ACF5A : BaseReceiveMessage
             DQBBS = "0xC0",
             //TMT058 比例阀加电状态遥测
             DQYSZ = dataString10.Substring(2, 1),
-            DQYSZ16 = $"{tmt058_16.ToString("X2")}",
+            DQYSZ16 =  tmt058_16 ,
             DQGCZ = gcl
         });
         var tmt059 = dataString10.Substring(3, 1);
-        int tmt059_16 = Convert.ToInt32(tmt059);
+        var tmt059_16 = $"{Convert.ToInt16(dataString10.Substring(3, 1), 2).ToString("X")}";
         if (tmt059 == "0")
         {
             gcl = $"是";
@@ -1546,11 +1561,11 @@ public class Message1ACF5A : BaseReceiveMessage
             DQBBS = "0xC0",
             //TMT059 点火电源电压有效性标志
             DQYSZ = dataString10.Substring(3, 1),
-            DQYSZ16 = $"{tmt059_16.ToString("X2")}",
+            DQYSZ16 =  tmt059_16 ,
             DQGCZ = gcl
         });
         var tmt060 = dataString10.Substring(4, 1);
-        int tmt060_16 = Convert.ToInt32(tmt060);
+        var tmt060_16 = $"{Convert.ToInt16(dataString10.Substring(4, 1), 2).ToString("X")}";
         if (tmt060 == "0")
         {
             gcl = $"是";
@@ -1570,11 +1585,11 @@ public class Message1ACF5A : BaseReceiveMessage
             DQBBS = "0xC0",
             //TMT060 励磁电源电流有效性标志
             DQYSZ = dataString10.Substring(4, 1),
-            DQYSZ16 = $"{tmt060_16.ToString("X2")}",
+            DQYSZ16 =  tmt060_16 ,
             DQGCZ = gcl
         });
         var tmt061 = dataString10.Substring(5, 1);
-        int tmt061_16 = Convert.ToInt32(tmt061);
+        var tmt061_16 = $"{Convert.ToInt16(dataString10.Substring(5, 1), 2).ToString("X")}";
         if (tmt061 == "0")
         {
             gcl = $"是";
@@ -1594,11 +1609,11 @@ public class Message1ACF5A : BaseReceiveMessage
             DQBBS = "0xC0",
             //TMT061 电源可用性标志
             DQYSZ = dataString10.Substring(5, 1),
-            DQYSZ16 = $"{tmt061_16.ToString("X2")}",
+            DQYSZ16 =  tmt061_16 ,
             DQGCZ = gcl
         });
         var tmt062 = dataString10.Substring(6, 2);
-        int tmt062_16 = Convert.ToInt32(tmt062);
+        var tmt062_16 = $"{Convert.ToInt16(dataString10.Substring(6, 2), 2).ToString("X2")}";
         if (tmt062 == "01")
         {
             gcl = $"关闭";
@@ -1618,12 +1633,12 @@ public class Message1ACF5A : BaseReceiveMessage
             DQBBS = "0xC0",
             //TMT062 自锁阀1
             DQYSZ = dataString10.Substring(6, 2),
-            DQYSZ16 = $"{tmt062_16.ToString("X2")}",
+            DQYSZ16 =  tmt062_16 ,
             DQGCZ = gcl
         });
         var dataString11 = Body.Skip(47).Take(1).ToBinString(8);
         var tmt063 = dataString11.Substring(0, 2);
-        int tmt063_16 = Convert.ToInt32(tmt063);
+        var tmt063_16 = $"{Convert.ToInt16(dataString11.Substring(0, 2), 2).ToString("X2")}";
         if (tmt063 == "01")
         {
             gcl = $"关闭";
@@ -1643,11 +1658,11 @@ public class Message1ACF5A : BaseReceiveMessage
             DQBBS = "0xC0",
             //TMT063 自锁阀2
             DQYSZ = dataString11.Substring(0, 2),
-            DQYSZ16 = $"{tmt063_16.ToString("X2")}",
+            DQYSZ16 =  tmt063_16 ,
             DQGCZ = gcl
         });
         var tmt064 = dataString11.Substring(2, 1);
-        int tmt064_16 = Convert.ToInt32(tmt064);
+        var tmt064_16 = $"{Convert.ToInt16(dataString11.Substring(2, 1), 2).ToString("X")}";
         if (tmt064 == "0")
         {
             gcl = $"否";
@@ -1667,7 +1682,7 @@ public class Message1ACF5A : BaseReceiveMessage
             DQBBS = "0xC0",
             //TMT064 指令/时间到退出
             DQYSZ = dataString11.Substring(2, 1),
-            DQYSZ16 = $"{tmt064_16.ToString("X2")}",
+            DQYSZ16 =  tmt064_16 ,
             DQGCZ = gcl
         });
         items.Add(new Cxapidqlog1v1Entity()
@@ -1677,7 +1692,7 @@ public class Message1ACF5A : BaseReceiveMessage
             DQBBS = "0xC0",
             //TMT065 保留2
             DQYSZ = dataString11.Substring(3, 5),
-            DQYSZ16 = $"{Convert.ToInt32(dataString11.Substring(3, 5)).ToString("X2")}",
+            DQYSZ16 = $"{Convert.ToInt16(dataString11.Substring(3, 5), 2).ToString("X2")}",
             DQGCZ = "保留2"
         });
 

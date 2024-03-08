@@ -5,6 +5,7 @@
 using BootstrapClient.DataAccess.Models;
 using BootstrapClient.Web.Core;
 using BootstrapClient.Web.Shared.Services;
+using BootstrapClient.Web.Shared.Utils;
 using Microsoft.Extensions.DependencyInjection;
 using System;
 
@@ -22,6 +23,8 @@ static class Task1ACF52
         var messageLength = entity.MessageLength;
         // 获取服务
         var serialPortFactory = serviceProvider.GetRequiredService<ISerialPortFactory>();
+        // 获取日志服务
+        var logService = serviceProvider.GetRequiredService<IZllog1>();
         while (count > 0 || count == -1)
         {
             if (count == 0)
@@ -55,10 +58,19 @@ static class Task1ACF52
                         {
                             var payload = Send(service, [.. data], messageLength, cancellationToken);
                             var msg = ParseMessage(payload, entity);
-                            System.Console.WriteLine($"{DateTime.Now:yyyy-MM-dd HH:mm:ss}: {service.GetHashCode()} {entity.SNAME}");
+                            logService.Save(new Zllog1Entity()
+                            {
+                                PARSE = MessageHelper.ConvertToHexString(payload),
+                                SEND = dataString,
+                                SNAME = entity.SNAME,
+                                SIDN = entity.SIDN,
+                                YID = entity.ID
+                            });
                         }
                     }
                 }
+                //间隔时间
+                
                 await Task.Delay(interval, cancellationToken);
                 if (count != -1)
                 {

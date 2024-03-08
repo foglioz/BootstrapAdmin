@@ -30,6 +30,14 @@
     text-align: center;
 }
 
+.input-flow3 {
+    position: absolute;
+    top: 150px;
+    width: 100px;
+    left: 302px;
+    text-align: center;
+}
+
 .btn-samples {
     position: absolute;
     top: 0;

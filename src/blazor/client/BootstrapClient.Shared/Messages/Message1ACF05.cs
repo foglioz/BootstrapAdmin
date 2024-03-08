@@ -35,7 +35,7 @@ public class Message1ACF05 : BaseReceiveMessage
         //获取报文 头部 数据包 长度 数量
         var length = Convert.ToInt32(string.Join("", Header.Skip(6).Select(i => i.ToString("X"))), 16);
         //
-        return _validLength == length;
+        return _validLength == length + 1;
     }
     /// <summary>
     /// 
@@ -576,12 +576,7 @@ public class Message1ACF05 : BaseReceiveMessage
         }
         var zsw = dataString3.Substring(2, 8);
         int wsw = Convert.ToInt32(dataString3.Substring(10, 22), 2);
-        //var ieee754=
-
-        //int TMT323 = Convert.ToInt16(Body.Skip(44).Take(4).ToBinString(32), 2);
-        //UInt32 ieew754 = Convert.ToUInt32(TMT323);        
-        //var bs = BitConverter.GetBytes(ieew754);
-        //var tmt323fh = BitConverter.ToString(bs.Reverse().ToArray()).Replace("-", "");      
+     
 
         items.Add(new Cxapidqlog3v1Entity()
         {
@@ -596,24 +591,41 @@ public class Message1ACF05 : BaseReceiveMessage
 
 
 
-        var dataString4 = Body.Skip(48).Take(4).ToBinString(32);
-        
-        int TMT324 = Convert.ToInt32(dataString4.Substring(10, 22), 2);
+        //var dataString4 = Body.Skip(48).Take(4).ToBinString(32);
+        //byte[] buffer;
+        //float setfloatdata = 0.0f;
+        //var TMT324 = $"{Convert.ToInt16(dataString4.Substring(10, 22), 2)}";
+        //UInt32 ieew754 = (UInt32)((buffer[Convert.ToInt16(dataString4[3])] << 24) | (buffer[Convert.ToInt16(dataString4[2])] << 16) | (buffer[Convert.ToInt16(dataString4[1])] << 8) | buffer[Convert.ToInt16(dataString4[0])]);
+        //setfloatdata = BitConverter.ToSingle(BitConverter.GetBytes(ieew754), 0);
 
-        items.Add(new Cxapidqlog3v1Entity()
-        {
-            ID = "",
-            DX1SIDN = "TMT324",
-            DX1BBS = "0xC3",
-            // 阳极点火时长上限
-            DX1YSZ = Body.Skip(48).Take(4).ToBinString(32),
-            DX1YSZ16 = $"{TMT324.ToString("X2")}",
-            DX1GCZ = $"{TMT324}"
-        });
+
+        //items.Add(new Cxapidqlog3v1Entity()
+        //{
+        //    ID = "",
+        //    DX1SIDN = "TMT324",
+        //    DX1BBS = "0xC3",
+        //    // 阳极点火时长上限
+        //    DX1YSZ = Body.Skip(48).Take(4).ToBinString(32),
+        //    DX1YSZ16 = TMT324 ,
+        //    DX1GCZ = $"{setfloatdata}"
+        //});
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
         var dataString5 = Body.Skip(52).Take(4).ToBinString(32);
-        int TMT325 = Convert.ToInt32(dataString5.Substring(10, 22), 2);
+        var TMT325 = Convert.ToUInt32(dataString5.Substring(10, 22), 2);
         items.Add(new Cxapidqlog3v1Entity()
         {
             ID = "",
@@ -1495,33 +1507,30 @@ public class Message1ACF05 : BaseReceiveMessage
             DX1YSZ16 = $"{TMT397.ToString("X2 ")} ",
             DX1GCZ = $"{TMT397} "
         });
-        var dataString78 = Body.Skip(344).Take(4).ToBinString(32);
-        int TMT398 = Convert.ToInt32(dataString78.Substring(10, 22), 2);
-        items.Add(new Cxapidqlog3v1Entity()
-        {
-            ID = " ",
-            DX1SIDN = "TMT398 ",
-            DX1BBS = "0xC3 ",
-            // 流量固定开环输出稳定时间
-            DX1YSZ = Body.Skip(344).Take(4).ToBinString(32),
-            DX1YSZ16 = $"{TMT398.ToString("X2 ")} ",
-            DX1GCZ = $"{TMT398} "
-        });
-        var dataString79 = Body.Skip(348).Take(4).ToBinString(32);
-        int TMT399 = Convert.ToInt32(dataString79.Substring(10, 22), 2);
-        items.Add(new Cxapidqlog3v1Entity()
-        {
-            ID = " ",
-            DX1SIDN = "TMT399 ",
-            DX1BBS = "0xC3 ",
-            // 流量固定开环输出稳定时间
-            DX1YSZ = Body.Skip(348).Take(4).ToBinString(32),
-            DX1YSZ16 = $"{TMT399.ToString("X2 ")} ",
-            DX1GCZ = $"{TMT399} "
-        });
-
-
-
+        //var dataString78 = Body.Skip(344).Take(4).ToBinString(32);
+        //int TMT398 = Convert.ToInt32(dataString78.Substring(10, 22), 2);
+        //items.Add(new Cxapidqlog3v1Entity()
+        //{
+        //    ID = " ",
+        //    DX1SIDN = "TMT398 ",
+        //    DX1BBS = "0xC3 ",
+        //    // 流量固定开环输出稳定时间
+        //    DX1YSZ = Body.Skip(344).Take(4).ToBinString(32),
+        //    DX1YSZ16 = $"{TMT398.ToString("X2 ")} ",
+        //    DX1GCZ = $"{TMT398} "
+        //});
+        //var dataString79 = Body.Skip(348).Take(4).ToBinString(32);
+        //int TMT399 = Convert.ToInt32(dataString79.Substring(10, 22), 2);
+        //items.Add(new Cxapidqlog3v1Entity()
+        //{
+        //    ID = " ",
+        //    DX1SIDN = "TMT399 ",
+        //    DX1BBS = "0xC3 ",
+        //    // 流量固定开环输出稳定时间
+        //    DX1YSZ = Body.Skip(348).Take(4).ToBinString(32),
+        //    DX1YSZ16 = $"{TMT399.ToString("X2 ")} ",
+        //    DX1GCZ = $"{TMT399} "
+        //});
 
         return items;
     }
