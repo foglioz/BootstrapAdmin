@@ -77,20 +77,23 @@ class DefaultValveService : IValveService
         var kzkg16all = string.Join("", data.Select(i => i.ToString("X2")));
         string binary = string.Join(string.Empty, kzkg16all.Select(c => Convert.ToString(Convert.ToInt32(c.ToString(), 16), 2).PadLeft(4, '0')));
 
-        //电磁阀1  KGBH 12
-        var flag = binary.Substring(68, 1);
-        ValveStateCache.AddOrUpdate(1, flag == "1", (i, v) => flag == "1");
+        if (binary.Length == 88)
+        {
+            //电磁阀1  KGBH 12
+            var flag = binary.Substring(68, 1);
+            ValveStateCache.AddOrUpdate(1, flag == "1", (i, v) => flag == "1");
 
-        flag = binary.Substring(67, 1);
-        ValveStateCache.AddOrUpdate(2, flag == "1", (i, v) => flag == "1");
+            flag = binary.Substring(67, 1);
+            ValveStateCache.AddOrUpdate(2, flag == "1", (i, v) => flag == "1");
 
-        flag = binary.Substring(66, 1);
-        ValveStateCache.AddOrUpdate(3, flag == "1", (i, v) => flag == "1");
+            flag = binary.Substring(66, 1);
+            ValveStateCache.AddOrUpdate(3, flag == "1", (i, v) => flag == "1");
 
-        flag = binary.Substring(65, 1);
-        ValveStateCache.AddOrUpdate(4, flag == "1", (i, v) => flag == "1");
+            flag = binary.Substring(65, 1);
+            ValveStateCache.AddOrUpdate(4, flag == "1", (i, v) => flag == "1");
 
-        flag = binary.Substring(64, 1);
-        ValveStateCache.AddOrUpdate(5, flag == "1", (i, v) => flag == "1");
+            flag = binary.Substring(64, 1);
+            ValveStateCache.AddOrUpdate(5, flag == "1", (i, v) => flag == "1");
+        }
     }
 }
