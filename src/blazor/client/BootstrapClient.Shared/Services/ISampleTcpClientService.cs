@@ -59,5 +59,10 @@ public class SampleItem
     /// 真空泵值
     /// </summary>
     public string Pump { get; set; } = "0";
+
+    /// <summary>
+    /// 真空泵值
+    /// </summary>
+    public string Pressure1 { get; set; } = "0";
 }
 

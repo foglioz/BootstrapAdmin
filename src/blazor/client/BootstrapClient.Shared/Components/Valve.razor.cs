@@ -41,12 +41,20 @@ public partial class Valve
     private async Task OnClickOpenAsync()
     {
         await ValveService.SendAsync(MessageHelper.ConvertFromString(Item.KGDKZL), b => 3);
+        if (Item.KGID < 0)
+        {
+            ValveService.AddOrUpdate(Item.KGID, true);
+        }
         await TriggerStatusChanged();
     }
 
     private async Task OnClickCloseAsync()
     {
         await ValveService.SendAsync(MessageHelper.ConvertFromString(Item.KGGBZL), b => 3);
+        if (Item.KGID < 0)
+        {
+            ValveService.AddOrUpdate(Item.KGID, false);
+        }
         await TriggerStatusChanged();
     }
 

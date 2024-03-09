@@ -119,6 +119,12 @@ class SamplesTcpClientService : ISampleTcpClientService, IDisposable
 
             _sampleItem.Pump = segs[6];
         }
+        else if (deviceName == "压传值" && segs.Length > 4)
+        {
+            var zkz = Encoding.ASCII.GetString(data).Split(' ', StringSplitOptions.RemoveEmptyEntries);
+
+            _sampleItem.Pressure1 = segs[6];
+        }
     }
 
     public void Stop()

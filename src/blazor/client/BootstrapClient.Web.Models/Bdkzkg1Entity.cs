@@ -47,18 +47,18 @@ public class Bdkzkg1Entity
     [Display(Name = "开关通道编号")]
     [AutoGenerateColumn(Sortable = true)]
     public string KGBH { get; set; }
-
-
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "开关ID")]
     [AutoGenerateColumn(Sortable = true)]
     public int KGID { get; set; }
-
-
-
-
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "开关状态")]
+    [AutoGenerateColumn(Sortable = true)]
+    public bool KGZT { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>

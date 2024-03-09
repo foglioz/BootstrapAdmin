@@ -57,15 +57,18 @@ public class Bdkzkg1SearchModel : ITableSearchModel
     [Display(Name = "开关ID")]
     [AutoGenerateColumn(Sortable = true)]
     public int KGID { get; set; }
-
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "开关状态")]
+    [AutoGenerateColumn(Sortable = true)]
+    public bool KGZT { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "开关打开指令")]
     [AutoGenerateColumn(Sortable = true)]
     public string KGDKZL { get; set; }
-
-
     /// <summary>
     /// 获得/设置 Name
     /// </summary>

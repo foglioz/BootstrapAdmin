@@ -43,5 +43,12 @@ public interface IValveService
     /// 
     /// </summary>
     IReadOnlyDictionary<int, bool> Status { get; }
-}
 
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="key"></param>
+    /// <param name="v"></param>
+    /// <returns></returns>
+    bool AddOrUpdate(int key, bool v);
+}

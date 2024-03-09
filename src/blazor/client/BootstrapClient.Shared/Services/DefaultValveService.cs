@@ -95,5 +95,10 @@ class DefaultValveService : IValveService
             flag = binary.Substring(64, 1);
             ValveStateCache.AddOrUpdate(5, flag == "1", (i, v) => flag == "1");
         }
+
+        ValveStateCache.GetOrAdd(-1, false);
+        ValveStateCache.GetOrAdd(-2, false);
     }
+
+    public bool AddOrUpdate(int key, bool v) => ValveStateCache.AddOrUpdate(key, v, (i, value) => v);
 }
