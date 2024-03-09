@@ -75,7 +75,7 @@ public partial class Ckbd1 : IDisposable
         {
             Items = Bdtxszlan1Service.GetAll(new Sql("SELECT * from BDSBTXLAN"));
 
-            SampleTcpClientService.Start(Items);
+            SampleTcpClientService.Start(Items.Where(i => i.DEVICENAME == "真空变送器").ToList());
         }
     }
 

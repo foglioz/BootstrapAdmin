@@ -14,21 +14,39 @@
     text-align: center;
 }
 
+    .input-pressure + label {
+        position: absolute;
+        top: 31px;
+        left: 570px;
+    }
+
 .input-flow1 {
     position: absolute;
     top: 172px;
     width: 100px;
-    left: 372px;
+    left: 322px;
     text-align: center;
 }
+
+    .input-flow1 + label {
+        position: absolute;
+        top: 175px;
+        left: 428px;
+    }
 
 .input-flow2 {
     position: absolute;
     top: 262px;
     width: 100px;
-    left: 372px;
+    left: 322px;
     text-align: center;
 }
+
+    .input-flow2 + label {
+        position: absolute;
+        top: 265px;
+        left: 428px;
+    }
 
 .input-flow3 {
     position: absolute;
@@ -37,6 +55,12 @@
     left: 302px;
     text-align: center;
 }
+
+    .input-flow3 + label {
+        position: absolute;
+        top: 153px;
+        left: 408px;
+    }
 
 .btn-samples {
     position: absolute;

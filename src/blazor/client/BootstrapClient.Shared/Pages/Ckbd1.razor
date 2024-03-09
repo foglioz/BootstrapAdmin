@@ -12,20 +12,24 @@
                     <a href="/Mnfztxcs3" class="btn btn-primary btn-config"><i class="fa-solid fa-gear"></i><span>配置</span></a>
                 </div>
                 <input type="text" readonly value="@_sampleValue.Pressure" class="input-pressure" />
+                <label>单位1</label>
                 <input type="text" readonly value="@_sampleValue.Flow1" class="input-flow1" />
+                <label>单位2</label>
                 <input type="text" readonly value="@_sampleValue.Flow2" class="input-flow2" />
+                <label>单位3</label>
             </div>
         </BodyTemplate>
     </Card>
+
     <Card IsCollapsible="true" HeaderText="流量标定（阴极）- 真空板" class="mb-3">
         <BodyTemplate>
             <div>
                 <img src="/_content/BootstrapClient.Web.Shared/images/zkb1.png" height="300" />
             </div>
             <input type="text" readonly value="@_sampleValue.Pump" class="input-flow3" />
+            <label>单位3</label>
         </BodyTemplate>
     </Card>
-
 
     <Card IsCollapsible="true" HeaderText="流量标定（阴极）- 压传" class="mb-3">
         <BodyTemplate>
@@ -35,9 +39,6 @@
             <input type="text" readonly value="@_sampleValue.Pressure1" class="input-flow3" />
         </BodyTemplate>
     </Card>
-
-
-
 
     <Card IsCollapsible="true" HeaderText="流量标定（阴极）- 曲线表" class="mb-3">
         <BodyTemplate>
