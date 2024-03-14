@@ -22,6 +22,8 @@ public partial class Ckbd1 : IDisposable
     [NotNull]
     private ISampleTcpClientService? SampleTcpClientService { get; set; }
 
+
+
     [Inject]
     [NotNull]
     private IBdyllog1? Bdyllog1Service { get; set; }
@@ -30,8 +32,15 @@ public partial class Ckbd1 : IDisposable
     [NotNull]
     private IBdtxszlan1? Bdtxszlan1Service { get; set; }
 
+    [Inject]
+    [NotNull]
+    private IBdkzkgsb2? Bdkzkgsb2Service { get; set; }
+
     [NotNull]
     private List<Bdtxszlan1Entity>? Items { get; set; }
+
+    [NotNull]
+    private List<Bdkzkgsb2Entity>? Items2 { get; set; }
 
     private SampleItem _sampleValue = new();
 
@@ -61,6 +70,10 @@ public partial class Ckbd1 : IDisposable
                 try
                 {
                     _sampleValue = SampleTcpClientService.GetValue();
+                    if (string.IsNullOrEmpty(_presetValuePressure) && _sampleValue.SettingPressure != "0")
+                    {
+                        _presetValuePressure = _sampleValue.SettingPressure;
+                    }
                     await InvokeAsync(StateHasChanged);
                     await Task.Delay(2000, _cancellationTokenSource.Token);
                 }
@@ -74,8 +87,18 @@ public partial class Ckbd1 : IDisposable
         if (!SampleTcpClientService.IsRunning)
         {
             Items = Bdtxszlan1Service.GetAll(new Sql("SELECT * from BDSBTXLAN"));
+            //SampleTcpClientService.Start(Items.Where(i => i.DEVICENAME == "AD1高压压传采集").ToList());
+            SampleTcpClientService.Start(Items);
+        }
+    }
 
-            SampleTcpClientService.Start(Items.Where(i => i.DEVICENAME == "真空变送器").ToList());
+    private void OnClickStartBLFButton()
+    {
+        if (!SampleTcpClientService.IsRunning)
+        {
+            Items2 = Bdkzkgsb2Service.GetAll(new Sql("SELECT * from BDKGDY "));
+            
+            SampleTcpClientService.Start(Items);
         }
     }
 
@@ -85,6 +108,37 @@ public partial class Ckbd1 : IDisposable
         {
             SampleTcpClientService.Stop();
         }
+    }
+
+    private string _presetValuePressure = "";
+    private string _presetValueProportional1 = "";
+    private string _presetValueProportional2 = "";
+
+    private Task OnConfirmSet()
+    {
+        if (SampleTcpClientService.IsRunning)
+        {
+            SampleTcpClientService.SetPressure(_presetValuePressure);
+        }
+        return Task.CompletedTask;
+    }
+
+    private Task OnConfirmSetBLF1()
+    {
+        if (SampleTcpClientService.IsRunning)
+        {
+            SampleTcpClientService.SetPressure(_presetValueProportional1);
+        }
+        return Task.CompletedTask;
+    }
+
+    private Task OnConfirmSetBLF2()
+    {
+        if (SampleTcpClientService.IsRunning)
+        {
+            SampleTcpClientService.SetPressure(_presetValueProportional2);
+        }
+        return Task.CompletedTask;
     }
 
     //曲线表

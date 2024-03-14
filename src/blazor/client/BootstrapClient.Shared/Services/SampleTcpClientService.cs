@@ -2,9 +2,15 @@
 // Licensed under the LGPL License, Version 3.0. See License.txt in the project root for license information.
 // Website: https://admin.blazor.zone
 
+using BootstrapBlazor.Components;
 using BootstrapClient.DataAccess.Models;
 using BootstrapClient.Web.Shared.Utils;
+using BootstrapClient.Web.Shared.Extensions;
+using System.Reflection.PortableExecutable;
 using System.Text;
+using System.Data.SqlTypes;
+using System.Collections.Concurrent;
+using Microsoft.VisualBasic;
 
 namespace BootstrapClient.Web.Shared.Services;
 
@@ -21,6 +27,8 @@ class SamplesTcpClientService : ISampleTcpClientService, IDisposable
 
     public bool IsRunning { get; private set; }
 
+    private readonly ConcurrentDictionary<string, ITcpClientService> _clientCache = new();
+
     public void Start(List<Bdtxszlan1Entity> entities)
     {
         if (IsRunning)
@@ -33,6 +41,13 @@ class SamplesTcpClientService : ISampleTcpClientService, IDisposable
         foreach (var entity in entities)
         {
             var data = entity.CXZZL;
+            var sblx = entity.SBLX;
+            var cs1 = entity.CS1;
+            var cs2 = entity.CS2;
+            var cs3 = entity.CS3;
+            var cs4 = entity.CS4;
+            var dybc= entity.DYBC;
+
             if (!string.IsNullOrEmpty(data))
             {
                 _ = Task.Run(async () =>
@@ -51,12 +66,12 @@ class SamplesTcpClientService : ISampleTcpClientService, IDisposable
 
                             if (client.IsConnected)
                             {
-                                await LoopFetchAsync(client, buffer, key, _cancellationTokenSource.Token);
+                                await LoopFetchAsync(client, buffer, key,cs1,cs2,cs3,cs4,dybc, _cancellationTokenSource.Token);
                             }
                             else
                             {
                                 // 10 秒后重试链接
-                                await Task.Delay(10000, _reConnectTokenSource.Token);
+                                await Task.Delay(5000, _reConnectTokenSource.Token);
                             }
                         }
                         catch (OperationCanceledException) { }
@@ -78,52 +93,194 @@ class SamplesTcpClientService : ISampleTcpClientService, IDisposable
         catch (Exception) { }
     }
 
-    private async Task LoopFetchAsync(ITcpClientService client, byte[] buffer, string key, CancellationToken token)
+    private async Task LoopFetchAsync(ITcpClientService client, byte[] buffer, string key , string cs1, string cs2, string cs3, string cs4, string dybc, CancellationToken token)
     {
-        await client.SendAsync(buffer, token);
+        if (key == "压力传感器")
+        {
+            await client.SendAsync(buffer, token);
+        }
 
         while (!token.IsCancellationRequested)
         {
             try
             {
-                await client.SendAsync(buffer, token);
-                var receiveData = await client.Receive(cancellationToken: token);
-                UpdateValue(key, [.. receiveData]);
+                if (key == "压力传感器" && _pressureValue < 0.9)
+                {
+                    await client.SendAsync(Encoding.ASCII.GetBytes($"AS{_pressureValue}\r"), token);
+                }
+                else
+                {
+                    await client.SendAsync(buffer, token);
+                }
+                var receiveData = await client.Receive(d => Check(key, d), token);
+                UpdateValue(key, cs1, cs2, cs3, cs4, dybc,[.. receiveData]);
                 await Task.Delay(2000, token);
             }
             catch (OperationCanceledException) { }
         }
     }
 
-    private void UpdateValue(string deviceName, byte[] data)
+    private static int Check(string key, byte[] data)
+    {
+        var index = 0;
+        if (key == "压力传感器" || key == "流量计1" || key == "流量计2")
+        {
+            index = data.ToList().IndexOf(0x0D);
+        }
+        else if (key == "真空变送器")
+        {
+            index = data.Length >= 7 ? 7 : -1;
+
+
+        }
+        else if (key == "AD1 AD2 AD3高压压传采集")
+        {
+            index = data.Length >= 13 ? 13 : -1;
+        }
+        return index;
+    }
+
+    private void UpdateValue(string deviceName, string cs1, string cs2, string cs3, string cs4, string dybc, byte[] data)
     {
         //返回数据包
-        var zkbsq1 =  data.Skip(8).ToArray();
+        if (deviceName == "流量计1")
+        {
+            var segs = Encoding.ASCII.GetString(data).Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            _sampleItem.Flow1 = segs.Length >= 4 ? segs[4] : "0";
+        }
+        else if (deviceName == "流量计2")
+        {
+            var segs = Encoding.ASCII.GetString(data).Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            _sampleItem.Flow2 = segs.Length >= 4 ? segs[4] : "0";
+        }
+        else if (deviceName == "压力传感器")
+        {
+            var segs = Encoding.ASCII.GetString(data).Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            _sampleItem.Pressure = segs.Length >= 1 ? segs[1] : "0";
+            _sampleItem.SettingPressure = segs.Length >= 2 ? segs[2] : "0";
 
-        var segs = Encoding.ASCII.GetString(data).Split(' ', StringSplitOptions.RemoveEmptyEntries);
-        if (deviceName == "流量计1" && segs.Length > 3)
-        {
-            _sampleItem.Flow1 = segs[4];
         }
-        else if (deviceName == "流量计2" && segs.Length > 3)
+        else if (deviceName == "真空变送器")
         {
-            _sampleItem.Flow2 = segs[4];
-        }
-        else if (deviceName == "压力传感器" && segs.Length > 1)
-        {
-            _sampleItem.Pressure = segs[1];
-        }
-        else if (deviceName == "真空变送器" && segs.Length > 4)
-        {
-            var zkz = Encoding.ASCII.GetString(data).Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            var segs = MessageHelper.ConvertToString(data);
+            var binary = String.Join(String.Empty, segs.Select(c => Convert.ToString(Convert.ToInt32(c.ToString(), 16), 2).PadLeft(4, '0')));
+            string segs1 = binary.Substring(32, 8);
 
-            _sampleItem.Pump = segs[6];
-        }
-        else if (deviceName == "压传值" && segs.Length > 4)
-        {
-            var zkz = Encoding.ASCII.GetString(data).Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            int segs1binary32 = Convert.ToInt32(segs1.ToString(), 2);
+            var segs2 = binary.Substring(24, 8);
+            string fh = "+";
+            if (segs2 == "11111111")
+            {
+                fh = "-";
+            }
+            else
+            {
+                fh = "+";
+            }
+            var segs22 = binary.Substring(24, 8);
+            //var segs2binary32 = Convert.ToString(Convert.ToInt16(segs22.ToString(), 2));
+            var segs2binary32 = Convert.ToString(Convert.ToInt32(segs22.ToString(), 2).ToString("X2") );
+            var zhcs = fh + segs2binary32;
+            float gcln = 0;
+            if (zhcs == "+5")
+            {
+                gcln = (float)segs1binary32 * 10000f;
+            }
+            else if (zhcs == "+4")
+            {
+                gcln = (float)segs1binary32 * 1000f;
+            }
+            else if (zhcs == "+3")
+            {
+                gcln = (float)segs1binary32 * 100f;
+            }
+            else if (zhcs == "+2")
+            {
+                gcln = (float)segs1binary32 * 10f;
+            }
+            else if (zhcs == "+1")
+            {
+                gcln = (float)segs1binary32 * 1f;
+            }
+            else if (zhcs == "+0")
+            {
+                gcln = (float)segs1binary32 / 1f;
+            }
+            else if (zhcs == "-FF")
+            {
+                gcln = (float)segs1binary32 / 100f;
+            }
+           
+            string gcln1 = $"{gcln}";
+            _sampleItem.Pump = gcln1;
 
-            _sampleItem.Pressure1 = segs[6];
+        }
+        else if (deviceName == "AD1 AD2 AD3高压压传采集")
+        {
+            var segs1 = MessageHelper.ConvertToString(data);
+            string binary = String.Join(String.Empty, segs1.Select(c => Convert.ToString(Convert.ToInt32(c.ToString(), 16), 2).PadLeft(4, '0')));
+            string binary24 = binary.Substring(24, 16);
+            int segs1binary32 = Convert.ToInt32(binary24.ToString(), 2);
+            float gcln = segs1binary32;
+            float gcln1 = 0;            
+            float canshu1 = float.Parse(cs1);
+            float canshu2 = float.Parse(cs2);
+            float dybcnew = float.Parse(dybc);
+            float gyyl = 0;
+            if (gcln == 0)
+            {
+                gcln1 = 0;
+            }
+            else
+            {
+                gcln1 = (float)gcln / 1000f + dybcnew;
+                gyyl = (float)canshu1 * gcln1 - canshu2;
+            }
+
+            _sampleItem.HighPressureVoltage1 = $"{gcln1}";
+            _sampleItem.HighPressure1 = $"{gyyl}";
+
+
+            string binary242 = binary.Substring(40, 16);
+            int segs1binary322 = Convert.ToInt32(binary242.ToString(), 2);
+            float gcln2 = segs1binary322;
+            float gcln12 = 0;
+            float canshu12 = float.Parse(cs3);
+            float canshu22 = float.Parse(cs4);
+            float gyyl2 = 0;
+            if (gcln2 == 0)
+            {
+                gcln12 = gcln2;
+            }
+            else
+            {
+                gcln12 = (float)gcln2 / 1000f + dybcnew;
+                gyyl2 = (canshu12 * gcln12 - canshu22) / 1f;
+            }
+
+            _sampleItem.LowPressureVoltage1 = $"{gcln12}";
+            _sampleItem.LowPressure1 = $"{gyyl2}";
+
+            string binary243 = binary.Substring(56, 16);
+            int segs1binary323 = Convert.ToInt32(binary243.ToString(), 2);
+            float gcln3 = segs1binary323;
+            float gcln13 = 0;
+            float gyyl3 = 0;
+            float canshu13 = float.Parse(cs3);
+            float canshu23 = float.Parse(cs4);
+            
+            if (gcln3 == 0)
+            {
+                gcln13 = gcln3;
+            }
+            else
+            {
+                gcln13 = (float)gcln3 / 1000f + dybcnew;
+                gyyl3 = (canshu13 * gcln13 - canshu23) / 1f;
+            }
+
+            _sampleItem.LowPressureVoltage2 = $"{gcln13}";
+            _sampleItem.LowPressure2 = $"{gyyl3}";
         }
     }
 
@@ -135,6 +292,25 @@ class SamplesTcpClientService : ISampleTcpClientService, IDisposable
     }
 
     public SampleItem GetValue() => _sampleItem;
+
+    private float _pressureValue = 0;
+
+    /// <summary>
+    /// <inheritdoc/>
+    /// </summary>
+    /// <param name="pressureValue"></param>
+    /// <returns></returns>
+    public void SetPressure(string pressureValue)
+    {
+        if (float.TryParse(pressureValue, out var v) && v <= 0.8 && v >= 0.0000)
+        {
+            _pressureValue = v;
+        }
+        else
+        {
+            _pressureValue = 0;
+        }
+    }
 
     /// <summary>
     /// 

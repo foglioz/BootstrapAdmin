@@ -53,9 +53,54 @@ public class Bdtxszlan1SearchModel : ITableSearchModel
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
+    [Display(Name = "通讯设备类型")]
+    [AutoGenerateColumn(Sortable = true)]
+    public int SBLX { get; set; }
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
     [Display(Name = "通讯设备查询指令")]
     [AutoGenerateColumn(Sortable = true)]
     public string? CXZZL { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "通讯设备默认参数")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? MRCS { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "参数1")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? CS1 { get; set; }
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "参数2")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? CS2 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "参数3")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? CS3 { get; set; }
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "参数4")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? CS4 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "电源补偿")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? DYBC { get; set; }
 
     /// <summary>
     /// 

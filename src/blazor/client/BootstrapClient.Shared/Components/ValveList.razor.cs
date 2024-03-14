@@ -10,6 +10,9 @@ using System.Collections.Concurrent;
 
 namespace BootstrapClient.Web.Shared.Components;
 
+/// <summary>
+/// 
+/// </summary>
 public partial class ValveList : IDisposable
 {
     [NotNull]
@@ -94,6 +97,10 @@ public partial class ValveList : IDisposable
         {
             var data = await ValveService.SendAsync(MessageHelper.ConvertFromString(message), ProcessStopAllValue);
             await Task.Delay(100);
+
+            ValveService.AddOrUpdate(-1, false);
+            ValveService.AddOrUpdate(-2, false);
+
             await OnReadAllValue();
         }
     }

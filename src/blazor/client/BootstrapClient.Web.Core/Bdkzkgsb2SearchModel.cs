@@ -44,6 +44,20 @@ public class Bdkzkgsb2SearchModel : ITableSearchModel
     [AutoGenerateColumn(Sortable = true)]
     public int KGPORT { get; set; }
 
+
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "指令命令")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? CXZZL { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "指令命令描述")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? ZLMS { get; set; }
     /// <summary>
     /// 
     /// </summary>

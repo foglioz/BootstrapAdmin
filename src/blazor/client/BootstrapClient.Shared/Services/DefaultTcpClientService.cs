@@ -117,7 +117,7 @@ class DefaultTcpClientService : ITcpClientService
                     // 使用内置逻辑 0x0D 是结束符
                     index = data.IndexOf(0x0D);
                 }
-                if (index > 0)
+                if (index > -1)
                 {
                     // 查找接受到的数据是否包含 0x0A 字节
                     // 包含时读取完所有数据
