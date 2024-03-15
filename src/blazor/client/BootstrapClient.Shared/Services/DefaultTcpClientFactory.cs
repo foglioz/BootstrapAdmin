@@ -16,7 +16,15 @@ class DefaultTcpClientFactory : ITcpClientFactory
     /// <param name="ip"></param>
     /// <param name="port"></param>
     /// <returns></returns>
-    public ITcpClientService GetService(string ip, int port) => _services.GetOrAdd($"{ip}:{port}", key => new DefaultTcpClientService());
+    public async Task<ITcpClientService> GetService(string ip, int port)
+    {
+        var client = _services.GetOrAdd($"{ip}:{port}", key => new DefaultTcpClientService());
+        if (!client.IsConnected)
+        {
+            await client.ConnectAsync(ip, port);
+        }
+        return client;
+    }
 
     /// <summary>
     /// <inheritdoc/>

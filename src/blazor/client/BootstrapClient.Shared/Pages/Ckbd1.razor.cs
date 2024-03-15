@@ -16,13 +16,11 @@ public partial class Ckbd1 : IDisposable
 {
     [Inject]
     [NotNull]
-    private ToastService? ToastService { get; set; }
+    private ISampleTcpClientService? SampleTcpClientService { get; set; }
 
     [Inject]
     [NotNull]
-    private ISampleTcpClientService? SampleTcpClientService { get; set; }
-
-
+    private IPIDService? PIDService { get; set; }
 
     [Inject]
     [NotNull]
@@ -92,27 +90,19 @@ public partial class Ckbd1 : IDisposable
         }
     }
 
-    private void OnClickStartBLFButton()
+    private async Task OnClickConnectButton()
     {
-        if (!SampleTcpClientService.IsRunning)
-        {
-            Items2 = Bdkzkgsb2Service.GetAll(new Sql("SELECT * from BDKGDY "));
-            
-            SampleTcpClientService.Start(Items);
-        }
+        await PIDService.ConnectAsync("192.168.117.7", 20006);
     }
 
     private void OnClickStopButton()
     {
-        if (SampleTcpClientService.IsRunning)
-        {
-            SampleTcpClientService.Stop();
-        }
+        PIDService.Close();
     }
 
     private string _presetValuePressure = "";
-    private string _presetValueProportional1 = "";
-    private string _presetValueProportional2 = "";
+    private string _presetValueCurrent = "";
+    private string _presetValueVoltage = "";
 
     private Task OnConfirmSet()
     {
@@ -123,21 +113,23 @@ public partial class Ckbd1 : IDisposable
         return Task.CompletedTask;
     }
 
-    private Task OnConfirmSetBLF1()
+    /// <summary>
+    /// 设置电流
+    /// </summary>
+    /// <returns></returns>
+    private Task OnSetCurrent()
     {
-        if (SampleTcpClientService.IsRunning)
-        {
-            SampleTcpClientService.SetPressure(_presetValueProportional1);
-        }
+        PIDService.SetCurrent(_presetValueCurrent);
         return Task.CompletedTask;
     }
 
-    private Task OnConfirmSetBLF2()
+    /// <summary>
+    /// 设置电压
+    /// </summary>
+    /// <returns></returns>
+    private Task OnSetVol()
     {
-        if (SampleTcpClientService.IsRunning)
-        {
-            SampleTcpClientService.SetPressure(_presetValueProportional2);
-        }
+        PIDService.SetVol(_presetValueVoltage);
         return Task.CompletedTask;
     }
 

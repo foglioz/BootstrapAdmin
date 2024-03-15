@@ -12,7 +12,7 @@ public interface ITcpClientFactory
     /// <summary>
     /// 获得串口通讯服务
     /// </summary>
-    ITcpClientService GetService(string ip, int port);
+    Task<ITcpClientService> GetService(string ip, int port);
 
     /// <summary>
     /// 获得所有串口服务

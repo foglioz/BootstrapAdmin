@@ -29,6 +29,9 @@ namespace Microsoft.Extensions.DependencyInjection
             // 增加电磁阀设备服务
             services.AddSingleton<IValveService, DefaultValveService>();
 
+            // 增加电磁阀设备服务
+            services.AddSingleton<IPIDService, DefaultPIDService>();
+
             return services;
         }
     }

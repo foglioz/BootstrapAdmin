@@ -104,22 +104,26 @@ public class SampleItem
 
 
     /// <summary>
+    /// 比例阀1电压
+    /// </summary>
+    public string ProportionalVoltage { get; set; } = "0";
+    /// <summary>
     /// 比例阀1电流
     /// </summary>
-    public string Proportional1 { get; set; } = "0";
-    /// <summary>
-    /// 比例阀2电流
-    /// </summary>
-    public string Proportional2 { get; set; } = "0";
+    public string ProportionalCurrent { get; set; } = "0";
 
     /// <summary>
-    /// 比例阀1电流
+    /// 设置比例阀1电压
     /// </summary>
-    public string SettingProportional1 { get; set; } = "0";
+    public string SettingProportionalVoltage { get; set; } = "0";
     /// <summary>
-    /// 比例阀2电流
+    /// 设置比例阀1电流
     /// </summary>
-    public string SettingProportional2 { get; set; } = "0";
-    
+    public string SettingProportionalCurrent { get; set; } = "0";
+    /// <summary>
+    /// 设置比例阀1控制时间设置ms
+    /// </summary>
+    public string ProportionalControlCycle { get; set; } = "200";
+
 
 }

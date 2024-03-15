@@ -227,18 +227,18 @@
 .btn-samples7 {
     position: absolute;
     top: 150px;
-    left: 213px;
+    left: 253px;
 }
 .btn-samples8 {
     position: absolute;
     top: 150px;
-    left: 273px;
+    left: 355px;
 }
 
 .btn-samples4 {
     position: absolute;
     top: 150px;
-    left: 422px;
+    left: 462px;
 }
 .btn-samples9 {
     position: absolute;
@@ -285,3 +285,16 @@
     height: 200px;
     left: 153px;
 }
+.input-flow15 {
+    position: absolute;
+    top: 310px;
+    width: 100px;
+    left: 272px;
+    text-align: center;
+}
+
+    .input-flow15 + label {
+        position: absolute;
+        top: 313px;
+        left: 378px;
+    }
