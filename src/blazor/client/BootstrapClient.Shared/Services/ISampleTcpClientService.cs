@@ -123,7 +123,7 @@ public class SampleItem
     /// <summary>
     /// 设置比例阀1控制时间设置ms
     /// </summary>
-    public string ProportionalControlCycle { get; set; } = "200";
+    public string ProportionalControlCycle { get; set; } = "0";
 
 
 }

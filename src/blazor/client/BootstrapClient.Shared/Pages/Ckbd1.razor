@@ -1,6 +1,86 @@
 ﻿@page "/Ckbd1"
 
 <div>
+    <Card IsCollapsible="true" HeaderText="流量标定（阴极）—— PID控制" class="mb-3">
+        <HeaderTemplate>
+            <Button Size="Size.ExtraSmall" Icon="fa-solid fa-play" Text="连接" class="btn-star" Color="Color.Success" OnClick=" OnClickPIDConnectButton" IsDisabled="PIDService.IsConnected"></Button>
+            <Button Size="Size.ExtraSmall" Icon="fa-solid fa-stop" Text="断开" class="btn-stop ms-1" Color="Color.Danger" OnClick="OnClickPIDStopButton" IsDisabled="!PIDService.IsConnected"></Button>
+        </HeaderTemplate>
+        <BodyTemplate>
+            <div class="position-relative">
+                <img src="/_content/BootstrapClient.Web.Shared/images/blf1.jpg" height="300" />
+            </div>
+      @*       <div class="btn-samples5">
+                <RadioList Items="PIDOptions" @bind-Value="@SelectedPIDOption"></RadioList>
+            </div> *@
+
+            <div>
+                
+                <div>
+
+                    <Table TItem="BootstrapClient.DataAccess.Models.Ckbd1Entity" IsStriped="true" IsBordered="true"
+                           AutoGenerateColumns="true"
+                           ShowToolbar="true" ShowExtendButtons="true"
+                           OnSaveAsync="OnSaveAsync" OnQueryAsync="@OnQueryAsync" @ref="TableCkbd1">
+
+                        <TableExtensionToolbarTemplate>
+                            <ButtonUpload TValue="string" BrowserButtonText="导入" ShowUploadFileList="false" BrowserButtonClass="btn-secondary" OnChange="OnClickImportButton" />
+                            <Button Icon="fa fa-gear" Text="导出" OnClick="OnClickExportButton" Color="Color.Secondary" />
+                            <Button Icon="fa fa-gear" Text="PID控制" OnClick="OnClickPIDControlButton" Color="Color.Secondary" />
+                        </TableExtensionToolbarTemplate>
+                    </Table>
+
+
+                </div>
+                <div class="btn-samples6">
+                    <div class="col-12 col-sm-12">
+                        <Select TValue="string" Items="@CascadingItems2" OnSelectedItemChanged="@OnCascadeBindSelectClick" />
+                    </div>
+
+                </div>
+            </div>
+            <div class="btn-samples3">
+                <PopConfirmButton Placement="Placement.Top"
+                                  Color="Color.Primary"
+                                  ConfirmIcon="fa-solid fa-triangle-exclamation text-danger"
+                                  ConfirmButtonColor="Color.Primary"
+                                  Icon="fa fa-gear" IsDisabled="!PIDService.IsConnected"
+                                  Text="电流设置" OnConfirm="OnSetCurrent">
+                    <BodyTemplate>
+                        <BootstrapInput @bind-Value="@_presetValueCurrent"></BootstrapInput>
+                    </BodyTemplate>
+                </PopConfirmButton>
+            </div>
+            <div class="btn-samples7">
+                <Button Icon="fa-solid fa-play" Text="打开" Color="Color.Primary" OnClick="OnClickOpenPIDButton" IsDisabled="!PIDService.IsConnected || (PIDService.IsOpen ?? true)"></Button>
+            </div>
+            <div class="btn-samples8">
+                <Button Icon="fa-solid fa-stop" Text="关闭" Color="Color.Danger" OnClick="OnClickClosePIDButton" IsDisabled="!PIDService.IsConnected || !(PIDService.IsOpen ?? false)"></Button>
+            </div>
+            <div class="btn-samples4">
+                <PopConfirmButton Placement="Placement.Top"
+                                  Color="Color.Primary"
+                                  ConfirmIcon="fa-solid fa-triangle-exclamation text-danger"
+                                  ConfirmButtonColor="Color.Primary"
+                                  Icon="fa fa-gear" IsDisabled="!PIDService.IsConnected"
+                                  Text="电压设置" OnConfirm="OnSetVol">
+                    <BodyTemplate>
+                        <BootstrapInput @bind-Value="@_presetValueVoltage"></BootstrapInput>
+                    </BodyTemplate>
+                </PopConfirmButton>
+            </div>
+            <input type="text" readonly value="@PIDService.CurrentSetValue" class="input-flow11" />
+            <label>设置电流(A)</label>
+            <input type="text" readonly value="@PIDService.VoltageSetValue" class="input-flow12" />
+            <label>设置电压(V)</label>
+            <input type="text" readonly value="@PIDService.CurrentValue" class="input-flow13" />
+            <label>回采电流(A)</label>
+            <input type="text" readonly value="@PIDService.VoltageValue" class="input-flow14" />
+            <label>回采电压(V)</label>
+            <input type="text" readonly value="@PIDService.SetCycleValue" class="input-flow15" />
+            <label>控制周期(ms)</label>
+        </BodyTemplate>
+    </Card>
 
     <Card IsCollapsible="true" HeaderText="流量标定（阴极）—— 仪器仪表" class="mb-3">
         <HeaderTemplate>
@@ -72,70 +152,12 @@
             </GroupBox>
         </BodyTemplate>
     </Card>
-    <ValveList></ValveList>
-    <Card IsCollapsible="true" HeaderText="流量标定（阴极）—— PID控制" class="mb-3">
-        <HeaderTemplate>
-            <Button Size="Size.ExtraSmall" Icon="fa-solid fa-play" Text="连接" class="btn-star" Color="Color.Success" OnClick=" OnClickConnectButton" IsDisabled="PIDService.IsConnected"></Button>
-            <Button Size="Size.ExtraSmall" Icon="fa-solid fa-stop" Text="断开" class="btn-stop ms-1" Color="Color.Danger" OnClick="OnClickStopButton" IsDisabled="!PIDService.IsConnected"></Button>
-        </HeaderTemplate>
-        <BodyTemplate>
-            <div class="position-relative">
-                <img src="/_content/BootstrapClient.Web.Shared/images/blf1.jpg" height="300" />
-            </div>
-            <div class="btn-samples5">
-                低压传感器1
-                <br />
-                低压传感器2
-                <br />
-                低压1与低压2的平均值
-            </div>
-            <div class="btn-samples3">
-                <PopConfirmButton Placement="Placement.Top"
-                                  Color="Color.Primary"
-                                  ConfirmIcon="fa-solid fa-triangle-exclamation text-danger"
-                                  ConfirmButtonColor="Color.Primary"
-                                  Icon="fa fa-gear" IsDisabled="!PIDService.IsConnected"
-                                  Text="电流设置" OnConfirm="OnSetCurrent">
-                    <BodyTemplate>
-                        <BootstrapInput @bind-Value="@_presetValueCurrent"></BootstrapInput>
-                    </BodyTemplate>
-                </PopConfirmButton>
-            </div>
-            <div class="btn-samples7">
-                <Button Icon="fa-solid fa-play" Text="打开" Color="Color.Primary" OnClick=" OnClickConnectButton" IsDisabled="!PIDService.IsConnected || PIDService.IsOpen"></Button>
-            </div>
-            <div class="btn-samples8">
-                <Button Icon="fa-solid fa-stop" Text="关闭" Color="Color.Danger" OnClick=" OnClickConnectButton" IsDisabled="!PIDService.IsConnected || !PIDService.IsOpen"></Button>
-            </div>
-            <div class="btn-samples4">
-                <PopConfirmButton Placement="Placement.Top"
-                                  Color="Color.Primary"
-                                  ConfirmIcon="fa-solid fa-triangle-exclamation text-danger"
-                                  ConfirmButtonColor="Color.Primary"
-                                  Icon="fa fa-gear" IsDisabled="!PIDService.IsConnected"
-                                  Text="电压设置" OnConfirm="OnSetVol">
-                    <BodyTemplate>
-                        <BootstrapInput @bind-Value="@_presetValueVoltage"></BootstrapInput>
-                    </BodyTemplate>
-                </PopConfirmButton>
-            </div>
-            <input type="text" readonly value="@_sampleValue.SettingProportionalCurrent" class="input-flow11" />
-            <label>设置电流(mA)</label>
-            <input type="text" readonly value="@_sampleValue.SettingProportionalVoltage" class="input-flow12" />
-            <label>设置电压(V)</label>
-            <input type="text" readonly value="@_sampleValue.ProportionalCurrent" class="input-flow13" />
-            <label>回采电流(mA)</label>
-            <input type="text" readonly value="@_sampleValue.ProportionalVoltage" class="input-flow14" />
-            <label>回采电压(V)</label>
-            <input type="text" readonly value="@_sampleValue.ProportionalControlCycle" class="input-flow15" />
-            <label>控制周期(ms)</label>
 
-        </BodyTemplate>
-    </Card>
+    <ValveList></ValveList>
     <Card IsCollapsible="true" HeaderText="流量标定（阴极）——采样数据" class="mb-3">
         <HeaderTemplate>
-            <Button Size="Size.ExtraSmall" Icon="fa-solid fa-play" Text="保存数据" class="btn-star" Color="Color.Success" OnClick=" OnClickConnectButton" IsDisabled="!PIDService.IsConnected"></Button>
-            <Button Size="Size.ExtraSmall" Icon="fa-solid fa-stop" Text="停止保存" class="btn-stop ms-1" Color="Color.Danger" OnClick="OnClickStopButton" IsDisabled="!PIDService.IsConnected"></Button>
+            <Button Size="Size.ExtraSmall" Icon="fa-solid fa-play" Text="保存数据" class="btn-star" Color="Color.Success" OnClick=" OnClickConnectSaveButton" IsDisabled="!PIDService.IsConnected"></Button>
+            <Button Size="Size.ExtraSmall" Icon="fa-solid fa-stop" Text="停止保存" class="btn-stop ms-1" Color="Color.Danger" OnClick="OnClickStopSaveButton" IsDisabled="!PIDService.IsConnected"></Button>
         </HeaderTemplate>
         <BodyTemplate>
 

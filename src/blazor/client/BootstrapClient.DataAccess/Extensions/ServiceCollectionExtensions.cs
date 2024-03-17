@@ -78,6 +78,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IGddzcszr1, Gddzcszr1Service>();
         services.AddSingleton<IGddzcszr2, Gddzcszr2Service>();
         services.AddSingleton<IPidkz1, Pidkz1Service>();
+        services.AddSingleton<ICkbd1, Ckbd1Service>();
         services.AddSingleton<IPidcjlog1, Pidcjlog1Service>();
         services.AddSingleton<IZllog1, Zllog1Service>();
         services.AddSingleton<IBdkzkg1, Bdkzkg1Service>();

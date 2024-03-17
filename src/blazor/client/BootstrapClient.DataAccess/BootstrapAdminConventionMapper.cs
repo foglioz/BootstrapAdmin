@@ -66,6 +66,7 @@ class BootstrapAdminConventionMapper : ConventionMapper
             "Bdkzkg1Entity" => "BDKG",
             "Bdkzkgsb1Entity" => "BDKGSB",
             "Bdkzkgsb2Entity" => "BDKGDY",
+            "Ckbd1Entity" => "PIDDYCGQ1",
 
             _ => $"{pocoType.Name}s"
         };

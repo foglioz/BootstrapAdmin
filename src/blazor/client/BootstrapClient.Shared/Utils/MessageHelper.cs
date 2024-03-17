@@ -2,6 +2,8 @@
 // Licensed under the LGPL License, Version 3.0. See License.txt in the project root for license information.
 // Website: https://admin.blazor.zone
 
+using System.Text;
+
 namespace BootstrapClient.Web.Shared.Utils;
 
 /// <summary>
@@ -46,4 +48,25 @@ public static class MessageHelper
     /// <param name="bytes"></param>
     /// <returns></returns>
     public static string ConvertToString(byte[] bytes) => string.Join("", bytes.Select(i => i.ToString("X2")));
+
+    /// <summary>
+    /// 将字符串转化为 byte[]
+    /// </summary>
+    /// <param name="data"></param>
+    /// <returns></returns>
+    public static byte[] GetBytes(string data) => Encoding.ASCII.GetBytes(data);
+
+    /// <summary>
+    /// 将 byte[] 转化为 string
+    /// </summary>
+    /// <param name="buffer"></param>
+    /// <returns></returns>
+    public static string GetString(byte[] buffer) => Encoding.ASCII.GetString(buffer);
+
+    /// <summary>
+    /// 将 byte[] 转化为 string
+    /// </summary>
+    /// <param name="buffer"></param>
+    /// <returns></returns>
+    public static string GetString(IEnumerable<byte> buffer) => Encoding.ASCII.GetString(buffer.ToArray());
 }

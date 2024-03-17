@@ -17,7 +17,7 @@ public interface IPIDService : IDisposable
     /// <summary>
     /// 电源是否已打开
     /// </summary>
-    bool IsOpen { get; }
+    bool? IsOpen { get; }
 
     /// <summary>
     /// 
@@ -31,14 +31,54 @@ public interface IPIDService : IDisposable
     /// <summary>
     /// 关闭连接方法
     /// </summary>
-    void Close();
+    void Disconnect();
+
+    /// <summary>
+    /// 打开端口
+    /// </summary>
+    Task Open();
+
+    /// <summary>
+    /// 关闭端口
+    /// </summary>
+    Task Close();
+
+    /// <summary>
+    /// 
+    /// </summary>
+    string? CurrentValue { get; set; }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    string? VoltageValue { get; set; }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    string? CurrentSetValue { get; set; }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    string? VoltageSetValue { get; set; }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    string SetCycleValue { get; set; }
+
 
     /// <summary>
     /// 设置电流值
     /// </summary>
     /// <param name="presetValueCurrent"></param>
-    void SetCurrent(string presetValueCurrent);
+    Task SetCurrent(string presetValueCurrent);
 
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="voltageVoltage"></param>
     //设置电压值
-    void SetVol(string presetValueVoltage);
+    Task SetVol(string voltageVoltage);
 }

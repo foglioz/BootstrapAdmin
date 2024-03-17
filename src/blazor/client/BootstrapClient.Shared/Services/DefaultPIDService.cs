@@ -2,7 +2,11 @@
 // Licensed under the LGPL License, Version 3.0. See License.txt in the project root for license information.
 // Website: https://admin.blazor.zone
 
+using BootstrapClient.Web.Shared.Components;
+using BootstrapClient.Web.Shared.Utils;
+using Microsoft.VisualBasic;
 using System.Text;
+using System.Threading;
 
 namespace BootstrapClient.Web.Shared.Services;
 
@@ -15,7 +19,18 @@ class DefaultPIDService : IPIDService
     /// </summary>
     public bool IsConnected => _client.IsConnected;
 
-    public bool IsOpen { get; private set; }
+    public bool? IsOpen { get; private set; }
+
+    public string? CurrentValue { get; set; }
+
+    public string? VoltageValue { get; set; }
+
+    public string? CurrentSetValue { get; set; }
+
+    public string? VoltageSetValue { get; set; }
+    public string? SetCycleValue { get; set; }
+
+    private CancellationTokenSource? _cancellationTokenSource;
 
     /// <summary>
     /// 异步连接主机方法
@@ -29,26 +44,121 @@ class DefaultPIDService : IPIDService
         Dispose(true);
 
         await _client.ConnectAsync(host, port, cancellationToken);
+
+        // Loop
+        _ = Task.Run(async () =>
+        {
+            _cancellationTokenSource = new();
+            while (_cancellationTokenSource is { IsCancellationRequested: false })
+            {
+                // 查询是否打开
+                await ReadStatus();
+
+                await Task.Delay(2000);
+            }
+        }, cancellationToken);
     }
 
-    public void SetCurrent(string presetValueCurrent)
+    private async Task ReadStatus()
+    {
+        await _client.SendAsync(MessageHelper.GetBytes("OUTP?\n"));
+        var buffer = await Read();
+        if (buffer == "ON")
+        {
+            IsOpen = true;
+            await ReadValues();
+        }
+        else if (buffer == "OFF")
+        {
+            IsOpen = false;
+        }
+    }
+
+    private async Task ReadValues()
+    {
+        // 读取设置值
+        await _client.SendAsync(MessageHelper.GetBytes("APPLy?\n"));
+        var result = await Read();
+
+        if (!string.IsNullOrEmpty(result))
+        {
+            var segs = result.Split(',');
+            if (segs.Length == 2)
+            {
+                VoltageSetValue = segs[0];
+                CurrentSetValue = segs[1];
+            }
+        }
+
+        // 读取实时值电流
+        await _client.SendAsync(MessageHelper.GetBytes("MEAS:CURR?\n"));
+        CurrentValue = await Read();
+        // 读取实时值电压
+        await _client.SendAsync(MessageHelper.GetBytes("MEAS?\n"));
+        VoltageValue = await Read();
+    }
+
+    private async Task<string> Read()
+    {
+        var buffer = await _client.Receive(d =>
+        {
+            return d.ToList().IndexOf(0x0A);
+        });
+        return MessageHelper.GetString(buffer).TrimEnd('\n');
+    }
+
+    public async Task Open()
+    {
+        await _client.SendAsync(MessageHelper.GetBytes("OUTPut:STATe ON\n"));
+        await ReadValues();
+        SetCycleValue = "200";
+        IsOpen = true;
+    }
+
+    public async Task Close()
+    {
+        await _client.SendAsync(MessageHelper.GetBytes("OUTPut:STATe OFF\n"));
+        CurrentValue = "0";
+        VoltageValue = "0";
+        CurrentSetValue = "0";
+        VoltageSetValue = "0";
+        SetCycleValue = "0";
+        IsOpen = false;
+    }
+
+    public async Task SetCurrent(string presetValueCurrent)
     {
         if (float.TryParse(presetValueCurrent, out var value))
         {
-
+            if (value >= 0 && value < 0.08)
+            {
+                await _client.SendAsync(MessageHelper.GetBytes($"CURR {presetValueCurrent}\n"));
+                await Task.Delay(50);
+                await ReadValues();
+            }
         }
     }
 
-    public void SetVol(string presetValueVoltage)
+    public async Task SetVol(string presetValueVoltage)
     {
         if (float.TryParse(presetValueVoltage, out var vol))
         {
-
+            if (vol >= 0 && vol < 24.1)
+            {
+                await _client.SendAsync(MessageHelper.GetBytes($"VOLT {presetValueVoltage}\n"));
+                await Task.Delay(50);
+                await ReadValues();
+            }
         }
     }
 
-    public void Close()
+    public void Disconnect()
     {
+        VoltageValue = "";
+        CurrentValue = "";
+        CurrentSetValue = "";
+        VoltageSetValue = "";
+        SetCycleValue = "200";
         IsOpen = false;
         _client.Close();
     }
@@ -61,6 +171,10 @@ class DefaultPIDService : IPIDService
     {
         if (disposing)
         {
+            _cancellationTokenSource?.Cancel();
+            _cancellationTokenSource?.Dispose();
+            _cancellationTokenSource = null;
+
             _client.Close();
             _client.Dispose();
         }

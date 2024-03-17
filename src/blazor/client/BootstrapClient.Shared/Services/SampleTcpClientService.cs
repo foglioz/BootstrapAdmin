@@ -302,7 +302,7 @@ class SamplesTcpClientService : ISampleTcpClientService, IDisposable
     /// <returns></returns>
     public void SetPressure(string pressureValue)
     {
-        if (float.TryParse(pressureValue, out var v) && v <= 0.8 && v >= 0.0000)
+        if (float.TryParse(pressureValue, out var v) && v <= 0.81 && v >= 0.0000)
         {
             _pressureValue = v;
         }

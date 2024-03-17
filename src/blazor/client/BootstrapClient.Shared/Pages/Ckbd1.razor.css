@@ -287,14 +287,21 @@
 }
 .input-flow15 {
     position: absolute;
-    top: 310px;
+    top: 358px;
     width: 100px;
-    left: 272px;
+    left: 570px;
     text-align: center;
 }
 
     .input-flow15 + label {
         position: absolute;
-        top: 313px;
-        left: 378px;
+        top: 361px;
+        left: 683px;
     }
+.btn-samples6 {
+    position: absolute;
+    top: 355px;
+    width: 300px;  
+    height:500px;
+    left: 253px;
+}
