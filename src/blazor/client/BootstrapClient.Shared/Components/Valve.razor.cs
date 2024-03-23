@@ -7,7 +7,9 @@ using BootstrapClient.Web.Shared.Services;
 using BootstrapClient.Web.Shared.Utils;
 
 namespace BootstrapClient.Web.Shared.Components;
-
+/// <summary>
+/// 
+/// </summary>
 public partial class Valve
 {
     /// <summary>

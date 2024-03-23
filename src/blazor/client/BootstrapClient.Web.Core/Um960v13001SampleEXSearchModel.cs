@@ -65,7 +65,7 @@ public class Um960v13001SampleEXSearchModel : ITableSearchModel
     [Display(Name = "MES产品SN号")]
     [AutoGenerateColumn(Sortable = true)]
     public string? MESSN { get; set; }
-    //// <summary>
+    /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "脚本目标值")]

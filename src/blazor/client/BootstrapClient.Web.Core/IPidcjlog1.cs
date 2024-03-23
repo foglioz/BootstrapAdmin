@@ -17,6 +17,7 @@ public interface IPidcjlog1
     /// </summary>
     /// <returns></returns>
     Page<Pidcjlog1Entity> GetItemsByPageIndex(int pageIndex, int pageItems, Sql sql);
+
     /// <summary>
     /// 
     /// </summary>
@@ -32,10 +33,22 @@ public interface IPidcjlog1
     bool SaveAsync(Pidcjlog1Entity item);
 
     /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="itemc"></param>
+    /// <returns></returns>
+    bool Save(Pidcjlog1Entity itemc);
+
+    /// <summary>
     /// 获得 全部数据
     /// </summary>
-    /// <param name="sql"></param>
-    /// <returns></returns>
-    List<Pidcjlog1Entity> GetAll(Sql sql);
 
+    /// <returns></returns>
+    List<Pidcjlog1Entity> GetAll();
+
+    /// <summary>
+    /// 获得 数据库前 10 个
+    /// </summary>
+    /// <returns></returns>
+    List<Pidcjlog1Entity> GetTop();
 }

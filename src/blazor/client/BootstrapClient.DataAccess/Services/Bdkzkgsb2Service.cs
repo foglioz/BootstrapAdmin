@@ -15,7 +15,7 @@ internal class Bdkzkgsb2Service : IBdkzkgsb2
     /// <summary>
     /// 
     /// </summary>
-    /// <param name="db"></param>
+    
     private IDBManager DBManager { get; }
 
     /// <summary>

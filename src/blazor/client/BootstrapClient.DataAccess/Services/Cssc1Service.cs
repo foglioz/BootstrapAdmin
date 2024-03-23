@@ -16,7 +16,7 @@ internal class Cssc1Service : ICssc1
     /// <summary>
     /// 
     /// </summary>
-    /// <param name="db"></param>
+    
     private IDBManager DBManager { get; }
 
     /// <summary>

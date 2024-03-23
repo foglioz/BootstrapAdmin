@@ -26,7 +26,7 @@ public partial class Um960v13001SampleEX
 
     [Inject]
     [NotNull]
-    private ITableExcelExport? ExcelExport { get; set; }
+    private ITableExport? ExcelExport { get; set; }
 
     [NotNull]
     private ITableSearchModel CustomerSearchModel { get; set; } = new Um960v13001SampleEXSearchModel();

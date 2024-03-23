@@ -94,7 +94,7 @@ public class Um960v13001SampleEXEntity
     [Display(Name = "全部测项结束时间")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TIMESTAMP1 { get; set; }
-    //// <summary>
+    /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "脚本测项名称")]

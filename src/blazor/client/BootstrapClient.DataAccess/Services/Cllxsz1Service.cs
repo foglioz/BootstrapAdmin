@@ -15,7 +15,6 @@ internal class Cllxsz1Service : ICllxsz1
     /// <summary>
     /// 
     /// </summary>
-    /// <param name="db"></param>
     private IDBManager DBManager { get; }
 
     /// <summary>

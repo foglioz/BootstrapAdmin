@@ -15,7 +15,7 @@ internal class Bdyllog1Service : IBdyllog1
     /// <summary>
     /// 
     /// </summary>
-    /// <param name="db"></param>
+    
     private IDBManager DBManager { get; }
 
     /// <summary>

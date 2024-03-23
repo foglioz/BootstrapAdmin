@@ -34,7 +34,6 @@ public interface ICkbd1
     /// <summary>
     /// 获得 全部数据
     /// </summary>
-    /// <param name="sql"></param>
     /// <returns></returns>
     List<Ckbd1Entity> GetAll();
     /// <summary>

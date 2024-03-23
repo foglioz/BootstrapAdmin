@@ -15,7 +15,7 @@ internal class Cxapidqlog2Service : ICxapidqlog2
     /// <summary>
     /// 
     /// </summary>
-    /// <param name="db"></param>
+    
     private IDBManager DBManager { get; }
 
     /// <summary>

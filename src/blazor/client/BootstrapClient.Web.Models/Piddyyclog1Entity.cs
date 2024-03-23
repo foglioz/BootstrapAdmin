@@ -1,0 +1,63 @@
+﻿// Copyright (c) Argo Zhang (argo@163.com). All rights reserved.
+// Licensed under the LGPL License, Version 3.0. See License.txt in the project root for license information.
+// Website: https://admin.blazor.zone
+
+using BootstrapBlazor.Components;
+using PetaPoco;
+using System.ComponentModel.DataAnnotations;
+using System.Data;
+
+namespace BootstrapClient.DataAccess.Models;
+
+/// <summary>
+/// 数据库实体类
+/// </summary>
+[TableName("PIDDYYCLOG1")]
+[PrimaryKey("ID")]
+
+public class Piddyyclog1Entity
+{
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "ID序号")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? ID { get; set; }
+
+    
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "低压压传1目标值")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? DYYCMBZ1 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "低压压传1回踩值")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? DYYCHCZ1 { get; set; }
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "生成时间")]
+    [AutoGenerateColumn(Sortable = true)]
+    public DateTime TIME { get; set; }
+
+     
+
+
+
+
+
+
+
+
+
+
+
+
+
+}

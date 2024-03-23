@@ -31,7 +31,7 @@ namespace BootstrapClient.Web.Shared.Components
 
         [Inject]
         [NotNull]
-        private ITableExcelExport? ExcelExport { get; set; }
+        private ITableExport? ExcelExport { get; set; }
 
         /// <summary>
         /// ToastService 服务实例

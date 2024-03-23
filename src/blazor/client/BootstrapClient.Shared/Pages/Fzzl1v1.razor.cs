@@ -27,7 +27,7 @@ public partial class Fzzl1v1
 
     [Inject]
     [NotNull]
-    private ITableExcelExport? ExcelExport { get; set; }
+    private ITableExport? ExcelExport { get; set; }
 
     [Inject]
     [NotNull]

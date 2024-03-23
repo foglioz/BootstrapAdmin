@@ -15,7 +15,7 @@ internal class Mnfztxcs1Service : IMnfztxcs1
     /// <summary>
     /// 
     /// </summary>
-    /// <param name="db"></param>
+    
     private IDBManager DBManager { get; }
 
     /// <summary>

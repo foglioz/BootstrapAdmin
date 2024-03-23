@@ -15,7 +15,7 @@ internal class Gddzcszr2Service : IGddzcszr2
     /// <summary>
     /// 
     /// </summary>
-    /// <param name="db"></param>
+    
     private IDBManager DBManager { get; }
 
     /// <summary>

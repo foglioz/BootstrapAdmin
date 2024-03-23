@@ -15,7 +15,7 @@ internal class Pidcjlog1Service : IPidcjlog1
     /// <summary>
     /// 
     /// </summary>
-    /// <param name="db"></param>
+    
     private IDBManager DBManager { get; }
 
     /// <summary>
@@ -40,18 +40,32 @@ internal class Pidcjlog1Service : IPidcjlog1
     /// <summary>
     /// <inheritdoc/>
     /// </summary>
-    /// <param name="sql"></param>
+    
     /// <returns></returns>
-    public List<Pidcjlog1Entity> GetAll(Sql sql)
+    public List<Pidcjlog1Entity> GetAll()
     {
         using var db = DBManager.CreateClient();
-        return db.Fetch<Pidcjlog1Entity>(sql);
+        return db.Fetch<Pidcjlog1Entity>();
     }
+
+    public List<Pidcjlog1Entity> GetTop()
+    {
+        using var db = DBManager.CreateClient();
+        return db.Fetch<Pidcjlog1Entity>("select top 10 * from PIDCJLOG order by id desc");
+    }
+
 
     public bool SaveAsync(Pidcjlog1Entity item)
     {
         using var db = DBManager.CreateClient();
         db.Save(item);
+        return true;
+    }
+
+    public bool Save(Pidcjlog1Entity itemc)
+    {
+        using var db = DBManager.CreateClient();
+        db.Save(itemc);
         return true;
     }
 

@@ -26,7 +26,7 @@ public partial class Bdlllog2
 
     [Inject]
     [NotNull]
-    private ITableExcelExport? ExcelExport { get; set; }
+    private ITableExport? ExcelExport { get; set; }
 
     [NotNull]
     private ITableSearchModel CustomerSearchModel { get; set; } = new Bdlllog2SearchModel();

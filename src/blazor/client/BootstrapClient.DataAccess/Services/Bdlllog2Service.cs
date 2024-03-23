@@ -15,7 +15,7 @@ internal class Bdlllog2Service : IBdlllog2
     /// <summary>
     /// 
     /// </summary>
-    /// <param name="db"></param>
+   
     private IDBManager DBManager { get; }
 
     /// <summary>

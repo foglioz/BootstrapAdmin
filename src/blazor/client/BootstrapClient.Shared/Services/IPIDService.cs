@@ -46,7 +46,7 @@ public interface IPIDService : IDisposable
     /// <summary>
     /// 
     /// </summary>
-    string? CurrentValue { get; set; }
+    string CurrentValue { get; set; } 
 
     /// <summary>
     /// 
@@ -66,7 +66,7 @@ public interface IPIDService : IDisposable
     /// <summary>
     /// 
     /// </summary>
-    string SetCycleValue { get; set; }
+    string? SetCycleValue { get; set; }
 
 
     /// <summary>

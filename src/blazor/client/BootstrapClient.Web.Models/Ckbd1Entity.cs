@@ -29,27 +29,31 @@ public class Ckbd1Entity
     /// </summary>
     [Display(Name = "目标压力（Kpa）")]
     [AutoGenerateColumn(Sortable = true)]
-    public string TarKpa { get; set; }
+    [NotNull]
+    public float TarKpa { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "Kp")]
     [AutoGenerateColumn(Sortable = true)]
-    public string PIDKP { get; set; }
+    [NotNull]
+    public float PIDKP { get; set; }
 
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "Ki")]
     [AutoGenerateColumn(Sortable = true)]
-    public string PIDKI { get; set; }
+    [NotNull]
+    public float PIDKI { get; set; }
 
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "Kd")]
     [AutoGenerateColumn(Sortable = true)]
-    public string PIDKD { get; set; }
+    [NotNull]
+    public float PIDKD { get; set; }
 
     /// <summary>
     /// 获得/设置 Name
@@ -65,7 +69,8 @@ public class Ckbd1Entity
     /// </summary>
     [Display(Name = "稳定误差（8%）")]
     [AutoGenerateColumn(Sortable = true)]
-    public string StaError { get; set; }
+    [NotNull]
+    public string? StaError { get; set; }
 
 
 

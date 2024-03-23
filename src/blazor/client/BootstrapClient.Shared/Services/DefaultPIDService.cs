@@ -42,8 +42,7 @@ class DefaultPIDService : IPIDService
     public async Task ConnectAsync(string host, int port, CancellationToken cancellationToken = default)
     {
         Dispose(true);
-
-        await _client.ConnectAsync(host, port, cancellationToken);
+        await _client.ConnectAsync(host, port, cancellationToken);        
 
         // Loop
         _ = Task.Run(async () =>
@@ -53,8 +52,11 @@ class DefaultPIDService : IPIDService
             {
                 // 查询是否打开
                 await ReadStatus();
-
-                await Task.Delay(2000);
+                // 避免命令发送过快冲突
+                await Task.Delay(200);
+                // 查询电压电流设置参数
+                await ReadValues();
+                await Task.Delay(200);
             }
         }, cancellationToken);
     }
@@ -62,6 +64,7 @@ class DefaultPIDService : IPIDService
     private async Task ReadStatus()
     {
         await _client.SendAsync(MessageHelper.GetBytes("OUTP?\n"));
+        //读取电源是否打开输出
         var buffer = await Read();
         if (buffer == "ON")
         {
@@ -72,6 +75,8 @@ class DefaultPIDService : IPIDService
         {
             IsOpen = false;
         }
+    
+
     }
 
     private async Task ReadValues()
@@ -89,13 +94,17 @@ class DefaultPIDService : IPIDService
                 CurrentSetValue = segs[1];
             }
         }
-
+        // 避免命令发送过快冲突
+        await Task.Delay(200);
         // 读取实时值电流
         await _client.SendAsync(MessageHelper.GetBytes("MEAS:CURR?\n"));
         CurrentValue = await Read();
+    // 避免命令发送过快冲突
+                await Task.Delay(200);
         // 读取实时值电压
         await _client.SendAsync(MessageHelper.GetBytes("MEAS?\n"));
         VoltageValue = await Read();
+    
     }
 
     private async Task<string> Read()
@@ -122,7 +131,7 @@ class DefaultPIDService : IPIDService
         VoltageValue = "0";
         CurrentSetValue = "0";
         VoltageSetValue = "0";
-        SetCycleValue = "0";
+      
         IsOpen = false;
     }
 
@@ -130,11 +139,11 @@ class DefaultPIDService : IPIDService
     {
         if (float.TryParse(presetValueCurrent, out var value))
         {
-            if (value >= 0 && value < 0.08)
+            if (value >= 0 && value < 0.081)
             {
                 await _client.SendAsync(MessageHelper.GetBytes($"CURR {presetValueCurrent}\n"));
                 await Task.Delay(50);
-                await ReadValues();
+                //await ReadValues();
             }
         }
     }
@@ -147,7 +156,7 @@ class DefaultPIDService : IPIDService
             {
                 await _client.SendAsync(MessageHelper.GetBytes($"VOLT {presetValueVoltage}\n"));
                 await Task.Delay(50);
-                await ReadValues();
+                //await ReadValues();
             }
         }
     }
@@ -174,7 +183,11 @@ class DefaultPIDService : IPIDService
             _cancellationTokenSource?.Cancel();
             _cancellationTokenSource?.Dispose();
             _cancellationTokenSource = null;
-
+            CurrentValue = "0";
+            VoltageValue = "0";
+            CurrentSetValue = "0";
+            VoltageSetValue = "0";
+            SetCycleValue = "200";
             _client.Close();
             _client.Dispose();
         }

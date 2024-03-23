@@ -15,7 +15,7 @@ internal class Um960v13001SampleEXService : IUm960v13001SampleEX
     /// <summary>
     /// 
     /// </summary>
-    /// <param name="db"></param>
+    
     private IDBManager DBManager { get; }
 
     /// <summary>

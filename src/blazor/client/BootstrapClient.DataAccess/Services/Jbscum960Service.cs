@@ -16,7 +16,7 @@ internal class Jbscum960Service : IJbscum960
     /// <summary>
     /// 
     /// </summary>
-    /// <param name="db"></param>
+    
     private IDBManager DBManager { get; }
 
     /// <summary>

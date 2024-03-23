@@ -62,7 +62,7 @@ public partial class Bwyjkg2
     private List<StepOption>? Items { get; set; }
 
     private Step? _step1;
-    private Step? _step2;
+    
 
     private string _receiveData;
 
@@ -119,6 +119,7 @@ public partial class Bwyjkg2
 
     private async Task Test()
     {
+        await Task.Delay(10);
         //foreach (var searchs in options.CustomerSearches)
 
         //{

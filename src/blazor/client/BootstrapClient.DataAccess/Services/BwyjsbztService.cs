@@ -15,7 +15,7 @@ internal class BwyjsbztService : IBwyjsbzt
     /// <summary>
     /// 
     /// </summary>
-    /// <param name="db"></param>
+    
     private IDBManager DBManager { get; }
 
     /// <summary>

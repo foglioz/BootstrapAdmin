@@ -26,7 +26,7 @@ public partial class Jbmbum960v13001
 
     [Inject]
     [NotNull]
-    private ITableExcelExport? ExcelExport { get; set; }
+    private ITableExport? ExcelExport { get; set; }
 
     [NotNull]
     private ITableSearchModel CustomerSearchModel { get; set; } = new Jbmbum960v13001SearchModel();

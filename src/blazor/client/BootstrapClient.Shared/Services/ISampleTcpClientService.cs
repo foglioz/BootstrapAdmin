@@ -40,6 +40,23 @@ public interface ISampleTcpClientService
     /// <param name="pressureValue"></param>
     /// <returns></returns>
     void SetPressure(string pressureValue);
+
+
+
+    /// <summary>
+    /// 设置电流方法
+    /// </summary>
+    /// <param name="CurrentValue"></param>
+    /// <returns></returns>
+    void SetCurrent(string CurrentValue);
+
+
+    /// <summary>
+    /// 设置电压方法
+    /// </summary>
+    /// <param name="VoltageValue"></param>
+    /// <returns></returns>
+    void SetVoltage(string VoltageValue);
 }
 
 /// <summary>
@@ -63,9 +80,29 @@ public class SampleItem
     public string Flow1 { get; set; } = "0";
 
     /// <summary>
+    /// 流量值1
+    /// </summary>
+    public string Flow111 { get; set; } = "0";
+
+    /// <summary>
+    /// 流量值1
+    /// </summary>
+    public string Flow112 { get; set; } = "气体";
+
+    /// <summary>
     /// 流量值2
     /// </summary>
     public string Flow2 { get; set; } = "0";
+
+    /// <summary>
+    /// 流量值2
+    /// </summary>
+    public string Flow221 { get; set; } = "0";
+
+    /// <summary>
+    /// 流量值2
+    /// </summary>
+    public string Flow222 { get; set; } = "气体";
 
     /// <summary>
     /// 真空泵值
@@ -85,7 +122,7 @@ public class SampleItem
     /// <summary>
     /// 低压压力值1
     /// </summary>
-    public string LowPressure1 { get; set; } = "0";
+    public float LowPressure1 { get; set; }
 
     /// <summary>
     /// 低压压力值2
@@ -98,10 +135,38 @@ public class SampleItem
     public string LowPressureVoltage1 { get; set; } = "0";
 
     /// <summary>
+    /// 低压电压值1电源补偿
+    /// </summary>
+    public string LowPressureVoltage1dybc { get; set; } = "0";
+
+
+    /// <summary>
+    /// 低压电压值1电源参数1
+    /// </summary>
+    public float LowPressureVoltage1cs1 { get; set; } = 0f;
+    /// <summary>
+    /// 低压电压值1电源参数2
+    /// </summary>
+    public float LowPressureVoltage1cs2 { get; set; } = 0f;
+
+
+    /// <summary>
     /// 低压电压值2
     /// </summary>
     public string LowPressureVoltage2 { get; set; } = "0";
 
+    /// <summary>
+    /// 低压电压值2电源补偿
+    /// </summary>
+    public string LowPressureVoltage2dybc { get; set; } = "0";
+    /// <summary>
+    /// 低压电压值2电源参数1
+    /// </summary>
+    public float LowPressureVoltage2cs1 { get; set; } = 0f;
+    /// <summary>
+    /// 低压电压值2电源参数2
+    /// </summary>
+    public float LowPressureVoltage2cs2 { get; set; } = 0f;
 
     /// <summary>
     /// 比例阀1电压

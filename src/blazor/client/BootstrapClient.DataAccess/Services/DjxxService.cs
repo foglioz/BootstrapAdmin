@@ -15,7 +15,7 @@ internal class DjxxService : IDjxx
     /// <summary>
     /// 
     /// </summary>
-    /// <param name="db"></param>
+    
     private IDBManager DBManager { get; }
 
     /// <summary>

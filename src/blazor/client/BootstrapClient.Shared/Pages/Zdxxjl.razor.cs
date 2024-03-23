@@ -26,7 +26,7 @@ public partial class Zdxxjl
 
     [Inject]
     [NotNull]
-    private ITableExcelExport? ExcelExport { get; set; }
+    private ITableExport? ExcelExport { get; set; }
 
     [NotNull]
     private ITableSearchModel CustomerSearchModel { get; set; } = new ZdxxjlSearchModel();

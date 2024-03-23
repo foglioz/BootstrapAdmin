@@ -15,7 +15,7 @@ internal class Ckbd1Service : ICkbd1
     /// <summary>
     /// 
     /// </summary>
-    /// <param name="db"></param>
+  
     private IDBManager DBManager { get; }
 
     /// <summary>
@@ -40,7 +40,6 @@ internal class Ckbd1Service : ICkbd1
     /// <summary>
     /// <inheritdoc/>
     /// </summary>
-    /// <param name="sql"></param>
     /// <returns></returns>
     public List<Ckbd1Entity> GetAll()
     {
@@ -65,7 +64,7 @@ internal class Ckbd1Service : ICkbd1
     public void Truncate()
     {
         using var db = DBManager.CreateClient();
-        db.Execute("truncate table PIDDYCGQ1 ");
+        db.Execute("truncate table PIDDYCGQ1");
     }
 
 

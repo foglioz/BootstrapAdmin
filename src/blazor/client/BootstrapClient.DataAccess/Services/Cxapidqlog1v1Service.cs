@@ -16,7 +16,7 @@ internal class Cxapidqlog1v1Service : ICxapidqlog1v1
     /// <summary>
     /// 
     /// </summary>
-    /// <param name="db"></param>
+    
     private IDBManager DBManager { get; }
 
     /// <summary>
@@ -71,6 +71,7 @@ internal class Cxapidqlog1v1Service : ICxapidqlog1v1
         }
         catch (Exception ex)
         {
+            var eex= ex;
             db.AbortTransaction();
         }
         return true;

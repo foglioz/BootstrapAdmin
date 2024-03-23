@@ -26,7 +26,7 @@ public partial class Bwyjkg2v2
 
     [Inject]
     [NotNull]
-    private ITableExcelExport? ExcelExport { get; set; }
+    private ITableExport? ExcelExport { get; set; }
 
     [NotNull]
     private ITableSearchModel CustomerSearchModel { get; set; } = new Bwyjkg2v2SearchModel();

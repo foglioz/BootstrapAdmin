@@ -32,6 +32,9 @@ namespace Microsoft.Extensions.DependencyInjection
             // 增加电磁阀设备服务
             services.AddSingleton<IPIDService, DefaultPIDService>();
 
+            // 注册 PID 算法
+            services.AddSingleton<IPIDAlgorithmService, DefaultPIDAlgorithm>();
+
             return services;
         }
     }

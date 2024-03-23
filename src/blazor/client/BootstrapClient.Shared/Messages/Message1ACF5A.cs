@@ -40,7 +40,7 @@ public class Message1ACF5A : BaseReceiveMessage
     /// <summary>
     /// 
     /// </summary>
-    /// <param name="Parse"></param>
+   
     public List<Cxapidqlog1v1Entity> Parse()
     {
         var items = new List<Cxapidqlog1v1Entity>();
@@ -1698,7 +1698,10 @@ public class Message1ACF5A : BaseReceiveMessage
 
         return items;
     }
-
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <returns></returns>
     public Cxapidqlog1Entity ParseLog()
     {
         var ret = new Cxapidqlog1Entity();

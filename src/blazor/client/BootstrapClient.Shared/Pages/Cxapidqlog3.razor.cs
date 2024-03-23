@@ -26,7 +26,7 @@ public partial class Cxapidqlog3
 
     [Inject]
     [NotNull]
-    private ITableExcelExport? ExcelExport { get; set; }
+    private ITableExport? ExcelExport { get; set; }
 
     [NotNull]
     private ITableSearchModel CustomerSearchModel { get; set; } = new Cxapidqlog3SearchModel();

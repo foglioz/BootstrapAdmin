@@ -38,7 +38,7 @@ public class Message1ACF52 : BaseReceiveMessage
     /// <summary>
     /// 
     /// </summary>
-    /// <param name="Parse"></param>
+    
     public List<Cxapidqlog2v1Entity> Parse()
     {
         var items = new List<Cxapidqlog2v1Entity>();
@@ -1044,7 +1044,10 @@ public class Message1ACF52 : BaseReceiveMessage
 
         return items;
     }
-
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <returns></returns>
     public Cxapidqlog2Entity ParseLog()
     {
         var ret = new Cxapidqlog2Entity();

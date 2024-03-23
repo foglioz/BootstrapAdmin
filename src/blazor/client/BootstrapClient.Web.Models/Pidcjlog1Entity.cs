@@ -5,6 +5,7 @@
 using BootstrapBlazor.Components;
 using PetaPoco;
 using System.ComponentModel.DataAnnotations;
+using System.Data;
 
 namespace BootstrapClient.DataAccess.Models;
 
@@ -20,69 +21,156 @@ public class Pidcjlog1Entity
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "ID序号")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? ID { get; set; }
-
-    
+   
+    public int ID { get; set; }
 
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "高压（Kpa）")]
-    [AutoGenerateColumn(Sortable = true)]
+    [Display(Name = "选择比例阀方案")]
+    
+
+    public string? PIDOption { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "比例阀回采电流（mA）")]
+     
+
+    public string? PIDOptionCurrentValue { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "产品标定目标压力(Kpa)")]
+     
+
+    public float? BDMBYL { get; set; }
+
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "档案ID")]
+     
+    public int YID { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "产品编号")]
+     
+   
+    public string? CPDH { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "产品编码")]
+     
+    
+    public string? CPBM { get; set; }
+
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "压传高压（Mpa）")]
+     
     public string? GYKP { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "低压1（Kpa）")]
-    [AutoGenerateColumn(Sortable = true)]
+    [Display(Name = "压传低压1（Kpa）")]
+     
     public string? DYKP1 { get; set; }
 
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "低压2（Kpa）")]
-    [AutoGenerateColumn(Sortable = true)]
+    [Display(Name = "压传低压2（Kpa）")]
+     
     public string? DYKP2 { get; set; }
 
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "压传高压（mV）")]
+     
+    public string? GYMV { get; set; }
+
 
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "高压（mV）")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? GYMV { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "低压1（mV）")]
-    [AutoGenerateColumn(Sortable = true)]
+    [Display(Name = "压传低压1（mV）")]
+     
     public string? DYMV1 { get; set; }
 
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "高压2（mV）")]
-    [AutoGenerateColumn(Sortable = true)]
+    [Display(Name = "压传低压2（mV）")]
+     
     public string? DYMV2 { get; set; }
 
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "低压1（mA）")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? DYMA1 { get; set; }
+    [Display(Name = "流量计1（Kpa）")]
+     
+    public string? LLJ1 { get; set; }
 
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "低压2（mA）")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? DYMA2 { get; set; }
+    [Display(Name = "流量计1流量（mg/s）")]
+     
+    public string? LLJ1LL { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "流量计1气体")]
+     
+    public string? LLJ1AIR { get; set; }
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "流量计2（Kpa）")]
+     
+    public string? LLJ2 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "流量计2流量（mg/s）")]
+     
+    public string? LLJ2LL { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "流量计2气体")]
+     
+    public string? LLJ2AIR { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "比例阀1（A）")]
+     
+    public string? BLFMA1 { get; set; }
+
+    ///// <summary>
+    ///// 获得/设置 Name
+    ///// </summary>
+    //[Display(Name = "数据写入时间")]
+    // 
+    //public DateTime TIME { get; set; }
+    ///// <summary>
+    ///// 获得/设置 Name
+    ///// </summary>
+    //[Display(Name = "采集时间")]
+    // 
+    //public DateTime CJTIME { get; set; }
 
 
-
-
+    
 
 
 

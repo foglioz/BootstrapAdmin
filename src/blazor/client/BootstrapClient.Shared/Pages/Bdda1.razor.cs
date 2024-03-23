@@ -1,0 +1,169 @@
+﻿// Copyright (c) Argo Zhang (argo@163.com). All rights reserved.
+// Licensed under the LGPL License, Version 3.0. See License.txt in the project root for license information.
+// Website: https://admin.blazor.zone
+
+using BootstrapClient.DataAccess.Models;
+using BootstrapClient.Web.Core;
+using BootstrapClient.Web.Shared.Components;
+using Microsoft.AspNetCore.Mvc;
+using PetaPoco;
+
+namespace BootstrapClient.Web.Shared.Pages;
+/// <summary>
+/// 
+/// </summary>
+public partial class Bdda1
+{
+    [Inject]
+    [NotNull]
+    private IBdda1? Bdda1Service { get; set; }
+
+    [Inject]
+    [NotNull]
+    private ToastService? ToastService { get; set; }
+
+    [Inject]
+    [NotNull]
+    private DownloadService? DownloadService { get; set; }
+
+    [Inject]
+    [NotNull]
+    private ITableExport? ExcelExport { get; set; }
+
+    [Inject]
+    [NotNull]
+    private DialogService? DialogService { get; set; }
+
+    [NotNull]
+    private ITableSearchModel CustomerSearchModel { get; set; } = new Bdda1SearchModel();
+
+    private IEnumerable<Bdda1Entity>? Data { get; set; }
+
+    [NotNull]
+    private Table<Bdda1Entity>? TableBdda1 { get; set; }
+
+    private Task<bool> OnSaveAsync(Bdda1Entity itema, ItemChangedType itemChangedType)
+    {
+        var ret = Bdda1Service.SaveAsync(itema);
+        return Task.FromResult(ret);
+    }
+
+
+    private Task<QueryData<Bdda1Entity>> OnQueryAsync(QueryPageOptions options)
+    {
+        // 拼接数据库查询条件
+        var sql = new Sql("SELECT * from BDDA");
+        foreach (var searchs in options.CustomerSearches)
+        {
+            var f = searchs.GetFilterConditions();
+            if (f.FilterAction == FilterAction.GreaterThanOrEqual)
+            {
+                sql.Where($"{f.FieldKey} >= @0", f.FieldValue);
+            }
+            else if (f.FilterAction == FilterAction.LessThanOrEqual)
+            {
+                sql.Where($"{f.FieldKey} <= @0", f.FieldValue);
+            }
+            else if (f.FilterAction == FilterAction.Contains)
+            {
+                sql.Where($"{f.FieldKey} like @0", $"%{f.FieldValue}%");
+            }
+            else
+            {
+                sql.Where($"{f.FieldKey} = @0", f.FieldValue);
+            }
+        }
+        if (!string.IsNullOrEmpty(options.SortName))
+        {
+            sql.OrderBy($"{options.SortName} {options.SortOrder}");
+        }
+        var items = Bdda1Service.GetItemsByPageIndex(options.PageIndex, options.PageItems, sql);
+
+        // 保存数据用于下载
+        Data = items.Items;
+
+        var ret = new QueryData<Bdda1Entity>()
+        {
+            Items = items.Items,
+            TotalCount = int.Parse(items.TotalItems.ToString()),
+            IsAdvanceSearch = options.CustomerSearches.Any()
+        };
+        return Task.FromResult(ret);
+    }
+
+
+
+    private async Task ExportExcelAsync(ITableExportContext<Bdda1Entity> context)
+    {
+        var sql = new Sql(" SELECT * from BDDA ");
+
+        var options = context.BuildQueryPageOptions();
+        foreach (var searchs in options.CustomerSearches)
+        {
+            var filter = searchs.GetFilterConditions();
+            if (filter.Filters != null)
+            {
+                foreach (var f in filter.Filters)
+                {
+                    if (f.FilterAction == FilterAction.GreaterThanOrEqual)
+                    {
+                        sql.Where($"{f.FieldKey} >= @0", f.FieldValue);
+                    }
+                    else if (f.FilterAction == FilterAction.Contains)
+                    {
+                        sql.Where($"{f.FieldKey} like @0", $"%{f.FieldValue}%");
+                    }
+                    else if (f.FilterAction == FilterAction.LessThanOrEqual)
+                    {
+                        sql.Where($"{f.FieldKey} <= @0", f.FieldValue);
+                    }
+                    else
+                    {
+                        sql.Where($"{f.FieldKey} = @0", f.FieldValue);
+                    }
+                }
+            }
+        }
+
+        var data = Bdda1Service.GetAll(sql);
+        if (data != null)
+        {
+            var exportTitle = "导出 Excel 操作";
+            var option = new ToastOption
+            {
+                Title = exportTitle,
+                Category = ToastCategory.Information,
+                Content = "正在导出 Excel 请稍等"
+            };
+            await ToastService.Show(option);
+
+            var ret = await ExcelExport.ExportAsync(data, TableBdda1.Columns, $"BDDA-{DateTime.Now:yyyyMMddHHmmss}.xlsx");
+
+            option = new ToastOption
+            {
+                Title = exportTitle,
+                Category = ret ? ToastCategory.Success : ToastCategory.Error,
+                Content = ret ? "文件下载成功" : "文件下载失败"
+            };
+            await ToastService.Show(option);
+        }
+        else
+        {
+            await ToastService.Information("文件下载", "请先查询数据");
+        }
+    }
+
+    private string FileName => $"BDDA-{DateTime.Now:yyyyMMddHHmmss}.xlsx";
+
+    private Task OnShowCalibrationModal(Bdda1Entity entity) => DialogService.Show(new DialogOption()
+    {
+        Title = $"档案ID:{entity.ID} 项目编号:{entity.XMBH} 产品编码:{entity.CPDH} 产品编号:{entity.CPBM}",
+        Component = BootstrapDynamicComponent.CreateComponent<Calibration>(new Dictionary<string, object?>()
+        {
+            { "CalibrationId", entity.ID },
+            { "CalibrationCpdh", entity.CPDH },
+            { "CalibrationCpbm", entity.CPBM },
+        }),
+        IsScrolling = true
+    });
+}

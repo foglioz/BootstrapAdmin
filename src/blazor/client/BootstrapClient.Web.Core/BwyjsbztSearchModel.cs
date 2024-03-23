@@ -124,9 +124,9 @@ public class BwyjsbztSearchModel : ITableSearchModel
     [Display(Name = "备注")]
     [AutoGenerateColumn(Sortable = true)]
     public string? NOTES { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
+    ///// <summary>
+    ///// 获得/设置 Name
+    ///// </summary>
     //[Display(Name = "时间戳")]
     //[AutoGenerateColumn(Sortable = true)]
     //public string? TIMES { get; set; }

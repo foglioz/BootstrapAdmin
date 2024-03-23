@@ -11,7 +11,9 @@ using static System.Runtime.InteropServices.JavaScript.JSType;
 namespace BootstrapClient.Web.Shared.Components;
 
 
-
+/// <summary>
+/// 
+/// </summary>
 public partial class DialogPackage
 {
     [Inject]

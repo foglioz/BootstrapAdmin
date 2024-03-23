@@ -37,7 +37,7 @@ namespace Microsoft.Extensions.DependencyInjection
             services.AddPetaPocoDataAccessServices();
 
             // 增加 Excel 导出服务
-            services.AddBootstrapBlazorTableExcelExport();
+            services.AddBootstrapBlazorTableExportService();
 
             // 增加 Shared 层服务
             services.AddSharedServices();

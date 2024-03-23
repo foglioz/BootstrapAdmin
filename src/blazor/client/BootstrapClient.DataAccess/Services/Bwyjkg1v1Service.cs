@@ -15,7 +15,6 @@ internal class Bwyjkg1v1Service : IBwyjkg1v1
     /// <summary>
     /// 
     /// </summary>
-    /// <param name="db"></param>
     private IDBManager DBManager { get; }
 
     /// <summary>

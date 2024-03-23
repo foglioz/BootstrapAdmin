@@ -10,7 +10,6 @@ using Microsoft.Extensions.Logging;
 using PetaPoco;
 using RJCP.IO.Ports;
 using System.Collections.Concurrent;
-using BootstrapClient.Web.Shared.Services;
 using BootstrapClient.Web.Shared.Utils;
 
 

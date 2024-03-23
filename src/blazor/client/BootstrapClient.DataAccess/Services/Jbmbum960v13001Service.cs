@@ -15,7 +15,7 @@ internal class Jbmbum960v13001Service : IJbmbum960v13001
     /// <summary>
     /// 
     /// </summary>
-    /// <param name="db"></param>
+    
     private IDBManager DBManager { get; }
 
     /// <summary>

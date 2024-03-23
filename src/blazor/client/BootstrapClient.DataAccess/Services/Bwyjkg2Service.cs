@@ -19,7 +19,7 @@ internal class Bwyjkg2Service : IBwyjkg2
     /// <summary>
     /// 
     /// </summary>
-    /// <param name="db"></param>
+   
     private IDBManager DBManager { get; }
 
     /// <summary>

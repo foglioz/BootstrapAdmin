@@ -36,7 +36,7 @@ public partial class Fzzlupdate1
 
     [Inject]
     [NotNull]
-    private ITableExcelExport? ExcelExport { get; set; }
+    private ITableExport? ExcelExport { get; set; }
     [Inject]
     [NotNull]
     private ISerialPortFactory? SerialPortFactory { get; set; }
@@ -107,7 +107,8 @@ public partial class Fzzlupdate1
 
         int sum = 0;
         byte[] sumdata = new byte[2];
-        UInt32 id = 0x031D;
+        //UInt32 id = 0x031D;
+        UInt32 id ;
         Int32 TotalPackagesNumber = _data.Count / 32;
         if ((_data.Count % 256) != 0)
         {
@@ -159,7 +160,7 @@ public partial class Fzzlupdate1
         id = 0x0304;
         sumdata[0] = 0x00;
         sumdata[1] = 0xCE;
-
+        await Task.Delay(10);
         //SendCanData(new SendObj(id, sumdata));
     }
 
@@ -371,16 +372,7 @@ public partial class Fzzlupdate1
         StateHasChanged();
         return Task.CompletedTask;
     }
-    private async Task Test()
-    {
-        //foreach (var searchs in options.CustomerSearches)
-
-        //{
-        //    await TcpClientService.SendAsync(TestInstructions);
-        //    await Task.Delay(3000);
-        //}
-    }
-
+    
     [NotNull]
     private Step? Step { get; set; }
 

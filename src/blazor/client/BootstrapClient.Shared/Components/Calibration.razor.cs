@@ -12,12 +12,12 @@ using PetaPoco;
 using System.Data;
 using System.Data.SqlClient;
 
-namespace BootstrapClient.Web.Shared.Pages;
+namespace BootstrapClient.Web.Shared.Components;
 
 /// <summary>
 /// 
 /// </summary>
-public partial class Ckbd1 : IDisposable
+public partial class Calibration : IDisposable
 {
     [Inject]
     [NotNull]
@@ -35,10 +35,25 @@ public partial class Ckbd1 : IDisposable
 
     [Inject]
     [NotNull]
-    private IBdyllog1? Bdyllog1Service { get; set; }
+    private IPidcjlog1? Pidcjlog1 { get; set; }
+
     [Inject]
     [NotNull]
-    private ITableExcelExport? ExcelExport { get; set; }
+    private IBdyllog1? Bdyllog1Service { get; set; }
+
+
+    [Inject]
+    [NotNull]
+    private IPiddyyclog1? Piddyyclog1Service { get; set; }
+
+    [Inject]
+    [NotNull]
+    private IPiddyyclog2? Piddyyclog2Service { get; set; }
+
+
+    [Inject]
+    [NotNull]
+    private ITableExport? ExcelExport { get; set; }
     [Inject]
     [NotNull]
     private ToastService? ToastService { get; set; }
@@ -57,6 +72,21 @@ public partial class Ckbd1 : IDisposable
     [NotNull]
     private IBdkzkgsb2? Bdkzkgsb2Service { get; set; }
 
+    [Inject]
+    [NotNull]
+    private IPidcjlog1? logService { get; set; }
+
+    [Inject]
+    [NotNull]
+    private IPiddyyclog1? logService1 { get; set; }
+    [Inject]
+    [NotNull]
+    private IPiddyyclog2? logService2 { get; set; }
+
+    [Inject]
+    [NotNull]
+    private IPIDAlgorithmService? PIDAlgorithmService { get; set; }
+
     [NotNull]
     private Table<Ckbd1Entity>? TableCkbd1 { get; set; }
 
@@ -69,6 +99,26 @@ public partial class Ckbd1 : IDisposable
     [NotNull]
     private List<Bdkzkgsb2Entity>? Items2 { get; set; }
 
+    /// <summary>
+    /// 传输标定档案的数据用于保存
+    /// </summary>
+    [Parameter]
+    public int CalibrationId { get; set; }
+    /// <summary>
+    /// 传输标定档案的数据用于保存
+    /// </summary>
+    [Parameter]
+    public string? CalibrationCpdh { get; set; }
+
+    /// <summary>
+    /// 传输标定档案的数据用于保存
+    /// </summary>
+    [Parameter]
+    public string? CalibrationCpbm { get; set; }
+
+
+
+
     private SampleItem _sampleValue = new();
 
     private CancellationTokenSource? _cancellationTokenSource;
@@ -78,6 +128,10 @@ public partial class Ckbd1 : IDisposable
     private string SelectedPIDOption { get; set; } = "低压传感器1";
 
     private bool File1Clear { get; set; }
+
+
+
+
 
     private readonly SelectedItem[] CascadingItems2 =
    [
@@ -114,6 +168,14 @@ public partial class Ckbd1 : IDisposable
         StateHasChanged();
     }
 
+    //private async Task OnCascadeBindSelectClick1(SelectedItem2 item)
+    //{
+    //    // 模拟异步获取数据源
+    //    await Task.Delay(100);
+    //    item.Value == SelectedPIDOption;
+    //     StateHasChanged();
+    //}
+
 
     /// <summary>
     /// <inheritdoc/>
@@ -143,8 +205,19 @@ public partial class Ckbd1 : IDisposable
                     {
                         _presetValuePressure = _sampleValue.SettingPressure;
                     }
+
+                    else if (string.IsNullOrEmpty(_presetValueCurrent) && _sampleValue.SettingProportionalCurrent != "0")
+                    {
+                        _presetValueCurrent = _sampleValue.SettingProportionalCurrent;
+                    }
+                    else if (string.IsNullOrEmpty(_presetValueVoltage) && _sampleValue.SettingProportionalVoltage != "0")
+                    {
+                        _presetValueVoltage = _sampleValue.SettingProportionalVoltage;
+                    }
+
                     await InvokeAsync(StateHasChanged);
-                    await Task.Delay(2000, _cancellationTokenSource.Token);
+
+                    await Task.Delay(200, _cancellationTokenSource.Token);
                 }
                 catch (TaskCanceledException) { }
             }
@@ -184,9 +257,10 @@ public partial class Ckbd1 : IDisposable
     {
         //创建连接电源
         await PIDService.ConnectAsync("192.168.117.7", 20006);
+
     }
 
-    private void OnClickPIDStopButton()
+    private void OnClickPIDDisconnectButton()
     {
         PIDService.Disconnect();
     }
@@ -204,7 +278,7 @@ public partial class Ckbd1 : IDisposable
     //开始保存采集PID数据
     private async Task OnClickConnectSaveButton()
     {
-
+        await Task.Delay(10);
     }
 
     //停止保存采集PID数据
@@ -216,8 +290,11 @@ public partial class Ckbd1 : IDisposable
     private string _presetValuePressure = "";
     private string _presetValueCurrent = "";
     private string _presetValueVoltage = "";
-   
 
+    /// <summary>
+    /// 设置压力
+    /// </summary>
+    /// <returns></returns>
     private Task OnConfirmSet()
     {
         if (SampleTcpClientService.IsRunning)
@@ -227,13 +304,48 @@ public partial class Ckbd1 : IDisposable
         return Task.CompletedTask;
     }
 
+    /// <summary>
+    /// 设置电流
+    /// </summary>
+    /// <returns></returns>
+    private async Task OnSetCurrent()
+    {
+        await PIDService.SetCurrent(_presetValueCurrent);
+
+        //if (SampleTcpClientService.IsRunning)
+        //{
+        //    SampleTcpClientService.SetCurrent(_presetValueCurrent);
+        //}
+        //return Task.CompletedTask;
+    }
+
+    /// <summary>
+    /// 设置电压
+    /// </summary>
+    /// <returns></returns>
+    private async Task OnSetVol()
+    {
+        await PIDService.SetVol(_presetValueVoltage);
+        //if (SampleTcpClientService.IsRunning)
+        //{
+        //    SampleTcpClientService.SetVoltage(_presetValueVoltage);
+        //}
+        //return Task.CompletedTask;
+    }
+
     private async Task OnClickImportButton(UploadFile file)
     {
         if (File1Clear)
         {
             // File1Clear 为真时需要先删除所有数据再插入
-            File1Clear = true;
+            //File1Clear = false;
             Ckbd1Service.Truncate();
+        }
+        else
+        {
+
+            Ckbd1Service.Truncate();
+
         }
         // Server Side 使用
         // Web Assembly 模式下必须使用 webapi 方式去保存文件到服务器或者数据库中
@@ -241,7 +353,7 @@ public partial class Ckbd1 : IDisposable
         //var fileName = Path.Combine(WebHost.WebRootPath, $"upload\\PIDDYCGQ1\\{DateTimeOffset.Now:yyyyMMdd}", $"PIDDYCGQ1-{file.OriginFileName}");
         //var ret = await file.SaveToFileAsync(fileName, file.Size);
         var fileName = Path.Combine(WebHost.WebRootPath, $"upload\\PIDDYCGQ1\\{DateTimeOffset.Now:yyyyMMdd}", $"PIDDYCGQ1-{file.OriginFileName}");
-        var ret = await file.SaveToFileAsync(fileName, file.Size);     
+        var ret = await file.SaveToFileAsync(fileName, file.Size);
 
         if (ret)
         {
@@ -261,7 +373,7 @@ public partial class Ckbd1 : IDisposable
     private Task ImportFile(string fileName) => Task.Run(() =>
     {
         using var fs = File.OpenRead(fileName);
-        var rows = fs.Query(startCell: "B2").ToList();
+        var rows = fs.Query(startCell: "A2").ToList();
         // 构造 DataTable
         var dt = new DataTable();
         dt.Columns.Add(new DataColumn("TarKpa", typeof(string)));
@@ -324,61 +436,164 @@ public partial class Ckbd1 : IDisposable
         }
     }
 
+    private bool _pidRunning;
     /// <summary>
     /// PID控制选择
     /// </summary>
     /// <returns></returns>
-    private Task OnClickPIDControlButton()
+    private async Task OnClickPIDStartButton()
     {
-        var items = Ckbd1Service.GetAll();
-        foreach (var entity in items)
+        if (_pidRunning)
         {
-            float SetSpeed = float.Parse(entity.TarKpa); //定义设定值 表格里面Ckbd1Entity TarKpa
-            int mbz = int.Parse(entity.TarKpa);//定义判断目标压力
-            float ActualSpeed1 = float.Parse(_sampleValue.LowPressure1); //定义实际值仪表 低压压传1
-            float ActualSpeed2 = float.Parse(_sampleValue.LowPressure2);  //定义实际值仪表 低压压传2
-            float err = 0.0f; //定义偏差值
-            float err_next = 0.0f; //定义上一个偏差值
-            float err_last = 0.0f; //定义最上前的偏差值
-            float Kp = float.Parse(entity.PIDKP);//表格里面Ckbd1Entity PIDKP
-            float Ki = float.Parse(entity.PIDKI);//表格里面Ckbd1Entity PIDKI
-            float Kd = float.Parse(entity.PIDKD);//表格里面Ckbd1Entity PIDKD
-            int count = (entity.StaTime * 60 * 1000) / int.Parse(PIDService.SetCycleValue);//循环次数 根据控制时间间隔200ms ;根据 Ckbd1Entity StaTime 里面的分钟 例子：(15*60*1000)/200 = 4500(次)
-            int Intervaltime = int.Parse(PIDService.SetCycleValue);//控制时间周期通过页面UI获得 默认200
-            string xzcs = $"{SelectedPIDOption}";//默认单选
+            await ToastService.Information("PID控制", "已经开始请先停止再运行");
+            return;
+        }
 
-            if (xzcs == "低压传感器1")//如果单选值1 低压传感器1
+        _pidRunning = true;
+        await ToastService.Information("PID控制", "已经开始运行");
+        var items = Ckbd1Service.GetAll();
+        string xzcs = $"{SelectedPIDOption}";//默认单选
+        await PIDService.SetCurrent($"0.00");//初始化设置电流
+        await Task.Delay(200);//等待响应
+        await PIDService.Open();//打开电源
+        if (xzcs == "低压传感器1")//如果单选值1 低压传感器1
+        {
+            foreach (var item in items)
             {
-                if (mbz < 44 || 28 < mbz)
+                var begin = DateTime.Now;
+                double cz = 0.0f;
+                while (begin.AddMinutes(15) > DateTime.Now && _pidRunning)
                 {
-                    for (var index = 0; index < count; index++)
+                    float mbyldy = (item.TarKpa + _sampleValue.LowPressureVoltage1cs2) / _sampleValue.LowPressureVoltage1cs1;
+                    var currentValue = PIDAlgorithmService.Calculate(mbyldy, float.Parse(_sampleValue.LowPressureVoltage1), item.PIDKP, item.PIDKI, item.PIDKD) / 1000f;
+                    cz += currentValue;
+                    // 把计算后的电流值发送给设备
+                    if (cz < 0.081f)
                     {
-                        err = SetSpeed - ActualSpeed1;
-                        float incrementSpeed = Kp * (err - err_next) + Ki * err + Kd * (err - 2 * err_next + err_last);
-                        ActualSpeed1 += incrementSpeed;
-                        err_last = err_next;
-                        err_next = err;
+                        await PIDService.SetCurrent($"{cz.ToString("F4")}");
 
-                        Task.Delay(Intervaltime);
+                        // 接收数据
+                        // 插入数据库
+                        float pidcv = float.Parse(PIDService.CurrentValue) * 1000f;
+                        // 保存主日志
+                        logService.Save(new Pidcjlog1Entity()
+                        {
+                            YID = CalibrationId,
+                            CPDH = CalibrationCpdh,
+                            CPBM = CalibrationCpbm,
+                            PIDOption = xzcs,
+                            PIDOptionCurrentValue = $"{pidcv}",
+                            BDMBYL = item.TarKpa,
+                            GYKP = _sampleValue.Pressure,
+                            DYKP1 = $"{_sampleValue.LowPressure1}",
+                            DYKP2 = _sampleValue.LowPressure2,
+                            GYMV = _sampleValue.HighPressureVoltage1,
+                            DYMV1 = _sampleValue.LowPressureVoltage1,
+                            DYMV2 = _sampleValue.LowPressureVoltage2,
+                            LLJ1 = _sampleValue.Flow111,
+                            LLJ1LL = _sampleValue.Flow1,
+                            LLJ1AIR = _sampleValue.Flow112,
+                            LLJ2 = _sampleValue.Flow221,
+                            LLJ2LL = _sampleValue.Flow2,
+                            LLJ2AIR = _sampleValue.Flow222,
+                            BLFMA1 = PIDService.CurrentValue,
+                            //CJTIME = DateTime.Now,
+                        });
+                        DateTime currentTime = DateTime.Now;
+                        // 保存低压压传1曲线
+                        logService1.Save(new Piddyyclog1Entity()
+                        {
+
+                            DYYCMBZ1 = $"{item.TarKpa}",
+                            DYYCHCZ1 = $"{_sampleValue.LowPressure1}",
+                            TIME = currentTime,
+                            //CJTIME = DateTime.Now,
+                        });
                     }
-
-
+                    await Task.Delay(200);
                 }
 
-            }
-            else if (xzcs == "低压传感器2")//如果单选值2  低压传感器2
-            {
-                for (var index = 0; index < count; index++)
+                if (!_pidRunning)
                 {
-                    err = SetSpeed - ActualSpeed2;
-                    float incrementSpeed = Kp * (err - err_next) + Ki * err + Kd * (err - 2 * err_next + err_last);
-                    ActualSpeed2 += incrementSpeed;
-                    err_last = err_next;
-                    err_next = err;
+                    break;
                 }
             }
         }
-        return Task.CompletedTask;
+        else if (xzcs == "低压传感器2")//如果单选值2  低压传感器2
+        {
+            foreach (var item in items)
+            {
+                var begin = DateTime.Now;
+                double cz = 0.0f;
+                while (begin.AddMinutes(15) > DateTime.Now)
+                {
+
+                    float mbyldy = (item.TarKpa + _sampleValue.LowPressureVoltage2cs2) / _sampleValue.LowPressureVoltage2cs1;
+                    var currentValue = PIDAlgorithmService.Calculate(mbyldy, float.Parse(_sampleValue.LowPressureVoltage2), item.PIDKP, item.PIDKI, item.PIDKD) / 1000f;
+                    cz += currentValue;
+                    // 把计算后的电流值发送给设备
+                    if (cz < 0.081f)
+                    {
+                        await PIDService.SetCurrent($"{cz.ToString("F4")}");
+
+                        // 接收数据
+                        // 插入数据库
+
+                        // 获取日志服务
+                        // 保存日志
+                        logService.Save(new Pidcjlog1Entity()
+                        {
+                            YID = CalibrationId,
+                            CPDH = CalibrationCpdh,
+                            CPBM = CalibrationCpbm,
+                            PIDOption = xzcs,
+                            BDMBYL = item.TarKpa,
+                            GYKP = _sampleValue.Pressure,
+                            DYKP1 = $"{_sampleValue.LowPressure1}",
+                            DYKP2 = _sampleValue.LowPressure2,
+                            GYMV = _sampleValue.HighPressureVoltage1,
+                            DYMV1 = _sampleValue.LowPressureVoltage1,
+                            DYMV2 = _sampleValue.LowPressureVoltage2,
+                            LLJ1 = _sampleValue.Flow111,
+                            LLJ1LL = _sampleValue.Flow1,
+                            LLJ1AIR = _sampleValue.Flow112,
+                            LLJ2 = _sampleValue.Flow221,
+                            LLJ2LL = _sampleValue.Flow2,
+                            LLJ2AIR = _sampleValue.Flow222,
+                            BLFMA1 = PIDService.CurrentValue,
+                            //CJTIME = DateTime.Now,
+                        });
+                        DateTime currentTime = DateTime.Now;
+                        // 保存低压压传2曲线
+                        logService2.Save(new Piddyyclog2Entity()
+                        {
+
+                            DYYCMBZ2 = $"{item.TarKpa}",
+                            DYYCHCZ2 = _sampleValue.LowPressure2,
+                            TIME = currentTime,
+                            //CJTIME = DateTime.Now,
+                        });
+                    }
+                    await Task.Delay(200);
+                }
+            }
+        }
+        else if (xzcs == "低压1与低压2的平均值")//如果单选值3  低压1与低压2的平均值
+        {
+
+        }
+        await PIDService.SetCurrent($"0.000");
+        await ToastService.Information("PID控制", "运行结束");
+    }
+
+    private async Task OnClickPIDStopButton()
+    {
+        if (_pidRunning)
+        {
+            _pidRunning = false;
+            await Task.Delay(500);
+            await PIDService.SetCurrent($"0.000");
+        }
     }
 
     private Task<bool> OnSaveAsync(Ckbd1Entity itema, ItemChangedType itemChangedType)
@@ -440,32 +655,16 @@ public partial class Ckbd1 : IDisposable
 
 
 
-    /// <summary>
-    /// 设置电流
-    /// </summary>
-    /// <returns></returns>
-    private async Task OnSetCurrent()
-    {
-        await PIDService.SetCurrent(_presetValueCurrent);
-    }
 
-    /// <summary>
-    /// 设置电压
-    /// </summary>
-    /// <returns></returns>
-    private async Task OnSetVol()
-    {
-        await PIDService.SetVol(_presetValueVoltage);
-    }
 
     //曲线表
     private Task<ChartDataSource> OnInit2()
     {
         var ds = new ChartDataSource();
-        var sql = new Sql("SELECT * from BDYLLOG ");
-        var data = Bdyllog1Service.GetAll(sql);
+        var sql = new Sql("SELECT * from PIDDYYCLOG1");
+        var data = Piddyyclog1Service.GetAll(sql);
 
-        ds.Options.Title = "压力板压力表曲线图";
+        ds.Options.Title = "低压压传1表曲线图";
         ds.Options.X.Title = "采集时间区间";
         ds.Options.Y.Title = "压力值（Kpa）";
         ds.Options.X.Stacked = true;
@@ -475,12 +674,12 @@ public partial class Ckbd1 : IDisposable
         ds.Data.Add(new ChartDataset()
         {
             Label = "设点压力",
-            Data = data.Select(i => i.MBYLZ).Cast<object>()
+            Data = data.Select(i => i.DYYCMBZ1).Cast<object>()
         });
         ds.Data.Add(new ChartDataset()
         {
             Label = "反馈压力",
-            Data = data.Select(i => i.FKYLZ).Cast<object>()
+            Data = data.Select(i => i.DYYCHCZ1).Cast<object>()
         });
 
 
@@ -490,10 +689,10 @@ public partial class Ckbd1 : IDisposable
     private Task<ChartDataSource> OnInit3()
     {
         var ds = new ChartDataSource();
-        var sql = new Sql("SELECT * from BDLLLOG1 ");
-        var data = Bdyllog1Service.GetAll(sql);
+        var sql = new Sql("SELECT * from PIDDYYCLOG2 ");
+        var data = Piddyyclog2Service.GetAll(sql);
 
-        ds.Options.Title = "压力板流量计1曲线图";
+        ds.Options.Title = "低压压传2表曲线图";
         ds.Options.X.Title = "采集时间区间";
         ds.Options.Y.Title = "电流（mA）";
         ds.Options.X.Stacked = true;
@@ -502,13 +701,13 @@ public partial class Ckbd1 : IDisposable
 
         ds.Data.Add(new ChartDataset()
         {
-            Label = "设定电流",
-            Data = data.Select(i => i.MBYLZ).Cast<object>()
+            Label = "设点压力",
+            Data = data.Select(i => i.DYYCMBZ2).Cast<object>()
         });
         ds.Data.Add(new ChartDataset()
         {
-            Label = "反馈电流",
-            Data = data.Select(i => i.FKYLZ).Cast<object>()
+            Label = "反馈压力",
+            Data = data.Select(i => i.DYYCHCZ2).Cast<object>()
         });
 
 
