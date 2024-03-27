@@ -46,7 +46,8 @@ public interface IPIDService : IDisposable
     /// <summary>
     /// 
     /// </summary>
-    string CurrentValue { get; set; } 
+    [NotNull]
+    string? CurrentValue { get; set; }
 
     /// <summary>
     /// 
@@ -66,8 +67,7 @@ public interface IPIDService : IDisposable
     /// <summary>
     /// 
     /// </summary>
-    string? SetCycleValue { get; set; }
-
+    int SetCycleValue { get; set; }
 
     /// <summary>
     /// 设置电流值
@@ -81,4 +81,16 @@ public interface IPIDService : IDisposable
     /// <param name="voltageVoltage"></param>
     //设置电压值
     Task SetVol(string voltageVoltage);
+
+    /// <summary>
+    /// 进行 PID 计算
+    /// </summary>
+    /// <returns></returns>
+    Task Run(int CalibrationId, string CalibrationCpdh, string CalibrationCpbm, string xzcs);
+
+    /// <summary>
+    /// 停止 PID 计算
+    /// </summary>
+    /// <returns></returns>
+    Task Stop();
 }

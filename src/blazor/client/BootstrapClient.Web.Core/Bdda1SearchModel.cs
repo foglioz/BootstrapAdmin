@@ -70,6 +70,12 @@ public class Bdda1SearchModel : ITableSearchModel
     [Display(Name = "实验最大次数")]
     [AutoGenerateColumn(Sortable = true)]
     public string? SYZDCS { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "实验已测次数")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? SYYCCS { get; set; }
 
     /// <summary>
     /// 获得/设置 Name

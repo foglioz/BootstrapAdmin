@@ -20,16 +20,14 @@
         left: 790px;
     }
 
-
-
-
 .input-flow7 {
     position: absolute;
     top: 28px;
     left: 310px;
     width: 100px;
     text-align: center;
-} 
+}
+
     .input-flow7 + label {
         position: absolute;
         top: 32px;
@@ -37,10 +35,11 @@
     }
 
 .label1 {
-     position: absolute;
-     top: 32px;
-     left: 200px;
-    }
+    position: absolute;
+    top: 32px;
+    left: 200px;
+}
+
 .label2 {
     position: absolute;
     top: 32px;
@@ -60,6 +59,7 @@
         top: 234px;
         left: 570px;
     }
+
 .input-flow111 {
     position: absolute;
     top: 270px;
@@ -73,6 +73,7 @@
         top: 274px;
         left: 570px;
     }
+
 .input-flow112 {
     position: absolute;
     top: 310px;
@@ -100,6 +101,7 @@
         top: 366px;
         left: 570px;
     }
+
 .input-flow221 {
     position: absolute;
     top: 402px;
@@ -271,6 +273,7 @@
         top: 203px;
         left: 528px;
     }
+
 .btn-samples3 {
     position: absolute;
     top: 150px;
@@ -282,6 +285,7 @@
     top: 150px;
     left: 253px;
 }
+
 .btn-samples8 {
     position: absolute;
     top: 150px;
@@ -293,6 +297,7 @@
     top: 150px;
     left: 462px;
 }
+
 .btn-samples9 {
     position: absolute;
     top: 150px;
@@ -304,6 +309,7 @@
     top: 150px;
     left: 573px;
 }
+
 .input-flow13 {
     position: absolute;
     top: 250px;
@@ -331,6 +337,7 @@
         top: 253px;
         left: 528px;
     }
+
 .btn-samples5 {
     position: absolute;
     top: 50px;
@@ -338,26 +345,15 @@
     height: 200px;
     left: 153px;
 }
-.input-flow15 {
-    position: absolute;
-    top: 358px;
-    width: 100px;
-    left: 570px;
-    text-align: center;
-}
 
-    .input-flow15 + label {
-        position: absolute;
-        top: 361px;
-        left: 683px;
-    }
 .btn-samples6 {
     position: absolute;
     top: 355px;
-    width: 300px;  
-    height:500px;
+    width: 300px;
+    height: 500px;
     left: 253px;
 }
+
 .btn-samples66 {
     position: absolute;
     top: 50px;

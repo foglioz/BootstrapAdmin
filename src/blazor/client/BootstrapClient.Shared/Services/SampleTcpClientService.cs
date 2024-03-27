@@ -132,8 +132,6 @@ class SamplesTcpClientService : ISampleTcpClientService, IDisposable
         else if (key == "真空变送器")
         {
             index = data.Length >= 7 ? 7 : -1;
-
-
         }
         else if (key == "AD1 AD2 AD3高压压传采集")
         {
@@ -164,7 +162,6 @@ class SamplesTcpClientService : ISampleTcpClientService, IDisposable
             var segs = Encoding.ASCII.GetString(data).Split(' ', StringSplitOptions.RemoveEmptyEntries);
             _sampleItem.Pressure = segs.Length >= 1 ? segs[1] : "0";
             _sampleItem.SettingPressure = segs.Length >= 2 ? segs[2] : "0";
-
         }
         else if (deviceName == "真空变送器")
         {

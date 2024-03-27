@@ -154,16 +154,4 @@ public partial class Bdda1
     }
 
     private string FileName => $"BDDA-{DateTime.Now:yyyyMMddHHmmss}.xlsx";
-
-    private Task OnShowCalibrationModal(Bdda1Entity entity) => DialogService.Show(new DialogOption()
-    {
-        Title = $"档案ID:{entity.ID} 项目编号:{entity.XMBH} 产品编码:{entity.CPDH} 产品编号:{entity.CPBM}",
-        Component = BootstrapDynamicComponent.CreateComponent<Calibration>(new Dictionary<string, object?>()
-        {
-            { "CalibrationId", entity.ID },
-            { "CalibrationCpdh", entity.CPDH },
-            { "CalibrationCpbm", entity.CPBM },
-        }),
-        IsScrolling = true
-    });
 }

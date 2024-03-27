@@ -29,12 +29,14 @@ public class Bdkzkgsb2SearchModel : ITableSearchModel
     /// </summary>
     [Display(Name = "设备名称")]
     [AutoGenerateColumn(Sortable = true)]
+    [NotNull]
     public string SBMC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "设备IP")]
     [AutoGenerateColumn(Sortable = true)]
+    [NotNull]
     public string KGIP { get; set; }
 
     /// <summary>

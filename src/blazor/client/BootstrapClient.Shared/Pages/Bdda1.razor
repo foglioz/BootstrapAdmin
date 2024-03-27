@@ -6,9 +6,6 @@
        CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" PageItemsSource="new int [] { 10, 20, 40, 80,1000,20000,30000,40000}"
        ShowSearch="true" ShowAdvancedSearch="true" IsFixedHeader="false" ShowColumnList="true" class="table-mesh" ShowExtendButtons="true" IsMultipleSelect="true"
        ShowToolbar="true" ShowAddButton="true" ShowEditButton="true" ShowDeleteButton="true" OnSaveAsync="OnSaveAsync" OnQueryAsync="@OnQueryAsync" ShowExportButton="true" @ref="TableBdda1">
-    <RowButtonTemplate>
-        <TableCellButton Icon="fa fa-gear" Text="流量标定" Color="Color.Success" OnClick="() => OnShowCalibrationModal(context)" />
-    </RowButtonTemplate>
     <CustomerSearchTemplate>
         @if (context is Bdda1SearchModel searchModel)
         {

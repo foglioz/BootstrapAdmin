@@ -30,6 +30,12 @@ public interface IBdda1
     /// <param name="item"></param>
     /// <returns></returns>
     bool SaveAsync(Bdda1Entity item);
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="itemd"></param>
+    /// <returns></returns>
+    bool Save(List<Bdda1Entity> itemd);
 
     /// <summary>
     /// 获得 全部数据
@@ -37,5 +43,6 @@ public interface IBdda1
     /// <param name="sql"></param>
     /// <returns></returns>
     List<Bdda1Entity> GetAll(Sql sql);
+  
 
 }
