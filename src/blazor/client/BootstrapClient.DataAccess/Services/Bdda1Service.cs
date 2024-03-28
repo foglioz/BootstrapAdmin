@@ -48,42 +48,16 @@ internal class Bdda1Service : IBdda1
         return db.Fetch<Bdda1Entity>();
     }
 
-/// <summary>
-/// 
-/// </summary>
-/// <param name="item"></param>
-/// <returns></returns>
-
-   
-    public bool SaveAsync(Bdda1Entity item)
-    {
-        using var db = DBManager.CreateClient();
-        db.Save(item);
-        return true;
-    }
     /// <summary>
     /// 
     /// </summary>
-    /// <param name="itemd"></param>
+    /// <param name="entity"></param>
     /// <returns></returns>
-    public bool Save(List<Bdda1Entity> itemd)
+
+    public bool Save(Bdda1Entity entity)
     {
         using var db = DBManager.CreateClient();
-
-        try
-        {
-            db.BeginTransaction();
-            foreach (var item in itemd)
-            {
-                db.Execute("update BDDA SET SYYCCS=@0  WHERE  ID=@1", item.SYYCCS, item.ID );
-            }
-            db.CompleteTransaction();
-        }
-        catch (Exception ex)
-        {
-            var eex = ex;
-            db.AbortTransaction();
-        }
+        db.Save(entity);
         return true;
     }
 

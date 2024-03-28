@@ -12,6 +12,18 @@
             <Bdda1Search @bind-Value="@searchModel"></Bdda1Search>
         }
     </CustomerSearchTemplate>
+    <TableColumns>
+        <TableColumn @bind-Field="@context.SYDG">
+            <Template Context="v">
+                @if(!string.IsNullOrEmpty(v.Value))
+                {
+                    <LinkButton Text="@v.Value" Url="@GetUrl(v.Value)" Target="_blank" class="me-2"></LinkButton>
+                }
+                <Button Text="删除" Icon="fa-solid fa-xmark" Color="Color.Danger" Size="Size.ExtraSmall" OnClickWithoutRender="@(() => OnDeleteFile(v.Row))" class="me-2"></Button>
+                <ButtonUpload TValue="string" DisplayText="上传" ShowUploadFileList="false" Size="Size.ExtraSmall" OnChange="@(f => OnUploadFile(f, v.Row))"></ButtonUpload>
+            </Template>
+        </TableColumn>
+    </TableColumns>
     <ExportButtonDropdownTemplate>
         <DownloadDropdown Context="context" ExportExcelAsync="ExportExcelAsync" DownloadFileName="@FileName" />
     </ExportButtonDropdownTemplate>

@@ -27,22 +27,13 @@ public interface IBdda1
     /// <summary>
     /// 
     /// </summary>
-    /// <param name="item"></param>
+    /// <param name="entity"></param>
     /// <returns></returns>
-    bool SaveAsync(Bdda1Entity item);
-    /// <summary>
-    /// 
-    /// </summary>
-    /// <param name="itemd"></param>
-    /// <returns></returns>
-    bool Save(List<Bdda1Entity> itemd);
+    bool Save(Bdda1Entity entity);
 
     /// <summary>
     /// 获得 全部数据
     /// </summary>
-    /// <param name="sql"></param>
     /// <returns></returns>
     List<Bdda1Entity> GetAll();
-  
-
 }

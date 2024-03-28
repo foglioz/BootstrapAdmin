@@ -44,10 +44,9 @@ public partial class Bdda1
 
     private Task<bool> OnSaveAsync(Bdda1Entity itema, ItemChangedType itemChangedType)
     {
-        var ret = Bdda1Service.SaveAsync(itema);
+        var ret = Bdda1Service.Save(itema);
         return Task.FromResult(ret);
     }
-
 
     private Task<QueryData<Bdda1Entity>> OnQueryAsync(QueryPageOptions options)
     {
@@ -154,4 +153,24 @@ public partial class Bdda1
     }
 
     private string FileName => $"BDDA-{DateTime.Now:yyyyMMddHHmmss}.xlsx";
+
+    private Task OnUploadFile(UploadFile file, Bdda1Entity entity)
+    {
+        entity.SYDG = "逆向分析基础-简介.pdf";
+        Bdda1Service.Save(entity);
+        return Task.CompletedTask;
+    }
+
+    private Task OnDeleteFile(Bdda1Entity entity)
+    {
+        entity.SYDG = "";
+        Bdda1Service.Save(entity);
+        return Task.CompletedTask;
+    }
+
+    [Inject]
+    [NotNull]
+    private NavigationManager? NavigationManager { get; set; }
+
+    private string GetUrl(string fileName) => $"{NavigationManager.BaseUri}upload/bdda/{fileName}";
 }
