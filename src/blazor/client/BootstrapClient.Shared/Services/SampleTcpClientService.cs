@@ -2,15 +2,10 @@
 // Licensed under the LGPL License, Version 3.0. See License.txt in the project root for license information.
 // Website: https://admin.blazor.zone
 
-using BootstrapBlazor.Components;
 using BootstrapClient.DataAccess.Models;
 using BootstrapClient.Web.Shared.Utils;
-using BootstrapClient.Web.Shared.Extensions;
-using System.Reflection.PortableExecutable;
-using System.Text;
-using System.Data.SqlTypes;
 using System.Collections.Concurrent;
-using Microsoft.VisualBasic;
+using System.Text;
 
 namespace BootstrapClient.Web.Shared.Services;
 
@@ -26,6 +21,8 @@ class SamplesTcpClientService : ISampleTcpClientService, IDisposable
     private SampleItem _sampleItem = new();
 
     public bool IsRunning { get; private set; }
+
+    private int _sampleInterval = 1000;
 
     private readonly ConcurrentDictionary<string, ITcpClientService> _clientCache = new();
 
@@ -48,7 +45,7 @@ class SamplesTcpClientService : ISampleTcpClientService, IDisposable
             var cs4 = entity.CS4;
             var cs5 = entity.CS5;
             var cs6 = entity.CS6;
-            var dybc= entity.DYBC;
+            var dybc = entity.DYBC;
 
             if (!string.IsNullOrEmpty(data))
             {
@@ -68,7 +65,7 @@ class SamplesTcpClientService : ISampleTcpClientService, IDisposable
 
                             if (client.IsConnected)
                             {
-                                await LoopFetchAsync(client, buffer, key,cs1,cs2,cs3,cs4, cs5, cs6, dybc, _cancellationTokenSource.Token);
+                                await LoopFetchAsync(client, buffer, key, cs1, cs2, cs3, cs4, cs5, cs6, dybc, _cancellationTokenSource.Token);
                             }
                             else
                             {
@@ -95,7 +92,7 @@ class SamplesTcpClientService : ISampleTcpClientService, IDisposable
         catch (Exception) { }
     }
 
-    private async Task LoopFetchAsync(ITcpClientService client, byte[] buffer, string key , string cs1, string cs2, string cs3, string cs4, string cs5, string cs6, string dybc, CancellationToken token)
+    private async Task LoopFetchAsync(ITcpClientService client, byte[] buffer, string key, string cs1, string cs2, string cs3, string cs4, string cs5, string cs6, string dybc, CancellationToken token)
     {
         if (key == "压力传感器")
         {
@@ -115,8 +112,8 @@ class SamplesTcpClientService : ISampleTcpClientService, IDisposable
                     await client.SendAsync(buffer, token);
                 }
                 var receiveData = await client.Receive(d => Check(key, d), token);
-                UpdateValue(key, cs1, cs2, cs3, cs4, cs5, cs6, dybc,[.. receiveData]);
-                await Task.Delay(1000, token);
+                UpdateValue(key, cs1, cs2, cs3, cs4, cs5, cs6, dybc, [.. receiveData]);
+                await Task.Delay(_sampleInterval, token);
             }
             catch (OperationCanceledException) { }
         }
@@ -182,7 +179,7 @@ class SamplesTcpClientService : ISampleTcpClientService, IDisposable
             }
             var segs22 = binary.Substring(24, 8);
             //var segs2binary32 = Convert.ToString(Convert.ToInt16(segs22.ToString(), 2));
-            var segs2binary32 = Convert.ToString(Convert.ToInt32(segs22.ToString(), 2).ToString("X2") );
+            var segs2binary32 = Convert.ToString(Convert.ToInt32(segs22.ToString(), 2).ToString("X2"));
             var zhcs = fh + segs2binary32;
             float gcln = 0;
             if (zhcs == "+05")
@@ -207,14 +204,14 @@ class SamplesTcpClientService : ISampleTcpClientService, IDisposable
             }
             else if (zhcs == "+00")
             {
-                gcln = (float)segs1binary32 / 10f ;
+                gcln = (float)segs1binary32 / 10f;
             }
-            
+
             else if (zhcs == "-FF")
             {
                 gcln = (float)segs1binary32 / 100f;
             }
-           
+
             string gcln1 = $"{gcln}";
             _sampleItem.Pump = gcln1;
 
@@ -226,7 +223,7 @@ class SamplesTcpClientService : ISampleTcpClientService, IDisposable
             string binary24 = binary.Substring(24, 16);
             int segs1binary32 = Convert.ToInt32(binary24.ToString(), 2);
             float gcln = segs1binary32;
-            float gcln1 = 0;            
+            float gcln1 = 0;
             float canshu1 = float.Parse(cs1);
             float canshu2 = float.Parse(cs2);
             float dybcnew = float.Parse(dybc);
@@ -275,7 +272,7 @@ class SamplesTcpClientService : ISampleTcpClientService, IDisposable
             float gyyl3 = 0;
             float canshu13 = float.Parse(cs5);
             float canshu23 = float.Parse(cs6);
-            
+
             if (gcln3 == 0)
             {
                 gcln13 = gcln3;
@@ -312,7 +309,7 @@ class SamplesTcpClientService : ISampleTcpClientService, IDisposable
     /// <returns></returns>
     public void SetPressure(string pressureValue)
     {
-        if (float.TryParse(pressureValue, out var v) && v <= 0.8  && v >= 0.0000)
+        if (float.TryParse(pressureValue, out var v) && v <= 0.8 && v >= 0.0000)
         {
             _pressureValue = v;
         }
@@ -331,7 +328,7 @@ class SamplesTcpClientService : ISampleTcpClientService, IDisposable
     /// <returns></returns>
     public void SetCurrent(string CurrentValue)
     {
-        if (float.TryParse(CurrentValue, out var v) && v <= 0.08  && v >= 0.0000)
+        if (float.TryParse(CurrentValue, out var v) && v <= 0.08 && v >= 0.0000)
         {
             _CurrentValue = v;
         }
@@ -350,7 +347,7 @@ class SamplesTcpClientService : ISampleTcpClientService, IDisposable
     /// <returns></returns>
     public void SetVoltage(string VoltageValue)
     {
-        if (float.TryParse(VoltageValue, out var v) && v <= 24  && v >= 0.0000)
+        if (float.TryParse(VoltageValue, out var v) && v <= 24 && v >= 0.0000)
         {
             _VoltageValue = v;
         }
@@ -360,19 +357,14 @@ class SamplesTcpClientService : ISampleTcpClientService, IDisposable
         }
     }
 
-
-
-
-
-
-
-
-
-
-
+    /// <summary>
+    /// <inheritdoc/>
+    /// </summary>
+    /// <param name="interval"></param>
+    public void SetSampleInterval(int interval = 1000) => _sampleInterval = interval;
 
     /// <summary>
-    /// 
+    /// <inheritdoc/>
     /// </summary>
     /// <param name="disposing"></param>
     protected virtual void Dispose(bool disposing)

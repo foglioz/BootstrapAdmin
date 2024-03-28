@@ -42,10 +42,10 @@ internal class Bdda1Service : IBdda1
     /// </summary>
     /// <param name="sql"></param>
     /// <returns></returns>
-    public List<Bdda1Entity> GetAll(Sql sql)
+    public List<Bdda1Entity> GetAll()
     {
         using var db = DBManager.CreateClient();
-        return db.Fetch<Bdda1Entity>(sql);
+        return db.Fetch<Bdda1Entity>();
     }
 
 /// <summary>

@@ -125,7 +125,7 @@ public partial class Bdda1
             }
         }
 
-        var data = Bdda1Service.GetAll(sql);
+        var data = Bdda1Service.GetAll();
         if (data != null)
         {
             var exportTitle = "导出 Excel 操作";

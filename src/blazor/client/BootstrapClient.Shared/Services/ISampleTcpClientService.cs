@@ -57,6 +57,12 @@ public interface ISampleTcpClientService
     /// <param name="VoltageValue"></param>
     /// <returns></returns>
     void SetVoltage(string VoltageValue);
+
+    /// <summary>
+    /// 设置采样周期 默认 1000 毫秒
+    /// </summary>
+    /// <param name="interval"></param>
+    void SetSampleInterval(int interval);
 }
 
 /// <summary>

@@ -108,6 +108,8 @@ public partial class Ckbd1 : IDisposable
 
     private string SelectedSensor { get; set; } = "低压传感器1";
 
+    private int SelectedBdItem { get; set; }
+
     private readonly SelectedItem[] Sensors =
     [
         new("低压传感器1", "低压传感器1"),
@@ -116,6 +118,18 @@ public partial class Ckbd1 : IDisposable
     ];
 
     private bool CalibrationButtonStatus => string.IsNullOrEmpty(SelectedSensor);
+
+    private List<SelectedItem> BddaItems { get; set; } = new();
+
+    /// <summary>
+    /// <inheritdoc/>
+    /// </summary>
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+
+        BddaItems.AddRange(Bdda1Service.GetAll().Select(i => new SelectedItem(i.ID.ToString(), $"{i.CPMC}（{i.CPBM}-{i.DABH}）")));
+    }
 
     /// <summary>
     /// <inheritdoc/>
@@ -382,7 +396,7 @@ public partial class Ckbd1 : IDisposable
         _pidRunning = true;
         await ToastService.Information("PID控制", "已经开始运行");
 
-        await PIDService.Run();
+        await PIDService.Run(SelectedBdItem, SelectedSensor);
     }
 
     private async Task OnClickPIDStopButton()

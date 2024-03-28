@@ -129,14 +129,17 @@
             <input type="text" readonly value="@PIDService.VoltageValue" class="input-flow14" />
             <label>回采电压(V)</label>
 
-            <div class="row g-3 form-inline mb-2">
-                <div class="col-12 col-sm-6 col-lg-4">
-                    <Select Items="@Sensors" @bind-Value="SelectedSensor"></Select>
+            <div class="row g-3 form-inline text-end mb-2">
+                <div class="col-12 col-sm-6">
+                    <Select Items="@BddaItems" @bind-Value="SelectedBdItem" ShowLabel="true" DisplayText="标定档案"></Select>
                 </div>
-                <div class="col-12 col-sm-6 col-lg-4">
-                    <BootstrapInputNumber @bind-Value="@PIDService.SetCycleValue" DisplayText="控制周期(ms)" ShowLabel="true" inputmode="tel"></BootstrapInputNumber>
+                <div class="col-12 col-sm-6">
+                    <Select Items="@Sensors" @bind-Value="SelectedSensor" ShowLabel="true" DisplayText="传感器"></Select>
                 </div>
-                <div class="col-12 col-sm-6 col-lg-4 justify-content-lg-end">
+                <div class="col-12 col-sm-6">
+                    <BootstrapInputNumber @bind-Value="@PIDService.SetCycleValue" ShowLabel="true" DisplayText="控制周期(ms)" inputmode="tel"></BootstrapInputNumber>
+                </div>
+                <div class="col-12 col-sm-6 justify-content-sm-end">
                     <Button Icon="fa fa-gear" Text="PID控制开始" OnClick="OnClickPIDStartButton" Color="Color.Primary" />
                     <Button Icon="fa fa-gear" Text="PID控制结束" OnClick="OnClickPIDStopButton" Color="Color.Danger" class="ms-2" />
                 </div>

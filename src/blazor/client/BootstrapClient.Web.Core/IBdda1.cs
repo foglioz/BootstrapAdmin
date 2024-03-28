@@ -42,7 +42,7 @@ public interface IBdda1
     /// </summary>
     /// <param name="sql"></param>
     /// <returns></returns>
-    List<Bdda1Entity> GetAll(Sql sql);
+    List<Bdda1Entity> GetAll();
   
 
 }

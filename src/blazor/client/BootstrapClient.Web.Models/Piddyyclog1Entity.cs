@@ -24,9 +24,7 @@ public class Piddyyclog1Entity
     [AutoGenerateColumn(Sortable = true)]
     public string? ID { get; set; }
 
-    
-
-    /// <summary>
+        /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "低压压传1目标值")]
@@ -45,19 +43,4 @@ public class Piddyyclog1Entity
     [Display(Name = "生成时间")]
     [AutoGenerateColumn(Sortable = true)]
     public DateTime TIME { get; set; }
-
-     
-
-
-
-
-
-
-
-
-
-
-
-
-
 }

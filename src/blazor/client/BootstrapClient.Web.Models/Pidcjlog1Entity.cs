@@ -27,22 +27,27 @@ public class Pidcjlog1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "选择比例阀方案")]
-    
+    [Display(Name = "已检测次数")]
+
+    public int Statistics1 { get; set; }
+
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "选择比例阀方案")]    
 
     public string? PIDOption { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "比例阀回采电流（mA）")]
-     
+    [Display(Name = "比例阀回采电流（mA）")]    
 
     public string? PIDOptionCurrentValue { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "产品标定目标压力(Kpa)")]
-     
+    [Display(Name = "产品标定目标压力(Kpa)")]     
 
     public float? BDMBYL { get; set; }
 
@@ -162,15 +167,16 @@ public class Pidcjlog1Entity
     //[Display(Name = "数据写入时间")]
     // 
     //public DateTime TIME { get; set; }
-    ///// <summary>
-    ///// 获得/设置 Name
-    ///// </summary>
-    //[Display(Name = "采集时间")]
-    // 
-    //public DateTime CJTIME { get; set; }
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "采集时间")]
+
+    public DateTime CJTIME { get; set; }
 
 
-    
+
 
 
 

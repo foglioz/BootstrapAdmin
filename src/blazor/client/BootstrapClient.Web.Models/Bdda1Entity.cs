@@ -34,20 +34,22 @@ public class Bdda1Entity
     /// </summary>
     [Display(Name = "项目编号")]
     [AutoGenerateColumn(Sortable = true)]
+    [NotNull]
     public string? XMBH { get; set; }
-
 
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "产品编号")]
     [AutoGenerateColumn(Sortable = true)]
+    [NotNull]
     public string? CPDH { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "产品编码")]
     [AutoGenerateColumn(Sortable = true)]
+    [NotNull]
     public string? CPBM { get; set; }
 
     /// <summary>

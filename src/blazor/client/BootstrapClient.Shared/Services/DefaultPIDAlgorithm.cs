@@ -6,7 +6,7 @@ namespace BootstrapClient.Web.Shared.Services;
 
 class DefaultPIDAlgorithm : IPIDAlgorithmService
 {
-    public double Calculate(float setSpeed, float actualSpeed, float kp, float ki, float kd)
+    public double Calculate(float setSpeed, float actualSpeed, float kp, float ki, float kd,int StaTime)
     {
         var pid = new PIDData
         {
