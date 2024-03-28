@@ -404,6 +404,7 @@ public partial class Ckbd1 : IDisposable
         if (_pidRunning)
         {
             await PIDService.Stop();
+            SampleTcpClientService.SetSampleInterval(1000);
             _pidRunning = false;
         }
     }

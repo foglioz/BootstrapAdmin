@@ -206,6 +206,11 @@ class DefaultPIDService(
         }
 
         _isRunning = true;
+
+        // 数据库标定次数 +1
+        bddaEntity.SYYCCS += 1;
+        Bdda1Service.Save(bddaEntity);
+
         await SetCurrent($"0.00");//初始化设置电流
         await Task.Delay(200);//等待响应，考虑前面的轮询服务是否可以
         await Open();//打开电源
