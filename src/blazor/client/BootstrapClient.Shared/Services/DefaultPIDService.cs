@@ -49,7 +49,7 @@ class DefaultPIDService(
     {
         Dispose(true);
         await _client.ConnectAsync(host, port, cancellationToken);
-        await Task.Delay(1000);
+        await Task.Delay(200);
 
         await ReadSetValuesCur();
         await ReadSetValuesVol();
@@ -99,6 +99,9 @@ class DefaultPIDService(
         // 读取实时值电压
         await _client.SendAsync(MessageHelper.GetBytes("MEAS?\n"));
         VoltageValue = await Read();
+
+        await ReadSetValuesVol();
+        await ReadSetValuesCur();
     }
 
     private async Task ReadSetValuesCur()
@@ -233,87 +236,96 @@ class DefaultPIDService(
 
         Bdda1Service.Save(bddaEntity);
 
-        var xzcs = sensorName;//选择的选项 名称
+        // 传感器名称
+        var xzcs = sensorName;
 
-
-        await Open();//打开电源
+        //打开电源
+        await Open();
 
         SampleTcpClientService.SetSampleInterval(SetCycleValue);
 
         // 开始计算
         foreach (var item in items)
         {
-            var begin = DateTime.Now;
-            double cz = 0.0f;
-            while (begin.AddMinutes(item.StaTime) > DateTime.Now)//根据PID控制时间判断结束15分钟
+            await Calc(item, bddaEntity, xzcs);
+
+            if (!_isRunning)
             {
-                if (!_isRunning)
-                {
-                    break;
-                }
-                await Calc(item, bddaEntity, xzcs, cz);
-                await Task.Delay(SetCycleValue);//跟据前台设置控制时间
+                break;
             }
+
+            //跟据前台设置控制时间
+            await Task.Delay(SetCycleValue);
+        }
+        SampleTcpClientService.SetSampleInterval(1000);
+    }
+
+    private async Task Calc(Ckbd1Entity item, Bdda1Entity bddaEntity, string xzcs)
+    {
+        var begin = DateTime.Now;
+        double cz = 0.0f;
+        while (begin.AddMinutes(item.StaTime) > DateTime.Now)//根据PID控制时间判断结束15分钟
+        {
+            var sampleValue = SampleTcpClientService.GetValue();
+            float mbyldy = (item.TarKpa + sampleValue.LowPressureVoltage1cs2) / sampleValue.LowPressureVoltage1cs1;
+            var currentValue = PIDAlgorithmService.Calculate(mbyldy, float.Parse(sampleValue.LowPressureVoltage1), item.PIDKP, item.PIDKI, item.PIDKD, item.StaTime) / 1000f;
+            cz += currentValue;
+            // 把计算后的电流值发送给设备
+            if (cz < 0.081f)
+            {
+                var szdlz = ($"{cz:F4}");
+                await SetCurrent($"{cz:F4}");
+                await ReadValues();
+
+                // 插入数据库
+                float pidcv = float.Parse(CurrentValue) * 1000f;
+
+                Log(item, bddaEntity, xzcs, sampleValue, pidcv);
+            }
+
             if (!_isRunning)
             {
                 break;
             }
         }
-        SampleTcpClientService.SetSampleInterval(1000);
     }
 
-    private async Task Calc(Ckbd1Entity item, Bdda1Entity bddaEntity, string xzcs, double cz)
+    private void Log(Ckbd1Entity item, Bdda1Entity bddaEntity, string xzcs, SampleItem sampleValue, float pidcv)
     {
-
-        var _sampleValue = SampleTcpClientService.GetValue();
-        float mbyldy = (item.TarKpa + _sampleValue.LowPressureVoltage1cs2) / _sampleValue.LowPressureVoltage1cs1;
-        var currentValue = PIDAlgorithmService.Calculate(mbyldy, float.Parse(_sampleValue.LowPressureVoltage1), item.PIDKP, item.PIDKI, item.PIDKD, item.StaTime) / 1000f;
-        cz += currentValue;
-        // 把计算后的电流值发送给设备
-        if (cz < 0.081f)
+        // 保存主日志
+        logService.Save(new Pidcjlog1Entity()
         {
-            var szdlz = ($"{cz:F4}");
-            await SetCurrent($"{cz:F4}");
-            await ReadValues();
+            YID = bddaEntity.ID,
+            Statistics1 = bddaEntity.SYYCCS,//已检测次数
+            CPDH = bddaEntity.CPDH,
+            CPBM = bddaEntity.CPBM,
+            PIDOption = xzcs,//传感器名字
+            PIDOptionCurrentValue = $"{pidcv}",
+            BDMBYL = item.TarKpa,
+            GYKP = sampleValue.Pressure,
+            DYKP1 = $"{sampleValue.LowPressure1}",
+            DYKP2 = sampleValue.LowPressure2,
+            GYMV = sampleValue.HighPressureVoltage1,
+            DYMV1 = sampleValue.LowPressureVoltage1,
+            DYMV2 = sampleValue.LowPressureVoltage2,
+            LLJ1 = sampleValue.Flow111,
+            LLJ1LL = sampleValue.Flow1,
+            LLJ1AIR = sampleValue.Flow112,
+            LLJ2 = sampleValue.Flow221,
+            LLJ2LL = sampleValue.Flow2,
+            LLJ2AIR = sampleValue.Flow222,
+            BLFMA1 = CurrentValue,
+            CJTIME = DateTime.Now
+        });
 
-            // 插入数据库
-            float pidcv = float.Parse(CurrentValue) * 1000f;
+        // 保存低压压传1曲线
+        logService1.Save(new Piddyyclog1Entity()
+        {
 
-            // 保存主日志
-            logService.Save(new Pidcjlog1Entity()
-            {
-                YID = bddaEntity.ID,
-                Statistics1 = bddaEntity.SYYCCS,//已检测次数
-                CPDH = bddaEntity.CPDH,
-                CPBM = bddaEntity.CPBM,
-                PIDOption = xzcs,//传感器名字
-                PIDOptionCurrentValue = $"{pidcv}",
-                BDMBYL = item.TarKpa,
-                GYKP = _sampleValue.Pressure,
-                DYKP1 = $"{_sampleValue.LowPressure1}",
-                DYKP2 = _sampleValue.LowPressure2,
-                GYMV = _sampleValue.HighPressureVoltage1,
-                DYMV1 = _sampleValue.LowPressureVoltage1,
-                DYMV2 = _sampleValue.LowPressureVoltage2,
-                LLJ1 = _sampleValue.Flow111,
-                LLJ1LL = _sampleValue.Flow1,
-                LLJ1AIR = _sampleValue.Flow112,
-                LLJ2 = _sampleValue.Flow221,
-                LLJ2LL = _sampleValue.Flow2,
-                LLJ2AIR = _sampleValue.Flow222,
-                BLFMA1 = CurrentValue,
-                CJTIME = DateTime.Now
-            });
-
-            // 保存低压压传1曲线
-            logService1.Save(new Piddyyclog1Entity()
-            {
-
-                DYYCMBZ1 = $"{item.TarKpa}",
-                DYYCHCZ1 = $"{_sampleValue.LowPressure1}",
-                TIME = DateTime.Now
-            });
-        }
+            DYYCMBZ1 = $"{item.TarKpa}",
+            DYYCHCZ1 = $"{sampleValue.LowPressure1}",
+            TIME = DateTime.Now
+        });
     }
 
     public Task Stop()
