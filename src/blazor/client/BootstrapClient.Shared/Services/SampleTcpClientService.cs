@@ -22,7 +22,7 @@ class SamplesTcpClientService : ISampleTcpClientService, IDisposable
 
     public bool IsRunning { get; private set; }
 
-    private int _sampleInterval = 1000;
+    private int _sampleInterval = 5000;
 
     private readonly ConcurrentDictionary<string, ITcpClientService> _clientCache = new();
 
@@ -37,6 +37,10 @@ class SamplesTcpClientService : ISampleTcpClientService, IDisposable
         _cancellationTokenSource = new();
         foreach (var entity in entities)
         {
+            //if (entity.DEVICENAME != "AD1 AD2 AD3高压压传采集")
+            //{
+            //    continue;
+            //}
             var data = entity.CXZZL;
             var sblx = entity.SBLX;
             var cs1 = entity.CS1;
@@ -62,6 +66,7 @@ class SamplesTcpClientService : ISampleTcpClientService, IDisposable
                         try
                         {
                             await ConnectAsync(client, entity.IPADD, entity.PORT, _cancellationTokenSource.Token);
+                            await Task.Delay(500);
 
                             if (client.IsConnected)
                             {
@@ -103,16 +108,21 @@ class SamplesTcpClientService : ISampleTcpClientService, IDisposable
         {
             try
             {
+                var ret = false;
                 if (key == "压力传感器" && _pressureValue < 0.9)
                 {
-                    await client.SendAsync(Encoding.ASCII.GetBytes($"AS{_pressureValue}\r"), token);
+                    ret = await client.SendAsync(Encoding.ASCII.GetBytes($"AS{_pressureValue}\r"), token);
                 }
                 else
                 {
-                    await client.SendAsync(buffer, token);
+                    ret = await client.SendAsync(buffer, token);
                 }
-                var receiveData = await client.Receive(d => Check(key, d), token);
-                UpdateValue(key, cs1, cs2, cs3, cs4, cs5, cs6, dybc, [.. receiveData]);
+
+                if (ret)
+                {
+                    var receiveData = await client.Receive(d => Check(key, d), token);
+                    UpdateValue(key, cs1, cs2, cs3, cs4, cs5, cs6, dybc, [.. receiveData]);
+                }
                 await Task.Delay(_sampleInterval, token);
             }
             catch (OperationCanceledException) { }

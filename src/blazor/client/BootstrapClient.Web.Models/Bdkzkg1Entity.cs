@@ -27,31 +27,37 @@ public class Bdkzkg1Entity
     /// </summary>
     [Display(Name = "开关名称")]
     [AutoGenerateColumn(Sortable = true)]
-    public string KGMC { get; set; }
+    [NotNull]
+    public string? KGMC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "开关数量")]
     [AutoGenerateColumn(Sortable = true)]
+    [NotNull]
     public int KGSL { get; set; }
 
+    
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
+
     [Display(Name = "开关类型")]
-    [AutoGenerateColumn(Sortable = true)]
+    [NotNull]
     public int KGLX { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "开关通道编号")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string KGBH { get; set; }
+    
+    [NotNull]
+    public string? KGBH { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "开关ID")]
-    [AutoGenerateColumn(Sortable = true)]
+    
+    [NotNull]
     public int KGID { get; set; }
     /// <summary>
     /// 获得/设置 Name
@@ -64,7 +70,8 @@ public class Bdkzkg1Entity
     /// </summary>
     [Display(Name = "开关打开指令")]
     [AutoGenerateColumn(Sortable = true)]
-    public string KGDKZL { get; set; }
+    [NotNull]
+    public string? KGDKZL { get; set; }
 
 
     /// <summary>
@@ -72,15 +79,16 @@ public class Bdkzkg1Entity
     /// </summary>
     [Display(Name = "开关关闭指令")]
     [AutoGenerateColumn(Sortable = true)]
-    public string KGGBZL { get; set; }
+    public string? KGGBZL { get; set; }
 
 
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "开关服务器IP")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string KGIP { get; set; }
+    
+    [NotNull]
+    public string? KGIP { get; set; }
 
     /// <summary>
     /// 获得/设置 Name

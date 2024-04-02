@@ -5,6 +5,7 @@
 using BootstrapClient.DataAccess.Models;
 using BootstrapClient.Web.Core;
 using BootstrapClient.Web.Shared.Components;
+using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc;
 using PetaPoco;
 
@@ -154,11 +155,18 @@ public partial class Bdda1
 
     private string FileName => $"BDDA-{DateTime.Now:yyyyMMddHHmmss}.xlsx";
 
-    private Task OnUploadFile(UploadFile file, Bdda1Entity entity)
+    private async Task OnUploadFile(UploadFile file, Bdda1Entity entity)
     {
-        entity.SYDG = "逆向分析基础-简介.pdf";
+        var subFolderName = $"{DateTime.Now:yyyyMM}";
+        var uploaderFolder = Path.Combine(WebHost.WebRootPath, $"upload{Path.DirectorySeparatorChar}bdda{Path.DirectorySeparatorChar}{subFolderName}");
+        if (!Directory.Exists(uploaderFolder))
+        {
+            Directory.CreateDirectory(uploaderFolder);
+        }
+        var fileName = Path.Combine(uploaderFolder, file.OriginFileName!);
+        await file.SaveToFileAsync(fileName, file.Size);
+        entity.SYDG = $"{subFolderName}/{file.OriginFileName}";
         Bdda1Service.Save(entity);
-        return Task.CompletedTask;
     }
 
     private Task OnDeleteFile(Bdda1Entity entity)
@@ -172,5 +180,26 @@ public partial class Bdda1
     [NotNull]
     private NavigationManager? NavigationManager { get; set; }
 
+    [Inject]
+    [NotNull]
+    private IWebHostEnvironment? WebHost { get; set; }
+
     private string GetUrl(string fileName) => $"{NavigationManager.BaseUri}upload/bdda/{fileName}";
+
+    private string GetText(string fileName) => Path.GetFileName(fileName);
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="fileName"></param>
+    /// <returns></returns>
+    private bool IsValid(string fileName)
+    {
+        var ret = false;
+        if (!string.IsNullOrEmpty(fileName))
+        {
+            var filePath = Path.Combine(WebHost.WebRootPath, "upload", "bdda", fileName);
+            ret = File.Exists(filePath);
+        }
+        return ret;
+    }
 }

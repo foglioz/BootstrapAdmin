@@ -132,16 +132,16 @@
 
 .input-flow6 {
     position: absolute;
-    top: 100px;
+    top: 150px;
     width: 100px;
-    left: 322px;
+    left: 600px;
     text-align: center;
 }
 
     .input-flow6 + label {
         position: absolute;
-        top: 103px;
-        left: 428px;
+        top: 153px;
+        left: 703px;
     }
 
 .input-flow3 {
@@ -229,12 +229,6 @@
     }
 
 .btn-samples {
-    position: absolute;
-    top: 0;
-    left: 0;
-}
-
-.btn-samples1 {
     position: absolute;
     top: 0;
     left: 0;

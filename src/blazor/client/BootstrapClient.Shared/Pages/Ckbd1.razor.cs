@@ -15,7 +15,9 @@ using System.Data;
 using System.Data.SqlClient;
 
 namespace BootstrapClient.Web.Shared.Pages;
-
+/// <summary>
+/// 
+/// </summary>
 public partial class Ckbd1 : IDisposable
 {
     [Inject]
@@ -76,6 +78,9 @@ public partial class Ckbd1 : IDisposable
     [Inject]
     [NotNull]
     private IBdda1? Bdda1Service { get; set; }
+    [Inject]
+    [NotNull]
+    private IBdcgq1? Bdcgq1Service { get; set; }
 
     [Inject]
     [NotNull]
@@ -110,16 +115,21 @@ public partial class Ckbd1 : IDisposable
 
     private int SelectedBdItem { get; set; }
 
+    [NotNull]
+    private string? SelectedCgq { get; set; }
+
     private readonly SelectedItem[] Sensors =
     [
-        new("低压传感器1", "低压传感器1"),
-        new("低压传感器2", "低压传感器2"),
-        new("低压1与低压2的平均值", "低压1与低压2的平均值")
+        //new("低压传感器1", "低压传感器1"),
+        //new("低压传感器2", "低压传感器2"),
+        //new("低压1与低压2的平均值", "低压1与低压2的平均值")
     ];
 
     private bool CalibrationButtonStatus => string.IsNullOrEmpty(SelectedSensor);
 
     private List<SelectedItem> BddaItems { get; set; } = new();
+
+    private List<SelectedItem> BdcgqItems { get; set; } = new();
 
     /// <summary>
     /// <inheritdoc/>
@@ -129,7 +139,10 @@ public partial class Ckbd1 : IDisposable
         base.OnInitialized();
 
         BddaItems.AddRange(Bdda1Service.GetAll().Select(i => new SelectedItem(i.ID.ToString(), $"{i.CPMC}（{i.CPBM}-{i.DABH}）")));
+        BdcgqItems.AddRange(Bdcgq1Service.GetAll().Select(i => new SelectedItem(i.CGQMC.ToString(), $"{i.CGQMC}")));
     }
+
+
 
     /// <summary>
     /// <inheritdoc/>
@@ -211,6 +224,7 @@ public partial class Ckbd1 : IDisposable
     {
         //创建连接电源
         await PIDService.ConnectAsync("192.168.117.7", 20006);
+
 
     }
 
@@ -396,7 +410,7 @@ public partial class Ckbd1 : IDisposable
         _pidRunning = true;
         await ToastService.Information("PID控制", "已经开始运行");
 
-        await PIDService.Run(SelectedBdItem, SelectedSensor);
+        await PIDService.Run(SelectedBdItem, SelectedCgq);
     }
 
     private async Task OnClickPIDStopButton()

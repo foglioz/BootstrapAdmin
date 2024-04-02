@@ -14,7 +14,7 @@
                 <br />
                 2.为了稳定运行，需要连接两次，才可正常使用；
             </div>
-            <GroupBox Title="压力板">
+            <GroupBox Title="压力板" class="mt-3">
                 <div class="position-relative">
                     <img src="/_content/BootstrapClient.Web.Shared/images/ylb1.png" height="600" />
                     <div class="btn-samples2">
@@ -59,9 +59,6 @@
             <GroupBox Title="压传" class="mt-3">
                 <div>
                     <img src="/_content/BootstrapClient.Web.Shared/images/ycz1.jpg" height="300" />
-
-                </div>
-                <div class="btn-samples1">
                 </div>
                 <input type="text" readonly value="@_sampleValue.HighPressureVoltage1" class="input-flow3" />
                 <label>高压压传——电压(V)</label>
@@ -131,13 +128,13 @@
 
             <div class="row g-3 form-inline text-end mb-2">
                 <div class="col-12 col-sm-6">
-                    <Select Items="@BddaItems" @bind-Value="SelectedBdItem" ShowLabel="true" DisplayText="标定档案"></Select>
+                    <Select Items="@BddaItems" @bind-Value="SelectedBdItem" ShowLabel="true" DisplayText="标定档案:"></Select>
                 </div>
                 <div class="col-12 col-sm-6">
-                    <Select Items="@Sensors" @bind-Value="SelectedSensor" ShowLabel="true" DisplayText="传感器"></Select>
+                    <Select Items="@BdcgqItems" @bind-Value="SelectedCgq" ShowLabel="true" DisplayText="传感器:"></Select>
                 </div>
                 <div class="col-12 col-sm-6">
-                    <BootstrapInputNumber @bind-Value="@PIDService.SetCycleValue" ShowLabel="true" DisplayText="控制周期(ms)" inputmode="tel"></BootstrapInputNumber>
+                    <BootstrapInputNumber @bind-Value="@PIDService.SetCycleValue" ShowLabel="true" DisplayText="控制周期(ms):" inputmode="tel"></BootstrapInputNumber>
                 </div>
                 <div class="col-12 col-sm-6 justify-content-sm-end">
                     <Button Icon="fa fa-gear" Text="PID控制开始" OnClick="OnClickPIDStartButton" Color="Color.Primary" />

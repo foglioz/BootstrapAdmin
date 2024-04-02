@@ -3,6 +3,7 @@
 // Website: https://admin.blazor.zone
 
 using System.Net.Sockets;
+using System.Runtime.CompilerServices;
 using System.Text;
 
 namespace BootstrapClient.Web.Shared.Services;
@@ -54,8 +55,9 @@ class DefaultTcpClientService : ITcpClientService
     /// </summary>
     /// <returns></returns>
     /// <exception cref="InvalidOperationException"></exception>
-    public async Task SendAsync(byte[] buffer, CancellationToken cancellationToken = default)
+    public async Task<bool> SendAsync(byte[] buffer, CancellationToken cancellationToken = default)
     {
+        bool ret = false;
         if (_client == null)
         {
             throw new InvalidOperationException("Tcp 链接未建立，请先调用 ConnectAsync 方法");
@@ -66,10 +68,13 @@ class DefaultTcpClientService : ITcpClientService
 
         try
         {
-            stream.WriteTimeout = 2000;
-            await stream.WriteAsync(buffer, cancellationToken);
+            using var cts = new CancellationTokenSource(2000);
+            var token = CancellationTokenSource.CreateLinkedTokenSource(cts.Token, cancellationToken);
+            await stream.WriteAsync(buffer, token.Token);
+            ret = true;
         }
         catch (TaskCanceledException) { }
+        return ret;
     }
 
     /// <summary>
@@ -86,8 +91,6 @@ class DefaultTcpClientService : ITcpClientService
 
         // 接受数据
         var stream = _client.GetStream();
-        stream.ReadTimeout = 5000;
-
         var buffer = new byte[1024];
         var data = new List<byte>();
         var count = 0;
@@ -96,7 +99,10 @@ class DefaultTcpClientService : ITcpClientService
         {
             while (_client.Connected)
             {
-                var len = await stream.ReadAsync(buffer, cancellationToken);
+                using var cts = new CancellationTokenSource(2000);
+                var token = CancellationTokenSource.CreateLinkedTokenSource(cts.Token, cancellationToken);
+                var len = await stream.ReadAsync(buffer, token.Token);
+
                 if (len == 0)
                 {
                     // 读取到 0 字节表示设备断开连接

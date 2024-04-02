@@ -70,6 +70,9 @@ class BootstrapAdminConventionMapper : ConventionMapper
             "Bdda1Entity" => "BDDA",
             "Piddyyclog1Entity" => "PIDDYYCLOG1",
             "Piddyyclog2Entity" => "PIDDYYCLOG2",
+            "Bdcgq1Entity" => "BDCGQ",
+            "Dhdypz1Entity" => "DHDYPZ",
+            "Dhlc1Entity" => "DHLC1",
 
             _ => $"{pocoType.Name}s"
         };

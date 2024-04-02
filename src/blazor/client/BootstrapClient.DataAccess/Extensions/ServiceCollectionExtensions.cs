@@ -87,6 +87,9 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IBdda1, Bdda1Service>();
         services.AddSingleton<IPiddyyclog1, Piddyyclog1Service>();
         services.AddSingleton<IPiddyyclog2, Piddyyclog2Service>();
+        services.AddSingleton<IBdcgq1, Bdcgq1Service>();
+        services.AddSingleton<IDhdypz1, Dhdypz1Service>();//点火电源配置
+        services.AddSingleton<IDhlc1, Dhlc1Service>();//点火电源流程
 
         // 增加示例数据服务
         services.AddSingleton<IDummy, DummyService>();

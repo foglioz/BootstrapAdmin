@@ -14,4 +14,5 @@ public interface IPIDAlgorithmService
     /// </summary>
     /// <returns></returns>
     double Calculate(float setSpeed, float actualSpeed, float kp, float ki, float kd,int StaTime);
+    
 }

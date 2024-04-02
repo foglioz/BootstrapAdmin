@@ -30,13 +30,15 @@ public class Bdkzkgsb1Entity
     /// </summary>
     [Display(Name = "设备名称")]
     [AutoGenerateColumn(Sortable = true)]
-    public string SBMC { get; set; }
+    [NotNull]
+    public string? SBMC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "设备IP")]
     [AutoGenerateColumn(Sortable = true)]
-    public string KGIP { get; set; }
+    [NotNull]
+    public string? KGIP { get; set; }
 
     /// <summary>
     /// 获得/设置 Name

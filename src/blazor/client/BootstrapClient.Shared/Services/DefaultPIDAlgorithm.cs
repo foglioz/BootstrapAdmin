@@ -2,6 +2,8 @@
 // Licensed under the LGPL License, Version 3.0. See License.txt in the project root for license information.
 // Website: https://admin.blazor.zone
 
+using System.Security.Cryptography;
+
 namespace BootstrapClient.Web.Shared.Services;
 
 class DefaultPIDAlgorithm : IPIDAlgorithmService
@@ -65,6 +67,11 @@ class DefaultPIDAlgorithm : IPIDAlgorithmService
         pid.ActualSpeed = pid.Voltage * 1.0;
         return pid.ActualSpeed;
     }
+    //public string Xx(string SelectedPIDOption)
+    //{
+
+    //    return SelectedPIDOption;
+    //}
 }
 
 class PIDData()

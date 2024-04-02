@@ -33,7 +33,7 @@ public interface ITcpClientService : IDisposable
     /// 异步发送数据方法
     /// </summary>
     /// <returns></returns>
-    Task SendAsync(byte[] buffer, CancellationToken cancellationToken = default);
+    Task<bool> SendAsync(byte[] buffer, CancellationToken cancellationToken = default);
 
     /// <summary>
     /// 异步接受数据方法

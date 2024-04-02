@@ -40,7 +40,7 @@ internal class Bdda1Service : IBdda1
     /// <summary>
     /// <inheritdoc/>
     /// </summary>
-    /// <param name="sql"></param>
+    
     /// <returns></returns>
     public List<Bdda1Entity> GetAll()
     {
