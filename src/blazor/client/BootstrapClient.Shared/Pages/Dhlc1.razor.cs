@@ -4,9 +4,17 @@
 
 using BootstrapClient.DataAccess.Models;
 using BootstrapClient.Web.Core;
+using BootstrapClient.Web.Shared.Services;
+using BootstrapClient.Web.Shared.Utils;
+using System.Collections.Concurrent;
 using PetaPoco;
+using RJCP.IO.Ports;
 
 namespace BootstrapClient.Web.Shared.Pages;
+
+
+
+
 /// <summary>
 /// 
 /// </summary>
@@ -36,11 +44,57 @@ public partial class Dhlc1
     [NotNull]
     private Table<Dhlc1Entity>? TableDhlc1 { get; set; }
 
+
+    //[NotNull]
+    //private List<Dhdypz1Entity>? Items { get; set; }
+
+    //[Inject]
+    //[NotNull]
+    //private IDhdyService? DhdyService { get; set; }
+
+
     private Task<bool> OnSaveAsync(Dhlc1Entity itema, ItemChangedType itemChangedType)
     {
         var ret = Dhlc1Service.SaveAsync(itema);
         return Task.FromResult(ret);
     }
+
+
+
+    //private async Task OnConnectAsync(Dhdypz1Entity device)
+    //{
+    //    string dyip = device.DYIP;
+    //    int dyport = device.DYPORT;
+
+    //   // await ConnectAsync(dyip, dyport);
+
+
+    //}
+
+
+
+    //private async Task OnClickClose(Dhdypz1Entity device)
+    //{
+    //    //DhdyService.Close();
+
+    //    await Task.Delay(100);
+
+    //}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
     private Task<QueryData<Dhlc1Entity>> OnQueryAsync(QueryPageOptions options)

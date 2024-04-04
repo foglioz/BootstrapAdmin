@@ -46,6 +46,7 @@ class BootstrapAdminConventionMapper : ConventionMapper
             "Mnfztxcs1Entity" => "MNFZTXCSRS422",
             "Mnfztxcs2Entity" => "MNFZTXCAN",
             "Cllxsz1Entity" => "CLLX",
+            "Cllxsz2Entity" => "CLLX1",
             "Cxapidqlog1Entity" => "APIDQ_Log",
             "Cxapidqlog1v1Entity" => "APIDQ_LOG_EX2",
             "Cxapidqlog2Entity" => "APIDS_Log",
@@ -73,6 +74,8 @@ class BootstrapAdminConventionMapper : ConventionMapper
             "Bdcgq1Entity" => "BDCGQ",
             "Dhdypz1Entity" => "DHDYPZ",
             "Dhlc1Entity" => "DHLC1",
+            "Dhdysf1Entity" => "DHDYSFLX",
+            "Dhsyda1Entity" => "DHSYDA",
 
             _ => $"{pocoType.Name}s"
         };

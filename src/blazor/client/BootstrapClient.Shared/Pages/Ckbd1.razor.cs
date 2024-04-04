@@ -243,17 +243,7 @@ public partial class Ckbd1 : IDisposable
         await PIDService.Close();
     }
 
-    //开始保存采集PID数据
-    private async Task OnClickConnectSaveButton()
-    {
-        await Task.Delay(10);
-    }
-
-    //停止保存采集PID数据
-    private void OnClickStopSaveButton()
-    {
-
-    }
+   
 
     private string _presetValuePressure = "";
     private string _presetValueCurrent = "";

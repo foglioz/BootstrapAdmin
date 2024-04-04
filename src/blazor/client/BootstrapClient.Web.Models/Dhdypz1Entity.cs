@@ -41,6 +41,13 @@ public class Dhdypz1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
+    [Display(Name = "电源型号")]
+    [AutoGenerateColumn(Sortable = true)]
+    [NotNull]
+    public string? DYXH { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
     [Display(Name = "电源IP地址")]
     [AutoGenerateColumn(Sortable = true)]
     [NotNull]
@@ -51,7 +58,7 @@ public class Dhdypz1Entity
     [Display(Name = "电源端口")]
     [AutoGenerateColumn(Sortable = true)]
     [NotNull]
-    public int? DYPORT { get; set; }
+    public int DYPORT { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
@@ -169,10 +176,51 @@ public class Dhdypz1Entity
     public string? DYSZDL { get; set; }
 
 
-    
 
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "电源描述8")]
+    [AutoGenerateColumn(Sortable = true)]
+    [NotNull]
+    public string? MS008 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "电源设置电压0V")]
+    [AutoGenerateColumn(Sortable = true)]
+    [NotNull]
+    public string? DYSZDY0 { get; set; }
 
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "电源描述9")]
+    [AutoGenerateColumn(Sortable = true)]
+    [NotNull]
+    public string? MS009 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "电源设置电流0A")]
+    [AutoGenerateColumn(Sortable = true)]
+    [NotNull]
+    public string? DYSZDL0 { get; set; }
 
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "电源描述10")]
+    [AutoGenerateColumn(Sortable = true)]
+    [NotNull]
+    public string? MS010 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "关闭电源输出")]
+    [AutoGenerateColumn(Sortable = true)]
+    [NotNull]
+    public string? DYGB { get; set; }
 
 
 

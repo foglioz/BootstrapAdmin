@@ -48,6 +48,13 @@ public class Dhlc1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
+    [Display(Name = "电源指令排序")]
+    [AutoGenerateColumn(Sortable = true)]
+    [NotNull]
+    public string? LCPX { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
     [Display(Name = "参数值")]
     [AutoGenerateColumn(Sortable = true)]
     [NotNull]
@@ -66,7 +73,20 @@ public class Dhlc1Entity
     [AutoGenerateColumn(Sortable = true)]
     [NotNull]
     public string? DYYS { get; set; }
-    
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "算法模式")]
+    [AutoGenerateColumn(Sortable = true)]
+    [NotNull]
+    public int? CLLX { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "是否生效")]
+    [AutoGenerateColumn(Sortable = true)]
+    [NotNull]
+    public bool YXX { get; set; }
 
 
 

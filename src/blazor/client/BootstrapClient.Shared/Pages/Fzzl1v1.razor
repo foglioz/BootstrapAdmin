@@ -1,12 +1,8 @@
 ﻿@using BootstrapClient.Web.Core
 @using BootstrapClient.Web.Shared.Components
 @page "/Fzzl1v1"
-@* <div class="fs-console mb-3">
-    <Console Items="Messages"></Console>
-</div>
-<br /> *@
 
-<div>
+ <div>
     <div class="mb-3">通讯接口选择- 先连接接口才可发送指令</div>
     <div class="row g-3">
         @foreach (var device in Items)
@@ -52,8 +48,8 @@
                 </Card>
             </div>
         }
-    </div>
-
+    </div> 
+</div>
     <Table TItem="BootstrapClient.DataAccess.Models.Fzzl1v1Entity" IsPagination="false" IsStriped="true" IsBordered="true" IsExtendButtonsInRowHeader="true"
            CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" AutoRefreshInterval="200" PageItemsSource="new int [] { 400 }"
            ShowSearch="true" ShowAdvancedSearch="false" IsFixedHeader="false" ShowColumnList="true" class="table-mesh mt-3" ShowExtendButtons="true" IsMultipleSelect="true"
@@ -91,4 +87,4 @@
             <TableCellButton Color="Color.Info" Icon="fa-solid fa-paper-plane" Text="固定地址参数--组包" OnClick="() => OnClickPackage(context)" />
         </RowButtonTemplate>
     </Table>
-</div>
+

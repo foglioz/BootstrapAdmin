@@ -62,7 +62,8 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<ICssc3v1, Cssc3v1Service>();
         services.AddSingleton<IMnfztxcs1, Mnfztxcs1Service>();
         services.AddSingleton<IMnfztxcs2, Mnfztxcs2Service>();
-        services.AddSingleton<ICllxsz1, Cllxsz1Service>();
+        services.AddSingleton<ICllxsz1, Cllxsz1Service>();//422通讯协议
+        services.AddSingleton<ICllxsz2, Cllxsz2Service>();//银河组网星
         services.AddSingleton<ICxapidqlog1, Cxapidqlog1Service>();
         services.AddSingleton<ICxapidqlog1v1, Cxapidqlog1v1Service>();
         services.AddSingleton<ICxapidqlog2, Cxapidqlog2Service>();
@@ -90,6 +91,8 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IBdcgq1, Bdcgq1Service>();
         services.AddSingleton<IDhdypz1, Dhdypz1Service>();//点火电源配置
         services.AddSingleton<IDhlc1, Dhlc1Service>();//点火电源流程
+        services.AddSingleton<IDhdysf1, Dhdysf1Service>();//点火电源算法
+        services.AddSingleton<IDhsyda1, Dhsyda1Service>();//点火实验档案
 
         // 增加示例数据服务
         services.AddSingleton<IDummy, DummyService>();

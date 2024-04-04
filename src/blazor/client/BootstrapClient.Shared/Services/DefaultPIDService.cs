@@ -143,7 +143,7 @@ class DefaultPIDService(
         await Task.Delay(50);
         await SetCurrent($"0.00");//初始化设置电流
         await Task.Delay(50);
-        //await SetVol($"24.00");//初始化设置电压
+        await SetVol($"24.00");//初始化设置电压
         //await Task.Delay(50);
         //await ReadSetValuesCur();
         //await ReadSetValuesVol();
