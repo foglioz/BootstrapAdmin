@@ -35,6 +35,9 @@ namespace Microsoft.Extensions.DependencyInjection
             // 注册 PID 算法
             services.AddSingleton<IPIDAlgorithmService, DefaultPIDAlgorithm>();
 
+            // 注册 点火服务
+            services.AddSingleton<IIgnitionService, DefaultIgnitionService>();
+
             return services;
         }
     }

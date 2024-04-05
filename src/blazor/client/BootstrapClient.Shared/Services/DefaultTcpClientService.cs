@@ -29,13 +29,16 @@ class DefaultTcpClientService : ITcpClientService
     /// <returns></returns>
     public async Task ConnectAsync(string host, int port, CancellationToken cancellationToken = default)
     {
-        Dispose(true);
+        if (!IsConnected)
+        {
+            Dispose(true);
 
-        // 创建Socket
-        _client = new TcpClient();
+            // 创建Socket
+            _client = new TcpClient();
 
-        // 建立连接
-        await _client.ConnectAsync(host, port, cancellationToken);
+            // 建立连接
+            await _client.ConnectAsync(host, port, cancellationToken);
+        }
     }
 
     /// <summary>
@@ -54,10 +57,8 @@ class DefaultTcpClientService : ITcpClientService
     /// 异步发送数据方法
     /// </summary>
     /// <returns></returns>
-    /// <exception cref="InvalidOperationException"></exception>
-    public async Task<bool> SendAsync(byte[] buffer, CancellationToken cancellationToken = default)
+    public async Task SendAsync(byte[] buffer, CancellationToken cancellationToken = default)
     {
-        bool ret = false;
         if (_client == null)
         {
             throw new InvalidOperationException("Tcp 链接未建立，请先调用 ConnectAsync 方法");
@@ -71,10 +72,8 @@ class DefaultTcpClientService : ITcpClientService
             using var cts = new CancellationTokenSource(2000);
             var token = CancellationTokenSource.CreateLinkedTokenSource(cts.Token, cancellationToken);
             await stream.WriteAsync(buffer, token.Token);
-            ret = true;
         }
         catch (TaskCanceledException) { }
-        return ret;
     }
 
     /// <summary>

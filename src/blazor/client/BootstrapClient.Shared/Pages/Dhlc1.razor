@@ -1,55 +1,43 @@
 ﻿@using BootstrapClient.Web.Core
 @using BootstrapClient.Web.Shared.Components
 @page "/Dhlc1"
- <div>
-@*     <div class="mb-3">电源连接 发送指令</div>
-    <div class="row g-3">
-        @foreach (var device in Items)
-        {
-            <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
-                <Card Color="Color.Primary" IsCenter="true">
-                    <HeaderTemplate>
-                        电源功能与型号：   @device.DYMC  @device.DYXH
-                    </HeaderTemplate>
-                    <BodyTemplate>                        
-                        <br />
-                        <div class="row g-3 form-inline">
-                            <div class="col-12">
-                                <Display Value="@device.DYMC" DisplayText="电源名称" ShowLabel="true" />
-                            </div>
-                            <div class="col-12">
-                                <Display Value="@device.DYBH" DisplayText="电源编码" ShowLabel="true" />
-                            </div>
-                            <div class="col-12">
-                                <Display Value="@device.DYIP" DisplayText="电源IP" ShowLabel="true" />
-                            </div>
-                             <div class="col-12">
-                                <Display Value="@device.DYPORT" DisplayText="端口号" ShowLabel="true" />
-                            </div>
-                                                        
-                             <div class="col-12 justify-content-center">
-                                <Button Text="连接电源" OnClick="() => OnConnectAsync(device)" ></Button>
-                                <Button Text="断开电源" OnClick="() => OnClickClose(device)"  Color="Color.Danger" class="ms-3"></Button>
-                            </div> 
-                        </div>
-                    </BodyTemplate>
-                </Card>
-            </div>
-        }
-    </div> *@
-</div>  
 
-<Table TItem="BootstrapClient.DataAccess.Models.Dhlc1Entity" IsPagination="true" IsStriped="true" IsBordered="true"
-       CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" AutoRefreshInterval="200" PageItemsSource="new int [] { 400 }"
-       ShowSearch="true" ShowAdvancedSearch="true" IsFixedHeader="false" ShowColumnList="true" class="table-mesh" ShowExtendButtons="true" IsMultipleSelect="true"
-       ShowToolbar="true" ShowAddButton="true" ShowEditButton="true" ShowDeleteButton="true" OnSaveAsync="OnSaveAsync" OnQueryAsync="@OnQueryAsync" ShowExportButton="true" @ref="TableDhlc1">
-    <CustomerSearchTemplate>
-        @if (context is Dhlc1SearchModel searchModel)
-        {
-            <Dhlc1Search @bind-Value="@searchModel"></Dhlc1Search>
-        }
-    </CustomerSearchTemplate>
-    <ExportButtonDropdownTemplate>
-        <DownloadDropdown Context="context" ExportExcelAsync="ExportExcelAsync" DownloadFileName="@FileName" />
-    </ExportButtonDropdownTemplate>
-</Table>
+<div class="dhlc">
+    <div class="row g-3 form-inline">
+        <div class="col-12 col-sm-6">
+            <BootstrapInput Value="@IgnitionService.Value1" ShowLabel="true" DisplayText="阴极加热电源--实时电流值"></BootstrapInput>
+        </div>
+        <div class="col-12 col-sm-6">
+            <BootstrapInput Value="@IgnitionService.Value2" ShowLabel="true" DisplayText="阴极点火电源--实时电流值"></BootstrapInput>
+        </div>
+        <div class="col-12 col-sm-6">
+            <BootstrapInput Value="@IgnitionService.Value3" ShowLabel="true" DisplayText="阳极点火电源--实时电流值"></BootstrapInput>
+        </div>
+        <div class="col-12 col-sm-6">
+            <BootstrapInput Value="@IgnitionService.Value4" ShowLabel="true" DisplayText="励磁电源--实时电流值"></BootstrapInput>
+        </div>
+        <div class="col-12 col-sm-6">
+            <Select Items="@DhsydaItems" @bind-Value="SelectedBdItem" ShowLabel="true" DisplayText="点火实验档案:"></Select>
+        </div>
+    </div>
+    <Table TItem="BootstrapClient.DataAccess.Models.Dhlc1Entity" IsStriped="true" IsBordered="true"
+           CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" SortString="LCPX"
+           ShowSearch="true" ShowAdvancedSearch="true" IsFixedHeader="false" ShowColumnList="true" class="mt-3" ShowExtendButtons="true" IsMultipleSelect="true"
+           ShowToolbar="true" ShowAddButton="true" ShowEditButton="true" ShowDeleteButton="true" OnDeleteAsync="OnDeleteAsync" OnSaveAsync="OnSaveAsync" OnQueryAsync="@OnQueryAsync" ShowExportButton="true" @ref="TableDhlc1">
+        <CustomerSearchTemplate>
+            @if (context is Dhlc1SearchModel searchModel)
+            {
+                <Dhlc1Search @bind-Value="@searchModel"></Dhlc1Search>
+            }
+        </CustomerSearchTemplate>
+        <TableToolbarTemplate>
+            <TableToolbarButton TItem="BootstrapClient.DataAccess.Models.Dhlc1Entity" Color="Color.Primary" Icon="fa-fw fa-solid fa-floppy-disk" Text="连接所有电源" OnClickCallback="@ConnectAsync" IsDisabledCallback="_ => IgnitionService.IsConnected" />
+            <TableToolbarButton TItem="BootstrapClient.DataAccess.Models.Dhlc1Entity" Color="Color.Danger" Icon="fa-fw fa-solid fa-floppy-disk" Text="断开所有电源" OnClickCallback="@DisconnectAsync" IsDisabledCallback="_ => !IgnitionService.IsConnected" />
+            <TableToolbarButton TItem="BootstrapClient.DataAccess.Models.Dhlc1Entity" Color="Color.Success" Icon="fa-fw fa-solid fa-floppy-disk" Text="开始点火" OnClickCallback="@RunAsync" IsDisabledCallback="_ => !IgnitionService.IsConnected" />
+            <TableToolbarButton TItem="BootstrapClient.DataAccess.Models.Dhlc1Entity" Color="Color.Danger" Icon="fa-fw fa-solid fa-floppy-disk" Text="急停关闭所有电源" OnClickCallback="@StopAsync" IsDisabledCallback="_ => !IgnitionService.IsConnected" />
+        </TableToolbarTemplate>
+        <ExportButtonDropdownTemplate>
+            <DownloadDropdown Context="context" ExportExcelAsync="ExportExcelAsync" DownloadFileName="@FileName" />
+        </ExportButtonDropdownTemplate>
+    </Table>
+</div>

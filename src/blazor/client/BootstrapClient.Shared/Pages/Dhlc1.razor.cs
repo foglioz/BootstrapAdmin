@@ -12,14 +12,15 @@ using RJCP.IO.Ports;
 
 namespace BootstrapClient.Web.Shared.Pages;
 
-
-
-
 /// <summary>
 /// 
 /// </summary>
 public partial class Dhlc1
 {
+    [Inject]
+    [NotNull]
+    private IIgnitionService? IgnitionService { get; set; }
+
     [Inject]
     [NotNull]
     private IDhlc1? Dhlc1Service { get; set; }
@@ -44,14 +45,50 @@ public partial class Dhlc1
     [NotNull]
     private Table<Dhlc1Entity>? TableDhlc1 { get; set; }
 
+    private int SelectedBdItem { get; set; }
 
-    //[NotNull]
-    //private List<Dhdypz1Entity>? Items { get; set; }
+    private List<SelectedItem> DhsydaItems { get; set; } = new();
 
-    //[Inject]
-    //[NotNull]
-    //private IDhdyService? DhdyService { get; set; }
+    [Inject]
+    [NotNull]
+    private IDhsyda1? Dhsyda1Service { get; set; }
 
+    /// <summary>
+    /// <inheritdoc/>
+    /// </summary>
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+
+        DhsydaItems.AddRange(Dhsyda1Service.GetAll().Select(i => new SelectedItem(i.ID.ToString(), $"{i.SYBH}（{i.SYTLQXH}-{i.SYFZR}-{i.SYMS}）")));
+    }
+
+
+    private async Task ConnectAsync(IEnumerable<Dhlc1Entity> items)
+    {
+        await IgnitionService.ConnectAsync();
+
+        var result = IgnitionService.IsConnected ? "成功" : "失败";
+        await ToastService.Information("连接电源", $"连接电源{result}");
+    }
+
+    private async Task DisconnectAsync(IEnumerable<Dhlc1Entity> items)
+    {
+        await IgnitionService.DisconnectAsync();
+        await ToastService.Information("断开电源", $"已成功断开所有电源");
+    }
+
+    private async Task RunAsync(IEnumerable<Dhlc1Entity> items)
+    {
+        await ToastService.Information("点火测试", $"开始进行点火测试");
+        await IgnitionService.RunAsync();
+    }
+
+    private async Task StopAsync(IEnumerable<Dhlc1Entity> items)
+    {
+        await IgnitionService.StopAsync();
+        await ToastService.Information("急停操作", $"已关闭所有电源");
+    }
 
     private Task<bool> OnSaveAsync(Dhlc1Entity itema, ItemChangedType itemChangedType)
     {
@@ -59,48 +96,33 @@ public partial class Dhlc1
         return Task.FromResult(ret);
     }
 
+    /// <summary>
+    /// <inheritdoc/>
+    /// </summary>
+    /// <param name="firstRender"></param>
+    protected override void OnAfterRender(bool firstRender)
+    {
+        base.OnAfterRender(firstRender);
 
+        if (firstRender)
+        {
+            Task.Run(Loop);
+        }
+    }
 
-    //private async Task OnConnectAsync(Dhdypz1Entity device)
-    //{
-    //    string dyip = device.DYIP;
-    //    int dyport = device.DYPORT;
-
-    //   // await ConnectAsync(dyip, dyport);
-
-
-    //}
-
-
-
-    //private async Task OnClickClose(Dhdypz1Entity device)
-    //{
-    //    //DhdyService.Close();
-
-    //    await Task.Delay(100);
-
-    //}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    private async Task Loop()
+    {
+        while (true)
+        {
+            await Task.Delay(1000);
+            await InvokeAsync(StateHasChanged);
+        }
+    }
 
     private Task<QueryData<Dhlc1Entity>> OnQueryAsync(QueryPageOptions options)
     {
         // 拼接数据库查询条件
-        var sql = new Sql("SELECT * from DHLC1");
+        var sql = new Sql("select A.ID,A.DYBH,B.DYMC,A.ZLMC,A.LCPX,A.DYZL,A.DYCS,A.DYYS,A.PDTJ1,A.CLLX,A.YXX from DHLC1 A  LEFT   join DHDYPZ B on A.DYBH=B.DYBH");
         foreach (var searchs in options.CustomerSearches)
         {
             var f = searchs.GetFilterConditions();
@@ -133,7 +155,6 @@ public partial class Dhlc1
         var ret = new QueryData<Dhlc1Entity>()
         {
             Items = items.Items,
-            TotalCount = int.Parse(items.TotalItems.ToString()),
             IsAdvanceSearch = options.CustomerSearches.Any()
         };
         return Task.FromResult(ret);
@@ -142,7 +163,7 @@ public partial class Dhlc1
 
     private async Task ExportExcelAsync(ITableExportContext<Dhlc1Entity> context)
     {
-        var sql = new Sql(" SELECT * from DHLC1 ");
+        var sql = new Sql(" select A.ID,A.DYBH,B.DYMC,A.ZLMC,A.LCPX,A.DYZL,A.DYCS,A.DYYS,A.PDTJ1,A.CLLX,A.YXX from DHLC1 A  LEFT   join DHDYPZ B on A.DYBH=B.DYBH ");
 
         var options = context.BuildQueryPageOptions();
         foreach (var searchs in options.CustomerSearches)
@@ -200,17 +221,13 @@ public partial class Dhlc1
         }
     }
 
-
-
-
-
-   
     private string FileName => $"Dhlc1-{DateTime.Now:yyyyMMddHHmmss}.xlsx";
 
+    private Task<bool> OnDeleteAsync(IEnumerable<Dhlc1Entity> items)
+    {
+        var ret = Dhlc1Service.DeleteAsync(items);
+        return Task.FromResult(ret);
+    }
+
+
 }
-
-
-
-
-
-

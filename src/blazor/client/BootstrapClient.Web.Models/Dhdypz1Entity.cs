@@ -170,7 +170,7 @@ public class Dhdypz1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "电源设置电压指令")]
+    [Display(Name = "电源设置电流指令")]
     [AutoGenerateColumn(Sortable = true)]
     [NotNull]
     public string? DYSZDL { get; set; }

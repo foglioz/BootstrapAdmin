@@ -34,6 +34,13 @@ public class Dhlc1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
+    [Display(Name = "电源名称")]
+    [AutoGenerateColumn(Sortable = true)]
+    [NotNull]
+    public string? DYMC{ get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
     [Display(Name = "指令名称")]
     [AutoGenerateColumn(Sortable = true)]
     [NotNull]
@@ -65,14 +72,14 @@ public class Dhlc1Entity
     [Display(Name = "判断值")]
     [AutoGenerateColumn(Sortable = true)]
     [NotNull]
-    public string? PDTJ1 { get; set; }
+    public float PDTJ1 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "电源延时")]
     [AutoGenerateColumn(Sortable = true)]
     [NotNull]
-    public string? DYYS { get; set; }
+    public int DYYS { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
@@ -87,11 +94,4 @@ public class Dhlc1Entity
     [AutoGenerateColumn(Sortable = true)]
     [NotNull]
     public bool YXX { get; set; }
-
-
-
-
-
-
-
 }

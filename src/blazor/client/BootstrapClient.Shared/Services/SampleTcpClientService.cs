@@ -108,21 +108,17 @@ class SamplesTcpClientService : ISampleTcpClientService, IDisposable
         {
             try
             {
-                var ret = false;
                 if (key == "压力传感器" && _pressureValue < 0.9)
                 {
-                    ret = await client.SendAsync(Encoding.ASCII.GetBytes($"AS{_pressureValue}\r"), token);
+                    await client.SendAsync(Encoding.ASCII.GetBytes($"AS{_pressureValue}\r"), token);
                 }
                 else
                 {
-                    ret = await client.SendAsync(buffer, token);
+                    await client.SendAsync(buffer, token);
                 }
 
-                if (ret)
-                {
-                    var receiveData = await client.Receive(d => Check(key, d), token);
-                    UpdateValue(key, cs1, cs2, cs3, cs4, cs5, cs6, dybc, [.. receiveData]);
-                }
+                var receiveData = await client.Receive(d => Check(key, d), token);
+                UpdateValue(key, cs1, cs2, cs3, cs4, cs5, cs6, dybc, [.. receiveData]);
                 await Task.Delay(_sampleInterval, token);
             }
             catch (OperationCanceledException) { }
