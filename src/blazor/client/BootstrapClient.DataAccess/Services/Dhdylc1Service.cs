@@ -11,7 +11,6 @@ namespace BootstrapClient.DataAccess.PetaPoco.Services;
 
 internal class Dhlc1Service : IDhlc1
 {
-
     /// <summary>
     /// 
     /// </summary>

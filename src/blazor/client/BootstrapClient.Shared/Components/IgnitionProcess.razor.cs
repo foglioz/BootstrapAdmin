@@ -54,6 +54,7 @@ public partial class IgnitionProcess : IDisposable
         {
             Task.Run(async () =>
             {
+                _tokenSource ??= new();
                 while (_tokenSource is { IsCancellationRequested: false })
                 {
                     await Task.Delay(1000);

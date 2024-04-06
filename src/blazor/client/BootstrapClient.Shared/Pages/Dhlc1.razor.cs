@@ -87,7 +87,7 @@ public partial class Dhlc1
     {
         await ToastService.Information("点火测试", $"开始进行点火测试");
         await DialogService.ShowIgnitionDialog();
-        //await IgnitionService.RunAsync();
+        await IgnitionService.RunAsync();
     }
     private async Task LogAsync(IEnumerable<Dhlc1Entity> items)
     {

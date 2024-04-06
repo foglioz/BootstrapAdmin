@@ -124,7 +124,7 @@ class DefaultIgnitionService(IDhdypz1 dhdypz1Service, IDhlc1 dhlc1Service, ITcpC
                 {
                     message = $"{item.DYZL} {item.DYCS}";
                 }
-                var data = MessageHelper.GetBytes(message);
+                var data = MessageHelper.GetBytes($"{message}\n");
                 await client.Value.SendAsync(data);
                 await Task.Delay(200);
                 await ReadCurrentValue();
