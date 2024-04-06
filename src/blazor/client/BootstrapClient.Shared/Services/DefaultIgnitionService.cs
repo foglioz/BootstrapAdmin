@@ -25,7 +25,7 @@ class DefaultIgnitionService(IDhdypz1 dhdypz1Service, IDhlc1 dhlc1Service, ITcpC
 
     public string? Value4 { get; set; }
 
-    public bool IsConnected => _client.Count > 0 && _client.All(i => i.Value.IsConnected);
+    public bool IsConnected => _client.Count == 4 && _client.All(i => i.Value.IsConnected);
 
     public Dictionary<Dhdypz1Entity, ITcpClientService> _client = [];
 
@@ -131,7 +131,7 @@ class DefaultIgnitionService(IDhdypz1 dhdypz1Service, IDhlc1 dhlc1Service, ITcpC
 
                 if (!_messageQueue.IsAddingCompleted)
                 {
-                    _messageQueue.Add(new($"执行电源 {item.DYBH} 顺序号 {item.LCPX} {item.ZLMC} 参数 {item.DYCS} 判定值 {item.PDTJ1} 当前电流 {GetCurrentByDevice(item.DYBH)}"));
+                    _messageQueue.Add(new($"执行电源 <span class=\"text-success\">{item.DYBH}</span> 顺序号 {item.LCPX} {item.ZLMC} 参数 {item.DYCS} 判定值 {item.PDTJ1} 当前电流 {GetCurrentByDevice(item.DYBH)}"));
                 }
 
                 if (item.CLLX == 1)
@@ -145,6 +145,22 @@ class DefaultIgnitionService(IDhdypz1 dhdypz1Service, IDhlc1 dhlc1Service, ITcpC
             }
         }
         _runningEvent.Set();
+    }
+
+    /// <summary>
+    /// <inheritdoc/>
+    /// </summary>
+    /// <param name="number"></param>
+    /// <returns></returns>
+    public bool GetStatus(string number)
+    {
+        var ret = false;
+        var v = _client.FirstOrDefault(i => i.Key.DYBH == number);
+        if (v.Value != null)
+        {
+            ret = v.Value.IsConnected;
+        }
+        return ret;
     }
 
     public LogMessage? Take()
@@ -167,6 +183,10 @@ class DefaultIgnitionService(IDhdypz1 dhdypz1Service, IDhlc1 dhlc1Service, ITcpC
             while (DateTime.Now < timeout)
             {
                 var current = GetCurrentByDevice(item.DYBH);
+                if (_messageQueue is { IsAddingCompleted: false })
+                {
+                    _messageQueue.Add(new($"执行电源 {item.DYBH} 顺序号 {item.LCPX} {item.ZLMC} 参数 {item.DYCS} 判定值 {item.PDTJ1} 当前电流 Value1 {Value1} Value2 {Value2} Value3 {Value3} Value4 {Value4}"));
+                }
                 if (current >= item.PDTJ1)
                 {
                     await Task.Delay(1000);
@@ -181,6 +201,8 @@ class DefaultIgnitionService(IDhdypz1 dhdypz1Service, IDhlc1 dhlc1Service, ITcpC
             }
             if (!valid)
             {
+                // 报警
+                TriggerAlert();
                 await CloseAll();
             }
         }
@@ -198,6 +220,10 @@ class DefaultIgnitionService(IDhdypz1 dhdypz1Service, IDhlc1 dhlc1Service, ITcpC
             {
                 count++;
                 var current = GetCurrentByDevice(item.DYBH);
+                if (_messageQueue is { IsAddingCompleted: false })
+                {
+                    _messageQueue.Add(new($"执行电源 {item.DYBH} 顺序号 {item.LCPX} {item.ZLMC} 参数 {item.DYCS} 判定值 {item.PDTJ1} 当前电流 Value1 {Value1} Value2 {Value2} Value3 {Value3} Value4 {Value4}"));
+                }
                 if (current > item.PDTJ1)
                 {
                     count++;
@@ -215,8 +241,18 @@ class DefaultIgnitionService(IDhdypz1 dhdypz1Service, IDhlc1 dhlc1Service, ITcpC
             }
             if (!valid)
             {
+                // 报警
+                TriggerAlert();
                 await CloseAll();
             }
+        }
+    }
+
+    private void TriggerAlert()
+    {
+        if (_messageQueue is { IsAddingCompleted: false })
+        {
+            _messageQueue.Add(new("异常报警"));
         }
     }
 

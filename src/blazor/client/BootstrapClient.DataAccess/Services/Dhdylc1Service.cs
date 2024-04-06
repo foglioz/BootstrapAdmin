@@ -44,6 +44,11 @@ internal class Dhlc1Service : IDhlc1
     public List<Dhlc1Entity> GetAll(Sql? sql = null)
     {
         using var db = DBManager.CreateClient();
+
+        if (sql == null)
+        {
+            sql = new Sql("select * from DHLC1");
+        }
         return db.Fetch<Dhlc1Entity>(sql);
     }
 

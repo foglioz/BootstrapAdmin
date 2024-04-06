@@ -20,6 +20,25 @@
             <Select Items="@DhsydaItems" @bind-Value="SelectedBdItem" ShowLabel="true" DisplayText="点火实验档案:"></Select>
         </div>
     </div>
+    <Divider Text="电源连接状态" class="mt-4"></Divider>
+    <div class="row g-3 form-inline row-online">
+        <div class="col-12 col-sm-6 col-lg-3">
+            <label class="form-label">001</label>
+            <Light Color="@GetColor("001")"></Light>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+            <label class="form-label">002</label>
+            <Light Color="@GetColor("002")"></Light>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+            <label class="form-label">003</label>
+            <Light Color="@GetColor("003")"></Light>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+            <label class="form-label">004</label>
+            <Light Color="@GetColor("004")"></Light>
+        </div>
+    </div>
     <Table TItem="BootstrapClient.DataAccess.Models.Dhlc1Entity" IsStriped="true" IsBordered="true"
            CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" SortString="LCPX"
            ShowSearch="true" ShowAdvancedSearch="true" IsFixedHeader="false" ShowColumnList="true" class="mt-3" ShowExtendButtons="true" IsMultipleSelect="true"

@@ -1,0 +1,7 @@
+﻿.ignite {
+    height: 100%;
+}
+
+::deep .console {
+    height: 100%;
+}

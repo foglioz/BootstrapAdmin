@@ -30,6 +30,13 @@ public interface IIgnitionService
     /// <summary>
     /// 
     /// </summary>
+    /// <param name="number"></param>
+    /// <returns></returns>
+    bool GetStatus(string number);
+
+    /// <summary>
+    /// 
+    /// </summary>
     /// <returns></returns>
     Task StopAsync();
 

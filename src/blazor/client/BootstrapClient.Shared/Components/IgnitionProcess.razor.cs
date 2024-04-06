@@ -12,34 +12,13 @@ public partial class IgnitionProcess : IDisposable
     [NotNull]
     private IIgnitionService? IgnitionService { get; set; }
 
+    [Inject]
+    [NotNull]
+    private ToastService? ToastService { get; set; }
+
     private CancellationTokenSource? _tokenSource;
 
     private List<ConsoleMessageItem> _messages = new();
-
-    /// <summary>
-    /// <inheritdoc/>
-    /// </summary>
-    /// <returns></returns>
-    protected override void OnParametersSet()
-    {
-        base.OnParametersSet();
-
-        while (true)
-        {
-            var message = IgnitionService.Take();
-            if (message.HasValue)
-            {
-                _messages.Add(new ConsoleMessageItem()
-                {
-                    Message = message.Value.Message
-                });
-            }
-            else
-            {
-                break;
-            }
-        }
-    }
 
     /// <summary>
     /// <inheritdoc/>
@@ -58,9 +37,45 @@ public partial class IgnitionProcess : IDisposable
                 while (_tokenSource is { IsCancellationRequested: false })
                 {
                     await Task.Delay(1000);
+                    await ReadMessage();
                     await InvokeAsync(StateHasChanged);
                 }
             });
+        }
+    }
+
+    private async Task ReadMessage()
+    {
+        while (true)
+        {
+            var message = IgnitionService.Take();
+            if (message.HasValue)
+            {
+                // 报警
+                if (message.Value.Message == "异常报警")
+                {
+                    await ToastService.Show(new ToastOption()
+                    {
+                        Title = "异常报警",
+                        IsAutoHide = false,
+                        Category = ToastCategory.Error,
+                        PreventDuplicates = true,
+                        ChildContent = BootstrapDynamicComponent.CreateComponent<Audio>().Render()
+                    });
+                }
+                else
+                {
+                    _messages.Add(new ConsoleMessageItem()
+                    {
+                        IsHtml = true,
+                        Message = $"{message.Value.Timestamp:yyyy-MM-dd HH:mm:ss}: {message.Value.Message}"
+                    });
+                }
+            }
+            else
+            {
+                break;
+            }
         }
     }
 

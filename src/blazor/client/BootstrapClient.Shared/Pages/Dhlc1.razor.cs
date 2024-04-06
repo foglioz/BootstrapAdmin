@@ -10,6 +10,8 @@ using System.Collections.Concurrent;
 using PetaPoco;
 using RJCP.IO.Ports;
 using BootstrapClient.Web.Shared.Extensions;
+using BootstrapBlazor.Components;
+using BootstrapClient.Web.Shared.Components;
 
 namespace BootstrapClient.Web.Shared.Pages;
 
@@ -89,6 +91,9 @@ public partial class Dhlc1
         await DialogService.ShowIgnitionDialog();
         await IgnitionService.RunAsync();
     }
+
+    private Color GetColor(string number) => IgnitionService.GetStatus(number) ? Color.Success : Color.None;
+
     private async Task LogAsync(IEnumerable<Dhlc1Entity> items)
     {
         await ToastService.Information("点火进度", $"进行点火测试……");

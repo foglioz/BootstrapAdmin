@@ -12,7 +12,6 @@ internal static class DialogServiceExtensions
     {
         Title = "点火进度",
         IsDraggable = true,
-        ShowResize = true,
         ShowMaximizeButton = true,
         Component = BootstrapDynamicComponent.CreateComponent<IgnitionProcess>()
     });
