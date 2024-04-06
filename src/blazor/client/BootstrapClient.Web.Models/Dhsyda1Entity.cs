@@ -82,7 +82,13 @@ public class Dhsyda1Entity
     [AutoGenerateColumn(Sortable = true)]
     public string? SYLJCS { get; set; }
 
-
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "是否生效")]
+    [AutoGenerateColumn(Sortable = true)]
+    [NotNull]
+    public bool YXX { get; set; }
 
 
 }

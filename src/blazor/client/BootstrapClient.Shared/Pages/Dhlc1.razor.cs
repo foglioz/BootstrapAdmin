@@ -9,6 +9,7 @@ using BootstrapClient.Web.Shared.Utils;
 using System.Collections.Concurrent;
 using PetaPoco;
 using RJCP.IO.Ports;
+using BootstrapClient.Web.Shared.Extensions;
 
 namespace BootstrapClient.Web.Shared.Pages;
 
@@ -28,6 +29,10 @@ public partial class Dhlc1
     [Inject]
     [NotNull]
     private ToastService? ToastService { get; set; }
+
+    [Inject]
+    [NotNull]
+    private DialogService? DialogService { get; set; }
 
     [Inject]
     [NotNull]
@@ -60,7 +65,7 @@ public partial class Dhlc1
     {
         base.OnInitialized();
 
-        DhsydaItems.AddRange(Dhsyda1Service.GetAll().Select(i => new SelectedItem(i.ID.ToString(), $"{i.SYBH}（{i.SYTLQXH}-{i.SYFZR}-{i.SYMS}）")));
+        DhsydaItems.AddRange(Dhsyda1Service.GetAll().Where(i => i.YXX).Select(i => new SelectedItem(i.ID.ToString(), $"{i.SYBH}（{i.SYTLQXH}-{i.SYFZR}-{i.SYMS} 第{i.SYLJCS} 次）")));
     }
 
 
@@ -81,7 +86,14 @@ public partial class Dhlc1
     private async Task RunAsync(IEnumerable<Dhlc1Entity> items)
     {
         await ToastService.Information("点火测试", $"开始进行点火测试");
-        await IgnitionService.RunAsync();
+        await DialogService.ShowIgnitionDialog();
+        //await IgnitionService.RunAsync();
+    }
+    private async Task LogAsync(IEnumerable<Dhlc1Entity> items)
+    {
+        await ToastService.Information("点火进度", $"进行点火测试……");
+        await DialogService.ShowIgnitionDialog();
+        
     }
 
     private async Task StopAsync(IEnumerable<Dhlc1Entity> items)
