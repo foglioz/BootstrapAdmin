@@ -35,5 +35,5 @@ public interface IDhlc1
     /// 获得 全部数据
     /// </summary>
     /// <returns></returns>
-    List<Dhlc1Entity> GetAll();
+    List<Dhlc1Entity> GetAll(Sql? sql = null);
 }

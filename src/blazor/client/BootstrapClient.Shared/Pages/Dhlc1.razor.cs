@@ -147,14 +147,14 @@ public partial class Dhlc1
         {
             sql.OrderBy($"{options.SortName} {options.SortOrder}");
         }
-        var items = Dhlc1Service.GetItemsByPageIndex(options.PageIndex, options.PageItems, sql);
+        var items = Dhlc1Service.GetAll(sql);
 
         // 保存数据用于下载
-        Data = items.Items;
+        Data = items;
 
         var ret = new QueryData<Dhlc1Entity>()
         {
-            Items = items.Items,
+            Items = items,
             IsAdvanceSearch = options.CustomerSearches.Any()
         };
         return Task.FromResult(ret);

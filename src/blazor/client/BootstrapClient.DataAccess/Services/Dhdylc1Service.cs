@@ -42,10 +42,10 @@ internal class Dhlc1Service : IDhlc1
     /// </summary>
 
     /// <returns></returns>
-    public List<Dhlc1Entity> GetAll()
+    public List<Dhlc1Entity> GetAll(Sql? sql = null)
     {
         using var db = DBManager.CreateClient();
-        return db.Fetch<Dhlc1Entity>();
+        return db.Fetch<Dhlc1Entity>(sql);
     }
 
     public bool SaveAsync(Dhlc1Entity item)
