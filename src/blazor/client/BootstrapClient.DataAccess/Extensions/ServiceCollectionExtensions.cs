@@ -93,6 +93,12 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IDhlc1, Dhlc1Service>();//点火电源流程
         services.AddSingleton<IDhdysf1, Dhdysf1Service>();//点火电源算法
         services.AddSingleton<IDhsyda1, Dhsyda1Service>();//点火实验档案
+        services.AddSingleton<IDhsylog1, Dhsylog1Service>();//点火实验日志
+        services.AddSingleton<ICan1v1, Can1v1Service>();//CAN遥测
+        services.AddSingleton<ICan2v1, Can2v1Service>();//CAN遥测查询1
+        services.AddSingleton<ICan1, Can1Service>();
+        services.AddSingleton<ICan3v1, Can3v1Service>();
+        services.AddSingleton<ICan2, Can2Service>();
 
         // 增加示例数据服务
         services.AddSingleton<IDummy, DummyService>();

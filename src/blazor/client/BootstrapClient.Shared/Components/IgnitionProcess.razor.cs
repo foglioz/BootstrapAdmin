@@ -6,6 +6,9 @@ using BootstrapClient.Web.Shared.Services;
 
 namespace BootstrapClient.Web.Shared.Components;
 
+/// <summary>
+/// 
+/// </summary>
 public partial class IgnitionProcess : IDisposable
 {
     [Inject]

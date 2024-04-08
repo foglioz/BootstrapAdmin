@@ -68,20 +68,35 @@ public class Dhsyda1Entity
     [AutoGenerateColumn(Sortable = true)]
     public string? SYMS { get; set; }
 
+    
+
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "实验大纲")]
+    [Display(Name = "实验预计点火次数")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? SYDG { get; set; }
+    public int DHYJCS { get; set; }
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "实验间隔时间(毫秒)")]
+    [AutoGenerateColumn(Sortable = true)]
+    public int MCDHJG { get; set; }
+
 
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "实验累计次数")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? SYLJCS { get; set; }
-
+    public int? SYLJCS { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "实验大纲")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? SYDG { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>

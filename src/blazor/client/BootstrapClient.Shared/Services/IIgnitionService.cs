@@ -2,6 +2,8 @@
 // Licensed under the LGPL License, Version 3.0. See License.txt in the project root for license information.
 // Website: https://admin.blazor.zone
 
+using BootstrapClient.DataAccess.Models;
+
 namespace BootstrapClient.Web.Shared.Services;
 
 /// <summary>
@@ -25,7 +27,7 @@ public interface IIgnitionService
     /// 
     /// </summary>
     /// <returns></returns>
-    Task RunAsync();
+    Task RunAsync(Dhsyda1Entity entity );
 
     /// <summary>
     /// 
@@ -64,6 +66,23 @@ public interface IIgnitionService
     /// 
     /// </summary>
     string? Value4 { get; set; }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    string? Vol1 { get; set; }
+    /// <summary>
+    /// 
+    /// </summary>
+    string? Vol2 { get; set; }
+    /// <summary>
+    /// 
+    /// </summary>
+    string? Vol3 { get; set; }
+    /// <summary>
+    /// 
+    /// </summary>
+    string? Vol4 { get; set; }
 
     /// <summary>
     /// 

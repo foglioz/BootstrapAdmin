@@ -54,6 +54,14 @@ public class Cllxsz2Entity
     [Display(Name = "参数类型")]
     [AutoGenerateColumn(Sortable = true)]
     public string? LX { get; set; }
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "大小端")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? DXD { get; set; }
+
     /// <summary>
     /// 获得/设置 Name
     /// </summary>

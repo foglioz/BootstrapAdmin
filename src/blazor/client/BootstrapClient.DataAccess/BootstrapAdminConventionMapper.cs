@@ -76,6 +76,10 @@ class BootstrapAdminConventionMapper : ConventionMapper
             "Dhlc1Entity" => "DHLC1",
             "Dhdysf1Entity" => "DHDYSFLX",
             "Dhsyda1Entity" => "DHSYDA",
+            "Dhsylog1Entity" => "DHSYLOG",
+            "Can1v1Entity" => "CANAPIDQ",
+            "Can2v1Entity" => "CANAPIDX1",
+            "Can3v1Entity" => "CANZLPZ",
 
             _ => $"{pocoType.Name}s"
         };

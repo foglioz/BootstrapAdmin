@@ -15,7 +15,10 @@ namespace BootstrapClient.Web.Shared.Services;
 /// <param name="dhdypz1Service"></param>
 /// <param name="dhlc1Service"></param>
 /// <param name="tcpClientFactory"></param>
-class DefaultIgnitionService(IDhdypz1 dhdypz1Service, IDhlc1 dhlc1Service, ITcpClientFactory tcpClientFactory) : IIgnitionService, IDisposable
+///  <param name="logService"></param>
+///  <param name="dhsyda1Service"></param>
+
+class DefaultIgnitionService(IDhdypz1 dhdypz1Service, IDhlc1 dhlc1Service, ITcpClientFactory tcpClientFactory , IDhsylog1 logService , IDhsyda1 dhsyda1Service) : IIgnitionService, IDisposable
 {
     public string? Value1 { get; set; }
 
@@ -24,6 +27,15 @@ class DefaultIgnitionService(IDhdypz1 dhdypz1Service, IDhlc1 dhlc1Service, ITcpC
     public string? Value3 { get; set; }
 
     public string? Value4 { get; set; }
+
+    public string? Vol1 { get; set; }
+
+    public string? Vol2 { get; set; }
+
+    public string? Vol3 { get; set; }
+
+    public string? Vol4 { get; set; }
+
 
     public bool IsConnected => _client.Count == 4 && _client.All(i => i.Value.IsConnected);
 
@@ -51,8 +63,12 @@ class DefaultIgnitionService(IDhdypz1 dhdypz1Service, IDhlc1 dhlc1Service, ITcpC
             while (!_cts.IsCancellationRequested)
             {
                 _runningEvent.WaitOne();
+
                 await ReadCurrentValue();
-                await Task.Delay(1000);
+                await Task.Delay(500);
+
+                await ReadVoltValue();
+                await Task.Delay(500);
             }
         });
     }
@@ -85,6 +101,34 @@ class DefaultIgnitionService(IDhdypz1 dhdypz1Service, IDhlc1 dhlc1Service, ITcpC
         }
     }
 
+    private async Task ReadVoltValue()
+    {
+        foreach (var item in _client)
+        {
+            var data = MessageHelper.GetBytes($"{item.Key.CXDYSSDY}\n");
+            await item.Value.SendAsync(data);
+
+            // 读取电流值
+            var vol = await item.Value.Receive(b => b.ToList().IndexOf(0x0A));
+            if (item.Key.DYBH == "001")
+            {
+                Vol1 = MessageHelper.GetString(vol);
+            }
+            else if (item.Key.DYBH == "002")
+            {
+                Vol2 = MessageHelper.GetString(vol);
+            }
+            else if (item.Key.DYBH == "003")
+            {
+                Vol3 = MessageHelper.GetString(vol);
+            }
+            else if (item.Key.DYBH == "004")
+            {
+                Vol4 = MessageHelper.GetString(vol);
+            }
+        }
+    }
+
     public Task DisconnectAsync()
     {
         foreach (var item in _client)
@@ -98,11 +142,36 @@ class DefaultIgnitionService(IDhdypz1 dhdypz1Service, IDhlc1 dhlc1Service, ITcpC
         Value2 = "";
         Value3 = "";
         Value4 = "";
+        Vol1 = "";
+        Vol2 = "";
+        Vol3 = "";
+        Vol4 = "";
         _client.Clear();
         return Task.CompletedTask;
     }
 
-    public async Task RunAsync()
+    private Dhsyda1Entity _entity;
+
+    public async Task RunAsync( Dhsyda1Entity entity)
+    {
+        _entity = entity;
+        var count = _entity.DHYJCS;
+        var interval = _entity.MCDHJG;
+       
+
+        // 点火实验累计次数 +1
+        _entity.SYLJCS += 1;
+
+        dhsyda1Service.Save(entity);
+
+        for (int index = 0; index < count; index++)
+        {
+            await RunOnceAsync();
+            await Task.Delay(interval);
+        }
+    }
+
+    private async Task RunOnceAsync()
     {
         _runningEvent.Reset();
 
@@ -129,10 +198,7 @@ class DefaultIgnitionService(IDhdypz1 dhdypz1Service, IDhlc1 dhlc1Service, ITcpC
                 await Task.Delay(200);
                 await ReadCurrentValue();
 
-                if (!_messageQueue.IsAddingCompleted)
-                {
-                    _messageQueue.Add(new($"执行电源 <span class=\"text-success\">{item.DYBH}</span> 顺序号 {item.LCPX} {item.ZLMC} 参数 {item.DYCS} 判定值 {item.PDTJ1} 当前电流 {GetCurrentByDevice(item.DYBH)}"));
-                }
+                Log(item, $"执行电源编号 <span class=\"text-success\">{item.DYBH}</span> 电源名称 <span class=\"text-success\">{item.DYMC}</span> 顺序号 {item.LCPX} {item.ZLMC} 参数 {item.DYCS} 判定值 {item.PDTJ1} 当前电流 阴极加热电源 {Value1} 阴极点火电源 {Value2} 阳极点火电源 {Value3} 励磁电源 {Value4} 当前电压 阴极加热电源 {Vol1} 阴极点火电源 {Vol2} 阳极点火电源 {Vol3} 励磁电源 {Vol4}");
 
                 if (item.CLLX == 1)
                 {
@@ -183,10 +249,8 @@ class DefaultIgnitionService(IDhdypz1 dhdypz1Service, IDhlc1 dhlc1Service, ITcpC
             while (DateTime.Now < timeout)
             {
                 var current = GetCurrentByDevice(item.DYBH);
-                if (_messageQueue is { IsAddingCompleted: false })
-                {
-                    _messageQueue.Add(new($"执行电源 {item.DYBH} 顺序号 {item.LCPX} {item.ZLMC} 参数 {item.DYCS} 判定值 {item.PDTJ1} 当前电流 Value1 {Value1} Value2 {Value2} Value3 {Value3} Value4 {Value4}"));
-                }
+                Log(item, $"执行电源编号 <span class=\"text-success\">{item.DYBH}</span> 电源名称 <span class=\"text-success\">{item.DYMC}</span> 顺序号 {item.LCPX} {item.ZLMC} 参数 {item.DYCS} 判定值 {item.PDTJ1} 当前电流 阴极加热电源 {Value1} 阴极点火电源 {Value2} 阳极点火电源 {Value3} 励磁电源 {Value4} 当前电压 阴极加热电源 {Vol1} 阴极点火电源 {Vol2} 阳极点火电源 {Vol3} 励磁电源 {Vol4}");
+
                 if (current >= item.PDTJ1)
                 {
                     await Task.Delay(1000);
@@ -208,6 +272,7 @@ class DefaultIgnitionService(IDhdypz1 dhdypz1Service, IDhlc1 dhlc1Service, ITcpC
         }
     }
 
+
     private async Task CheckCurrent2(Dhlc1Entity item)
     {
         var valid = false;
@@ -220,10 +285,7 @@ class DefaultIgnitionService(IDhdypz1 dhdypz1Service, IDhlc1 dhlc1Service, ITcpC
             {
                 count++;
                 var current = GetCurrentByDevice(item.DYBH);
-                if (_messageQueue is { IsAddingCompleted: false })
-                {
-                    _messageQueue.Add(new($"执行电源 {item.DYBH} 顺序号 {item.LCPX} {item.ZLMC} 参数 {item.DYCS} 判定值 {item.PDTJ1} 当前电流 Value1 {Value1} Value2 {Value2} Value3 {Value3} Value4 {Value4}"));
-                }
+                Log(item, $"执行电源编号 <span class=\"text-success\">{item.DYBH}</span> 电源名称 <span class=\"text-success\">{item.DYMC}</span> 顺序号 {item.LCPX} {item.ZLMC} 参数 {item.DYCS} 判定值 {item.PDTJ1} 当前电流 阴极加热电源 {Value1} 阴极点火电源 {Value2} 阳极点火电源 {Value3} 励磁电源 {Value4} 当前电压 阴极加热电源 {Vol1} 阴极点火电源 {Vol2} 阳极点火电源 {Vol3} 励磁电源 {Vol4}");
                 if (current > item.PDTJ1)
                 {
                     count++;
@@ -247,6 +309,49 @@ class DefaultIgnitionService(IDhdypz1 dhdypz1Service, IDhlc1 dhlc1Service, ITcpC
             }
         }
     }
+
+
+    private void Log(Dhlc1Entity item, string message)
+    {
+        if (_messageQueue is { IsAddingCompleted: false })
+        {
+            _messageQueue.Add(new(message));
+
+            // 记录数据库日志
+
+            logService.Save(new Dhsylog1Entity()
+            {
+                YID = _entity.ID ,//档案选定值同步
+                SYBH = item.DYBH ,
+                LJCS = _entity.SYLJCS,
+                LCPX = item.LCPX,
+                DQZXDYBH = item.DYBH,
+                DQZXDYMC = item.DYMC,
+                
+                ZLMC = item.ZLMC,
+                DYCS = item.DYCS,
+                PDTJ1 = item.PDTJ1,
+                DYBH001 = $"001",
+                DYMC001 = $"阴极加热电源",
+                DYSSDY001 = Vol1,
+                DYSSDL001 = Value1,
+                DYBH002 = $"002",
+                DYMC002 = $"阴极点火电源",
+                DYSSDY002 = Vol2,
+                DYSSDL002 = Value2,
+                DYBH003 = $"003",
+                DYMC003 = $"阳极点火电源",
+                DYSSDY003 = Vol3,
+                DYSSDL003 = Value3,
+                DYBH004 = $"004",
+                DYMC004 = $"励磁电源",
+                DYSSDY004 = Vol4,
+                DYSSDL004 = Value4,
+                TIME = DateTime.Now
+            });
+        }
+    }
+
 
     private void TriggerAlert()
     {
@@ -384,9 +489,16 @@ class DefaultIgnitionService(IDhdypz1 dhdypz1Service, IDhlc1 dhlc1Service, ITcpC
         GC.SuppressFinalize(this);
     }
 }
+/// <summary>
+/// 
+/// </summary>
 
 public struct LogMessage
 {
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="message"></param>
     public LogMessage(string message)
     {
         Timestamp = DateTimeOffset.Now;

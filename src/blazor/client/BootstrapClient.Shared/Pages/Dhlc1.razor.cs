@@ -35,6 +35,8 @@ public partial class Dhlc1
     [Inject]
     [NotNull]
     private DialogService? DialogService { get; set; }
+    [NotNull]
+    private List<Dhdypz1Entity>? Itemsa { get; set; }
 
     [Inject]
     [NotNull]
@@ -67,7 +69,7 @@ public partial class Dhlc1
     {
         base.OnInitialized();
 
-        DhsydaItems.AddRange(Dhsyda1Service.GetAll().Where(i => i.YXX).Select(i => new SelectedItem(i.ID.ToString(), $"{i.SYBH}（{i.SYTLQXH}-{i.SYFZR}-{i.SYMS} 第{i.SYLJCS} 次）")));
+        DhsydaItems.AddRange(Dhsyda1Service.GetAll().Where(i => i.YXX).Select(i => new SelectedItem(i.ID.ToString(), $"{i.SYBH}（{i.SYTLQXH}-{i.SYFZR}-{i.SYMS} 预计：{i.DHYJCS} 次 每次间隔：{i.MCDHJG} ms 累计第 {i.SYLJCS} 次）")));
     }
 
 
@@ -89,7 +91,12 @@ public partial class Dhlc1
     {
         await ToastService.Information("点火测试", $"开始进行点火测试");
         await DialogService.ShowIgnitionDialog();
-        await IgnitionService.RunAsync();
+
+        var item = Dhsyda1Service.GetAll().Find(i => i.ID == SelectedBdItem);
+        if (item != null)
+        {
+            await IgnitionService.RunAsync(item);
+        }
     }
 
     private Color GetColor(string number) => IgnitionService.GetStatus(number) ? Color.Success : Color.None;
