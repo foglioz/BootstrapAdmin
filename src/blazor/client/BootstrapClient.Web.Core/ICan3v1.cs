@@ -37,5 +37,4 @@ public interface ICan3v1
     /// <param name="sql"></param>
     /// <returns></returns>
     List<Can3v1Entity> GetAll(Sql sql);
-
 }

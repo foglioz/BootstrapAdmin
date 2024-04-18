@@ -108,6 +108,18 @@ public partial class Dhlc1
         
     }
 
+    private async Task TestAlertAsync(IEnumerable<Dhlc1Entity> items)
+    {
+        await ToastService.Show(new ToastOption()
+        {
+            Title = "异常报警",
+            IsAutoHide = false,
+            Category = ToastCategory.Error,
+            PreventDuplicates = true,
+            ChildContent = BootstrapDynamicComponent.CreateComponent<Audio>().Render()
+        });
+    }
+
     private async Task StopAsync(IEnumerable<Dhlc1Entity> items)
     {
         await IgnitionService.StopAsync();

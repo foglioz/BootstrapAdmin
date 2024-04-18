@@ -67,6 +67,7 @@
             <TableToolbarButton TItem="BootstrapClient.DataAccess.Models.Dhlc1Entity" Color="Color.Danger" Icon="fa-fw fa-solid fa-floppy-disk" Text="断开所有电源" OnClickCallback="@DisconnectAsync" />
             <TableToolbarButton TItem="BootstrapClient.DataAccess.Models.Dhlc1Entity" Color="Color.Success" Icon="fa-fw fa-solid fa-floppy-disk" Text="开始点火" OnClickCallback="@RunAsync" IsDisabledCallback="_ => !IgnitionService.IsConnected" />
             <TableToolbarButton TItem="BootstrapClient.DataAccess.Models.Dhlc1Entity" Color="Color.Primary" Icon="fa-fw fa-solid fa-floppy-disk" Text="点火进度" OnClickCallback="@LogAsync" IsDisabledCallback="_ => !IgnitionService.IsConnected" />
+            <TableToolbarButton TItem="BootstrapClient.DataAccess.Models.Dhlc1Entity" Color="Color.Warning" Icon="fa-fw fa-solid fa-floppy-disk" Text="异常报警测试" OnClickCallback="@TestAlertAsync" IsDisabledCallback="_ => IgnitionService.IsConnected" />
             <TableToolbarButton TItem="BootstrapClient.DataAccess.Models.Dhlc1Entity" Color="Color.Danger" Icon="fa-fw fa-solid fa-floppy-disk" Text="急停关闭所有电源" OnClickCallback="@StopAsync" IsDisabledCallback="_ => !IgnitionService.IsConnected" />
         </TableToolbarTemplate>
         <ExportButtonDropdownTemplate>

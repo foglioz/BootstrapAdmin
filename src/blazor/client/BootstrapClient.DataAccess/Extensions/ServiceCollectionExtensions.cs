@@ -99,6 +99,14 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<ICan1, Can1Service>();
         services.AddSingleton<ICan3v1, Can3v1Service>();
         services.AddSingleton<ICan2, Can2Service>();
+        services.AddSingleton<ICanlanpz1, Canlanpz1Service>();
+        services.AddSingleton<ICan4v1, Can4v1Service>();
+        services.AddSingleton<ICan5v1, Can5v1Service>();
+        services.AddSingleton<ICan6v1, Can6v1Service>();
+        services.AddSingleton<ICan7v1, Can7v1Service>();
+        services.AddSingleton<ICan8v1, Can8v1Service>();
+        services.AddSingleton<ICan9v1, Can9v1Service>();
+        services.AddSingleton<ICan10v1, Can10v1Service>();
 
         // 增加示例数据服务
         services.AddSingleton<IDummy, DummyService>();

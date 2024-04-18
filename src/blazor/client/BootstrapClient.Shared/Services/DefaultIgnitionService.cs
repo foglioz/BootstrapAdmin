@@ -18,7 +18,7 @@ namespace BootstrapClient.Web.Shared.Services;
 ///  <param name="logService"></param>
 ///  <param name="dhsyda1Service"></param>
 
-class DefaultIgnitionService(IDhdypz1 dhdypz1Service, IDhlc1 dhlc1Service, ITcpClientFactory tcpClientFactory , IDhsylog1 logService , IDhsyda1 dhsyda1Service) : IIgnitionService, IDisposable
+class DefaultIgnitionService(IDhdypz1 dhdypz1Service, IDhlc1 dhlc1Service, ITcpClientFactory tcpClientFactory, IDhsylog1 logService, IDhsyda1 dhsyda1Service) : IIgnitionService, IDisposable
 {
     public string? Value1 { get; set; }
 
@@ -152,12 +152,12 @@ class DefaultIgnitionService(IDhdypz1 dhdypz1Service, IDhlc1 dhlc1Service, ITcpC
 
     private Dhsyda1Entity _entity;
 
-    public async Task RunAsync( Dhsyda1Entity entity)
+    public async Task RunAsync(Dhsyda1Entity entity)
     {
         _entity = entity;
         var count = _entity.DHYJCS;
         var interval = _entity.MCDHJG;
-       
+
 
         // 点火实验累计次数 +1
         _entity.SYLJCS += 1;
@@ -166,12 +166,12 @@ class DefaultIgnitionService(IDhdypz1 dhdypz1Service, IDhlc1 dhlc1Service, ITcpC
 
         for (int index = 0; index < count; index++)
         {
-            await RunOnceAsync();
+            await RunOnceAsync(index + 1);
             await Task.Delay(interval);
         }
     }
 
-    private async Task RunOnceAsync()
+    private async Task RunOnceAsync(int index)
     {
         _runningEvent.Reset();
 
@@ -198,15 +198,15 @@ class DefaultIgnitionService(IDhdypz1 dhdypz1Service, IDhlc1 dhlc1Service, ITcpC
                 await Task.Delay(200);
                 await ReadCurrentValue();
 
-                Log(item, $"执行电源编号 <span class=\"text-success\">{item.DYBH}</span> 电源名称 <span class=\"text-success\">{item.DYMC}</span> 顺序号 {item.LCPX} {item.ZLMC} 参数 {item.DYCS} 判定值 {item.PDTJ1} 当前电流 阴极加热电源 {Value1} 阴极点火电源 {Value2} 阳极点火电源 {Value3} 励磁电源 {Value4} 当前电压 阴极加热电源 {Vol1} 阴极点火电源 {Vol2} 阳极点火电源 {Vol3} 励磁电源 {Vol4}");
+                Log(index, item, $"<div>第 {index}次  执行电源编号： <span class=\"text-success\">{item.DYBH}</span> 执行电源名称： <span class=\"text-success\">{item.DYMC}</span></div> <div>顺序号 {item.LCPX} {item.ZLMC} 参数 {item.DYCS} 判定值 {item.PDTJ1} <span class=\"text-success\">当前电流</span> 阴极加热电源 {Value1} 阴极点火电源 {Value2} 阳极点火电源 {Value3} 励磁电源 {Value4} <span class=\"text-success\">当前电压</span> 阴极加热电源 {Vol1} 阴极点火电源 {Vol2} 阳极点火电源 {Vol3} 励磁电源 {Vol4}</div>");
 
                 if (item.CLLX == 1)
                 {
-                    await CheckCurrent1(item);
+                    await CheckCurrent1(index, item);
                 }
                 else if (item.CLLX == 2)
                 {
-                    await CheckCurrent2(item);
+                    await CheckCurrent2(index, item);
                 }
             }
         }
@@ -239,7 +239,7 @@ class DefaultIgnitionService(IDhdypz1 dhdypz1Service, IDhlc1 dhlc1Service, ITcpC
         return ret;
     }
 
-    private async Task CheckCurrent1(Dhlc1Entity item)
+    private async Task CheckCurrent1(int index, Dhlc1Entity item)
     {
         var valid = false;
         var interval = Math.Max(0, item.DYYS);
@@ -249,7 +249,7 @@ class DefaultIgnitionService(IDhdypz1 dhdypz1Service, IDhlc1 dhlc1Service, ITcpC
             while (DateTime.Now < timeout)
             {
                 var current = GetCurrentByDevice(item.DYBH);
-                Log(item, $"执行电源编号 <span class=\"text-success\">{item.DYBH}</span> 电源名称 <span class=\"text-success\">{item.DYMC}</span> 顺序号 {item.LCPX} {item.ZLMC} 参数 {item.DYCS} 判定值 {item.PDTJ1} 当前电流 阴极加热电源 {Value1} 阴极点火电源 {Value2} 阳极点火电源 {Value3} 励磁电源 {Value4} 当前电压 阴极加热电源 {Vol1} 阴极点火电源 {Vol2} 阳极点火电源 {Vol3} 励磁电源 {Vol4}");
+                Log(index, item, $"<div>第 {index}次  执行电源编号： <span class=\"text-success\">{item.DYBH}</span> 执行电源名称： <span class=\"text-success\">{item.DYMC}</span></div> <div>顺序号 {item.LCPX} {item.ZLMC} 参数 {item.DYCS} 判定值 {item.PDTJ1} <span class=\"text-success\">当前电流</span> 阴极加热电源 {Value1} 阴极点火电源 {Value2} 阳极点火电源 {Value3} 励磁电源 {Value4} <span class=\"text-success\">当前电压</span> 阴极加热电源 {Vol1} 阴极点火电源 {Vol2} 阳极点火电源 {Vol3} 励磁电源 {Vol4}</div>");
 
                 if (current >= item.PDTJ1)
                 {
@@ -273,7 +273,7 @@ class DefaultIgnitionService(IDhdypz1 dhdypz1Service, IDhlc1 dhlc1Service, ITcpC
     }
 
 
-    private async Task CheckCurrent2(Dhlc1Entity item)
+    private async Task CheckCurrent2(int index, Dhlc1Entity item)
     {
         var valid = false;
         var interval = Math.Max(0, item.DYYS);
@@ -285,7 +285,7 @@ class DefaultIgnitionService(IDhdypz1 dhdypz1Service, IDhlc1 dhlc1Service, ITcpC
             {
                 count++;
                 var current = GetCurrentByDevice(item.DYBH);
-                Log(item, $"执行电源编号 <span class=\"text-success\">{item.DYBH}</span> 电源名称 <span class=\"text-success\">{item.DYMC}</span> 顺序号 {item.LCPX} {item.ZLMC} 参数 {item.DYCS} 判定值 {item.PDTJ1} 当前电流 阴极加热电源 {Value1} 阴极点火电源 {Value2} 阳极点火电源 {Value3} 励磁电源 {Value4} 当前电压 阴极加热电源 {Vol1} 阴极点火电源 {Vol2} 阳极点火电源 {Vol3} 励磁电源 {Vol4}");
+                Log(index, item, $"<div>第 {index}次  执行电源编号： <span class=\"text-success\">{item.DYBH}</span> 执行电源名称： <span class=\"text-success\">{item.DYMC}</span></div> <div>顺序号 {item.LCPX} {item.ZLMC} 参数 {item.DYCS} 判定值 {item.PDTJ1} <span class=\"text-success\">当前电流</span> 阴极加热电源 {Value1} 阴极点火电源 {Value2} 阳极点火电源 {Value3} 励磁电源 {Value4} <span class=\"text-success\">当前电压</span> 阴极加热电源 {Vol1} 阴极点火电源 {Vol2} 阳极点火电源 {Vol3} 励磁电源 {Vol4}</div>");
                 if (current > item.PDTJ1)
                 {
                     count++;
@@ -311,7 +311,7 @@ class DefaultIgnitionService(IDhdypz1 dhdypz1Service, IDhlc1 dhlc1Service, ITcpC
     }
 
 
-    private void Log(Dhlc1Entity item, string message)
+    private void Log(int index, Dhlc1Entity item, string message)
     {
         if (_messageQueue is { IsAddingCompleted: false })
         {
@@ -321,13 +321,13 @@ class DefaultIgnitionService(IDhdypz1 dhdypz1Service, IDhlc1 dhlc1Service, ITcpC
 
             logService.Save(new Dhsylog1Entity()
             {
-                YID = _entity.ID ,//档案选定值同步
-                SYBH = item.DYBH ,
+                YID = _entity.ID,//档案选定值同步
+                SYBH = item.DYBH,
                 LJCS = _entity.SYLJCS,
                 LCPX = item.LCPX,
                 DQZXDYBH = item.DYBH,
                 DQZXDYMC = item.DYMC,
-                
+                BCLJCS = index,
                 ZLMC = item.ZLMC,
                 DYCS = item.DYCS,
                 PDTJ1 = item.PDTJ1,

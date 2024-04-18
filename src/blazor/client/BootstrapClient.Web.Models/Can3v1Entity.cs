@@ -13,7 +13,6 @@ namespace BootstrapClient.DataAccess.Models;
 /// </summary>
 [TableName("CANZLPZ")]
 [PrimaryKey("ID")]
-
 public class Can3v1Entity
 {
     /// <summary>
@@ -35,7 +34,7 @@ public class Can3v1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "参数名称")]
+    [Display(Name = "指令名称")]
     [AutoGenerateColumn(Sortable = true, Width = 300)]
     public string? ZLMC { get; set; }
 
@@ -43,35 +42,35 @@ public class Can3v1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "参数偏移")]
+    [Display(Name = "指令代码")]
     [AutoGenerateColumn(Sortable = true)]
     public string? ZLDM { get; set; }
 
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "参数掩码")]
+    [Display(Name = "指令长度")]
     [AutoGenerateColumn(Sortable = true)]
     public string? ZLCD { get; set; }
 
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "处理类型")]
+    [Display(Name = "指令数据")]
     [AutoGenerateColumn(Sortable = true)]
-    public int? ZLSJ { get; set; }
+    public string? ZLSJ { get; set; }
 
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "处理方法")]
+    [Display(Name = "APID")]
     [AutoGenerateColumn(Sortable = true)]
     public string? APID { get; set; }
    
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "工程值")]
+    [Display(Name = "CANID")]
     [AutoGenerateColumn(Sortable = true)]
     public string? CANID { get; set; }
 

@@ -69,4 +69,24 @@ public static class MessageHelper
     /// <param name="buffer"></param>
     /// <returns></returns>
     public static string GetString(IEnumerable<byte> buffer) => Encoding.ASCII.GetString(buffer.ToArray());
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="hexString"></param>
+    /// <param name="splitLength"></param>
+    /// <returns></returns>
+    public static List<string> SplitHexString(string hexString, int splitLength)
+    {
+        List<string> hexDigits = new List<string>();
+
+        for (int i = 0; i < hexString.Length; i += splitLength)
+        {
+            int length = Math.Min(splitLength, hexString.Length - i);
+            string hexDigit = hexString.Substring(i, length);
+            hexDigits.Add(hexDigit);
+        }
+
+        return hexDigits;
+    }
 }

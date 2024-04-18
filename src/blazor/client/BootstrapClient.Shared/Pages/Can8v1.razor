@@ -1,0 +1,34 @@
+﻿@using BootstrapClient.Web.Core
+@using BootstrapClient.Web.Shared.Components
+@page "/Can8v1"
+
+<Table TItem="BootstrapClient.DataAccess.Models.Can8v1Entity" IsStriped="true" IsBordered="true" AutoRefreshInterval="2000" IsAutoRefresh="true" 
+       CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" IsExtendButtonsInRowHeader="true" PageItemsSource="new int [] { 100,1000,20000,30000,40000}"
+       ShowSearch="true" ShowAdvancedSearch="true" IsFixedHeader="true" ShowColumnList="true" class="table-mesh" ShowExtendButtons="true" IsMultipleSelect="true"
+       ShowToolbar="true" ShowAddButton="true" ShowEditButton="true" ShowDeleteButton="true" OnSaveAsync="OnSaveAsync" OnQueryAsync="@OnQueryAsync"  OnDeleteAsync="OnDeleteAsync"  ShowExportButton="true" @ref="TableCan8v1">
+    <CustomerSearchTemplate>
+        @if (context is Can8v1SearchModel searchModel)
+        {
+            <Can8v1Search @bind-Value="@searchModel"></Can8v1Search>
+        }
+    </CustomerSearchTemplate>
+    <TableColumns>
+        <TableColumn @bind-Field="@context.DQBJ">
+            <Template Context="v">
+                <div class="table-cell">
+                    @if (true)
+                    {
+                        <Light Color="Color.None"></Light>
+                    }
+@*                     else
+                    {
+                        <Light Color="Color.Danger"></Light>
+                    }
+ *@                </div>
+            </Template>
+        </TableColumn>
+    </TableColumns>
+    <ExportButtonDropdownTemplate>
+        <DownloadDropdown Context="context" ExportExcelAsync="ExportExcelAsync" DownloadFileName="@FileName" />
+    </ExportButtonDropdownTemplate>
+</Table>

@@ -42,7 +42,12 @@ public class Dhsylog1Entity
     [Display(Name = "实验累计次数")]
     [AutoGenerateColumn(Sortable = true)]
     public int? LJCS { get; set; }
-
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "本次实验累计次数")]
+    [AutoGenerateColumn(Sortable = true)]
+    public int? BCLJCS { get; set; }
 
 
     /// <summary>
@@ -134,7 +139,7 @@ public class Dhsylog1Entity
     public string? DYSSDY002 { get; set; }
     // <summary>
     /// 获得/设置 Name
-    /// </summary>
+    ///</summary>
     [Display(Name = "电源实时电流002")]
     [AutoGenerateColumn(Sortable = true)]
     public string? DYSSDL002 { get; set; }
