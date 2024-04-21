@@ -2,6 +2,8 @@
 // Licensed under the LGPL License, Version 3.0. See License.txt in the project root for license information.
 // Website: https://admin.blazor.zone
 
+using System.Collections.Concurrent;
+
 namespace BootstrapClient.Web.Shared.Services;
 
 /// <summary>
@@ -12,15 +14,20 @@ public interface ICanService
     /// <summary>
     /// 
     /// </summary>
-    bool IsConnected { get; }
+    ITcpClientService? GetClient(string ip, int port);
 
     /// <summary>
     /// 
     /// </summary>
-    void Start();
+    void Connect(string ip, int port);
 
     /// <summary>
     /// 
     /// </summary>
-    void Stop();
+    void Disconnect(string ip, int port);
+
+    /// <summary>
+    /// 
+    /// </summary>
+    void DisconnectAll();
 }

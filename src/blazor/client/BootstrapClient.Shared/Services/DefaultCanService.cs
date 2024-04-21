@@ -11,14 +11,24 @@ class DefaultCanService(ICanlanpz1 lanConfigService) : ICanService
 {
     private readonly ConcurrentDictionary<string, ITcpClientService> _clients = new();
 
-    public bool IsConnected => _clients.Count > 0 && _clients.All(i => i.Value.IsConnected);
+    public ITcpClientService? GetClient(string ip, int port)
+    {
+        ITcpClientService? client = null;
+        _clients.TryGetValue($"{ip}:{port}", out client);
+        return client;
+    }
 
-    public void Start()
+    public void Connect(string ip, int port)
     {
 
     }
 
-    public void Stop()
+    public void Disconnect(string ip, int port)
+    {
+
+    }
+
+    public void DisconnectAll()
     {
 
     }

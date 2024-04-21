@@ -71,14 +71,25 @@ public partial class Can3v1
     }
 
 
-    private void OnClickStartButton()
+    private void OnClickStartButton(Canlanpz1Entity item)
     {
-        CanService.Start();
+        CanService.Connect(item.CANIP, item.CANPORT);
     }
 
-    private void OnClickStopButton()
+    private void OnClickStopButton(Canlanpz1Entity item)
     {
-        CanService.Stop();
+        CanService.Disconnect(item.CANIP, item.CANPORT);
+    }
+
+    private Color GetColor(Canlanpz1Entity item)
+    {
+        var color = Color.None;
+        var client = CanService.GetClient(item.CANIP, item.CANPORT);
+        if (client != null)
+        {
+            color = client.IsConnected ? Color.Success : Color.None;
+        }
+        return color;
     }
 
     private void OnClickSend()
