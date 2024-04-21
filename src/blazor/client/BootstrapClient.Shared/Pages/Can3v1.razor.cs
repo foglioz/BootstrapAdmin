@@ -71,9 +71,9 @@ public partial class Can3v1
     }
 
 
-    private void OnClickStartButton(Canlanpz1Entity item)
+    private async Task OnClickStartButton(Canlanpz1Entity item)
     {
-        CanService.Connect(item.CANIP, item.CANPORT);
+        await CanService.ConnectAsync(item.CANIP, item.CANPORT);
     }
 
     private void OnClickStopButton(Canlanpz1Entity item)

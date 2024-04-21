@@ -19,7 +19,7 @@ public interface ICanService
     /// <summary>
     /// 
     /// </summary>
-    void Connect(string ip, int port);
+    Task ConnectAsync(string ip, int port);
 
     /// <summary>
     /// 

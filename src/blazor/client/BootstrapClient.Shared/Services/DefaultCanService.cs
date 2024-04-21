@@ -13,19 +13,26 @@ class DefaultCanService(ICanlanpz1 lanConfigService) : ICanService
 
     public ITcpClientService? GetClient(string ip, int port)
     {
-        ITcpClientService? client = null;
+        ITcpClientService? client;
         _clients.TryGetValue($"{ip}:{port}", out client);
         return client;
     }
 
-    public void Connect(string ip, int port)
+    public async Task ConnectAsync(string ip, int port)
     {
-
+        var client = _clients.GetOrAdd($"{ip}:{port}", key => new DefaultTcpClientService());
+        if (!client.IsConnected)
+        {
+            await client.ConnectAsync(ip, port);
+        }
     }
 
     public void Disconnect(string ip, int port)
     {
-
+        if (_clients.TryGetValue($"{ip}:{port}", out var client))
+        {
+            client.Close();
+        }
     }
 
     public void DisconnectAll()
