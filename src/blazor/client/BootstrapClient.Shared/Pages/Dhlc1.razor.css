@@ -2,10 +2,6 @@
     --bb-row-label-width: 190px;
 }
 
-.row-online ::deep [data-bs-toggle="tooltip"] {
-    padding: 7px 0;
-}
-
 .row-online .form-label {
     text-align: end;
 }

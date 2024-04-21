@@ -58,34 +58,27 @@ public partial class Can1
 
     private bool File1Clear { get; set; }
     private bool File2Clear { get; set; }
-   
+    private bool File3Clear { get; set; }
+    private bool File4Clear { get; set; }
+    private bool File5Clear { get; set; }
+    private bool File6Clear { get; set; }
+
+    private bool File7Clear { get; set; }
 
 
 
-
-
-    //public class UserAccount
-    //{
-
-    //    public string TYPE { get; set; }
-    //    //public string Process(Hold/Hold lot release/Normal release) { get; set; }
-    //    public DateTime BoD { get; set; }
-    //    public int Age { get; set; }
-    //    public bool VIP { get; set; }
-    //    public decimal Points { get; set; }
-    //}
 
     [Inject]
     [NotNull]
     private ICan1? Can1Service { get; set; }
 
 
-    private async Task SaveToFile(UploadFile file)
+    private async Task SaveToFile1(UploadFile file)
     {
         if (File1Clear)
         {
             // File1Clear 为真时需要先删除所有数据再插入
-            Can1Service.Truncate();
+            Can1Service.Truncate1();
         }
 
         // Server Side 使用
@@ -99,7 +92,7 @@ public partial class Can1
         {
             await ToastService.Success("上传文件", "文件保存成功");
             await ToastService.Success("导入文件", "开始导入文件 ...");
-            await ImportFile(fileName);
+            await ImportFile1(fileName);
         }
         else
         {
@@ -110,7 +103,7 @@ public partial class Can1
         // MiniExcelLibs.MiniExcel.Query
     }
 
-    private Task ImportFile(string fileName) => Task.Run(() =>
+    private Task ImportFile1(string fileName) => Task.Run(() =>
     {
         using var fs = File.OpenRead(fileName);
         var rows = fs.Query(startCell: "A2").ToList();
@@ -149,6 +142,7 @@ public partial class Can1
             }
         }
     });
+
 
 
     private async Task SaveToFile2(UploadFile file)
@@ -222,12 +216,362 @@ public partial class Can1
     });
 
 
+    private async Task SaveToFile3(UploadFile file)
+    {
+        if (File3Clear)
+        {
+            // File1Clear 为真时需要先删除所有数据再插入
+            Can1Service.Truncate3();
+        }
 
-  
+        // Server Side 使用
+        // Web Assembly 模式下必须使用 webapi 方式去保存文件到服务器或者数据库中
+        // 生成写入文件名称
+        var fileName = Path.Combine(WebHost.WebRootPath, $"upload\\CANAPIDS\\{DateTimeOffset.Now:yyyyMMdd}", $"CANAPIDS-{file.OriginFileName}");
+
+        var ret = await file.SaveToFileAsync(fileName, file.Size);
+
+        if (ret)
+        {
+            await ToastService.Success("上传文件", "文件保存成功");
+            await ToastService.Success("导入文件", "开始导入文件 ...");
+            await ImportFile3(fileName);
+        }
+        else
+        {
+            await ToastService.Error("上传文件", "文件保存失败");
+        }
+
+
+        // MiniExcelLibs.MiniExcel.Query
+    }
+
+    private Task ImportFile3(string fileName) => Task.Run(() =>
+    {
+        using var fs = File.OpenRead(fileName);
+        var rows = fs.Query(startCell: "A2").ToList();
+
+        // 构造 DataTable
+        var dt = new DataTable();
+        dt.Columns.Add(new DataColumn("CSDH", typeof(string)));
+        dt.Columns.Add(new DataColumn("CSMC", typeof(string)));
+        dt.Columns.Add(new DataColumn("CSPY", typeof(string)));
+        dt.Columns.Add(new DataColumn("CSYM", typeof(string)));
+        dt.Columns.Add(new DataColumn("CLLX", typeof(string)));
+        dt.Columns.Add(new DataColumn("CLBF", typeof(string)));
+        dt.Columns.Add(new DataColumn("ZDZ", typeof(string)));
+        dt.Columns.Add(new DataColumn("ZXZ", typeof(string)));
+        dt.Columns.Add(new DataColumn("BBS", typeof(string)));
+        dt.Columns.Add(new DataColumn("FileName", typeof(string)));
+
+        var url1 = fileName.Replace(WebHost.WebRootPath, "").Replace("\\", "/");
+
+
+        for (var index = 0; index < rows.Count; index += 1)
+        {
+            dt.Rows.Add(rows[index].A, rows[index].B, rows[index].C, rows[index].D, rows[index].E, rows[index].F, rows[index].G, rows[index].H, rows[index].I, url1);
+        }
+        dt.AcceptChanges();
+
+        if (dt.Rows.Count > 0)
+        {
+            // 插入数据库
+            var connString = Configuration.GetConnectionString("zxrh");
+            if (!string.IsNullOrEmpty(connString))
+            {
+                using var bulkCopy = new SqlBulkCopy(connString);
+                bulkCopy.DestinationTableName = "CANAPIDS";
+                bulkCopy.WriteToServer(dt);
+            }
+        }
+    });
+
+
+    private async Task SaveToFile4(UploadFile file)
+    {
+        if (File4Clear)
+        {
+            // File1Clear 为真时需要先删除所有数据再插入
+            Can1Service.Truncate4();
+        }
+
+        // Server Side 使用
+        // Web Assembly 模式下必须使用 webapi 方式去保存文件到服务器或者数据库中
+        // 生成写入文件名称
+        var fileName = Path.Combine(WebHost.WebRootPath, $"upload\\CANAPIDPQ\\{DateTimeOffset.Now:yyyyMMdd}", $"CANAPIDPQ-{file.OriginFileName}");
+
+        var ret = await file.SaveToFileAsync(fileName, file.Size);
+
+        if (ret)
+        {
+            await ToastService.Success("上传文件", "文件保存成功");
+            await ToastService.Success("导入文件", "开始导入文件 ...");
+            await ImportFile4(fileName);
+        }
+        else
+        {
+            await ToastService.Error("上传文件", "文件保存失败");
+        }
+
+
+        // MiniExcelLibs.MiniExcel.Query
+    }
+
+    private Task ImportFile4(string fileName) => Task.Run(() =>
+    {
+        using var fs = File.OpenRead(fileName);
+        var rows = fs.Query(startCell: "A2").ToList();
+
+        // 构造 DataTable
+        var dt = new DataTable();
+        dt.Columns.Add(new DataColumn("CSDH", typeof(string)));
+        dt.Columns.Add(new DataColumn("CSMC", typeof(string)));
+        dt.Columns.Add(new DataColumn("CSPY", typeof(string)));
+        dt.Columns.Add(new DataColumn("CSYM", typeof(string)));
+        dt.Columns.Add(new DataColumn("CLLX", typeof(string)));
+        dt.Columns.Add(new DataColumn("CLBF", typeof(string)));
+        dt.Columns.Add(new DataColumn("ZDZ", typeof(string)));
+        dt.Columns.Add(new DataColumn("ZXZ", typeof(string)));
+        dt.Columns.Add(new DataColumn("BBS", typeof(string)));
+        dt.Columns.Add(new DataColumn("FileName", typeof(string)));
+
+        var url1 = fileName.Replace(WebHost.WebRootPath, "").Replace("\\", "/");
+
+
+        for (var index = 0; index < rows.Count; index += 1)
+        {
+            dt.Rows.Add(rows[index].A, rows[index].B, rows[index].C, rows[index].D, rows[index].E, rows[index].F, rows[index].G, rows[index].H, rows[index].I, url1);
+        }
+        dt.AcceptChanges();
+
+        if (dt.Rows.Count > 0)
+        {
+            // 插入数据库
+            var connString = Configuration.GetConnectionString("zxrh");
+            if (!string.IsNullOrEmpty(connString))
+            {
+                using var bulkCopy = new SqlBulkCopy(connString);
+                bulkCopy.DestinationTableName = "CANAPIDPQ";
+                bulkCopy.WriteToServer(dt);
+            }
+        }
+    });
 
 
 
+    private async Task SaveToFile5(UploadFile file)
+    {
+        if (File5Clear)
+        {
+            // File1Clear 为真时需要先删除所有数据再插入
+            Can1Service.Truncate5();
+        }
 
+        // Server Side 使用
+        // Web Assembly 模式下必须使用 webapi 方式去保存文件到服务器或者数据库中
+        // 生成写入文件名称
+        var fileName = Path.Combine(WebHost.WebRootPath, $"upload\\CANAPIDX2\\{DateTimeOffset.Now:yyyyMMdd}", $"CANAPIDX2-{file.OriginFileName}");
+
+        var ret = await file.SaveToFileAsync(fileName, file.Size);
+
+        if (ret)
+        {
+            await ToastService.Success("上传文件", "文件保存成功");
+            await ToastService.Success("导入文件", "开始导入文件 ...");
+            await ImportFile5(fileName);
+        }
+        else
+        {
+            await ToastService.Error("上传文件", "文件保存失败");
+        }
+
+
+        // MiniExcelLibs.MiniExcel.Query
+    }
+
+    private Task ImportFile5(string fileName) => Task.Run(() =>
+    {
+        using var fs = File.OpenRead(fileName);
+        var rows = fs.Query(startCell: "A2").ToList();
+
+        // 构造 DataTable
+        var dt = new DataTable();
+        dt.Columns.Add(new DataColumn("CSDH", typeof(string)));
+        dt.Columns.Add(new DataColumn("CSMC", typeof(string)));
+        dt.Columns.Add(new DataColumn("CSPY", typeof(string)));
+        dt.Columns.Add(new DataColumn("CSYM", typeof(string)));
+        dt.Columns.Add(new DataColumn("CLLX", typeof(string)));
+        dt.Columns.Add(new DataColumn("CLBF", typeof(string)));
+        dt.Columns.Add(new DataColumn("ZDZ", typeof(string)));
+        dt.Columns.Add(new DataColumn("ZXZ", typeof(string)));
+        dt.Columns.Add(new DataColumn("BBS", typeof(string)));
+        dt.Columns.Add(new DataColumn("FileName", typeof(string)));
+
+        var url1 = fileName.Replace(WebHost.WebRootPath, "").Replace("\\", "/");
+
+
+        for (var index = 0; index < rows.Count; index += 1)
+        {
+            dt.Rows.Add(rows[index].A, rows[index].B, rows[index].C, rows[index].D, rows[index].E, rows[index].F, rows[index].G, rows[index].H, rows[index].I, url1);
+        }
+        dt.AcceptChanges();
+
+        if (dt.Rows.Count > 0)
+        {
+            // 插入数据库
+            var connString = Configuration.GetConnectionString("zxrh");
+            if (!string.IsNullOrEmpty(connString))
+            {
+                using var bulkCopy = new SqlBulkCopy(connString);
+                bulkCopy.DestinationTableName = "CANAPIDX2";
+                bulkCopy.WriteToServer(dt);
+            }
+        }
+    });
+
+
+
+    private async Task SaveToFile6(UploadFile file)
+    {
+        if (File6Clear)
+        {
+            // File1Clear 为真时需要先删除所有数据再插入
+            Can1Service.Truncate6();
+        }
+
+        // Server Side 使用
+        // Web Assembly 模式下必须使用 webapi 方式去保存文件到服务器或者数据库中
+        // 生成写入文件名称
+        var fileName = Path.Combine(WebHost.WebRootPath, $"upload\\CANAPIDX3\\{DateTimeOffset.Now:yyyyMMdd}", $"CANAPIDX3-{file.OriginFileName}");
+
+        var ret = await file.SaveToFileAsync(fileName, file.Size);
+
+        if (ret)
+        {
+            await ToastService.Success("上传文件", "文件保存成功");
+            await ToastService.Success("导入文件", "开始导入文件 ...");
+            await ImportFile6(fileName);
+        }
+        else
+        {
+            await ToastService.Error("上传文件", "文件保存失败");
+        }
+
+
+        // MiniExcelLibs.MiniExcel.Query
+    }
+
+    private Task ImportFile6(string fileName) => Task.Run(() =>
+    {
+        using var fs = File.OpenRead(fileName);
+        var rows = fs.Query(startCell: "A2").ToList();
+
+        // 构造 DataTable
+        var dt = new DataTable();
+        dt.Columns.Add(new DataColumn("CSDH", typeof(string)));
+        dt.Columns.Add(new DataColumn("CSMC", typeof(string)));
+        dt.Columns.Add(new DataColumn("CSPY", typeof(string)));
+        dt.Columns.Add(new DataColumn("CSYM", typeof(string)));
+        dt.Columns.Add(new DataColumn("CLLX", typeof(string)));
+        dt.Columns.Add(new DataColumn("CLBF", typeof(string)));
+        dt.Columns.Add(new DataColumn("ZDZ", typeof(string)));
+        dt.Columns.Add(new DataColumn("ZXZ", typeof(string)));
+        dt.Columns.Add(new DataColumn("BBS", typeof(string)));
+        dt.Columns.Add(new DataColumn("FileName", typeof(string)));
+
+        var url1 = fileName.Replace(WebHost.WebRootPath, "").Replace("\\", "/");
+
+
+        for (var index = 0; index < rows.Count; index += 1)
+        {
+            dt.Rows.Add(rows[index].A, rows[index].B, rows[index].C, rows[index].D, rows[index].E, rows[index].F, rows[index].G, rows[index].H, rows[index].I, url1);
+        }
+        dt.AcceptChanges();
+
+        if (dt.Rows.Count > 0)
+        {
+            // 插入数据库
+            var connString = Configuration.GetConnectionString("zxrh");
+            if (!string.IsNullOrEmpty(connString))
+            {
+                using var bulkCopy = new SqlBulkCopy(connString);
+                bulkCopy.DestinationTableName = "CANAPIDX3";
+                bulkCopy.WriteToServer(dt);
+            }
+        }
+    });
+
+
+
+    private async Task SaveToFile7(UploadFile file)
+    {
+        if (File7Clear)
+        {
+            // File1Clear 为真时需要先删除所有数据再插入
+            Can1Service.Truncate7();
+        }
+
+        // Server Side 使用
+        // Web Assembly 模式下必须使用 webapi 方式去保存文件到服务器或者数据库中
+        // 生成写入文件名称
+        var fileName = Path.Combine(WebHost.WebRootPath, $"upload\\CANZE\\{DateTimeOffset.Now:yyyyMMdd}", $"CANZE-{file.OriginFileName}");
+
+        var ret = await file.SaveToFileAsync(fileName, file.Size);
+
+        if (ret)
+        {
+            await ToastService.Success("上传文件", "文件保存成功");
+            await ToastService.Success("导入文件", "开始导入文件 ...");
+            await ImportFile7(fileName);
+        }
+        else
+        {
+            await ToastService.Error("上传文件", "文件保存失败");
+        }
+
+
+        // MiniExcelLibs.MiniExcel.Query
+    }
+
+    private Task ImportFile7(string fileName) => Task.Run(() =>
+    {
+        using var fs = File.OpenRead(fileName);
+        var rows = fs.Query(startCell: "A2").ToList();
+
+        // 构造 DataTable
+        var dt = new DataTable();
+        dt.Columns.Add(new DataColumn("CSDH", typeof(string)));
+        dt.Columns.Add(new DataColumn("CSMC", typeof(string)));
+        dt.Columns.Add(new DataColumn("CSPY", typeof(string)));
+        dt.Columns.Add(new DataColumn("CSYM", typeof(string)));
+        dt.Columns.Add(new DataColumn("CLLX", typeof(string)));
+        dt.Columns.Add(new DataColumn("CLBF", typeof(string)));
+        dt.Columns.Add(new DataColumn("ZDZ", typeof(string)));
+        dt.Columns.Add(new DataColumn("ZXZ", typeof(string)));
+        dt.Columns.Add(new DataColumn("BBS", typeof(string)));
+        dt.Columns.Add(new DataColumn("FileName", typeof(string)));
+
+        var url1 = fileName.Replace(WebHost.WebRootPath, "").Replace("\\", "/");
+
+
+        for (var index = 0; index < rows.Count; index += 1)
+        {
+            dt.Rows.Add(rows[index].A, rows[index].B, rows[index].C, rows[index].D, rows[index].E, rows[index].F, rows[index].G, rows[index].H, rows[index].I, url1);
+        }
+        dt.AcceptChanges();
+
+        if (dt.Rows.Count > 0)
+        {
+            // 插入数据库
+            var connString = Configuration.GetConnectionString("zxrh");
+            if (!string.IsNullOrEmpty(connString))
+            {
+                using var bulkCopy = new SqlBulkCopy(connString);
+                bulkCopy.DestinationTableName = "CANZE";
+                bulkCopy.WriteToServer(dt);
+            }
+        }
+    });
 
 
 

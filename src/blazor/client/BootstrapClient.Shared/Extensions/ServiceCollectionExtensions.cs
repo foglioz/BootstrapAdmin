@@ -38,6 +38,9 @@ namespace Microsoft.Extensions.DependencyInjection
             // 注册 点火服务
             services.AddSingleton<IIgnitionService, DefaultIgnitionService>();
 
+            // 注册 Can 通讯服务
+            services.AddSingleton<ICanService, DefaultCanService>();
+
             return services;
         }
     }

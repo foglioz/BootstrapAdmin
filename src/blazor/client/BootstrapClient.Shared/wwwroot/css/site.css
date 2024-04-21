@@ -332,6 +332,10 @@ div#bkgdimg {
     width: 380px;
 }
 
+.row-online [data-bs-toggle="tooltip"] {
+    padding: 7px 0;
+}
+
 @supports not selector(::-webkit-scrollbar) {
     .scroll {
         scrollbar-color: rgba(0,0,0,0.3) rgba(0,0,0,0);

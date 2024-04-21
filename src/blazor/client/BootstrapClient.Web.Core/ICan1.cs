@@ -13,24 +13,66 @@ public interface ICan1
     /// 
     /// </summary>
     /// <returns></returns>
-    bool SaveToFile();
+    bool SaveToFile1();
     /// <summary>
     /// 
     /// </summary>
     /// <returns></returns>
     bool SaveToFile2();
-   
-
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <returns></returns>
+    bool SaveToFile3();
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <returns></returns>
+    bool SaveToFile4();
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <returns></returns>
+    bool SaveToFile5();
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <returns></returns>
+    bool SaveToFile6();
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <returns></returns>
+    bool SaveToFile7();
 
     /// <summary>
     /// 
     /// </summary>
-    void Truncate();
+    void Truncate1();
     /// <summary>
     /// 
     /// </summary>
     void Truncate2();
-   
+    /// <summary>
+    /// 
+    /// </summary>
+    void Truncate3();
+    /// <summary>
+    /// 
+    /// </summary>
+    void Truncate4();
+    /// <summary>
+    /// 
+    /// </summary>
+    void Truncate5();
+    /// <summary>
+    /// 
+    /// </summary>
+    void Truncate6();
+    /// <summary>
+    /// 
+    /// </summary>
+    void Truncate7();
 
 
 }

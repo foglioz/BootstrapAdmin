@@ -4,6 +4,7 @@
 
 using BootstrapClient.DataAccess.Models;
 using BootstrapClient.Web.Core;
+using BootstrapClient.Web.Shared.Services;
 using BootstrapClient.Web.Shared.Utils;
 using PetaPoco;
 
@@ -16,6 +17,14 @@ public partial class Can3v1
     [Inject]
     [NotNull]
     private ICan3v1? Can3v1Service { get; set; }
+
+    [Inject]
+    [NotNull]
+    private ICanlanpz1? Canlanpz1 { get; set; }
+
+    [Inject]
+    [NotNull]
+    private ICanService? CanService { get; set; }
 
     [Inject]
     [NotNull]
@@ -47,6 +56,8 @@ public partial class Can3v1
 
     private string? _value;
 
+    private List<Canlanpz1Entity> _canLanConfigs = [];
+
     /// <summary>
     /// <inheritdoc/>
     /// </summary>
@@ -55,6 +66,19 @@ public partial class Can3v1
         base.OnInitialized();
 
         _items = Can3v1Service.GetAll(new Sql(" SELECT * from CANZLPZ "));
+
+        _canLanConfigs.AddRange(Canlanpz1.GetAll());
+    }
+
+
+    private void OnClickStartButton()
+    {
+        CanService.Start();
+    }
+
+    private void OnClickStopButton()
+    {
+        CanService.Stop();
     }
 
     private void OnClickSend()

@@ -55,3 +55,18 @@
     .can-item ::deep .light {
         --bb-light-width: 6px;
     }
+
+.form-label {
+    --bb-row-label-width: 160px;
+}
+
+.row-online ::deep .form-label,
+.row-online ::deep [data-bs-toggle="tooltip"] {
+    padding: 0;
+    width: auto;
+    margin-right: 1rem;
+}
+
+.row-online.form-inline ::deep .form-label + * {
+    flex: 0;
+}

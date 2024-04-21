@@ -28,24 +28,48 @@ internal class Can1Service : ICan1
         DBManager = db;
     }
 
-    public void Truncate()
+    public void Truncate1()
     {
         using var db = DBManager.CreateClient();
         db.Execute("truncate table CANAPIDQ ");
     }
-   
-
-    public bool SaveToFile( )
-    {
-        using var db = DBManager.CreateClient();
-         
-        return true;
-    }
-
     public void Truncate2()
     {
         using var db = DBManager.CreateClient();
         db.Execute("truncate table CANAPIDX1 ");
+    }
+
+    public void Truncate3()
+    {
+        using var db = DBManager.CreateClient();
+        db.Execute("truncate table CANAPIDS ");
+    }
+    public void Truncate4()
+    {
+        using var db = DBManager.CreateClient();
+        db.Execute("truncate table CANAPIDPQ ");
+    }
+    public void Truncate5()
+    {
+        using var db = DBManager.CreateClient();
+        db.Execute("truncate table CANAPIDX2 ");
+    }
+    public void Truncate6()
+    {
+        using var db = DBManager.CreateClient();
+        db.Execute("truncate table CANAPIDX3 ");
+    }
+    public void Truncate7()
+    {
+        using var db = DBManager.CreateClient();
+        db.Execute("truncate table CANZE ");
+    }
+
+    public bool SaveToFile1( )
+    {
+        using var db = DBManager.CreateClient();
+         
+        return true;
     }
 
 
@@ -57,7 +81,42 @@ internal class Can1Service : ICan1
     }
 
 
+    public bool SaveToFile3()
+    {
+        using var db = DBManager.CreateClient();
 
+        return true;
+    }
+
+    public bool SaveToFile4()
+    {
+        using var db = DBManager.CreateClient();
+
+        return true;
+    }
+
+
+    public bool SaveToFile5()
+    {
+        using var db = DBManager.CreateClient();
+
+        return true;
+    }
+
+
+    public bool SaveToFile6()
+    {
+        using var db = DBManager.CreateClient();
+
+        return true;
+    }
+
+    public bool SaveToFile7()
+    {
+        using var db = DBManager.CreateClient();
+
+        return true;
+    }
 
 
 

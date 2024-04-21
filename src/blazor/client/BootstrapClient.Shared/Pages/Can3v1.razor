@@ -2,6 +2,24 @@
 @using BootstrapClient.Web.Shared.Components
 @page "/Can3v1"
 
+<Card HeaderText="CAN 通讯设置" class="mb-3">
+    <BodyTemplate>
+        <div class="row g-3 form-inline row-online">
+            @foreach (var item in _canLanConfigs)
+            {
+                <div class="col-12" @key="item">
+                    <label class="form-label">@item.CANMC (@item.CANIP:@item.CANPORT)</label>
+                    <Light></Light>
+                    <div class="text-end flex-fill">
+                        <Button Size="Size.ExtraSmall" Icon="fa-solid fa-play" Text="连接" class="btn-star" Color="Color.Success" OnClick="OnClickStartButton"></Button>
+                        <Button Size="Size.ExtraSmall" Icon="fa-solid fa-stop" Text="断开" class="btn-stop ms-1" Color="Color.Danger" OnClick="OnClickStopButton"></Button>
+                    </div>
+                </div>
+            }
+        </div>
+    </BodyTemplate>
+</Card>
+
 <div class="main">
     <div class="main-left">
         <Card HeaderText="指令">
