@@ -150,18 +150,36 @@ public partial class Can3v1
         return color;
     }
 
-    private void OnClickSend(Can3v1Entity item)
+    private void Package(Can3v1Entity item)
     {
         if (string.IsNullOrEmpty(_value))
         {
             OnClickCompound();
         }
         item.ZLZB ??= _value;
+    }
 
+    private void OnClickSend(Can3v1Entity item)
+    {
+        Package(item);
         if (!string.IsNullOrEmpty(item.ZLZB))
         {
             CanService.Send(item);
         }
+    }
+
+    private void OnClickLoopSend(Can3v1Entity item)
+    {
+        Package(item);
+        if (!string.IsNullOrEmpty(item.ZLZB))
+        {
+            CanService.LoopSend(item);
+        }
+    }
+
+    private void OnClickStopLoopSend(Can3v1Entity item)
+    {
+        CanService.StopLoopSend(item);
     }
 
     private void OnClickCompound()

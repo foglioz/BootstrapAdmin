@@ -36,4 +36,14 @@ public interface ICanService
     /// 
     /// </summary>
     void Send(Can3v1Entity item);
+
+    /// <summary>
+    /// 
+    /// </summary>
+    void LoopSend(Can3v1Entity item);
+
+    /// <summary>
+    /// 
+    /// </summary>
+    void StopLoopSend(Can3v1Entity item);
 }

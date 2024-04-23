@@ -67,10 +67,10 @@
                         <div class="col-12 col-sm-6">
                             <Button Text="指令组包" Color="Color.Success" Icon="fa-fw fa-solid fa-floppy-disk" OnClick="OnClickCompound"></Button>
                             <Button Text="单次发送" class="ms-3" OnClick="() => OnClickSend(_currentItem)"></Button>
-                            @if (_currentItem.ZLLX)
+                            @if (_currentItem.ZLLX > 0)
                             {
-                                <Button Text="轮询发送" class="ms-3"></Button>
-                                <Button Text="轮询停止" Color="Color.Danger" class="ms-3"></Button>
+                                <Button Text="轮询发送" class="ms-3" OnClick="() => OnClickLoopSend(_currentItem)"></Button>
+                                <Button Text="轮询停止" Color="Color.Danger" class="ms-3" OnClick="() => OnClickStopLoopSend(_currentItem)"></Button>
                             }
                         </div>
                         <div class="col-12">

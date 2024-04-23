@@ -31,7 +31,7 @@ public class Can3v1Entity
     [AutoGenerateColumn(Sortable = true, Width = 150)]
     public string? ZLDH { get; set; }
 
-  
+
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
@@ -67,7 +67,7 @@ public class Can3v1Entity
     [Display(Name = "APID")]
     [AutoGenerateColumn(Sortable = true)]
     public string? APID { get; set; }
-   
+
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
@@ -84,9 +84,9 @@ public class Can3v1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "指令是否轮询")]
+    [Display(Name = "指令是否轮询 0 表示不轮询")]
     [AutoGenerateColumn(Sortable = true)]
-    public bool ZLLX { get; set; }
+    public int ZLLX { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
@@ -99,7 +99,4 @@ public class Can3v1Entity
     [Display(Name = "返回值长度")]
     [AutoGenerateColumn(Sortable = true)]
     public int FHCD { get; set; }
-
-
-
 }

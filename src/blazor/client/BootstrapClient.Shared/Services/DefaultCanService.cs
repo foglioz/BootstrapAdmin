@@ -19,6 +19,8 @@ class DefaultCanService : ICanService, IDisposable
 
     private readonly CancellationTokenSource _cancellationTokenSource = new();
 
+    private readonly ConcurrentDictionary<int, LoopSendTask> _loopCache = new();
+
     public DefaultCanService(ICan11v1 log)
     {
         _log1 = log;
@@ -87,6 +89,29 @@ class DefaultCanService : ICanService, IDisposable
         }
     }
 
+    /// <summary>
+    /// 
+    /// </summary>
+    public void LoopSend(Can3v1Entity item)
+    {
+        _loopCache.GetOrAdd(item.ID, key =>
+        {
+            var task = new LoopSendTask(item, Send);
+            return task;
+        });
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    public void StopLoopSend(Can3v1Entity item)
+    {
+        if (_loopCache.TryRemove(item.ID, out var task))
+        {
+            task.Dispose();
+        }
+    }
+
     private async Task InternalSendAsync(Can3v1Entity item)
     {
         foreach (var v in _clients.Values)
@@ -143,5 +168,52 @@ class DefaultCanService : ICanService, IDisposable
     {
         Dispose(true);
         GC.SuppressFinalize(this);
+    }
+
+    class LoopSendTask : IDisposable
+    {
+        private readonly Can3v1Entity _item;
+
+        private readonly CancellationTokenSource _cancellationTokenSource = new();
+
+        private readonly Action<Can3v1Entity> _callback;
+
+        public LoopSendTask(Can3v1Entity item, Action<Can3v1Entity> callback)
+        {
+            _item = item;
+            _callback = callback;
+
+            if (item.ZLLX > 0)
+            {
+                Task.Run(DoTask);
+            }
+        }
+
+        private async Task DoTask()
+        {
+            while (_cancellationTokenSource is { IsCancellationRequested: false })
+            {
+                _callback(_item);
+                await Task.Delay(_item.ZLLX, _cancellationTokenSource.Token);
+            }
+        }
+
+        private void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
+                _cancellationTokenSource.Cancel();
+                _cancellationTokenSource.Dispose();
+            }
+        }
+
+        /// <summary>
+        /// <inheritdoc/>
+        /// </summary>
+        public void Dispose()
+        {
+            Dispose(true);
+            GC.SuppressFinalize(this);
+        }
     }
 }
