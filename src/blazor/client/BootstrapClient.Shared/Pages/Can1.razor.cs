@@ -110,15 +110,17 @@ public partial class Can1
 
         // 构造 DataTable
         var dt = new DataTable();
-        dt.Columns.Add(new DataColumn("CSDH", typeof(string)));
         dt.Columns.Add(new DataColumn("CSMC", typeof(string)));
-        dt.Columns.Add(new DataColumn("CSPY", typeof(string)));
-        dt.Columns.Add(new DataColumn("CSYM", typeof(string)));
+        dt.Columns.Add(new DataColumn("CSDH", typeof(string)));
         dt.Columns.Add(new DataColumn("CLLX", typeof(string)));
-        dt.Columns.Add(new DataColumn("CLBF", typeof(string)));       
-        dt.Columns.Add(new DataColumn("ZDZ", typeof(string)));
-        dt.Columns.Add(new DataColumn("ZXZ", typeof(string)));
-        dt.Columns.Add(new DataColumn("BBS", typeof(string)));
+        dt.Columns.Add(new DataColumn("CLBF", typeof(string)));
+        dt.Columns.Add(new DataColumn("bitsStart", typeof(string)));
+        dt.Columns.Add(new DataColumn("bitsLength", typeof(string)));              
+        dt.Columns.Add(new DataColumn("state_info", typeof(string)));
+        dt.Columns.Add(new DataColumn("digits", typeof(string)));
+        dt.Columns.Add(new DataColumn("unit", typeof(string)));
+        dt.Columns.Add(new DataColumn("alarm_setting", typeof(string)));
+        dt.Columns.Add(new DataColumn("description", typeof(string)));
         dt.Columns.Add(new DataColumn("FileName", typeof(string)));
 
         var url1 = fileName.Replace(WebHost.WebRootPath, "").Replace("\\", "/");
@@ -126,7 +128,7 @@ public partial class Can1
 
         for (var index = 0; index < rows.Count; index += 1)
         {
-            dt.Rows.Add(rows[index].A, rows[index].B, rows[index].C, rows[index].D, rows[index].E, rows[index].F, rows[index].G, rows[index].H, rows[index].I, url1);
+            dt.Rows.Add(rows[index].A, rows[index].B, rows[index].C, rows[index].D, rows[index].E, rows[index].F, rows[index].G, rows[index].H, rows[index].I, rows[index].J, rows[index].K, url1);
         }
         dt.AcceptChanges();
 
@@ -182,15 +184,17 @@ public partial class Can1
 
         // 构造 DataTable
         var dt = new DataTable();
-        dt.Columns.Add(new DataColumn("CSDH", typeof(string)));
         dt.Columns.Add(new DataColumn("CSMC", typeof(string)));
-        dt.Columns.Add(new DataColumn("CSPY", typeof(string)));
-        dt.Columns.Add(new DataColumn("CSYM", typeof(string)));
+        dt.Columns.Add(new DataColumn("CSDH", typeof(string)));
         dt.Columns.Add(new DataColumn("CLLX", typeof(string)));
         dt.Columns.Add(new DataColumn("CLBF", typeof(string)));
-        dt.Columns.Add(new DataColumn("ZDZ", typeof(string)));
-        dt.Columns.Add(new DataColumn("ZXZ", typeof(string)));
-        dt.Columns.Add(new DataColumn("BBS", typeof(string)));
+        dt.Columns.Add(new DataColumn("bitsStart", typeof(string)));
+        dt.Columns.Add(new DataColumn("bitsLength", typeof(string)));
+        dt.Columns.Add(new DataColumn("state_info", typeof(string)));
+        dt.Columns.Add(new DataColumn("digits", typeof(string)));
+        dt.Columns.Add(new DataColumn("unit", typeof(string)));
+        dt.Columns.Add(new DataColumn("alarm_setting", typeof(string)));
+        dt.Columns.Add(new DataColumn("description", typeof(string)));
         dt.Columns.Add(new DataColumn("FileName", typeof(string)));
 
         var url1 = fileName.Replace(WebHost.WebRootPath, "").Replace("\\", "/");
@@ -198,7 +202,7 @@ public partial class Can1
 
         for (var index = 0; index < rows.Count; index += 1)
         {
-            dt.Rows.Add(rows[index].A, rows[index].B, rows[index].C, rows[index].D, rows[index].E, rows[index].F, rows[index].G, rows[index].H, rows[index].I, url1);
+            dt.Rows.Add(rows[index].A, rows[index].B, rows[index].C, rows[index].D, rows[index].E, rows[index].F, rows[index].G, rows[index].H, rows[index].I, rows[index].J, rows[index].K, url1);
         }
         dt.AcceptChanges();
 
@@ -253,15 +257,17 @@ public partial class Can1
 
         // 构造 DataTable
         var dt = new DataTable();
-        dt.Columns.Add(new DataColumn("CSDH", typeof(string)));
         dt.Columns.Add(new DataColumn("CSMC", typeof(string)));
-        dt.Columns.Add(new DataColumn("CSPY", typeof(string)));
-        dt.Columns.Add(new DataColumn("CSYM", typeof(string)));
+        dt.Columns.Add(new DataColumn("CSDH", typeof(string)));
         dt.Columns.Add(new DataColumn("CLLX", typeof(string)));
         dt.Columns.Add(new DataColumn("CLBF", typeof(string)));
-        dt.Columns.Add(new DataColumn("ZDZ", typeof(string)));
-        dt.Columns.Add(new DataColumn("ZXZ", typeof(string)));
-        dt.Columns.Add(new DataColumn("BBS", typeof(string)));
+        dt.Columns.Add(new DataColumn("bitsStart", typeof(string)));
+        dt.Columns.Add(new DataColumn("bitsLength", typeof(string)));
+        dt.Columns.Add(new DataColumn("state_info", typeof(string)));
+        dt.Columns.Add(new DataColumn("digits", typeof(string)));
+        dt.Columns.Add(new DataColumn("unit", typeof(string)));
+        dt.Columns.Add(new DataColumn("alarm_setting", typeof(string)));
+        dt.Columns.Add(new DataColumn("description", typeof(string)));
         dt.Columns.Add(new DataColumn("FileName", typeof(string)));
 
         var url1 = fileName.Replace(WebHost.WebRootPath, "").Replace("\\", "/");
@@ -269,7 +275,7 @@ public partial class Can1
 
         for (var index = 0; index < rows.Count; index += 1)
         {
-            dt.Rows.Add(rows[index].A, rows[index].B, rows[index].C, rows[index].D, rows[index].E, rows[index].F, rows[index].G, rows[index].H, rows[index].I, url1);
+            dt.Rows.Add(rows[index].A, rows[index].B, rows[index].C, rows[index].D, rows[index].E, rows[index].F, rows[index].G, rows[index].H, rows[index].I, rows[index].J, rows[index].K, url1);
         }
         dt.AcceptChanges();
 
@@ -324,15 +330,17 @@ public partial class Can1
 
         // 构造 DataTable
         var dt = new DataTable();
-        dt.Columns.Add(new DataColumn("CSDH", typeof(string)));
         dt.Columns.Add(new DataColumn("CSMC", typeof(string)));
-        dt.Columns.Add(new DataColumn("CSPY", typeof(string)));
-        dt.Columns.Add(new DataColumn("CSYM", typeof(string)));
+        dt.Columns.Add(new DataColumn("CSDH", typeof(string)));
         dt.Columns.Add(new DataColumn("CLLX", typeof(string)));
         dt.Columns.Add(new DataColumn("CLBF", typeof(string)));
-        dt.Columns.Add(new DataColumn("ZDZ", typeof(string)));
-        dt.Columns.Add(new DataColumn("ZXZ", typeof(string)));
-        dt.Columns.Add(new DataColumn("BBS", typeof(string)));
+        dt.Columns.Add(new DataColumn("bitsStart", typeof(string)));
+        dt.Columns.Add(new DataColumn("bitsLength", typeof(string)));
+        dt.Columns.Add(new DataColumn("state_info", typeof(string)));
+        dt.Columns.Add(new DataColumn("digits", typeof(string)));
+        dt.Columns.Add(new DataColumn("unit", typeof(string)));
+        dt.Columns.Add(new DataColumn("alarm_setting", typeof(string)));
+        dt.Columns.Add(new DataColumn("description", typeof(string)));
         dt.Columns.Add(new DataColumn("FileName", typeof(string)));
 
         var url1 = fileName.Replace(WebHost.WebRootPath, "").Replace("\\", "/");
@@ -340,7 +348,7 @@ public partial class Can1
 
         for (var index = 0; index < rows.Count; index += 1)
         {
-            dt.Rows.Add(rows[index].A, rows[index].B, rows[index].C, rows[index].D, rows[index].E, rows[index].F, rows[index].G, rows[index].H, rows[index].I, url1);
+            dt.Rows.Add(rows[index].A, rows[index].B, rows[index].C, rows[index].D, rows[index].E, rows[index].F, rows[index].G, rows[index].H, rows[index].I, rows[index].J, rows[index].K, url1);
         }
         dt.AcceptChanges();
 
@@ -396,15 +404,17 @@ public partial class Can1
 
         // 构造 DataTable
         var dt = new DataTable();
-        dt.Columns.Add(new DataColumn("CSDH", typeof(string)));
         dt.Columns.Add(new DataColumn("CSMC", typeof(string)));
-        dt.Columns.Add(new DataColumn("CSPY", typeof(string)));
-        dt.Columns.Add(new DataColumn("CSYM", typeof(string)));
+        dt.Columns.Add(new DataColumn("CSDH", typeof(string)));
         dt.Columns.Add(new DataColumn("CLLX", typeof(string)));
         dt.Columns.Add(new DataColumn("CLBF", typeof(string)));
-        dt.Columns.Add(new DataColumn("ZDZ", typeof(string)));
-        dt.Columns.Add(new DataColumn("ZXZ", typeof(string)));
-        dt.Columns.Add(new DataColumn("BBS", typeof(string)));
+        dt.Columns.Add(new DataColumn("bitsStart", typeof(string)));
+        dt.Columns.Add(new DataColumn("bitsLength", typeof(string)));
+        dt.Columns.Add(new DataColumn("state_info", typeof(string)));
+        dt.Columns.Add(new DataColumn("digits", typeof(string)));
+        dt.Columns.Add(new DataColumn("unit", typeof(string)));
+        dt.Columns.Add(new DataColumn("alarm_setting", typeof(string)));
+        dt.Columns.Add(new DataColumn("description", typeof(string)));
         dt.Columns.Add(new DataColumn("FileName", typeof(string)));
 
         var url1 = fileName.Replace(WebHost.WebRootPath, "").Replace("\\", "/");
@@ -412,7 +422,7 @@ public partial class Can1
 
         for (var index = 0; index < rows.Count; index += 1)
         {
-            dt.Rows.Add(rows[index].A, rows[index].B, rows[index].C, rows[index].D, rows[index].E, rows[index].F, rows[index].G, rows[index].H, rows[index].I, url1);
+            dt.Rows.Add(rows[index].A, rows[index].B, rows[index].C, rows[index].D, rows[index].E, rows[index].F, rows[index].G, rows[index].H, rows[index].I, rows[index].J, rows[index].K, url1);
         }
         dt.AcceptChanges();
 
@@ -468,15 +478,17 @@ public partial class Can1
 
         // 构造 DataTable
         var dt = new DataTable();
-        dt.Columns.Add(new DataColumn("CSDH", typeof(string)));
         dt.Columns.Add(new DataColumn("CSMC", typeof(string)));
-        dt.Columns.Add(new DataColumn("CSPY", typeof(string)));
-        dt.Columns.Add(new DataColumn("CSYM", typeof(string)));
+        dt.Columns.Add(new DataColumn("CSDH", typeof(string)));
         dt.Columns.Add(new DataColumn("CLLX", typeof(string)));
         dt.Columns.Add(new DataColumn("CLBF", typeof(string)));
-        dt.Columns.Add(new DataColumn("ZDZ", typeof(string)));
-        dt.Columns.Add(new DataColumn("ZXZ", typeof(string)));
-        dt.Columns.Add(new DataColumn("BBS", typeof(string)));
+        dt.Columns.Add(new DataColumn("bitsStart", typeof(string)));
+        dt.Columns.Add(new DataColumn("bitsLength", typeof(string)));
+        dt.Columns.Add(new DataColumn("state_info", typeof(string)));
+        dt.Columns.Add(new DataColumn("digits", typeof(string)));
+        dt.Columns.Add(new DataColumn("unit", typeof(string)));
+        dt.Columns.Add(new DataColumn("alarm_setting", typeof(string)));
+        dt.Columns.Add(new DataColumn("description", typeof(string)));
         dt.Columns.Add(new DataColumn("FileName", typeof(string)));
 
         var url1 = fileName.Replace(WebHost.WebRootPath, "").Replace("\\", "/");
@@ -484,7 +496,7 @@ public partial class Can1
 
         for (var index = 0; index < rows.Count; index += 1)
         {
-            dt.Rows.Add(rows[index].A, rows[index].B, rows[index].C, rows[index].D, rows[index].E, rows[index].F, rows[index].G, rows[index].H, rows[index].I, url1);
+            dt.Rows.Add(rows[index].A, rows[index].B, rows[index].C, rows[index].D, rows[index].E, rows[index].F, rows[index].G, rows[index].H, rows[index].I, rows[index].J, rows[index].K, url1);
         }
         dt.AcceptChanges();
 
@@ -540,15 +552,17 @@ public partial class Can1
 
         // 构造 DataTable
         var dt = new DataTable();
-        dt.Columns.Add(new DataColumn("CSDH", typeof(string)));
         dt.Columns.Add(new DataColumn("CSMC", typeof(string)));
-        dt.Columns.Add(new DataColumn("CSPY", typeof(string)));
-        dt.Columns.Add(new DataColumn("CSYM", typeof(string)));
+        dt.Columns.Add(new DataColumn("CSDH", typeof(string)));
         dt.Columns.Add(new DataColumn("CLLX", typeof(string)));
         dt.Columns.Add(new DataColumn("CLBF", typeof(string)));
-        dt.Columns.Add(new DataColumn("ZDZ", typeof(string)));
-        dt.Columns.Add(new DataColumn("ZXZ", typeof(string)));
-        dt.Columns.Add(new DataColumn("BBS", typeof(string)));
+        dt.Columns.Add(new DataColumn("bitsStart", typeof(string)));
+        dt.Columns.Add(new DataColumn("bitsLength", typeof(string)));
+        dt.Columns.Add(new DataColumn("state_info", typeof(string)));
+        dt.Columns.Add(new DataColumn("digits", typeof(string)));
+        dt.Columns.Add(new DataColumn("unit", typeof(string)));
+        dt.Columns.Add(new DataColumn("alarm_setting", typeof(string)));
+        dt.Columns.Add(new DataColumn("description", typeof(string)));
         dt.Columns.Add(new DataColumn("FileName", typeof(string)));
 
         var url1 = fileName.Replace(WebHost.WebRootPath, "").Replace("\\", "/");
@@ -556,7 +570,7 @@ public partial class Can1
 
         for (var index = 0; index < rows.Count; index += 1)
         {
-            dt.Rows.Add(rows[index].A, rows[index].B, rows[index].C, rows[index].D, rows[index].E, rows[index].F, rows[index].G, rows[index].H, rows[index].I, url1);
+            dt.Rows.Add(rows[index].A, rows[index].B, rows[index].C, rows[index].D, rows[index].E, rows[index].F, rows[index].G, rows[index].H, rows[index].I, rows[index].J, rows[index].K, url1);
         }
         dt.AcceptChanges();
 

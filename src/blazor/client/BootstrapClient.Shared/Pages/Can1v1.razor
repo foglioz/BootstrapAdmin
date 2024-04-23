@@ -1,6 +1,14 @@
 ﻿@using BootstrapClient.Web.Core
 @using BootstrapClient.Web.Shared.Components
 @page "/Can1v1"
+<div>
+    <Console Items="_logMessages" ShowAutoScroll="true">
+        <ItemTemplate>
+            @RenderItem(context)
+        </ItemTemplate>
+    </Console>
+</div>
+<br />
 
 <Table TItem="BootstrapClient.DataAccess.Models.Can1v1Entity" IsStriped="true" IsBordered="true" AutoRefreshInterval="2000" IsAutoRefresh="true" 
        CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" IsExtendButtonsInRowHeader="true" PageItemsSource="new int [] { 100,1000,20000,30000,40000}"

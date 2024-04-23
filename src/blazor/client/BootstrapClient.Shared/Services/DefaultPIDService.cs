@@ -97,7 +97,7 @@ class DefaultPIDService(
         CurrentValue = await Read();
 
         // 读取实时值电压
-        await _client.SendAsync(MessageHelper.GetBytes("MEAS?\n"));
+        await _client.SendAsync(MessageHelper.GetBytes("MEAS:VOLT?\n"));
         VoltageValue = await Read();
 
         await ReadSetValuesVol();

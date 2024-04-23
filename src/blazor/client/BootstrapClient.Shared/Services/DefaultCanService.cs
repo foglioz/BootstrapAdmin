@@ -2,41 +2,146 @@
 // Licensed under the LGPL License, Version 3.0. See License.txt in the project root for license information.
 // Website: https://admin.blazor.zone
 
+using BootstrapClient.DataAccess.Models;
 using BootstrapClient.Web.Core;
+using BootstrapClient.Web.Shared.Utils;
 using System.Collections.Concurrent;
 
 namespace BootstrapClient.Web.Shared.Services;
 
-class DefaultCanService(ICanlanpz1 lanConfigService) : ICanService
+class DefaultCanService : ICanService, IDisposable
 {
-    private readonly ConcurrentDictionary<string, ITcpClientService> _clients = new();
+    private readonly ConcurrentDictionary<string, (ITcpClientService Client, Canlanpz1Entity Item)> _clients = new();
 
-    public ITcpClientService? GetClient(string ip, int port)
+    private readonly BlockingCollection<Can3v1Entity> _messageQueue = new(new ConcurrentQueue<Can3v1Entity>());
+
+    private readonly ICan11v1 _log1;
+
+    private readonly CancellationTokenSource _cancellationTokenSource = new();
+
+    public DefaultCanService(ICan11v1 log)
     {
-        ITcpClientService? client;
-        _clients.TryGetValue($"{ip}:{port}", out client);
-        return client;
+        _log1 = log;
+
+        Task.Run(DoTask);
     }
 
-    public async Task ConnectAsync(string ip, int port)
+    private async Task DoTask()
     {
-        var client = _clients.GetOrAdd($"{ip}:{port}", key => new DefaultTcpClientService());
-        if (!client.IsConnected)
+        while (_cancellationTokenSource is { IsCancellationRequested: false })
         {
-            await client.ConnectAsync(ip, port);
+            if (_messageQueue.TryTake(out var item))
+            {
+                await InternalSendAsync(item);
+            }
+            await Task.Delay(200);
         }
     }
 
-    public void Disconnect(string ip, int port)
+    public ITcpClientService? GetClient(Canlanpz1Entity item)
     {
-        if (_clients.TryGetValue($"{ip}:{port}", out var client))
+        ITcpClientService? client = null;
+        if (_clients.TryGetValue($"{item.CANIP}:{item.CANPORT}", out var v))
         {
-            client.Close();
+            client = v.Client;
+        }
+        return client;
+    }
+
+    public async Task ConnectAsync(Canlanpz1Entity item)
+    {
+        var (Client, Item) = _clients.GetOrAdd($"{item.CANIP}:{item.CANPORT}", key => (new DefaultTcpClientService(), item));
+        if (!Client.IsConnected)
+        {
+            await Client.ConnectAsync(item.CANIP, item.CANPORT);
+        }
+    }
+
+    public void Disconnect(Canlanpz1Entity item)
+    {
+        if (_clients.TryGetValue($"{item.CANIP}:{item.CANPORT}", out var v))
+        {
+            v.Client.Close();
         }
     }
 
     public void DisconnectAll()
     {
+        foreach (var item in _clients)
+        {
+            if (item.Value.Client.IsConnected)
+            {
+                item.Value.Client.Close();
+            }
+        }
+    }
 
+    /// <summary>
+    /// 
+    /// </summary>
+    public void Send(Can3v1Entity item)
+    {
+        if (!_messageQueue.IsAddingCompleted)
+        {
+            _messageQueue.TryAdd(item);
+        }
+    }
+
+    private async Task InternalSendAsync(Can3v1Entity item)
+    {
+        foreach (var v in _clients.Values)
+        {
+            if (v.Client.IsConnected && !string.IsNullOrEmpty(item.ZLZB))
+            {
+                var data = MessageHelper.ConvertFromHexString(item.ZLZB);
+                await v.Client.SendAsync(data);
+                _log1.SaveAsync(new Can11v1Entity()
+                {
+                    TIME = DateTime.Now,
+                    YID = item.ID,
+                    ZLDH = item.ZLDH,
+                    ZLMC = item.ZLMC,
+                    ZLZB = $"发送指令：",
+                    FHZ = $"{item.ZLZB}",
+                    CANJK = $"{v.Item.CANMC} {v.Item.CANIP}:{v.Item.CANPORT}"
+                });
+
+
+                if (item.FHCD > 0)
+                {
+                    var receiveData = await v.Client.Receive(d => item.FHCD, new CancellationTokenSource(1000).Token);
+                    _log1.SaveAsync(new Can11v1Entity()
+                    {
+                        TIME = DateTime.Now,
+                        YID = item.ID,
+                        ZLDH = item.ZLDH,
+                        ZLMC = item.ZLMC,
+                        CANJK = $"{v.Item.CANMC} {v.Item.CANIP}:{v.Item.CANPORT}",
+                        ZLZB = $"返回指令：",
+                        FHZ = $"{MessageHelper.ConvertToHexString(receiveData.ToArray())}"
+                    });
+                }
+            }
+        }
+    }
+
+    private void Dispose(bool disposing)
+    {
+        if (disposing)
+        {
+            _messageQueue.CompleteAdding();
+
+            _cancellationTokenSource.Cancel();
+            _cancellationTokenSource.Dispose();
+        }
+    }
+
+    /// <summary>
+    /// <inheritdoc/>
+    /// </summary>
+    public void Dispose()
+    {
+        Dispose(true);
+        GC.SuppressFinalize(this);
     }
 }

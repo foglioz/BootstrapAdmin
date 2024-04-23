@@ -88,6 +88,8 @@ class BootstrapAdminConventionMapper : ConventionMapper
             "Can8v1Entity" => "CANAPIDX2",
             "Can9v1Entity" => "CANAPIDX3",
             "Can10v1Entity" => "CANZE",
+            "Can11v1Entity" => "CANLOG",
+            "Canlog1Entity" => "CANAPIDQLOG",
 
             _ => $"{pocoType.Name}s"
         };

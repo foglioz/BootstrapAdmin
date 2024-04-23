@@ -7,6 +7,7 @@ using BootstrapClient.Web.Core;
 using BootstrapClient.Web.Shared.Services;
 using BootstrapClient.Web.Shared.Utils;
 using PetaPoco;
+using System.Collections.Concurrent;
 
 namespace BootstrapClient.Web.Shared.Pages;
 /// <summary>
@@ -28,11 +29,16 @@ public partial class Can3v1
 
     [Inject]
     [NotNull]
+    private ICan11v1? Can11v1Service { get; set; }
+
+    [Inject]
+    [NotNull]
     private ToastService? ToastService { get; set; }
 
     [Inject]
     [NotNull]
     private DownloadService? DownloadService { get; set; }
+    //private List<ConsoleMessageItem> Messages { get; } = new();
 
     [Inject]
     [NotNull]
@@ -58,6 +64,57 @@ public partial class Can3v1
 
     private List<Canlanpz1Entity> _canLanConfigs = [];
 
+    private IEnumerable<ConsoleMessageItem> _logMessages = [];
+
+
+    private CancellationTokenSource? _cancellationTokenSource;
+
+    private int _maxMessageCount = 50;
+
+    /// <summary>
+    /// <inheritdoc/>
+    /// </summary>
+    /// <param name="firstRender"></param>
+    /// <returns></returns>
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        await base.OnAfterRenderAsync(firstRender);
+
+        if (firstRender)
+        {
+            _cancellationTokenSource = new();
+            while (_cancellationTokenSource is { IsCancellationRequested: false })
+            {
+                try
+                {
+                    if (_currentItem != null)
+                    {
+                        var items = Can11v1Service.GetItemsById(_currentItem.ID);
+                        if (items != null)
+                        {
+                            items.Reverse();
+                            _logMessages = items.Select(i => new ConsoleMessageItem()
+                            {
+                                Message = $"<div class=\"msg-send\"><span>{i.TIME}</span>:<span>CAN接口： {i.CANJK} <span> <span>指令名称： {i.ZLMC} <span>   <span>指令代号： {i.ZLDH}<span>  <span> {i.ZLZB}<span><span> {i.FHZ}<span></div>",
+                                IsHtml = true
+                            });
+                            StateHasChanged();
+                        }
+                    }
+                    await Task.Delay(1000, _cancellationTokenSource.Token);
+                }
+                catch (OperationCanceledException) { }
+            }
+        }
+    }
+
+    private static RenderFragment RenderItem(ConsoleMessageItem item) => builder =>
+    {
+        builder.OpenElement(0, "div");
+        builder.AddContent(1, new MarkupString(item.Message!));
+        builder.CloseElement();
+    };
+
     /// <summary>
     /// <inheritdoc/>
     /// </summary>
@@ -66,6 +123,7 @@ public partial class Can3v1
         base.OnInitialized();
 
         _items = Can3v1Service.GetAll(new Sql(" SELECT * from CANZLPZ "));
+        _currentItem = _items.FirstOrDefault();
 
         _canLanConfigs.AddRange(Canlanpz1.GetAll());
     }
@@ -73,18 +131,18 @@ public partial class Can3v1
 
     private async Task OnClickStartButton(Canlanpz1Entity item)
     {
-        await CanService.ConnectAsync(item.CANIP, item.CANPORT);
+        await CanService.ConnectAsync(item);
     }
 
     private void OnClickStopButton(Canlanpz1Entity item)
     {
-        CanService.Disconnect(item.CANIP, item.CANPORT);
+        CanService.Disconnect(item);
     }
 
     private Color GetColor(Canlanpz1Entity item)
     {
         var color = Color.None;
-        var client = CanService.GetClient(item.CANIP, item.CANPORT);
+        var client = CanService.GetClient(item);
         if (client != null)
         {
             color = client.IsConnected ? Color.Success : Color.None;
@@ -92,8 +150,18 @@ public partial class Can3v1
         return color;
     }
 
-    private void OnClickSend()
+    private void OnClickSend(Can3v1Entity item)
     {
+        if (string.IsNullOrEmpty(_value))
+        {
+            OnClickCompound();
+        }
+        item.ZLZB ??= _value;
+
+        if (!string.IsNullOrEmpty(item.ZLZB))
+        {
+            CanService.Send(item);
+        }
     }
 
     private void OnClickCompound()
@@ -103,7 +171,12 @@ public partial class Can3v1
             return;
         }
 
-        var message = _currentItem.ZLCD + " 00 00 " + _currentItem.CANID + " " + _currentItem.ZLDM + " " + _currentItem.ZLSJ;
+        var message = _currentItem.ZLCD + " 00 00 " + _currentItem.CANID + " " + _currentItem.ZLDM;
+
+        if (!string.IsNullOrEmpty(_currentItem.ZLSJ))
+        {
+            message = $"{message} {_currentItem.ZLSJ}";
+        }
 
         if (int.TryParse(_currentItem.ZLCD, out var length) && length < 8)
         {

@@ -38,4 +38,7 @@ public interface ICan1v1
     /// <returns></returns>
     List<Can1v1Entity> GetAll(Sql sql);
 
+  
+
+
 }

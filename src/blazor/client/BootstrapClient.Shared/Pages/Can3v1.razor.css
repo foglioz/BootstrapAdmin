@@ -3,7 +3,7 @@
 }
 
 .main-left {
-    width: 325px;
+    width: 365px;
 }
 
     .main-left ::deep .card-body {
@@ -57,7 +57,7 @@
     }
 
 .form-label {
-    --bb-row-label-width: 160px;
+    --bb-row-label-width: 180px;
 }
 
 .row-online ::deep .form-label,

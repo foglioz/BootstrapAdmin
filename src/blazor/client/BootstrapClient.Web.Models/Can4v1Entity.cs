@@ -74,7 +74,29 @@ public class Can4v1Entity
     [AutoGenerateColumn(Sortable = true)]
     public string? CANID { get; set; }
 
-
-
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "指令组包值")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? ZLZB { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "指令是否轮询")]
+    [AutoGenerateColumn(Sortable = true)]
+    public bool? ZLLX { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "指令是否有返回值")]
+    [AutoGenerateColumn(Sortable = true)]
+    public bool? FHLX { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "返回值长度")]
+    [AutoGenerateColumn(Sortable = true)]
+    public int? FHCD { get; set; }
 
 }

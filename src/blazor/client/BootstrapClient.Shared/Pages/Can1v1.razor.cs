@@ -4,7 +4,9 @@
 
 using BootstrapClient.DataAccess.Models;
 using BootstrapClient.Web.Core;
+using BootstrapClient.Web.Shared.Services;
 using PetaPoco;
+using System.Threading;
 
 namespace BootstrapClient.Web.Shared.Pages;
 /// <summary>
@@ -36,11 +38,79 @@ public partial class Can1v1
     [NotNull]
     private Table<Can1v1Entity>? TableCan1v1 { get; set; }
 
+    [Inject]
+    [NotNull]
+    private ICan11v1? Can11v1Service { get; set; }
+
+    private Can1v1Entity? _currentItem;
+
+
+
     private Task<bool> OnSaveAsync(Can1v1Entity itema, ItemChangedType itemChangedType)
     {
         var ret = Can1v1Service.SaveAsync(itema);
         return Task.FromResult(ret);
     }
+
+
+
+
+
+
+    private IEnumerable<ConsoleMessageItem> _logMessages = [];
+
+    private CancellationTokenSource? _cancellationTokenSource;
+
+    private int _maxMessageCount = 1;
+
+    /// <summary>
+    /// <inheritdoc/>
+    /// </summary>
+    /// <param name="firstRender"></param>
+    /// <returns></returns>
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        await base.OnAfterRenderAsync(firstRender);
+
+        if (firstRender)
+        {
+            _cancellationTokenSource = new();
+            while (_cancellationTokenSource is { IsCancellationRequested: false })
+            {
+                try
+                {
+                    if (_currentItem != null)
+                    {
+                        var items = Can11v1Service.GetItemsByZldh(_currentItem.CSDH);
+                        if (items != null)
+                        {
+                            items.Reverse();
+                            _logMessages = items.Select(i => new ConsoleMessageItem()
+                            {
+                                Message = $"<div class=\"msg-send\"><span>{i.TIME}</span>:<span>CAN接口： {i.CANJK} <span> <span>指令名称： {i.ZLMC} <span>   <span>指令代号： {i.ZLDH}<span>  <span> {i.ZLZB}<span><span> {i.FHZ}<span></div>",
+                                IsHtml = true
+                            });
+                            StateHasChanged();
+                        }
+                    }
+                    await Task.Delay(1000, _cancellationTokenSource.Token);
+                }
+                catch (OperationCanceledException) { }
+            }
+        }
+    }
+
+
+
+    private static RenderFragment RenderItem(ConsoleMessageItem item) => builder =>
+    {
+        builder.OpenElement(0, "div");
+        builder.AddContent(1, new MarkupString(item.Message!));
+        builder.CloseElement();
+    };
+
+
+
 
 
     private Task<QueryData<Can1v1Entity>> OnQueryAsync(QueryPageOptions options)

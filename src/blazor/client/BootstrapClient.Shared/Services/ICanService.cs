@@ -2,6 +2,7 @@
 // Licensed under the LGPL License, Version 3.0. See License.txt in the project root for license information.
 // Website: https://admin.blazor.zone
 
+using BootstrapClient.DataAccess.Models;
 using System.Collections.Concurrent;
 
 namespace BootstrapClient.Web.Shared.Services;
@@ -14,20 +15,25 @@ public interface ICanService
     /// <summary>
     /// 
     /// </summary>
-    ITcpClientService? GetClient(string ip, int port);
+    ITcpClientService? GetClient(Canlanpz1Entity item);
 
     /// <summary>
     /// 
     /// </summary>
-    Task ConnectAsync(string ip, int port);
+    Task ConnectAsync(Canlanpz1Entity item);
 
     /// <summary>
     /// 
     /// </summary>
-    void Disconnect(string ip, int port);
+    void Disconnect(Canlanpz1Entity item);
 
     /// <summary>
     /// 
     /// </summary>
     void DisconnectAll();
+
+    /// <summary>
+    /// 
+    /// </summary>
+    void Send(Can3v1Entity item);
 }

@@ -1,0 +1,19 @@
+﻿@using BootstrapClient.Web.Core
+@using BootstrapClient.Web.Shared.Components
+@page "/Can11v1"
+
+<Table TItem="BootstrapClient.DataAccess.Models.Can11v1Entity" IsStriped="true" IsBordered="true" AutoRefreshInterval="2000" IsAutoRefresh="true" 
+       CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" IsExtendButtonsInRowHeader="true" PageItemsSource="new int [] { 100,1000,20000,30000,40000}"
+       ShowSearch="true" ShowAdvancedSearch="true" IsFixedHeader="true" ShowColumnList="true" class="table-mesh" ShowExtendButtons="true" IsMultipleSelect="true"
+       ShowToolbar="true" ShowAddButton="true" ShowEditButton="true" ShowDeleteButton="true" OnSaveAsync="OnSaveAsync" OnQueryAsync="@OnQueryAsync"  OnDeleteAsync="OnDeleteAsync"  ShowExportButton="true" @ref="TableCan11v1">
+    <CustomerSearchTemplate>
+        @if (context is Can11v1SearchModel searchModel)
+        {
+            <Can11v1Search @bind-Value="@searchModel"></Can11v1Search>
+        }
+    </CustomerSearchTemplate>
+   
+    <ExportButtonDropdownTemplate>
+        <DownloadDropdown Context="context" ExportExcelAsync="ExportExcelAsync" DownloadFileName="@FileName" />
+    </ExportButtonDropdownTemplate>
+</Table>

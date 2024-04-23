@@ -22,7 +22,6 @@ public class Can1v1SearchModel : ITableSearchModel
     [AutoGenerateColumn(Sortable = true)]
     public string? ID { get; set; }
 
-
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
@@ -39,28 +38,12 @@ public class Can1v1SearchModel : ITableSearchModel
     [AutoGenerateColumn(Sortable = true, Width = 300)]
     public string? CSMC { get; set; }
 
-
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "参数偏移")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? CSPY { get; set; }
-
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "参数掩码")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? CSYM { get; set; }
-
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "处理类型")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? CLLX { get; set; }
-
+    public int? CLLX { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
@@ -68,6 +51,53 @@ public class Can1v1SearchModel : ITableSearchModel
     [AutoGenerateColumn(Sortable = true)]
     public string? CLBF { get; set; }
 
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "开始位")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? bitsStart { get; set; }
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "数据长度")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? bitsLength { get; set; }
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "参数值")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? state_info { get; set; }
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "数位")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? digits { get; set; }
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "单位")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? unit { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "警告信息值")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? alarm_setting { get; set; }
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "描述")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? description { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
@@ -90,27 +120,6 @@ public class Can1v1SearchModel : ITableSearchModel
     [AutoGenerateColumn(Sortable = true)]
     public string? YSZ16 { get; set; }
 
-
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "最大值")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? ZDZ { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "最小值")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? ZXZ { get; set; }
-
-
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "包标识")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? DQBBS { get; set; }
 
     /// <summary>
     /// 获得/设置 Name
@@ -149,10 +158,7 @@ public class Can1v1SearchModel : ITableSearchModel
         {
             ret.Add(new SearchFilterAction(nameof(Can1v1Entity.CSMC), CSMC));
         }
-        if (!string.IsNullOrEmpty(CLLX))
-        {
-            ret.Add(new SearchFilterAction(nameof(Can1v1Entity.CLLX), CLLX));
-        }
+       
 
         
 
@@ -168,7 +174,7 @@ public class Can1v1SearchModel : ITableSearchModel
         ID = null;
         CSDH = null;
         CSMC = null;
-        CLLX = null;
+       
        
 
     }
