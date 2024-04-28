@@ -61,6 +61,14 @@ internal class Can11v1Service : ICan11v1
         db.DeleteBatch(items);
         return true;
     }
+
+    public bool DeleteAll()
+    {
+        using var db = DBManager.CreateClient();
+        db.Execute("TRUNCATE TABLE canlog");
+        return true;
+    }
+
     /// <summary>
     /// 
     /// </summary>
@@ -75,9 +83,9 @@ internal class Can11v1Service : ICan11v1
     /// 
     /// </summary>
     /// <returns></returns>
-    public List<Can11v1Entity> GetItemsByZldh(string zldh)
+    public Can11v1Entity GetItemsByZldh(string zldh)
     {
         using var db = DBManager.CreateClient();
-        return db.Fetch<Can11v1Entity>("select top 1 * from CANLOG where ZLDH = @0 and ZLZB='返回指令：' order by TIME desc", zldh);
+        return db.FirstOrDefault<Can11v1Entity>("select top 1 * from CANLOG where ZLDH = @0 and ZLZB='返回指令：' order by TIME desc", zldh);
     }
 }

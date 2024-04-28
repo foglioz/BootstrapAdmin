@@ -94,6 +94,9 @@ class DefaultDhdyValveService : IValveService
 
             flag = binary.Substring(64, 1);
             ValveStateCache.AddOrUpdate(5, flag == "1", (i, v) => flag == "1");
+
+            flag = binary.Substring(70, 1);
+            ValveStateCache.AddOrUpdate(6, flag == "1", (i, v) => flag == "1");
         }
 
         ValveStateCache.GetOrAdd(-1, false);

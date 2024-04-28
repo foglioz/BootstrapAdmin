@@ -2,6 +2,7 @@
 // Licensed under the LGPL License, Version 3.0. See License.txt in the project root for license information.
 // Website: https://admin.blazor.zone
 
+using BootstrapClient.Web.Shared.Utils;
 using System.Net.Sockets;
 using System.Runtime.CompilerServices;
 using System.Text;
@@ -111,6 +112,12 @@ class DefaultTcpClientService : ITcpClientService
                 var payload = new byte[len];
                 Buffer.BlockCopy(buffer, 0, payload, 0, len);
                 data.AddRange(payload);
+
+                System.Console.WriteLine(MessageHelper.ConvertToHexString(payload));
+                if (payload.Count(i => i == 0x0A) == 2)
+                {
+                    System.Console.WriteLine("粘包");
+                }
 
                 int index;
                 if (callback != null)

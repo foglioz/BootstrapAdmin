@@ -95,7 +95,7 @@ public partial class Can3v1
                             items.Reverse();
                             _logMessages = items.Select(i => new ConsoleMessageItem()
                             {
-                                Message = $"<div class=\"msg-send\"><span>{i.TIME}</span>:<span>CAN接口： {i.CANJK} <span> <span>指令名称： {i.ZLMC} <span>   <span>指令代号： {i.ZLDH}<span>  <span> {i.ZLZB}<span><span> {i.FHZ}<span></div>",
+                                Message = $"<div class=\"msg-send\"><span class=\"text-success\">{i.TIME} </span> : <span>CAN接口： {i.CANJK} <span> <span>指令名称： {i.ZLMC} <span>   <span>指令代号： {i.ZLDH}<span>  <span > {i.ZLZB} <span> <span class=\"text-success\"> {i.FHZ} <span></div>",
                                 IsHtml = true
                             });
                             StateHasChanged();
@@ -127,16 +127,18 @@ public partial class Can3v1
 
         _canLanConfigs.AddRange(Canlanpz1.GetAll());
     }
+    private bool _canRunning;
 
-
-    private async Task OnClickStartButton(Canlanpz1Entity item)
+    private async Task OnClickStartButton(Canlanpz1Entity item) //连接串口
     {
         await CanService.ConnectAsync(item);
+        _canRunning = true;
     }
 
     private void OnClickStopButton(Canlanpz1Entity item)
     {
         CanService.Disconnect(item);
+        _canRunning = false;
     }
 
     private Color GetColor(Canlanpz1Entity item)
@@ -150,6 +152,11 @@ public partial class Can3v1
         return color;
     }
 
+    private Color GetStatus(Can3v1Entity item)
+    {
+        return CanService.IsLoopSend(item) ? Color.Success : Color.Danger;
+    }
+
     private void Package(Can3v1Entity item)
     {
         if (string.IsNullOrEmpty(_value))
@@ -159,22 +166,42 @@ public partial class Can3v1
         item.ZLZB ??= _value;
     }
 
-    private void OnClickSend(Can3v1Entity item)
+    private async Task OnClickSend(Can3v1Entity item)
     {
-        Package(item);
-        if (!string.IsNullOrEmpty(item.ZLZB))
+        var ret = await CheckConnected();
+        if (ret)
         {
-            CanService.Send(item);
+            Package(item);
+            if (!string.IsNullOrEmpty(item.ZLZB))
+            {
+                CanService.Send(item);
+            }
+            await ToastService.Success("单发指令", "指令已发送");
         }
     }
 
-    private void OnClickLoopSend(Can3v1Entity item)
+    private async Task OnClickLoopSend(Can3v1Entity item)
     {
-        Package(item);
-        if (!string.IsNullOrEmpty(item.ZLZB))
+        var ret = await CheckConnected();
+        if (ret)
         {
-            CanService.LoopSend(item);
+            Package(item);
+            if (!string.IsNullOrEmpty(item.ZLZB))
+            {
+                CanService.LoopSend(item);
+            }
+            await ToastService.Success("轮询指令", "指令轮询已开启");
         }
+    }
+
+    private async Task<bool> CheckConnected()
+    {
+        bool ret = CanService.IsConnected;
+        if (!ret)
+        {
+            await ToastService.Information("CAN未连接", "请先创建连接 CAN接口 再运行");
+        }
+        return ret;
     }
 
     private void OnClickStopLoopSend(Can3v1Entity item)

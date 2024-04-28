@@ -34,7 +34,9 @@ class DefaultPIDService(
 
     public string? VoltageSetValue { get; set; }
 
-    public int SetCycleValue { get; set; } = 200;
+    public int SetCycleValue { get; set; } = 1000;
+
+    private int _loopInterval = 1000;
 
     private CancellationTokenSource? _cancellationTokenSource;
 
@@ -49,10 +51,13 @@ class DefaultPIDService(
     {
         Dispose(true);
         await _client.ConnectAsync(host, port, cancellationToken);
-        await Task.Delay(200);
+        await Task.Delay(_loopInterval);
 
         await ReadSetValuesCur();
+        await Task.Delay(_loopInterval);
+
         await ReadSetValuesVol();
+        await Task.Delay(_loopInterval);
 
         // Loop
         _ = Task.Run(async () =>
@@ -65,17 +70,20 @@ class DefaultPIDService(
                 if (!_isRunning)
                 {
                     await ReadStatus();
+                    await Task.Delay(_loopInterval);
+
                     await ReadValues();
+                    await Task.Delay(_loopInterval);
                 }
 
-                await Task.Delay(100);
+                await Task.Delay(_loopInterval);
             }
         }, cancellationToken);
     }
 
     private async Task ReadStatus()
     {
-        await _client.SendAsync(MessageHelper.GetBytes("OUTP?\n"));
+        await _client.SendAsync(MessageHelper.GetBytes("OUTP1?\r"));
         //读取电源是否打开输出
         var buffer = await Read();
         if (buffer == "ON")
@@ -87,27 +95,30 @@ class DefaultPIDService(
         {
             IsOpen = false;
         }
-        await Task.Delay(100);
     }
 
     private async Task ReadValues()
     {
         // 读取实时值电流
-        await _client.SendAsync(MessageHelper.GetBytes("MEAS:CURR?\n"));
+        await _client.SendAsync(MessageHelper.GetBytes(":MEAS1:CURR?\r"));
         CurrentValue = await Read();
+        await Task.Delay(_loopInterval);
 
         // 读取实时值电压
-        await _client.SendAsync(MessageHelper.GetBytes("MEAS:VOLT?\n"));
+        await _client.SendAsync(MessageHelper.GetBytes(":MEAS1:VOLT?\r"));
         VoltageValue = await Read();
+        await Task.Delay(_loopInterval);
 
         await ReadSetValuesVol();
+        await Task.Delay(_loopInterval);
+
         await ReadSetValuesCur();
     }
 
     private async Task ReadSetValuesCur()
     {
-        // 读取设置值电流
-        await _client.SendAsync(MessageHelper.GetBytes("CURR?\n"));
+        // 读取设置值电流:SOUR1:VOLT?
+        await _client.SendAsync(MessageHelper.GetBytes(":SOUR1:CURR?\r"));
 
         CurrentSetValue = await ReadSet();
     }
@@ -115,7 +126,7 @@ class DefaultPIDService(
     private async Task ReadSetValuesVol()
     {
         // 读取设置值电压
-        await _client.SendAsync(MessageHelper.GetBytes("VOLT?\n"));
+        await _client.SendAsync(MessageHelper.GetBytes(":SOUR1:VOLT?\r"));
 
         VoltageSetValue = await ReadSet();
     }
@@ -126,7 +137,7 @@ class DefaultPIDService(
         {
             return d.ToList().IndexOf(0x0A);
         });
-        return MessageHelper.GetString(buffer).TrimEnd('\n');
+        return MessageHelper.GetString(buffer).TrimEnd('\r');
     }
 
     private async Task<string> ReadSet()
@@ -135,14 +146,14 @@ class DefaultPIDService(
         {
             return d.ToList().IndexOf(0x0A);
         });
-        return MessageHelper.GetString(buffer).TrimEnd('\n');
+        return MessageHelper.GetString(buffer).TrimEnd('\r');
     }
 
     public async Task Open()
     {
-        await Task.Delay(50);
+        await Task.Delay(100);
         await SetCurrent($"0.00");//初始化设置电流
-        await Task.Delay(50);
+        await Task.Delay(100);
         await SetVol($"24.00");//初始化设置电压
         //await Task.Delay(50);
         //await ReadSetValuesCur();
@@ -150,14 +161,14 @@ class DefaultPIDService(
 
         //await Task.Delay(200);//等待响应，考虑前面的轮询服务是否可以
         //await ReadValues();
-        await _client.SendAsync(MessageHelper.GetBytes("OUTPut:STATe ON\n"));
+        await _client.SendAsync(MessageHelper.GetBytes(":OUTP1 1\r"));
 
         IsOpen = true;
     }
 
     public async Task Close()
     {
-        await _client.SendAsync(MessageHelper.GetBytes("OUTPut:STATe OFF\n"));
+        await _client.SendAsync(MessageHelper.GetBytes(":OUTP1 0\r"));
         //await ReadStatus();
         //await ReadSetValuesVol();
         //await ReadSetValuesCur();
@@ -172,7 +183,7 @@ class DefaultPIDService(
         {
             if (value >= 0 && value < 0.081)
             {
-                await _client.SendAsync(MessageHelper.GetBytes($"CURR {presetValueCurrent}\n"));
+                await _client.SendAsync(MessageHelper.GetBytes($":SOUR1:CURR {presetValueCurrent}\r"));
             }
         }
     }
@@ -183,7 +194,7 @@ class DefaultPIDService(
         {
             if (vol >= 0 && vol < 24.1)
             {
-                await _client.SendAsync(MessageHelper.GetBytes($"VOLT {presetValueVoltage}\n"));
+                await _client.SendAsync(MessageHelper.GetBytes($":SOUR1:VOLT {presetValueVoltage}\r"));
             }
         }
     }
@@ -201,6 +212,8 @@ class DefaultPIDService(
     private bool _isRunning;
 
     private static readonly ManualResetEvent _locker = new(true);
+
+    private double _initializedCurrent = 0;
 
     public async Task Run(int calibrationId, string sensorName)
     {
@@ -224,7 +237,7 @@ class DefaultPIDService(
         }
 
         // 进入运行模式
-        if (!_locker.WaitOne(1000))
+        if (!_locker.WaitOne(800))
         {
             return;
         }
@@ -243,6 +256,8 @@ class DefaultPIDService(
         await Open();
 
         SampleTcpClientService.SetSampleInterval(SetCycleValue);
+
+        _initializedCurrent = 0;
 
         // 开始计算
         foreach (var item in items)
@@ -263,18 +278,18 @@ class DefaultPIDService(
     private async Task Calc(Ckbd1Entity item, Bdda1Entity bddaEntity, string xzcs)
     {
         var begin = DateTime.Now;
-        double cz = 0.0f;
+
         while (begin.AddMinutes(item.StaTime) > DateTime.Now)//根据PID控制时间判断结束15分钟
         {
             var sampleValue = SampleTcpClientService.GetValue();
-            float mbyldy = (item.TarKpa + sampleValue.LowPressureVoltage1cs2) / sampleValue.LowPressureVoltage1cs1;
-            var currentValue = PIDAlgorithmService.Calculate(mbyldy, float.Parse(sampleValue.LowPressureVoltage1), item.PIDKP, item.PIDKI, item.PIDKD, item.StaTime) / 1000f;
-            cz += currentValue;
+            float mbyldy = (item.TarKpa + sampleValue.LowPressureVoltage1cs2) / sampleValue.LowPressureVoltage1cs1 / 1000f;//计算目标压力的压传 电压值
+            var currentValue = PIDAlgorithmService.Calculate(mbyldy, float.Parse(sampleValue.LowPressureVoltage1), item.PIDKP, item.PIDKI, item.PIDKD, item.StaTime) / 100f;
+            _initializedCurrent += currentValue;
             // 把计算后的电流值发送给设备
-            if (cz < 0.081f)
+            if (_initializedCurrent < 0.081f)
             {
-                var szdlz = ($"{cz:F4}");
-                await SetCurrent($"{cz:F4}");
+                var szdlz = ($"{_initializedCurrent:F4}");
+                await SetCurrent($"{_initializedCurrent:F4}");
                 await ReadValues();
 
                 // 插入数据库

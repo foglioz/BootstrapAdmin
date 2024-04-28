@@ -23,6 +23,11 @@ public interface ICan11v1
     /// <param name="items"></param>
     /// <returns></returns>
     bool DeleteAsync(IEnumerable<Can11v1Entity> items);
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <returns></returns>
+    bool DeleteAll();
 
     /// <summary>
     /// 
@@ -48,6 +53,6 @@ public interface ICan11v1
     /// 
     /// </summary>
     /// <returns></returns>
-    List<Can11v1Entity> GetItemsByZldh(string zldh);
+    Can11v1Entity GetItemsByZldh(string zldh);
 
 }

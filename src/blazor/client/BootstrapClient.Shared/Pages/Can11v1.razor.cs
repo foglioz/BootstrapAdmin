@@ -4,6 +4,7 @@
 
 using BootstrapClient.DataAccess.Models;
 using BootstrapClient.Web.Core;
+using BootstrapClient.Web.Shared.Components;
 using PetaPoco;
 
 namespace BootstrapClient.Web.Shared.Pages;
@@ -45,6 +46,12 @@ public partial class Can11v1
     {
         var ret = Can11v1Service.DeleteAsync(items);
         return Task.FromResult(ret);
+    }
+
+    private Task OnDeleteAsyncAll(IEnumerable<Can11v1Entity> items)
+    {
+        Can11v1Service.DeleteAll();
+        return Task.CompletedTask;
     }
 
     private Task<QueryData<Can11v1Entity>> OnQueryAsync(QueryPageOptions options)

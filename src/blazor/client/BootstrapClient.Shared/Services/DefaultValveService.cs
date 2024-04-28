@@ -82,18 +82,21 @@ class DefaultValveService : IValveService
             //电磁阀1  KGBH 12
             var flag = binary.Substring(68, 1);
             ValveStateCache.AddOrUpdate(1, flag == "1", (i, v) => flag == "1");
-
+            //电磁阀1  KGBH 13
             flag = binary.Substring(67, 1);
             ValveStateCache.AddOrUpdate(2, flag == "1", (i, v) => flag == "1");
-
+            //电磁阀1  KGBH 14
             flag = binary.Substring(66, 1);
             ValveStateCache.AddOrUpdate(3, flag == "1", (i, v) => flag == "1");
-
+            //电磁阀1  KGBH 15
             flag = binary.Substring(65, 1);
             ValveStateCache.AddOrUpdate(4, flag == "1", (i, v) => flag == "1");
-
+            //电磁阀1  KGBH 16
             flag = binary.Substring(64, 1);
             ValveStateCache.AddOrUpdate(5, flag == "1", (i, v) => flag == "1");
+            //电磁阀1  KGBH 10
+            flag = binary.Substring(70, 1);
+            ValveStateCache.AddOrUpdate(6, flag == "1", (i, v) => flag == "1");
         }
 
         ValveStateCache.GetOrAdd(-1, false);

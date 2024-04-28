@@ -224,15 +224,22 @@ class SamplesTcpClientService : ISampleTcpClientService, IDisposable
         }
         else if (deviceName == "AD1 AD2 AD3高压压传采集")
         {
-            var segs1 = MessageHelper.ConvertToString(data);
-            string binary = String.Join(String.Empty, segs1.Select(c => Convert.ToString(Convert.ToInt32(c.ToString(), 16), 2).PadLeft(4, '0')));
-            string binary24 = binary.Substring(24, 16);
-            int segs1binary32 = Convert.ToInt32(binary24.ToString(), 2);
-            float gcln = segs1binary32;
+            var segs1 = MessageHelper.ConvertToString(data);//数据获得
+            float shangyiciHighPressureVoltage1 = float.Parse(_sampleItem.HighPressureVoltage1);//获得最后一次的数据
+            string binary = String.Join(String.Empty, segs1.Select(c => Convert.ToString(Convert.ToInt32(c.ToString(), 16), 2).PadLeft(4, '0')));//格式化数据
+            string binary24 = binary.Substring(24, 16);//取得高压参数
+                                                       //if ()
+                                                       //{
+
+            //}
+
+            int segs1binary32 = Convert.ToInt32(binary24.ToString(), 2);//
+            float gcln = segs1binary32;//采集电压值
             float gcln1 = 0;
-            float canshu1 = float.Parse(cs1);
-            float canshu2 = float.Parse(cs2);
-            float dybcnew = float.Parse(dybc);
+            float canshu1 = float.Parse(cs1);//数据库里面的参数1
+            float canshu2 = float.Parse(cs2);//数据库里面的参数2
+            float dybcnew = float.Parse(dybc);//修补电源误差校准
+
             float gyyl = 0;
             if (gcln == 0)
             {
@@ -247,13 +254,13 @@ class SamplesTcpClientService : ISampleTcpClientService, IDisposable
             _sampleItem.HighPressureVoltage1 = $"{gcln1}";
             _sampleItem.HighPressure1 = $"{gyyl}";
 
-
+            //低压压传1
             string binary242 = binary.Substring(40, 16);
             int segs1binary322 = Convert.ToInt32(binary242.ToString(), 2);
-            float gcln2 = segs1binary322;
+            float gcln2 = segs1binary322;//采集电压值
             float gcln12 = 0;
-            float canshu12 = float.Parse(cs3);
-            float canshu22 = float.Parse(cs4);
+            float canshu12 = float.Parse(cs3);//低压斜率
+            float canshu22 = float.Parse(cs4);//低压截距
             float gyyl2 = 0;
             if (gcln2 == 0)
             {
@@ -261,9 +268,11 @@ class SamplesTcpClientService : ISampleTcpClientService, IDisposable
             }
             else
             {
-                gcln12 = (float)gcln2 / 1000f + dybcnew;
-                gyyl2 = (canshu12 * gcln12 - canshu22) / 1f;
+                gcln12 = (float)gcln2 / 1000f + dybcnew;//采集电压值
+                gyyl2 = (canshu12 * gcln12) * 1000f - canshu22;
             }
+
+            System.Console.WriteLine($"{gcln12} {gyyl2}");
 
             _sampleItem.LowPressureVoltage1 = $"{gcln12}";
             _sampleItem.LowPressure1 = gyyl2;
@@ -271,6 +280,8 @@ class SamplesTcpClientService : ISampleTcpClientService, IDisposable
             _sampleItem.LowPressureVoltage1cs1 = canshu12;
             _sampleItem.LowPressureVoltage1cs2 = canshu22;
 
+
+            //低压压传2
             string binary243 = binary.Substring(56, 16);
             int segs1binary323 = Convert.ToInt32(binary243.ToString(), 2);
             float gcln3 = segs1binary323;
@@ -286,8 +297,10 @@ class SamplesTcpClientService : ISampleTcpClientService, IDisposable
             else
             {
                 gcln13 = (float)gcln3 / 1000f + dybcnew;
-                gyyl3 = (canshu13 * gcln13 - canshu23) / 1f;
+                gyyl3 = (canshu13 * gcln13) * 1000f - canshu23;
             }
+
+            System.Console.WriteLine($"222 - {gcln13} {gyyl3}");
 
             _sampleItem.LowPressureVoltage2 = $"{gcln13}";
             _sampleItem.LowPressure2 = $"{gyyl3}";

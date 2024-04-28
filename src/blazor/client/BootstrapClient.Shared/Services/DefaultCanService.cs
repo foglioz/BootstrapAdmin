@@ -21,6 +21,8 @@ class DefaultCanService : ICanService, IDisposable
 
     private readonly ConcurrentDictionary<int, LoopSendTask> _loopCache = new();
 
+    public bool IsConnected => _clients.Count > 0 && _clients.Values.Any(i => i.Client.IsConnected);
+
     public DefaultCanService(ICan11v1 log)
     {
         _log1 = log;
@@ -87,6 +89,16 @@ class DefaultCanService : ICanService, IDisposable
         {
             _messageQueue.TryAdd(item);
         }
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="item"></param>
+    /// <returns></returns>
+    public bool IsLoopSend(Can3v1Entity item)
+    {
+        return _loopCache.TryGetValue(item.ID, out _);
     }
 
     /// <summary>

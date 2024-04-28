@@ -20,6 +20,11 @@ public interface ICanService
     /// <summary>
     /// 
     /// </summary>
+    bool IsConnected { get; }
+
+    /// <summary>
+    /// 
+    /// </summary>
     Task ConnectAsync(Canlanpz1Entity item);
 
     /// <summary>
@@ -46,4 +51,11 @@ public interface ICanService
     /// 
     /// </summary>
     void StopLoopSend(Can3v1Entity item);
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="item"></param>
+    /// <returns></returns>
+    bool IsLoopSend(Can3v1Entity item);
 }

@@ -2,11 +2,19 @@
 // Licensed under the LGPL License, Version 3.0. See License.txt in the project root for license information.
 // Website: https://admin.blazor.zone
 
+using BootstrapBlazor.Components;
 using BootstrapClient.DataAccess.Models;
 using BootstrapClient.Web.Core;
+using BootstrapClient.Web.Shared.Extensions;
 using BootstrapClient.Web.Shared.Services;
+using BootstrapClient.Web.Shared.Utils;
 using PetaPoco;
+using System.IO;
+using System.Reflection.PortableExecutable;
+using System.Text;
 using System.Threading;
+using System.Xml.Linq;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace BootstrapClient.Web.Shared.Pages;
 /// <summary>
@@ -44,6 +52,7 @@ public partial class Can1v1
 
     private Can1v1Entity? _currentItem;
 
+    private Can1v1Entity? _bitsStartItem;
 
 
     private Task<bool> OnSaveAsync(Can1v1Entity itema, ItemChangedType itemChangedType)
@@ -79,19 +88,59 @@ public partial class Can1v1
             {
                 try
                 {
+
                     if (_currentItem != null)
                     {
-                        var items = Can11v1Service.GetItemsByZldh(_currentItem.CSDH);
-                        if (items != null)
+                        var item = Can11v1Service.GetItemsByZldh(_currentItem.CSDH);
+                        var fhzall = item.FHZ;//带空格
+                        var fhzall3 = item.FHZ!.Replace(" ", "");
+                        var message = $"<div class=\"msg-send\"><span class=\"text-success\">{item.TIME}</span> </div><div class=\"msg-send\"><span class=\"text-success\">CAN接口： {item.CANJK} </span> </div><div class=\"msg-send\"><span>指令名称： {item.ZLMC} </span>   <span>指令代号： {item.ZLDH}</span></div><div class=\"msg-send\"><span>返回数据： {fhzall} </span>   </div><div class=\"msg-send\"><span>按照CAN通讯解包帧： </span>   </div>";
+                        var fhz2 = fhzall3.Substring(0, 2); ;
+
+                        var fhzbin = "";
+
+                        var dataString = Convert.ToString(Convert.ToInt16(fhzall3.Substring(0, 2)), 2);//测试取数据2进制
+                        var dataString1 = Convert.ToInt32(dataString, 2);//测试2进制转换16进制
+
+                        //按照can帧 分组
+                        for (int i = 0; i < fhzall3.Length; i += 26)
                         {
-                            items.Reverse();
-                            _logMessages = items.Select(i => new ConsoleMessageItem()
-                            {
-                                Message = $"<div class=\"msg-send\"><span>{i.TIME}</span>:<span>CAN接口： {i.CANJK} <span> <span>指令名称： {i.ZLMC} <span>   <span>指令代号： {i.ZLDH}<span>  <span> {i.ZLZB}<span><span> {i.FHZ}<span></div>",
-                                IsHtml = true
-                            });
-                            StateHasChanged();
+                            var segs = fhzall3.Substring(i, 26);
+                            var len = segs[0..2];
+                            var id = segs[2..10];
+                            var data = segs[10..];
+                            //根据分组继续拆分
+
+                            //data 提取所有数据位组合
+                            fhzbin += data;
+
+                            var fb = i / 26;//获取帧的序列个数
+                            message += $"<div class=\"msg-send\">第 {fb} 帧  数据长度：{len}  CANID：{id}  数据位：{data}</div>";
                         }
+
+
+                        int start = int.Parse(_bitsStartItem.bitsStart);//开始的位置编号
+                        int length = int.Parse(_bitsStartItem.bitsLength);//需要的2进制长度
+                        //int formula = int.Parse(_bitsStartItem.CLLX);//取到方法编号
+
+                        //需要把data+ 转换位2进制
+                        //if (formula == 20)
+                        //{
+
+                        //}
+
+
+
+                        //控制台显示
+                        _logMessages = [ new ConsoleMessageItem()
+                        {
+                            Message = message,
+                            IsHtml = true
+                        }];
+
+
+
+                        StateHasChanged();
                     }
                     await Task.Delay(1000, _cancellationTokenSource.Token);
                 }
@@ -99,6 +148,8 @@ public partial class Can1v1
             }
         }
     }
+
+
 
 
 
@@ -145,6 +196,10 @@ public partial class Can1v1
 
         // 保存数据用于下载
         Data = items.Items;
+
+        _currentItem = items.Items.FirstOrDefault();
+        _bitsStartItem = items.Items.FirstOrDefault();
+
 
         var ret = new QueryData<Can1v1Entity>()
         {

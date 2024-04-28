@@ -32,7 +32,7 @@ public class Can1v1Entity
     [NotNull]
     public string CSDH { get; set; }
 
-   
+
 
     /// <summary>
     /// 获得/设置 Name
@@ -46,12 +46,14 @@ public class Can1v1Entity
     /// </summary>
     [Display(Name = "处理类型")]
     [AutoGenerateColumn(Sortable = true)]
+    [NotNull]
     public int? CLLX { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "处理方法")]
-    [AutoGenerateColumn(Sortable = true, Width = 300)]
+    [AutoGenerateColumn(Sortable = true)]
+    [NotNull]
     public string? CLBF { get; set; }
 
     /// <summary>
@@ -59,6 +61,7 @@ public class Can1v1Entity
     /// </summary>
     [Display(Name = "开始位")]
     [AutoGenerateColumn(Sortable = true)]
+    [NotNull]
     public string? bitsStart { get; set; }
 
     /// <summary>
@@ -66,6 +69,7 @@ public class Can1v1Entity
     /// </summary>
     [Display(Name = "数据长度")]
     [AutoGenerateColumn(Sortable = true)]
+    [NotNull]
     public string? bitsLength { get; set; }
 
     /// <summary>
@@ -106,7 +110,7 @@ public class Can1v1Entity
     [Display(Name = "描述")]
     [AutoGenerateColumn(Sortable = true, Width = 300)]
     public string? description { get; set; }
-   
+
 
 
     /// <summary>
