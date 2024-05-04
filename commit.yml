@@ -3,164 +3,33 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid '35f639aefb04e27a44ed33bf619e31131255a5f3'
-    oldFile: !uuid '905bd89abcd421caa5c5627f465e3ab428632707'
+    newFile: !uuid '3f6c65ed8055286d70193b602207ce1aeab26dc9'
+    oldFile: !uuid '35f639aefb04e27a44ed33bf619e31131255a5f3'
   /src/blazor:
-    newFile: !uuid '8cbb26f92d8bc9c0903adcc280becf7131164f2a'
-    oldFile: !uuid 'ef662ab3996b1366c3859b15c9257a9eb70eaa5e'
+    newFile: !uuid '2a5154328b8bd6f4fe2e51a51fc5727de101756c'
+    oldFile: !uuid '8cbb26f92d8bc9c0903adcc280becf7131164f2a'
   /src/blazor/admin:
-    newFile: !uuid '872a687fb6385dc77338b0b74111602d1cbd6e11'
-    oldFile: !uuid 'cc05098cbca737fac908000c0e185a4966f59696'
-  /src/blazor/admin/BootStarpAdmin.DataAccess.SqlSugar:
-    newFile: null
-    oldFile: !uuid '5893918ec569337c22638cc7b31bf8f5da6482a0'
-  /src/blazor/admin/BootStarpAdmin.DataAccess.SqlSugar/BootstrapAdmin.DataAccess.SqlSugar.csproj:
-    newFile: null
-    oldFile: !uuid '7d91c33fc511bc73d567329d87bdb7ccfcc85c17'
-  /src/blazor/admin/BootStarpAdmin.DataAccess.SqlSugar/Extensions:
-    newFile: null
-    oldFile: !uuid 'c858899909215c6c04ba60283b2b4437706c7e97'
-  /src/blazor/admin/BootStarpAdmin.DataAccess.SqlSugar/Extensions/ServiceCollectionExtensions.cs:
-    newFile: null
-    oldFile: !uuid '78091229b7c34655e2eec81e2e4367796179b7ae'
-  /src/blazor/admin/BootStarpAdmin.DataAccess.SqlSugar/Extensions/SqlSugarHelper.cs:
-    newFile: null
-    oldFile: !uuid '58519295d1db3fc91191b3aa3452e793f0672311'
-  /src/blazor/admin/BootStarpAdmin.DataAccess.SqlSugar/Models:
-    newFile: null
-    oldFile: !uuid '752deefecd8dff23526bbe762965d46b8c878e6b'
-  /src/blazor/admin/BootStarpAdmin.DataAccess.SqlSugar/Models/NavigationRole.cs:
-    newFile: null
-    oldFile: !uuid 'e8c9f76cb7180a47f8fdebc62dfd35afc913bb73'
-  /src/blazor/admin/BootStarpAdmin.DataAccess.SqlSugar/Models/RoleApp.cs:
-    newFile: null
-    oldFile: !uuid 'aa5cc6cd4a5e9acbaf4fb009565c2c8a73bec89a'
-  /src/blazor/admin/BootStarpAdmin.DataAccess.SqlSugar/Models/RoleGroup.cs:
-    newFile: null
-    oldFile: !uuid 'ff0001f5f23103e8800052c6c03301471e625138'
-  /src/blazor/admin/BootStarpAdmin.DataAccess.SqlSugar/Models/UserGroup.cs:
-    newFile: null
-    oldFile: !uuid '825df69e2418e6b621eaf99be87385d32a8ad9ef'
-  /src/blazor/admin/BootStarpAdmin.DataAccess.SqlSugar/Models/UserRole.cs:
-    newFile: null
-    oldFile: !uuid '41fe235999d60f8ea3a70b90263c868363557831'
-  /src/blazor/admin/BootStarpAdmin.DataAccess.SqlSugar/Service:
-    newFile: null
-    oldFile: !uuid 'd6317fb222d6a953701c86d61ab088ae9b872f19'
-  /src/blazor/admin/BootStarpAdmin.DataAccess.SqlSugar/Service/AppService.cs:
-    newFile: null
-    oldFile: !uuid '1ab7a3f162481a7edf7c88769424fefadb1d898a'
-  /src/blazor/admin/BootStarpAdmin.DataAccess.SqlSugar/Service/DefaultDataService.cs:
-    newFile: null
-    oldFile: !uuid '4f1856b7dc6133909469a273558528f718e99b77'
-  /src/blazor/admin/BootStarpAdmin.DataAccess.SqlSugar/Service/DictService.cs:
-    newFile: null
-    oldFile: !uuid 'e1434bc24dbc6a72acecdec9ac8123cadee4aaf6'
-  /src/blazor/admin/BootStarpAdmin.DataAccess.SqlSugar/Service/ExceptionService.cs:
-    newFile: null
-    oldFile: !uuid 'e6b9547eb7a9a7a00f56306852b15ca508dcbe80'
-  /src/blazor/admin/BootStarpAdmin.DataAccess.SqlSugar/Service/GroupService.cs:
-    newFile: null
-    oldFile: !uuid 'ac82604bd4779ae1e6210166bc51e0fb808b3f7a'
-  /src/blazor/admin/BootStarpAdmin.DataAccess.SqlSugar/Service/LoginService.cs:
-    newFile: null
-    oldFile: !uuid 'ee21c6b9c259abf2ce98cdba1228fe105b2d580f'
-  /src/blazor/admin/BootStarpAdmin.DataAccess.SqlSugar/Service/NavigationService.cs:
-    newFile: null
-    oldFile: !uuid '9bc20c2edb6d01bcd96ac8d972b36e16260c14da'
-  /src/blazor/admin/BootStarpAdmin.DataAccess.SqlSugar/Service/RoleService.cs:
-    newFile: null
-    oldFile: !uuid '51c97ac6f0fb90d18939ed8ad663fefc81190414'
-  /src/blazor/admin/BootStarpAdmin.DataAccess.SqlSugar/Service/TraceService.cs:
-    newFile: null
-    oldFile: !uuid 'fcce0a2e90d6b78e8a4b3f88e7a83c6d7ae3278e'
-  /src/blazor/admin/BootStarpAdmin.DataAccess.SqlSugar/Service/UserService.cs:
-    newFile: null
-    oldFile: !uuid '20e419cd69f07be017907221a21543a4ab5326e4'
+    newFile: !uuid 'e33f3ce5e76581a4ed6b041867eb944cbd85a347'
+    oldFile: !uuid '872a687fb6385dc77338b0b74111602d1cbd6e11'
+  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql:
+    newFile: !uuid '48a3a1228cd0ff45a8d2be734364f69b78390c75'
+    oldFile: !uuid '9a1b4565480de1a8c1c41ef06517283d4ef06f3f'
+  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql/Service:
+    newFile: !uuid '928059fc4845fde4fe3392aa4675cdacbc97b6b5'
+    oldFile: !uuid 'd709eadb6696c9e8ea18bc19157ee886777474c8'
+  /src/blazor/admin/BootstarpAdmin.DataAccess.FreeSql/Service/UserService.cs:
+    newFile: !uuid '95acbdf3a74abcd55457df4890d8ede7c0f651c8'
+    oldFile: !uuid 'ac6286193bd1a84e508917a447325a475b7be4cd'
   /src/blazor/admin/BootstarpAdmin.DataAccess.SqlSugar:
-    newFile: !uuid '5893918ec569337c22638cc7b31bf8f5da6482a0'
-    oldFile: null
-  /src/blazor/admin/BootstarpAdmin.DataAccess.SqlSugar/BootstrapAdmin.DataAccess.SqlSugar.csproj:
-    newFile: !uuid '7d91c33fc511bc73d567329d87bdb7ccfcc85c17'
-    oldFile: null
-  /src/blazor/admin/BootstarpAdmin.DataAccess.SqlSugar/Extensions:
-    newFile: !uuid 'c858899909215c6c04ba60283b2b4437706c7e97'
-    oldFile: null
-  /src/blazor/admin/BootstarpAdmin.DataAccess.SqlSugar/Extensions/ServiceCollectionExtensions.cs:
-    newFile: !uuid '78091229b7c34655e2eec81e2e4367796179b7ae'
-    oldFile: null
-  /src/blazor/admin/BootstarpAdmin.DataAccess.SqlSugar/Extensions/SqlSugarHelper.cs:
-    newFile: !uuid '58519295d1db3fc91191b3aa3452e793f0672311'
-    oldFile: null
-  /src/blazor/admin/BootstarpAdmin.DataAccess.SqlSugar/Models:
-    newFile: !uuid '752deefecd8dff23526bbe762965d46b8c878e6b'
-    oldFile: null
-  /src/blazor/admin/BootstarpAdmin.DataAccess.SqlSugar/Models/NavigationRole.cs:
-    newFile: !uuid 'e8c9f76cb7180a47f8fdebc62dfd35afc913bb73'
-    oldFile: null
-  /src/blazor/admin/BootstarpAdmin.DataAccess.SqlSugar/Models/RoleApp.cs:
-    newFile: !uuid 'aa5cc6cd4a5e9acbaf4fb009565c2c8a73bec89a'
-    oldFile: null
-  /src/blazor/admin/BootstarpAdmin.DataAccess.SqlSugar/Models/RoleGroup.cs:
-    newFile: !uuid 'ff0001f5f23103e8800052c6c03301471e625138'
-    oldFile: null
-  /src/blazor/admin/BootstarpAdmin.DataAccess.SqlSugar/Models/UserGroup.cs:
-    newFile: !uuid '825df69e2418e6b621eaf99be87385d32a8ad9ef'
-    oldFile: null
-  /src/blazor/admin/BootstarpAdmin.DataAccess.SqlSugar/Models/UserRole.cs:
-    newFile: !uuid '41fe235999d60f8ea3a70b90263c868363557831'
-    oldFile: null
+    newFile: !uuid '52b8a157871a4f30d6bd55e1bd11e4f545dfce05'
+    oldFile: !uuid '5893918ec569337c22638cc7b31bf8f5da6482a0'
   /src/blazor/admin/BootstarpAdmin.DataAccess.SqlSugar/Service:
-    newFile: !uuid 'd6317fb222d6a953701c86d61ab088ae9b872f19'
-    oldFile: null
-  /src/blazor/admin/BootstarpAdmin.DataAccess.SqlSugar/Service/AppService.cs:
-    newFile: !uuid '1ab7a3f162481a7edf7c88769424fefadb1d898a'
-    oldFile: null
-  /src/blazor/admin/BootstarpAdmin.DataAccess.SqlSugar/Service/DefaultDataService.cs:
-    newFile: !uuid '4f1856b7dc6133909469a273558528f718e99b77'
-    oldFile: null
-  /src/blazor/admin/BootstarpAdmin.DataAccess.SqlSugar/Service/DictService.cs:
-    newFile: !uuid 'e1434bc24dbc6a72acecdec9ac8123cadee4aaf6'
-    oldFile: null
-  /src/blazor/admin/BootstarpAdmin.DataAccess.SqlSugar/Service/ExceptionService.cs:
-    newFile: !uuid 'e6b9547eb7a9a7a00f56306852b15ca508dcbe80'
-    oldFile: null
-  /src/blazor/admin/BootstarpAdmin.DataAccess.SqlSugar/Service/GroupService.cs:
-    newFile: !uuid 'ac82604bd4779ae1e6210166bc51e0fb808b3f7a'
-    oldFile: null
-  /src/blazor/admin/BootstarpAdmin.DataAccess.SqlSugar/Service/LoginService.cs:
-    newFile: !uuid 'ee21c6b9c259abf2ce98cdba1228fe105b2d580f'
-    oldFile: null
-  /src/blazor/admin/BootstarpAdmin.DataAccess.SqlSugar/Service/NavigationService.cs:
-    newFile: !uuid '9bc20c2edb6d01bcd96ac8d972b36e16260c14da'
-    oldFile: null
-  /src/blazor/admin/BootstarpAdmin.DataAccess.SqlSugar/Service/RoleService.cs:
-    newFile: !uuid '51c97ac6f0fb90d18939ed8ad663fefc81190414'
-    oldFile: null
-  /src/blazor/admin/BootstarpAdmin.DataAccess.SqlSugar/Service/TraceService.cs:
-    newFile: !uuid 'fcce0a2e90d6b78e8a4b3f88e7a83c6d7ae3278e'
-    oldFile: null
+    newFile: !uuid '884ad700ce1a7c13d6f34ddcfcb65c2c6585041c'
+    oldFile: !uuid 'd6317fb222d6a953701c86d61ab088ae9b872f19'
   /src/blazor/admin/BootstarpAdmin.DataAccess.SqlSugar/Service/UserService.cs:
-    newFile: !uuid '20e419cd69f07be017907221a21543a4ab5326e4'
-    oldFile: null
-gitCommitId: !uuid '898435951f6e8000e50bad5dde479fc00feed146'
-renames:
-  /src/blazor/admin/BootstarpAdmin.DataAccess.SqlSugar/BootstrapAdmin.DataAccess.SqlSugar.csproj: /src/blazor/admin/BootStarpAdmin.DataAccess.SqlSugar/BootstrapAdmin.DataAccess.SqlSugar.csproj
-  /src/blazor/admin/BootstarpAdmin.DataAccess.SqlSugar/Extensions/ServiceCollectionExtensions.cs: /src/blazor/admin/BootStarpAdmin.DataAccess.SqlSugar/Extensions/ServiceCollectionExtensions.cs
-  /src/blazor/admin/BootstarpAdmin.DataAccess.SqlSugar/Extensions/SqlSugarHelper.cs: /src/blazor/admin/BootStarpAdmin.DataAccess.SqlSugar/Extensions/SqlSugarHelper.cs
-  /src/blazor/admin/BootstarpAdmin.DataAccess.SqlSugar/Models/NavigationRole.cs: /src/blazor/admin/BootStarpAdmin.DataAccess.SqlSugar/Models/NavigationRole.cs
-  /src/blazor/admin/BootstarpAdmin.DataAccess.SqlSugar/Models/RoleApp.cs: /src/blazor/admin/BootStarpAdmin.DataAccess.SqlSugar/Models/RoleApp.cs
-  /src/blazor/admin/BootstarpAdmin.DataAccess.SqlSugar/Models/RoleGroup.cs: /src/blazor/admin/BootStarpAdmin.DataAccess.SqlSugar/Models/RoleGroup.cs
-  /src/blazor/admin/BootstarpAdmin.DataAccess.SqlSugar/Models/UserGroup.cs: /src/blazor/admin/BootStarpAdmin.DataAccess.SqlSugar/Models/UserGroup.cs
-  /src/blazor/admin/BootstarpAdmin.DataAccess.SqlSugar/Models/UserRole.cs: /src/blazor/admin/BootStarpAdmin.DataAccess.SqlSugar/Models/UserRole.cs
-  /src/blazor/admin/BootstarpAdmin.DataAccess.SqlSugar/Service/AppService.cs: /src/blazor/admin/BootStarpAdmin.DataAccess.SqlSugar/Service/AppService.cs
-  /src/blazor/admin/BootstarpAdmin.DataAccess.SqlSugar/Service/DefaultDataService.cs: /src/blazor/admin/BootStarpAdmin.DataAccess.SqlSugar/Service/DefaultDataService.cs
-  /src/blazor/admin/BootstarpAdmin.DataAccess.SqlSugar/Service/DictService.cs: /src/blazor/admin/BootStarpAdmin.DataAccess.SqlSugar/Service/DictService.cs
-  /src/blazor/admin/BootstarpAdmin.DataAccess.SqlSugar/Service/ExceptionService.cs: /src/blazor/admin/BootStarpAdmin.DataAccess.SqlSugar/Service/ExceptionService.cs
-  /src/blazor/admin/BootstarpAdmin.DataAccess.SqlSugar/Service/GroupService.cs: /src/blazor/admin/BootStarpAdmin.DataAccess.SqlSugar/Service/GroupService.cs
-  /src/blazor/admin/BootstarpAdmin.DataAccess.SqlSugar/Service/LoginService.cs: /src/blazor/admin/BootStarpAdmin.DataAccess.SqlSugar/Service/LoginService.cs
-  /src/blazor/admin/BootstarpAdmin.DataAccess.SqlSugar/Service/NavigationService.cs: /src/blazor/admin/BootStarpAdmin.DataAccess.SqlSugar/Service/NavigationService.cs
-  /src/blazor/admin/BootstarpAdmin.DataAccess.SqlSugar/Service/RoleService.cs: /src/blazor/admin/BootStarpAdmin.DataAccess.SqlSugar/Service/RoleService.cs
-  /src/blazor/admin/BootstarpAdmin.DataAccess.SqlSugar/Service/TraceService.cs: /src/blazor/admin/BootStarpAdmin.DataAccess.SqlSugar/Service/TraceService.cs
-  /src/blazor/admin/BootstarpAdmin.DataAccess.SqlSugar/Service/UserService.cs: /src/blazor/admin/BootStarpAdmin.DataAccess.SqlSugar/Service/UserService.cs
-revisionId: 3035
+    newFile: !uuid '0bfc696e9ec2745f804ae072ee7f37869b8ea9da'
+    oldFile: !uuid '20e419cd69f07be017907221a21543a4ab5326e4'
+gitCommitId: !uuid 'a00852154904d095c2624fe9079712051cc54d97'
+renames: {
+  }
+revisionId: 3036
