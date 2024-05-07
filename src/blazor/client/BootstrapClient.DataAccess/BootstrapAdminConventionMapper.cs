@@ -24,7 +24,7 @@ class BootstrapAdminConventionMapper : ConventionMapper
 
         ti.TableName = pocoType.Name switch
         {
-            
+
             "ZdxxhzxEntity" => "HZX_ZDXX",
             "ZdxxhzxaEntity" => "HZX_ZDXX",
             "ZdxxbydEntity" => "BYD_ZDXX",
@@ -90,6 +90,7 @@ class BootstrapAdminConventionMapper : ConventionMapper
             "Can10v1Entity" => "CANZE",
             "Can11v1Entity" => "CANLOG",
             "Canlog1Entity" => "CANAPIDQLOG",
+            "Cangzpz1Entity" => "CANGZPZ",
 
             _ => $"{pocoType.Name}s"
         };

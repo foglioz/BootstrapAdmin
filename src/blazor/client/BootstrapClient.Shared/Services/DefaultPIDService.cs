@@ -83,7 +83,8 @@ class DefaultPIDService(
 
     private async Task ReadStatus()
     {
-        await _client.SendAsync(MessageHelper.GetBytes("OUTP1?\r"));
+        await _client.SendAsync(MessageHelper.GetBytes(":OUTP1?\r"));
+
         //读取电源是否打开输出
         var buffer = await Read();
         if (buffer == "ON")

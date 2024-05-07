@@ -119,8 +119,8 @@ public partial class Can1v1
                         }
 
 
-                        int start = int.Parse(_bitsStartItem.bitsStart);//开始的位置编号
-                        int length = int.Parse(_bitsStartItem.bitsLength);//需要的2进制长度
+                        //int start = int.Parse(_bitsStartItem.bitsStart);//开始的位置编号
+                        //int length = int.Parse(_bitsStartItem.bitsLength);//需要的2进制长度
                         //int formula = int.Parse(_bitsStartItem.CLLX);//取到方法编号
 
                         //需要把data+ 转换位2进制
@@ -160,6 +160,11 @@ public partial class Can1v1
         builder.CloseElement();
     };
 
+    private Task<bool> OnDeleteAsync(IEnumerable<Can1v1Entity> items)
+    {
+        var ret = Can1v1Service.DeleteAsync(items);
+        return Task.FromResult(ret);
+    }
 
 
 

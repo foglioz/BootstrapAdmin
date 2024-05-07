@@ -38,7 +38,15 @@ public interface ICan1v1
     /// <returns></returns>
     List<Can1v1Entity> GetAll(Sql sql);
 
-  
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="sql"></param>
+    void Execute(Sql sql);
 
-
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="items"></param>
+    void Update(List<Can1v1Entity> items);
 }

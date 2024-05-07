@@ -66,7 +66,7 @@ class SamplesTcpClientService : ISampleTcpClientService, IDisposable
                         try
                         {
                             await ConnectAsync(client, entity.IPADD, entity.PORT, _cancellationTokenSource.Token);
-                            await Task.Delay(500);
+                            await Task.Delay(400);
 
                             if (client.IsConnected)
                             {
@@ -87,7 +87,7 @@ class SamplesTcpClientService : ISampleTcpClientService, IDisposable
 
     private static async Task ConnectAsync(ITcpClientService client, string host, int port, CancellationToken token)
     {
-        using var tokenSource = new CancellationTokenSource(1000);
+        using var tokenSource = new CancellationTokenSource(400);
         var connectTokenSource = CancellationTokenSource.CreateLinkedTokenSource(token, tokenSource.Token);
         try
         {

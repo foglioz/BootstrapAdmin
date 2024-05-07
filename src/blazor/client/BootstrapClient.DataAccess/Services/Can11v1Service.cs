@@ -83,7 +83,7 @@ internal class Can11v1Service : ICan11v1
     /// 
     /// </summary>
     /// <returns></returns>
-    public Can11v1Entity GetItemsByZldh(string zldh)
+    public Can11v1Entity? GetItemsByZldh(string zldh)
     {
         using var db = DBManager.CreateClient();
         return db.FirstOrDefault<Can11v1Entity>("select top 1 * from CANLOG where ZLDH = @0 and ZLZB='返回指令：' order by TIME desc", zldh);

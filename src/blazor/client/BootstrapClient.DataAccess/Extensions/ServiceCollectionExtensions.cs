@@ -109,6 +109,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<ICan10v1, Can10v1Service>();
         services.AddSingleton<ICan11v1, Can11v1Service>();
         services.AddSingleton<ICanlog1, Canlog1Service>();
+        services.AddSingleton<ICangzpz1, Cangzpz1Service>();
 
         // 增加示例数据服务
         services.AddSingleton<IDummy, DummyService>();

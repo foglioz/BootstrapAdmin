@@ -1,11 +1,18 @@
 ﻿@using BootstrapClient.Web.Core
 @using BootstrapClient.Web.Shared.Components
 @page "/Can2v1"
-
-<Table TItem="BootstrapClient.DataAccess.Models.Can2v1Entity" IsStriped="true" IsBordered="true" AutoRefreshInterval="2000" IsAutoRefresh="true" 
-       CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" IsExtendButtonsInRowHeader="true" PageItemsSource="new int [] { 100,1000,20000,30000,40000}"
+<div>
+    <Console Items="_logMessages" ShowAutoScroll="true">
+        <ItemTemplate>
+            @RenderItem(context)
+        </ItemTemplate>
+    </Console>
+</div>
+<br />
+<Table TItem="BootstrapClient.DataAccess.Models.Can2v1Entity" IsStriped="true" IsBordered="true" AutoRefreshInterval="600" IsAutoRefresh="true" 
+       CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" IsExtendButtonsInRowHeader="true" PageItemsSource="new int [] { 200}"
        ShowSearch="true" ShowAdvancedSearch="true" IsFixedHeader="true" ShowColumnList="true" class="table-mesh" ShowExtendButtons="true" IsMultipleSelect="true"
-       ShowToolbar="true" ShowAddButton="true" ShowEditButton="true" ShowDeleteButton="true" OnSaveAsync="OnSaveAsync" OnQueryAsync="@OnQueryAsync" ShowExportButton="true" @ref="TableCan2v1">
+       ShowToolbar="true" ShowAddButton="true" ShowEditButton="true" ShowDeleteButton="true" OnSaveAsync="OnSaveAsync" OnQueryAsync="@OnQueryAsync"OnDeleteAsync="OnDeleteAsync"  ShowExportButton="true" @ref="TableCan2v1">
     <CustomerSearchTemplate>
         @if (context is Can2v1SearchModel searchModel)
         {
@@ -13,7 +20,19 @@
         }
     </CustomerSearchTemplate>
     <TableColumns>
-        <TableColumn @bind-Field="@context.DQBJ">
+        <TableColumn @bind-Field="@context.GCZ">
+            <Template Context="v">
+                @if (v.Row.GCZ2 == 1)
+                {
+                    <span class="text-danger" style="font-weight: bold;">@v.Value</span>
+                }
+                else
+                {
+                    <span>@v.Value</span>
+                }
+            </Template>
+        </TableColumn>
+        <TableColumn @bind-Field="@context.BJD">
             <Template Context="v">
                 <div class="table-cell">
                     @if (true)

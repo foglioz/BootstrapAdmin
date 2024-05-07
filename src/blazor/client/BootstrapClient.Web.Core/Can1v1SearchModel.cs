@@ -158,9 +158,13 @@ public class Can1v1SearchModel : ITableSearchModel
         {
             ret.Add(new SearchFilterAction(nameof(Can1v1Entity.CSMC), CSMC));
         }
-       
 
-        
+        if (!string.IsNullOrEmpty(state_info))
+        {
+            ret.Add(new SearchFilterAction(nameof(Can1v1Entity.state_info), state_info));
+        }
+
+
 
         return ret;
     }
@@ -174,8 +178,9 @@ public class Can1v1SearchModel : ITableSearchModel
         ID = null;
         CSDH = null;
         CSMC = null;
-       
-       
+        state_info = null;
+
+
 
     }
 }

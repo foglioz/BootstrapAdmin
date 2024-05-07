@@ -53,6 +53,6 @@ public interface ICan11v1
     /// 
     /// </summary>
     /// <returns></returns>
-    Can11v1Entity GetItemsByZldh(string zldh);
+    Can11v1Entity? GetItemsByZldh(string zldh);
 
 }

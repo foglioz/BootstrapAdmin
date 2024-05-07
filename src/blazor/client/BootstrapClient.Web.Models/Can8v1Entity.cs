@@ -20,7 +20,7 @@ public class Can8v1Entity
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "ID序号")]
-    [AutoGenerateColumn(Sortable = true, Width = 60)]
+    [AutoGenerateColumn(Sortable = true, Width = 40)]
     public string? ID { get; set; }
 
 
@@ -29,7 +29,8 @@ public class Can8v1Entity
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "参数代号")]
-    [AutoGenerateColumn(Sortable = true, Width = 150)]
+    [AutoGenerateColumn(Sortable = true)]
+    [NotNull]
     public string? CSDH { get; set; }
 
 
@@ -38,7 +39,7 @@ public class Can8v1Entity
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "参数名称")]
-    [AutoGenerateColumn(Sortable = true, Width = 400)]
+    [AutoGenerateColumn(Sortable = true)]
     public string? CSMC { get; set; }
 
     /// <summary>
@@ -46,12 +47,14 @@ public class Can8v1Entity
     /// </summary>
     [Display(Name = "处理类型")]
     [AutoGenerateColumn(Sortable = true)]
-    public int? CLLX { get; set; }
+    [NotNull]
+    public int CLLX { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "处理方法")]
-    [AutoGenerateColumn(Sortable = true, Width = 300)]
+    [AutoGenerateColumn(Sortable = true)]
+    [NotNull]
     public string? CLBF { get; set; }
 
     /// <summary>
@@ -59,20 +62,23 @@ public class Can8v1Entity
     /// </summary>
     [Display(Name = "开始位")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? bitsStart { get; set; }
+    [NotNull]
+    public int bitsStart { get; set; }
 
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "数据长度")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? bitsLength { get; set; }
+    [NotNull]
+    public int bitsLength { get; set; }
 
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "参数值")]
-    [AutoGenerateColumn(Sortable = true, Width = 380)]
+    [AutoGenerateColumn(Sortable = true)]
+    [NotNull]
     public string? state_info { get; set; }
 
     /// <summary>
@@ -81,7 +87,18 @@ public class Can8v1Entity
     [Display(Name = "数位")]
     [AutoGenerateColumn(Sortable = true)]
     public string? digits { get; set; }
-
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "工程值")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? GCZ { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "变化状态")]
+    [AutoGenerateColumn(Sortable = true)]
+    public int GCZ2 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
@@ -92,21 +109,16 @@ public class Can8v1Entity
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "警告信息值")]
-    [AutoGenerateColumn(Sortable = true, Width = 300)]
+    [AutoGenerateColumn(Sortable = true)]
     public string? alarm_setting { get; set; }
 
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "描述")]
-    [AutoGenerateColumn(Sortable = true, Width = 300)]
-    public string? description { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "工程值")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? GCZ { get; set; }
+    public string? description { get; set; }
+
 
 
     /// <summary>
@@ -129,7 +141,7 @@ public class Can8v1Entity
     /// </summary>
     [Display(Name = "报警指示灯")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? DQBJ { get; set; }
+    public string? BJD { get; set; }
 
 
 }

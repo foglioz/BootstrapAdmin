@@ -15,7 +15,7 @@ internal class Can9v1Service : ICan9v1
     /// <summary>
     /// 
     /// </summary>
-    
+
     private IDBManager DBManager { get; }
 
     /// <summary>
@@ -60,5 +60,33 @@ internal class Can9v1Service : ICan9v1
         using var db = DBManager.CreateClient();
         db.DeleteBatch(items);
         return true;
+    }
+
+
+    public void Execute(Sql sql)
+    {
+
+    }
+
+    public void Update(List<Can9v1Entity> items)
+    {
+        using var db = DBManager.CreateClient();
+        List<string> sqls = new();
+        for (var index = 0; index < items.Count; index++)
+        {
+            var item = items[index];
+            sqls.Add($"update CANAPIDX3 set GCZ = '{item.GCZ}', GCZ2 = {item.GCZ2} where Id = {item.ID}");
+
+            if (sqls.Count == 50)
+            {
+                db.Execute(string.Join(';', sqls));
+                sqls.Clear();
+            }
+        }
+
+        if (sqls.Count > 0)
+        {
+            db.Execute(string.Join(';', sqls));
+        }
     }
 }
