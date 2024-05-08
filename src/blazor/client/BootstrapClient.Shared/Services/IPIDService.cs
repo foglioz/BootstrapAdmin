@@ -86,11 +86,16 @@ public interface IPIDService : IDisposable
     /// 进行 PID 计算
     /// </summary>
     /// <returns></returns>
-    Task Run(int calibrationId, string sensorName );
+    Task Run(int calibrationId, string sensorName);
 
     /// <summary>
     /// 停止 PID 计算
     /// </summary>
     /// <returns></returns>
     Task Stop();
+
+    /// <summary>
+    /// 是否正在计算
+    /// </summary>
+    bool IsRunning { get; }
 }

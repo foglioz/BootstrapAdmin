@@ -34,9 +34,11 @@ class DefaultPIDService(
 
     public string? VoltageSetValue { get; set; }
 
-    public int SetCycleValue { get; set; } = 1000;
+    public int SetCycleValue { get; set; } = 200;
 
-    private int _loopInterval = 1000;
+    public bool IsRunning => _isRunning;
+
+    private readonly int _loopInterval = 1000;
 
     private CancellationTokenSource? _cancellationTokenSource;
 
@@ -121,7 +123,7 @@ class DefaultPIDService(
         // 读取设置值电流:SOUR1:VOLT?
         await _client.SendAsync(MessageHelper.GetBytes(":SOUR1:CURR?\r"));
 
-        CurrentSetValue = await ReadSet();
+        CurrentSetValue = await Read();
     }
 
     private async Task ReadSetValuesVol()
@@ -129,19 +131,10 @@ class DefaultPIDService(
         // 读取设置值电压
         await _client.SendAsync(MessageHelper.GetBytes(":SOUR1:VOLT?\r"));
 
-        VoltageSetValue = await ReadSet();
+        VoltageSetValue = await Read();
     }
 
     private async Task<string> Read()
-    {
-        var buffer = await _client.Receive(d =>
-        {
-            return d.ToList().IndexOf(0x0A);
-        });
-        return MessageHelper.GetString(buffer).TrimEnd('\r');
-    }
-
-    private async Task<string> ReadSet()
     {
         var buffer = await _client.Receive(d =>
         {
@@ -373,7 +366,6 @@ class DefaultPIDService(
     /// <summary>
     /// 释放资源
     /// </summary>
-    /// <exception cref="NotImplementedException"></exception>
     public void Dispose()
     {
         Dispose(true);

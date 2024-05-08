@@ -375,8 +375,6 @@ public partial class Ckbd1 : IDisposable
         return Task.FromResult(ds);
     }
 
-    private bool _pidRunning;
-
     private int CalibrationId { get; set; }
 
     private int CalibrationSyyccs { get; set; }
@@ -391,13 +389,6 @@ public partial class Ckbd1 : IDisposable
     /// <returns></returns>
     private async Task OnClickPIDStartButton()
     {
-        if (_pidRunning)
-        {
-            await ToastService.Information("PID控制", "已经开始请先停止再运行");
-            return;
-        }
-
-        _pidRunning = true;
         await ToastService.Information("PID控制", "已经开始运行");
 
         await PIDService.Run(SelectedBdItem, SelectedCgq);
@@ -405,12 +396,7 @@ public partial class Ckbd1 : IDisposable
 
     private async Task OnClickPIDStopButton()
     {
-        if (_pidRunning)
-        {
-            await PIDService.Stop();
-            SampleTcpClientService.SetSampleInterval(1000);
-            _pidRunning = false;
-        }
+        await PIDService.Stop();
     }
 
     private Task<bool> OnSaveAsync(Ckbd1Entity itema, ItemChangedType itemChangedType)

@@ -137,8 +137,8 @@
                     <BootstrapInputNumber @bind-Value="@PIDService.SetCycleValue" ShowLabel="true" DisplayText="控制周期(ms):" inputmode="tel"></BootstrapInputNumber>
                 </div>
                 <div class="col-12 col-sm-6 justify-content-sm-end">
-                    <Button Icon="fa fa-gear" Text="PID控制开始" OnClick="OnClickPIDStartButton" Color="Color.Primary" />
-                    <Button Icon="fa fa-gear" Text="PID控制结束" OnClick="OnClickPIDStopButton" Color="Color.Danger" class="ms-2" />
+                    <Button Icon="fa fa-gear" Text="PID控制开始" IsDisabled="PIDService.IsRunning" OnClick="OnClickPIDStartButton" Color="Color.Primary" />
+                    <Button Icon="fa fa-gear" Text="PID控制结束" IsDisabled="!PIDService.IsRunning" OnClick="OnClickPIDStopButton" Color="Color.Danger" class="ms-2" />
                 </div>
             </div>
             <Table TItem="BootstrapClient.DataAccess.Models.Ckbd1Entity" IsStriped="true" IsBordered="true" class="mb-3"
