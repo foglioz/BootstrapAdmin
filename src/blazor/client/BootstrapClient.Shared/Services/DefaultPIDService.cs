@@ -107,6 +107,21 @@ class DefaultPIDService(
         else if (buffer == "OFF")
         {
             IsOpen = false;
+            // 实时电流值
+            await ReadCurrentValuesCur();
+            await Task.Delay(_deviceIOInterval);
+
+            // 设置电流值
+            await ReadSetValuesCur();
+            await Task.Delay(_deviceIOInterval);
+
+            // 实时电压
+            await ReadCurrentValuesVol();
+            await Task.Delay(_deviceIOInterval);
+
+            // 设置电压
+            await ReadSetValuesVol();
+            await Task.Delay(_deviceIOInterval);
         }
     }
 
@@ -217,6 +232,8 @@ class DefaultPIDService(
 
     private bool _isRunning;
 
+    private bool _isNext;
+
     private static readonly ManualResetEvent _locker = new(true);
 
     private double _initializedCurrent = 0.00;
@@ -275,6 +292,7 @@ class DefaultPIDService(
         SampleTcpClientService.SetSampleInterval(SetCycleValue);
 
         _initializedCurrent = 0.03;//初始默认值电流
+        Ckbd1Service.Truncate1();//初始化曲线历史数据
 
         // 开始计算
         foreach (var item in items)
@@ -317,6 +335,12 @@ class DefaultPIDService(
         //while (begin.AddMinutes(item.StaTime) > DateTime.Now)//根据PID控制时间判断结束15分钟
         while (item.StableTime == null || (DateTime.Now - item.StableTime.Value).TotalMinutes < item.StaTime)
         {
+            if (_isNext)
+            {
+                _isNext = false;
+                break;
+            }
+
             var sampleValue = SampleTcpClientService.GetValue();
             float mbyldy = (item.TarKpa + sampleValue.LowPressureVoltage1cs2) / sampleValue.LowPressureVoltage1cs1 / 1000f;//计算目标压力的压传 电压值
             var currentValue = PIDAlgorithmService.Calculate(mbyldy, float.Parse(sampleValue.LowPressureVoltage1), item.PIDKP, item.PIDKI, item.PIDKD, item.StaTime) / 1000f;
@@ -397,8 +421,9 @@ class DefaultPIDService(
         logService1.Save(new Piddyyclog1Entity()
         {
 
-            DYYCMBZ1 = $"{item.TarKpa}",
+            DYYCMBZ1 = $"{item.TarKpa}",//根据最新 目标压力 输出
             DYYCHCZ1 = $"{sampleValue.LowPressure1}",
+            Statistics1 = bddaEntity.SYYCCS,
             TIME = DateTime.Now
         });
     }
@@ -406,6 +431,12 @@ class DefaultPIDService(
     public Task Stop()
     {
         _isRunning = false;
+        return Task.CompletedTask;
+    }
+
+    public Task Next()
+    {
+        _isNext = true;
         return Task.CompletedTask;
     }
 

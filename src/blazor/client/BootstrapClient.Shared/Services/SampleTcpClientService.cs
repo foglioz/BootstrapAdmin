@@ -223,96 +223,89 @@ class SamplesTcpClientService : ISampleTcpClientService, IDisposable
         }
         else if (deviceName == "AD1 AD2 AD3高压压传采集")
         {
-            try
+            var segs1 = MessageHelper.ConvertToString(data);//数据获得
+            float shangyiciHighPressureVoltage1 = float.Parse(_sampleItem.HighPressureVoltage1);//获得最后一次的数据
+            string binary = String.Join(String.Empty, segs1.Select(c => Convert.ToString(Convert.ToInt32(c.ToString(), 16), 2).PadLeft(4, '0')));//格式化数据2进制
+
+
+
+            //for (int index = 0; index < segString.Length; index += 2)
+            //{
+            //    data.Append(Convert.ToString(Convert.ToInt32(segString.Substring(index, 2), 16), 2).PadLeft(8, '0'));
+            //}
+
+            string binary24 = binary.Substring(24, 16);//取得高压参数
+
+
+            int segs1binary32 = Convert.ToInt32(binary24.ToString(), 2);//
+            float gcln = segs1binary32;//采集电压值
+            float gcln1 = 0;
+            float canshu1 = float.Parse(cs1);//数据库里面的参数1
+            float canshu2 = float.Parse(cs2);//数据库里面的参数2
+            float dybcnew = float.Parse(dybc);//修补电源误差校准
+
+            float gyyl = 0;
+            if (gcln == 0)
             {
-                var segs1 = MessageHelper.ConvertToString(data);//数据获得
-                float shangyiciHighPressureVoltage1 = float.Parse(_sampleItem.HighPressureVoltage1);//获得最后一次的数据
-                string binary = String.Join(String.Empty, segs1.Select(c => Convert.ToString(Convert.ToInt32(c.ToString(), 16), 2).PadLeft(4, '0')));//格式化数据2进制
-
-
-
-                //for (int index = 0; index < segString.Length; index += 2)
-                //{
-                //    data.Append(Convert.ToString(Convert.ToInt32(segString.Substring(index, 2), 16), 2).PadLeft(8, '0'));
-                //}
-
-                string binary24 = binary.Substring(24, 16);//取得高压参数
-
-
-                int segs1binary32 = Convert.ToInt32(binary24.ToString(), 2);//
-                float gcln = segs1binary32;//采集电压值
-                float gcln1 = 0;
-                float canshu1 = float.Parse(cs1);//数据库里面的参数1
-                float canshu2 = float.Parse(cs2);//数据库里面的参数2
-                float dybcnew = float.Parse(dybc);//修补电源误差校准
-
-                float gyyl = 0;
-                if (gcln == 0)
-                {
-                    gcln1 = 0;
-                }
-                else
-                {
-                    gcln1 = (float)gcln / 1000f + dybcnew;
-                    gyyl = (float)canshu1 * gcln1 - canshu2;
-                }
-
-                _sampleItem.HighPressureVoltage1 = $"{gcln1:F4}";
-                _sampleItem.HighPressure1 = $"{gyyl:F4}";
-
-                //低压压传1
-                string binary242 = binary.Substring(40, 16);
-                int segs1binary322 = Convert.ToInt32(binary242.ToString(), 2);
-                float gcln2 = segs1binary322;//采集电压值
-                float gcln12 = 0;
-                float canshu12 = float.Parse(cs3);//低压斜率
-                float canshu22 = float.Parse(cs4);//低压截距
-                float gyyl2 = 0;
-                if (gcln2 == 0)
-                {
-                    gcln12 = gcln2;
-                }
-                else
-                {
-                    gcln12 = (float)gcln2 / 1000f + dybcnew;//采集电压值
-                    gyyl2 = (canshu12 * gcln12) * 1000f - canshu22;
-                }
-
-                _sampleItem.LowPressureVoltage1 = $"{gcln12:F4}";
-                _sampleItem.LowPressure1 = $"{gyyl2:F4}";
-                _sampleItem.LowPressureVoltage1dybc = dybc;
-                _sampleItem.LowPressureVoltage1cs1 = canshu12;
-                _sampleItem.LowPressureVoltage1cs2 = canshu22;
-
-                //低压压传2
-                string binary243 = binary.Substring(56, 16);
-                int segs1binary323 = Convert.ToInt32(binary243.ToString(), 2);
-                float gcln3 = segs1binary323;
-                float gcln13 = 0;
-                float gyyl3 = 0;
-                float canshu13 = float.Parse(cs5);
-                float canshu23 = float.Parse(cs6);
-
-                if (gcln3 == 0)
-                {
-                    gcln13 = gcln3;
-                }
-                else
-                {
-                    gcln13 = (float)gcln3 / 1000f + dybcnew;
-                    gyyl3 = (canshu13 * gcln13) * 1000f - canshu23;
-                }
-
-                _sampleItem.LowPressureVoltage2 = $"{gcln13:F4}";
-                _sampleItem.LowPressure2 = $"{gyyl3:F4}";
-                _sampleItem.LowPressureVoltage2dybc = dybc;
-                _sampleItem.LowPressureVoltage2cs1 = canshu13;
-                _sampleItem.LowPressureVoltage2cs2 = canshu23;
+                gcln1 = 0;
             }
-            catch (Exception ex)
+            else
             {
-
+                gcln1 = (float)gcln / 1000f + dybcnew;
+                gyyl = (float)canshu1 * gcln1 - canshu2;
             }
+
+            _sampleItem.HighPressureVoltage1 = $"{gcln1:F4}";
+            _sampleItem.HighPressure1 = $"{gyyl:F4}";
+
+            //低压压传1
+            string binary242 = binary.Substring(40, 16);
+            int segs1binary322 = Convert.ToInt32(binary242.ToString(), 2);
+            float gcln2 = segs1binary322;//采集电压值
+            float gcln12 = 0;
+            float canshu12 = float.Parse(cs3);//低压斜率
+            float canshu22 = float.Parse(cs4);//低压截距
+            float gyyl2 = 0;
+            if (gcln2 == 0)
+            {
+                gcln12 = gcln2;
+            }
+            else
+            {
+                gcln12 = (float)gcln2 / 1000f + dybcnew;//采集电压值
+                gyyl2 = (canshu12 * gcln12) * 1000f - canshu22;
+            }
+
+            _sampleItem.LowPressureVoltage1 = $"{gcln12:F4}";
+            _sampleItem.LowPressure1 = $"{gyyl2:F4}";
+            _sampleItem.LowPressureVoltage1dybc = dybc;
+            _sampleItem.LowPressureVoltage1cs1 = canshu12;
+            _sampleItem.LowPressureVoltage1cs2 = canshu22;
+
+            //低压压传2
+            string binary243 = binary.Substring(56, 16);
+            int segs1binary323 = Convert.ToInt32(binary243.ToString(), 2);
+            float gcln3 = segs1binary323;
+            float gcln13 = 0;
+            float gyyl3 = 0;
+            float canshu13 = float.Parse(cs5);
+            float canshu23 = float.Parse(cs6);
+
+            if (gcln3 == 0)
+            {
+                gcln13 = gcln3;
+            }
+            else
+            {
+                gcln13 = (float)gcln3 / 1000f + dybcnew;
+                gyyl3 = (canshu13 * gcln13) * 1000f - canshu23;
+            }
+
+            _sampleItem.LowPressureVoltage2 = $"{gcln13:F4}";
+            _sampleItem.LowPressure2 = $"{gyyl3:F4}";
+            _sampleItem.LowPressureVoltage2dybc = dybc;
+            _sampleItem.LowPressureVoltage2cs1 = canshu13;
+            _sampleItem.LowPressureVoltage2cs2 = canshu23;
         }
     }
 
@@ -363,7 +356,7 @@ class SamplesTcpClientService : ISampleTcpClientService, IDisposable
         }
     }
 
-    private float _VoltageValue = 0;
+    private float _voltageValue = 0;
 
     /// <summary>
     /// <inheritdoc/>
@@ -374,11 +367,11 @@ class SamplesTcpClientService : ISampleTcpClientService, IDisposable
     {
         if (float.TryParse(VoltageValue, out var v) && v <= 24 && v >= 0.0000)
         {
-            _VoltageValue = v;
+            _voltageValue = v;
         }
         else
         {
-            _VoltageValue = 0;
+            _voltageValue = 0;
         }
     }
 

@@ -58,4 +58,8 @@ public interface ICkbd1
     /// <param name="id"></param>
     /// <param name="value"></param>
     void UpdateStableTime(int id, DateTime? value);
+    /// <summary>
+    /// 删除曲线历史数据
+    /// </summary>
+    void Truncate1();
 }

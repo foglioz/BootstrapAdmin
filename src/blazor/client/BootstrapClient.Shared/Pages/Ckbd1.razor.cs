@@ -4,17 +4,12 @@
 
 using BootstrapClient.DataAccess.Models;
 using BootstrapClient.Web.Core;
-using BootstrapClient.Web.Shared.Components;
 using BootstrapClient.Web.Shared.Services;
 using Microsoft.AspNetCore.Hosting;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
 using MiniExcelLibs;
 using PetaPoco;
 using System.Data;
 using System.Data.SqlClient;
-using System.Security.Cryptography;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace BootstrapClient.Web.Shared.Pages;
 /// <summary>
@@ -24,23 +19,11 @@ public partial class Ckbd1 : IDisposable
 {
     [Inject]
     [NotNull]
-    private ISampleTcpClientService? SampleTcpClientService { get; set; }
-
-    [Inject]
-    [NotNull]
-    private Microsoft.Extensions.Configuration.IConfiguration? Configuration { get; set; }
-
-    [Inject]
-    [NotNull]
     private ICkbd1? Ckbd1Service { get; set; }
 
     [Inject]
     [NotNull]
     private IPIDService? PIDService { get; set; }
-
-    [Inject]
-    [NotNull]
-    private IPidcjlog1? Pidcjlog1 { get; set; }
 
     [Inject]
     [NotNull]
@@ -62,20 +45,9 @@ public partial class Ckbd1 : IDisposable
     [NotNull]
     private ToastService? ToastService { get; set; }
 
-    [NotNull]
-    private ITableSearchModel CustomerSearchModel { get; set; } = new Ckbd1SearchModel();
-
     [Inject]
     [NotNull]
     private IWebHostEnvironment? WebHost { get; set; }
-
-    [Inject]
-    [NotNull]
-    private IBdtxszlan1? Bdtxszlan1Service { get; set; }
-
-    [Inject]
-    [NotNull]
-    private IBdkzkgsb2? Bdkzkgsb2Service { get; set; }
 
     [Inject]
     [NotNull]
@@ -84,26 +56,8 @@ public partial class Ckbd1 : IDisposable
     [NotNull]
     private IBdcgq1? Bdcgq1Service { get; set; }
 
-    [Inject]
-    [NotNull]
-    private IPiddyyclog2? logService2 { get; set; }
-
-    [Inject]
-    [NotNull]
-    private IPIDAlgorithmService? PIDAlgorithmService { get; set; }
-
     [NotNull]
     private Table<Ckbd1Entity>? TableCkbd1 { get; set; }
-
-    [NotNull]
-    private List<Bdtxszlan1Entity>? Items { get; set; }
-
-    [Inject]
-    [NotNull]
-    private DownloadService? DownloadService { get; set; }
-
-    [NotNull]
-    private List<Bdkzkgsb2Entity>? Items2 { get; set; }
 
     [Inject]
     [NotNull]
@@ -114,8 +68,6 @@ public partial class Ckbd1 : IDisposable
     private SampleItem _sampleValue = new();
 
     private CancellationTokenSource? _cancellationTokenSource;
-
-    private string SelectedSensor { get; set; } = "低压传感器1";
 
     private int SelectedBdItem { get; set; }
 
@@ -128,8 +80,6 @@ public partial class Ckbd1 : IDisposable
         //new("低压传感器2", "低压传感器2"),
         //new("低压1与低压2的平均值", "低压1与低压2的平均值")
     ];
-
-    private bool CalibrationButtonStatus => string.IsNullOrEmpty(SelectedSensor);
 
     private List<SelectedItem> BddaItems { get; set; } = new();
 
@@ -146,152 +96,50 @@ public partial class Ckbd1 : IDisposable
         BdcgqItems.AddRange(Bdcgq1Service.GetAll().Select(i => new SelectedItem(i.CGQMC.ToString(), $"{i.CGQMC}")));
     }
 
+    private Task OnClickPIDConnectButton() => PIDService.ConnectAsync("192.168.117.7", 20006);
 
+    private void OnClickPIDDisconnectButton() => PIDService.Disconnect();
 
-    /// <summary>
-    /// <inheritdoc/>
-    /// </summary>
-    /// <param name="firstRender"></param>
-    protected override void OnAfterRender(bool firstRender)
-    {
-        base.OnAfterRender(firstRender);
+    private Task OnClickOpenPIDButton() => PIDService.Open();
 
-        if (firstRender)
-        {
-            UpdateValue();
-        }
-    }
+    private Task OnClickClosePIDButton() => PIDService.Close();
 
-    private void UpdateValue()
-    {
-        _cancellationTokenSource ??= new();
-        _ = Task.Run(async () =>
-        {
-            while (_cancellationTokenSource is { IsCancellationRequested: false })
-            {
-                try
-                {
-                    _sampleValue = SampleTcpClientService.GetValue();
-                    if (string.IsNullOrEmpty(_presetValuePressure) && _sampleValue.SettingPressure != "0")
-                    {
-                        _presetValuePressure = _sampleValue.SettingPressure;
-                    }
-
-                    else if (string.IsNullOrEmpty(_presetValueCurrent) && _sampleValue.SettingProportionalCurrent != "0")
-                    {
-                        _presetValueCurrent = _sampleValue.SettingProportionalCurrent;
-                    }
-                    else if (string.IsNullOrEmpty(_presetValueVoltage) && _sampleValue.SettingProportionalVoltage != "0")
-                    {
-                        _presetValueVoltage = _sampleValue.SettingProportionalVoltage;
-                    }
-
-                    await InvokeAsync(StateHasChanged);
-
-                    await Task.Delay(200, _cancellationTokenSource.Token);
-                }
-                catch (TaskCanceledException) { }
-            }
-        });
-    }
-
-    private void OnClickStartButton()
-    {
-        if (!SampleTcpClientService.IsRunning)
-        {
-            Items = Bdtxszlan1Service.GetAll(new Sql("SELECT * from BDSBTXLAN"));
-            SampleTcpClientService.Start(Items);
-        }
-    }
-
-    private Task OnClickConnectButton()
-    {
-        if (!SampleTcpClientService.IsRunning)
-        {
-            Items2 = Bdkzkgsb2Service.GetAll(new Sql("SELECT * from BDKGDY "));
-
-            SampleTcpClientService.Start(Items);
-        }
-        return Task.CompletedTask;
-    }
-
-    private void OnClickStopButton()
-    {
-        if (SampleTcpClientService.IsRunning)
-        {
-            SampleTcpClientService.Stop();
-        }
-    }
-
-    private async Task OnClickPIDConnectButton()
-    {
-        //创建连接电源
-        await PIDService.ConnectAsync("192.168.117.7", 20006);
-
-
-    }
-
-    private void OnClickPIDDisconnectButton()
-    {
-        PIDService.Disconnect();
-    }
-
-    private async Task OnClickOpenPIDButton()
-    {
-        await PIDService.Open();
-    }
-
-    private async Task OnClickClosePIDButton()
-    {
-        await PIDService.Close();
-    }
-
-
-
-    private string _presetValuePressure = "";
     private string _presetValueCurrent = "";
     private string _presetValueVoltage = "";
-
-    /// <summary>
-    /// 设置压力
-    /// </summary>
-    /// <returns></returns>
-    private Task OnConfirmSet()
-    {
-        if (SampleTcpClientService.IsRunning)
-        {
-            SampleTcpClientService.SetPressure(_presetValuePressure);
-        }
-        return Task.CompletedTask;
-    }
 
     /// <summary>
     /// 设置电流
     /// </summary>
     /// <returns></returns>
-    private async Task OnSetCurrent()
-    {
-        await PIDService.SetCurrent(_presetValueCurrent);
-
-        //if (SampleTcpClientService.IsRunning)
-        //{
-        //    SampleTcpClientService.SetCurrent(_presetValueCurrent);
-        //}
-        //return Task.CompletedTask;
-    }
+    private Task OnSetCurrent() => PIDService.SetCurrent(_presetValueCurrent);
 
     /// <summary>
     /// 设置电压
     /// </summary>
     /// <returns></returns>
-    private async Task OnSetVol()
+    private Task OnSetVol() => PIDService.SetVol(_presetValueVoltage);
+
+    private static double GetProgress(Ckbd1Entity item)
     {
-        await PIDService.SetVol(_presetValueVoltage);
-        //if (SampleTcpClientService.IsRunning)
-        //{
-        //    SampleTcpClientService.SetVoltage(_presetValueVoltage);
-        //}
-        //return Task.CompletedTask;
+        var ret = 0d;
+        if (item.StableTime.HasValue)
+        {
+            var ts = (item.EndTime ?? DateTime.Now) - item.StableTime.Value;
+            double ret1 = ts.TotalMinutes * 100 / item.StaTime;
+            ret = Math.Round(ret1, 2);
+        }
+        return ret;
+    }
+
+    private static string GetInterval(Ckbd1Entity item)
+    {
+        var ret = "0 分";
+        if (item.StableTime.HasValue)
+        {
+            var ts = (item.EndTime ?? DateTime.Now) - item.StableTime.Value;
+            ret = $"{ts.Minutes} 分 {ts.Seconds} 秒";
+        }
+        return ret;
     }
 
     //曲线表
@@ -378,37 +226,6 @@ public partial class Ckbd1 : IDisposable
         return Task.FromResult(ds);
     }
 
-    private int CalibrationId { get; set; }
-
-    private int CalibrationSyyccs { get; set; }
-
-    private string? CalibrationCpdh { get; set; }
-
-    private string? CalibrationCpbm { get; set; }
-
-    private static double GetProgress(Ckbd1Entity item)
-    {
-        var ret = 0d;
-        if (item.EndTime.HasValue && item.StableTime.HasValue)
-        {
-            var ts = item.EndTime.Value - item.StableTime.Value;
-            double ret1 = ts.TotalMinutes * 100 / item.StaTime;
-            ret = Math.Round(ret1, 2);
-        }
-        return ret;
-    }
-
-    private static string GetInterval(Ckbd1Entity item)
-    {
-        var ret = "0 分";
-        if (item.StableTime.HasValue)
-        {
-            var ts = (item.EndTime ?? DateTime.Now) - item.StableTime.Value;
-            ret = $"{ts.Minutes} 分 {ts.Seconds} 秒";
-        }
-        return ret;
-    }
-
     /// <summary>
     /// PID控制选择
     /// </summary>
@@ -425,6 +242,8 @@ public partial class Ckbd1 : IDisposable
         await PIDService.Stop();
         _autoRefreshProgress = false;
     }
+
+    private Task OnClickPIDNextButton() => PIDService.Next();
 
     private Task<bool> OnSaveAsync(Ckbd1Entity itema, ItemChangedType itemChangedType)
     {

@@ -86,4 +86,9 @@ internal class Ckbd1Service : ICkbd1
         using var db = DBManager.CreateClient();
         db.Execute("update PIDDYCGQ1 set StableTIme = @0 where Id = @1", value, id);
     }
+    public void Truncate1()
+    {
+        using var db = DBManager.CreateClient();
+        db.Execute("truncate table PIDDYYCLOG1 ");
+    }
 }

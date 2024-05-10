@@ -95,6 +95,12 @@ public interface IPIDService : IDisposable
     Task Stop();
 
     /// <summary>
+    /// 下一个 PID 计算
+    /// </summary>
+    /// <returns></returns>
+    Task Next();
+
+    /// <summary>
     /// 是否正在计算
     /// </summary>
     bool IsRunning { get; }

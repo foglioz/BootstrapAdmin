@@ -23,8 +23,13 @@ public class Piddyyclog1Entity
     [Display(Name = "ID序号")]
     [AutoGenerateColumn(Sortable = true)]
     public string? ID { get; set; }
-
-        /// <summary>
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "标定次数")]
+    [AutoGenerateColumn(Sortable = true)]
+    public int Statistics1 { get; set; }
+    /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "低压压传1目标值")]

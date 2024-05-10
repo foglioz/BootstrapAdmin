@@ -50,7 +50,6 @@ public interface ISampleTcpClientService
     /// <returns></returns>
     void SetCurrent(string CurrentValue);
 
-
     /// <summary>
     /// 设置电压方法
     /// </summary>
@@ -93,7 +92,7 @@ public class SampleItem
     /// <summary>
     /// 流量值1
     /// </summary>
-    public string Flow112 { get; set; } = "气体";
+    public string Flow112 { get; set; } = "";
 
     /// <summary>
     /// 流量值2
@@ -108,7 +107,7 @@ public class SampleItem
     /// <summary>
     /// 流量值2
     /// </summary>
-    public string Flow222 { get; set; } = "气体";
+    public string Flow222 { get; set; } = "";
 
     /// <summary>
     /// 真空泵值
@@ -165,10 +164,12 @@ public class SampleItem
     /// 低压电压值2电源补偿
     /// </summary>
     public string LowPressureVoltage2dybc { get; set; } = "0";
+
     /// <summary>
     /// 低压电压值2电源参数1
     /// </summary>
     public float LowPressureVoltage2cs1 { get; set; } = 0f;
+
     /// <summary>
     /// 低压电压值2电源参数2
     /// </summary>
@@ -178,6 +179,7 @@ public class SampleItem
     /// 比例阀1电压
     /// </summary>
     public string ProportionalVoltage { get; set; } = "0";
+
     /// <summary>
     /// 比例阀1电流
     /// </summary>
@@ -191,10 +193,9 @@ public class SampleItem
     /// 设置比例阀1电流
     /// </summary>
     public string SettingProportionalCurrent { get; set; } = "0";
+
     /// <summary>
     /// 设置比例阀1控制时间设置ms
     /// </summary>
     public string ProportionalControlCycle { get; set; } = "0";
-
-
 }
