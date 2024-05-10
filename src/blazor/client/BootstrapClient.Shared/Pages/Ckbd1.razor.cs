@@ -65,8 +65,6 @@ public partial class Ckbd1 : IDisposable
 
     private bool _autoRefreshProgress = false;
 
-    private SampleItem _sampleValue = new();
-
     private CancellationTokenSource? _cancellationTokenSource;
 
     private int SelectedBdItem { get; set; }

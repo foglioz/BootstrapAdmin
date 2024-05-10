@@ -27,20 +27,20 @@
                     </PopConfirmButton>
                 </div>
                 <label1 class="label1">设定压力(Mpa)：</label1>
-                <input type="text" readonly value="@Value.SettingPressure" class="input-flow7" />
-                <input type="text" readonly value="@Value.Pressure" class="input-pressure" />
+                <input type="text" readonly value="@_sampleValue.SettingPressure" class="input-flow7" />
+                <input type="text" readonly value="@_sampleValue.Pressure" class="input-pressure" />
                 <label>压力(Mpa)</label>
-                <input type="text" readonly value="@Value.Flow1" class="input-flow1" />
+                <input type="text" readonly value="@_sampleValue.Flow1" class="input-flow1" />
                 <label>流量(mg/s)</label>
-                <input type="text" readonly value="@Value.Flow111" class="input-flow111" />
+                <input type="text" readonly value="@_sampleValue.Flow111" class="input-flow111" />
                 <label>压力(Kpa)</label>
-                <input type="text" readonly value="@Value.Flow112" class="input-flow112" />
+                <input type="text" readonly value="@_sampleValue.Flow112" class="input-flow112" />
                 <label>气体</label>
-                <input type="text" readonly value="@Value.Flow2" class="input-flow2" />
+                <input type="text" readonly value="@_sampleValue.Flow2" class="input-flow2" />
                 <label>流量(mg/s)</label>
-                <input type="text" readonly value="@Value.Flow221" class="input-flow221" />
+                <input type="text" readonly value="@_sampleValue.Flow221" class="input-flow221" />
                 <label>压力(Kpa)</label>
-                <input type="text" readonly value="@Value.Flow222" class="input-flow222" />
+                <input type="text" readonly value="@_sampleValue.Flow222" class="input-flow222" />
                 <label>气体</label>
             </div>
         </GroupBox>
@@ -49,7 +49,7 @@
                 <img src="/_content/BootstrapClient.Web.Shared/images/zkb1.png" height="300" />
                 <div class="btn-samples">
                 </div>
-                <input type="text" readonly value="@Value.Pump" class="input-flow6" />
+                <input type="text" readonly value="@_sampleValue.Pump" class="input-flow6" />
                 <label>压力(pa)</label>
             </div>
         </GroupBox>
@@ -57,17 +57,17 @@
             <div>
                 <img src="/_content/BootstrapClient.Web.Shared/images/ycz1.jpg" height="300" />
             </div>
-            <input type="text" readonly value="@Value.HighPressureVoltage1" class="input-flow3" />
+            <input type="text" readonly value="@_sampleValue.HighPressureVoltage1" class="input-flow3" />
             <label>高压压传——电压(V)</label>
-            <input type="text" readonly value="@Value.LowPressureVoltage1" class="input-flow4" />
+            <input type="text" readonly value="@_sampleValue.LowPressureVoltage1" class="input-flow4" />
             <label>低压压传1——电压(V)</label>
-            <input type="text" readonly value="@Value.LowPressureVoltage2" class="input-flow5" />
+            <input type="text" readonly value="@_sampleValue.LowPressureVoltage2" class="input-flow5" />
             <label>低压压传2——电压(V)</label>
-            <input type="text" readonly value="@Value.HighPressure1" class="input-flow8" />
+            <input type="text" readonly value="@_sampleValue.HighPressure1" class="input-flow8" />
             <label>高压压传——压力(Mpa)</label>
-            <input type="text" readonly value="@Value.LowPressure1" class="input-flow9" />
+            <input type="text" readonly value="@_sampleValue.LowPressure1" class="input-flow9" />
             <label>低压压传1——压力(Kpa)</label>
-            <input type="text" readonly value="@Value.LowPressure2" class="input-flow10" />
+            <input type="text" readonly value="@_sampleValue.LowPressure2" class="input-flow10" />
             <label>低压压传2——压力(Kpa)</label>
         </GroupBox>
     </BodyTemplate>

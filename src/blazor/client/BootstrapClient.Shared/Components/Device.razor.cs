@@ -18,18 +18,7 @@ public partial class Device
     [NotNull]
     private IBdtxszlan1? Bdtxszlan1Service { get; set; }
 
-    /// <summary>
-    /// 采样数据
-    /// </summary>
-    [Parameter]
-
-    public SampleItem Value { get; set; } = new();
-
-    /// <summary>
-    /// 采样数据回调方法
-    /// </summary>
-    [Parameter]
-    public EventCallback<SampleItem> ValueChanged { get; set; }
+    private SampleItem _sampleValue = new();
 
     private CancellationTokenSource? _cancellationTokenSource;
 
@@ -52,16 +41,8 @@ public partial class Device
                 {
                     try
                     {
-                        Value = SampleTcpClientService.GetValue();
-
-                        if (ValueChanged.HasDelegate)
-                        {
-                            await InvokeAsync(() => ValueChanged.InvokeAsync(Value));
-                        }
-                        else
-                        {
-                            await InvokeAsync(StateHasChanged);
-                        }
+                        _sampleValue = SampleTcpClientService.GetValue();
+                        await InvokeAsync(StateHasChanged);
                         await Task.Delay(_loopInterval, _cancellationTokenSource.Token);
                     }
                     catch (OperationCanceledException) { }
