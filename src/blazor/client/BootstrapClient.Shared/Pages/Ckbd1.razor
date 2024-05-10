@@ -141,15 +141,26 @@
                     <Button Icon="fa fa-gear" Text="PID控制结束" IsDisabled="!PIDService.IsRunning" OnClick="OnClickPIDStopButton" Color="Color.Danger" class="ms-2" />
                 </div>
             </div>
+
             <Table TItem="BootstrapClient.DataAccess.Models.Ckbd1Entity" IsStriped="true" IsBordered="true" class="mb-3"
                    AutoGenerateColumns="true"
-                   ShowToolbar="true" ShowExtendButtons="true"
+                   ShowToolbar="true" ShowExtendButtons="true" AutoRefreshInterval="2000" IsAutoRefresh="@_autoRefreshProgress"
                    OnSaveAsync="OnSaveAsync" OnQueryAsync="@OnQueryAsync" @ref="TableCkbd1">
                 <TableExtensionToolbarTemplate>
                     <a href="../tools/template.xlsx" class="btn btn-secondary" target="_blank"><i class="fa fa-file"></i><span>模板下载</span></a>
                     <ButtonUpload TValue="string" BrowserButtonText="参数导入" ShowUploadFileList="false" BrowserButtonClass="btn-secondary" OnChange="OnClickImportButton" />
                     <Button Icon="fa fa-gear" Text="参数导出" OnClick="OnClickExportButton" Color="Color.Secondary" />
                 </TableExtensionToolbarTemplate>
+                <TableColumns>
+                    <TableColumn @bind-Field="context.StableTime" IsVisibleWhenAdd="false" IsVisibleWhenEdit="false">
+                        <Template Context="v">
+                            <div class="column-progress">
+                                <div class="column-progress-title">@GetInterval(v.Row)</div>
+                                <Progress Value="GetProgress(v.Row)" IsAnimated="true" IsStriped="true" Color="Color.Success" Height="4"></Progress>
+                            </div>
+                        </Template>
+                    </TableColumn>
+                </TableColumns>
             </Table>
 
             <Table TItem="BootstrapClient.DataAccess.Models.Pidcjlog1Entity" IsStriped="true" IsBordered="true" AutoGenerateColumns="true" IsAutoRefresh="true" AutoRefreshInterval="2000" OnQueryAsync="@OnQueryDetailAsync">

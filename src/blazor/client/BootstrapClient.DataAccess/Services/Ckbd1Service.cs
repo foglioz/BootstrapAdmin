@@ -15,7 +15,7 @@ internal class Ckbd1Service : ICkbd1
     /// <summary>
     /// 
     /// </summary>
-  
+
     private IDBManager DBManager { get; }
 
     /// <summary>
@@ -75,4 +75,15 @@ internal class Ckbd1Service : ICkbd1
         return true;
     }
 
+    public void ResetPIDTime()
+    {
+        using var db = DBManager.CreateClient();
+        db.Execute("update PIDDYCGQ1 set StartTime = null, EndTime = null, StableTIme = null");
+    }
+
+    public void UpdateStableTime(int id, DateTime? value)
+    {
+        using var db = DBManager.CreateClient();
+        db.Execute("update PIDDYCGQ1 set StableTIme = @0 where Id = @1", value, id);
+    }
 }

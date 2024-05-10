@@ -99,7 +99,7 @@ class DefaultTcpClientService : ITcpClientService
         {
             while (_client.Connected)
             {
-                using var cts = new CancellationTokenSource(5000);
+                using var cts = new CancellationTokenSource(1000);
                 var token = CancellationTokenSource.CreateLinkedTokenSource(cts.Token, cancellationToken);
                 var len = await stream.ReadAsync(buffer, token.Token);
 
@@ -138,7 +138,7 @@ class DefaultTcpClientService : ITcpClientService
                 }
             }
         }
-        catch (TaskCanceledException) { }
+        catch (OperationCanceledException) { }
 
         return data.Take(count);
     }

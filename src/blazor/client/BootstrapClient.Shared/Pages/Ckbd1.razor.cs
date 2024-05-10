@@ -13,6 +13,8 @@ using MiniExcelLibs;
 using PetaPoco;
 using System.Data;
 using System.Data.SqlClient;
+using System.Security.Cryptography;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace BootstrapClient.Web.Shared.Pages;
 /// <summary>
@@ -107,6 +109,8 @@ public partial class Ckbd1 : IDisposable
     [NotNull]
     private IPidcjlog1? Pidcjlog1Service { get; set; }
 
+    private bool _autoRefreshProgress = false;
+
     private SampleItem _sampleValue = new();
 
     private CancellationTokenSource? _cancellationTokenSource;
@@ -196,7 +200,6 @@ public partial class Ckbd1 : IDisposable
         if (!SampleTcpClientService.IsRunning)
         {
             Items = Bdtxszlan1Service.GetAll(new Sql("SELECT * from BDSBTXLAN"));
-            //SampleTcpClientService.Start(Items.Where(i => i.DEVICENAME == "AD1高压压传采集").ToList());
             SampleTcpClientService.Start(Items);
         }
     }
@@ -243,7 +246,7 @@ public partial class Ckbd1 : IDisposable
         await PIDService.Close();
     }
 
-   
+
 
     private string _presetValuePressure = "";
     private string _presetValueCurrent = "";
@@ -383,6 +386,29 @@ public partial class Ckbd1 : IDisposable
 
     private string? CalibrationCpbm { get; set; }
 
+    private static double GetProgress(Ckbd1Entity item)
+    {
+        var ret = 0d;
+        if (item.EndTime.HasValue && item.StableTime.HasValue)
+        {
+            var ts = item.EndTime.Value - item.StableTime.Value;
+            double ret1 = ts.TotalMinutes * 100 / item.StaTime;
+            ret = Math.Round(ret1, 2);
+        }
+        return ret;
+    }
+
+    private static string GetInterval(Ckbd1Entity item)
+    {
+        var ret = "0 分";
+        if (item.StableTime.HasValue)
+        {
+            var ts = (item.EndTime ?? DateTime.Now) - item.StableTime.Value;
+            ret = $"{ts.Minutes} 分 {ts.Seconds} 秒";
+        }
+        return ret;
+    }
+
     /// <summary>
     /// PID控制选择
     /// </summary>
@@ -390,13 +416,14 @@ public partial class Ckbd1 : IDisposable
     private async Task OnClickPIDStartButton()
     {
         await ToastService.Information("PID控制", "已经开始运行");
-
+        _autoRefreshProgress = true;
         await PIDService.Run(SelectedBdItem, SelectedCgq);
     }
 
     private async Task OnClickPIDStopButton()
     {
         await PIDService.Stop();
+        _autoRefreshProgress = false;
     }
 
     private Task<bool> OnSaveAsync(Ckbd1Entity itema, ItemChangedType itemChangedType)

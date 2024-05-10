@@ -6,6 +6,17 @@
     height: 300px;
 }
 
+.column-progress {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+    .column-progress .column-progress-title {
+        text-align: center;
+        font-size: 0.75rem;
+    }
+
 .input-pressure {
     position: absolute;
     top: 28px;

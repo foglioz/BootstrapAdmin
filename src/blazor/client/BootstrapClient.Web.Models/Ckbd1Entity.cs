@@ -22,7 +22,7 @@ public class Ckbd1Entity
     [Display(Name = "ID序号")]
     [AutoGenerateColumn(Sortable = true)]
     public int ID { get; set; }
-       
+
 
     /// <summary>
     /// 获得/设置 Name
@@ -70,14 +70,27 @@ public class Ckbd1Entity
     [Display(Name = "稳定误差（8%）")]
     [AutoGenerateColumn(Sortable = true)]
     [NotNull]
-    public string? StaError { get; set; }
+    public int StaError { get; set; }
 
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "标定开始时间")]
+    [AutoGenerateColumn(Sortable = true)]
+    public DateTime? StartTime { get; set; }
 
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "标定结束时间")]
+    // [AutoGenerateColumn(Ignore = true)]
+    [AutoGenerateColumn(Sortable = true)]
+    public DateTime? EndTime { get; set; }
 
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "标定稳定时间进度")]
 
-
-
-
-
-
+    public DateTime? StableTime { get; set; }
 }

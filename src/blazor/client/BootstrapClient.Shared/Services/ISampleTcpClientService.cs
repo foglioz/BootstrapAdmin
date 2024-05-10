@@ -128,7 +128,7 @@ public class SampleItem
     /// <summary>
     /// 低压压力值1
     /// </summary>
-    public float LowPressure1 { get; set; }
+    public string LowPressure1 { get; set; } = "0";
 
     /// <summary>
     /// 低压压力值2

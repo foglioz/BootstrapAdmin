@@ -47,4 +47,15 @@ public interface ICkbd1
     /// </summary>
     void Truncate();
 
+    /// <summary>
+    /// 重置标定时间方法
+    /// </summary>
+    void ResetPIDTime();
+
+    /// <summary>
+    /// 设置稳定时间方法
+    /// </summary>
+    /// <param name="id"></param>
+    /// <param name="value"></param>
+    void UpdateStableTime(int id, DateTime? value);
 }
