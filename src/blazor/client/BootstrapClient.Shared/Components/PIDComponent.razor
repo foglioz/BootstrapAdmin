@@ -27,10 +27,10 @@
             </PopConfirmButton>
         </div>
         <div class="btn-samples7">
-            <Button Icon="fa-solid fa-play" Text="打开" IsAsync="true" Color="Color.Primary" OnClick="OnClickOpenPIDButton" IsDisabled="!PIDService.IsConnected || (PIDService.IsOpen ?? true)"></Button>
+            <Button Icon="fa-solid fa-play" Text="打开" IsAsync="true" IsKeepDisabled="true" Color="Color.Primary" OnClick="OnClickOpenPIDButton" IsDisabled="!PIDService.IsConnected || (PIDService.IsOpen ?? true)"></Button>
         </div>
         <div class="btn-samples8">
-            <Button Icon="fa-solid fa-stop" Text="关闭" IsAsync="true" Color="Color.Danger" OnClick="OnClickClosePIDButton" IsDisabled="!PIDService.IsConnected || !(PIDService.IsOpen ?? false)"></Button>
+            <Button Icon="fa-solid fa-stop" Text="关闭" IsAsync="true" IsKeepDisabled="true" Color="Color.Danger" OnClick="OnClickClosePIDButton" IsDisabled="!PIDService.IsConnected || !(PIDService.IsOpen ?? false)"></Button>
         </div>
         <div class="btn-samples4">
             <PopConfirmButton Placement="Placement.Top"

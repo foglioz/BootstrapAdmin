@@ -101,7 +101,10 @@ public partial class PIDComponent : IDisposable
                 while (!_cancellationTokenSource.IsCancellationRequested)
                 {
                     await Task.Delay(1000);
-                    await InvokeAsync(StateHasChanged);
+                    if (PIDService.IsOpen is true)
+                    {
+                        await InvokeAsync(StateHasChanged);
+                    }
                 }
             });
         }
