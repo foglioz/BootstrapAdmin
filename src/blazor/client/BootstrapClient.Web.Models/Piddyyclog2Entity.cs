@@ -23,7 +23,7 @@ public class Piddyyclog2Entity
     [AutoGenerateColumn(Sortable = true)]
     public string? ID { get; set; }
 
-    
+
 
     /// <summary>
     /// 获得/设置 Name
@@ -44,19 +44,4 @@ public class Piddyyclog2Entity
     [Display(Name = "生成时间")]
     [AutoGenerateColumn(Sortable = true)]
     public DateTime TIME { get; set; }
-
-     
-
-
-
-
-
-
-
-
-
-
-
-
-
 }

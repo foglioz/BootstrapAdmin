@@ -7,39 +7,39 @@ using BootstrapClient.Web.Core;
 using BootstrapClient.Web.Shared.Services;
 using Microsoft.AspNetCore.Hosting;
 using MiniExcelLibs;
-using PetaPoco;
 using System.Data;
 using System.Data.SqlClient;
 
-namespace BootstrapClient.Web.Shared.Pages;
+namespace BootstrapClient.Web.Shared.Components;
+
 /// <summary>
 /// 
 /// </summary>
-public partial class Ckbd1 : IDisposable
+public partial class PIDComponent : IDisposable
 {
-    [Inject]
-    [NotNull]
-    private ICkbd1? Ckbd1Service { get; set; }
-
     [Inject]
     [NotNull]
     private IPIDService? PIDService { get; set; }
 
     [Inject]
     [NotNull]
-    private IBdyllog1? Bdyllog1Service { get; set; }
+    private IBdda1? Bdda1Service { get; set; }
 
     [Inject]
     [NotNull]
-    private IPiddyyclog1? Piddyyclog1Service { get; set; }
+    private IBdcgq1? Bdcgq1Service { get; set; }
 
     [Inject]
     [NotNull]
-    private IPiddyyclog2? Piddyyclog2Service { get; set; }
+    private IPidcjlog1? Pidcjlog1Service { get; set; }
 
     [Inject]
     [NotNull]
     private ITableExport? ExcelExport { get; set; }
+
+    [Inject]
+    [NotNull]
+    private ICkbd1? Ckbd1Service { get; set; }
 
     [Inject]
     [NotNull]
@@ -48,51 +48,6 @@ public partial class Ckbd1 : IDisposable
     [Inject]
     [NotNull]
     private IWebHostEnvironment? WebHost { get; set; }
-
-    [Inject]
-    [NotNull]
-    private IBdda1? Bdda1Service { get; set; }
-    [Inject]
-    [NotNull]
-    private IBdcgq1? Bdcgq1Service { get; set; }
-
-    [NotNull]
-    private Table<Ckbd1Entity>? TableCkbd1 { get; set; }
-
-    [Inject]
-    [NotNull]
-    private IPidcjlog1? Pidcjlog1Service { get; set; }
-
-    private bool _autoRefreshProgress = false;
-
-    private CancellationTokenSource? _cancellationTokenSource;
-
-    private int SelectedBdItem { get; set; }
-
-    [NotNull]
-    private string? SelectedCgq { get; set; }
-
-    private readonly SelectedItem[] Sensors =
-    [
-        //new("低压传感器1", "低压传感器1"),
-        //new("低压传感器2", "低压传感器2"),
-        //new("低压1与低压2的平均值", "低压1与低压2的平均值")
-    ];
-
-    private List<SelectedItem> BddaItems { get; set; } = new();
-
-    private List<SelectedItem> BdcgqItems { get; set; } = new();
-
-    /// <summary>
-    /// <inheritdoc/>
-    /// </summary>
-    protected override void OnInitialized()
-    {
-        base.OnInitialized();
-
-        BddaItems.AddRange(Bdda1Service.GetAll().Select(i => new SelectedItem(i.ID.ToString(), $"{i.CPMC}（{i.CPBM}-{i.DABH}）")));
-        BdcgqItems.AddRange(Bdcgq1Service.GetAll().Select(i => new SelectedItem(i.CGQMC.ToString(), $"{i.CGQMC}")));
-    }
 
     private Task OnClickPIDConnectButton() => PIDService.ConnectAsync("192.168.117.7", 20006);
 
@@ -104,6 +59,32 @@ public partial class Ckbd1 : IDisposable
 
     private string _presetValueCurrent = "";
     private string _presetValueVoltage = "";
+
+    private List<SelectedItem> _bddaItems = [];
+
+    private List<SelectedItem> _bdcgqItems = [];
+
+    private Table<Ckbd1Entity> _tableCkbd1 = default!;
+
+    private bool _autoRefreshProgress = false;
+
+    private CancellationTokenSource? _cancellationTokenSource;
+
+    private int SelectedBdItem { get; set; }
+
+    [NotNull]
+    private string? SelectedCgq { get; set; }
+
+    /// <summary>
+    /// <inheritdoc/>
+    /// </summary>
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+
+        _bddaItems.AddRange(Bdda1Service.GetAll().Select(i => new SelectedItem(i.ID.ToString(), $"{i.CPMC}（{i.CPBM}-{i.DABH}）")));
+        _bdcgqItems.AddRange(Bdcgq1Service.GetAll().Select(i => new SelectedItem(i.CGQMC.ToString(), $"{i.CGQMC}")));
+    }
 
     /// <summary>
     /// 设置电流
@@ -138,90 +119,6 @@ public partial class Ckbd1 : IDisposable
             ret = $"{ts.Minutes} 分 {ts.Seconds} 秒";
         }
         return ret;
-    }
-
-    //曲线表
-    private Task<ChartDataSource> OnInit2()
-    {
-        var ds = new ChartDataSource();
-        var sql = new Sql("SELECT * from PIDDYYCLOG1");
-        var data = Piddyyclog1Service.GetAll(sql);
-
-        ds.Options.Title = "低压压传1表曲线图";
-        ds.Options.X.Title = "采集时间区间";
-        ds.Options.Y.Title = "压力值（Kpa）";
-        ds.Options.X.Stacked = true;
-        ds.Options.Y.Stacked = true;
-        //ds.Labels = data.Select(i => i.TIME.ToString("dd"));
-
-        ds.Data.Add(new ChartDataset()
-        {
-            Label = "设点压力",
-            Data = data.Select(i => i.DYYCMBZ1).Cast<object>()
-        });
-        ds.Data.Add(new ChartDataset()
-        {
-            Label = "反馈压力",
-            Data = data.Select(i => i.DYYCHCZ1).Cast<object>()
-        });
-
-
-        return Task.FromResult(ds);
-    }
-
-    private Task<ChartDataSource> OnInit3()
-    {
-        var ds = new ChartDataSource();
-        var sql = new Sql("SELECT * from PIDDYYCLOG2 ");
-        var data = Piddyyclog2Service.GetAll(sql);
-
-        ds.Options.Title = "低压压传2表曲线图";
-        ds.Options.X.Title = "采集时间区间";
-        ds.Options.Y.Title = "电流（mA）";
-        ds.Options.X.Stacked = true;
-        ds.Options.Y.Stacked = true;
-        //ds.Labels = data.Select(i => i.TIME.ToString("dd"));
-
-        ds.Data.Add(new ChartDataset()
-        {
-            Label = "设点压力",
-            Data = data.Select(i => i.DYYCMBZ2).Cast<object>()
-        });
-        ds.Data.Add(new ChartDataset()
-        {
-            Label = "反馈压力",
-            Data = data.Select(i => i.DYYCHCZ2).Cast<object>()
-        });
-
-
-        return Task.FromResult(ds);
-    }
-    private Task<ChartDataSource> OnInit4()
-    {
-        var ds = new ChartDataSource();
-        var sql = new Sql("SELECT * from BDLLLOG2 ");
-        var data = Bdyllog1Service.GetAll(sql);
-
-        ds.Options.Title = "压力板流量计2曲线图";
-        ds.Options.X.Title = "采集时间区间";
-        ds.Options.Y.Title = "电流（mA）";
-        ds.Options.X.Stacked = true;
-        ds.Options.Y.Stacked = true;
-        //ds.Labels = data.Select(i => i.TIME.ToString("dd"));
-
-        ds.Data.Add(new ChartDataset()
-        {
-            Label = "设定电流",
-            Data = data.Select(i => i.MBYLZ).Cast<object>()
-        });
-        ds.Data.Add(new ChartDataset()
-        {
-            Label = "反馈电流",
-            Data = data.Select(i => i.FKYLZ).Cast<object>()
-        });
-
-
-        return Task.FromResult(ds);
     }
 
     /// <summary>
@@ -321,7 +218,7 @@ public partial class Ckbd1 : IDisposable
             };
             await ToastService.Show(option);
 
-            var ret = await ExcelExport.ExportAsync(data, TableCkbd1.Columns, $"PIDDYCGQ1-{DateTime.Now:yyyyMMddHHmmss}.xlsx");
+            var ret = await ExcelExport.ExportAsync(data, _tableCkbd1.Columns, $"PIDDYCGQ1-{DateTime.Now:yyyyMMddHHmmss}.xlsx");
 
             option = new ToastOption
             {

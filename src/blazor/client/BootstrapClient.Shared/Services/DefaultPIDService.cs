@@ -5,7 +5,6 @@
 using BootstrapClient.DataAccess.Models;
 using BootstrapClient.Web.Core;
 using BootstrapClient.Web.Shared.Utils;
-using System.Security.Cryptography;
 
 namespace BootstrapClient.Web.Shared.Services;
 
@@ -64,6 +63,7 @@ class DefaultPIDService(
                 _cancellationTokenSource = new();
                 while (count > 0 && _cancellationTokenSource is { IsCancellationRequested: false })
                 {
+                    await Task.Delay(_deviceIOInterval);
                     // 查询是否打开
                     _locker.WaitOne();
 
@@ -78,6 +78,7 @@ class DefaultPIDService(
 
     private async Task ReadStatus()
     {
+        await Task.Delay(_deviceIOInterval);
         await _client.SendAsync(MessageHelper.GetBytes(":OUTP1?\r"));
         await Task.Delay(_deviceIOInterval);
 
@@ -122,6 +123,9 @@ class DefaultPIDService(
             // 设置电压
             await ReadSetValuesVol();
             await Task.Delay(_deviceIOInterval);
+            //IsOpen = false;
+            IsOpen = false;
+
         }
     }
 
@@ -193,6 +197,7 @@ class DefaultPIDService(
     public async Task Close()
     {
         await _client.SendAsync(MessageHelper.GetBytes(":OUTP1 0\r"));
+        await Task.Delay(_deviceIOInterval);
         CurrentValue = "0";
         VoltageValue = "0";
         IsOpen = false;
@@ -358,9 +363,9 @@ class DefaultPIDService(
                 //await ReadCurrentValuesCur();
                 //await Task.Delay(_deviceIOInterval);
 
-                //// 设置电流值
-                //await ReadSetValuesCur();
-                //await Task.Delay(_deviceIOInterval);
+                // 设置电流值
+                await ReadSetValuesCur();
+                await Task.Delay(_deviceIOInterval);
 
                 // 插入数据库
                 float pidcv = float.Parse(CurrentValue) * 1000f;
@@ -417,13 +422,19 @@ class DefaultPIDService(
             CJTIME = DateTime.Now
         });
 
+        _ = float.TryParse(sampleValue.LowPressure1, out var cz);
+        int fwz = item.StaError;//8% 默认值
+        float wdmin = item.TarKpa - (item.TarKpa * fwz / 100) / 2;//计算稳定最小值
+        float wdmax = item.TarKpa + (item.TarKpa * fwz / 100) / 2;//计算稳定最大值
         // 保存低压压传1曲线
         logService1.Save(new Piddyyclog1Entity()
         {
-
-            DYYCMBZ1 = $"{item.TarKpa}",//根据最新 目标压力 输出
-            DYYCHCZ1 = $"{sampleValue.LowPressure1}",
+            YID = item.ID,
+            DYYCMBZ1 = item.TarKpa,//根据最新 目标压力 输出
+            DYYCHCZ1 = cz,
             Statistics1 = bddaEntity.SYYCCS,
+            WDMIN = wdmin,
+            WDMAX = wdmax,
             TIME = DateTime.Now
         });
     }

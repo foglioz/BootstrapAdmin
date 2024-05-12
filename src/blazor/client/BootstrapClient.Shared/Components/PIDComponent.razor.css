@@ -1,0 +1,90 @@
+﻿.input-flow11 {
+    position: absolute;
+    top: 200px;
+    width: 100px;
+    left: 122px;
+    text-align: center;
+}
+
+    .input-flow11 + label {
+        position: absolute;
+        top: 203px;
+        left: 228px;
+    }
+
+.input-flow12 {
+    position: absolute;
+    top: 200px;
+    width: 100px;
+    left: 422px;
+    text-align: center;
+}
+
+    .input-flow12 + label {
+        position: absolute;
+        top: 203px;
+        left: 528px;
+    }
+
+.input-flow13 {
+    position: absolute;
+    top: 250px;
+    width: 100px;
+    left: 122px;
+    text-align: center;
+}
+
+    .input-flow13 + label {
+        position: absolute;
+        top: 253px;
+        left: 228px;
+    }
+
+.input-flow14 {
+    position: absolute;
+    top: 250px;
+    width: 100px;
+    left: 422px;
+    text-align: center;
+}
+
+    .input-flow14 + label {
+        position: absolute;
+        top: 253px;
+        left: 528px;
+    }
+
+.btn-samples3 {
+    position: absolute;
+    top: 150px;
+    left: 123px;
+}
+
+.btn-samples7 {
+    position: absolute;
+    top: 150px;
+    left: 253px;
+}
+
+.btn-samples8 {
+    position: absolute;
+    top: 150px;
+    left: 355px;
+}
+
+.btn-samples4 {
+    position: absolute;
+    top: 150px;
+    left: 462px;
+}
+
+.column-progress {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+    .column-progress .column-progress-title {
+        text-align: center;
+        font-size: 0.75rem;
+    }

@@ -5,7 +5,6 @@
 using BootstrapBlazor.Components;
 using PetaPoco;
 using System.ComponentModel.DataAnnotations;
-using System.Data;
 
 namespace BootstrapClient.DataAccess.Models;
 
@@ -17,6 +16,13 @@ namespace BootstrapClient.DataAccess.Models;
 
 public class Piddyyclog1Entity
 {
+    /// <summary>
+    /// 标定项 ID
+    /// </summary>
+    [Display(Name = "标定项 ID")]
+    [AutoGenerateColumn(Ignore = true)]
+    public int YID { get; set; }
+
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
@@ -34,13 +40,25 @@ public class Piddyyclog1Entity
     /// </summary>
     [Display(Name = "低压压传1目标值")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? DYYCMBZ1 { get; set; }
+    public float DYYCMBZ1 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "低压压传1回踩值")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? DYYCHCZ1 { get; set; }
+    public float DYYCHCZ1 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "上限值")]
+    [AutoGenerateColumn(Sortable = true)]
+    public float WDMAX { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "下限值")]
+    [AutoGenerateColumn(Sortable = true)]
+    public float WDMIN { get; set; }
 
     /// <summary>
     /// 获得/设置 Name
