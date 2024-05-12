@@ -43,6 +43,7 @@ class DefaultPIDService(
     private readonly int _deviceIOInterval = 200;
 
     private CancellationTokenSource? _cancellationTokenSource;
+    private CancellationTokenSource? _readCancellationTokenSource;
 
     /// <summary>
     /// 异步连接主机方法
@@ -57,85 +58,83 @@ class DefaultPIDService(
         try
         {
             await _client.ConnectAsync(host, port, cancellationToken);
+            await Task.Delay(_deviceIOInterval, cancellationToken);
+            await ReadStatus(cancellationToken);
+
             _ = Task.Run(async () =>
             {
-                int count = 2; // 指定执行的次数
-                _cancellationTokenSource = new();
-                while (count > 0 && _cancellationTokenSource is { IsCancellationRequested: false })
+                _cancellationTokenSource ??= new();
+                while (_cancellationTokenSource is { IsCancellationRequested: false })
                 {
-                    await Task.Delay(_deviceIOInterval);
                     // 查询是否打开
                     _locker.WaitOne();
 
-                    await ReadStatus();
-                    await Task.Delay(_loopInterval, cancellationToken);
-                    count--;
+                    if (IsOpen is true)
+                    {
+                        try
+                        {
+                            _readCancellationTokenSource ??= new();
+                            using var linkToken = CancellationTokenSource.CreateLinkedTokenSource(_readCancellationTokenSource.Token, _cancellationTokenSource.Token);
+                            await Task.Delay(_deviceIOInterval, linkToken.Token);
+                            await ReadStatus(linkToken.Token);
+                        }
+                        catch (OperationCanceledException) { }
+                    }
+                    else
+                    {
+                        await Task.Delay(_loopInterval, cancellationToken);
+                    }
                 }
             }, cancellationToken);
         }
         catch (OperationCanceledException) { }
     }
 
-    private async Task ReadStatus()
+    private async Task ReadStatus(CancellationToken cancellationToken)
     {
-        await Task.Delay(_deviceIOInterval);
         await _client.SendAsync(MessageHelper.GetBytes(":OUTP1?\r"));
-        await Task.Delay(_deviceIOInterval);
+        await Task.Delay(_deviceIOInterval, cancellationToken);
 
         //读取电源是否打开输出
-        var buffer = await Read();
+        var buffer = await Read(cancellationToken);
         if (buffer == "ON")
         {
             IsOpen = true;
 
-            // 实时电流值
-            await ReadCurrentValuesCur();
-            await Task.Delay(_deviceIOInterval);
+            try
+            {
+                // 实时电流值
+                await ReadCurrentValuesCur(cancellationToken);
+                await Task.Delay(_deviceIOInterval, cancellationToken);
 
-            // 设置电流值
-            await ReadSetValuesCur();
-            await Task.Delay(_deviceIOInterval);
+                // 设置电流值
+                await ReadSetValuesCur(cancellationToken);
+                await Task.Delay(_deviceIOInterval, cancellationToken);
 
-            // 实时电压
-            await ReadCurrentValuesVol();
-            await Task.Delay(_deviceIOInterval);
+                // 实时电压
+                await ReadCurrentValuesVol(cancellationToken);
+                await Task.Delay(_deviceIOInterval, cancellationToken);
 
-            // 设置电压
-            await ReadSetValuesVol();
-            await Task.Delay(_deviceIOInterval);
-
+                // 设置电压
+                await ReadSetValuesVol(cancellationToken);
+                await Task.Delay(_deviceIOInterval, cancellationToken);
+            }
+            catch (OperationCanceledException) { }
         }
         else if (buffer == "OFF")
         {
             IsOpen = false;
-            // 实时电流值
-            await ReadCurrentValuesCur();
-            await Task.Delay(_deviceIOInterval);
-
-            // 设置电流值
-            await ReadSetValuesCur();
-            await Task.Delay(_deviceIOInterval);
-
-            // 实时电压
-            await ReadCurrentValuesVol();
-            await Task.Delay(_deviceIOInterval);
-
-            // 设置电压
-            await ReadSetValuesVol();
-            await Task.Delay(_deviceIOInterval);
-            //IsOpen = false;
-            IsOpen = false;
-
+            ResetValues();
         }
     }
 
-    private async Task ReadCurrentValuesAll()
+    private async Task ReadCurrentValuesAll(CancellationToken cancellationToken)
     {
         // 读取实时值电压 电流 
-        await _client.SendAsync(MessageHelper.GetBytes(":MEASure1:ALL?\r"));
-        await Task.Delay(_deviceIOInterval);
+        await _client.SendAsync(MessageHelper.GetBytes(":MEASure1:ALL?\r"), cancellationToken);
+        await Task.Delay(_deviceIOInterval, cancellationToken);
 
-        var data = await Read();
+        var data = await Read(cancellationToken);
         var segs = data.Split(',', StringSplitOptions.RemoveEmptyEntries);
         if (segs.Length == 3)
         {
@@ -144,62 +143,95 @@ class DefaultPIDService(
         }
     }
 
-    private async Task ReadCurrentValuesCur()
+    private async Task ReadCurrentValuesCur(CancellationToken cancellationToken)
     {
         // 读取实时值电流
         await _client.SendAsync(MessageHelper.GetBytes(":MEAS1:CURR?\r"));
-        await Task.Delay(_deviceIOInterval);
-        CurrentValue = await Read();
+        await Task.Delay(_deviceIOInterval, cancellationToken);
+        CurrentValue = await Read(cancellationToken);
     }
 
-    private async Task ReadCurrentValuesVol()
+    private async Task ReadCurrentValuesVol(CancellationToken cancellationToken)
     {
         // 读取实时值电压
         await _client.SendAsync(MessageHelper.GetBytes(":MEAS1:VOLT?\r"));
-        await Task.Delay(_deviceIOInterval);
-        VoltageValue = await Read();
+        await Task.Delay(_deviceIOInterval, cancellationToken);
+        VoltageValue = await Read(cancellationToken);
     }
 
-    private async Task ReadSetValuesCur()
+    private async Task ReadSetValuesCur(CancellationToken cancellationToken)
     {
         // 读取设置值电流:SOUR1:VOLT?
         await _client.SendAsync(MessageHelper.GetBytes(":SOUR1:CURR?\r"));
-        await Task.Delay(_deviceIOInterval);
-        CurrentSetValue = await Read();
+        await Task.Delay(_deviceIOInterval, cancellationToken);
+        CurrentSetValue = await Read(cancellationToken);
     }
 
-    private async Task ReadSetValuesVol()
+    private async Task ReadSetValuesVol(CancellationToken cancellationToken)
     {
         // 读取设置值电压
         await _client.SendAsync(MessageHelper.GetBytes(":SOUR1:VOLT?\r"));
-        await Task.Delay(_deviceIOInterval);
-        VoltageSetValue = await Read();
+        await Task.Delay(_deviceIOInterval, cancellationToken);
+        VoltageSetValue = await Read(cancellationToken);
     }
 
-    private async Task<string> Read()
+    private async Task<string> Read(CancellationToken cancellationToken)
     {
-        var buffer = await _client.Receive(d =>
+        string ret = "";
+        try
         {
-            return d.ToList().IndexOf(0x0A);
-        });
-        return MessageHelper.GetString(buffer).TrimEnd('\r');
+            var buffer = await _client.Receive(d =>
+            {
+                return d.ToList().IndexOf(0x0A);
+            }, cancellationToken);
+            ret = MessageHelper.GetString(buffer).TrimEnd('\r');
+        }
+        catch (OperationCanceledException) { }
+        return ret;
     }
 
     public async Task Open()
     {
-        await SetCurrent($"0.00");//初始化设置电流
-        await Task.Delay(_deviceIOInterval);
-        await SetVol($"24.00");//初始化设置电压
+        _locker.Reset();
+        _readCancellationTokenSource?.Cancel();
+        _readCancellationTokenSource?.Dispose();
+        _readCancellationTokenSource = null;
+
+        CurrentSetValue = "0.0000";
+        VoltageSetValue = "24.000";
+
         await _client.SendAsync(MessageHelper.GetBytes(":OUTP1 1\r"));
+        await Task.Delay(_deviceIOInterval);
+
+        await SetCurrent($"0.0000");//初始化设置电流
+        await Task.Delay(_deviceIOInterval);
+
+        await SetVol($"24.000");//初始化设置电压
+        await Task.Delay(_deviceIOInterval);
+
+        // 实时电流值
+        await ReadCurrentValuesCur(CancellationToken.None);
+        await Task.Delay(_deviceIOInterval, CancellationToken.None);
+
+        // 实时电压
+        await ReadCurrentValuesVol(CancellationToken.None);
+
         IsOpen = true;
+        _locker.Set();
     }
 
     public async Task Close()
     {
+        _locker.Reset();
+
+        _readCancellationTokenSource?.Cancel();
+        _readCancellationTokenSource?.Dispose();
+        _readCancellationTokenSource = null;
+
+        ResetValues();
+
         await _client.SendAsync(MessageHelper.GetBytes(":OUTP1 0\r"));
-        await Task.Delay(_deviceIOInterval);
-        CurrentValue = "0";
-        VoltageValue = "0";
+
         IsOpen = false;
     }
 
@@ -227,12 +259,17 @@ class DefaultPIDService(
 
     public void Disconnect()
     {
+        ResetValues();
+        IsOpen = null;
+        _client.Close();
+    }
+
+    private void ResetValues()
+    {
         VoltageValue = "";
         CurrentValue = "";
         CurrentSetValue = "";
         VoltageSetValue = "";
-        IsOpen = null;
-        _client.Close();
     }
 
     private bool _isRunning;
@@ -308,7 +345,7 @@ class DefaultPIDService(
                 Ckbd1Service.SaveAsync(item);
             }
 
-            await Calc(item, bddaEntity, xzcs);
+            await Calc(item, bddaEntity, xzcs, CancellationToken.None);
 
             if (item.EndTime == null)
             {
@@ -329,7 +366,7 @@ class DefaultPIDService(
         _locker.Set();
     }
 
-    private async Task Calc(Ckbd1Entity item, Bdda1Entity bddaEntity, string xzcs)
+    private async Task Calc(Ckbd1Entity item, Bdda1Entity bddaEntity, string xzcs, CancellationToken cancellationToken)
     {
         var begin = DateTime.Now;
         int fwz = item.StaError;//8% 默认值
@@ -354,18 +391,18 @@ class DefaultPIDService(
             if (_initializedCurrent < 0.081f)
             {
                 await SetCurrent($"{_initializedCurrent:F4}");
-                await Task.Delay(_deviceIOInterval);
+                await Task.Delay(_deviceIOInterval, cancellationToken);
 
-                await ReadCurrentValuesAll();
-                await Task.Delay(_deviceIOInterval);
+                await ReadCurrentValuesAll(cancellationToken);
+                await Task.Delay(_deviceIOInterval, cancellationToken);
 
                 //// 实时电流值
                 //await ReadCurrentValuesCur();
                 //await Task.Delay(_deviceIOInterval);
 
                 // 设置电流值
-                await ReadSetValuesCur();
-                await Task.Delay(_deviceIOInterval);
+                await ReadSetValuesCur(cancellationToken);
+                await Task.Delay(_deviceIOInterval, cancellationToken);
 
                 // 插入数据库
                 float pidcv = float.Parse(CurrentValue) * 1000f;
@@ -459,13 +496,19 @@ class DefaultPIDService(
     {
         if (disposing)
         {
-            _cancellationTokenSource?.Cancel();
-            _cancellationTokenSource?.Dispose();
-            _cancellationTokenSource = null;
-            CurrentValue = "0";
-            VoltageValue = "0";
-            CurrentSetValue = "0";
-            VoltageSetValue = "0";
+            if (_cancellationTokenSource != null)
+            {
+                _cancellationTokenSource?.Cancel();
+                _cancellationTokenSource?.Dispose();
+                _cancellationTokenSource = null;
+            }
+            if (_readCancellationTokenSource != null)
+            {
+                _readCancellationTokenSource?.Cancel();
+                _readCancellationTokenSource?.Dispose();
+                _readCancellationTokenSource = null;
+            }
+            ResetValues();
             _client.Close();
             _client.Dispose();
         }

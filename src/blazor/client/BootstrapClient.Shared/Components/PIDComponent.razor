@@ -1,6 +1,6 @@
 ﻿<Card IsCollapsible="true" HeaderText="流量标定（阴极）—— PID控制" class="mb-3">
     <HeaderTemplate>
-        <Button Size="Size.ExtraSmall" Icon="fa-solid fa-play" Text="连接" class="btn-star" Color="Color.Success" OnClick=" OnClickPIDConnectButton" IsDisabled="PIDService.IsConnected"></Button>
+        <Button Size="Size.ExtraSmall" Icon="fa-solid fa-play" IsAsync="true" Text="连接" class="btn-star" Color="Color.Success" OnClick=" OnClickPIDConnectButton" IsDisabled="PIDService.IsConnected"></Button>
         <Button Size="Size.ExtraSmall" Icon="fa-solid fa-stop" Text="断开" class="btn-stop ms-1" Color="Color.Danger" OnClick="OnClickPIDDisconnectButton" IsDisabled="!PIDService.IsConnected"></Button>
     </HeaderTemplate>
     <BodyTemplate>
@@ -27,10 +27,10 @@
             </PopConfirmButton>
         </div>
         <div class="btn-samples7">
-            <Button Icon="fa-solid fa-play" Text="打开" Color="Color.Primary" OnClick="OnClickOpenPIDButton" IsDisabled="!PIDService.IsConnected || (PIDService.IsOpen ?? true)"></Button>
+            <Button Icon="fa-solid fa-play" Text="打开" IsAsync="true" Color="Color.Primary" OnClick="OnClickOpenPIDButton" IsDisabled="!PIDService.IsConnected || (PIDService.IsOpen ?? true)"></Button>
         </div>
         <div class="btn-samples8">
-            <Button Icon="fa-solid fa-stop" Text="关闭" Color="Color.Danger" OnClick="OnClickClosePIDButton" IsDisabled="!PIDService.IsConnected || !(PIDService.IsOpen ?? false)"></Button>
+            <Button Icon="fa-solid fa-stop" Text="关闭" IsAsync="true" Color="Color.Danger" OnClick="OnClickClosePIDButton" IsDisabled="!PIDService.IsConnected || !(PIDService.IsOpen ?? false)"></Button>
         </div>
         <div class="btn-samples4">
             <PopConfirmButton Placement="Placement.Top"

@@ -74,7 +74,7 @@ class DefaultTcpClientService : ITcpClientService
             var token = CancellationTokenSource.CreateLinkedTokenSource(cts.Token, cancellationToken);
             await stream.WriteAsync(buffer, token.Token);
         }
-        catch (TaskCanceledException) { }
+        catch (OperationCanceledException) { }
     }
 
     /// <summary>
@@ -113,10 +113,10 @@ class DefaultTcpClientService : ITcpClientService
                 Buffer.BlockCopy(buffer, 0, payload, 0, len);
                 data.AddRange(payload);
 
-                System.Console.WriteLine(MessageHelper.ConvertToHexString(payload));
-                if (payload.Count(i => i == 0x0A) == 2)
+                if (payload.Count(i => i == 0x0A) > 1)
                 {
                     System.Console.WriteLine("粘包");
+                    break;
                 }
 
                 int index;

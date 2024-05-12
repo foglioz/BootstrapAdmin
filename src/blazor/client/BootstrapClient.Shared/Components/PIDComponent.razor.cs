@@ -68,7 +68,7 @@ public partial class PIDComponent : IDisposable
 
     private bool _autoRefreshProgress = false;
 
-    private CancellationTokenSource? _cancellationTokenSource;
+    private CancellationTokenSource _cancellationTokenSource = new();
 
     private int SelectedBdItem { get; set; }
 
@@ -84,6 +84,27 @@ public partial class PIDComponent : IDisposable
 
         _bddaItems.AddRange(Bdda1Service.GetAll().Select(i => new SelectedItem(i.ID.ToString(), $"{i.CPMC}（{i.CPBM}-{i.DABH}）")));
         _bdcgqItems.AddRange(Bdcgq1Service.GetAll().Select(i => new SelectedItem(i.CGQMC.ToString(), $"{i.CGQMC}")));
+    }
+
+    /// <summary>
+    /// <inheritdoc/>
+    /// </summary>
+    /// <param name="firstRender"></param>
+    protected override void OnAfterRender(bool firstRender)
+    {
+        base.OnAfterRender(firstRender);
+
+        if (firstRender)
+        {
+            Task.Run(async () =>
+            {
+                while (!_cancellationTokenSource.IsCancellationRequested)
+                {
+                    await Task.Delay(1000);
+                    await InvokeAsync(StateHasChanged);
+                }
+            });
+        }
     }
 
     /// <summary>
@@ -273,12 +294,8 @@ public partial class PIDComponent : IDisposable
     {
         if (disposing)
         {
-            if (_cancellationTokenSource != null)
-            {
-                _cancellationTokenSource.Cancel();
-                _cancellationTokenSource.Dispose();
-                _cancellationTokenSource = null;
-            }
+            _cancellationTokenSource.Cancel();
+            _cancellationTokenSource.Dispose();
         }
     }
 

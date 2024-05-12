@@ -3,6 +3,7 @@
 // Website: https://admin.blazor.zone
 
 using BootstrapClient.Web.Core;
+using BootstrapClient.Web.Shared.Services;
 using PetaPoco;
 
 namespace BootstrapClient.Web.Shared.Components;
@@ -24,6 +25,9 @@ public partial class PIDChart : IDisposable
     [NotNull]
     private IBdyllog1? Bdyllog1Service { get; set; }
 
+    [Inject, NotNull]
+    private IPIDService? PIDService { get; set; }
+
     private Chart _chart1 = default!;
 
     private CancellationTokenSource _cancellationTokenSource = new();
@@ -42,9 +46,16 @@ public partial class PIDChart : IDisposable
             {
                 while (_cancellationTokenSource is { IsCancellationRequested: false })
                 {
-                    await _chart1.Update(ChartAction.Reload);
+                    if (PIDService.IsRunning)
+                    {
+                        await _chart1.Update(ChartAction.Reload);
 
-                    await Task.Delay(2000);
+                        try
+                        {
+                            await Task.Delay(2000, _cancellationTokenSource.Token);
+                        }
+                        catch (OperationCanceledException) { }
+                    }
                 }
             });
         }
