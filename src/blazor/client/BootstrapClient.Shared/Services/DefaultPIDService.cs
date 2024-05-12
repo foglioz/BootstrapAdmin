@@ -103,20 +103,20 @@ class DefaultPIDService(
 
             try
             {
-                // 实时电流值
-                await ReadCurrentValuesCur(cancellationToken);
-                await Task.Delay(_deviceIOInterval, cancellationToken);
-
                 // 设置电流值
                 await ReadSetValuesCur(cancellationToken);
                 await Task.Delay(_deviceIOInterval, cancellationToken);
 
-                // 实时电压
-                await ReadCurrentValuesVol(cancellationToken);
-                await Task.Delay(_deviceIOInterval, cancellationToken);
-
                 // 设置电压
                 await ReadSetValuesVol(cancellationToken);
+                await Task.Delay(_deviceIOInterval, cancellationToken);
+
+                // 实时电流值
+                await ReadCurrentValuesCur(cancellationToken);
+                await Task.Delay(_deviceIOInterval, cancellationToken);
+
+                // 实时电压
+                await ReadCurrentValuesVol(cancellationToken);
                 await Task.Delay(_deviceIOInterval, cancellationToken);
             }
             catch (OperationCanceledException) { }
