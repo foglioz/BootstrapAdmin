@@ -466,7 +466,6 @@ class DefaultPIDService(
         // 保存低压压传1曲线
         logService1.Save(new Piddyyclog1Entity()
         {
-            YID = item.ID,
             DYYCMBZ1 = item.TarKpa,//根据最新 目标压力 输出
             DYYCHCZ1 = cz,
             Statistics1 = bddaEntity.SYYCCS,

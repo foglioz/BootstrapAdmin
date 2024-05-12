@@ -17,13 +17,6 @@ namespace BootstrapClient.DataAccess.Models;
 public class Piddyyclog1Entity
 {
     /// <summary>
-    /// 标定项 ID
-    /// </summary>
-    [Display(Name = "标定项 ID")]
-    [AutoGenerateColumn(Ignore = true)]
-    public int YID { get; set; }
-
-    /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "ID序号")]
