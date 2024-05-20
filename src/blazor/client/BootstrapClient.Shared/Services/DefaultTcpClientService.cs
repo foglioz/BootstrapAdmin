@@ -2,9 +2,8 @@
 // Licensed under the LGPL License, Version 3.0. See License.txt in the project root for license information.
 // Website: https://admin.blazor.zone
 
-using BootstrapClient.Web.Shared.Utils;
+using Microsoft.Extensions.Logging;
 using System.Net.Sockets;
-using System.Runtime.CompilerServices;
 using System.Text;
 
 namespace BootstrapClient.Web.Shared.Services;
@@ -12,7 +11,7 @@ namespace BootstrapClient.Web.Shared.Services;
 /// <summary>
 /// Tcp Client 服务
 /// </summary>
-class DefaultTcpClientService : ITcpClientService
+class DefaultTcpClientService(ILogger logger) : ITcpClientService
 {
     private TcpClient? _client;
 
@@ -106,6 +105,7 @@ class DefaultTcpClientService : ITcpClientService
                 if (len == 0)
                 {
                     // 读取到 0 字节表示设备断开连接
+                    logger.LogError($"{DateTime.Now} 断开连接 {_client.Client.LocalEndPoint} - {_client.Client.RemoteEndPoint}");
                     break;
                 }
 
@@ -113,9 +113,9 @@ class DefaultTcpClientService : ITcpClientService
                 Buffer.BlockCopy(buffer, 0, payload, 0, len);
                 data.AddRange(payload);
 
-                if (payload.Count(i => i == 0x0A) > 1)
+                if (callback == null && payload.Count(i => i == 0x0A) > 1)
                 {
-                    System.Console.WriteLine("粘包");
+                    logger.LogError($"{DateTime.Now} 粘包 {_client.Client.LocalEndPoint} - {_client.Client.RemoteEndPoint}");
                     break;
                 }
 

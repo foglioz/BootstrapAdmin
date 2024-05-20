@@ -74,7 +74,7 @@ internal class Can6v1Service : ICan6v1
         for (var index = 0; index < items.Count; index++)
         {
             var item = items[index];
-            sqls.Add($"update CANAPIDS set GCZ = '{item.GCZ}', GCZ2 = {item.GCZ2} where Id = {item.ID}");
+            sqls.Add($"update CANAPIDS set GCZ = '{item.GCZ}', GCZ2 = {item.GCZ2}, Time='{item.Time:yyy-MM-dd HH:mm:ss}' where Id = {item.ID}");
 
             if (sqls.Count == 50)
             {

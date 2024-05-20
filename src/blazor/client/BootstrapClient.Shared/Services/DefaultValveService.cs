@@ -2,14 +2,12 @@
 // Licensed under the LGPL License, Version 3.0. See License.txt in the project root for license information.
 // Website: https://admin.blazor.zone
 
-using BootstrapClient.Web.Shared.Components;
-using Microsoft.AspNetCore.DataProtection.KeyManagement;
+using Microsoft.Extensions.Logging;
 using System.Collections.Concurrent;
-using System.Threading;
 
 namespace BootstrapClient.Web.Shared.Services;
 
-class DefaultValveService : IValveService
+class DefaultValveService(ILogger<DefaultValveService> logger) : IValveService
 {
     public bool IsConnected => _client?.IsConnected ?? false;
 
@@ -28,7 +26,7 @@ class DefaultValveService : IValveService
             Close();
         }
         using var cts = new CancellationTokenSource(3000);
-        _client = new DefaultTcpClientService();
+        _client = new DefaultTcpClientService(logger);
         await _client.ConnectAsync(host, port, cts.Token);
         return IsConnected;
     }

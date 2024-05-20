@@ -4,12 +4,13 @@
 
 using BootstrapClient.Web.Shared.Components;
 using Microsoft.AspNetCore.DataProtection.KeyManagement;
+using Microsoft.Extensions.Logging;
 using System.Collections.Concurrent;
 using System.Threading;
 
 namespace BootstrapClient.Web.Shared.Services;
 
-class DefaultDhdyValveService : IValveService
+class DefaultDhdyValveService(ILogger<DefaultDhdyValveService> logger) : IValveService
 {
     public bool IsConnected => _client?.IsConnected ?? false;
 
@@ -28,7 +29,7 @@ class DefaultDhdyValveService : IValveService
             Close();
         }
         using var cts = new CancellationTokenSource(3000);
-        _client = new DefaultTcpClientService();
+        _client = new DefaultTcpClientService(logger);
         await _client.ConnectAsync(host, port, cts.Token);
         return IsConnected;
     }

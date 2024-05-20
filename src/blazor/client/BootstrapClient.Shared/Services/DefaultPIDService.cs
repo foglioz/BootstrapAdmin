@@ -5,6 +5,7 @@
 using BootstrapClient.DataAccess.Models;
 using BootstrapClient.Web.Core;
 using BootstrapClient.Web.Shared.Utils;
+using Microsoft.Extensions.Logging;
 
 namespace BootstrapClient.Web.Shared.Services;
 
@@ -14,9 +15,10 @@ class DefaultPIDService(
     ICkbd1 Ckbd1Service,
     IBdda1 Bdda1Service,
     IPidcjlog1 logService,
-    IPiddyyclog1 logService1) : IPIDService
+    IPiddyyclog1 logService1,
+    ILogger<DefaultPIDService> logger) : IPIDService
 {
-    private readonly ITcpClientService _client = new DefaultTcpClientService();
+    private readonly ITcpClientService _client = new DefaultTcpClientService(logger);
 
     /// <summary>
     /// 
@@ -61,31 +63,31 @@ class DefaultPIDService(
             await Task.Delay(_deviceIOInterval, cancellationToken);
             await ReadStatus(cancellationToken);
 
-            _ = Task.Run(async () =>
-            {
-                _cancellationTokenSource ??= new();
-                while (_cancellationTokenSource is { IsCancellationRequested: false })
-                {
-                    // 查询是否打开
-                    _locker.WaitOne();
+            //_ = Task.Run(async () =>
+            //{
+            //    _cancellationTokenSource ??= new();
+            //    while (_cancellationTokenSource is { IsCancellationRequested: false })
+            //    {
+            //        // 查询是否打开
+            //        _locker.WaitOne();
 
-                    if (IsOpen is true)
-                    {
-                        try
-                        {
-                            _readCancellationTokenSource ??= new();
-                            using var linkToken = CancellationTokenSource.CreateLinkedTokenSource(_readCancellationTokenSource.Token, _cancellationTokenSource.Token);
-                            await Task.Delay(_deviceIOInterval, linkToken.Token);
-                            await ReadStatus(linkToken.Token);
-                        }
-                        catch (OperationCanceledException) { }
-                    }
-                    else
-                    {
-                        await Task.Delay(_loopInterval, cancellationToken);
-                    }
-                }
-            }, cancellationToken);
+            //        if (IsOpen is true)
+            //        {
+            //            try
+            //            {
+            //                _readCancellationTokenSource ??= new();
+            //                using var linkToken = CancellationTokenSource.CreateLinkedTokenSource(_readCancellationTokenSource.Token, _cancellationTokenSource.Token);
+            //                await Task.Delay(_deviceIOInterval, linkToken.Token);
+            //                await ReadStatus(linkToken.Token);
+            //            }
+            //            catch (OperationCanceledException) { }
+            //        }
+            //        else
+            //        {
+            //            await Task.Delay(_loopInterval, cancellationToken);
+            //        }
+            //    }
+            //}, cancellationToken);
         }
         catch (OperationCanceledException) { }
     }

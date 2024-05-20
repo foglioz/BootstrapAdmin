@@ -131,5 +131,11 @@ public class Can10v1Entity
     public string? DQBJ { get; set; }
 
 
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "时间戳")]
+    [AutoGenerateColumn(Sortable = true)]
+    public DateTime Time { get; set; }
 
 }

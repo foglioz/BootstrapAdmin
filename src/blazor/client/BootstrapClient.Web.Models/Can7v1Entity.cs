@@ -141,5 +141,11 @@ public class Can7v1Entity
     [AutoGenerateColumn(Sortable = true)]
     public string? BJD { get; set; }
 
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "时间戳")]
+    [AutoGenerateColumn(Sortable = true)]
+    public DateTime Time { get; set; }
 
 }

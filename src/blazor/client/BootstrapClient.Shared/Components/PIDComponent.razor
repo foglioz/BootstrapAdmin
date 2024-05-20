@@ -1,6 +1,6 @@
 ﻿<Card IsCollapsible="true" HeaderText="流量标定（阴极）—— PID控制" class="mb-3">
     <HeaderTemplate>
-        <Button Size="Size.ExtraSmall" Icon="fa-solid fa-play" IsAsync="true" Text="连接" class="btn-star" Color="Color.Success" OnClick=" OnClickPIDConnectButton" IsDisabled="PIDService.IsConnected"></Button>
+        <Button Size="Size.ExtraSmall" Icon="fa-solid fa-play" IsAsync="true" IsKeepDisabled="true" Text="连接" class="btn-star" Color="Color.Success" OnClick=" OnClickPIDConnectButton" IsDisabled="PIDService.IsConnected"></Button>
         <Button Size="Size.ExtraSmall" Icon="fa-solid fa-stop" Text="断开" class="btn-stop ms-1" Color="Color.Danger" OnClick="OnClickPIDDisconnectButton" IsDisabled="!PIDService.IsConnected"></Button>
     </HeaderTemplate>
     <BodyTemplate>

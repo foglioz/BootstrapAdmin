@@ -49,7 +49,7 @@ public partial class PIDComponent : IDisposable
     [NotNull]
     private IWebHostEnvironment? WebHost { get; set; }
 
-    private Task OnClickPIDConnectButton() => PIDService.ConnectAsync("192.168.117.7", 20006);
+    private Task OnClickPIDConnectButton() => PIDService.ConnectAsync("192.168.117.55", 20005);
 
     private void OnClickPIDDisconnectButton() => PIDService.Disconnect();
 
@@ -122,10 +122,10 @@ public partial class PIDComponent : IDisposable
     /// <returns></returns>
     private Task OnSetVol() => PIDService.SetVol(_presetValueVoltage);
 
-    private static double GetProgress(Ckbd1Entity item)
+    private double GetProgress(Ckbd1Entity item)
     {
         var ret = 0d;
-        if (item.StableTime.HasValue)
+        if (item.StableTime.HasValue && PIDService.IsRunning)
         {
             var ts = (item.EndTime ?? DateTime.Now) - item.StableTime.Value;
             double ret1 = ts.TotalMinutes * 100 / item.StaTime;
@@ -134,10 +134,10 @@ public partial class PIDComponent : IDisposable
         return ret;
     }
 
-    private static string GetInterval(Ckbd1Entity item)
+    private string GetInterval(Ckbd1Entity item)
     {
         var ret = "0 分";
-        if (item.StableTime.HasValue)
+        if (item.StableTime.HasValue && PIDService.IsRunning)
         {
             var ts = (item.EndTime ?? DateTime.Now) - item.StableTime.Value;
             ret = $"{ts.Minutes} 分 {ts.Seconds} 秒";

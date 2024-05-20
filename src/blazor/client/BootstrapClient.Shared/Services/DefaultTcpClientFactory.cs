@@ -2,11 +2,12 @@
 // Licensed under the LGPL License, Version 3.0. See License.txt in the project root for license information.
 // Website: https://admin.blazor.zone
 
+using Microsoft.Extensions.Logging;
 using System.Collections.Concurrent;
 
 namespace BootstrapClient.Web.Shared.Services;
 
-class DefaultTcpClientFactory : ITcpClientFactory
+class DefaultTcpClientFactory(ILogger<DefaultTcpClientFactory> logger) : ITcpClientFactory
 {
     private readonly ConcurrentDictionary<string, ITcpClientService> _services = new();
 
@@ -18,7 +19,7 @@ class DefaultTcpClientFactory : ITcpClientFactory
     /// <returns></returns>
     public async Task<ITcpClientService> GetService(string ip, int port)
     {
-        var client = _services.GetOrAdd($"{ip}:{port}", key => new DefaultTcpClientService());
+        var client = _services.GetOrAdd($"{ip}:{port}", key => new DefaultTcpClientService(logger));
         if (!client.IsConnected)
         {
             await client.ConnectAsync(ip, port);

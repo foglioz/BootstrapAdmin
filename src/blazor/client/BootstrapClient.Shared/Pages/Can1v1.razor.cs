@@ -215,11 +215,6 @@ public partial class Can1v1
         return Task.FromResult(ret);
     }
 
-    private Task ExportExcelAsync()
-    {
-        return Task.CompletedTask;
-    }
-
 
     private async Task ExportExcelAsync(ITableExportContext<Can1v1Entity> context)
     {

@@ -4,6 +4,8 @@
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Services.AddLogging(app => app.AddConsole().AddFileLogger());
+
 // Add services to the container.
 builder.Services.AddRazorPages();
 builder.Services.AddServerSideBlazor();

@@ -21,7 +21,8 @@ public class Can1v1Entity
     /// </summary>
     [Display(Name = "ID序号")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? ID { get; set; }
+    [NotNull]
+    public int ID { get; set; }
 
 
     /// <summary>

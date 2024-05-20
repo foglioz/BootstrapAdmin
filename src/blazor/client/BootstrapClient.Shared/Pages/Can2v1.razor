@@ -9,7 +9,7 @@
     </Console>
 </div>
 <br />
-<Table TItem="BootstrapClient.DataAccess.Models.Can2v1Entity" IsStriped="true" IsBordered="true" AutoRefreshInterval="600" IsAutoRefresh="true" 
+<Table TItem="BootstrapClient.DataAccess.Models.Can2v1Entity" IsStriped="true" IsBordered="true" AutoRefreshInterval="900" IsAutoRefresh="true" 
        CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" IsExtendButtonsInRowHeader="true" PageItemsSource="new int [] { 200}"
        ShowSearch="true" ShowAdvancedSearch="true" IsFixedHeader="true" ShowColumnList="true" class="table-mesh" ShowExtendButtons="true" IsMultipleSelect="true"
        ShowToolbar="true" ShowAddButton="true" ShowEditButton="true" ShowDeleteButton="true" OnSaveAsync="OnSaveAsync" OnQueryAsync="@OnQueryAsync"OnDeleteAsync="OnDeleteAsync"  ShowExportButton="true" @ref="TableCan2v1">
@@ -21,6 +21,18 @@
     </CustomerSearchTemplate>
     <TableColumns>
         <TableColumn @bind-Field="@context.GCZ">
+            <Template Context="v">
+                @if (v.Row.GCZ2 == 1)
+                {
+                    <span class="text-danger" style="font-weight: bold;">@v.Value</span>
+                }
+                else
+                {
+                    <span>@v.Value</span>
+                }
+            </Template>
+        </TableColumn>
+        <TableColumn @bind-Field="@context.Time">
             <Template Context="v">
                 @if (v.Row.GCZ2 == 1)
                 {

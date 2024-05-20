@@ -4,6 +4,7 @@
 
 using BootstrapClient.DataAccess.Models;
 using BootstrapClient.Web.Shared.Utils;
+using Microsoft.Extensions.Logging;
 using System.Collections.Concurrent;
 using System.Text;
 
@@ -12,7 +13,7 @@ namespace BootstrapClient.Web.Shared.Services;
 /// <summary>
 /// 压力流量计采集服务
 /// </summary>
-class SamplesTcpClientService : ISampleTcpClientService, IDisposable
+class SamplesTcpClientService(ILogger<SamplesTcpClientService> logger) : ISampleTcpClientService, IDisposable
 {
     private CancellationTokenSource? _cancellationTokenSource;
 
@@ -53,7 +54,8 @@ class SamplesTcpClientService : ISampleTcpClientService, IDisposable
                 {
                     var buffer = MessageHelper.ConvertFromHexString(data);
                     var key = entity.DEVICENAME;
-                    var client = new DefaultTcpClientService();
+                    var client = new DefaultTcpClientService(logger);
+                    _clientCache.TryAdd(key, client);
 
                     // 重连逻辑
                     _reConnectTokenSource = new CancellationTokenSource();
@@ -81,7 +83,7 @@ class SamplesTcpClientService : ISampleTcpClientService, IDisposable
         }
     }
 
-    private static async Task ConnectAsync(ITcpClientService client, string host, int port, CancellationToken token)
+    private async Task ConnectAsync(ITcpClientService client, string host, int port, CancellationToken token)
     {
         using var tokenSource = new CancellationTokenSource(600);
         var connectTokenSource = CancellationTokenSource.CreateLinkedTokenSource(token, tokenSource.Token);
@@ -90,7 +92,10 @@ class SamplesTcpClientService : ISampleTcpClientService, IDisposable
             await client.ConnectAsync(host, port, connectTokenSource.Token);
         }
         catch (OperationCanceledException) { }
-        catch (Exception) { }
+        catch (Exception ex)
+        {
+            logger.LogError(ex, "ConnectAsync");
+        }
     }
 
     private async Task LoopFetchAsync(ITcpClientService client, byte[] buffer, string key, string cs1, string cs2, string cs3, string cs4, string cs5, string cs6, string dybc, CancellationToken token)
@@ -119,6 +124,7 @@ class SamplesTcpClientService : ISampleTcpClientService, IDisposable
             }
             else
             {
+                logger.LogError($"{DateTime.Now} 未收到任何数据 {key}");
                 await Task.Delay(1300);
             }
         }
@@ -137,7 +143,7 @@ class SamplesTcpClientService : ISampleTcpClientService, IDisposable
         }
         else if (key == "AD1 AD2 AD3高压压传采集")
         {
-            index = data.Length >= 13 ? 13 : -1;
+            index = data.Length >= 54 ? 54 : -1;
         }
         return index;
     }
@@ -223,9 +229,14 @@ class SamplesTcpClientService : ISampleTcpClientService, IDisposable
         }
         else if (deviceName == "AD1 AD2 AD3高压压传采集")
         {
-            var segs1 = MessageHelper.ConvertToString(data);//数据获得
-            float shangyiciHighPressureVoltage1 = float.Parse(_sampleItem.HighPressureVoltage1);//获得最后一次的数据
-            string binary = String.Join(String.Empty, segs1.Select(c => Convert.ToString(Convert.ToInt32(c.ToString(), 16), 2).PadLeft(4, '0')));//格式化数据2进制
+            float y1 = (data[34] * 256 + data[35]) * 5 / 3;
+
+            float y2 = (data[38] * 256 + data[39]) * 5 / 3;
+            float y3 = (data[42] * 256 + data[43]) * 5 / 3;
+
+            //var segs1 = MessageHelper.ConvertToString(data);//数据获得
+            //float shangyiciHighPressureVoltage1 = float.Parse(_sampleItem.HighPressureVoltage1);//获得最后一次的数据
+            //string binary = String.Join(String.Empty, segs1.Select(c => Convert.ToString(Convert.ToInt32(c.ToString(), 16), 2).PadLeft(4, '0')));//格式化数据2进制
 
 
 
@@ -234,11 +245,11 @@ class SamplesTcpClientService : ISampleTcpClientService, IDisposable
             //    data.Append(Convert.ToString(Convert.ToInt32(segString.Substring(index, 2), 16), 2).PadLeft(8, '0'));
             //}
 
-            string binary24 = binary.Substring(24, 16);//取得高压参数
+            //string binary24 = binary.Substring(24, 16);//取得高压参数
 
 
-            int segs1binary32 = Convert.ToInt32(binary24.ToString(), 2);//
-            float gcln = segs1binary32;//采集电压值
+            //int segs1binary32 = Convert.ToInt32(binary24.ToString(), 2);//
+            float gcln = y1;//采集电压值
             float gcln1 = 0;
             float canshu1 = float.Parse(cs1);//数据库里面的参数1
             float canshu2 = float.Parse(cs2);//数据库里面的参数2
@@ -259,9 +270,9 @@ class SamplesTcpClientService : ISampleTcpClientService, IDisposable
             _sampleItem.HighPressure1 = $"{gyyl:F4}";
 
             //低压压传1
-            string binary242 = binary.Substring(40, 16);
-            int segs1binary322 = Convert.ToInt32(binary242.ToString(), 2);
-            float gcln2 = segs1binary322;//采集电压值
+            //string binary242 = y2;
+            //int segs1binary322 = Convert.ToInt32(binary242.ToString(), 2);
+            float gcln2 = y2;//采集电压值
             float gcln12 = 0;
             float canshu12 = float.Parse(cs3);//低压斜率
             float canshu22 = float.Parse(cs4);//低压截距
@@ -283,9 +294,9 @@ class SamplesTcpClientService : ISampleTcpClientService, IDisposable
             _sampleItem.LowPressureVoltage1cs2 = canshu22;
 
             //低压压传2
-            string binary243 = binary.Substring(56, 16);
-            int segs1binary323 = Convert.ToInt32(binary243.ToString(), 2);
-            float gcln3 = segs1binary323;
+            //string binary243 = binary.Substring(56, 16);
+            //int segs1binary323 = Convert.ToInt32(binary243.ToString(), 2);
+            float gcln3 = y3;
             float gcln13 = 0;
             float gyyl3 = 0;
             float canshu13 = float.Parse(cs5);
@@ -401,6 +412,12 @@ class SamplesTcpClientService : ISampleTcpClientService, IDisposable
                 _cancellationTokenSource.Cancel();
                 _cancellationTokenSource.Dispose();
                 _cancellationTokenSource = null;
+            }
+
+            foreach (var client in _clientCache.Values)
+            {
+                client.Close();
+                client.Dispose();
             }
         }
     }

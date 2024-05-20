@@ -21,7 +21,8 @@ public class Can2v1Entity
     /// </summary>
     [Display(Name = "ID序号")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? ID { get; set; }
+    [NotNull]
+    public int ID { get; set; }
 
 
 
@@ -142,6 +143,13 @@ public class Can2v1Entity
     [Display(Name = "报警指示灯")]
     [AutoGenerateColumn(Sortable = true)]
     public string? BJD { get; set; }
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "时间戳")]
+    [AutoGenerateColumn(Sortable = true)]
+    public DateTime Time { get; set; }
 
 
 }
