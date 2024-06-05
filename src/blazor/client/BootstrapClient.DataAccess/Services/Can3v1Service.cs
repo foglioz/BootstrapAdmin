@@ -15,7 +15,7 @@ internal class Can3v1Service : ICan3v1
     /// <summary>
     /// 
     /// </summary>
-    
+
     private IDBManager DBManager { get; }
 
     /// <summary>
@@ -54,6 +54,25 @@ internal class Can3v1Service : ICan3v1
         db.Save(item);
         return true;
     }
+
+    public void UpdateCount(int id, int count)
+    {
+        using var db = DBManager.CreateClient();
+        db.Execute("update CANZLPZ SET ZLLJCS=@0 WHERE  ID=@1", count, id);
+    }
+
+    public void UpdateMark(int id, bool mark)
+    {
+        using var db = DBManager.CreateClient();
+        db.Execute("update CANZLPZ SET SFSC=@0 WHERE  ID=@1", mark, id);
+    }
+
+    public void UpdateLJ(int id, bool lj)
+    {
+        using var db = DBManager.CreateClient();
+        db.Execute("update CANZLPZ SET SFKQLJ=@0 WHERE  ID=@1", lj, id);
+    }
+
 
     public bool DeleteAsync(IEnumerable<Can3v1Entity> items)
     {

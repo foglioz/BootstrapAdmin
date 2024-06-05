@@ -60,6 +60,14 @@ public partial class Can9v1
 
     private int _maxMessageCount = 1;
 
+    private async Task ResetGcz(IEnumerable<Can9v1Entity> items)
+    {
+        Can9v1Service.UpdateResetGcz();
+
+        await ToastService.Information("重置设置", $"工程值重置完成 原始值重置完成");
+        return;
+    }
+
     /// <summary>
     /// <inheritdoc/>
     /// </summary>

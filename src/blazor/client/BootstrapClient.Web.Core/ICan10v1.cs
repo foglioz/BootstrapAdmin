@@ -37,5 +37,20 @@ public interface ICan10v1
     /// <param name="sql"></param>
     /// <returns></returns>
     List<Can10v1Entity> GetAll(Sql sql);
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="sql"></param>
+    void Execute(Sql sql);
+    /// <summary>
+    /// 
+    /// </summary>
+    void UpdateResetGcz();
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="items"></param>
+    void Update(List<Can10v1Entity> items);
 
 }

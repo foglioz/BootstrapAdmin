@@ -3,7 +3,7 @@
 }
 
 .main-left {
-    width: 365px;
+    width: 512px;
 }
 
     .main-left ::deep .card-body {
@@ -33,6 +33,7 @@
     border-radius: var(--bs-border-radius);
     padding: 4px 12px;
     display: flex;
+    align-items: center;
 }
 
     .can-item.active {
@@ -49,11 +50,20 @@
 
     .can-item .can-item-title {
         white-space: nowrap;
+        flex-basis: 90px;
+    }
+
+    .can-item .can-item-zl {
+        white-space: nowrap;
         flex: 1;
     }
 
     .can-item ::deep .light {
         --bb-light-width: 6px;
+    }
+
+    .can-item > i {
+        margin-right: .5rem;
     }
 
 .form-label {

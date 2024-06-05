@@ -47,6 +47,11 @@ public interface ICan1v1
     /// <summary>
     /// 
     /// </summary>
+    void UpdateResetGcz();
+
+    /// <summary>
+    /// 
+    /// </summary>
     /// <param name="items"></param>
     void Update(List<Can1v1Entity> items);
 }

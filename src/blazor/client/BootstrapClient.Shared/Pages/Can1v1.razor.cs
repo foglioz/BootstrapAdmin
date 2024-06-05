@@ -62,7 +62,13 @@ public partial class Can1v1
     }
 
 
+    private async Task ResetGcz(IEnumerable<Can1v1Entity> items)
+    {
+        Can1v1Service.UpdateResetGcz();
 
+        await ToastService.Information("重置设置", $"工程值重置完成 原始值重置完成");
+        return;
+    }
 
 
 
@@ -119,15 +125,6 @@ public partial class Can1v1
                         }
 
 
-                        //int start = int.Parse(_bitsStartItem.bitsStart);//开始的位置编号
-                        //int length = int.Parse(_bitsStartItem.bitsLength);//需要的2进制长度
-                        //int formula = int.Parse(_bitsStartItem.CLLX);//取到方法编号
-
-                        //需要把data+ 转换位2进制
-                        //if (formula == 20)
-                        //{
-
-                        //}
 
 
 
@@ -260,7 +257,7 @@ public partial class Can1v1
             };
             await ToastService.Show(option);
 
-            var ret = await ExcelExport.ExportAsync(data, TableCan1v1.Columns, $"CANAPIDQ-{DateTime.Now:yyyyMMddHHmmss}.xlsx");
+            var ret = await ExcelExport.ExportExcelAsync(data, TableCan1v1.Columns, $"CANAPIDQ-{DateTime.Now:yyyyMMddHHmmss}.xlsx");
 
             option = new ToastOption
             {

@@ -67,7 +67,11 @@ internal class Can9v1Service : ICan9v1
     {
 
     }
-
+    public void UpdateResetGcz()
+    {
+        using var db = DBManager.CreateClient();
+        db.Execute("update CANAPIDX3 SET GCZ = null, YSZ16 = null, GCZ2 = 0");
+    }
     public void Update(List<Can9v1Entity> items)
     {
         using var db = DBManager.CreateClient();

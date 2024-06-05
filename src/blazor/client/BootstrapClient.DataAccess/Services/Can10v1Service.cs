@@ -15,7 +15,7 @@ internal class Can10v1Service : ICan10v1
     /// <summary>
     /// 
     /// </summary>
-    
+
     private IDBManager DBManager { get; }
 
     /// <summary>
@@ -60,5 +60,36 @@ internal class Can10v1Service : ICan10v1
         using var db = DBManager.CreateClient();
         db.DeleteBatch(items);
         return true;
+    }
+
+    public void Execute(Sql sql)
+    {
+
+    }
+    public void UpdateResetGcz()
+    {
+        using var db = DBManager.CreateClient();
+        db.Execute("update CANZE SET GCZ = null, YSZ16 = null, GCZ2 = 0");
+    }
+    public void Update(List<Can10v1Entity> items)
+    {
+        using var db = DBManager.CreateClient();
+        List<string> sqls = new();
+        for (var index = 0; index < items.Count; index++)
+        {
+            var item = items[index];
+            sqls.Add($"update CANZE set GCZ = '{item.GCZ}', GCZ2 = '{item.GCZ2}', YSZ16 = '{item.YSZ16}', Time='{item.Time:yyy-MM-dd HH:mm:ss}' where Id = {item.ID}");
+
+            if (sqls.Count == 50)
+            {
+                db.Execute(string.Join(';', sqls));
+                sqls.Clear();
+            }
+        }
+
+        if (sqls.Count > 0)
+        {
+            db.Execute(string.Join(';', sqls));
+        }
     }
 }

@@ -42,6 +42,10 @@ public interface ICan9v1
     /// </summary>
     /// <param name="sql"></param>
     void Execute(Sql sql);
+    /// <summary>
+    /// 
+    /// </summary>
+    void UpdateResetGcz();
 
     /// <summary>
     /// 

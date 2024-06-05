@@ -63,6 +63,13 @@ internal class Can1v1Service : ICan1v1
     }
 
 
+    public void UpdateResetGcz()
+    {
+        using var db = DBManager.CreateClient();
+        db.Execute("update CANAPIDQ SET GCZ = null, YSZ16 = null, GCZ2 = 0");
+    }
+
+
     public void Execute(Sql sql)
     {
 
@@ -76,7 +83,8 @@ internal class Can1v1Service : ICan1v1
         {
             var item = items[index];
 
-            sqls.Add($"update CANAPIDQ set GCZ = '{item.GCZ}', GCZ2 = {item.GCZ2} , Time='{item.Time:yyy-MM-dd HH:mm:ss}' where Id = {item.ID}");
+            //sqls.Add($"update CANAPIDQ set GCZ = '{item.GCZ}', GCZ2 = {item.GCZ2} , YSZ16 = {item.YSZ16}, Time='{item.Time:yyy-MM-dd HH:mm:ss}' where Id = {item.ID}");
+            sqls.Add($"update CANAPIDQ set GCZ = '{item.GCZ}', GCZ2 = '{item.GCZ2}'  , YSZ16 = '{item.YSZ16}', Time='{item.Time:yyy-MM-dd HH:mm:ss}' where Id = {item.ID}");
 
             if (sqls.Count == 40)
             {

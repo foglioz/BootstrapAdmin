@@ -1,9 +1,17 @@
 ﻿@using BootstrapClient.Web.Core
 @using BootstrapClient.Web.Shared.Components
 @page "/Can10v1"
+<div>
+    <Console Items="_logMessages" ShowAutoScroll="true">
+        <ItemTemplate>
+            @RenderItem(context)
+        </ItemTemplate>
+    </Console>
+</div>
+<br />
 
-<Table TItem="BootstrapClient.DataAccess.Models.Can10v1Entity" IsStriped="true" IsBordered="true" AutoRefreshInterval="2000" IsAutoRefresh="true" 
-       CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" IsExtendButtonsInRowHeader="true" PageItemsSource="new int [] { 100,1000,20000,30000,40000}"
+<Table TItem="BootstrapClient.DataAccess.Models.Can10v1Entity" IsStriped="true" IsBordered="true" AutoRefreshInterval="1000" IsAutoRefresh="true" AllowResizing="true" AllowDragColumn="true"
+       CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" IsExtendButtonsInRowHeader="true" PageItemsSource="new int [] { 200}"
        ShowSearch="true" ShowAdvancedSearch="true" IsFixedHeader="true" ShowColumnList="true" class="table-mesh" ShowExtendButtons="true" IsMultipleSelect="true"
        ShowToolbar="true" ShowAddButton="true" ShowEditButton="true" ShowDeleteButton="true" OnSaveAsync="OnSaveAsync" OnQueryAsync="@OnQueryAsync"  OnDeleteAsync="OnDeleteAsync"  ShowExportButton="true" @ref="TableCan10v1">
     <CustomerSearchTemplate>
@@ -13,21 +21,51 @@
         }
     </CustomerSearchTemplate>
     <TableColumns>
-        <TableColumn @bind-Field="@context.DQBJ">
+        <TableColumn @bind-Field="@context.GCZ">
+            <Template Context="v">
+                @if (v.Row.GCZ2 == 1)
+                {
+                    <span class="text-danger" style="font-weight: bold;">@v.Value</span>
+                }
+                else
+                {
+                    <span>@v.Value</span>
+                }
+            </Template>
+        </TableColumn>
+        <TableColumn @bind-Field="@context.Time">
+            <Template Context="v">
+                @if (v.Row.GCZ2 == 1)
+                {
+                    <span class="text-danger" style="font-weight: bold;">@v.Value</span>
+                }
+                else
+                {
+                    <span>@v.Value</span>
+                }
+            </Template>
+        </TableColumn>
+
+        <TableColumn @bind-Field="@context.BJD" Visible="false">
             <Template Context="v">
                 <div class="table-cell">
                     @if (true)
                     {
                         <Light Color="Color.None"></Light>
                     }
-@*                     else
+                    @*                     else
                     {
-                        <Light Color="Color.Danger"></Light>
+                    <Light Color="Color.Danger"></Light>
                     }
- *@                </div>
+                    *@
+                </div>
             </Template>
         </TableColumn>
     </TableColumns>
+    <TableToolbarTemplate>
+        <TableToolbarButton TItem="BootstrapClient.DataAccess.Models.Can10v1Entity" Color="Color.Success" Icon="fa-fw fa-solid fa-floppy-disk" Text="重置工程值与原始值16" OnClickCallback="@ResetGcz" />
+
+    </TableToolbarTemplate>
     <ExportButtonDropdownTemplate>
         <DownloadDropdown Context="context" ExportExcelAsync="ExportExcelAsync" DownloadFileName="@FileName" />
     </ExportButtonDropdownTemplate>

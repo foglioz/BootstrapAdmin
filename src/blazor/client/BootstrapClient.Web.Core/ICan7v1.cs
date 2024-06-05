@@ -42,7 +42,10 @@ public interface ICan7v1
     /// </summary>
     /// <param name="sql"></param>
     void Execute(Sql sql);
-
+    /// <summary>
+    /// 
+    /// </summary>
+    void UpdateResetGcz();
     /// <summary>
     /// 
     /// </summary>

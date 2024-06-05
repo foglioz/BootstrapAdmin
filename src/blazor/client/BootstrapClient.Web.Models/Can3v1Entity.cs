@@ -59,8 +59,63 @@ public class Can3v1Entity
     /// </summary>
     [Display(Name = "指令数据")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? ZLSJ { get; set; }
+    [NotNull]
+    public string ZLSJ { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "指令复合帧总长度")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? ZLFHZCD { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "指令计数标识位")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? ZLBBS { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "指令包长度")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? ZLBCD { get; set; }
 
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "复合帧开始ID")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? CANFHID1 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "复合帧中间ID")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? CANFHID2 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "复合帧结束ID")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? CANFHID3 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "指令累计发送次数")]
+    [AutoGenerateColumn(Sortable = true)]
+    public int ZLLJCS { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "是否开启累计计数")]
+    [AutoGenerateColumn(Sortable = true)]
+    public bool SFKQLJ { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "是否收藏")]
+    [AutoGenerateColumn(Sortable = true)]
+    public bool SFSC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
@@ -87,6 +142,12 @@ public class Can3v1Entity
     [Display(Name = "指令是否轮询 0 表示不轮询")]
     [AutoGenerateColumn(Sortable = true)]
     public int ZLLX { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "指令轮询 间隔")]
+    [AutoGenerateColumn(Sortable = true)]
+    public int LXJG { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>

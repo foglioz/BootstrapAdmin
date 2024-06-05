@@ -32,6 +32,30 @@ public interface ICan3v1
     bool SaveAsync(Can3v1Entity item);
 
     /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="id"></param>
+    /// <param name="count"></param>
+    /// <returns></returns>
+    void UpdateCount(int id, int count);
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="id"></param>
+    /// <param name="mark"></param>
+    /// <returns></returns>
+    void UpdateMark(int id, bool mark);
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="id"></param>
+    /// <param name="lj"></param>
+    /// <returns></returns>
+    void UpdateLJ(int id, bool lj);
+
+    /// <summary>
     /// 获得 全部数据
     /// </summary>
     /// <param name="sql"></param>

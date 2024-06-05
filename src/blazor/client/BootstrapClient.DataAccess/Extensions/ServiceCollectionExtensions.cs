@@ -62,8 +62,9 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<ICssc3v1, Cssc3v1Service>();
         services.AddSingleton<IMnfztxcs1, Mnfztxcs1Service>();
         services.AddSingleton<IMnfztxcs2, Mnfztxcs2Service>();
-        services.AddSingleton<ICllxsz1, Cllxsz1Service>();//422通讯协议
+        services.AddSingleton<ICllxsz1, Cllxsz1Service>();//422通讯协议 旧
         services.AddSingleton<ICllxsz2, Cllxsz2Service>();//银河组网星
+        services.AddSingleton<ICllxsz3, Cllxsz3Service>();//22通讯协议 新
         services.AddSingleton<ICxapidqlog1, Cxapidqlog1Service>();
         services.AddSingleton<ICxapidqlog1v1, Cxapidqlog1v1Service>();
         services.AddSingleton<ICxapidqlog2, Cxapidqlog2Service>();
@@ -110,7 +111,18 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<ICan11v1, Can11v1Service>();
         services.AddSingleton<ICanlog1, Canlog1Service>();
         services.AddSingleton<ICanlog2, Canlog2Service>();
+        services.AddSingleton<ICanlog3, Canlog3Service>();
+        services.AddSingleton<ICanlog4, Canlog4Service>();
+        services.AddSingleton<ICanlog5, Canlog5Service>();
+        services.AddSingleton<ICanlog7, Canlog7Service>();
         services.AddSingleton<ICangzpz1, Cangzpz1Service>();
+        services.AddSingleton<IRs422gzpz1, Rs422gzpz1Service>();
+        services.AddSingleton<IRs422lanpz1, Rs422lanpz1Service>();
+        services.AddSingleton<IRs4221, Rs4221Service>();
+        services.AddSingleton<IRs4222, Rs4222Service>();
+        services.AddSingleton<IRs4227v1, Rs4227v1Service>();
+        services.AddSingleton<IRs4229v1, Rs4229v1Service>();
+        services.AddSingleton<IRs42211v1, Rs42211v1Service>();
 
         // 增加示例数据服务
         services.AddSingleton<IDummy, DummyService>();

@@ -57,7 +57,7 @@ public partial class Can2
     private Layout? Layout { get; set; }
 
     private bool File1Clear { get; set; }
-   
+
 
 
 
@@ -108,12 +108,19 @@ public partial class Can2
         dt.Columns.Add(new DataColumn("ZLDM", typeof(string)));
         dt.Columns.Add(new DataColumn("ZLCD", typeof(string)));
         dt.Columns.Add(new DataColumn("ZLSJ", typeof(string)));
-        dt.Columns.Add(new DataColumn("APID", typeof(string)));       
+        dt.Columns.Add(new DataColumn("APID", typeof(string)));
         dt.Columns.Add(new DataColumn("CANID", typeof(string)));
         dt.Columns.Add(new DataColumn("ZLZB", typeof(string)));
         dt.Columns.Add(new DataColumn("ZLLX", typeof(string)));
         dt.Columns.Add(new DataColumn("FHLX", typeof(string)));
         dt.Columns.Add(new DataColumn("FHCD", typeof(string)));
+        dt.Columns.Add(new DataColumn("ZLFHZCD", typeof(string)));
+        dt.Columns.Add(new DataColumn("ZLBBS", typeof(string)));
+        dt.Columns.Add(new DataColumn("ZLBCD", typeof(string)));
+        dt.Columns.Add(new DataColumn("CANFHID1", typeof(string)));
+        dt.Columns.Add(new DataColumn("CANFHID2", typeof(string)));
+        dt.Columns.Add(new DataColumn("CANFHID3", typeof(string)));
+        dt.Columns.Add(new DataColumn("SFKQLJ", typeof(string)));
         dt.Columns.Add(new DataColumn("FileName", typeof(string)));
 
         var url1 = fileName.Replace(WebHost.WebRootPath, "").Replace("\\", "/");
@@ -121,7 +128,7 @@ public partial class Can2
 
         for (var index = 0; index < rows.Count; index += 1)
         {
-            dt.Rows.Add(rows[index].A, rows[index].B, rows[index].C, rows[index].D, rows[index].E, rows[index].F, rows[index].G, rows[index].H, rows[index].I, rows[index].J, rows[index].K, url1);
+            dt.Rows.Add(rows[index].A, rows[index].B, rows[index].C, rows[index].D, rows[index].E, rows[index].F, rows[index].G, rows[index].H, rows[index].I, rows[index].J, rows[index].K, rows[index].L, rows[index].M, rows[index].N, rows[index].O, rows[index].P, rows[index].Q, rows[index].R, url1);
         }
         dt.AcceptChanges();
 

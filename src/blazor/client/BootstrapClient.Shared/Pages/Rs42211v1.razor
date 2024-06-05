@@ -1,0 +1,21 @@
+﻿@using BootstrapClient.Web.Core
+@using BootstrapClient.Web.Shared.Components
+@page "/Rs42211v1"
+
+<Table TItem="BootstrapClient.DataAccess.Models.Rs42211v1Entity" IsPagination="true" IsStriped="true" IsBordered="true" IsAutoRefresh="true"
+       CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" IsExtendButtonsInRowHeader="true" PageItemsSource="new int [] { 10, 20, 40, 80,100,200}"
+       ShowSearch="true" ShowAdvancedSearch="true" IsFixedHeader="true" ShowColumnList="true" class="table-mesh" ShowExtendButtons="true" IsMultipleSelect="true"
+       ShowToolbar="true" ShowAddButton="true" ShowEditButton="true" ShowDeleteButton="true" OnSaveAsync="OnSaveAsync" OnQueryAsync="@OnQueryAsync" OnDeleteAsync="OnDeleteAsync" ShowExportButton="true" @ref="TableRs42211v1">
+    <CustomerSearchTemplate>
+        @if (context is Rs42211v1SearchModel searchModel)
+        {
+            <Rs42211v1Search @bind-Value="@searchModel"></Rs42211v1Search>
+        }
+    </CustomerSearchTemplate>
+    <TableToolbarTemplate>
+        <TableToolbarPopConfirmButton TItem="BootstrapClient.DataAccess.Models.Rs42211v1Entity" Color="Color.Warning" Icon="fa-fw fa-solid fa-floppy-disk" Text="删除所有数据" OnConfirmCallback="@OnDeleteAsyncAll" />
+    </TableToolbarTemplate>
+    <ExportButtonDropdownTemplate>
+        <DownloadDropdown Context="context" ExportExcelAsync="ExportExcelAsync" DownloadFileName="@FileName" />
+    </ExportButtonDropdownTemplate>
+</Table>

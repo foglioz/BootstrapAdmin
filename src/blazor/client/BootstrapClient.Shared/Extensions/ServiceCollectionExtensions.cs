@@ -41,6 +41,9 @@ namespace Microsoft.Extensions.DependencyInjection
             // 注册 Can 通讯服务
             services.AddSingleton<ICanService, DefaultCanService>();
 
+            // 注册 RS422 通讯服务
+            services.AddSingleton<IRs422Service, DefaultRs422Service>();
+
             return services;
         }
     }

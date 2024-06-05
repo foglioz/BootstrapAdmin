@@ -1,0 +1,57 @@
+﻿.main {
+    display: flex;
+}
+
+.main-left {
+    width: 325px;
+}
+
+    .main-left ::deep .card-body {
+        height: calc(100vh - 202px);
+        overflow: auto;
+    }
+
+.main-right {
+    margin-left: .5rem;
+    flex: 1;
+}
+
+    .main-right ::deep .btn {
+        white-space: nowrap;
+    }
+
+    .main-right ::deep .console {
+        flex: 1;
+    }
+
+    .main-right ::deep .console-window {
+        height: 234px;
+    }
+
+.can-item {
+    cursor: pointer;
+    border-radius: var(--bs-border-radius);
+    padding: 4px 12px;
+    display: flex;
+}
+
+    .can-item.active {
+        background-color: #409eff;
+    }
+
+    .can-item:hover {
+        background-color: #409eff;
+    }
+
+    .can-item:not(:first-child) {
+        margin-top: .125rem;
+    }
+
+    .can-item .can-item-title {
+        white-space: nowrap;
+        flex: 1;
+    }
+
+    .can-item ::deep .light {
+        --bb-light-width: 6px;
+    }

@@ -1,0 +1,61 @@
+﻿// Copyright (c) Argo Zhang (argo@163.com). All rights reserved.
+// Licensed under the LGPL License, Version 3.0. See License.txt in the project root for license information.
+// Website: https://admin.blazor.zone
+
+using BootstrapClient.DataAccess.Models;
+using System.Collections.Concurrent;
+
+namespace BootstrapClient.Web.Shared.Services;
+
+/// <summary>
+/// 
+/// </summary>
+public interface IRs422Service
+{
+    /// <summary>
+    /// 
+    /// </summary>
+    ITcpClientService? GetClient(Rs422lanpz1Entity item);
+
+    /// <summary>
+    /// 
+    /// </summary>
+    bool IsConnected { get; }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    Task ConnectAsync(Rs422lanpz1Entity item);
+
+    /// <summary>
+    /// 
+    /// </summary>
+    void Disconnect(Rs422lanpz1Entity item);
+
+    /// <summary>
+    /// 
+    /// </summary>
+    void DisconnectAll();
+
+    /// <summary>
+    /// 
+    /// </summary>
+    void Send(Rs4227v1Entity item);
+
+    /// <summary>
+    /// 
+    /// </summary>
+    void LoopSend(Rs4227v1Entity item);
+
+    /// <summary>
+    /// 
+    /// </summary>
+    void StopLoopSend(Rs4227v1Entity item);
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="item"></param>
+    /// <returns></returns>
+    bool IsLoopSend(Rs4227v1Entity item);
+}

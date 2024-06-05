@@ -30,7 +30,7 @@ public class Can5v1Entity
     [AutoGenerateColumn(Sortable = true, Width = 150)]
     public string? CANZLX { get; set; }
 
-  
+
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
@@ -38,7 +38,24 @@ public class Can5v1Entity
     [AutoGenerateColumn(Sortable = true, Width = 300)]
     public string? CANZLXMC { get; set; }
 
-
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "CAN帧单帧ID")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? CANID1 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "CAN帧复合帧中间帧ID")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? CANID2 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "CAN帧复合帧结束帧ID")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? CANID3 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
@@ -66,7 +83,7 @@ public class Can5v1Entity
     [Display(Name = "RTR")]
     [AutoGenerateColumn(Sortable = true)]
     public string? RTR { get; set; }
-   
+
     /// <summary>
     /// 获得/设置 Name
     /// </summary>

@@ -597,6 +597,12 @@ public class Canlog1Entity
     public string? TMT030 { get; set; }
 
 
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "时间戳")]
+    [AutoGenerateColumn(Sortable = true)]
+    public DateTime Time { get; set; }
 
 
 }

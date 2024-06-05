@@ -37,6 +37,10 @@ public interface ICan2v1
     /// <param name="sql"></param>
     /// <returns></returns>
     List<Can2v1Entity> GetAll(Sql sql);
+    /// <summary>
+    /// 
+    /// </summary>
+    void UpdateResetGcz();
 
     /// <summary>
     /// 

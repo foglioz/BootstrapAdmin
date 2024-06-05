@@ -47,6 +47,7 @@ class BootstrapAdminConventionMapper : ConventionMapper
             "Mnfztxcs2Entity" => "MNFZTXCAN",
             "Cllxsz1Entity" => "CLLX",
             "Cllxsz2Entity" => "CLLX1",
+            "Cllxsz3Entity" => "CLLX1",
             "Cxapidqlog1Entity" => "APIDQ_Log",
             "Cxapidqlog1v1Entity" => "APIDQ_LOG_EX2",
             "Cxapidqlog2Entity" => "APIDS_Log",
@@ -91,7 +92,16 @@ class BootstrapAdminConventionMapper : ConventionMapper
             "Can11v1Entity" => "CANLOG",
             "Canlog1Entity" => "CANAPIDQLOG",
             "Canlog2Entity" => "CANAPIDSLOG",
+            "Canlog3Entity" => "CANAPIDPQLOG",
+            "Canlog4Entity" => "CANAPIDX1LOG",
+            "Canlog5Entity" => "CANAPIDX2LOG",
+            "Canlog7Entity" => "CANZELOG",
             "Cangzpz1Entity" => "CANGZPZ",
+            "Rs422gzpz1Entity" => "CANGZPZ",
+            "Rs422lanpz1Entity" => "RS422LANPZ",
+            "Rs4227v1Entity" => "RS422ZLPZ",
+            "Rs4229v1Entity" => "RS422ZLPZ",
+            "Rs42211v1Entity" => "RS422LOG",
 
             _ => $"{pocoType.Name}s"
         };

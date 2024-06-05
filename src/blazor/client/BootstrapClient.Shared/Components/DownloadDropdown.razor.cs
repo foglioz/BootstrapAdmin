@@ -28,6 +28,11 @@ namespace BootstrapClient.Web.Shared.Components
         /// </summary>
         [Parameter]
         public string? DownloadFileName { get; set; }
+        /// <summary>
+        /// 
+        /// </summary>
+        [Parameter]
+        public string? DownloadCsvFileName { get; set; }
 
         [Inject]
         [NotNull]
@@ -44,8 +49,8 @@ namespace BootstrapClient.Web.Shared.Components
         {
             if (Context != null)
             {
-                var ret = await ExcelExport.ExportAsync(Context.Rows, Context.GetVisibleColumns(), DownloadFileName);
-                if(ret)
+                var ret = await ExcelExport.ExportExcelAsync(Context.Rows, Context.GetVisibleColumns(), DownloadFileName);
+                if (ret)
                 {
                     await Toast.Success("Excel 导出", "导出当前页数据成功");
                 }
@@ -62,10 +67,10 @@ namespace BootstrapClient.Web.Shared.Components
 
         private async Task OnExportCsvAsync()
         {
-            var ret = await ExcelExport.ExportCsvAsync(Context.Rows, Context.GetVisibleColumns(), DownloadFileName);
+            var ret = await ExcelExport.ExportCsvAsync(Context.Rows, Context.GetVisibleColumns(), DownloadCsvFileName);
             if (ret)
             {
-                await Toast.Success("Excel 导出", "导出当前页数据成功");
+                await Toast.Success("Csv 导出", "导出当前页数据成功");
             }
         }
     }
