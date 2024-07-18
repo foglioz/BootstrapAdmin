@@ -147,18 +147,34 @@ public partial class Can3v1
         _items = Can3v1Service.GetAll(new Sql(" SELECT * from CANZLPZ "));
         _currentItem = _items.FirstOrDefault();
         _zlsj = _currentItem?.ZLSJ;
-        _candaItems.AddRange(Canda1Service.GetAll().Select(i => new SelectedItem(i.XYBH.ToString(), $"{i.XYMC}（{i.XYBH}-{i.DABH}）")));// 获取协议ID
+        var items = Canda1Service.GetAll().Select(i => new SelectedItem(i.XYBH.ToString(), $"{i.XYMC}（{i.XYBH}-{i.DABH}）"));
+        if (items.Any())
+        {
+            _candaItems.AddRange(items);
+            _selectedCandaItem = items.First();
+        }
 
         var groups = Canlanpz1Service.GetAll().Select(i => new SelectedItem(i.CANPFZ.ToString(), $"{i.CANIP}")).DistinctBy(i => i.Value);
-        _canpackItems.AddRange(groups);//获取can分组
+
+        if (groups.Any())
+        {
+            _canpackItems.AddRange(groups);//获取can分组
+            _selectedCanpackItem = groups.First();
+        }
 
         _canLanConfigs.AddRange(Canlanpz1.GetAll());
+    }
+
+    private Task OnGroupSelectedItemChanged(SelectedItem item)
+    {
+        _selectedCanpackItem = item;
+        StateHasChanged();
+        return Task.CompletedTask;
     }
 
     private Task OnSelectedItemChanged(SelectedItem item)
     {
         _selectedCandaItem = item;
-        _selectedCanpackItem = item;
         StateHasChanged();
         return Task.CompletedTask;
     }
