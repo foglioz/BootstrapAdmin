@@ -20,6 +20,12 @@
     </BodyTemplate>
 </Card>
 
+<Card HeaderText="通讯协议" class="mb-3">
+    <BodyTemplate>
+        <Select Items="@_rs422daItems" Value="_selectedRs422daItem" OnSelectedItemChanged="OnSelectedItemChanged" ShowLabel="true" DisplayText="通讯协议切换:"></Select>
+    </BodyTemplate>
+</Card>
+
 <div class="main">
     <div class="main-left">
         <Card HeaderText="指令控制菜单">
@@ -37,7 +43,7 @@
                         {
                             <div class="@GetItemClassString(item)" @onclick="() => ActiveEntity(item)">
                                 <span class="can-item-title">@item.SIDN</span>
-                                <span class="can-item-zl">@item.SNAME</span>
+                                <span class="can-item-zl">@item.ZLMC</span>
                                 <i class="@GetMarkClassString(item.SFSC)" @onclick:stopPropagation="true" @onclick="() => OnToggleMark(item)"></i>
                                 <Light Color="GetStatus(item)" IsFlat="true"></Light>
                             </div>
@@ -48,7 +54,7 @@
                         {
                             <div class="@GetItemClassString(item)" @onclick="() => ActiveEntity(item)">
                                 <span class="can-item-title">@item.SIDN</span>
-                                <span class="can-item-zl">@item.SNAME</span>
+                                <span class="can-item-zl">@item.ZLMC</span>
                                 <i class="fa-solid fa-xmark" @onclick:stopPropagation="true" @onclick="() => OnToggleMark(item)"></i>
                                 <Light Color="GetStatus(item)" IsFlat="true"></Light>
                             </div>
@@ -65,7 +71,7 @@
                 {
                     <div class="row g-3 form-inline">
                         <div class="col-12 col-sm-6">
-                            <BootstrapInput Value="@_currentItem.SNAME" readonly ShowLabel="true" DisplayText="指令名称"></BootstrapInput>
+                            <BootstrapInput Value="@_currentItem.ZLMC" readonly ShowLabel="true" DisplayText="指令名称"></BootstrapInput>
                         </div>
                         <div class="col-12 col-sm-6">
                             <BootstrapInput Value="@_currentItem.SIDN" readonly ShowLabel="true" DisplayText="指令代码"></BootstrapInput>
@@ -79,9 +85,25 @@
                         <div class="col-12 col-sm-6">
                             <BootstrapInput Value="@_currentItem.MessageLengthkjz" readonly ShowLabel="true" DisplayText="校验扣减补偿"></BootstrapInput>
                         </div>
+                        <div class="col-12 col-sm-6">
+                            <BootstrapInput Value="@_currentItem.XYBH" readonly ShowLabel="true" DisplayText="通讯协议ID"></BootstrapInput>
+                        </div>
+                        
+                        <div class="col-12 col-sm-6">
+                            <BootstrapInput Value="@_currentItem.BTBBSW" readonly ShowLabel="true" DisplayText="包头标识"></BootstrapInput>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <BootstrapInput Value="@_currentItem.BTGDZ" readonly ShowLabel="true" DisplayText="包头固定值"></BootstrapInput>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <BootstrapInput Value="@_currentItem.BTZLCD" readonly ShowLabel="true" DisplayText="指令长度"></BootstrapInput>
+                        </div>
 
                         <div class="col-12 col-sm-6">
                             <Switch Value="@_currentItem.SFKQLJ" ShowLabel="true" OnValueChanged="UpdateLJ" DisplayText="开启累计计数"></Switch>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <BootstrapInput Value="@_currentItem.ZLBBS" readonly ShowLabel="true" DisplayText="指令长度标识"></BootstrapInput>
                         </div>
                         <div class="col-12 col-sm-6">
                             <BootstrapInput Value="@_currentItem.ZLLJCS" readonly ShowLabel="true" DisplayText="累计发送次数"></BootstrapInput>

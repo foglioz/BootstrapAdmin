@@ -2,13 +2,21 @@
 @using BootstrapClient.Web.Shared.Components
 @page "/Can3v1"
 
-<Card HeaderText="CAN 通讯设置" class="mb-3">
+
+<Card HeaderText="通讯分组" class="mb-3">
+    <BodyTemplate>
+        <Select Items="@_canpackItems" Value="_selectedCanpackItem" OnSelectedItemChanged="OnSelectedItemChanged" ShowLabel="true" DisplayText="通讯通道切换:"></Select>
+    </BodyTemplate>
+</Card>
+
+
+<Card HeaderText="通讯连接" class="mb-3">
     <BodyTemplate>
         <div class="row g-3 form-inline row-online">
             @foreach (var item in _canLanConfigs)
             {
                 <div class="col-12" @key="item">
-                    <label class="form-label">@item.CANMC (@item.CANIP:@item.CANPORT)</label>
+                    <label class="form-label">@item.CANPFZ @item.CANMC (@item.CANIP:@item.CANPORT)@item.CANMODE</label>
                     <Light Color="GetColor(item)"></Light>
                     <div class="text-end flex-fill">
                         <Button Size="Size.ExtraSmall" Icon="fa-solid fa-play" Text="连接" class="btn-star" Color="Color.Success" OnClick="() => OnClickStartButton(item)"></Button>
@@ -20,16 +28,22 @@
     </BodyTemplate>
 </Card>
 
+<Card HeaderText="通讯协议" class="mb-3">
+    <BodyTemplate>
+        <Select Items="@_candaItems" Value="_selectedCandaItem" OnSelectedItemChanged="OnSelectedItemChanged" ShowLabel="true" DisplayText="通讯协议切换:"></Select>
+    </BodyTemplate>
+</Card>
+
 <div class="main">
     <div class="main-left">
         <Card HeaderText="指令控制菜单">
-            <BodyTemplate >
+            <BodyTemplate>
                 <Tab IsCard="true">
                     <TabItem Text="全部指令">
                         <div class="mb-2">
                             <BootstrapInputGroup>
                                 <BootstrapInput @bind-Value="@searchText"></BootstrapInput>
-                                <Button Text="清除"  Color="Color.Success" OnClick="OnReset"></Button>
+                                <Button Text="清除" Color="Color.Success" OnClick="OnReset"></Button>
                                 <Button Text="搜索" OnClick="OnSearch"></Button>
                             </BootstrapInputGroup>
                         </div>
@@ -92,6 +106,12 @@
                             <BootstrapInput Value="@_currentItem.ZLBCD" readonly ShowLabel="true" DisplayText="指令包长度"></BootstrapInput>
                         </div>
                         <div class="col-12 col-sm-6">
+                            <BootstrapInput Value="@_currentItem.CANTBZ" readonly ShowLabel="true" DisplayText="同步字"></BootstrapInput>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <BootstrapInput Value="@_currentItem.CANFSZ" readonly ShowLabel="true" DisplayText="方式字"></BootstrapInput>
+                        </div>
+                        <div class="col-12 col-sm-6">
                             <BootstrapInput Value="@_currentItem.CANFHID1" readonly ShowLabel="true" DisplayText="复合帧开始ID"></BootstrapInput>
                         </div>
                         <div class="col-12 col-sm-6">
@@ -100,21 +120,25 @@
                         <div class="col-12 col-sm-6">
                             <BootstrapInput Value="@_currentItem.CANFHID3" readonly ShowLabel="true" DisplayText="复合帧结束ID"></BootstrapInput>
                         </div>
+                        <div class="col-12">
+                            <Textarea Value="@_showValue" readonly ShowLabel="true" DisplayText="组包指令码" rows="3"></Textarea>
+                        </div>
                         <div class="col-12 col-sm-6">
                             <Switch Value="@_currentItem.SFKQLJ" ShowLabel="true" OnValueChanged="UpdateLJ" DisplayText="开启累计计数"></Switch>
                         </div>
                         <div class="col-12 col-sm-6">
                             <BootstrapInput Value="@_currentItem.ZLLJCS" readonly ShowLabel="true" DisplayText="累计发送次数"></BootstrapInput>
                         </div>
-                        <div class="col-12">
-                            <Textarea Value="@_showValue" readonly ShowLabel="true" DisplayText="组包指令码" rows="3"></Textarea>
+                        <div class="col-12 col-sm-6">
+                            <BootstrapInput @bind-Value="@_zlsj" ShowLabel="true" DisplayText="指令参数"></BootstrapInput>
                         </div>
                         <div class="col-12 col-sm-6">
-                            <BootstrapInput @bind-Value="@_zlsj"  ShowLabel="true" DisplayText="指令参数"></BootstrapInput>
+                            <BootstrapInput Value="@_currentItem.LXJG" readonly ShowLabel="true" DisplayText="轮询间隔ms"></BootstrapInput>
                         </div>
                         <div class="col-12 col-sm-6">
-                            <BootstrapInput Value="@_currentItem.LXJG" readonly ShowLabel="true" DisplayText="轮询间隔"></BootstrapInput>
+                            <BootstrapInput Value="@_currentItem.XYBH" readonly ShowLabel="true" DisplayText="协议编号"></BootstrapInput>
                         </div>
+                        
                         <div class="col-12 col-sm-6">
                             <Button Text="指令组包" Color="Color.Success" Icon="fa-fw fa-solid fa-floppy-disk" OnClick="OnClickCompound"></Button>
                             <Button Text="单次发送" class="ms-3" OnClick="() => OnClickSend(_currentItem)"></Button>

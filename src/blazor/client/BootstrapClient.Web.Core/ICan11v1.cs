@@ -47,12 +47,12 @@ public interface ICan11v1
     /// 
     /// </summary>
     /// <returns></returns>
-    List<Can11v1Entity> GetItemsById(int id);
+    List<Can11v1Entity> GetItemsById(int id, string zlmc, string xyid);
 
     /// <summary>
     /// 
     /// </summary>
     /// <returns></returns>
-    Can11v1Entity? GetItemsByZldh(string zldh);
+    Can11v1Entity? GetItemsByZldh(string zldh, string xyid);
 
 }

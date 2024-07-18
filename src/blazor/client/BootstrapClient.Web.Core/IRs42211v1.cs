@@ -53,6 +53,6 @@ public interface IRs42211v1
     /// 
     /// </summary>
     /// <returns></returns>
-    Rs42211v1Entity? GetItemsByZldh(string zldh);
+    Rs42211v1Entity? GetItemsByZldh(string zldh, string xyid);
 
 }

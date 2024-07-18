@@ -77,7 +77,7 @@ public partial class Rs4222
         // Server Side 使用
         // Web Assembly 模式下必须使用 webapi 方式去保存文件到服务器或者数据库中
         // 生成写入文件名称
-        var fileName = Path.Combine(WebHost.WebRootPath, $"upload\\Rs4222ZLPZ\\{DateTimeOffset.Now:yyyyMMdd}", $"Rs4222ZLPZ-{file.OriginFileName}");
+        var fileName = Path.Combine(WebHost.WebRootPath, $"upload\\Rs422ZLPZ\\{DateTimeOffset.Now:yyyyMMdd}", $"Rs422ZLPZ-{file.OriginFileName}");
 
         var ret = await file.SaveToFileAsync(fileName, file.Size);
 
@@ -103,24 +103,24 @@ public partial class Rs4222
 
         // 构造 DataTable
         var dt = new DataTable();
-        dt.Columns.Add(new DataColumn("ZLDH", typeof(string)));
-        dt.Columns.Add(new DataColumn("ZLMC", typeof(string)));
-        dt.Columns.Add(new DataColumn("ZLDM", typeof(string)));
-        dt.Columns.Add(new DataColumn("ZLCD", typeof(string)));
-        dt.Columns.Add(new DataColumn("ZLSJ", typeof(string)));
-        dt.Columns.Add(new DataColumn("APID", typeof(string)));
-        dt.Columns.Add(new DataColumn("CANID", typeof(string)));
-        dt.Columns.Add(new DataColumn("ZLZB", typeof(string)));
-        dt.Columns.Add(new DataColumn("ZLLX", typeof(string)));
-        dt.Columns.Add(new DataColumn("FHLX", typeof(string)));
-        dt.Columns.Add(new DataColumn("FHCD", typeof(string)));
-        dt.Columns.Add(new DataColumn("ZLFHZCD", typeof(string)));
+        dt.Columns.Add(new DataColumn("SXH", typeof(string)));
+        dt.Columns.Add(new DataColumn("SIDN", typeof(string)));
+        dt.Columns.Add(new DataColumn("SNAME", typeof(string)));
+        dt.Columns.Add(new DataColumn("Delay", typeof(string)));
+        dt.Columns.Add(new DataColumn("TypeH", typeof(string)));
+        dt.Columns.Add(new DataColumn("TypeD", typeof(string)));
+        dt.Columns.Add(new DataColumn("BTBBSW", typeof(string)));
+        dt.Columns.Add(new DataColumn("BTGDZ", typeof(string)));
+        dt.Columns.Add(new DataColumn("ZLC", typeof(string)));
+        dt.Columns.Add(new DataColumn("BTZLCD", typeof(string)));
         dt.Columns.Add(new DataColumn("ZLBBS", typeof(string)));
-        dt.Columns.Add(new DataColumn("ZLBCD", typeof(string)));
-        dt.Columns.Add(new DataColumn("CANFHID1", typeof(string)));
-        dt.Columns.Add(new DataColumn("CANFHID2", typeof(string)));
-        dt.Columns.Add(new DataColumn("CANFHID3", typeof(string)));
-        dt.Columns.Add(new DataColumn("SFKQLJ", typeof(string)));
+        dt.Columns.Add(new DataColumn("RSID", typeof(string)));
+        dt.Columns.Add(new DataColumn("MessageLength", typeof(string)));
+        dt.Columns.Add(new DataColumn("MessageLengthkjz", typeof(string)));
+        dt.Columns.Add(new DataColumn("JYKSW", typeof(string)));
+        dt.Columns.Add(new DataColumn("JYJSW", typeof(string)));
+        dt.Columns.Add(new DataColumn("ZLLX", typeof(string)));
+        dt.Columns.Add(new DataColumn("XYBH", typeof(string)));
         dt.Columns.Add(new DataColumn("FileName", typeof(string)));
 
         var url1 = fileName.Replace(WebHost.WebRootPath, "").Replace("\\", "/");
@@ -139,7 +139,7 @@ public partial class Rs4222
             if (!string.IsNullOrEmpty(connString))
             {
                 using var bulkCopy = new SqlBulkCopy(connString);
-                bulkCopy.DestinationTableName = "CANZLPZ";
+                bulkCopy.DestinationTableName = "RS422ZLPZ";
                 bulkCopy.WriteToServer(dt);
             }
         }

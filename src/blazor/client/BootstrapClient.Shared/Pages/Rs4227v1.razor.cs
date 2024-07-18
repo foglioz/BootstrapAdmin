@@ -49,6 +49,12 @@ public partial class Rs4227v1
 
     private IEnumerable<Rs4227v1Entity>? Data { get; set; }
 
+    [Inject]
+    [NotNull]
+    private IRs422da1? Rs422da1Service { get; set; }
+
+
+
     [NotNull]
     private Table<Rs4227v1Entity>? TableRs4227v1 { get; set; }
 
@@ -61,6 +67,11 @@ public partial class Rs4227v1
         .Build();
 
     private string? _value;
+
+    private List<SelectedItem> _rs422daItems = [];
+
+    private SelectedItem _selectedRs422daItem;
+
 
     private List<Rs422lanpz1Entity> _rs422LanConfigs = [];
 
@@ -89,7 +100,7 @@ public partial class Rs4227v1
                 {
                     if (_currentItem != null)
                     {
-                        var items = Rs42211v1Service.GetItemsById(_currentItem.ID);
+                        var items = Rs42211v1Service.GetItemsById(_currentItem.ID);// _currentItem.ZLMC, _currentItem.XYBH
                         items.Reverse();
                         _logMessages = items.Select(i => new ConsoleMessageItem()
                         {
@@ -122,9 +133,21 @@ public partial class Rs4227v1
         _items = Rs4227v1Service.GetAll(new Sql(" SELECT * from Rs422ZLPZ "));
         _currentItem = _items.FirstOrDefault();
         //_zlsj = _currentItem?.ZLSJ;
+        _rs422daItems.AddRange(Rs422da1Service.GetAll().Select(i => new SelectedItem(i.XYBH.ToString(), $"{i.XYMC}（{i.XYBH}-{i.DABH}）")));
 
         _rs422LanConfigs.AddRange(Rs422lanpz1.GetAll());
     }
+
+
+    private Task OnSelectedItemChanged(SelectedItem item)
+    {
+        _selectedRs422daItem = item;
+        StateHasChanged();
+        return Task.CompletedTask;
+    }
+
+
+
     private bool _rs422Running;
 
     private async Task OnClickStartButton(Rs422lanpz1Entity item) //连接串口
@@ -221,7 +244,7 @@ public partial class Rs4227v1
 
     private List<Rs4227v1Entity> GetFilterItems(bool bookmark)
     {
-        var items = _items.Where(i => (i.SIDN != null && i.SIDN.Contains(searchText, StringComparison.OrdinalIgnoreCase)) || (i.SNAME != null && i.SNAME.Contains(searchText, StringComparison.OrdinalIgnoreCase)));
+        var items = _items.Where(i => (i.SIDN != null && i.SIDN.Contains(searchText, StringComparison.OrdinalIgnoreCase)) || (i.ZLMC != null && i.ZLMC.Contains(searchText, StringComparison.OrdinalIgnoreCase)));
 
         if (bookmark)
         {
@@ -266,7 +289,7 @@ public partial class Rs4227v1
         return Task.CompletedTask;
     }
 
-    private string? _zlsj;
+
 
     private void OnClickCompound()
     {
@@ -279,31 +302,34 @@ public partial class Rs4227v1
         int interval = _currentItem.Delay;
         //获取命令长度
         var messageLength = _currentItem.MessageLength;
+        var ljcs = Convert.ToString(_currentItem.ZLLJCS, 16).PadLeft(3, '0');
+        List<string> ljcssegs = MessageHelper.SplitHexString($"{_currentItem.ZLBBS}{ljcs}", 2);
+        ljcs = string.Join(" ", ljcssegs);
         //获取指令数据
-        var message = _currentItem.ZLC;
+        var message = _currentItem.BTBBSW + " " + _currentItem.BTGDZ + " " + ljcs + " " + _currentItem.BTZLCD + " " + _currentItem.ZLC;
+        //获取指令数据
+        var messagejs = _currentItem.BTGDZ + " " + ljcs + " " + _currentItem.BTZLCD + " " + _currentItem.ZLC;
         //计算校验和累加
-        var total = _currentItem.ZLC.Split(' ').Skip(2).Sum(i => Convert.ToInt32(i, 16));
+        var total = messagejs.Split(' ').Skip(0).Sum(i => Convert.ToInt32(i, 16));
         //计算校验和值取反
         int result = ~total;
         //计算校验和保留后4位                
         string crc = result.ToString("X2").PadLeft(4, '0');
         string k = crc.Substring(crc.Length - 4, 4);
         //指令数据+校验和
-        var dataString = $"{_currentItem.ZLC} {k[..2]} {k[2..]}";
+        var dataString = $"{message} {k[..2]} {k[2..]}";
         message = $"{dataString}";
+
+
+
+
+
 
         _value = message;
         if (!string.IsNullOrEmpty(_value))
         {
-            var data = _value;
-            var segs = new List<string>();
-            while (data.Length >= 38)
-            {
-                segs.Add(data[..38]);
 
-                data = data[38..].Trim();
-            }
-            _showValue = data;
+            _showValue = _value;
         }
 
     }

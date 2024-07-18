@@ -95,34 +95,104 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IDhdysf1, Dhdysf1Service>();//点火电源算法
         services.AddSingleton<IDhsyda1, Dhsyda1Service>();//点火实验档案
         services.AddSingleton<IDhsylog1, Dhsylog1Service>();//点火实验日志
-        services.AddSingleton<ICan1v1, Can1v1Service>();//CAN遥测
+        services.AddSingleton<ICan1v1, Can1v1Service>();//CAN遥测快摇
+        services.AddSingleton<ICan1v2, Can1v2Service>();//CAN遥测快摇
+        services.AddSingleton<ICan1v4, Can1v4Service>();//CAN遥测快摇
+        services.AddSingleton<ICan1v5, Can1v5Service>();//CAN遥测快摇
         services.AddSingleton<ICan2v1, Can2v1Service>();//CAN遥测查询1
+        services.AddSingleton<ICan2v2, Can2v2Service>();//CAN遥测查询1
+        services.AddSingleton<ICan2v4, Can2v4Service>();//CAN遥测查询1
+        services.AddSingleton<ICan2v5, Can2v5Service>();//CAN遥测查询1
         services.AddSingleton<ICan1, Can1Service>();
         services.AddSingleton<ICan3v1, Can3v1Service>();
+        services.AddSingleton<ICan3v2, Can3v2Service>();
         services.AddSingleton<ICan2, Can2Service>();
         services.AddSingleton<ICanlanpz1, Canlanpz1Service>();
         services.AddSingleton<ICan4v1, Can4v1Service>();
         services.AddSingleton<ICan5v1, Can5v1Service>();
-        services.AddSingleton<ICan6v1, Can6v1Service>();
+        services.AddSingleton<ICan6v1, Can6v1Service>();//CAN遥测慢摇
+        services.AddSingleton<ICan6v5, Can6v5Service>();//CAN遥测慢摇
         services.AddSingleton<ICan7v1, Can7v1Service>();
-        services.AddSingleton<ICan8v1, Can8v1Service>();
-        services.AddSingleton<ICan9v1, Can9v1Service>();
+        services.AddSingleton<ICan7v2, Can7v2Service>();
+        services.AddSingleton<ICan7v5, Can7v5Service>();//CAN遥测解析
+        services.AddSingleton<ICan8v1, Can8v1Service>();//CAN遥测查询2
+        services.AddSingleton<ICan8v2, Can8v2Service>();//CAN遥测查询2
+        services.AddSingleton<ICan8v5, Can8v5Service>();//CAN遥测查询2
+        services.AddSingleton<ICan9v1, Can9v1Service>();//CAN遥测查询3
+        services.AddSingleton<ICan9v2, Can9v2Service>();//CAN遥测查询3
         services.AddSingleton<ICan10v1, Can10v1Service>();
         services.AddSingleton<ICan11v1, Can11v1Service>();
+        services.AddSingleton<ICan11v2, Can11v2Service>();
         services.AddSingleton<ICanlog1, Canlog1Service>();
+        services.AddSingleton<ICanlog1v2, Canlog1v2Service>();
+        services.AddSingleton<ICanlog1v4, Canlog1v4Service>();
+        services.AddSingleton<ICanlog1v4v1, Canlog1v4v1Service>();
+        services.AddSingleton<ICanlog1v5, Canlog1v5Service>();
+        services.AddSingleton<ICanlog1v5v1, Canlog1v5v1Service>();
         services.AddSingleton<ICanlog2, Canlog2Service>();
+        services.AddSingleton<ICanlog2v4, Canlog2v4Service>();
+        services.AddSingleton<ICanlog2v5, Canlog2v5Service>();
+        services.AddSingleton<ICanlog2v5v1, Canlog2v5v1Service>();
         services.AddSingleton<ICanlog3, Canlog3Service>();
+        services.AddSingleton<ICanlog3v2, Canlog3v2Service>();
+        services.AddSingleton<ICanlog3v5, Canlog3v5Service>();
         services.AddSingleton<ICanlog4, Canlog4Service>();
+        services.AddSingleton<ICanlog4v2, Canlog4v2Service>();
+        services.AddSingleton<ICanlog4v5, Canlog4v5Service>();
         services.AddSingleton<ICanlog5, Canlog5Service>();
+        services.AddSingleton<ICanlog5v2, Canlog5v2Service>();
+        services.AddSingleton<ICanlog5v5, Canlog5v5Service>();
         services.AddSingleton<ICanlog7, Canlog7Service>();
         services.AddSingleton<ICangzpz1, Cangzpz1Service>();
+        services.AddSingleton<ICanda1, Canda1Service>();
+        services.AddSingleton<ICantestda1, Cantestda1Service>();
+        services.AddSingleton<ICangddzcszr1, Cangddzcszr1Service>();
+        services.AddSingleton<ICangddzcszr2, Cangddzcszr2Service>();
+        services.AddSingleton<ICangddzcszr3, Cangddzcszr3Service>();
+        services.AddSingleton<ICangddzcszr4, Cangddzcszr4Service>();
+        services.AddSingleton<ICangddzcszr5, Cangddzcszr5Service>();
+        services.AddSingleton<ICangddzcszr6, Cangddzcszr6Service>();
+        services.AddSingleton<ICangddzcszr7, Cangddzcszr7Service>();
+        services.AddSingleton<ICangddzcszr8, Cangddzcszr8Service>();
+        services.AddSingleton<ICangddzcszr1v2, Cangddzcszr1v2Service>();
+        services.AddSingleton<ICangddzcszr2v2, Cangddzcszr2v2Service>();
+        services.AddSingleton<ICangddzcszr3v2, Cangddzcszr3v2Service>();
+        services.AddSingleton<ICangddzcszr4v2, Cangddzcszr4v2Service>();
+        services.AddSingleton<ICangddzcszr5v2, Cangddzcszr5v2Service>();
+        services.AddSingleton<ICangddzcszr6v2, Cangddzcszr6v2Service>();
+        services.AddSingleton<ICangddzcszr7v2, Cangddzcszr7v2Service>();
+        services.AddSingleton<ICangddzcszr8v2, Cangddzcszr8v2Service>();
+        services.AddSingleton<ICangddzcszr1v5, Cangddzcszr1v5Service>();
+        services.AddSingleton<ICangddzcszr2v5, Cangddzcszr2v5Service>();
+        services.AddSingleton<ICangddzcszr3v5, Cangddzcszr3v5Service>();
+        services.AddSingleton<ICangddzcszr4v5, Cangddzcszr4v5Service>();
+        services.AddSingleton<ICangddzcszr5v5, Cangddzcszr5v5Service>();
+        services.AddSingleton<ICangddzcszr6v5, Cangddzcszr6v5Service>();
+        services.AddSingleton<ICangddzcszr7v5, Cangddzcszr7v5Service>();
+        services.AddSingleton<ICangddzcszr8v5, Cangddzcszr8v5Service>();
+        services.AddSingleton<ICangddzcszrcd1, Cangddzcszrcd1Service>();
+        services.AddSingleton<ICangddzcszrbt1, Cangddzcszrbt1Service>();
+        services.AddSingleton<ICangddzcszrbt1v2, Cangddzcszrbt1v2Service>();
+        services.AddSingleton<ICangddzcszrbt1v5, Cangddzcszrbt1v5Service>();
+
         services.AddSingleton<IRs422gzpz1, Rs422gzpz1Service>();
+        services.AddSingleton<IRs422gzzmspz1, Rs422gzzmspz1Service>();
+        services.AddSingleton<IRs422ecdhpz1, Rs422ecdhpz1Service>();
+
         services.AddSingleton<IRs422lanpz1, Rs422lanpz1Service>();
         services.AddSingleton<IRs4221, Rs4221Service>();
         services.AddSingleton<IRs4222, Rs4222Service>();
+        services.AddSingleton<IRs4221v1, Rs4221v1Service>();
+        services.AddSingleton<IRs4222v1, Rs4222v1Service>();
         services.AddSingleton<IRs4227v1, Rs4227v1Service>();
         services.AddSingleton<IRs4229v1, Rs4229v1Service>();
         services.AddSingleton<IRs42211v1, Rs42211v1Service>();
+        services.AddSingleton<IRs422da1, Rs422da1Service>();
+        services.AddSingleton<IRs422gddzcszrcd1, Rs422gddzcszrcd1Service>();
+        services.AddSingleton<IRs422gddzcszr1v1, Rs422gddzcszr1v1Service>();
+        services.AddSingleton<IRs422gddzcszr2v1, Rs422gddzcszr2v1Service>();
+        services.AddSingleton<IRs4227v2, Rs4227v2Service>();
+
 
         // 增加示例数据服务
         services.AddSingleton<IDummy, DummyService>();

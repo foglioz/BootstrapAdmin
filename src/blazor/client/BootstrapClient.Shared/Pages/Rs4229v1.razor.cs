@@ -39,7 +39,6 @@ public partial class Rs4229v1
 
     private List<Rs4229v1Entity> _items = new();
 
-    private Rs4229v1Entity? _currentItem;
 
 
 

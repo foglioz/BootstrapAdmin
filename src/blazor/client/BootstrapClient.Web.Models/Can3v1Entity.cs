@@ -13,33 +13,8 @@ namespace BootstrapClient.DataAccess.Models;
 /// </summary>
 [TableName("CANZLPZ")]
 [PrimaryKey("ID")]
-public class Can3v1Entity
+public class Can3v1Entity : ICan3vEntity
 {
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "ID序号")]
-    [AutoGenerateColumn(Sortable = true, Width = 60)]
-    [NotNull]
-    public int ID { get; set; }
-
-
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "指令代号")]
-    [AutoGenerateColumn(Sortable = true, Width = 150)]
-    public string? ZLDH { get; set; }
-
-
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "指令名称")]
-    [AutoGenerateColumn(Sortable = true, Width = 300)]
-    public string? ZLMC { get; set; }
-
-
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
@@ -130,34 +105,130 @@ public class Can3v1Entity
     [AutoGenerateColumn(Sortable = true)]
     public string? CANID { get; set; }
 
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "指令组包")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? ZLZB { get; set; }
+
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "指令是否轮询 0 表示不轮询")]
     [AutoGenerateColumn(Sortable = true)]
     public int ZLLX { get; set; }
+
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "指令轮询 间隔")]
     [AutoGenerateColumn(Sortable = true)]
     public int LXJG { get; set; }
+
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "指令是否有返回值")]
     [AutoGenerateColumn(Sortable = true)]
     public bool? FHLX { get; set; }
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "同步字")]
+    [AutoGenerateColumn(Sortable = true)]
+
+    public string? CANTBZ { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "方式字")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? CANFSZ { get; set; }
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "ID序号")]
+    [AutoGenerateColumn(Sortable = true, Width = 60)]
+    [NotNull]
+    public int ID { get; set; }
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "协议编号")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? XYBH { get; set; }
+
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "返回值长度")]
     [AutoGenerateColumn(Sortable = true)]
     public int FHCD { get; set; }
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "指令代号")]
+    [AutoGenerateColumn(Sortable = true, Width = 150)]
+    public string? ZLDH { get; set; }
+
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "指令名称")]
+    [AutoGenerateColumn(Sortable = true, Width = 300)]
+    public string? ZLMC { get; set; }
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "指令组包")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? ZLZB { get; set; }
+}
+
+/// <summary>
+/// 
+/// </summary>
+public interface ICan3vEntity
+{
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    int ID { get; set; }
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    string? XYBH { get; set; }
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    int FHCD { get; set; }
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    string? ZLDH { get; set; }
+
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    string? ZLMC { get; set; }
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    string? ZLZB { get; set; }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    int ZLLX { get; set; }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    int LXJG { get; set; }
 }

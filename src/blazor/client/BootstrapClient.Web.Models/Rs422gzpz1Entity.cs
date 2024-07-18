@@ -11,7 +11,7 @@ namespace BootstrapClient.DataAccess.Models;
 /// <summary>
 /// 数据库实体类
 /// </summary>
-[TableName("CANGZPZ")]
+[TableName("RS422GZPZ")]
 [PrimaryKey("ID")]
 
 public class Rs422gzpz1Entity
@@ -28,19 +28,20 @@ public class Rs422gzpz1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "电推进工作模式字代号")]
+    [Display(Name = "电推模式字代号")]
     [AutoGenerateColumn(Sortable = true)]
-    public int GZDH { get; set; }
+    [NotNull]
+    public string? GZDH { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "电推进工作模式字")]
+    [Display(Name = "电推模式字名称")]
     [AutoGenerateColumn(Sortable = true)]
     public string? GZMC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "包序列计数")]
+    [Display(Name = "有效性")]
     [AutoGenerateColumn(Sortable = true)]
     public bool YXX { get; set; }
 

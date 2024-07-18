@@ -40,22 +40,23 @@ public interface ICanService
     /// <summary>
     /// 
     /// </summary>
-    void Send(Can3v1Entity item);
+    void Send(ICan3vEntity item);
+
 
     /// <summary>
     /// 
     /// </summary>
-    void LoopSend(Can3v1Entity item);
+    void LoopSend(ICan3vEntity item);
 
     /// <summary>
     /// 
     /// </summary>
-    void StopLoopSend(Can3v1Entity item);
+    void StopLoopSend(ICan3vEntity item);
 
     /// <summary>
     /// 
     /// </summary>
     /// <param name="item"></param>
     /// <returns></returns>
-    bool IsLoopSend(Can3v1Entity item);
+    bool IsLoopSend(ICan3vEntity item);
 }

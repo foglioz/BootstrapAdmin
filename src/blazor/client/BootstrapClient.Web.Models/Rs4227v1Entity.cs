@@ -14,7 +14,7 @@ namespace BootstrapClient.DataAccess.Models;
 [TableName("RS422ZLPZ")]
 [PrimaryKey("ID")]
 
-public class Rs4227v1Entity
+public class Rs4227v1Entity : IRs4227vEntity
 {
     /// <summary>
     /// 获得/设置 Name
@@ -45,7 +45,7 @@ public class Rs4227v1Entity
     /// </summary>
     [Display(Name = "指令名称")]
     [AutoGenerateColumn(Sortable = true, Searchable = true)]
-    public string? SNAME { get; set; }
+    public string? ZLMC { get; set; }
 
 
     /// <summary>
@@ -74,10 +74,45 @@ public class Rs4227v1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
+    [Display(Name = "包头表示位")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? BTBBSW { get; set; }
+
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "包头固定值")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? BTGDZ { get; set; }
+
+
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "包头指令长度")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? BTZLCD { get; set; }
+
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
     [Display(Name = "指令代码")]
     [AutoGenerateColumn(Sortable = true)]
     [NotNull]
     public string? ZLC { get; set; }
+
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "指令长度标识")]
+    [AutoGenerateColumn(Sortable = true)]
+    [NotNull]
+    public string? ZLBBS { get; set; }
+
 
 
     /// <summary>
@@ -154,9 +189,60 @@ public class Rs4227v1Entity
     [Display(Name = "指令组包")]
     [AutoGenerateColumn(Sortable = true)]
     public string? ZLZB { get; set; }
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "协议编号")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? XYBH { get; set; }
 
 
 
 
+}
 
+/// <summary>
+/// 
+/// </summary>
+public interface IRs4227vEntity
+{
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    int ID { get; set; }
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    string? XYBH { get; set; }
+
+    ///// <summary>
+    ///// 获得/设置 Name
+    ///// </summary>
+    //int FHCD { get; set; }
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    string? SIDN { get; set; }
+
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    string? ZLMC { get; set; }
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    string? ZLZB { get; set; }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    int ZLLX { get; set; }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    int ZLLJCS { get; set; }
 }

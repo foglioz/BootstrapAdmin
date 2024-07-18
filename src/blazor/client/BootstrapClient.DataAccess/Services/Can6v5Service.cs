@@ -1,0 +1,101 @@
+﻿// Copyright (c) Argo Zhang (argo@163.com). All rights reserved.
+// Licensed under the LGPL License, Version 3.0. See License.txt in the project root for license information.
+// Website: https://admin.blazor.zone
+
+using BootstrapClient.DataAccess.Models;
+using BootstrapClient.Web.Core;
+using PetaPoco;
+using PetaPoco.Extensions;
+
+namespace BootstrapClient.DataAccess.PetaPoco.Services;
+
+internal class Can6v5Service : ICan6v5
+{
+
+    /// <summary>
+    /// 
+    /// </summary>
+
+    private IDBManager DBManager { get; }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="db"></param>
+    public Can6v5Service(IDBManager db)
+    {
+        DBManager = db;
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <returns></returns>
+    public Page<Can6v5Entity> GetItemsByPageIndex(int pageIndex, int pageItems, Sql sql)
+    {
+        using var db = DBManager.CreateClient();
+        return db.Page<Can6v5Entity>(pageIndex, pageItems, sql);
+    }
+
+    /// <summary>
+    /// <inheritdoc/>
+    /// </summary>
+    /// <param name="sql"></param>
+    /// <returns></returns>
+    public List<Can6v5Entity> GetAll(Sql sql)
+    {
+        using var db = DBManager.CreateClient();
+        return db.Fetch<Can6v5Entity>(sql);
+    }
+
+    public bool SaveAsync(Can6v5Entity item)
+    {
+        using var db = DBManager.CreateClient();
+        db.Save(item);
+        return true;
+    }
+
+    public bool DeleteAsync(IEnumerable<Can6v5Entity> items)
+    {
+        using var db = DBManager.CreateClient();
+        db.DeleteBatch(items);
+        return true;
+    }
+
+    public void Execute(Sql sql)
+    {
+
+    }
+    public void UpdateResetGcz()
+    {
+        using var db = DBManager.CreateClient();
+        db.Execute("update CANAPIDS5 SET GCZ = null, YSZ16 = null, GCZ2 = 0");
+    }
+    public void Truncate()
+    {
+        using var db = DBManager.CreateClient();
+        db.Execute("truncate table CANAPIDS5");
+    }
+
+    public void Update(List<Can6v5Entity> items)
+    {
+        using var db = DBManager.CreateClient();
+        List<string> sqls = new();
+        for (var index = 0; index < items.Count; index++)
+        {
+            var item = items[index];
+            sqls.Add($"update CANAPIDS5 set GCZ = '{item.GCZ}', GCZ2 = '{item.GCZ2}', YSZ16 = '{item.YSZ16}', Time='{item.Time:yyy-MM-dd HH:mm:ss}' where Id = {item.ID}");
+
+            if (sqls.Count == 20)
+            {
+                db.Execute(string.Join(';', sqls));
+                sqls.Clear();
+            }
+        }
+
+        if (sqls.Count > 0)
+        {
+            db.Execute(string.Join(';', sqls));
+        }
+    }
+}

@@ -1,0 +1,549 @@
+﻿@using BootstrapClient.Web.Core
+@using BootstrapClient.Web.Shared.Components
+@page "/Can3v2"
+
+<Card HeaderText="CAN 通讯设置" class="mb-3">
+    <BodyTemplate>
+        <div class="row g-3 form-inline row-online">
+            @foreach (var item in _canLanConfigs)
+            {
+                <div class="col-12" @key="item">
+                    <label class="form-label">@item.CANMC (@item.CANIP:@item.CANPORT)</label>
+                    <Light Color="GetColor(item)"></Light>
+                    <div class="text-end flex-fill">
+                        <Button Size="Size.ExtraSmall" Icon="fa-solid fa-play" Text="连接" class="btn-star" Color="Color.Success" OnClick="() => OnClickStartButton(item)"></Button>
+                        <Button Size="Size.ExtraSmall" Icon="fa-solid fa-stop" Text="断开" class="btn-stop ms-1" Color="Color.Danger" OnClick="() => OnClickStopButton(item)"></Button>
+                    </div>
+                </div>
+            }
+        </div>
+    </BodyTemplate>
+</Card>
+
+<Card HeaderText="通讯协议" class="mb-3">
+    <BodyTemplate>
+        <Select Items="@_candaItems" @bind-Value="_selectedCandaItem" ShowLabel="true" DisplayText="通讯协议切换:"></Select>
+    </BodyTemplate>
+</Card>
+
+@if (_selectedCandaItem == 4)
+{
+    <Card HeaderText="固定地址参数包头信息" class="mb-3">
+        <BodyTemplate>
+
+            <Table TItem="BootstrapClient.DataAccess.Models.Cangddzcszrbt1Entity" IsPagination="false" IsStriped="true" IsBordered="true"
+                   CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" PageItemsSource="new int [] { 10 }"
+                   ShowSearch="false" ShowAdvancedSearch="false" IsFixedHeader="false" ShowColumnList="false" class="table-mesh" ShowExtendButtons="false" IsMultipleSelect="false"
+                   ShowToolbar="false" ShowAddButton="false" ShowEditButton="false" ShowDeleteButton="false" OnQueryAsync="@OnQueryAsyncbt1" ShowExportButton="true" @ref="TableCangddzcszrbt1">
+                <CustomerSearchTemplate>
+                    @if (context is Cangddzcszrbt1SearchModel searchModel)
+                    {
+                        <Cangddzcszrbt1Search @bind-Value="@searchModel"></Cangddzcszrbt1Search>
+                    }
+                </CustomerSearchTemplate>
+
+            </Table>
+        </BodyTemplate>
+    </Card>
+}
+else if (_selectedCandaItem == 2)
+{
+ <Card HeaderText="固定地址参数包头信息" class="mb-3">
+        <BodyTemplate>
+
+            <Table TItem="BootstrapClient.DataAccess.Models.Cangddzcszrbt1v2Entity" IsPagination="false" IsStriped="true" IsBordered="true"
+                   CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" PageItemsSource="new int [] { 10 }"
+                   ShowSearch="false" ShowAdvancedSearch="false" IsFixedHeader="false" ShowColumnList="false" class="table-mesh" ShowExtendButtons="false" IsMultipleSelect="false"
+                   ShowToolbar="false" ShowAddButton="false" ShowEditButton="false" ShowDeleteButton="false" OnQueryAsync="@OnQueryAsyncbt1v2" ShowExportButton="true" @ref="TableCangddzcszrbt1v2">
+                <CustomerSearchTemplate>
+                    @if (context is Cangddzcszrbt1v2SearchModel searchModel)
+                    {
+                        <Cangddzcszrbt1v2Search @bind-Value="@searchModel"></Cangddzcszrbt1v2Search>
+                    }
+                </CustomerSearchTemplate>
+
+            </Table>
+        </BodyTemplate>
+    </Card>
+}
+
+else if (_selectedCandaItem == 5)
+{
+ <Card HeaderText="固定地址参数包头信息" class="mb-3">
+        <BodyTemplate>
+
+            <Table TItem="BootstrapClient.DataAccess.Models.Cangddzcszrbt1v5Entity" IsPagination="false" IsStriped="true" IsBordered="true"
+                   CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" PageItemsSource="new int [] { 10 }"
+                   ShowSearch="false" ShowAdvancedSearch="false" IsFixedHeader="false" ShowColumnList="false" class="table-mesh" ShowExtendButtons="false" IsMultipleSelect="false"
+                   ShowToolbar="false" ShowAddButton="false" ShowEditButton="false" ShowDeleteButton="false" OnQueryAsync="@OnQueryAsyncbt1v5" ShowExportButton="true" @ref="TableCangddzcszrbt1v5">
+                <CustomerSearchTemplate>
+                    @if (context is Cangddzcszrbt1v5SearchModel searchModel)
+                    {
+                        <Cangddzcszrbt1v5Search @bind-Value="@searchModel"></Cangddzcszrbt1v5Search>
+                    }
+                </CustomerSearchTemplate>
+
+            </Table>
+        </BodyTemplate>
+    </Card>
+}
+    
+
+<div class="main">
+    <div class="main-left">
+        <Card HeaderText="指令控制菜单">
+            <BodyTemplate>
+                <Tab IsCard="true">
+                    <TabItem Text="全部指令">
+                        <div class="mb-2">
+                            <BootstrapInputGroup>
+                                <BootstrapInput @bind-Value="@searchText"></BootstrapInput>
+                                <Button Text="清除" Color="Color.Success" OnClick="OnReset"></Button>
+                                <Button Text="搜索" OnClick="OnSearch"></Button>
+                            </BootstrapInputGroup>
+                        </div>
+                        @foreach (var item in GetFilterItems(false))
+                        {
+                            <div class="@GetItemClassString(item)" @onclick="() => ActiveEntity(item)">
+                                <span class="can-item-title">@item.ZLDH</span>
+                                <span class="can-item-zl">@item.ZLMC</span>
+                                <i class="@GetMarkClassString(item.SFSC)" @onclick:stopPropagation="true" @onclick="() => OnToggleMark(item)"></i>
+                                @* <Light Color="GetStatus(item)" IsFlat="true"></Light> *@
+                            </div>
+                        }
+                    </TabItem>
+                    <TabItem Text="收藏指令">
+                        @foreach (var item in GetFilterItems(true))
+                        {
+                            <div class="@GetItemClassString(item)" @onclick="() => ActiveEntity(item)">
+                                <span class="can-item-title">@item.ZLDH</span>
+                                <span class="can-item-zl">@item.ZLMC</span>
+                                <i class="fa-solid fa-xmark" @onclick:stopPropagation="true" @onclick="() => OnToggleMark(item)"></i>
+                                @* <Light Color="GetStatus(item)" IsFlat="true"></Light> *@
+                            </div>
+                        }
+                    </TabItem>
+                </Tab>
+            </BodyTemplate>
+        </Card>
+    </div>
+
+    <div class="main-right">
+        <Card HeaderText="操作属性面板">
+            <BodyTemplate>
+                @if (_currentItem?.ID == 1 && _selectedCandaItem == 4)
+                {
+                    <Table TItem="BootstrapClient.DataAccess.Models.Cangddzcszr1Entity" IsPagination="false" IsStriped="true" IsBordered="true"
+                           CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" PageItemsSource="new int [] { 300}"
+                           ShowSearch="true" ShowAdvancedSearch="true" IsFixedHeader="false" ShowColumnList="true" class="table-mesh" ShowExtendButtons="true" IsMultipleSelect="true"
+                           ShowToolbar="true" ShowAddButton="true" ShowEditButton="true" ShowDeleteButton="true" OnSaveAsync="OnSaveAsync1v4" OnQueryAsync="@OnQueryAsync1v4" ShowExportButton="true" @ref="TableCangddzcszr1">
+                        <CustomerSearchTemplate>
+                            @if (context is Cangddzcszr1SearchModel searchModel)
+                            {
+                                <Cangddzcszr1Search @bind-Value="@searchModel"></Cangddzcszr1Search>
+                            }
+                        </CustomerSearchTemplate>
+
+                    </Table>
+                }
+                else if (_currentItem?.ID == 18 && _selectedCandaItem == 2)
+                {
+                        <Table TItem="BootstrapClient.DataAccess.Models.Cangddzcszr1v2Entity" IsPagination="false" IsStriped="true" IsBordered="true"
+                               CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" PageItemsSource="new int [] { 300}"
+                               ShowSearch="true" ShowAdvancedSearch="true" IsFixedHeader="false" ShowColumnList="true" class="table-mesh" ShowExtendButtons="true" IsMultipleSelect="true"
+                               ShowToolbar="true" ShowAddButton="true" ShowEditButton="true" ShowDeleteButton="true" OnSaveAsync="OnSaveAsync1v2" OnQueryAsync="@OnQueryAsync1v2" ShowExportButton="true" @ref="TableCangddzcszr1v2">
+                            <CustomerSearchTemplate>
+                            @if (context is Cangddzcszr1v2SearchModel searchModel)
+                            {
+                                        <Cangddzcszr1v2Search @bind-Value="@searchModel"></Cangddzcszr1v2Search>
+                            }
+                            </CustomerSearchTemplate>
+
+                        </Table>
+                }
+                else if (_currentItem?.ID == 9 && _selectedCandaItem == 5)
+                {
+                    <Table TItem="BootstrapClient.DataAccess.Models.Cangddzcszr1v5Entity" IsPagination="false" IsStriped="true" IsBordered="true"
+                           CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" PageItemsSource="new int [] { 300}"
+                           ShowSearch="true" ShowAdvancedSearch="true" IsFixedHeader="false" ShowColumnList="true" class="table-mesh" ShowExtendButtons="true" IsMultipleSelect="true"
+                           ShowToolbar="true" ShowAddButton="true" ShowEditButton="true" ShowDeleteButton="true" OnSaveAsync="OnSaveAsync1v5" OnQueryAsync="@OnQueryAsync1v5" ShowExportButton="true" @ref="TableCangddzcszr1v5">
+                        <CustomerSearchTemplate>
+                            @if (context is Cangddzcszr1v5SearchModel searchModel)
+                            {
+                                <Cangddzcszr1v5Search @bind-Value="@searchModel"></Cangddzcszr1v5Search>
+                            }
+                        </CustomerSearchTemplate>
+
+                    </Table>
+                }
+                
+                else if (_currentItem?.ID == 2 &&_selectedCandaItem == 4)
+                {
+                    <Table TItem="BootstrapClient.DataAccess.Models.Cangddzcszr2Entity" IsPagination="false" IsStriped="true" IsBordered="true"
+                           CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" PageItemsSource="new int [] { 300}"
+                           ShowSearch="true" ShowAdvancedSearch="true" IsFixedHeader="false" ShowColumnList="true" class="table-mesh" ShowExtendButtons="true" IsMultipleSelect="true"
+                           ShowToolbar="true" ShowAddButton="true" ShowEditButton="true" ShowDeleteButton="true" OnSaveAsync="OnSaveAsync2v4" OnQueryAsync="@OnQueryAsync2v4" ShowExportButton="true" @ref="TableCangddzcszr2">
+                        <CustomerSearchTemplate>
+                            @if (context is Cangddzcszr2SearchModel searchModel)
+                            {
+                                <Cangddzcszr2Search @bind-Value="@searchModel"></Cangddzcszr2Search>
+                            }
+                        </CustomerSearchTemplate>
+
+                    </Table>
+                }
+                else if (_currentItem?.ID == 19 && _selectedCandaItem == 2)
+                {
+                    <Table TItem="BootstrapClient.DataAccess.Models.Cangddzcszr2v2Entity" IsPagination="false" IsStriped="true" IsBordered="true"
+                           CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" PageItemsSource="new int [] { 300}"
+                           ShowSearch="true" ShowAdvancedSearch="true" IsFixedHeader="false" ShowColumnList="true" class="table-mesh" ShowExtendButtons="true" IsMultipleSelect="true"
+                           ShowToolbar="true" ShowAddButton="true" ShowEditButton="true" ShowDeleteButton="true" OnSaveAsync="OnSaveAsync2v2" OnQueryAsync="@OnQueryAsync2v2" ShowExportButton="true" @ref="TableCangddzcszr2v2">
+                        <CustomerSearchTemplate>
+                            @if (context is Cangddzcszr2v2SearchModel searchModel)
+                            {
+                                <Cangddzcszr2v2Search @bind-Value="@searchModel"></Cangddzcszr2v2Search>
+                            }
+                        </CustomerSearchTemplate>
+
+                    </Table>
+                }
+                else if (_currentItem?.ID == 10 && _selectedCandaItem == 5)
+                {
+                    <Table TItem="BootstrapClient.DataAccess.Models.Cangddzcszr2v5Entity" IsPagination="false" IsStriped="true" IsBordered="true"
+                           CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" PageItemsSource="new int [] { 300}"
+                           ShowSearch="true" ShowAdvancedSearch="true" IsFixedHeader="false" ShowColumnList="true" class="table-mesh" ShowExtendButtons="true" IsMultipleSelect="true"
+                           ShowToolbar="true" ShowAddButton="true" ShowEditButton="true" ShowDeleteButton="true" OnSaveAsync="OnSaveAsync2v5" OnQueryAsync="@OnQueryAsync2v5" ShowExportButton="true" @ref="TableCangddzcszr2v5">
+                        <CustomerSearchTemplate>
+                            @if (context is Cangddzcszr2v5SearchModel searchModel)
+                            {
+                                <Cangddzcszr2v5Search @bind-Value="@searchModel"></Cangddzcszr2v5Search>
+                            }
+                        </CustomerSearchTemplate>
+
+                    </Table>
+                }
+                else if (_currentItem?.ID == 3 &&_selectedCandaItem == 4)
+                {
+                    <Table TItem="BootstrapClient.DataAccess.Models.Cangddzcszr3Entity" IsPagination="false" IsStriped="true" IsBordered="true"
+                           CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" PageItemsSource="new int [] { 300}"
+                           ShowSearch="true" ShowAdvancedSearch="true" IsFixedHeader="false" ShowColumnList="true" class="table-mesh" ShowExtendButtons="true" IsMultipleSelect="true"
+                           ShowToolbar="true" ShowAddButton="true" ShowEditButton="true" ShowDeleteButton="true" OnSaveAsync="OnSaveAsync3v4" OnQueryAsync="@OnQueryAsync3v4" ShowExportButton="true" @ref="TableCangddzcszr3">
+                        <CustomerSearchTemplate>
+                            @if (context is Cangddzcszr3SearchModel searchModel)
+                            {
+                                <Cangddzcszr3Search @bind-Value="@searchModel"></Cangddzcszr3Search>
+                            }
+                        </CustomerSearchTemplate>
+
+                    </Table>
+
+                }
+                else if (_currentItem?.ID == 20 && _selectedCandaItem == 2)
+                {
+                    <Table TItem="BootstrapClient.DataAccess.Models.Cangddzcszr3v2Entity" IsPagination="false" IsStriped="true" IsBordered="true"
+                           CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" PageItemsSource="new int [] { 300}"
+                           ShowSearch="true" ShowAdvancedSearch="true" IsFixedHeader="false" ShowColumnList="true" class="table-mesh" ShowExtendButtons="true" IsMultipleSelect="true"
+                           ShowToolbar="true" ShowAddButton="true" ShowEditButton="true" ShowDeleteButton="true" OnSaveAsync="OnSaveAsync3v2" OnQueryAsync="@OnQueryAsync3v2" ShowExportButton="true" @ref="TableCangddzcszr3v2">
+                        <CustomerSearchTemplate>
+                            @if (context is Cangddzcszr3v2SearchModel searchModel)
+                            {
+                                <Cangddzcszr3v2Search @bind-Value="@searchModel"></Cangddzcszr3v2Search>
+                            }
+                        </CustomerSearchTemplate>
+
+                    </Table>
+                }
+                else if (_currentItem?.ID == 11 && _selectedCandaItem == 5)
+                {
+                    <Table TItem="BootstrapClient.DataAccess.Models.Cangddzcszr3v5Entity" IsPagination="false" IsStriped="true" IsBordered="true"
+                           CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" PageItemsSource="new int [] { 300}"
+                           ShowSearch="true" ShowAdvancedSearch="true" IsFixedHeader="false" ShowColumnList="true" class="table-mesh" ShowExtendButtons="true" IsMultipleSelect="true"
+                           ShowToolbar="true" ShowAddButton="true" ShowEditButton="true" ShowDeleteButton="true" OnSaveAsync="OnSaveAsync3v5" OnQueryAsync="@OnQueryAsync3v5" ShowExportButton="true" @ref="TableCangddzcszr3v5">
+                        <CustomerSearchTemplate>
+                            @if (context is Cangddzcszr3v5SearchModel searchModel)
+                            {
+                                <Cangddzcszr3v5Search @bind-Value="@searchModel"></Cangddzcszr3v5Search>
+                            }
+                        </CustomerSearchTemplate>
+
+                    </Table>
+                }
+                else if (_currentItem?.ID == 4 &&_selectedCandaItem == 4)
+                {
+                    <Table TItem="BootstrapClient.DataAccess.Models.Cangddzcszr4Entity" IsPagination="false" IsStriped="true" IsBordered="true"
+                           CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" PageItemsSource="new int [] { 300}"
+                           ShowSearch="true" ShowAdvancedSearch="true" IsFixedHeader="false" ShowColumnList="true" class="table-mesh" ShowExtendButtons="true" IsMultipleSelect="true"
+                           ShowToolbar="true" ShowAddButton="true" ShowEditButton="true" ShowDeleteButton="true" OnSaveAsync="OnSaveAsync4v4" OnQueryAsync="@OnQueryAsync4v4" ShowExportButton="true" @ref="TableCangddzcszr4">
+                        <CustomerSearchTemplate>
+                            @if (context is Cangddzcszr4SearchModel searchModel)
+                            {
+                                <Cangddzcszr4Search @bind-Value="@searchModel"></Cangddzcszr4Search>
+                            }
+                        </CustomerSearchTemplate>
+
+                    </Table>
+
+                }
+                 else if (_currentItem?.ID == 21 && _selectedCandaItem == 2)
+                {
+                    <Table TItem="BootstrapClient.DataAccess.Models.Cangddzcszr4v2Entity" IsPagination="false" IsStriped="true" IsBordered="true"
+                           CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" PageItemsSource="new int [] { 300}"
+                           ShowSearch="true" ShowAdvancedSearch="true" IsFixedHeader="false" ShowColumnList="true" class="table-mesh" ShowExtendButtons="true" IsMultipleSelect="true"
+                           ShowToolbar="true" ShowAddButton="true" ShowEditButton="true" ShowDeleteButton="true" OnSaveAsync="OnSaveAsync4v2" OnQueryAsync="@OnQueryAsync4v2" ShowExportButton="true" @ref="TableCangddzcszr4v2">
+                        <CustomerSearchTemplate>
+                            @if (context is Cangddzcszr4v2SearchModel searchModel)
+                            {
+                                <Cangddzcszr4v2Search @bind-Value="@searchModel"></Cangddzcszr4v2Search>
+                            }
+                        </CustomerSearchTemplate>
+
+                    </Table>
+                }
+                  else if (_currentItem?.ID == 12 && _selectedCandaItem == 5)
+                {
+                    <Table TItem="BootstrapClient.DataAccess.Models.Cangddzcszr4v5Entity" IsPagination="false" IsStriped="true" IsBordered="true"
+                           CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" PageItemsSource="new int [] { 300}"
+                           ShowSearch="true" ShowAdvancedSearch="true" IsFixedHeader="false" ShowColumnList="true" class="table-mesh" ShowExtendButtons="true" IsMultipleSelect="true"
+                           ShowToolbar="true" ShowAddButton="true" ShowEditButton="true" ShowDeleteButton="true" OnSaveAsync="OnSaveAsync4v5" OnQueryAsync="@OnQueryAsync4v5" ShowExportButton="true" @ref="TableCangddzcszr4v5">
+                        <CustomerSearchTemplate>
+                            @if (context is Cangddzcszr4v5SearchModel searchModel)
+                            {
+                                <Cangddzcszr4v5Search @bind-Value="@searchModel"></Cangddzcszr4v5Search>
+                            }
+                        </CustomerSearchTemplate>
+
+                    </Table>
+                }
+                else if (_currentItem?.ID == 5 &&_selectedCandaItem == 4)
+                {
+                    <Table TItem="BootstrapClient.DataAccess.Models.Cangddzcszr5Entity" IsPagination="false" IsStriped="true" IsBordered="true"
+                           CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" PageItemsSource="new int [] { 300}"
+                           ShowSearch="true" ShowAdvancedSearch="true" IsFixedHeader="false" ShowColumnList="true" class="table-mesh" ShowExtendButtons="true" IsMultipleSelect="true"
+                           ShowToolbar="true" ShowAddButton="true" ShowEditButton="true" ShowDeleteButton="true" OnSaveAsync="OnSaveAsync5v4" OnQueryAsync="@OnQueryAsync5v4" ShowExportButton="true" @ref="TableCangddzcszr5">
+                        <CustomerSearchTemplate>
+                            @if (context is Cangddzcszr5SearchModel searchModel)
+                            {
+                                <Cangddzcszr5Search @bind-Value="@searchModel"></Cangddzcszr5Search>
+                            }
+                        </CustomerSearchTemplate>
+
+                    </Table>
+                }
+                else if (_currentItem?.ID == 22 && _selectedCandaItem == 2)
+                {
+                    <Table TItem="BootstrapClient.DataAccess.Models.Cangddzcszr5v2Entity" IsPagination="false" IsStriped="true" IsBordered="true"
+                           CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" PageItemsSource="new int [] { 300}"
+                           ShowSearch="true" ShowAdvancedSearch="true" IsFixedHeader="false" ShowColumnList="true" class="table-mesh" ShowExtendButtons="true" IsMultipleSelect="true"
+                           ShowToolbar="true" ShowAddButton="true" ShowEditButton="true" ShowDeleteButton="true" OnSaveAsync="OnSaveAsync5v2" OnQueryAsync="@OnQueryAsync5v2" ShowExportButton="true" @ref="TableCangddzcszr5v2">
+                        <CustomerSearchTemplate>
+                            @if (context is Cangddzcszr5v2SearchModel searchModel)
+                            {
+                                <Cangddzcszr5v2Search @bind-Value="@searchModel"></Cangddzcszr5v2Search>
+                            }
+                        </CustomerSearchTemplate>
+
+                    </Table>
+                }
+                  else if (_currentItem?.ID == 13 && _selectedCandaItem == 5)
+                {
+                    <Table TItem="BootstrapClient.DataAccess.Models.Cangddzcszr5v5Entity" IsPagination="false" IsStriped="true" IsBordered="true"
+                           CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" PageItemsSource="new int [] { 300}"
+                           ShowSearch="true" ShowAdvancedSearch="true" IsFixedHeader="false" ShowColumnList="true" class="table-mesh" ShowExtendButtons="true" IsMultipleSelect="true"
+                           ShowToolbar="true" ShowAddButton="true" ShowEditButton="true" ShowDeleteButton="true" OnSaveAsync="OnSaveAsync5v5" OnQueryAsync="@OnQueryAsync5v5" ShowExportButton="true" @ref="TableCangddzcszr5v5">
+                        <CustomerSearchTemplate>
+                            @if (context is Cangddzcszr5v5SearchModel searchModel)
+                            {
+                                <Cangddzcszr5v5Search @bind-Value="@searchModel"></Cangddzcszr5v5Search>
+                            }
+                        </CustomerSearchTemplate>
+
+                    </Table>
+                }
+                else if (_currentItem?.ID == 6 &&_selectedCandaItem == 4)
+                {
+                    <Table TItem="BootstrapClient.DataAccess.Models.Cangddzcszr6Entity" IsPagination="false" IsStriped="true" IsBordered="true"
+                           CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" PageItemsSource="new int [] { 300}"
+                           ShowSearch="true" ShowAdvancedSearch="true" IsFixedHeader="false" ShowColumnList="true" class="table-mesh" ShowExtendButtons="true" IsMultipleSelect="true"
+                           ShowToolbar="true" ShowAddButton="true" ShowEditButton="true" ShowDeleteButton="true" OnSaveAsync="OnSaveAsync6v4" OnQueryAsync="@OnQueryAsync6v4" ShowExportButton="true" @ref="TableCangddzcszr6">
+                        <CustomerSearchTemplate>
+                            @if (context is Cangddzcszr6SearchModel searchModel)
+                            {
+                                <Cangddzcszr6Search @bind-Value="@searchModel"></Cangddzcszr6Search>
+                            }
+                        </CustomerSearchTemplate>
+
+                    </Table>
+
+                }
+                else if (_currentItem?.ID == 23 && _selectedCandaItem == 2)
+                {
+                    <Table TItem="BootstrapClient.DataAccess.Models.Cangddzcszr6v2Entity" IsPagination="false" IsStriped="true" IsBordered="true"
+                           CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" PageItemsSource="new int [] { 300}"
+                           ShowSearch="true" ShowAdvancedSearch="true" IsFixedHeader="false" ShowColumnList="true" class="table-mesh" ShowExtendButtons="true" IsMultipleSelect="true"
+                           ShowToolbar="true" ShowAddButton="true" ShowEditButton="true" ShowDeleteButton="true" OnSaveAsync="OnSaveAsync6v2" OnQueryAsync="@OnQueryAsync6v2" ShowExportButton="true" @ref="TableCangddzcszr6v2">
+                        <CustomerSearchTemplate>
+                            @if (context is Cangddzcszr6v2SearchModel searchModel)
+                            {
+                                <Cangddzcszr6v2Search @bind-Value="@searchModel"></Cangddzcszr6v2Search>
+                            }
+                        </CustomerSearchTemplate>
+
+                    </Table>
+                }
+
+                  else if (_currentItem?.ID == 14 && _selectedCandaItem == 5)
+                {
+                    <Table TItem="BootstrapClient.DataAccess.Models.Cangddzcszr6v5Entity" IsPagination="false" IsStriped="true" IsBordered="true"
+                           CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" PageItemsSource="new int [] { 300}"
+                           ShowSearch="true" ShowAdvancedSearch="true" IsFixedHeader="false" ShowColumnList="true" class="table-mesh" ShowExtendButtons="true" IsMultipleSelect="true"
+                           ShowToolbar="true" ShowAddButton="true" ShowEditButton="true" ShowDeleteButton="true" OnSaveAsync="OnSaveAsync6v5" OnQueryAsync="@OnQueryAsync6v5" ShowExportButton="true" @ref="TableCangddzcszr6v5">
+                        <CustomerSearchTemplate>
+                            @if (context is Cangddzcszr6v5SearchModel searchModel)
+                            {
+                                <Cangddzcszr6v5Search @bind-Value="@searchModel"></Cangddzcszr6v5Search>
+                            }
+                        </CustomerSearchTemplate>
+
+                    </Table>
+                }
+                else if (_currentItem?.ID == 24 && _selectedCandaItem == 2)
+                {
+                    <Table TItem="BootstrapClient.DataAccess.Models.Cangddzcszr7v2Entity" IsPagination="false" IsStriped="true" IsBordered="true"
+                           CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" PageItemsSource="new int [] { 300}"
+                           ShowSearch="true" ShowAdvancedSearch="true" IsFixedHeader="false" ShowColumnList="true" class="table-mesh" ShowExtendButtons="true" IsMultipleSelect="true"
+                           ShowToolbar="true" ShowAddButton="true" ShowEditButton="true" ShowDeleteButton="true" OnSaveAsync="OnSaveAsync7v2" OnQueryAsync="@OnQueryAsync7v2" ShowExportButton="true" @ref="TableCangddzcszr7v2">
+                        <CustomerSearchTemplate>
+                            @if (context is Cangddzcszr7v2SearchModel searchModel)
+                            {
+                                <Cangddzcszr7v2Search @bind-Value="@searchModel"></Cangddzcszr7v2Search>
+                            }
+                        </CustomerSearchTemplate>
+
+                    </Table>
+                }
+
+                else if (_currentItem?.ID == 7 &&_selectedCandaItem == 4)
+                {
+                    <Table TItem="BootstrapClient.DataAccess.Models.Cangddzcszr7Entity" IsPagination="false" IsStriped="true" IsBordered="true"
+                           CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" PageItemsSource="new int [] { 300}"
+                           ShowSearch="true" ShowAdvancedSearch="true" IsFixedHeader="false" ShowColumnList="true" class="table-mesh" ShowExtendButtons="true" IsMultipleSelect="true"
+                           ShowToolbar="true" ShowAddButton="true" ShowEditButton="true" ShowDeleteButton="true" OnSaveAsync="OnSaveAsync7v4" OnQueryAsync="@OnQueryAsync7v4" ShowExportButton="true" @ref="TableCangddzcszr7">
+                        <CustomerSearchTemplate>
+                            @if (context is Cangddzcszr7SearchModel searchModel)
+                            {
+                                <Cangddzcszr7Search @bind-Value="@searchModel"></Cangddzcszr7Search>
+                            }
+                        </CustomerSearchTemplate>
+
+                    </Table>
+                }
+                
+
+                else if (_currentItem?.ID == 15 && _selectedCandaItem == 5)
+                {
+                    <Table TItem="BootstrapClient.DataAccess.Models.Cangddzcszr7v5Entity" IsPagination="false" IsStriped="true" IsBordered="true"
+                           CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" PageItemsSource="new int [] { 300}"
+                           ShowSearch="true" ShowAdvancedSearch="true" IsFixedHeader="false" ShowColumnList="true" class="table-mesh" ShowExtendButtons="true" IsMultipleSelect="true"
+                           ShowToolbar="true" ShowAddButton="true" ShowEditButton="true" ShowDeleteButton="true" OnSaveAsync="OnSaveAsync7v5" OnQueryAsync="@OnQueryAsync7v5" ShowExportButton="true" @ref="TableCangddzcszr7v5">
+                        <CustomerSearchTemplate>
+                            @if (context is Cangddzcszr7v5SearchModel searchModel)
+                            {
+                                <Cangddzcszr7v5Search @bind-Value="@searchModel"></Cangddzcszr7v5Search>
+                            }
+                        </CustomerSearchTemplate>
+
+                    </Table>
+                }
+                 else if (_currentItem?.ID == 25 &&_selectedCandaItem == 2)
+                {
+                    <Table TItem="BootstrapClient.DataAccess.Models.Cangddzcszr8v2Entity" IsPagination="false" IsStriped="true" IsBordered="true"
+                           CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" PageItemsSource="new int [] { 300}"
+                           ShowSearch="true" ShowAdvancedSearch="true" IsFixedHeader="false" ShowColumnList="true" class="table-mesh" ShowExtendButtons="true" IsMultipleSelect="true"
+                           ShowToolbar="true" ShowAddButton="true" ShowEditButton="true" ShowDeleteButton="true" OnSaveAsync="OnSaveAsync8v2" OnQueryAsync="@OnQueryAsync8v2" ShowExportButton="true" @ref="TableCangddzcszr8v2">
+                        <CustomerSearchTemplate>
+                            @if (context is Cangddzcszr8v2SearchModel searchModel)
+                            {
+                                <Cangddzcszr8v2Search @bind-Value="@searchModel"></Cangddzcszr8v2Search>
+                            }
+                        </CustomerSearchTemplate>
+
+                    </Table>
+                }
+
+                else if (_currentItem?.ID == 8 &&_selectedCandaItem == 4)
+                {
+                    <Table TItem="BootstrapClient.DataAccess.Models.Cangddzcszr8Entity" IsPagination="false" IsStriped="true" IsBordered="true"
+                           CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" PageItemsSource="new int [] { 300}"
+                           ShowSearch="true" ShowAdvancedSearch="true" IsFixedHeader="false" ShowColumnList="true" class="table-mesh" ShowExtendButtons="true" IsMultipleSelect="true"
+                           ShowToolbar="true" ShowAddButton="true" ShowEditButton="true" ShowDeleteButton="true" OnSaveAsync="OnSaveAsync8v4" OnQueryAsync="@OnQueryAsync8v4" ShowExportButton="true" @ref="TableCangddzcszr8">
+                        <CustomerSearchTemplate>
+                            @if (context is Cangddzcszr8SearchModel searchModel)
+                            {
+                                <Cangddzcszr8Search @bind-Value="@searchModel"></Cangddzcszr8Search>
+                            }
+                        </CustomerSearchTemplate>
+
+                    </Table>
+                }
+                else if (_currentItem?.ID == 16 && _selectedCandaItem == 5)
+                {
+                    <Table TItem="BootstrapClient.DataAccess.Models.Cangddzcszr8v5Entity" IsPagination="false" IsStriped="true" IsBordered="true"
+                           CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" PageItemsSource="new int [] { 300}"
+                           ShowSearch="true" ShowAdvancedSearch="true" IsFixedHeader="false" ShowColumnList="true" class="table-mesh" ShowExtendButtons="true" IsMultipleSelect="true"
+                           ShowToolbar="true" ShowAddButton="true" ShowEditButton="true" ShowDeleteButton="true" OnSaveAsync="OnSaveAsync8v5" OnQueryAsync="@OnQueryAsync8v5" ShowExportButton="true" @ref="TableCangddzcszr8v5">
+                        <CustomerSearchTemplate>
+                            @if (context is Cangddzcszr8v5SearchModel searchModel)
+                            {
+                                <Cangddzcszr8v5Search @bind-Value="@searchModel"></Cangddzcszr8v5Search>
+                            }
+                        </CustomerSearchTemplate>
+
+                    </Table>
+                }
+                <br />
+                @if (_currentItem != null)
+                {
+                    <div class="row g-3 form-inline">
+                        <div class="col-12">
+                            <Textarea Value="@_showValue" readonly ShowLabel="true" DisplayText="组包指令码" rows="13"></Textarea>
+                        </div>
+                        <div class="col-12 col-sm-4">
+                            <BootstrapInput Value="@_currentItem.XYID" readonly ShowLabel="true" DisplayText="协议编号"></BootstrapInput>
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+                            <Button Text="指令组包" Color="Color.Success" Icon="fa-fw fa-solid fa-floppy-disk" OnClick="OnClickCompound"></Button>
+                            <Button Text="单次发送" class="ms-3" OnClick="() => OnClickSend(_currentItem)"></Button>
+
+                        </div>
+                        <div class="col-12">
+                            <Console Items="_logMessages" ShowAutoScroll="true">
+                                <ItemTemplate>
+                                    @RenderItem(context)
+                                </ItemTemplate>
+                            </Console>
+                        </div>
+                    </div>
+                }
+            </BodyTemplate>
+        </Card>
+    </div>
+</div>
+
+<Table TItem="BootstrapClient.DataAccess.Models.Can3v2Entity" IsStriped="true" IsBordered="true" AutoRefreshInterval="2000" IsAutoRefresh="true"
+       CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" IsExtendButtonsInRowHeader="true" PageItemsSource="new int [] { 100,200 }"
+       ShowSearch="true" ShowAdvancedSearch="true" IsFixedHeader="true" ShowColumnList="true" class="d-none" ShowExtendButtons="true" IsMultipleSelect="true"
+       ShowToolbar="true" ShowAddButton="true" ShowEditButton="true" ShowDeleteButton="true" OnSaveAsync="OnSaveAsync" OnQueryAsync="@OnQueryAsync" ShowExportButton="true" @ref="TableCan3v2">
+    <CustomerSearchTemplate>
+        @if (context is Can3v2SearchModel searchModel)
+        {
+            <Can3v2Search @bind-Value="@searchModel"></Can3v2Search>
+        }
+    </CustomerSearchTemplate>
+
+
+
+    <ExportButtonDropdownTemplate>
+        <DownloadDropdown Context="context" ExportExcelAsync="ExportExcelAsync" DownloadFileName="@FileName" />
+    </ExportButtonDropdownTemplate>
+</Table>

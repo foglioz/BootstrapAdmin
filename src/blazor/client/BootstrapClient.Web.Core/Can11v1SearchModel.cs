@@ -73,7 +73,7 @@ public class Can11v1SearchModel : ITableSearchModel
     /// </summary>
     [Display(Name = "时间")]
     [AutoGenerateColumn(Sortable = true)]
-    public DateTime TIME { get; set; }
+    public DateTimeRangeValue TIME { get; set; }
 
 
 
@@ -112,7 +112,15 @@ public class Can11v1SearchModel : ITableSearchModel
             ret.Add(new SearchFilterAction(nameof(Can11v1Entity.FHZ), FHZ));
         }
 
-        
+        if (TIME.Start > DateTime.MinValue)
+        {
+            ret.Add(new SearchFilterAction(nameof(Canlog1v4Entity.Time), TIME.Start, FilterAction.GreaterThanOrEqual));
+        }
+
+        if (TIME.End > DateTime.MinValue)
+        {
+            ret.Add(new SearchFilterAction(nameof(Canlog1v4Entity.Time), TIME.End, FilterAction.LessThanOrEqual));
+        }
 
         return ret;
     }
@@ -127,7 +135,12 @@ public class Can11v1SearchModel : ITableSearchModel
         ZLDH = null;
         ZLMC = null;
         FHZ = null;
-       
+
+        TIME = new DateTimeRangeValue
+        {
+            Start = DateTime.Now.AddDays(-1),
+            End = DateTime.Now
+        };
 
     }
 }

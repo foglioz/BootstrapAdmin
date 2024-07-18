@@ -1,0 +1,158 @@
+﻿// Copyright (c) Argo Zhang (argo@163.com). All rights reserved.
+// Licensed under the LGPL License, Version 3.0. See License.txt in the project root for license information.
+// Website: https://admin.blazor.zone
+
+using BootstrapClient.DataAccess.Models;
+using BootstrapClient.Web.Core;
+using PetaPoco;
+
+namespace BootstrapClient.Web.Shared.Pages;
+/// <summary>
+/// 
+/// </summary>
+public partial class Canlog3v2
+{
+    [Inject]
+    [NotNull]
+    private ICanlog3v2? Canlog3v2Service { get; set; }
+
+    [Inject]
+    [NotNull]
+    private ToastService? ToastService { get; set; }
+
+    [Inject]
+    [NotNull]
+    private DownloadService? DownloadService { get; set; }
+
+    [Inject]
+    [NotNull]
+    private ITableExport? ExcelExport { get; set; }
+
+    [NotNull]
+    private ITableSearchModel CustomerSearchModel { get; set; } = new Canlog3v2SearchModel();
+
+    private IEnumerable<Canlog3v2Entity>? Data { get; set; }
+
+    [NotNull]
+    private Table<Canlog3v2Entity>? TableCanlog3v2 { get; set; }
+
+    private Task<bool> OnSaveAsync(Canlog3v2Entity itema, ItemChangedType itemChangedType)
+    {
+        var ret = Canlog3v2Service.SaveAsync(itema);
+        return Task.FromResult(ret);
+    }
+
+
+    private Task<QueryData<Canlog3v2Entity>> OnQueryAsync(QueryPageOptions options)
+    {
+        // 拼接数据库查询条件
+        var sql = new Sql("SELECT * from CANAPIDPQ2LOG");
+        foreach (var searchs in options.CustomerSearches)
+        {
+            var f = searchs.GetFilterConditions();
+            if (f.FilterAction == FilterAction.GreaterThanOrEqual)
+            {
+                sql.Where($"{f.FieldKey} >= @0", f.FieldValue);
+            }
+            else if (f.FilterAction == FilterAction.LessThanOrEqual)
+            {
+                sql.Where($"{f.FieldKey} <= @0", f.FieldValue);
+            }
+            else if (f.FilterAction == FilterAction.Contains)
+            {
+                sql.Where($"{f.FieldKey} like @0", $"%{f.FieldValue}%");
+            }
+            else
+            {
+                sql.Where($"{f.FieldKey} = @0", f.FieldValue);
+            }
+        }
+        if (!string.IsNullOrEmpty(options.SortName))
+        {
+            sql.OrderBy($"{options.SortName} {options.SortOrder}");
+        }
+        var items = Canlog3v2Service.GetItemsByPageIndex(options.PageIndex, options.PageItems, sql);
+
+        // 保存数据用于下载
+        Data = items.Items;
+
+        var ret = new QueryData<Canlog3v2Entity>()
+        {
+            Items = items.Items,
+            TotalCount = int.Parse(items.TotalItems.ToString()),
+            IsAdvanceSearch = options.CustomerSearches.Any()
+        };
+        return Task.FromResult(ret);
+    }
+
+    //private Task ExportExcelAsync()
+    //{
+    //    return Task.CompletedTask;
+    //}
+
+
+    private async Task ExportExcelAsync(ITableExportContext<Canlog3v2Entity> context)
+    {
+        var sql = new Sql(" SELECT * from CANAPIDPQ2LOG ");
+
+        var options = context.BuildQueryPageOptions();
+        foreach (var searchs in options.CustomerSearches)
+        {
+            var f = searchs.GetFilterConditions();
+            if (f.FilterAction == FilterAction.GreaterThanOrEqual)
+            {
+                sql.Where($"{f.FieldKey} >= @0", f.FieldValue);
+            }
+            else if (f.FilterAction == FilterAction.Contains)
+            {
+                sql.Where($"{f.FieldKey} like @0", $"%{f.FieldValue}%");
+            }
+            else if (f.FilterAction == FilterAction.LessThanOrEqual)
+            {
+                sql.Where($"{f.FieldKey} <= @0", f.FieldValue);
+            }
+            else
+            {
+                sql.Where($"{f.FieldKey} = @0", f.FieldValue);
+            }
+        }
+
+        var data = Canlog3v2Service.GetAll(sql);
+        if (data != null)
+        {
+            var exportTitle = "导出 Excel 操作";
+            var option = new ToastOption
+            {
+                Title = exportTitle,
+                Category = ToastCategory.Information,
+                Content = "正在导出 Excel 请稍等"
+            };
+            await ToastService.Show(option);
+
+            var ret = await ExcelExport.ExportExcelAsync(data, TableCanlog3v2.Columns, $"CANAPIDPQ2LOG-{DateTime.Now:yyyyMMddHHmmss}.xlsx");
+
+            option = new ToastOption
+            {
+                Title = exportTitle,
+                Category = ret ? ToastCategory.Success : ToastCategory.Error,
+                Content = ret ? "文件下载成功" : "文件下载失败"
+            };
+            await ToastService.Show(option);
+        }
+        else
+        {
+            await ToastService.Information("文件下载", "请先查询数据");
+        }
+    }
+
+
+
+    private string FileName => $"CANAPIDPQ2LOG-{DateTime.Now:yyyyMMddHHmmss}.xlsx";
+
+}
+
+
+
+
+
+

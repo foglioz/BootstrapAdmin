@@ -31,7 +31,7 @@ internal class Rs4222Service : IRs4222
     public void Truncate()
     {
         using var db = DBManager.CreateClient();
-        db.Execute("truncate table Rs4222ZLPZ ");
+        db.Execute("truncate table Rs422ZLPZ ");
     }
 
 

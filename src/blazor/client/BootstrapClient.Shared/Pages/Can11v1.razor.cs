@@ -57,7 +57,7 @@ public partial class Can11v1
     private Task<QueryData<Can11v1Entity>> OnQueryAsync(QueryPageOptions options)
     {
         // 拼接数据库查询条件
-        var sql = new Sql("SELECT * from CANLOG");
+        var sql = new Sql("SELECT * from CANLOG order by ID desc");
         foreach (var searchs in options.CustomerSearches)
         {
             var f = searchs.GetFilterConditions();
@@ -106,31 +106,26 @@ public partial class Can11v1
     {
         var sql = new Sql(" SELECT * from CANLOG ");
 
+
         var options = context.BuildQueryPageOptions();
         foreach (var searchs in options.CustomerSearches)
         {
-            var filter = searchs.GetFilterConditions();
-            if (filter.Filters != null)
+            var f = searchs.GetFilterConditions();
+            if (f.FilterAction == FilterAction.GreaterThanOrEqual)
             {
-                foreach (var f in filter.Filters)
-                {
-                    if (f.FilterAction == FilterAction.GreaterThanOrEqual)
-                    {
-                        sql.Where($"{f.FieldKey} >= @0", f.FieldValue);
-                    }
-                    else if (f.FilterAction == FilterAction.Contains)
-                    {
-                        sql.Where($"{f.FieldKey} like @0", $"%{f.FieldValue}%");
-                    }
-                    else if (f.FilterAction == FilterAction.LessThanOrEqual)
-                    {
-                        sql.Where($"{f.FieldKey} <= @0", f.FieldValue);
-                    }
-                    else
-                    {
-                        sql.Where($"{f.FieldKey} = @0", f.FieldValue);
-                    }
-                }
+                sql.Where($"{f.FieldKey} >= @0", f.FieldValue);
+            }
+            else if (f.FilterAction == FilterAction.Contains)
+            {
+                sql.Where($"{f.FieldKey} like @0", $"%{f.FieldValue}%");
+            }
+            else if (f.FilterAction == FilterAction.LessThanOrEqual)
+            {
+                sql.Where($"{f.FieldKey} <= @0", f.FieldValue);
+            }
+            else
+            {
+                sql.Where($"{f.FieldKey} = @0", f.FieldValue);
             }
         }
 
@@ -146,7 +141,7 @@ public partial class Can11v1
             };
             await ToastService.Show(option);
 
-            var ret = await ExcelExport.ExportAsync(data, TableCan11v1.Columns, $"CANLOG-{DateTime.Now:yyyyMMddHHmmss}.xlsx");
+            var ret = await ExcelExport.ExportExcelAsync(data, TableCan11v1.Columns, $"CANLOG-{DateTime.Now:yyyyMMddHHmmss}.xlsx");
 
             option = new ToastOption
             {

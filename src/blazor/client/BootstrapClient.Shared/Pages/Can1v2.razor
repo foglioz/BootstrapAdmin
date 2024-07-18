@@ -1,0 +1,76 @@
+﻿@using BootstrapClient.Web.Core
+@using BootstrapClient.Web.Shared.Components
+@page "/Can1v2"
+<div>
+    <Console Items="_logMessages" ShowAutoScroll="true">
+        <ItemTemplate>
+            @RenderItem(context)
+        </ItemTemplate>
+    </Console>
+</div>
+<br />
+
+<Table TItem="BootstrapClient.DataAccess.Models.Can1v2Entity" IsStriped="true" IsBordered="true" AutoRefreshInterval="1000" IsAutoRefresh="true" AllowResizing="true" AllowDragColumn="true"
+       CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" IsExtendButtonsInRowHeader="true" PageItemsSource="new int [] { 200 }"
+       ShowSearch="true" ShowAdvancedSearch="true" IsFixedHeader="true" ShowColumnList="true" class="table-mesh" ShowExtendButtons="true" IsMultipleSelect="true"
+       ShowToolbar="true" ShowAddButton="true" ShowEditButton="true" ShowDeleteButton="true" OnSaveAsync="OnSaveAsync" OnQueryAsync="@OnQueryAsync" OnDeleteAsync="OnDeleteAsync" ShowExportButton="true" @ref="TableCan1v2">
+    <CustomerSearchTemplate>
+        @if (context is Can1v2SearchModel searchModel)
+        {
+            <Can1v2Search @bind-Value="@searchModel"></Can1v2Search>
+        }
+    </CustomerSearchTemplate>
+    <TableColumns>
+        <TableColumn @bind-Field="@context.GCZ">
+            <Template Context="v">
+                @if (v.Row.GCZ2 == 1)
+                {
+                    <span class="text-danger" style="font-weight: bold;">@v.Value</span>
+                }
+                else
+                {
+                    <span>@v.Value</span>
+                }
+            </Template>
+        </TableColumn>
+        <TableColumn @bind-Field="@context.Time">
+            <Template Context="v">
+                @if (v.Row.GCZ2 == 1)
+                {
+                    <span class="text-danger" style="font-weight: bold;">@v.Value</span>
+                }
+                else
+                {
+                    <span>@v.Value</span>
+                }
+            </Template>
+        </TableColumn>
+        <TableColumn @bind-Field="@context.BJD" Visible="false">
+            <Template Context="v">
+                <div class="table-cell">
+                    @if (true)
+                    {
+                        <Light Color="Color.None"></Light>
+                    }
+                    @*                     else
+                    {
+                    <Light Color="Color.Danger"></Light>
+                    }
+                    *@
+                </div>
+            </Template>
+        </TableColumn>
+    </TableColumns>
+    <TableToolbarTemplate>
+        <TableToolbarButton TItem="BootstrapClient.DataAccess.Models.Can1v2Entity" Color="Color.Success" Icon="fa-fw fa-solid fa-floppy-disk" Text="重置工程值与原始值16" OnClickCallback="@ResetGcz" />
+       
+    </TableToolbarTemplate>
+    <TableExtensionToolbarTemplate>
+        <a href="../tools/CANhaishao20240612.xlsx" class="btn btn-secondary" target="_blank"><i class="fa fa-file"></i><span>模板下载</span></a>
+        <ButtonUpload TValue="string" BrowserButtonText="参数导入" ShowUploadFileList="false" BrowserButtonClass="btn-secondary" OnChange="OnClickImportButton" />
+        
+    </TableExtensionToolbarTemplate>
+    <ExportButtonDropdownTemplate>
+        <DownloadDropdown Context="context" ExportExcelAsync="ExportExcelAsync" DownloadFileName="@FileName" />
+    </ExportButtonDropdownTemplate>
+</Table>

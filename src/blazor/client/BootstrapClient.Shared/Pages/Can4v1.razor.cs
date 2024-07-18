@@ -39,7 +39,7 @@ public partial class Can4v1
 
     private List<Can4v1Entity> _items = new();
 
-    private Can4v1Entity? _currentItem;
+ 
 
     
 

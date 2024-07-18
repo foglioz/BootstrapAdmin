@@ -161,5 +161,23 @@ public class Can4v1Entity
     [Display(Name = "返回值长度")]
     [AutoGenerateColumn(Sortable = true)]
     public int? FHCD { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "同步字")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? CANTBZ { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "方式字")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? CANFSZ { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "协议编号")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? XYBH { get; set; }
 
 }

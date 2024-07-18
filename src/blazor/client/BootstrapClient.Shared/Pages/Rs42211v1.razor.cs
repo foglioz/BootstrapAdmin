@@ -57,7 +57,7 @@ public partial class Rs42211v1
     private Task<QueryData<Rs42211v1Entity>> OnQueryAsync(QueryPageOptions options)
     {
         // 拼接数据库查询条件
-        var sql = new Sql("SELECT * from RS422LOG");
+        var sql = new Sql("SELECT * from RS422LOG order by ID desc");
         foreach (var searchs in options.CustomerSearches)
         {
             var f = searchs.GetFilterConditions();
@@ -104,7 +104,7 @@ public partial class Rs42211v1
 
     private async Task ExportExcelAsync(ITableExportContext<Rs42211v1Entity> context)
     {
-        var sql = new Sql(" SELECT * from RS422LOG ");
+        var sql = new Sql(" SELECT * from RS422LOG order by ID desc");
 
         var options = context.BuildQueryPageOptions();
         foreach (var searchs in options.CustomerSearches)

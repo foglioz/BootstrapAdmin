@@ -90,7 +90,7 @@ public partial class Can10v1
 
                     if (_currentItem != null)
                     {
-                        var item = Can11v1Service.GetItemsByZldh(_currentItem.CSDH);
+                        var item = Can11v1Service.GetItemsByZldh(_currentItem.CSDH,_currentItem.XYID);
                         var fhzall = item.FHZ;//带空格
                         var fhzall3 = item.FHZ!.Replace(" ", "");
                         var message = $"<div class=\"msg-send\"><span class=\"text-success\">{item.TIME}</span> </div><div class=\"msg-send\"><span class=\"text-success\">CAN接口： {item.CANJK} </span> </div><div class=\"msg-send\"><span>指令名称： {item.ZLMC} </span>   <span>指令代号： {item.ZLDH}</span></div><div class=\"msg-send\"><span>返回数据： {fhzall} </span>   </div><div class=\"msg-send\"><span>按照CAN通讯解包帧： </span>   </div>";

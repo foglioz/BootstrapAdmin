@@ -118,7 +118,13 @@ public class Can6v1Entity
     [Display(Name = "描述")]
     [AutoGenerateColumn(Sortable = true)]
     public string? description { get; set; }
-
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "协议ID")]
+    [AutoGenerateColumn(Sortable = true)]
+    [NotNull]
+    public string? XYID { get; set; }
 
 
     /// <summary>

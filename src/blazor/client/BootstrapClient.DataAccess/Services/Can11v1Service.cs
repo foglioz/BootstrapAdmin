@@ -73,19 +73,19 @@ internal class Can11v1Service : ICan11v1
     /// 
     /// </summary>
     /// <returns></returns>
-    public List<Can11v1Entity> GetItemsById(int id)
+    public List<Can11v1Entity> GetItemsById(int id, string zlmc, string xyid)
     {
         using var db = DBManager.CreateClient();
-        return db.Fetch<Can11v1Entity>("select top 10 * from CANLOG where YID = @0 order by TIME desc", id);
+        return db.Fetch<Can11v1Entity>("select top 10 * from CANLOG where YID = @0 and XYID = @1 and zlmc = @2 order by TIME desc", id, xyid, zlmc);
     }
 
     /// <summary>
     /// 
     /// </summary>
     /// <returns></returns>
-    public Can11v1Entity? GetItemsByZldh(string zldh)
+    public Can11v1Entity? GetItemsByZldh(string zldh, string xyid)
     {
         using var db = DBManager.CreateClient();
-        return db.FirstOrDefault<Can11v1Entity>("select top 1 * from CANLOG where ZLDH = @0 and ZLZB='返回指令：' order by TIME desc", zldh);
+        return db.FirstOrDefault<Can11v1Entity>("select top 1 * from CANLOG where ZLDH = @0 and ZLZB='返回指令：'and FHZ IS NOT NULL and XYID =@1 order by TIME desc", zldh, xyid);
     }
 }

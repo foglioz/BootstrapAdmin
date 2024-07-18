@@ -50,6 +50,10 @@
         margin: 0 -1rem -2rem -1rem;
     }
 
+.layout {
+    --bb-layout-sidebar-width: 264px;
+}
+
 .layout-drawer {
     padding: 13px;
     margin-right: -1rem;

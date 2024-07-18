@@ -1,0 +1,21 @@
+﻿@using BootstrapClient.Web.Core
+@using BootstrapClient.Web.Shared.Components
+@page "/Can11v2"
+
+<Table TItem="BootstrapClient.DataAccess.Models.Can11v2Entity" IsPagination="true" IsStriped="true" IsBordered="true" IsAutoRefresh="true"
+       CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" IsExtendButtonsInRowHeader="true" PageItemsSource="new int [] { 10, 20, 40, 80,100,200}"
+       ShowSearch="true" ShowAdvancedSearch="true" IsFixedHeader="true" ShowColumnList="true" class="table-mesh" ShowExtendButtons="true" IsMultipleSelect="true"
+       ShowToolbar="true" ShowAddButton="true" ShowEditButton="true" ShowDeleteButton="true" OnSaveAsync="OnSaveAsync" OnQueryAsync="@OnQueryAsync" OnDeleteAsync="OnDeleteAsync" ShowExportButton="true" @ref="TableCan11v2">
+    <CustomerSearchTemplate>
+        @if (context is Can11v2SearchModel searchModel)
+        {
+            <Can11v2Search @bind-Value="@searchModel"></Can11v2Search>
+        }
+    </CustomerSearchTemplate>
+    <TableToolbarTemplate>
+        <TableToolbarPopConfirmButton TItem="BootstrapClient.DataAccess.Models.Can11v2Entity" Color="Color.Warning" Icon="fa-fw fa-solid fa-floppy-disk" Text="删除所有数据" OnConfirmCallback="@OnDeleteAsyncAll" />
+    </TableToolbarTemplate>
+    <ExportButtonDropdownTemplate>
+        <DownloadDropdown Context="context" ExportExcelAsync="ExportExcelAsync" DownloadFileName="@FileName" />
+    </ExportButtonDropdownTemplate>
+</Table>

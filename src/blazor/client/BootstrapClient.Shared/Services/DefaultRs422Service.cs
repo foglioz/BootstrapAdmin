@@ -4,6 +4,7 @@
 
 using BootstrapClient.DataAccess.Models;
 using BootstrapClient.Web.Core;
+using BootstrapClient.Web.Shared.Pages;
 using BootstrapClient.Web.Shared.Utils;
 using Microsoft.Extensions.Logging;
 using System;
@@ -29,8 +30,8 @@ class DefaultRs422Service : IRs422Service, IDisposable
 
     public bool IsConnected => _clients.Count > 0 && _clients.Values.Any(i => i.Client.IsConnected);
 
-    //private readonly IRs4221v1 _Rs4221v1Service;
-    //private readonly IRs4226v1 _Rs4226v1Service;
+    private readonly IRs4221v1 _rs4221v1Service;
+    private readonly IRs4222v1 _rs4222v1Service;
     //private readonly IRs4227v1 _Rs4227v1Service;
     //private readonly IRs4222v1 _Rs4222v1Service;
     //private readonly IRs4228v1 _Rs4228v1Service;
@@ -43,10 +44,12 @@ class DefaultRs422Service : IRs422Service, IDisposable
     //private readonly IRs422log5 _Rs422log5Service;
     //private readonly IRs422log7 _Rs422log7Service;
 
-    //private readonly List<Rs422gzpz1Entity> _gzItems = [];
+    private readonly List<Rs422gzpz1Entity> _gzItems = [];
+    private readonly List<Rs422ecdhpz1Entity> _ecItems = [];
+    private readonly List<Rs422gzzmspz1Entity> _zmItems = [];
 
-    //private List<Rs4221v1Entity> Rs4221v1Items = [];
-    //private List<Rs4226v1Entity> Rs4226v1Items = [];
+    private List<Rs4221v1Entity> Rs4221v1Items = [];
+    private List<Rs4222v1Entity> Rs4222v1Items = [];
     //private List<Rs4227v1Entity> Rs4227v1Items = [];
     //private List<Rs4222v1Entity> Rs4222v1Items = [];
     //private List<Rs4228v1Entity> Rs4228v1Items = [];
@@ -55,14 +58,20 @@ class DefaultRs422Service : IRs422Service, IDisposable
 
     private readonly ILogger<DefaultRs422Service> _logger;
 
-    public DefaultRs422Service(IRs42211v1 log, ILogger<DefaultRs422Service> logger)
+    public DefaultRs422Service(IRs42211v1 log, IRs422gzpz1 gzService, IRs422ecdhpz1 ecService, IRs422gzzmspz1 zmService, IRs4221v1 rs4221v1Service, IRs4222v1 rs4222v1Service, ILogger<DefaultRs422Service> logger)
     {
         _logger = logger;
         _log1 = log;
+        _rs4221v1Service = rs4221v1Service;
+        _rs4222v1Service = rs4222v1Service;
+
+        _gzItems.AddRange(gzService.GetAll(new PetaPoco.Sql("select * from RS422GZPZ")).Where(i => i.YXX));
+        _ecItems.AddRange(ecService.GetAll(new PetaPoco.Sql("select * from RS422RCDHPZ")).Where(i => i.YXX));
+        _zmItems.AddRange(zmService.GetAll(new PetaPoco.Sql("select * from RS422GZZMSPZ")).Where(i => i.YXX));
 
 
-        //_gzItems.AddRange(gzService.GetAll(new PetaPoco.Sql("select * from Rs422GZPZ")).Where(i => i.YXX));
-
+        Rs4221v1Items = _rs4221v1Service.GetAll(new PetaPoco.Sql("select * from RS422APIDQ"));//Rs4221v1 常规遥测1(快帧) C0
+        Rs4222v1Items = _rs4222v1Service.GetAll(new PetaPoco.Sql("select * from RS422APIDS"));//Rs4222v1 常规遥测2(慢帧) C1
 
 
         Task.Run(DoTask);
@@ -175,26 +184,28 @@ class DefaultRs422Service : IRs422Service, IDisposable
                     TIME = DateTime.Now,
                     YID = item.ID,
                     ZLDH = item.SIDN,
-                    ZLMC = item.SNAME,
+                    ZLMC = item.ZLMC,
                     ZLZB = $"发送指令：",
                     FHZ = $"{item.ZLZB}",
-                    RS422JK = $"{v.Item.RS422MC} {v.Item.RS422IP}:{v.Item.RS422PORT}"
+                    RS422JK = $"{v.Item.RS422MC} {v.Item.RS422IP}:{v.Item.RS422PORT}",
+                    XYID = item.XYBH
                 });
 
 
                 if (item.MessageLength > 0)
                 {
-                    var receiveData = await v.Client.Receive(d => item.MessageLength, new CancellationTokenSource(1000).Token);
+                    var receiveData = await v.Client.Receive(d => item.MessageLength, new CancellationTokenSource(2000).Token);
                     var message = MessageHelper.ConvertToHexString(receiveData.ToArray());
                     _log1.SaveAsync(new Rs42211v1Entity()
                     {
                         TIME = DateTime.Now,
                         YID = item.ID,
                         ZLDH = item.SIDN,
-                        ZLMC = item.SNAME,
+                        ZLMC = item.ZLMC,
                         RS422JK = $"{v.Item.RS422MC} {v.Item.RS422IP}:{v.Item.RS422PORT}",
                         ZLZB = $"返回指令：",
-                        FHZ = message
+                        FHZ = message,
+                        XYID = item.XYBH
                     });
 
                     // 解包
@@ -209,27 +220,130 @@ class DefaultRs422Service : IRs422Service, IDisposable
         // 先解析数据包，再解包
         // 转换 2 进制
         var data = new StringBuilder();
-        var id = "";
-        //for (int i = 0; i < message.Length; i += 26)
-        //{
-        //    var segs = message.Substring(i, 26);
-        //    var segString = segs[10..];
-        //    id = segs[2..10];
-        //    for (int index = 0; index < segString.Length; index += 2)
-        //    {
-        //        data.Append(Convert.ToString(Convert.ToInt32(segString.Substring(index, 2), 16), 2).PadLeft(8, '0'));
-        //    }
-        //}
 
+        for (int i = 0; i < message.Length; i += 2)
+        {
+            var segs = message.Substring(i, 2);
+            var segString = segs[0..];
+
+            for (int index = 0; index < segString.Length; index += 2)
+            {
+                data.Append(Convert.ToString(Convert.ToInt32(segString.Substring(index, 2), 16), 2).PadLeft(8, '0'));
+            }
+        }
+        var id = message[4..8];
         var binDataString = data.ToString();
+        //获取实时显示C0 
+        var rs4221v1Item = Rs4221v1Items.Last();
+        //获取实时显示C1 
+        var rs4222v1Item = Rs4222v1Items.Last();
+        //var apidysz = "";
+        //if (id == "C0")//区分 单帧还是 多帧
+        //{
+        //    apidysz = binDataString.Substring(0, 10); //用来区分数据包返回值属于APID 单帧
+        //}
+        //var apid16 = Convert.ToString(Convert.ToInt32(apidysz, 2), 16);//转换16进制
 
+        if (id == "0525")//C0 工作APIID 常规遥测1 C0
+        {
+
+            //获取协议ID1
+            var xyid1c0 = rs4221v1Item.XYID;
+
+
+
+            if (xyid1c0 == "1")
+            {
+                if (binDataString.Length < (rs4221v1Item.bitsLength + rs4221v1Item.bitsStart))
+                {
+                    return;
+                }
+
+                foreach (var item in Rs4221v1Items)
+                {
+                    var a1 = binDataString.Substring(item.bitsStart, item.bitsLength);
+                    string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
+                    item.YSZ16 = ysz16;
+
+                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info);
+                    if (item.GCZ != gcz)
+                    {
+                        item.GCZ = gcz;
+                        item.GCZ2 = 1;
+                        item.Time = DateTime.Now;
+                    }
+                    else
+                    {
+                        item.GCZ2 = 0;
+                    }
+                }
+                // 批量更新数据库
+                _rs4221v1Service.Update(Rs4221v1Items);
+                //存储历史LOG记录
+
+                //Canlog1Entity log = new();
+
+                //log.APID_00C0 = $"00C0";
+
+                //log.SID_00C0 = Can1v1Items[1].GCZ;
+
+
+
+
+
+                //log.Time = DateTime.Now;
+                //_canlog1Service.SaveAsync(log);
+            }
+
+
+
+
+
+
+        }
+
+
+        else if (id == "0526")
+        {
+            //获取协议ID1
+            var xyid1c0 = rs4222v1Item.XYID;
+            if (xyid1c0 == "1")
+            {
+                if (binDataString.Length < (rs4222v1Item.bitsLength + rs4222v1Item.bitsStart))//456  152 390
+                {
+                    return;
+                }
+
+                foreach (var item in Rs4222v1Items)
+                {
+                    var a1 = binDataString.Substring(item.bitsStart, item.bitsLength);
+                    string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
+                    item.YSZ16 = ysz16;
+
+                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info);
+                    if (item.GCZ != gcz)
+                    {
+                        item.GCZ = gcz;
+                        item.GCZ2 = 1;
+                        item.Time = DateTime.Now;
+                    }
+                    else
+                    {
+                        item.GCZ2 = 0;
+                    }
+
+                }
+                // 批量更新数据库
+                _rs4222v1Service.Update(Rs4222v1Items);
+            }
+        }
 
     }
 
     private string CalcGCZ(int cllx, string a1, string clbf, string state_info)
     {
         var gcz = "";
-        var ysz16 = Convert.ToString(Convert.ToInt32(a1, 2), 16);
+        var ysz16 = Convert.ToInt32(a1, 2).ToString("X");
         var ysz10 = Convert.ToInt32(a1, 2);
         if (cllx == 20)//处理类型 10进制
         {
@@ -269,7 +383,7 @@ class DefaultRs422Service : IRs422Service, IDisposable
         }
         else if (cllx == 24)//处理类型16进制uint_hex
         {
-            gcz = ysz16;
+            gcz = Convert.ToInt32(a1, 2).ToString("X");
         }
         else if (cllx == 25)//处理类型
         {
@@ -280,11 +394,27 @@ class DefaultRs422Service : IRs422Service, IDisposable
         }
         else if (cllx == 27)//处理类型10进制 电推进工作模式字
         {
-            //var item = _gzItems.Find(i => i.GZDH == ysz10);
-            //if (item != null)//根据GZDH 参数 对应名称
-            //{
-            //    gcz = item.GZMC;//工字模式名称
-            //}
+            var item = _gzItems.Find(i => i.GZDH == ysz16);
+            if (item != null)//根据GZDH 参数 对应名称
+            {
+                gcz = item.GZMC;//工字模式名称
+            }
+        }
+        else if (cllx == 271)//处理类型16进制 二次点火故障类型
+        {
+            var item = _ecItems.Find(i => i.GZDH == ysz16);
+            if (item != null)//根据GZDH 参数 对应名称
+            {
+                gcz = item.GZMC;//工字模式名称
+            }
+        }
+        else if (cllx == 272)//处理类型16进制 
+        {
+            var item = _zmItems.Find(i => i.GZDH == ysz16);
+            if (item != null)//根据GZDH 参数 对应名称
+            {
+                gcz = item.GZMC;//工字模式名称
+            }
         }
         else if (cllx == 28)//处理类型 10进制  判断类型
         {
@@ -320,6 +450,38 @@ class DefaultRs422Service : IRs422Service, IDisposable
                 gcz = ysz10.ToString();
             }
 
+
+        }
+        else if (cllx == 30)//处理类型 10进制  判断类型
+        {
+            var r = Convert.ToInt32(a1, 2);
+            var a = ((r >> 12) & 0x000F) + 2020; var b = (r >> 8) & 0x000F; var c = (r >> 3) & 0x001F; var d = r & 0x0007;
+
+            gcz = a + "  - " + b + "  - " + c + "  - " + d;
+
+        }
+        else if (cllx == 31)//处理类型 10进制  判断类型
+        {
+            float clbfk0 = 0f;
+            float clbfk1 = 0f;
+            if (clbf?.Contains(';') ?? false)
+            {
+                var segs = clbf.Split(';').Where(i => i.Contains('=')).Select(i => i.Split('=').LastOrDefault()).ToList();
+                if (segs.Count > 0 && float.TryParse(segs[0], out var k0))
+                {
+                    clbfk0 = k0;
+                }
+                if (segs.Count > 1 && float.TryParse(segs[1], out var k1))
+                {
+                    clbfk1 = k1;
+                }
+                var jsgcz = Convert.ToInt16(ysz16, 16) * clbfk1 + clbfk0;
+                gcz = jsgcz.ToString();
+            }
+            else
+            {
+                gcz = "0";
+            }
 
         }
         return gcz;

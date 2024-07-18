@@ -74,6 +74,14 @@ public class Rs42211v1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
+    [Display(Name = "通讯协议ID")]
+    [AutoGenerateColumn(Sortable = true)]
+    [NotNull]
+    public string? XYID { get; set; }
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
     [Display(Name = "时间")]
     [AutoGenerateColumn(Sortable = true)]
     public DateTime TIME { get; set; }

@@ -23,7 +23,7 @@ class SamplesTcpClientService(ILogger<SamplesTcpClientService> logger) : ISample
 
     public bool IsRunning { get; private set; }
 
-    private int _sampleInterval = 2000;
+    private int _sampleInterval = 500;
 
     private readonly ConcurrentDictionary<string, ITcpClientService> _clientCache = new();
 
@@ -64,7 +64,6 @@ class SamplesTcpClientService(ILogger<SamplesTcpClientService> logger) : ISample
                         try
                         {
                             await ConnectAsync(client, entity.IPADD, entity.PORT, _cancellationTokenSource.Token);
-                            await Task.Delay(600);
 
                             if (client.IsConnected)
                             {

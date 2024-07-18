@@ -4,8 +4,8 @@
 
 
 
-<Table TItem="BootstrapClient.DataAccess.Models.Can4v1Entity" IsStriped="true" IsBordered="true" AutoRefreshInterval="2000" IsAutoRefresh="true"
-       CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" IsExtendButtonsInRowHeader="true" PageItemsSource="new int [] { 200 }"
+<Table TItem="BootstrapClient.DataAccess.Models.Can4v1Entity" IsPagination="true"  IsStriped="true" IsBordered="true" AutoRefreshInterval="2000" IsAutoRefresh="true"
+       CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" IsExtendButtonsInRowHeader="true" PageItemsSource="new int [] { 20,80,100,150 }"
        ShowSearch="true" ShowAdvancedSearch="true" IsFixedHeader="true" ShowColumnList="true"  ShowExtendButtons="true" IsMultipleSelect="true"
        ShowToolbar="true" ShowAddButton="true" ShowEditButton="true" ShowDeleteButton="true" OnDeleteAsync="OnDeleteAsync" OnSaveAsync="OnSaveAsync" OnQueryAsync="@OnQueryAsync" ShowExportButton="true" @ref="TableCan4v1">
     <CustomerSearchTemplate>

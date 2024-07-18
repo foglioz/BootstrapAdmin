@@ -36,11 +36,9 @@ class DefaultPIDService(
 
     public string? VoltageSetValue { get; set; }
 
-    public int SetCycleValue { get; set; } = 550;
+    public int SetCycleValue { get; set; } = 200;
 
     public bool IsRunning => _isRunning;
-
-    private readonly int _loopInterval = 1000;
 
     private readonly int _deviceIOInterval = 200;
 
@@ -60,34 +58,7 @@ class DefaultPIDService(
         try
         {
             await _client.ConnectAsync(host, port, cancellationToken);
-            await Task.Delay(_deviceIOInterval, cancellationToken);
             await ReadStatus(cancellationToken);
-
-            //_ = Task.Run(async () =>
-            //{
-            //    _cancellationTokenSource ??= new();
-            //    while (_cancellationTokenSource is { IsCancellationRequested: false })
-            //    {
-            //        // 查询是否打开
-            //        _locker.WaitOne();
-
-            //        if (IsOpen is true)
-            //        {
-            //            try
-            //            {
-            //                _readCancellationTokenSource ??= new();
-            //                using var linkToken = CancellationTokenSource.CreateLinkedTokenSource(_readCancellationTokenSource.Token, _cancellationTokenSource.Token);
-            //                await Task.Delay(_deviceIOInterval, linkToken.Token);
-            //                await ReadStatus(linkToken.Token);
-            //            }
-            //            catch (OperationCanceledException) { }
-            //        }
-            //        else
-            //        {
-            //            await Task.Delay(_loopInterval, cancellationToken);
-            //        }
-            //    }
-            //}, cancellationToken);
         }
         catch (OperationCanceledException) { }
     }
@@ -95,7 +66,6 @@ class DefaultPIDService(
     private async Task ReadStatus(CancellationToken cancellationToken)
     {
         await _client.SendAsync(MessageHelper.GetBytes(":OUTP1?\r"));
-        await Task.Delay(_deviceIOInterval, cancellationToken);
 
         //读取电源是否打开输出
         var buffer = await Read(cancellationToken);
@@ -107,19 +77,15 @@ class DefaultPIDService(
             {
                 // 设置电流值
                 await ReadSetValuesCur(cancellationToken);
-                await Task.Delay(_deviceIOInterval, cancellationToken);
 
                 // 设置电压
                 await ReadSetValuesVol(cancellationToken);
-                await Task.Delay(_deviceIOInterval, cancellationToken);
 
                 // 实时电流值
                 await ReadCurrentValuesCur(cancellationToken);
-                await Task.Delay(_deviceIOInterval, cancellationToken);
 
                 // 实时电压
                 await ReadCurrentValuesVol(cancellationToken);
-                await Task.Delay(_deviceIOInterval, cancellationToken);
             }
             catch (OperationCanceledException) { }
         }
@@ -134,7 +100,6 @@ class DefaultPIDService(
     {
         // 读取实时值电压 电流 
         await _client.SendAsync(MessageHelper.GetBytes(":MEASure1:ALL?\r"), cancellationToken);
-        await Task.Delay(_deviceIOInterval, cancellationToken);
 
         var data = await Read(cancellationToken);
         var segs = data.Split(',', StringSplitOptions.RemoveEmptyEntries);
@@ -149,7 +114,6 @@ class DefaultPIDService(
     {
         // 读取实时值电流
         await _client.SendAsync(MessageHelper.GetBytes(":MEAS1:CURR?\r"));
-        await Task.Delay(_deviceIOInterval, cancellationToken);
         CurrentValue = await Read(cancellationToken);
     }
 
@@ -157,7 +121,6 @@ class DefaultPIDService(
     {
         // 读取实时值电压
         await _client.SendAsync(MessageHelper.GetBytes(":MEAS1:VOLT?\r"));
-        await Task.Delay(_deviceIOInterval, cancellationToken);
         VoltageValue = await Read(cancellationToken);
     }
 
@@ -165,7 +128,6 @@ class DefaultPIDService(
     {
         // 读取设置值电流:SOUR1:VOLT?
         await _client.SendAsync(MessageHelper.GetBytes(":SOUR1:CURR?\r"));
-        await Task.Delay(_deviceIOInterval, cancellationToken);
         CurrentSetValue = await Read(cancellationToken);
     }
 
@@ -173,7 +135,6 @@ class DefaultPIDService(
     {
         // 读取设置值电压
         await _client.SendAsync(MessageHelper.GetBytes(":SOUR1:VOLT?\r"));
-        await Task.Delay(_deviceIOInterval, cancellationToken);
         VoltageSetValue = await Read(cancellationToken);
     }
 
@@ -203,17 +164,13 @@ class DefaultPIDService(
         VoltageSetValue = "24.000";
 
         await _client.SendAsync(MessageHelper.GetBytes(":OUTP1 1\r"));
-        await Task.Delay(_deviceIOInterval);
 
         await SetCurrent($"0.0000");//初始化设置电流
-        await Task.Delay(_deviceIOInterval);
 
         await SetVol($"24.000");//初始化设置电压
-        await Task.Delay(_deviceIOInterval);
 
         // 实时电流值
         await ReadCurrentValuesCur(CancellationToken.None);
-        await Task.Delay(_deviceIOInterval, CancellationToken.None);
 
         // 实时电压
         await ReadCurrentValuesVol(CancellationToken.None);
@@ -325,8 +282,6 @@ class DefaultPIDService(
         // 传感器名称
         var xzcs = sensorName;
 
-        await Task.Delay(_deviceIOInterval);
-
         //打开电源
         if (IsOpen is not true)
         {
@@ -393,10 +348,10 @@ class DefaultPIDService(
             if (_initializedCurrent < 0.081f)
             {
                 await SetCurrent($"{_initializedCurrent:F4}");
-                await Task.Delay(_deviceIOInterval, cancellationToken);
+                //await Task.Delay(_deviceIOInterval, cancellationToken);
 
                 await ReadCurrentValuesAll(cancellationToken);
-                await Task.Delay(_deviceIOInterval, cancellationToken);
+                //await Task.Delay(_deviceIOInterval, cancellationToken);
 
                 //// 实时电流值
                 //await ReadCurrentValuesCur();
@@ -404,7 +359,6 @@ class DefaultPIDService(
 
                 // 设置电流值
                 await ReadSetValuesCur(cancellationToken);
-                await Task.Delay(_deviceIOInterval, cancellationToken);
 
                 // 插入数据库
                 float pidcv = float.Parse(CurrentValue) * 1000f;

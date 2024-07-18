@@ -70,6 +70,30 @@ public class Rs4229v1Entity
     public string? TypeD { get; set; }
 
 
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "包头表示位")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? BTBBSW { get; set; }
+
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "包头固定值")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? BTGDZ { get; set; }
+
+
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "包头指令长度")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? BTZLCD { get; set; }
+
+
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
@@ -77,6 +101,16 @@ public class Rs4229v1Entity
     [AutoGenerateColumn(Sortable = true)]
     [NotNull]
     public string? ZLC { get; set; }
+
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "指令长度标识")]
+    [AutoGenerateColumn(Sortable = true)]
+    [NotNull]
+    public string? ZLBBS { get; set; }
+
 
 
     /// <summary>

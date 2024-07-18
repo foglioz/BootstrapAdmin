@@ -33,7 +33,7 @@ public class Can11v1Entity
     [NotNull]
     public int YID { get; set; }
 
-   
+
 
     /// <summary>
     /// 获得/设置 Name
@@ -70,7 +70,14 @@ public class Can11v1Entity
     [Display(Name = "返回数据")]
     [AutoGenerateColumn(Sortable = true)]
     public string? FHZ { get; set; }
-   
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "通讯协议ID")]
+    [AutoGenerateColumn(Sortable = true)]
+    [NotNull]
+    public string? XYID { get; set; }
+
     /// <summary>
     /// 获得/设置 Name
     /// </summary>

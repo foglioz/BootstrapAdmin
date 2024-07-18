@@ -73,7 +73,12 @@ public class Can4v1SearchModel : ITableSearchModel
     [Display(Name = "工程值")]
     [AutoGenerateColumn(Sortable = true)]
     public string? CANID { get; set; }
-
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "协议编号")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? XYBH { get; set; }
 
     /// <summary>
     /// 
@@ -112,7 +117,10 @@ public class Can4v1SearchModel : ITableSearchModel
         {
             ret.Add(new SearchFilterAction(nameof(Can4v1Entity.CANID), CANID));
         }
-
+        if (!string.IsNullOrEmpty(XYBH))
+        {
+            ret.Add(new SearchFilterAction(nameof(Can4v1Entity.XYBH), XYBH));
+        }
 
         return ret;
     }
@@ -128,6 +136,7 @@ public class Can4v1SearchModel : ITableSearchModel
         ZLMC = null;
         APID = null;
         CANID = null;
+        XYBH = null;
 
 
     }

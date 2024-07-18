@@ -27,6 +27,23 @@ public class Canlanpz1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
+    [Display(Name = "CAN分组包")]
+    [AutoGenerateColumn(Sortable = true)]
+    [NotNull]
+    public string? CANPFZ { get; set; }
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "CAN发送模式")]
+    [AutoGenerateColumn(Sortable = true)]
+    [NotNull]
+    public string? CANMODE { get; set; }
+
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
     [Display(Name = "CAN分组")]
     [AutoGenerateColumn(Sortable = true)]
     [NotNull]

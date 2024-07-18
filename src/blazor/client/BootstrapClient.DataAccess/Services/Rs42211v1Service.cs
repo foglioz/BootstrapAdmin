@@ -83,9 +83,9 @@ internal class Rs42211v1Service : IRs42211v1
     /// 
     /// </summary>
     /// <returns></returns>
-    public Rs42211v1Entity? GetItemsByZldh(string zldh)
+    public Rs42211v1Entity? GetItemsByZldh(string zldh, string xyid)
     {
         using var db = DBManager.CreateClient();
-        return db.FirstOrDefault<Rs42211v1Entity>("select top 1 * from RS422LOG where ZLDH = @0 and ZLZB='返回指令：' order by TIME desc", zldh);
+        return db.FirstOrDefault<Rs42211v1Entity>("select top 1 * from RS422LOG where ZLDH = @0 and ZLZB='返回指令：'and XYID =@1 order by TIME desc", zldh, xyid);
     }
 }

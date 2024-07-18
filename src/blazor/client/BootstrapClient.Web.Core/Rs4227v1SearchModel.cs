@@ -46,7 +46,7 @@ public class Rs4227v1SearchModel : ITableSearchModel
     /// </summary>
     [Display(Name = "指令名称")]
     [AutoGenerateColumn(Sortable = true, Searchable = true)]
-    public string? SNAME { get; set; }
+    public string? ZLMC { get; set; }
 
 
     /// <summary>
@@ -175,9 +175,9 @@ public class Rs4227v1SearchModel : ITableSearchModel
         {
             ret.Add(new SearchFilterAction(nameof(Rs4227v1Entity.ID), ID));
         }
-        if (!string.IsNullOrEmpty(SNAME))
+        if (!string.IsNullOrEmpty(ZLMC))
         {
-            ret.Add(new SearchFilterAction(nameof(Rs4227v1Entity.SNAME), SNAME));
+            ret.Add(new SearchFilterAction(nameof(Rs4227v1Entity.ZLMC), ZLMC));
         }
         if (!string.IsNullOrEmpty(TypeH))
         {
@@ -200,7 +200,7 @@ public class Rs4227v1SearchModel : ITableSearchModel
     {
         ID = null;
         SIDN = null;
-        SNAME = null;
+        ZLMC = null;
         TypeH = null;
         TypeD = null;
 

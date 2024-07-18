@@ -87,7 +87,7 @@ public partial class Can9v1
 
                     if (_currentItem != null)
                     {
-                        var item = Can11v1Service.GetItemsByZldh(_currentItem.CSDH);
+                        var item = Can11v1Service.GetItemsByZldh(_currentItem.CSDH,_currentItem.XYID);
                         if (item != null)
                         {
                             var fhzall = item.FHZ;//带空格

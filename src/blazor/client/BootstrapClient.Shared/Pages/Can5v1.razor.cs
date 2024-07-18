@@ -39,7 +39,7 @@ public partial class Can5v1
 
     private List<Can5v1Entity> _items = new();
 
-    private Can5v1Entity? _currentItem;
+   
 
     
 

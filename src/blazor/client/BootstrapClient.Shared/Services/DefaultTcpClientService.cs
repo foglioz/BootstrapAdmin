@@ -81,7 +81,7 @@ class DefaultTcpClientService(ILogger logger) : ITcpClientService
     /// </summary>
     /// <returns></returns>
     /// <exception cref="InvalidOperationException"></exception>
-    public async Task<IEnumerable<byte>> Receive(Func<byte[], int>? callback = null, CancellationToken cancellationToken = default)
+    public Task<IEnumerable<byte>> Receive(Func<byte[], int>? callback = null, CancellationToken cancellationToken = default)
     {
         if (_client == null)
         {
@@ -89,18 +89,20 @@ class DefaultTcpClientService(ILogger logger) : ITcpClientService
         }
 
         // 接受数据
+        _client.ReceiveTimeout = 450;
         var stream = _client.GetStream();
         var buffer = new byte[1024];
         var data = new List<byte>();
         var count = 0;
 
-        try
+        while (_client.Connected)
         {
-            while (_client.Connected)
+            using var cts = new CancellationTokenSource(1000);
+            var token = CancellationTokenSource.CreateLinkedTokenSource(cts.Token, cancellationToken);
+
+            try
             {
-                using var cts = new CancellationTokenSource(1000);
-                var token = CancellationTokenSource.CreateLinkedTokenSource(cts.Token, cancellationToken);
-                var len = await stream.ReadAsync(buffer, token.Token);
+                var len = stream.Read(buffer, 0, 1024);
 
                 if (len == 0)
                 {
@@ -137,10 +139,14 @@ class DefaultTcpClientService(ILogger logger) : ITcpClientService
                     break;
                 }
             }
+            catch (Exception ex)
+            {
+                logger.LogError($"{DateTime.Now} 粘包 {_client.Client.LocalEndPoint} - {_client.Client.RemoteEndPoint}");
+                break;
+            }
         }
-        catch (OperationCanceledException) { }
 
-        return data.Take(count);
+        return Task.FromResult(data.Take(count));
     }
 
     /// <summary>
