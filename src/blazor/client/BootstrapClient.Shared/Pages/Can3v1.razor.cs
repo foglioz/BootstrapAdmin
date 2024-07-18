@@ -148,7 +148,9 @@ public partial class Can3v1
         _currentItem = _items.FirstOrDefault();
         _zlsj = _currentItem?.ZLSJ;
         _candaItems.AddRange(Canda1Service.GetAll().Select(i => new SelectedItem(i.XYBH.ToString(), $"{i.XYMC}（{i.XYBH}-{i.DABH}）")));// 获取协议ID
-        _canpackItems.AddRange(Canlanpz1Service.GetAll().Select(i => new SelectedItem(i.CANPFZ.ToString(), $"{i.CANIP}")));//获取can分组
+
+        var groups = Canlanpz1Service.GetAll().Select(i => new SelectedItem(i.CANPFZ.ToString(), $"{i.CANIP}")).DistinctBy(i => i.Value);
+        _canpackItems.AddRange(groups);//获取can分组
 
         _canLanConfigs.AddRange(Canlanpz1.GetAll());
     }
