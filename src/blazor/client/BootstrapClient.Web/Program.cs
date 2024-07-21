@@ -2,6 +2,8 @@
 // Licensed under the LGPL License, Version 3.0. See License.txt in the project root for license information.
 // Website: https://admin.blazor.zone
 
+using Microsoft.Extensions.Options;
+
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddLogging(app => app.AddConsole().AddFileLogger());
@@ -14,6 +16,13 @@ builder.Services.AddServerSideBlazor();
 builder.Services.AddBootstrapBlazorClient();
 
 var app = builder.Build();
+
+// 启用本地化
+var option = app.Services.GetService<IOptions<RequestLocalizationOptions>>();
+if (option != null)
+{
+    app.UseRequestLocalization(option.Value);
+}
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
