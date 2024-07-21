@@ -27,6 +27,13 @@ public class Rs422lanpz1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
+    [Display(Name = "串口分组包")]
+    [AutoGenerateColumn(Sortable = true)]
+    [NotNull]
+    public int RS422PFZ { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
     [Display(Name = "串口分组")]
     [AutoGenerateColumn(Sortable = true)]
     [NotNull]

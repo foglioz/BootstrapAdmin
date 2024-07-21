@@ -2,7 +2,12 @@
 @using BootstrapClient.Web.Shared.Components
 @page "/Rs4227v1"
 
-<Card HeaderText="RS422 通讯连接" class="mb-3">
+<Card HeaderText="通讯分组" class="mb-3">
+    <BodyTemplate>
+        <Select Items="@_rs422packItems" Value="_selectedRs422packItem" OnSelectedItemChanged="OnGroupSelectedItemChanged" ShowLabel="true" DisplayText="通讯通道切换:"></Select>
+    </BodyTemplate>
+</Card>
+@*< Card HeaderText="通讯连接" class="mb-3">
     <BodyTemplate>
         <div class="row g-3 form-inline row-online">
             @foreach (var item in _rs422LanConfigs)
@@ -15,6 +20,23 @@
                         <Button Size="Size.ExtraSmall" Icon="fa-solid fa-stop" Text="断开" class="btn-stop ms-1" Color="Color.Danger" OnClick="() => OnClickStopButton(item)"></Button>
                     </div>
                 </div>
+            }
+        </div>
+    </BodyTemplate>
+</Card> *@
+<Card HeaderText="通讯连接" class="mb-3">
+    <BodyTemplate>
+        <div class="row g-3 form-inline row-online">
+            @foreach (var item in _rs422LanConfigs.Where(i => i.RS422IP == _selectedRs422packItem.Text))
+            {
+                    <div class="col-12" @key="item">
+                                <label class="form-label">@item.RS422PFZ @item.RS422MC (@item.RS422IP:@item.RS422PORT)</label>
+                        <Light Color="GetColor(item)"></Light>
+                        <div class="text-end flex-fill">
+                            <Button Size="Size.ExtraSmall" Icon="fa-solid fa-play" Text="连接" class="btn-star" Color="Color.Success" OnClick="() => OnClickStartButton(item)"></Button>
+                            <Button Size="Size.ExtraSmall" Icon="fa-solid fa-stop" Text="断开" class="btn-stop ms-1" Color="Color.Danger" OnClick="() => OnClickStopButton(item)"></Button>
+                        </div>
+                    </div>
             }
         </div>
     </BodyTemplate>

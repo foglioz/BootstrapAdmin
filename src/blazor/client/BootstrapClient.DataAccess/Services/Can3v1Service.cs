@@ -75,7 +75,11 @@ internal class Can3v1Service : ICan3v1
         using var db = DBManager.CreateClient();
         db.Execute("update CANZLPZ SET SFKQLJ=@0 WHERE  ID=@1", lj, id);
     }
-
+    public void UpdateMode(int id, bool mode)
+    {
+        using var db = DBManager.CreateClient();
+        db.Execute("update CANZLPZ SET CANMODE=@0 WHERE  ID=@1", mode, id);
+    }
 
     public bool DeleteAsync(IEnumerable<Can3v1Entity> items)
     {

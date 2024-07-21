@@ -35,6 +35,14 @@ public interface IRs4227v2
     /// 
     /// </summary>
     /// <param name="id"></param>
+    /// <param name="count"></param>
+    /// <returns></returns>
+    void UpdateCount(int id, int count);
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="id"></param>
     /// <param name="mark"></param>
     /// <returns></returns>
     void UpdateMark(int id, bool mark);

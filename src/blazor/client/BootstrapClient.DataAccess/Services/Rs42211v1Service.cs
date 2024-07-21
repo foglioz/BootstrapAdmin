@@ -73,10 +73,10 @@ internal class Rs42211v1Service : IRs42211v1
     /// 
     /// </summary>
     /// <returns></returns>
-    public List<Rs42211v1Entity> GetItemsById(int id)
+    public List<Rs42211v1Entity> GetItemsById(int id, string zlmc, string xyid)
     {
         using var db = DBManager.CreateClient();
-        return db.Fetch<Rs42211v1Entity>("select top 10 * from RS422LOG where YID = @0 order by TIME desc", id);
+        return db.Fetch<Rs42211v1Entity>("select top 10 * from RS422LOG  where YID = @0 and XYID = @1 and zlmc = @2 order by TIME desc", id, xyid, zlmc);
     }
 
     /// <summary>

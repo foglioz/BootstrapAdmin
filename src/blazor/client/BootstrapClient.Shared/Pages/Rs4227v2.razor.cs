@@ -8,6 +8,7 @@ using BootstrapClient.Web.Shared.Services;
 using BootstrapClient.Web.Shared.Utils;
 using PetaPoco;
 using System.Collections.Concurrent;
+using System.Text;
 
 namespace BootstrapClient.Web.Shared.Pages;
 /// <summary>
@@ -74,7 +75,9 @@ public partial class Rs4227v2
     [Inject]
     [NotNull]
     private IRs422gddzcszrbt1v1? Rs422gddzcszrbt1v1Service { get; set; }
-
+    [Inject]
+    [NotNull]
+    private IRs422lanpz1? Rs422lanpz1Service { get; set; }
 
     [NotNull]
     private Table<Rs4227v2Entity>? TableRs4227v2 { get; set; }
@@ -94,6 +97,12 @@ public partial class Rs4227v2
     private int _selectedRs422daItem;
 
 
+    private List<SelectedItem> _rs422packItems = [];
+
+    private SelectedItem _selectedRs422packItem;
+
+
+
     private List<Rs422lanpz1Entity> _rs422LanConfigs = [];
 
     private IEnumerable<ConsoleMessageItem> _logMessages = [];
@@ -102,6 +111,15 @@ public partial class Rs4227v2
     private CancellationTokenSource? _cancellationTokenSource;
 
     private int _maxMessageCount = 50;
+
+
+
+
+
+
+
+
+
 
     /// <summary>
     /// <inheritdoc/>
@@ -121,7 +139,7 @@ public partial class Rs4227v2
                 {
                     if (_currentItem != null)
                     {
-                        var items = Rs42211v1Service.GetItemsById(_currentItem.ID);// _currentItem.ZLMC, _currentItem.XYBH
+                        var items = Rs42211v1Service.GetItemsById(_currentItem.ID, _currentItem.ZLMC, _currentItem.XYBH);
                         items.Reverse();
                         _logMessages = items.Select(i => new ConsoleMessageItem()
                         {
@@ -154,6 +172,13 @@ public partial class Rs4227v2
         _items = Rs4227v2Service.GetAll(new Sql(" SELECT * from RS422GDDZCSZRCD "));
         _currentItem = _items.FirstOrDefault();
         //_zlsj = _currentItem?.ZLSJ;
+        //var items = Rs422da1Service.GetAll().Select(i => new SelectedItem(i.XYBH.ToString(), $"{i.XYMC}（{i.XYBH}-{i.DABH}）"));
+
+        //if (items.Any())
+        //{
+        //    _rs422daItems.AddRange(items);
+        //    //_selectedRs422daItem = items.First();
+        //}
         _rs422daItems.AddRange(Rs422da1Service.GetAll().Select(i => new SelectedItem(i.XYBH.ToString(), $"{i.XYMC}（{i.XYBH}-{i.DABH}）")));
 
         if (_rs422daItems.Any())
@@ -164,6 +189,13 @@ public partial class Rs4227v2
                 _selectedRs422daItem = d;
             }
         }
+        var groups = Rs422lanpz1Service.GetAll().Select(i => new SelectedItem(i.RS422PFZ.ToString(), $"{i.RS422IP}")).DistinctBy(i => i.Value);
+
+        if (groups.Any())
+        {
+            _rs422packItems.AddRange(groups);//获取Rs422分组
+            _selectedRs422packItem = groups.First();
+        }
 
         _rs422LanConfigs.AddRange(Rs422lanpz1.GetAll());
     }
@@ -171,6 +203,15 @@ public partial class Rs4227v2
 
     private Task OnSelectedItemChanged(SelectedItem item)
     {
+        //_selectedRs422daItem = item;
+        StateHasChanged();
+        return Task.CompletedTask;
+    }
+
+
+    private Task OnGroupSelectedItemChanged(SelectedItem item)
+    {
+        _selectedRs422packItem = item;
         StateHasChanged();
         return Task.CompletedTask;
     }
@@ -365,21 +406,21 @@ public partial class Rs4227v2
         {
             Package(item);
 
-            //// 计数器加一
-            //if (item.ZLLJCS <= 0xFFF)
-            //{
-            //    item.ZLLJCS += 1;
-            //}
-            //else
-            //{
-            //    item.ZLLJCS = 0;
-            //}
-            //Rs4227v2Service.UpdateCount(item.ID, item.ZLLJCS);
+            // 计数器加一
+            if (item.ZLLJCS <= 0xFFF)
+            {
+                item.ZLLJCS += 1;
+            }
+            else
+            {
+                item.ZLLJCS = 0;
+            }
+            Rs4227v2Service.UpdateCount(item.ID, item.ZLLJCS);
 
-            //if (!string.IsNullOrEmpty(item.ZLZB))
-            //{
-            //    Rs422Service.Send(item);
-            //}
+            if (!string.IsNullOrEmpty(item.ZLZB))
+            {
+                Rs422Service.Send(item);
+            }
             await ToastService.Success("单发指令", "指令已发送");
         }
     }
@@ -472,28 +513,71 @@ public partial class Rs4227v2
             return;
         }
 
-        ////获取数据库中每次发送的命令间隔ms 默认1000ms
-        //int interval = _currentItem.Delay;
-        ////获取命令长度
-        //var messageLength = _currentItem.MessageLength;
-        //var ljcs = Convert.ToString(_currentItem.ZLLJCS, 16).PadLeft(3, '0');
-        //List<string> ljcssegs = MessageHelper.SplitHexString($"{_currentItem.ZLBBS}{ljcs}", 2);
-        //ljcs = string.Join(" ", ljcssegs);
-        ////获取指令数据
-        //var message = _currentItem.BTBBSW + " " + _currentItem.BTGDZ + " " + ljcs + " " + _currentItem.BTZLCD + " " + _currentItem.ZLC;
-        ////获取指令数据
-        //var messagejs = _currentItem.BTGDZ + " " + ljcs + " " + _currentItem.BTZLCD + " " + _currentItem.ZLC;
-        ////计算校验和累加
-        //var total = messagejs.Split(' ').Skip(0).Sum(i => Convert.ToInt32(i, 16));
-        ////计算校验和值取反
-        //int result = ~total;
-        ////计算校验和保留后4位                
-        //string crc = result.ToString("X2").PadLeft(4, '0');
-        //string k = crc.Substring(crc.Length - 4, 4);
-        ////指令数据+校验和
-        //var dataString = $"{message} {k[..2]} {k[2..]}";
-        //message = $"{dataString}";
+        Data = null;
 
+        if (_selectedRs422daItem == 1 && _currentItem.ID == 1)
+        {
+
+            var data = Rs422gddzcszr1v1Service.GetAll(new Sql("select * from [dbo].[RS422GDDZCSZR1V1]"));//
+
+
+            var builder = new StringBuilder();
+            foreach (var d in data)
+            {
+                byte[] b1;
+                if (d.ZLFL == 0)
+                {
+                    b1 = BitConverter.GetBytes(Convert.ToSingle(d.ZLCS)).Reverse().ToArray();//高字节在前
+                }
+                else
+                {
+                    b1 = BitConverter.GetBytes(Convert.ToInt32(d.ZLCS)).Reverse().ToArray();
+                }
+                for (int j = 0; j < b1.Length; j++)
+                {
+                    builder.Append(string.Format("{0:X2}", b1[j]));
+                }
+            }
+
+
+            var header = Rs422gddzcszrbt1v1Service.GetAll(new Sql("select * from RS422GDDZCSZRBT1")).FirstOrDefault(i => i.XYID == _selectedRs422daItem && i.XXID == _currentItem.ID);
+
+            var cd = (data.Count * 4 - 1).ToString("X2").PadLeft(4, '0');
+            List<string> segs1 = MessageHelper.SplitHexString($"{cd}", 2);//计算指令循环次数
+            cd = string.Join("", segs1);
+            var ljcs = Convert.ToString(header.LJJS).PadLeft(3, '0');
+            List<string> segs3 = MessageHelper.SplitHexString($"{header.JSBS}{ljcs}", 2);//计算指令循环次数
+            ljcs = string.Join("", segs3);
+
+
+
+            if (header != null)
+            {
+                var data1 = $"{header.ID1}{header.ID2}{header.ID3}{header.ID4}{ljcs}{cd}{header.ZL1}{header.ZL2}{builder}";
+                var data2 = $"{header.ID3}{header.ID4}{ljcs}{cd}{header.ZL1}{header.ZL2}{builder}";
+                List<string> stringarry3 = MessageHelper.SplitHexString(data2.Replace(" ", ""), 2);
+
+                int sum1 = 0;
+                foreach (string arrayElement in stringarry3)
+                {
+                    sum1 += Convert.ToInt16(arrayElement, 16);
+                }
+
+                sum1 = ~sum1;
+                sum1 &= 0xFFFF;
+                string stringsum = Convert.ToString(sum1, 16).ToUpper().PadLeft(4, '0');
+                List<string> sumstring = MessageHelper.SplitHexString(stringsum, 2);
+
+                var data3 = data1 + sumstring[0].ToUpper() + sumstring[1].ToUpper();
+                
+
+                var segs = MessageHelper.SplitHexString(data3, 2);// 按照16个字符切割
+
+
+                _value = string.Join(" ", segs);
+                _currentItem.ZLZB = _value;
+            }
+        }
 
 
 

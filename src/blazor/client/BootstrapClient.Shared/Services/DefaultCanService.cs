@@ -5,13 +5,9 @@
 using BootstrapClient.DataAccess.Models;
 using BootstrapClient.Web.Core;
 using BootstrapClient.Web.Shared.Utils;
-using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Logging;
-using System;
 using System.Collections.Concurrent;
-using System.Reflection.PortableExecutable;
 using System.Text;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace BootstrapClient.Web.Shared.Services;
 
@@ -260,54 +256,82 @@ class DefaultCanService : ICanService, IDisposable
 
     private async Task InternalSendAsync(ICan3vEntity item)
     {
+        if (item.CANMODE)
+        {
+            await ConcurrentSendAsync(item);
+        }
+        else
+        {
+            await QueueSendAsync(item);
+        }
+    }
+
+    private async Task QueueSendAsync(ICan3vEntity item)
+    {
+        foreach (var (Client, Item) in _clients.Values)
+        {
+            await SendItemAsync(item, Client, Item);
+        }
+    }
+
+    private Task ConcurrentSendAsync(ICan3vEntity item)
+    {
+        var tasks = new List<Task>();
         foreach (var v in _clients.Values)
         {
-            if (v.Client.IsConnected && !string.IsNullOrEmpty(item.ZLZB))
+            tasks.Add(SendItemAsync(item, v.Client, v.Item));
+        }
+        if (tasks.Any())
+        {
+            Task.WaitAll(tasks.ToArray());
+        }
+        return Task.CompletedTask;
+    }
+
+    private async Task SendItemAsync(ICan3vEntity item, ITcpClientService client, Canlanpz1Entity entry)
+    {
+        if (client.IsConnected && !string.IsNullOrEmpty(item.ZLZB))
+        {
+            var zlzb1 = item.ZLZB;
+            await client.SendAsync(MessageHelper.ConvertFromHexString(item.ZLZB));
+            _log1.SaveAsync(new Can11v1Entity()
             {
-                var zlzb1 = item.ZLZB;
-                await v.Client.SendAsync(MessageHelper.ConvertFromHexString(item.ZLZB));
-                _log1.SaveAsync(new Can11v1Entity()
+                TIME = DateTime.Now,
+                YID = item.ID,
+                ZLDH = item.ZLDH,
+                ZLMC = item.ZLMC,
+                ZLZB = $"发送指令：",
+                FHZ = $"{item.ZLZB}",
+                CANJK = $"{entry.CANMC} {entry.CANIP}:{entry.CANPORT}",
+                XYID = item.XYBH
+            });
+
+            if (item.FHCD > 0)
+            {
+                var receiveData = await client.Receive(d => item.FHCD, new CancellationTokenSource(500).Token);
+
+                if (receiveData.Count() == item.FHCD)
                 {
-                    TIME = DateTime.Now,
-                    YID = item.ID,
-                    ZLDH = item.ZLDH,
-                    ZLMC = item.ZLMC,
-                    ZLZB = $"发送指令：",
-                    FHZ = $"{item.ZLZB}",
-                    CANJK = $"{v.Item.CANMC} {v.Item.CANIP}:{v.Item.CANPORT}",
-                    XYID = item.XYBH
-                });
-
-
-                if (item.FHCD > 0)
-                {
-                    var receiveData = await v.Client.Receive(d => item.FHCD, new CancellationTokenSource(500).Token);
-
-                    if (receiveData.Count() == item.FHCD)
+                    var message = MessageHelper.ConvertToHexString(receiveData.ToArray());
+                    //把接收到的数据保存到数据库中
+                    _log1.SaveAsync(new Can11v1Entity()
                     {
-                        var message = MessageHelper.ConvertToHexString(receiveData.ToArray());
-                        //把接收到的数据保存到数据库中
-                        _log1.SaveAsync(new Can11v1Entity()
-                        {
-                            TIME = DateTime.Now,
-                            YID = item.ID,
-                            ZLDH = item.ZLDH,
-                            ZLMC = item.ZLMC,
-                            CANJK = $"{v.Item.CANMC} {v.Item.CANIP}:{v.Item.CANPORT}",
-                            ZLZB = $"返回指令：",
-                            FHZ = message,
-                            XYID = item.XYBH
-                        });
+                        TIME = DateTime.Now,
+                        YID = item.ID,
+                        ZLDH = item.ZLDH,
+                        ZLMC = item.ZLMC,
+                        CANJK = $"{entry.CANMC} {entry.CANIP}:{entry.CANPORT}",
+                        ZLZB = $"返回指令：",
+                        FHZ = message,
+                        XYID = item.XYBH
+                    });
 
-                        // 解包
-                        _ = Task.Run(() => UnpackageMessage(message.Replace(" ", "")));
-                    }
+                    // 解包
+                    _ = Task.Run(() => UnpackageMessage(message.Replace(" ", "")));
                 }
             }
         }
     }
-
-
 
 
     private void UnpackageMessage(string message)

@@ -155,7 +155,16 @@ public class Can4v1Entity
     [Display(Name = "指令是否有返回值")]
     [AutoGenerateColumn(Sortable = true)]
     public bool? FHLX { get; set; }
+
+
     /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "是否开启并发模式")]
+    [AutoGenerateColumn(Sortable = true)]
+    public bool? CANMODE { get; set; }
+
+
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "返回值长度")]

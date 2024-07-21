@@ -47,7 +47,7 @@ public interface IRs42211v1
     /// 
     /// </summary>
     /// <returns></returns>
-    List<Rs42211v1Entity> GetItemsById(int id);
+    List<Rs42211v1Entity> GetItemsById(int id, string zlmc, string xyid);
 
     /// <summary>
     /// 

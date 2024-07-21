@@ -40,22 +40,22 @@ public interface IRs422Service
     /// <summary>
     /// 
     /// </summary>
-    void Send(Rs4227v1Entity item);
+    void Send(IRs4227vEntity item);
 
     /// <summary>
     /// 
     /// </summary>
-    void LoopSend(Rs4227v1Entity item);
+    void LoopSend(IRs4227vEntity item);
 
     /// <summary>
     /// 
     /// </summary>
-    void StopLoopSend(Rs4227v1Entity item);
+    void StopLoopSend(IRs4227vEntity item);
 
     /// <summary>
     /// 
     /// </summary>
     /// <param name="item"></param>
     /// <returns></returns>
-    bool IsLoopSend(Rs4227v1Entity item);
+    bool IsLoopSend(IRs4227vEntity item);
 }

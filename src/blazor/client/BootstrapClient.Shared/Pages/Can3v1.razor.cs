@@ -320,6 +320,27 @@ public partial class Can3v1
         return Task.CompletedTask;
     }
 
+    private Task UpdateMode(bool v)
+    {
+        if (_currentItem == null)
+        {
+            return Task.CompletedTask;
+        }
+
+        if (v)
+        {
+            _currentItem.CANMODE = true;
+        }
+        else
+        {
+            _currentItem.CANMODE = false;
+        }
+        Can3v1Service.UpdateMode(_currentItem.ID, _currentItem.CANMODE);
+        return Task.CompletedTask;
+    }
+
+
+
     private string? _zlsj;
 
     private void OnClickCompound()

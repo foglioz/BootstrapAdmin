@@ -73,6 +73,17 @@ public partial class Rs4227v1
     private SelectedItem _selectedRs422daItem;
 
 
+    private List<SelectedItem> _rs422packItems = [];
+
+    private SelectedItem _selectedRs422packItem;
+
+
+    [Inject]
+    [NotNull]
+    private IRs422lanpz1?Rs422lanpz1Service { get; set; }
+
+
+
     private List<Rs422lanpz1Entity> _rs422LanConfigs = [];
 
     private IEnumerable<ConsoleMessageItem> _logMessages = [];
@@ -100,7 +111,7 @@ public partial class Rs4227v1
                 {
                     if (_currentItem != null)
                     {
-                        var items = Rs42211v1Service.GetItemsById(_currentItem.ID);// _currentItem.ZLMC, _currentItem.XYBH
+                        var items = Rs42211v1Service.GetItemsById(_currentItem.ID, _currentItem.ZLMC, _currentItem.XYBH);// _currentItem.ZLMC, _currentItem.XYBH
                         items.Reverse();
                         _logMessages = items.Select(i => new ConsoleMessageItem()
                         {
@@ -135,7 +146,23 @@ public partial class Rs4227v1
         //_zlsj = _currentItem?.ZLSJ;
         _rs422daItems.AddRange(Rs422da1Service.GetAll().Select(i => new SelectedItem(i.XYBH.ToString(), $"{i.XYMC}（{i.XYBH}-{i.DABH}）")));
 
+        var groups = Rs422lanpz1Service.GetAll().Select(i => new SelectedItem(i.RS422PFZ.ToString(), $"{i.RS422IP}")).DistinctBy(i => i.Value);
+
+        if (groups.Any())
+        {
+            _rs422packItems.AddRange(groups);//获取Rs422分组
+            _selectedRs422packItem = groups.First();
+        }
+
+
         _rs422LanConfigs.AddRange(Rs422lanpz1.GetAll());
+    }
+
+    private Task OnGroupSelectedItemChanged(SelectedItem item)
+    {
+        _selectedRs422packItem = item;
+        StateHasChanged();
+        return Task.CompletedTask;
     }
 
 

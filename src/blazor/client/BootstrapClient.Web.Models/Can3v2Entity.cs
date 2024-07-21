@@ -76,4 +76,8 @@ public class Can3v2Entity : ICan3vEntity
     /// </summary>
     public int LXJG { get; set; }
 
+    /// <summary>
+    /// 
+    /// </summary>
+    public bool CANMODE { get; set; }
 }

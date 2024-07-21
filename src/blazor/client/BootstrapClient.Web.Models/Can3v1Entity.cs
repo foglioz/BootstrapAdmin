@@ -130,6 +130,13 @@ public class Can3v1Entity : ICan3vEntity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
+    [Display(Name = "是否开启并发模式")]
+    [AutoGenerateColumn(Sortable = true)]
+    public bool CANMODE { get; set; }
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
     [Display(Name = "同步字")]
     [AutoGenerateColumn(Sortable = true)]
 
@@ -231,4 +238,9 @@ public interface ICan3vEntity
     /// 
     /// </summary>
     int LXJG { get; set; }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    bool CANMODE { get; set; }
 }

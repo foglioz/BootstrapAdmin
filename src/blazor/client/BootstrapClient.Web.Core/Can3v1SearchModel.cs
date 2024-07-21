@@ -45,7 +45,12 @@ public class Can3v1SearchModel : ITableSearchModel
     [Display(Name = "参数偏移")]
     [AutoGenerateColumn(Sortable = true)]
     public string? ZLDM { get; set; }
-
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "是否开启并发模式")]
+    [AutoGenerateColumn(Sortable = true)]
+    public bool? CANMODE { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>

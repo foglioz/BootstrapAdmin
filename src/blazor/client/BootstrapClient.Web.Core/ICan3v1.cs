@@ -58,6 +58,15 @@ public interface ICan3v1
     void UpdateLJ(int id, bool lj);
 
     /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="id"></param>
+    /// <param name="mode"></param>
+    /// <returns></returns>
+    void UpdateMode(int id, bool mode);
+
+
+    /// <summary>
     /// 获得 全部数据
     /// </summary>
     /// <param name="sql"></param>

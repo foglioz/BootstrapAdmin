@@ -195,9 +195,19 @@ public class Rs4227v1Entity : IRs4227vEntity
     [AutoGenerateColumn(Sortable = true)]
     public string? XYBH { get; set; }
 
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    public int FHCD { get; set; }
 
-
-
+    /// <summary>
+    /// 
+    /// </summary>
+    public int LXJG { get; set; }
+    /// <summary>
+    /// 
+    /// </summary>
+    public bool RS422MODE { get; set; }
 }
 
 /// <summary>
@@ -215,10 +225,10 @@ public interface IRs4227vEntity
     /// </summary>
     string? XYBH { get; set; }
 
-    ///// <summary>
-    ///// 获得/设置 Name
-    ///// </summary>
-    //int FHCD { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    int FHCD { get; set; }
 
     /// <summary>
     /// 获得/设置 Name
@@ -245,4 +255,12 @@ public interface IRs4227vEntity
     /// 
     /// </summary>
     int ZLLJCS { get; set; }
+    /// <summary>
+    /// 
+    /// </summary>
+    int LXJG { get; set; }
+    /// <summary>
+    /// 
+    /// </summary>
+    bool RS422MODE { get; set; }
 }

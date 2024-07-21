@@ -4,14 +4,11 @@
 
 using BootstrapClient.DataAccess.Models;
 using BootstrapClient.Web.Core;
-using BootstrapClient.Web.Shared.Pages;
 using BootstrapClient.Web.Shared.Utils;
 using Microsoft.Extensions.Logging;
-using System;
 using System.Collections.Concurrent;
-using System.Reflection.PortableExecutable;
 using System.Text;
-using static System.Runtime.InteropServices.JavaScript.JSType;
+using System.Threading;
 
 namespace BootstrapClient.Web.Shared.Services;
 
@@ -19,12 +16,12 @@ class DefaultRs422Service : IRs422Service, IDisposable
 {
     private readonly ConcurrentDictionary<string, (ITcpClientService Client, Rs422lanpz1Entity Item)> _clients = new();
 
-    private readonly BlockingCollection<Rs4227v1Entity> _messageQueue = new(new ConcurrentQueue<Rs4227v1Entity>());
+    private readonly BlockingCollection<IRs4227vEntity> _messageQueue = new(new ConcurrentQueue<IRs4227vEntity>());
 
     private readonly IRs42211v1 _log1;
 
 
-    private readonly CancellationTokenSource _CancellationTokenSource = new();
+    private readonly CancellationTokenSource _rs422cellationTokenSource = new();
 
     private readonly ConcurrentDictionary<int, LoopSendTask> _loopCache = new();
 
@@ -79,11 +76,18 @@ class DefaultRs422Service : IRs422Service, IDisposable
 
     private async Task DoTask()
     {
-        while (_CancellationTokenSource is { IsCancellationRequested: false })
+        while (_rs422cellationTokenSource is { IsCancellationRequested: false })
         {
-            if (_messageQueue.TryTake(out var item))
+            try
             {
-                await InternalSendAsync(item);
+                if (_messageQueue.TryTake(out var item))
+                {
+                    await InternalSendAsync(item);
+                }
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "");
             }
             await Task.Delay(200);
         }
@@ -130,7 +134,7 @@ class DefaultRs422Service : IRs422Service, IDisposable
     /// <summary>
     /// 
     /// </summary>
-    public void Send(Rs4227v1Entity item)
+    public void Send(IRs4227vEntity item)
     {
         if (!_messageQueue.IsAddingCompleted)
         {
@@ -143,7 +147,7 @@ class DefaultRs422Service : IRs422Service, IDisposable
     /// </summary>
     /// <param name="item"></param>
     /// <returns></returns>
-    public bool IsLoopSend(Rs4227v1Entity item)
+    public bool IsLoopSend(IRs4227vEntity item)
     {
         return _loopCache.TryGetValue(item.ID, out _);
     }
@@ -151,7 +155,7 @@ class DefaultRs422Service : IRs422Service, IDisposable
     /// <summary>
     /// 
     /// </summary>
-    public void LoopSend(Rs4227v1Entity item)
+    public void LoopSend(IRs4227vEntity item)
     {
         _loopCache.GetOrAdd(item.ID, key =>
         {
@@ -163,46 +167,82 @@ class DefaultRs422Service : IRs422Service, IDisposable
     /// <summary>
     /// 
     /// </summary>
-    public void StopLoopSend(Rs4227v1Entity item)
+    public void StopLoopSend(IRs4227vEntity item)
     {
         if (_loopCache.TryRemove(item.ID, out var task))
         {
             task.Dispose();
         }
     }
-
-    private async Task InternalSendAsync(Rs4227v1Entity item)
+    private async Task InternalSendAsync(IRs4227vEntity item)
     {
+        if (item.RS422MODE)
+        {
+            await ConcurrentSendAsync(item);
+        }
+        else
+        {
+            await QueueSendAsync(item);
+        }
+    }
+    private async Task QueueSendAsync(IRs4227vEntity item)
+    {
+        foreach (var (Client, Item) in _clients.Values)
+        {
+            await SendItemAsync(item, Client, Item);
+        }
+    }
+
+    private Task ConcurrentSendAsync(IRs4227vEntity item)
+    {
+        var tasks = new List<Task>();
         foreach (var v in _clients.Values)
         {
-            if (v.Client.IsConnected && !string.IsNullOrEmpty(item.ZLZB))
+            tasks.Add(SendItemAsync(item, v.Client, v.Item));
+        }
+        if (tasks.Any())
+        {
+            Task.WaitAll(tasks.ToArray());
+        }
+        return Task.CompletedTask;
+    }
+
+
+
+    private async Task SendItemAsync(IRs4227vEntity item, ITcpClientService client, Rs422lanpz1Entity entry)
+    {
+        if (client.IsConnected && !string.IsNullOrEmpty(item.ZLZB))
+        {
+            var zlzb1 = item.ZLZB;
+            await client.SendAsync(MessageHelper.ConvertFromHexString(item.ZLZB));
+            _log1.SaveAsync(new Rs42211v1Entity()
             {
-                var data = MessageHelper.ConvertFromHexString(item.ZLZB);
-                await v.Client.SendAsync(data);
-                _log1.SaveAsync(new Rs42211v1Entity()
-                {
-                    TIME = DateTime.Now,
-                    YID = item.ID,
-                    ZLDH = item.SIDN,
-                    ZLMC = item.ZLMC,
-                    ZLZB = $"发送指令：",
-                    FHZ = $"{item.ZLZB}",
-                    RS422JK = $"{v.Item.RS422MC} {v.Item.RS422IP}:{v.Item.RS422PORT}",
-                    XYID = item.XYBH
-                });
+                TIME = DateTime.Now,
+                YID = item.ID,
+                ZLDH = item.SIDN,
+                ZLMC = item.ZLMC,
+                ZLZB = $"发送指令：",
+                FHZ = $"{item.ZLZB}",
+                RS422JK = $"{entry.RS422MC} {entry.RS422IP}:{entry.RS422PORT}",
+                XYID = item.XYBH
+            });
 
 
-                if (item.MessageLength > 0)
+            if (item.FHCD > 0)
+            {
+                var receiveData = await client.Receive(d => item.FHCD, new CancellationTokenSource(500).Token);
+
+                if (receiveData.Count() == item.FHCD)
                 {
-                    var receiveData = await v.Client.Receive(d => item.MessageLength, new CancellationTokenSource(2000).Token);
                     var message = MessageHelper.ConvertToHexString(receiveData.ToArray());
+                    //把接收到的数据保存到数据库中
                     _log1.SaveAsync(new Rs42211v1Entity()
                     {
                         TIME = DateTime.Now,
                         YID = item.ID,
                         ZLDH = item.SIDN,
                         ZLMC = item.ZLMC,
-                        RS422JK = $"{v.Item.RS422MC} {v.Item.RS422IP}:{v.Item.RS422PORT}",
+                        RS422JK = $"{entry.RS422MC} {entry.RS422IP}:{entry.RS422PORT}",
                         ZLZB = $"返回指令：",
                         FHZ = message,
                         XYID = item.XYBH
@@ -212,6 +252,7 @@ class DefaultRs422Service : IRs422Service, IDisposable
                     _ = Task.Run(() => UnpackageMessage(message.Replace(" ", "")));
                 }
             }
+
         }
     }
 
@@ -493,8 +534,8 @@ class DefaultRs422Service : IRs422Service, IDisposable
         {
             _messageQueue.CompleteAdding();
 
-            _CancellationTokenSource.Cancel();
-            _CancellationTokenSource.Dispose();
+            _rs422cellationTokenSource.Cancel();
+            _rs422cellationTokenSource.Dispose();
         }
     }
 
@@ -509,13 +550,13 @@ class DefaultRs422Service : IRs422Service, IDisposable
 
     class LoopSendTask : IDisposable
     {
-        private readonly Rs4227v1Entity _item;
+        private readonly IRs4227vEntity _item;
 
-        private readonly CancellationTokenSource _CancellationTokenSource = new();
+        private readonly CancellationTokenSource _rs422cellationTokenSource = new();
 
-        private readonly Action<Rs4227v1Entity> _callback;
+        private readonly Action<IRs4227vEntity> _callback;
 
-        public LoopSendTask(Rs4227v1Entity item, Action<Rs4227v1Entity> callback)
+        public LoopSendTask(IRs4227vEntity item, Action<IRs4227vEntity> callback)
         {
             _item = item;
             _callback = callback;
@@ -528,12 +569,12 @@ class DefaultRs422Service : IRs422Service, IDisposable
 
         private async Task DoTask()
         {
-            while (_CancellationTokenSource is { IsCancellationRequested: false })
+            while (_rs422cellationTokenSource is { IsCancellationRequested: false })
             {
                 try
                 {
                     _callback(_item);
-                    await Task.Delay(_item.Delay, _CancellationTokenSource.Token);
+                    await Task.Delay(_item.LXJG, _rs422cellationTokenSource.Token);
                 }
                 catch (OperationCanceledException)
                 {
@@ -546,8 +587,8 @@ class DefaultRs422Service : IRs422Service, IDisposable
         {
             if (disposing)
             {
-                _CancellationTokenSource.Cancel();
-                _CancellationTokenSource.Dispose();
+                _rs422cellationTokenSource.Cancel();
+                _rs422cellationTokenSource.Dispose();
             }
         }
 

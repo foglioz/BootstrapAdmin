@@ -170,8 +170,8 @@ class BootstrapAdminConventionMapper : ConventionMapper
             "Rs42211v1Entity" => "RS422LOG",
             "Rs422da1Entity" => "RS422DA",
             "Rs422gddzcszrcd1Entity" => "RS422GDDZCSZRCD",
-            "Cangddzcszr1v1Entity" => "CANGDDZCSZR1V1",
-            "Cangddzcszr2v1Entity" => "CANGDDZCSZR2V1",
+            "Rs422gddzcszr1v1Entity" => "RS422GDDZCSZR1V1",
+            "Rs422gddzcszr2v1Entity" => "RS422GDDZCSZR2V1",
             "Rs4227v2Entity" => "RS422GDDZCSZRCD",
             "Rs422gddzcszrbt1v1Entity" => "RS422GDDZCSZRBT1",
 

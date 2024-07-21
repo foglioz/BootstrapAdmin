@@ -51,10 +51,10 @@ public class Rs4227v2Entity : IRs4227vEntity
     /// </summary>
     public string? XYBH { get; set; }
 
-    ///// <summary>
-    ///// 
-    ///// </summary>
-    //public int FHCD { get; set; }
+    /// <summary>
+    /// 
+    /// </summary>
+    public int FHCD { get; set; }
 
     /// <summary>
     /// 
@@ -81,5 +81,13 @@ public class Rs4227v2Entity : IRs4227vEntity
     /// 
     /// </summary>
     public int ZLLJCS { get; set; }
+    /// <summary>
+    /// 
+    /// </summary>
+    public int LXJG { get; set; }
+    /// <summary>
+    /// 
+    /// </summary>
+    public bool RS422MODE { get; set; }
 
 }

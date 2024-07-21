@@ -192,7 +192,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IRs422gddzcszr1v1, Rs422gddzcszr1v1Service>();
         services.AddSingleton<IRs422gddzcszr2v1, Rs422gddzcszr2v1Service>();
         services.AddSingleton<IRs4227v2, Rs4227v2Service>();
-
+        services.AddSingleton<IRs422gddzcszrbt1v1, Rs422gddzcszrbt1v1Service>();
 
         // 增加示例数据服务
         services.AddSingleton<IDummy, DummyService>();
