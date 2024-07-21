@@ -1,6 +1,7 @@
 ﻿@page "/Can2"
+@inject IStringLocalizer<Can2> Localizer
 
-<p class="font-weight-bold">点击下载  批量CSV转换Excel工具 EXE格式 <a href="./upload/GJX/CSV_ZH_Excel_win10.exe" target="_blank">下载</a> </p>
+<p class="font-weight-bold">@Localizer["ExeTipText"] <a href="./upload/GJX/CSV_ZH_Excel_win10.exe" target="_blank">@Localizer["ExeDownloadText"]</a> </p>
 <p class="font-weight-bold">点击下载  批量CSV转换Excel工具 RAR格式 <a href="./upload/GJX/CSV_ZH_Excel_win10.rar" target="_blank">下载</a> </p>
 
 <Card IsCollapsible="true" HeaderText="星务模拟仿真系统参数-指令参数-上传" class="mb-3">
