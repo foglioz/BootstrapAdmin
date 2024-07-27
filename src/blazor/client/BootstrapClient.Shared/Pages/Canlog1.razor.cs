@@ -93,7 +93,7 @@ public partial class Canlog1
 
     private async Task ExportExcelAsync(ITableExportContext<Canlog1Entity> context)
     {
-        var sql = new Sql(" SELECT * from CANAPIDQLOG ");
+        var sql = new Sql(" SELECT * from CANAPIDQLOG");
 
         var options = context.BuildQueryPageOptions();
         foreach (var searchs in options.CustomerSearches)
@@ -122,6 +122,8 @@ public partial class Canlog1
                 }
             }
         }
+
+        sql.OrderBy("TIME");
 
         var data = Canlog1Service.GetAll(sql);
         if (data != null)

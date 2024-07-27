@@ -23,6 +23,14 @@ public class Canlog4v5Entity
     [AutoGenerateColumn(Sortable = true)]
     public string? ID { get; set; }
 
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "时间戳")]
+    [AutoGenerateColumn(Sortable = true)]
+    public DateTime Time { get; set; }
+
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
@@ -148,13 +156,6 @@ public class Canlog4v5Entity
 
 
 
-
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "时间戳")]
-    [AutoGenerateColumn(Sortable = true)]
-    public DateTime Time { get; set; }
 
 
 

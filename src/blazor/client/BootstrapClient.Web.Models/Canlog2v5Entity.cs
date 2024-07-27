@@ -146,7 +146,7 @@ public class Canlog2v5Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 保留")]
+    [Display(Name = " >> 允许标定参数注入")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT116 { get; set; }
     /// <summary>

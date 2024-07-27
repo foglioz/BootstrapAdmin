@@ -23,6 +23,15 @@ public class Canlog5v5Entity
     [AutoGenerateColumn(Sortable = true)]
     public string? ID { get; set; }
 
+
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "时间戳")]
+    [AutoGenerateColumn(Sortable = true)]
+    public DateTime Time { get; set; }
+
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
@@ -623,24 +632,32 @@ public class Canlog5v5Entity
     [Display(Name = "触持电流")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT595 { get; set; }
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "目标流量阶梯步长")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT596 { get; set; }
+
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "励磁校正系数")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT597 { get; set; }
+
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "校验和")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT596 { get; set; }
+    public string? TMT598 { get; set; }
 
 
 
 
-
-
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "时间戳")]
-    [AutoGenerateColumn(Sortable = true)]
-    public DateTime Time { get; set; }
 
 
 

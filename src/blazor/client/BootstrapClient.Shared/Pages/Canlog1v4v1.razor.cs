@@ -70,7 +70,7 @@ public partial class Canlog1v4v1
         if (!string.IsNullOrEmpty(options.SortName))
         {
             //sql.OrderBy($"{options.SortName} {options.SortOrder} ");
-            sql.OrderBy($"ID ASC");
+            sql.OrderBy($"TIME ASC");
         }
         var items = Canlog1v4v1Service.GetItemsByPageIndex(options.PageIndex, options.PageItems, sql);
 
@@ -120,7 +120,7 @@ public partial class Canlog1v4v1
         if (!string.IsNullOrEmpty(options.SortName))
         {
             //sql.OrderBy($"{options.SortName} {options.SortOrder} ");
-            sql.OrderBy($"ID ASC");
+            sql.OrderBy($"TIME ASC");
         }
 
         var data = Canlog1v4v1Service.GetAll(sql);

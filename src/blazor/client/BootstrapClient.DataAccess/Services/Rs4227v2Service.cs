@@ -80,4 +80,9 @@ internal class Rs4227v2Service : IRs4227v2
         db.DeleteBatch(items);
         return true;
     }
+
+    public void UpdateCount(int id, int count)
+    {
+        
+    }
 }

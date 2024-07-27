@@ -2,13 +2,21 @@
 @using BootstrapClient.Web.Shared.Components
 @page "/Can3v2"
 
-<Card HeaderText="CAN 通讯设置" class="mb-3">
+
+<Card HeaderText="通讯分组" class="mb-3">
+    <BodyTemplate>
+        <Select Items="@_canpackItems" Value="_selectedCanpackItem" OnSelectedItemChanged="OnGroupSelectedItemChanged" ShowLabel="true" DisplayText="通讯通道切换:"></Select>
+    </BodyTemplate>
+</Card>
+
+
+<Card HeaderText="通讯连接" class="mb-3">
     <BodyTemplate>
         <div class="row g-3 form-inline row-online">
-            @foreach (var item in _canLanConfigs)
+            @foreach (var item in _canLanConfigs.Where(i => i.CANIP == _selectedCanpackItem.Text))
             {
                 <div class="col-12" @key="item">
-                    <label class="form-label">@item.CANMC (@item.CANIP:@item.CANPORT)</label>
+                    <label class="form-label">@item.CANPFZ @item.CANMC (@item.CANIP:@item.CANPORT)</label>
                     <Light Color="GetColor(item)"></Light>
                     <div class="text-end flex-fill">
                         <Button Size="Size.ExtraSmall" Icon="fa-solid fa-play" Text="连接" class="btn-star" Color="Color.Success" OnClick="() => OnClickStartButton(item)"></Button>
@@ -495,6 +503,21 @@ else if (_selectedCandaItem == 5)
                             @if (context is Cangddzcszr8v5SearchModel searchModel)
                             {
                                 <Cangddzcszr8v5Search @bind-Value="@searchModel"></Cangddzcszr8v5Search>
+                            }
+                        </CustomerSearchTemplate>
+
+                    </Table>
+                }
+                else if (_currentItem?.ID == 26 && _selectedCandaItem == 5)
+                {
+                    <Table TItem="BootstrapClient.DataAccess.Models.Cangddzcszr9v5Entity" IsPagination="false" IsStriped="true" IsBordered="true"
+                           CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" PageItemsSource="new int [] { 300}"
+                           ShowSearch="true" ShowAdvancedSearch="true" IsFixedHeader="false" ShowColumnList="true" class="table-mesh" ShowExtendButtons="true" IsMultipleSelect="true"
+                           ShowToolbar="true" ShowAddButton="true" ShowEditButton="true" ShowDeleteButton="true" OnSaveAsync="OnSaveAsync9v5" OnQueryAsync="@OnQueryAsync9v5" ShowExportButton="true" @ref="TableCangddzcszr9v5">
+                        <CustomerSearchTemplate>
+                            @if (context is Cangddzcszr9v5SearchModel searchModel)
+                            {
+                                <Cangddzcszr9v5Search @bind-Value="@searchModel"></Cangddzcszr9v5Search>
                             }
                         </CustomerSearchTemplate>
 

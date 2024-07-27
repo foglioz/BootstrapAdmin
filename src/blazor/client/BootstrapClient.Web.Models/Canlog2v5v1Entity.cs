@@ -23,6 +23,14 @@ public class Canlog2v5v1Entity
     [AutoGenerateColumn(Sortable = true)]
     public string? ID { get; set; }
 
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "时间戳")]
+    [AutoGenerateColumn(Sortable = true)]
+    public DateTime Time { get; set; }
+
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
@@ -146,7 +154,7 @@ public class Canlog2v5v1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 保留")]
+    [Display(Name = " >> 允许标定参数注入")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT116 { get; set; }
     /// <summary>
@@ -465,13 +473,6 @@ public class Canlog2v5v1Entity
 
 
 
-
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "时间戳")]
-    [AutoGenerateColumn(Sortable = true)]
-    public DateTime Time { get; set; }
 
 
 

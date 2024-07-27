@@ -121,6 +121,8 @@ public partial class Rs4222
         dt.Columns.Add(new DataColumn("JYJSW", typeof(string)));
         dt.Columns.Add(new DataColumn("ZLLX", typeof(string)));
         dt.Columns.Add(new DataColumn("XYBH", typeof(string)));
+        dt.Columns.Add(new DataColumn("RS422MODE", typeof(string)));
+        dt.Columns.Add(new DataColumn("FHCD", typeof(string)));
         dt.Columns.Add(new DataColumn("FileName", typeof(string)));
 
         var url1 = fileName.Replace(WebHost.WebRootPath, "").Replace("\\", "/");
@@ -128,7 +130,7 @@ public partial class Rs4222
 
         for (var index = 0; index < rows.Count; index += 1)
         {
-            dt.Rows.Add(rows[index].A, rows[index].B, rows[index].C, rows[index].D, rows[index].E, rows[index].F, rows[index].G, rows[index].H, rows[index].I, rows[index].J, rows[index].K, rows[index].L, rows[index].M, rows[index].N, rows[index].O, rows[index].P, rows[index].Q, rows[index].R, url1);
+            dt.Rows.Add(rows[index].A, rows[index].B, rows[index].C, rows[index].D, rows[index].E, rows[index].F, rows[index].G, rows[index].H, rows[index].I, rows[index].J, rows[index].K, rows[index].L, rows[index].M, rows[index].N, rows[index].O, rows[index].P, rows[index].Q, rows[index].R, rows[index].S, rows[index].T, url1);
         }
         dt.AcceptChanges();
 

@@ -120,9 +120,11 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<ICan8v5, Can8v5Service>();//CAN遥测查询2
         services.AddSingleton<ICan9v1, Can9v1Service>();//CAN遥测查询3
         services.AddSingleton<ICan9v2, Can9v2Service>();//CAN遥测查询3
+        services.AddSingleton<ICan9v5, Can9v5Service>();//CAN遥测查询3
         services.AddSingleton<ICan10v1, Can10v1Service>();
         services.AddSingleton<ICan11v1, Can11v1Service>();
         services.AddSingleton<ICan11v2, Can11v2Service>();
+        services.AddSingleton<ICan12v5, Can12v5Service>();//CAN遥测查询4
         services.AddSingleton<ICanlog1, Canlog1Service>();
         services.AddSingleton<ICanlog1v2, Canlog1v2Service>();
         services.AddSingleton<ICanlog1v4, Canlog1v4Service>();
@@ -142,7 +144,9 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<ICanlog5, Canlog5Service>();
         services.AddSingleton<ICanlog5v2, Canlog5v2Service>();
         services.AddSingleton<ICanlog5v5, Canlog5v5Service>();
+        services.AddSingleton<ICanlog6v5, Canlog6v5Service>();
         services.AddSingleton<ICanlog7, Canlog7Service>();
+        services.AddSingleton<ICanlog7v5, Canlog7v5Service>();
         services.AddSingleton<ICangzpz1, Cangzpz1Service>();
         services.AddSingleton<ICanda1, Canda1Service>();
         services.AddSingleton<ICantestda1, Cantestda1Service>();
@@ -170,6 +174,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<ICangddzcszr6v5, Cangddzcszr6v5Service>();
         services.AddSingleton<ICangddzcszr7v5, Cangddzcszr7v5Service>();
         services.AddSingleton<ICangddzcszr8v5, Cangddzcszr8v5Service>();
+        services.AddSingleton<ICangddzcszr9v5, Cangddzcszr9v5Service>();
         services.AddSingleton<ICangddzcszrcd1, Cangddzcszrcd1Service>();
         services.AddSingleton<ICangddzcszrbt1, Cangddzcszrbt1Service>();
         services.AddSingleton<ICangddzcszrbt1v2, Cangddzcszrbt1v2Service>();
@@ -184,6 +189,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IRs4222, Rs4222Service>();
         services.AddSingleton<IRs4221v1, Rs4221v1Service>();
         services.AddSingleton<IRs4222v1, Rs4222v1Service>();
+        services.AddSingleton<IRs4224v1, Rs4224v1Service>();
         services.AddSingleton<IRs4227v1, Rs4227v1Service>();
         services.AddSingleton<IRs4229v1, Rs4229v1Service>();
         services.AddSingleton<IRs42211v1, Rs42211v1Service>();
