@@ -67,4 +67,10 @@ public interface ICan1v5
     /// </summary>
     void Truncate();
 
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="id"></param>
+    /// <param name="val"></param>
+    void UpdateGZById(int id, bool val);
 }

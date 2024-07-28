@@ -71,6 +71,8 @@ public partial class Can1v5
 
     private Task UpdateView(Can1v5Entity row)
     {
+        var gz = !row.SFGZ;
+        Can1v5Service.UpdateGZById(row.ID, gz);
         return Task.CompletedTask;
     }
 
@@ -84,7 +86,6 @@ public partial class Can1v5
         var ret = Can1v5Service.SaveAsync(itema);
         return Task.FromResult(ret);
     }
-
 
     private bool File1Clear { get; set; }
 

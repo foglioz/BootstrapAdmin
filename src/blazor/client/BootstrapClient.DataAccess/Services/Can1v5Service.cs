@@ -87,6 +87,12 @@ internal class Can1v5Service : ICan1v5
         db.Execute("truncate table CANAPIDQ5");
     }
 
+    public void UpdateGZById(int id, bool val)
+    {
+        using var db = DBManager.CreateClient();
+        db.Execute("update CANAPIDQ5 SET SFGZ = @1 where Id = @0", id, val ? 1 : 0);
+    }
+
     public void Execute(Sql sql)
     {
 

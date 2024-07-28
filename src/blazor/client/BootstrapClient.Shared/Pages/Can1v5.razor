@@ -62,14 +62,13 @@
         </TableColumn>
     </TableColumns>
     <TableToolbarTemplate>
-        <TableToolbarButton TItem="BootstrapClient.DataAccess.Models.Can1v5Entity" Color="Color.Secondary" Icon="fa-fw fa-solid fa-lock" Text="锁定全部关注" OnClickCallback="@GzzAll" />
-        <TableToolbarButton TItem="BootstrapClient.DataAccess.Models.Can1v5Entity" Color="Color.Warning" Icon="fa-fw fa-solid fa-lock-open" Text="取消全部关注" OnClickCallback="@ResetGzzAll" />
+        <TableToolbarButton TItem="BootstrapClient.DataAccess.Models.Can1v5Entity" Color="Color.Primary" Icon="fa-fw fa-solid fa-lock" Text="锁定全部关注" OnClickCallback="@GzzAll" />
+        <TableToolbarButton TItem="BootstrapClient.DataAccess.Models.Can1v5Entity" Color="Color.Secondary" Icon="fa-fw fa-solid fa-lock-open" Text="取消全部关注" OnClickCallback="@ResetGzzAll" />
         <TableToolbarButton TItem="BootstrapClient.DataAccess.Models.Can1v5Entity" Color="Color.Success" Icon="fa-fw fa-solid fa-clock-rotate-left" Text="重置工程值与原始值16" OnClickCallback="@ResetGcz" />
     </TableToolbarTemplate>
     <TableExtensionToolbarTemplate>
         <a href="../tools/CANhaishao20240612.xlsx" class="btn btn-secondary" target="_blank"><i class="fa fa-file"></i><span>模板下载</span></a>
         <ButtonUpload TValue="string" BrowserButtonText="参数导入" ShowUploadFileList="false" BrowserButtonClass="btn-secondary" OnChange="OnClickImportButton" />
-        
     </TableExtensionToolbarTemplate>
     <ExportButtonDropdownTemplate>
         <DownloadDropdown Context="context" ExportExcelAsync="ExportExcelAsync" DownloadFileName="@FileName" />
