@@ -63,7 +63,11 @@ public partial class Can1v5
 
     private Can1v5Entity? _bitsStartItem;
 
-    private string? GetIcon(Can1v5Entity row) => row.ID > 0 ? "fa-solid fa-eye" : "fa-solid fa-eye-slash";
+    private string? GetIcon(Can1v5Entity row) => row.SFGZ ? "fa-solid fa-eye" : "fa-solid fa-eye-slash";
+
+    private Color GetColor(Can1v5Entity row) => row.SFGZ ? Color.Primary : Color.Secondary;
+
+    private string GetText(Can1v5Entity row) => row.SFGZ ? "关注" : "忽略";
 
     private Task UpdateView(Can1v5Entity row)
     {

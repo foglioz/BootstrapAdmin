@@ -75,7 +75,7 @@
         <DownloadDropdown Context="context" ExportExcelAsync="ExportExcelAsync" DownloadFileName="@FileName" />
     </ExportButtonDropdownTemplate>
     <RowButtonTemplate Context="v">
-        <TableCellButton Text="关注" Icon="@GetIcon(v)" AutoSelectedRowWhenClick="false" OnClickWithoutRender="() => UpdateView(v)"></TableCellButton>
+        <TableCellButton Text="@GetText(v)" Icon="@GetIcon(v)" Color="@GetColor(v)" AutoSelectedRowWhenClick="false" OnClickWithoutRender="() => UpdateView(v)"></TableCellButton>
         <TableCellButton Text="曲线" Icon="fa-solid fa-chart-line" OnClickWithoutRender="() => ShowDetail(v)"></TableCellButton>
     </RowButtonTemplate>
 </Table>
