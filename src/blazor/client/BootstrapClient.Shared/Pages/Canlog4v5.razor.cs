@@ -116,7 +116,7 @@ public partial class Canlog4v5
                 sql.Where($"{f.FieldKey} = @0", f.FieldValue);
             }
         }
-
+        sql.OrderBy($"TIME ASC");
         var data = Canlog4v5Service.GetAll(sql);
         if (data != null)
         {

@@ -20,6 +20,9 @@ public partial class Canlog1v5
     [NotNull]
     private ToastService? ToastService { get; set; }
 
+    
+
+
     [Inject]
     [NotNull]
     private DownloadService? DownloadService { get; set; }
@@ -116,7 +119,7 @@ public partial class Canlog1v5
                 sql.Where($"{f.FieldKey} = @0", f.FieldValue);
             }
         }
-        sql.OrderBy("TIME");
+        sql.OrderBy($"TIME ASC");
         var data = Canlog1v5Service.GetAll(sql);
         if (data != null)
         {

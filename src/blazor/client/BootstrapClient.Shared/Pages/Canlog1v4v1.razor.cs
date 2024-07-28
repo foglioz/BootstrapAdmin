@@ -122,7 +122,7 @@ public partial class Canlog1v4v1
             //sql.OrderBy($"{options.SortName} {options.SortOrder} ");
             sql.OrderBy($"TIME ASC");
         }
-
+        sql.OrderBy($"TIME ASC");
         var data = Canlog1v4v1Service.GetAll(sql);
         if (data != null)
         {

@@ -48,6 +48,14 @@ public interface ICan1v5
     /// 
     /// </summary>
     void UpdateResetGcz();
+    /// <summary>
+    /// 
+    /// </summary>
+    void UpdateResetGzzAll();
+    /// <summary>
+    /// 
+    /// </summary>
+    void UpdateGzzAll();
 
     /// <summary>
     /// 

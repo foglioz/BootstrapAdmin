@@ -66,8 +66,21 @@ internal class Can1v5Service : ICan1v5
     public void UpdateResetGcz()
     {
         using var db = DBManager.CreateClient();
-        db.Execute("update CANAPIDQ5 SET GCZ = null, YSZ16 = null, GCZ2 = 0");
+        db.Execute("update CANAPIDQ5 SET GCZ = null, YSZ16 = null, GCZ2 = 0,Time = null, SFGZ = 1 ");
     }
+
+    public void UpdateResetGzzAll()
+    {
+        using var db = DBManager.CreateClient();
+        db.Execute("update CANAPIDQ5 SET GZZ = null, SFGZ = 0,SDTime = null");
+    }
+
+    public void UpdateGzzAll()
+    {
+        using var db = DBManager.CreateClient();
+        db.Execute("update CANAPIDQ5 SET GZZ = GCZ, SFGZ = 1,SDTime = getdate()");
+    }
+
     public void Truncate()
     {
         using var db = DBManager.CreateClient();

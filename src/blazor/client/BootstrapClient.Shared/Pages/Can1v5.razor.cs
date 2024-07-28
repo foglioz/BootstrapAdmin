@@ -63,6 +63,17 @@ public partial class Can1v5
 
     private Can1v5Entity? _bitsStartItem;
 
+    private string? GetIcon(Can1v5Entity row) => row.ID > 0 ? "fa-solid fa-eye" : "fa-solid fa-eye-slash";
+
+    private Task UpdateView(Can1v5Entity row)
+    {
+        return Task.CompletedTask;
+    }
+
+    private Task ShowDetail(Can1v5Entity row)
+    {
+        return Task.CompletedTask;
+    }
 
     private Task<bool> OnSaveAsync(Can1v5Entity itema, ItemChangedType itemChangedType)
     {
@@ -148,7 +159,7 @@ public partial class Can1v5
     });
 
 
-    private async Task ResetGcz(IEnumerable<Can1v5Entity> items)
+    private async Task ResetGcz(IEnumerable<Can1v5Entity> items) //重置参数
     {
         Can1v5Service.UpdateResetGcz();
 
@@ -156,6 +167,22 @@ public partial class Can1v5
         return;
     }
 
+
+
+    private async Task ResetGzzAll(IEnumerable<Can1v5Entity> items)
+    {
+        Can1v5Service.UpdateResetGzzAll();
+
+        await ToastService.Information("已经取消全部关注", $"参数值重置完成");
+        return;
+    }
+    private async Task GzzAll(IEnumerable<Can1v5Entity> items)
+    {
+        Can1v5Service.UpdateGzzAll();
+
+        await ToastService.Information("已经关注全部数据", $"参数值锁定完成");
+        return;
+    }
 
 
     private IEnumerable<ConsoleMessageItem> _logMessages = [];

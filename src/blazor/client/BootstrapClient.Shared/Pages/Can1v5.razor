@@ -11,9 +11,9 @@
 <br />
 
 <Table TItem="BootstrapClient.DataAccess.Models.Can1v5Entity" IsStriped="true" IsBordered="true" AutoRefreshInterval="1000" IsAutoRefresh="true" AllowResizing="true" AllowDragColumn="true"
-       CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" IsExtendButtonsInRowHeader="true" PageItemsSource="new int [] { 200 }"
+       CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" IsExtendButtonsInRowHeader="true" PageItemsSource="new int [] { 200 }" ExtendButtonColumnWidth="240"
        ShowSearch="true" ShowAdvancedSearch="true" IsFixedHeader="true" ShowColumnList="true" class="table-mesh" ShowExtendButtons="true" IsMultipleSelect="true"
-       ShowToolbar="true" ShowAddButton="true" ShowEditButton="true" ShowDeleteButton="true" OnSaveAsync="OnSaveAsync" OnQueryAsync="@OnQueryAsync" OnDeleteAsync="OnDeleteAsync" ShowExportButton="true" @ref="TableCan1v5">
+       ShowToolbar="true" ShowAddButton="true" ShowEditButton="false" ShowDeleteButton="false" OnSaveAsync="OnSaveAsync" OnQueryAsync="@OnQueryAsync" OnDeleteAsync="OnDeleteAsync" ShowExportButton="true" @ref="TableCan1v5">
     <CustomerSearchTemplate>
         @if (context is Can1v5SearchModel searchModel)
         {
@@ -62,8 +62,9 @@
         </TableColumn>
     </TableColumns>
     <TableToolbarTemplate>
-        <TableToolbarButton TItem="BootstrapClient.DataAccess.Models.Can1v5Entity" Color="Color.Success" Icon="fa-fw fa-solid fa-floppy-disk" Text="重置工程值与原始值16" OnClickCallback="@ResetGcz" />
-       
+        <TableToolbarButton TItem="BootstrapClient.DataAccess.Models.Can1v5Entity" Color="Color.Secondary" Icon="fa-fw fa-solid fa-lock" Text="锁定全部关注" OnClickCallback="@GzzAll" />
+        <TableToolbarButton TItem="BootstrapClient.DataAccess.Models.Can1v5Entity" Color="Color.Warning" Icon="fa-fw fa-solid fa-lock-open" Text="取消全部关注" OnClickCallback="@ResetGzzAll" />
+        <TableToolbarButton TItem="BootstrapClient.DataAccess.Models.Can1v5Entity" Color="Color.Success" Icon="fa-fw fa-solid fa-clock-rotate-left" Text="重置工程值与原始值16" OnClickCallback="@ResetGcz" />
     </TableToolbarTemplate>
     <TableExtensionToolbarTemplate>
         <a href="../tools/CANhaishao20240612.xlsx" class="btn btn-secondary" target="_blank"><i class="fa fa-file"></i><span>模板下载</span></a>
@@ -73,4 +74,8 @@
     <ExportButtonDropdownTemplate>
         <DownloadDropdown Context="context" ExportExcelAsync="ExportExcelAsync" DownloadFileName="@FileName" />
     </ExportButtonDropdownTemplate>
+    <RowButtonTemplate Context="v">
+        <TableCellButton Text="关注" Icon="@GetIcon(v)" AutoSelectedRowWhenClick="false" OnClickWithoutRender="() => UpdateView(v)"></TableCellButton>
+        <TableCellButton Text="曲线" Icon="fa-solid fa-chart-line" OnClickWithoutRender="() => ShowDetail(v)"></TableCellButton>
+    </RowButtonTemplate>
 </Table>

@@ -122,7 +122,7 @@ public partial class Canlog1v2
                 }
             }
         }
-
+        sql.OrderBy($"TIME ASC");
         var data = Canlog1v2Service.GetAll(sql);
         if (data != null)
         {
