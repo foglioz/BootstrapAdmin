@@ -87,10 +87,18 @@ internal class Can1v5Service : ICan1v5
         db.Execute("truncate table CANAPIDQ5");
     }
 
-    public void UpdateGZById(int id, bool val)
+    public void UpdateGZById(int id, bool val,string gzz)
     {
         using var db = DBManager.CreateClient();
-        db.Execute("update CANAPIDQ5 SET SFGZ = @1 where Id = @0", id, val ? 1 : 0);
+
+        if (val == true)
+        {
+            db.Execute("update CANAPIDQ5 SET SFGZ = @1, GZZ=@2,SDTime = getdate() where Id = @0", id, val ? 1 : 0, gzz);
+        }
+        else
+        {
+            db.Execute("update CANAPIDQ5 SET SFGZ = @1, GZZ= null,SDTime = getdate() where Id = @0", id, val ? 1 : 0 );
+        }
     }
 
     public void Execute(Sql sql)
@@ -102,12 +110,25 @@ internal class Can1v5Service : ICan1v5
     {
         using var db = DBManager.CreateClient();
         List<string> sqls = [];
+
+       
         for (var index = 0; index < items.Count; index++)
         {
             var item = items[index];
 
+            bool sfgz = item.SFGZ;
 
-            sqls.Add($"update CANAPIDQ5 set GCZ = '{item.GCZ}', GCZ2 = '{item.GCZ2}'  , YSZ16 = '{item.YSZ16}', Time='{item.Time:yyy-MM-dd HH:mm:ss}' where Id = {item.ID}");
+            if (sfgz == true)
+            {
+
+                sqls.Add($"update CANAPIDQ5 set GCZ = '{item.GCZ}', GCZ2 = '{item.GCZ2}'  , YSZ16 = '{item.YSZ16}', Time='{item.Time:yyy-MM-dd HH:mm:ss}' where Id = {item.ID}");
+            }
+            else
+            {
+                sqls.Add($"update CANAPIDQ5 set GCZ = '{item.GCZ}', GCZ2 = '{item.GCZ2}'  , YSZ16 = '{item.YSZ16}', Time='{item.Time:yyy-MM-dd HH:mm:ss}' where Id = {item.ID}");
+            }
+
+
 
             if (sqls.Count == 40)
             {

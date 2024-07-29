@@ -42,7 +42,7 @@ class DefaultCanService : ICanService, IDisposable
     private readonly ICan8v1 _can8v1Service;
     private readonly ICan8v2 _can8v2Service;
     private readonly ICan8v5 _can8v5Service;
-    private readonly ICan9v1 _can9v1Service;    
+    private readonly ICan9v1 _can9v1Service;
     private readonly ICan9v2 _can9v2Service;
     private readonly ICan9v5 _can9v5Service;
     private readonly ICan10v1 _can10v1Service;
@@ -1093,16 +1093,31 @@ class DefaultCanService : ICanService, IDisposable
                     item.YSZ16 = ysz16;
 
                     var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info);
-                    if (item.GCZ != gcz)
+                    if (item.SFGZ)
                     {
-                        item.GCZ = gcz;
-                        item.GCZ2 = 1;
-                        item.Time = DateTime.Now;
+                        if (item.GZZ != gcz)
+                        {
+                            item.GCZ = gcz;
+                            item.GCZ2 = 1;
+                        }
+                        else
+                        {
+                            item.GCZ2 = 0;
+                        }
                     }
                     else
                     {
-                        item.GCZ2 = 0;
+                        if (item.GCZ != gcz)
+                        {
+                            item.GCZ = gcz;
+                            item.GCZ2 = 1;
+                        }
+                        else
+                        {
+                            item.GCZ2 = 0;
+                        }
                     }
+                    item.Time = DateTime.Now;
                 }
                 // 批量更新数据库
                 _can1v5Service.Update(Can1v5Items);

@@ -10,7 +10,7 @@
 </div>
 <br />
 
-<Table TItem="BootstrapClient.DataAccess.Models.Can1v5Entity" IsStriped="true" IsBordered="true" AutoRefreshInterval="1000" IsAutoRefresh="true" AllowResizing="true" AllowDragColumn="true"
+<Table TItem="BootstrapClient.DataAccess.Models.Can1v5Entity" IsBordered="true" AutoRefreshInterval="1000" IsAutoRefresh="true" AllowResizing="true" AllowDragColumn="true"
        CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" IsExtendButtonsInRowHeader="true" PageItemsSource="new int [] { 200 }" ExtendButtonColumnWidth="240"
        ShowSearch="true" ShowAdvancedSearch="true" IsFixedHeader="true" ShowColumnList="true" class="table-mesh" ShowExtendButtons="true" IsMultipleSelect="true"
        ShowToolbar="true" ShowAddButton="true" ShowEditButton="false" ShowDeleteButton="false" OnSaveAsync="OnSaveAsync" OnQueryAsync="@OnQueryAsync" OnDeleteAsync="OnDeleteAsync" ShowExportButton="true" @ref="TableCan1v5">
@@ -25,7 +25,14 @@
             <Template Context="v">
                 @if (v.Row.GCZ2 == 1)
                 {
-                    <span class="text-danger" style="font-weight: bold;">@v.Value</span>
+                    if(v.Row.SFGZ)
+                    {
+                        <span class="cell-danger">@v.Value</span>
+                    }
+                    else
+                    {
+                        <span class="text-danger" style="font-weight: bold;">@v.Value</span>
+                    }
                 }
                 else
                 {
@@ -37,7 +44,14 @@
             <Template Context="v">
                 @if (v.Row.GCZ2 == 1)
                 {
-                    <span class="text-danger" style="font-weight: bold;">@v.Value</span>
+                    if (v.Row.SFGZ)
+                    {
+                        <span class="cell-danger">@v.Value</span>
+                    }
+                    else
+                    {
+                        <span class="text-danger" style="font-weight: bold;">@v.Value</span>
+                    }
                 }
                 else
                 {
@@ -52,11 +66,6 @@
                     {
                         <Light Color="Color.None"></Light>
                     }
-                    @*                     else
-                    {
-                    <Light Color="Color.Danger"></Light>
-                    }
-                    *@
                 </div>
             </Template>
         </TableColumn>
@@ -64,6 +73,7 @@
     <TableToolbarTemplate>
         <TableToolbarButton TItem="BootstrapClient.DataAccess.Models.Can1v5Entity" Color="Color.Primary" Icon="fa-fw fa-solid fa-lock" Text="锁定全部关注" OnClickCallback="@GzzAll" />
         <TableToolbarButton TItem="BootstrapClient.DataAccess.Models.Can1v5Entity" Color="Color.Secondary" Icon="fa-fw fa-solid fa-lock-open" Text="取消全部关注" OnClickCallback="@ResetGzzAll" />
+        <TableToolbarButton TItem="BootstrapClient.DataAccess.Models.Can1v5Entity" Color="Color.Warning" Icon="fa-fw fa-solid fa-radiation" Text="异常报警测试" OnClickCallback="@TestAlertAsync" />
         <TableToolbarButton TItem="BootstrapClient.DataAccess.Models.Can1v5Entity" Color="Color.Success" Icon="fa-fw fa-solid fa-clock-rotate-left" Text="重置工程值与原始值16" OnClickCallback="@ResetGcz" />
     </TableToolbarTemplate>
     <TableExtensionToolbarTemplate>

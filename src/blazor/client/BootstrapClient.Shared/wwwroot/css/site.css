@@ -340,6 +340,12 @@ div#bkgdimg {
     padding: 7px 0;
 }
 
+td:has(.cell-danger) {
+    background-color: var(--bs-danger) !important;
+    color: #fff;
+    font-weight: bold;
+}
+
 @supports not selector(::-webkit-scrollbar) {
     .scroll {
         scrollbar-color: rgba(0,0,0,0.3) rgba(0,0,0,0);

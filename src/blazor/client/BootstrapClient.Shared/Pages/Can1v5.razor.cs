@@ -20,6 +20,8 @@ using System.Text;
 using System.Threading;
 using System.Xml.Linq;
 using static System.Runtime.InteropServices.JavaScript.JSType;
+using Microsoft.JSInterop;
+using BootstrapClient.Web.Shared.Components;
 
 namespace BootstrapClient.Web.Shared.Pages;
 /// <summary>
@@ -58,27 +60,38 @@ public partial class Can1v5
     [NotNull]
     private IWebHostEnvironment? WebHost { get; set; }
 
+    [Inject]
+    [NotNull]
+    private IJSRuntime? JSRuntime { get; set; }
+
+    private JSModule? _utilityModule;
 
     private Can1v5Entity? _currentItem;
 
     private Can1v5Entity? _bitsStartItem;
 
-    private string? GetIcon(Can1v5Entity row) => row.SFGZ ? "fa-solid fa-eye" : "fa-solid fa-eye-slash";
+    private string? GetIcon(Can1v5Entity row) => row.SFGZ ? "fa-solid fa-eye-slash" : "fa-solid fa-eye";
 
-    private Color GetColor(Can1v5Entity row) => row.SFGZ ? Color.Primary : Color.Secondary;
+    private Color GetColor(Can1v5Entity row) => row.SFGZ ? Color.Secondary : Color.Primary;
 
-    private string GetText(Can1v5Entity row) => row.SFGZ ? "关注" : "忽略";
+    private string GetText(Can1v5Entity row) => row.SFGZ ? "忽略" : "关注";
 
     private Task UpdateView(Can1v5Entity row)
     {
         var gz = !row.SFGZ;
-        Can1v5Service.UpdateGZById(row.ID, gz);
+        var gzz = row.GCZ;
+        Can1v5Service.UpdateGZById(row.ID, gz, gzz);
         return Task.CompletedTask;
     }
 
-    private Task ShowDetail(Can1v5Entity row)
+    private async Task ShowDetail(Can1v5Entity row)
     {
-        return Task.CompletedTask;
+        if (_utilityModule == null)
+        {
+            _utilityModule = await JSRuntime.LoadUtility();
+        }
+
+        await _utilityModule.OpenUrl("./Can1v5v1");
     }
 
     private Task<bool> OnSaveAsync(Can1v5Entity itema, ItemChangedType itemChangedType)
@@ -188,6 +201,19 @@ public partial class Can1v5
         await ToastService.Information("已经关注全部数据", $"参数值锁定完成");
         return;
     }
+
+    private async Task TestAlertAsync(IEnumerable<Can1v5Entity> items)
+    {
+        await ToastService.Show(new ToastOption()
+        {
+            Title = "异常报警",
+            //IsAutoHide = false,
+            Category = ToastCategory.Error,
+            PreventDuplicates = true,
+            ChildContent = BootstrapDynamicComponent.CreateComponent<Audio>().Render()
+        });
+    }
+
 
 
     private IEnumerable<ConsoleMessageItem> _logMessages = [];

@@ -72,5 +72,6 @@ public interface ICan1v5
     /// </summary>
     /// <param name="id"></param>
     /// <param name="val"></param>
-    void UpdateGZById(int id, bool val);
+    /// <param name="gzz"></param>
+    void UpdateGZById(int id, bool val,string gzz);
 }
