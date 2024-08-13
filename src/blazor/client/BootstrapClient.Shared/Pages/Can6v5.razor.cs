@@ -20,6 +20,8 @@ using System.Text;
 using System.Threading;
 using System.Xml.Linq;
 using static System.Runtime.InteropServices.JavaScript.JSType;
+using Microsoft.JSInterop;
+using BootstrapClient.Web.Shared.Components;
 
 namespace BootstrapClient.Web.Shared.Pages;
 /// <summary>
@@ -57,11 +59,41 @@ public partial class Can6v5
     [Inject]
     [NotNull]
     private IWebHostEnvironment? WebHost { get; set; }
+    [Inject]
+    [NotNull]
+    private IJSRuntime? JSRuntime { get; set; }
 
+    private JSModule? _utilityModule;
 
     private Can6v5Entity? _currentItem;
 
     private Can6v5Entity? _bitsStartItem;
+
+
+    private string? GetIcon(Can6v5Entity row) => row.SFGZ ? "fa-solid fa-eye-slash" : "fa-solid fa-eye";
+
+    private Color GetColor(Can6v5Entity row) => row.SFGZ ? Color.Secondary : Color.Primary;
+
+    private string GetText(Can6v5Entity row) => row.SFGZ ? "忽略" : "关注";
+
+    private Task UpdateView(Can6v5Entity row)
+    {
+        var gz = !row.SFGZ;
+        var gzz = row.GCZ;
+        Can6v5Service.UpdateGZById(row.ID, gz, gzz);
+        return Task.CompletedTask;
+    }
+
+    private async Task ShowDetail(Can6v5Entity row)
+    {
+        if (_utilityModule == null)
+        {
+            _utilityModule = await JSRuntime.LoadUtility();
+        }
+
+        await _utilityModule.OpenUrl("./Can1v5v1");
+    }
+
 
 
     private Task<bool> OnSaveAsync(Can6v5Entity itema, ItemChangedType itemChangedType)
@@ -155,6 +187,34 @@ public partial class Can6v5
         await ToastService.Information("重置设置", $"工程值重置完成 原始值重置完成");
         return;
     }
+
+    private async Task ResetGzzAll(IEnumerable<Can6v5Entity> items)
+    {
+        Can6v5Service.UpdateResetGzzAll();
+
+        await ToastService.Information("已经取消全部关注", $"参数值重置完成");
+        return;
+    }
+    private async Task GzzAll(IEnumerable<Can6v5Entity> items)
+    {
+        Can6v5Service.UpdateGzzAll();
+
+        await ToastService.Information("已经关注全部数据", $"参数值锁定完成");
+        return;
+    }
+
+    private async Task TestAlertAsync(IEnumerable<Can6v5Entity> items)
+    {
+        await ToastService.Show(new ToastOption()
+        {
+            Title = "异常报警",
+            //IsAutoHide = false,
+            Category = ToastCategory.Error,
+            PreventDuplicates = true,
+            ChildContent = BootstrapDynamicComponent.CreateComponent<Audio>().Render()
+        });
+    }
+
 
 
 

@@ -66,6 +66,25 @@ public class Can2v5Entity
     [AutoGenerateColumn(Sortable = true)]
     [NotNull]
     public string? state_info { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "锁定关注值")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? GZZ { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "是否被关注")]
+    [AutoGenerateColumn(Sortable = true)]
+    public bool SFGZ { get; set; }
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "锁定时间")]
+    [AutoGenerateColumn(Sortable = true)]
+    public DateTime SDTime { get; set; }
 
     /// <summary>
     /// 获得/设置 Name

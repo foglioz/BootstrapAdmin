@@ -1,0 +1,7 @@
+﻿.dhlc {
+    --bb-row-label-width: 190px;
+}
+
+.row-online .form-label {
+    text-align: end;
+}

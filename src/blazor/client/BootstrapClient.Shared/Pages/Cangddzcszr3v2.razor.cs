@@ -136,6 +136,7 @@ public partial class Cangddzcszr3v2
         var dt = new DataTable();
         dt.Columns.Add(new DataColumn("ZLDM", typeof(string)));
         dt.Columns.Add(new DataColumn("ZLMC", typeof(string)));
+        dt.Columns.Add(new DataColumn("ZLYSCS", typeof(string)));
         dt.Columns.Add(new DataColumn("ZLCS", typeof(string)));
         dt.Columns.Add(new DataColumn("ZLLX", typeof(string)));
         dt.Columns.Add(new DataColumn("ZLFL", typeof(int)));
@@ -146,7 +147,7 @@ public partial class Cangddzcszr3v2
 
         for (var index = 0; index < rows.Count; index += 1)
         {
-            dt.Rows.Add(rows[index].A, rows[index].B, rows[index].C, rows[index].D, rows[index].E, url1);
+            dt.Rows.Add(rows[index].A, rows[index].B, rows[index].C, rows[index].D, rows[index].E, rows[index].F, url1);
         }
         dt.AcceptChanges();
 

@@ -58,5 +58,21 @@ public interface ICan2v5
     /// 
     /// </summary>
     void Truncate();
+    /// <summary>
+    /// 
+    /// </summary>
+    void UpdateResetGzzAll();
+    /// <summary>
+    /// 
+    /// </summary>
+    void UpdateGzzAll();
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="id"></param>
+    /// <param name="val"></param>
+    /// <param name="gzz"></param>
+    void UpdateGZById(int id, bool val, string gzz);
 
 }

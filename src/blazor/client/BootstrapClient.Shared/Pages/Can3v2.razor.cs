@@ -109,6 +109,9 @@ public partial class Can3v2
     private ICangddzcszr8v5? Cangddzcszr8v5Service { get; set; }
     [Inject]
     [NotNull]
+    private ICangddzcszr9v2? Cangddzcszr9v2Service { get; set; }
+    [Inject]
+    [NotNull]
     private ICangddzcszr9v5? Cangddzcszr9v5Service { get; set; }
     [Inject]
     [NotNull]
@@ -218,6 +221,8 @@ public partial class Can3v2
     private Table<Cangddzcszr7v5Entity>? TableCangddzcszr7v5 { get; set; }
     [NotNull]
     private Table<Cangddzcszr8v5Entity>? TableCangddzcszr8v5 { get; set; }
+    [NotNull]
+    private Table<Cangddzcszr9v2Entity>? TableCangddzcszr9v2 { get; set; }
     [NotNull]
     private Table<Cangddzcszr9v5Entity>? TableCangddzcszr9v5 { get; set; }
 
@@ -1586,6 +1591,53 @@ public partial class Can3v2
     }
 
 
+    private Task<QueryData<Cangddzcszr9v2Entity>> OnQueryAsync9v2(QueryPageOptions options)
+    {
+        // 拼接数据库查询条件
+        var sql = new Sql("SELECT * from CANGDDZCSZR9v2");
+        foreach (var searchs in options.CustomerSearches)
+        {
+            var f = searchs.GetFilterConditions();
+            if (f.FilterAction == FilterAction.GreaterThanOrEqual)
+            {
+                sql.Where($"{f.FieldKey} >= @0", f.FieldValue);
+            }
+            else if (f.FilterAction == FilterAction.LessThanOrEqual)
+            {
+                sql.Where($"{f.FieldKey} <= @0", f.FieldValue);
+            }
+            else if (f.FilterAction == FilterAction.Contains)
+            {
+                sql.Where($"{f.FieldKey} like @0", $"%{f.FieldValue}%");
+            }
+            else
+            {
+                sql.Where($"{f.FieldKey} = @0", f.FieldValue);
+            }
+        }
+        if (!string.IsNullOrEmpty(options.SortName))
+        {
+            sql.OrderBy($"{options.SortName} {options.SortOrder}");
+        }
+        var items = Cangddzcszr9v2Service.GetItemsByPageIndex(options.PageIndex, options.PageItems, sql);
+
+        //// 保存数据用于下载
+        //Data = items.Items;
+
+        var ret = new QueryData<Cangddzcszr9v2Entity>()
+        {
+            Items = items.Items,
+            TotalCount = int.Parse(items.TotalItems.ToString()),
+            IsAdvanceSearch = options.CustomerSearches.Any()
+        };
+        return Task.FromResult(ret);
+    }
+
+    private Task<bool> OnSaveAsync9v2(Cangddzcszr9v2Entity itema, ItemChangedType itemChangedType)
+    {
+        var ret = Cangddzcszr9v2Service.SaveAsync(itema);
+        return Task.FromResult(ret);
+    }
 
 
     private Task<QueryData<Cangddzcszr9v5Entity>> OnQueryAsync9v5(QueryPageOptions options)
@@ -1802,7 +1854,7 @@ public partial class Can3v2
 
         Data = null;
 
-        if (_selectedCandaItem == 4 && _currentItem.ID == 1)
+        if (_selectedCandaItem == 4 && _currentItem.ID == 10)
         {
 
             var data = Cangddzcszr1Service.GetAll(new Sql("select * from [dbo].[CANGDDZCSZR1]"));
@@ -1876,7 +1928,7 @@ public partial class Can3v2
                 _currentItem.ZLZB = _value;
             }
         }
-        else if (_selectedCandaItem == 4 && _currentItem.ID == 2)
+        else if (_selectedCandaItem == 4 && _currentItem.ID == 11)
         {
             var data = Cangddzcszr2Service.GetAll(new Sql("select * from [dbo].[CANGDDZCSZR2]"));
 
@@ -1953,7 +2005,7 @@ public partial class Can3v2
             }
 
         }
-        else if (_selectedCandaItem == 4 && _currentItem.ID == 3)
+        else if (_selectedCandaItem == 4 && _currentItem.ID == 12)
         {
             var data = Cangddzcszr3Service.GetAll(new Sql("select * from [dbo].[CANGDDZCSZR3]"));
 
@@ -2028,7 +2080,7 @@ public partial class Can3v2
             }
 
         }
-        else if (_selectedCandaItem == 4 && _currentItem.ID == 4)
+        else if (_selectedCandaItem == 4 && _currentItem.ID == 13)
         {
             var data = Cangddzcszr4Service.GetAll(new Sql("select * from [dbo].[CANGDDZCSZR4]"));
 
@@ -2103,7 +2155,7 @@ public partial class Can3v2
             }
 
         }
-        else if (_selectedCandaItem == 4 && _currentItem.ID == 5)
+        else if (_selectedCandaItem == 4 && _currentItem.ID == 14)
         {
             var data = Cangddzcszr5Service.GetAll(new Sql("select * from [dbo].[CANGDDZCSZR5]"));
 
@@ -2178,7 +2230,7 @@ public partial class Can3v2
             }
 
         }
-        else if (_selectedCandaItem == 4 && _currentItem.ID == 6)
+        else if (_selectedCandaItem == 4 && _currentItem.ID == 15)
         {
             var data = Cangddzcszr6Service.GetAll(new Sql("select * from [dbo].[CANGDDZCSZR6]"));
 
@@ -2253,7 +2305,7 @@ public partial class Can3v2
             }
 
         }
-        else if (_selectedCandaItem == 4 && _currentItem.ID == 7)
+        else if (_selectedCandaItem == 4 && _currentItem.ID == 16)
         {
             var data = Cangddzcszr7Service.GetAll(new Sql("select * from [dbo].[CANGDDZCSZR7]"));
 
@@ -2328,7 +2380,7 @@ public partial class Can3v2
             }
 
         }
-        else if (_selectedCandaItem == 4 && _currentItem.ID == 8)
+        else if (_selectedCandaItem == 4 && _currentItem.ID == 17)
         {
             var data = Cangddzcszr8Service.GetAll(new Sql("select * from [dbo].[CANGDDZCSZR8]"));
 
@@ -2403,7 +2455,7 @@ public partial class Can3v2
             }
 
         }
-        else if (_selectedCandaItem == 5 && _currentItem.ID == 9)
+        else if (_selectedCandaItem == 5 && _currentItem.ID == 19)
         {
             var data = Cangddzcszr1v5Service.GetAll(new Sql("select * from [dbo].[CANGDDZCSZR1V5]"));
 
@@ -2502,7 +2554,7 @@ public partial class Can3v2
             }
 
         }
-        else if (_selectedCandaItem == 5 && _currentItem.ID == 10)
+        else if (_selectedCandaItem == 5 && _currentItem.ID == 20)
         {
             var data = Cangddzcszr2v5Service.GetAll(new Sql("select * from [dbo].[CANGDDZCSZR2V5]"));
 
@@ -2601,7 +2653,7 @@ public partial class Can3v2
             }
 
         }
-        else if (_selectedCandaItem == 5 && _currentItem.ID == 11)
+        else if (_selectedCandaItem == 5 && _currentItem.ID == 21)
         {
             var data = Cangddzcszr3v5Service.GetAll(new Sql("select * from [dbo].[CANGDDZCSZR3V5]"));
 
@@ -2700,7 +2752,7 @@ public partial class Can3v2
             }
 
         }
-        else if (_selectedCandaItem == 5 && _currentItem.ID == 12)
+        else if (_selectedCandaItem == 5 && _currentItem.ID == 22)
         {
             var data = Cangddzcszr4v5Service.GetAll(new Sql("select * from [dbo].[CANGDDZCSZR4V5]"));
 
@@ -2797,7 +2849,7 @@ public partial class Can3v2
             }
 
         }
-        else if (_selectedCandaItem == 5 && _currentItem.ID == 13)
+        else if (_selectedCandaItem == 5 && _currentItem.ID == 23)
         {
             var data = Cangddzcszr5v5Service.GetAll(new Sql("select * from [dbo].[CANGDDZCSZR5V5]"));
 
@@ -2894,7 +2946,7 @@ public partial class Can3v2
             }
 
         }
-        else if (_selectedCandaItem == 5 && _currentItem.ID == 14)
+        else if (_selectedCandaItem == 5 && _currentItem.ID == 24)
         {
             var data = Cangddzcszr6v5Service.GetAll(new Sql("select * from [dbo].[CANGDDZCSZR6V5]"));
 
@@ -2991,7 +3043,7 @@ public partial class Can3v2
             }
 
         }
-        else if (_selectedCandaItem == 5 && _currentItem.ID == 15)
+        else if (_selectedCandaItem == 5 && _currentItem.ID == 25)
         {
             var data = Cangddzcszr7v5Service.GetAll(new Sql("select * from [dbo].[CANGDDZCSZR7V5]"));
 
@@ -3088,7 +3140,7 @@ public partial class Can3v2
             }
 
         }
-        else if (_selectedCandaItem == 5 && _currentItem.ID == 16)
+        else if (_selectedCandaItem == 5 && _currentItem.ID == 26)
         {
             var data = Cangddzcszr8v5Service.GetAll(new Sql("select * from [dbo].[CANGDDZCSZR8V5]"));
 
@@ -3185,7 +3237,7 @@ public partial class Can3v2
             }
 
         }
-        else if (_selectedCandaItem == 5 && _currentItem.ID == 26)
+        else if (_selectedCandaItem == 5 && _currentItem.ID == 27)
         {
             var data = Cangddzcszr9v5Service.GetAll(new Sql("select * from [dbo].[CANGDDZCSZR9V5]"));
 
@@ -3282,7 +3334,7 @@ public partial class Can3v2
             }
 
         }
-        else if (_selectedCandaItem == 2 && _currentItem.ID == 18)
+        else if (_selectedCandaItem == 2 && _currentItem.ID == 1)
         {
             var data = Cangddzcszr1v2Service.GetAll(new Sql("select * from [dbo].[CANGDDZCSZR1V2]"));
 
@@ -3379,7 +3431,7 @@ public partial class Can3v2
             }
 
         }
-        else if (_selectedCandaItem == 2 && _currentItem.ID == 19)
+        else if (_selectedCandaItem == 2 && _currentItem.ID == 2)
         {
             var data = Cangddzcszr2v2Service.GetAll(new Sql("select * from [dbo].[CANGDDZCSZR2V2]"));
 
@@ -3476,7 +3528,7 @@ public partial class Can3v2
             }
 
         }
-        else if (_selectedCandaItem == 2 && _currentItem.ID == 20)
+        else if (_selectedCandaItem == 2 && _currentItem.ID == 3)
         {
             var data = Cangddzcszr3v2Service.GetAll(new Sql("select * from [dbo].[CANGDDZCSZR3V2]"));
 
@@ -3573,7 +3625,7 @@ public partial class Can3v2
             }
 
         }
-        else if (_selectedCandaItem == 2 && _currentItem.ID == 21)
+        else if (_selectedCandaItem == 2 && _currentItem.ID == 4)
         {
             var data = Cangddzcszr4v2Service.GetAll(new Sql("select * from [dbo].[CANGDDZCSZR4V2]"));
 
@@ -3670,7 +3722,7 @@ public partial class Can3v2
             }
 
         }
-        else if (_selectedCandaItem == 2 && _currentItem.ID == 22)
+        else if (_selectedCandaItem == 2 && _currentItem.ID == 5)
         {
             var data = Cangddzcszr5v2Service.GetAll(new Sql("select * from [dbo].[CANGDDZCSZR5V2]"));
 
@@ -3767,7 +3819,7 @@ public partial class Can3v2
             }
 
         }
-        else if (_selectedCandaItem == 2 && _currentItem.ID == 23)
+        else if (_selectedCandaItem == 2 && _currentItem.ID == 6)
         {
             var data = Cangddzcszr6v2Service.GetAll(new Sql("select * from [dbo].[CANGDDZCSZR6V2]"));
 
@@ -3864,7 +3916,7 @@ public partial class Can3v2
             }
 
         }
-        else if (_selectedCandaItem == 2 && _currentItem.ID == 24)
+        else if (_selectedCandaItem == 2 && _currentItem.ID == 7)
         {
             var data = Cangddzcszr7v2Service.GetAll(new Sql("select * from [dbo].[CANGDDZCSZR7V2]"));
 
@@ -3961,9 +4013,106 @@ public partial class Can3v2
             }
 
         }
-        else if (_selectedCandaItem == 2 && _currentItem.ID == 25)
+        else if (_selectedCandaItem == 2 && _currentItem.ID == 8)
         {
             var data = Cangddzcszr8v2Service.GetAll(new Sql("select * from [dbo].[CANGDDZCSZR8V2]"));
+
+
+            var builder = new StringBuilder();
+            foreach (var d in data)
+            {
+                byte[] b1;
+                if (d.ZLFL == 0)
+                {
+                    b1 = BitConverter.GetBytes(Convert.ToSingle(d.ZLCS)).Reverse().ToArray();//高字节在前
+                }
+                else
+                {
+                    b1 = BitConverter.GetBytes(Convert.ToInt32(d.ZLCS)).Reverse().ToArray();
+                }
+                for (int j = 0; j < b1.Length; j++)
+                {
+                    builder.Append(string.Format("{0:X2}", b1[j]));
+                }
+            }
+
+
+            var header = Cangddzcszrbt1v2Service.GetAll(new Sql("select * from CANGDDZCSZRBT2")).FirstOrDefault(i => i.XYID == _selectedCandaItem && i.XXID == _currentItem.ID);
+
+            List<string> datasegs = MessageHelper.SplitHexString($"{builder}", 2);//计算指令数据个数
+
+
+            var ljcs = 0000;
+            List<string> segs3 = MessageHelper.SplitHexString($"{ljcs}", 2);//计算指令循环次数
+
+            var csfhzcd = (datasegs.Count + 6).ToString("X2").PadLeft(4, '0');
+            var zlcd = (datasegs.Count / 2 + 2).ToString("X2").PadLeft(4, '0');
+
+
+            if (header != null)
+            {
+                var cd = (data.Count * 4 + 3 * 2 - 1).ToString("X2").PadLeft(4, '0');
+                var data1 = $"{csfhzcd}{header.SJB1}{header.SJB2}{header.SJB5}{header.SJB6}{builder}";
+                //var data2 = $"{header.SJB5}{header.SJB6}{zlcd}{builder}";
+                List<string> stringarry3 = MessageHelper.SplitHexString(data1.Replace(" ", ""), 2);
+
+                int sum = 0;
+                foreach (string arrayElement in stringarry3)
+                {
+                    sum += Convert.ToInt16(arrayElement, 16);
+                }
+
+
+                //sum = ~sum;
+                sum &= 0xFF;
+                string stringsum = Convert.ToString(sum, 16).ToUpper().PadLeft(4, '0');
+                List<string> sumstring = MessageHelper.SplitHexString(stringsum, 2);
+
+
+
+
+
+                var data3 = data1 + sumstring[1].ToUpper();
+                var t = data3.Length % 16;
+
+                var segs = MessageHelper.SplitHexString(data3, 16);// 按照16个字符切割
+                int segs1 = segs.Count;//
+                _currentItem.ZLZB = "";
+                var zlzbysz = "";
+
+                for (var index = 0; index < segs.Count; index++)
+                {
+
+                    var seg = segs[index].PadRight(16, '0');
+                    var seg1 = segs[index].Length / 2;
+                    var xlid = "";
+                    if (index == 0)
+                    {
+                        xlid = $"{header.ID1}";
+                    }
+
+                    else if (index + 1 == segs1)
+                    {
+                        xlid = $"{header.ID3}";
+
+                    }
+                    else
+                    {
+                        xlid = $"{header.ID2}";
+                    }
+
+                    zlzbysz += $"{header.CANS}{seg1}{header.KSZT}{xlid}{seg}";
+                }
+                List<string> sumstring2 = MessageHelper.SplitHexString(zlzbysz, 2);
+
+                _value = string.Join(" ", sumstring2);
+                _currentItem.ZLZB = _value;
+            }
+
+        }
+        else if (_selectedCandaItem == 2 && _currentItem.ID == 9)
+        {
+            var data = Cangddzcszr9v2Service.GetAll(new Sql("select * from [dbo].[CANGDDZCSZR9V2]"));
 
 
             var builder = new StringBuilder();

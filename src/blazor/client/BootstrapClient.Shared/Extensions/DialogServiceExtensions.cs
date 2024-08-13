@@ -15,4 +15,11 @@ internal static class DialogServiceExtensions
         ShowMaximizeButton = true,
         Component = BootstrapDynamicComponent.CreateComponent<IgnitionProcess>()
     });
+    public static async Task ShowIgnition2Dialog(this DialogService dialogService) => await dialogService.Show(new DialogOption()
+    {
+        Title = "点火进度",
+        IsDraggable = true,
+        ShowMaximizeButton = true,
+        Component = BootstrapDynamicComponent.CreateComponent<IgnitionProcess>()
+    });
 }

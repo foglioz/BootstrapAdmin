@@ -74,10 +74,16 @@ class BootstrapAdminConventionMapper : ConventionMapper
             "Piddyyclog2Entity" => "PIDDYYCLOG2",
             "Bdcgq1Entity" => "BDCGQ",
             "Dhdypz1Entity" => "DHDYPZ",
+            "Dhdypz2Entity" => "DHDYPZ2",
             "Dhlc1Entity" => "DHLC1",
+            "Dhlc2Entity" => "DHLC2",
             "Dhdysf1Entity" => "DHDYSFLX",
+            "Dhdysf2Entity" => "DHDYSFLX2",
             "Dhsyda1Entity" => "DHSYDA",
+            "Dhsyda2Entity" => "DHSYDA2",
             "Dhsylog1Entity" => "DHSYLOG",
+            "Dhsylog2Entity" => "DHSYLOG2",
+            "Dhlllan2Entity" => "DHLLLAN2",
             "Can1v1Entity" => "CANAPIDQ",
             "Can1v2Entity" => "CANAPIDQ2",
             "Can1v4Entity" => "CANAPIDQ4",
@@ -110,9 +116,11 @@ class BootstrapAdminConventionMapper : ConventionMapper
             "Can11v1Entity" => "CANLOG",
             "Can11v2Entity" => "CANZRLOG",
             "Can12v5Entity" => "CANAPIDX4V5",
+            "Can12v2Entity" => "CANAPIDX4V2",
 
             "Canlog1Entity" => "CANAPIDQLOG",
             "Canlog1v2Entity" => "CANAPIDQ2LOG",
+            "Canlog1v2v1Entity" => "CANAPIDQ2LOG",
             "Canlog1v4Entity" => "CANAPIDQ4LOG",
             "Canlog1v4v1Entity" => "CANAPIDQ4LOG",
             "Canlog1v5Entity" => "CANAPIDQ5LOG",
@@ -134,6 +142,7 @@ class BootstrapAdminConventionMapper : ConventionMapper
             "Canlog6v5Entity" => "CANAPIDX3V5LOG",
 
             "Canlog7Entity" => "CANZELOG",
+            "Canlog7v2Entity" => "CANAPIDX4V2LOG",
             "Canlog7v5Entity" => "CANAPIDX4V5LOG",
 
             "Cangzpz1Entity" => "CANGZPZ",
@@ -155,6 +164,7 @@ class BootstrapAdminConventionMapper : ConventionMapper
             "Cangddzcszr6v2Entity" => "CANGDDZCSZR6V2",
             "Cangddzcszr7v2Entity" => "CANGDDZCSZR7V2",
             "Cangddzcszr8v2Entity" => "CANGDDZCSZR8V2",
+            "Cangddzcszr9v2Entity" => "CANGDDZCSZR9V2",
 
             "Cangddzcszr1v5Entity" => "CANGDDZCSZR1V5",
             "Cangddzcszr2v5Entity" => "CANGDDZCSZR2V5",
@@ -186,6 +196,10 @@ class BootstrapAdminConventionMapper : ConventionMapper
             "Rs422gddzcszr2v1Entity" => "RS422GDDZCSZR2V1",
             "Rs4227v2Entity" => "RS422GDDZCSZRCD",
             "Rs422gddzcszrbt1v1Entity" => "RS422GDDZCSZRBT1",
+            "Rs422log1v1Entity" => "RS422APIDQ1V1LOG",
+            "Rs422log2v1Entity" => "RS422APIDS2V1LOG",
+            "Rs422log4v1Entity" => "RS422APIDX1V1LOG",
+
 
             _ => $"{pocoType.Name}s"
         };

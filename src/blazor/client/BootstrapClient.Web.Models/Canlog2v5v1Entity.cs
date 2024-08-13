@@ -100,9 +100,9 @@ public class Canlog2v5v1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "三取二内存读取异常计数器")]
+    [Display(Name = "外部复位计数器及app运行标志")]
     [AutoGenerateColumn(Sortable = true)]
-    public decimal? TMT107 { get; set; }
+    public string? TMT107 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>

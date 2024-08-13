@@ -91,12 +91,20 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IPiddyyclog2, Piddyyclog2Service>();
         services.AddSingleton<IBdcgq1, Bdcgq1Service>();
         services.AddSingleton<IDhdypz1, Dhdypz1Service>();//点火电源配置
+        services.AddSingleton<IDhdypz2, Dhdypz2Service>();//点火电源配置
         services.AddSingleton<IDhlc1, Dhlc1Service>();//点火电源流程
+        services.AddSingleton<IDhlc2, Dhlc2Service>();//点火电源流程
         services.AddSingleton<IDhdysf1, Dhdysf1Service>();//点火电源算法
+        services.AddSingleton<IDhdysf2, Dhdysf2Service>();//点火电源算法
         services.AddSingleton<IDhsyda1, Dhsyda1Service>();//点火实验档案
+        services.AddSingleton<IDhsyda2, Dhsyda2Service>();//点火实验档案
         services.AddSingleton<IDhsylog1, Dhsylog1Service>();//点火实验日志
+        services.AddSingleton<IDhsylog2, Dhsylog2Service>();//点火实验日志
+        services.AddSingleton<IDhlllan2, Dhlllan2Service>();//点火流量计
+
         services.AddSingleton<ICan1v1, Can1v1Service>();//CAN遥测快摇
         services.AddSingleton<ICan1v2, Can1v2Service>();//CAN遥测快摇
+       
         services.AddSingleton<ICan1v4, Can1v4Service>();//CAN遥测快摇
         services.AddSingleton<ICan1v5, Can1v5Service>();//CAN遥测快摇
         services.AddSingleton<ICan1v5v1, Can1v5v1Service>();//CAN遥测快摇
@@ -125,9 +133,11 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<ICan10v1, Can10v1Service>();
         services.AddSingleton<ICan11v1, Can11v1Service>();
         services.AddSingleton<ICan11v2, Can11v2Service>();
+        services.AddSingleton<ICan12v2, Can12v2Service>();//CAN遥测查询4
         services.AddSingleton<ICan12v5, Can12v5Service>();//CAN遥测查询4
         services.AddSingleton<ICanlog1, Canlog1Service>();
         services.AddSingleton<ICanlog1v2, Canlog1v2Service>();
+        services.AddSingleton<ICanlog1v2v1, Canlog1v2v1Service>();
         services.AddSingleton<ICanlog1v4, Canlog1v4Service>();
         services.AddSingleton<ICanlog1v4v1, Canlog1v4v1Service>();
         services.AddSingleton<ICanlog1v5, Canlog1v5Service>();
@@ -147,6 +157,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<ICanlog5v5, Canlog5v5Service>();
         services.AddSingleton<ICanlog6v5, Canlog6v5Service>();
         services.AddSingleton<ICanlog7, Canlog7Service>();
+        services.AddSingleton<ICanlog7v2, Canlog7v2Service>();
         services.AddSingleton<ICanlog7v5, Canlog7v5Service>();
         services.AddSingleton<ICangzpz1, Cangzpz1Service>();
         services.AddSingleton<ICanda1, Canda1Service>();
@@ -175,7 +186,10 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<ICangddzcszr6v5, Cangddzcszr6v5Service>();
         services.AddSingleton<ICangddzcszr7v5, Cangddzcszr7v5Service>();
         services.AddSingleton<ICangddzcszr8v5, Cangddzcszr8v5Service>();
+        services.AddSingleton<ICangddzcszr9v2, Cangddzcszr9v2Service>();
         services.AddSingleton<ICangddzcszr9v5, Cangddzcszr9v5Service>();
+
+
         services.AddSingleton<ICangddzcszrcd1, Cangddzcszrcd1Service>();
         services.AddSingleton<ICangddzcszrbt1, Cangddzcszrbt1Service>();
         services.AddSingleton<ICangddzcszrbt1v2, Cangddzcszrbt1v2Service>();
@@ -200,6 +214,9 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IRs422gddzcszr2v1, Rs422gddzcszr2v1Service>();
         services.AddSingleton<IRs4227v2, Rs4227v2Service>();
         services.AddSingleton<IRs422gddzcszrbt1v1, Rs422gddzcszrbt1v1Service>();
+        services.AddSingleton<IRs422log1v1, Rs422log1v1Service>();
+        services.AddSingleton<IRs422log2v1, Rs422log2v1Service>();
+        services.AddSingleton<IRs422log4v1, Rs422log4v1Service>();
 
         // 增加示例数据服务
         services.AddSingleton<IDummy, DummyService>();

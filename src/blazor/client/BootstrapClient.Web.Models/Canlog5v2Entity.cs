@@ -171,7 +171,7 @@ public class Canlog5v2Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "点火完毕阴极除气整秒计时器")]
+    [Display(Name = "点火完毕阴极除气时间（整秒）整")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT517 { get; set; }
     /// <summary>
@@ -660,13 +660,27 @@ public class Canlog5v2Entity
     [Display(Name = "阳极电流均流超差故障退出阈值")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT598 { get; set; }
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "暂态阶段流量励磁电流校正系数")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT599 { get; set; }
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "暂态转稳态目标流量控制阶梯步长")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT600 { get; set; }
+
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "校验和")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT599 { get; set; }
-
+    public string? TMT601 { get; set; }
 
 
 

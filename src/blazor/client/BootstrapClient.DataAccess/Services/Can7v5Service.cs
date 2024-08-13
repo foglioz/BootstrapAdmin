@@ -66,12 +66,39 @@ internal class Can7v5Service : ICan7v5
     public void UpdateResetGcz()
     {
         using var db = DBManager.CreateClient();
-        db.Execute("update CANAPIDPQ5 SET GCZ = null, YSZ16 = null, GCZ2 = 0");
+        db.Execute("update CANAPIDPQ5 SET GCZ = null, YSZ16 = null, GCZ2 = 0,Time = null, SFGZ = 1 ");
     }
+
+    public void UpdateResetGzzAll()
+    {
+        using var db = DBManager.CreateClient();
+        db.Execute("update CANAPIDPQ5 SET GZZ = null, SFGZ = 0,SDTime = null");
+    }
+
+    public void UpdateGzzAll()
+    {
+        using var db = DBManager.CreateClient();
+        db.Execute("update CANAPIDPQ5 SET GZZ = GCZ, SFGZ = 1,SDTime = getdate()");
+    }
+
     public void Truncate()
     {
         using var db = DBManager.CreateClient();
         db.Execute("truncate table CANAPIDPQ5");
+    }
+
+    public void UpdateGZById(int id, bool val, string gzz)
+    {
+        using var db = DBManager.CreateClient();
+
+        if (val == true)
+        {
+            db.Execute("update CANAPIDPQ5 SET SFGZ = @1, GZZ=@2,SDTime = getdate() where Id = @0", id, val ? 1 : 0, gzz);
+        }
+        else
+        {
+            db.Execute("update CANAPIDPQ5 SET SFGZ = @1, GZZ= null,SDTime = getdate() where Id = @0", id, val ? 1 : 0);
+        }
     }
 
     public void Execute(Sql sql)
@@ -83,12 +110,25 @@ internal class Can7v5Service : ICan7v5
     {
         using var db = DBManager.CreateClient();
         List<string> sqls = [];
+
+
         for (var index = 0; index < items.Count; index++)
         {
             var item = items[index];
 
+            bool sfgz = item.SFGZ;
 
-            sqls.Add($"update CANAPIDPQ5 set GCZ = '{item.GCZ}', GCZ2 = '{item.GCZ2}'  , YSZ16 = '{item.YSZ16}', Time='{item.Time:yyy-MM-dd HH:mm:ss}' where Id = {item.ID}");
+            if (sfgz == true)
+            {
+
+                sqls.Add($"update CANAPIDPQ5 set GCZ = '{item.GCZ}', GCZ2 = '{item.GCZ2}'  , YSZ16 = '{item.YSZ16}', Time='{item.Time:yyy-MM-dd HH:mm:ss}' where Id = {item.ID}");
+            }
+            else
+            {
+                sqls.Add($"update CANAPIDPQ5 set GCZ = '{item.GCZ}', GCZ2 = '{item.GCZ2}'  , YSZ16 = '{item.YSZ16}', Time='{item.Time:yyy-MM-dd HH:mm:ss}' where Id = {item.ID}");
+            }
+
+
 
             if (sqls.Count == 40)
             {

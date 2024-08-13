@@ -58,5 +58,20 @@ public interface ICan9v5
     /// 
     /// </summary>
     void Truncate();
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="id"></param>
+    /// <param name="val"></param>
+    /// <param name="gzz"></param>
+    void UpdateGZById(int id, bool val, string gzz);
+    /// <summary>
+    /// 
+    /// </summary>
+    void UpdateResetGzzAll();
+    /// <summary>
+    /// 
+    /// </summary>
+    void UpdateGzzAll();
 
 }

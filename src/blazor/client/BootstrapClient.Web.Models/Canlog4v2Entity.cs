@@ -87,7 +87,7 @@ public class Canlog4v2Entity
  /// <summary>
  /// 获得/设置 Name
  /// </summary>
- [Display(Name = "比例阀开环控制电流")]
+ [Display(Name = "保留")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT303 { get; set; }
  /// <summary>
@@ -111,13 +111,13 @@ public class Canlog4v2Entity
  /// <summary>
  /// 获得/设置 Name
  /// </summary>
- [Display(Name = "比例阀开环控制电流增量值")]
+ [Display(Name = "保留")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT307 { get; set; }
  /// <summary>
  /// 获得/设置 Name
  /// </summary>
- [Display(Name = "阴极加热电流系数")]
+ [Display(Name = "保留")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT308 { get; set; }
  /// <summary>
@@ -141,13 +141,13 @@ public class Canlog4v2Entity
  /// <summary>
  /// 获得/设置 Name
  /// </summary>
- [Display(Name = "黑盒最大缓存数据帧")]
+ [Display(Name = "保留")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT312 { get; set; }
  /// <summary>
  /// 获得/设置 Name
  /// </summary>
- [Display(Name = "暂态点火前稳态流量校正系数")]
+ [Display(Name = "保留")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT313 { get; set; }
  /// <summary>
