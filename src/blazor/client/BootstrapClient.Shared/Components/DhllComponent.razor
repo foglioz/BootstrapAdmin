@@ -1,0 +1,7 @@
+﻿<div class="">
+    <BootstrapInput Value="@_sampleItem.Value1" ShowLabel="true" DisplayText="流量"></BootstrapInput>
+    <label>@_sampleItem.Name</label>
+    <Light></Light>
+    <Button Size="Size.ExtraSmall" Icon="fa-solid fa-play" Text="开始采集" class="btn-star" Color="Color.Success" OnClick="OnClickStartButton" IsDisabled="@SampleTcpClientService.IsRunning"></Button>
+    <Button Size="Size.ExtraSmall" Icon="fa-solid fa-stop" Text="停止采集" class="btn-stop ms-1" Color="Color.Danger" OnClick="OnClickStopButton" IsDisabled="@(!SampleTcpClientService.IsRunning)"></Button>
+</div>

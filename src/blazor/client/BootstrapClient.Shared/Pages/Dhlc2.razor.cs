@@ -4,14 +4,10 @@
 
 using BootstrapClient.DataAccess.Models;
 using BootstrapClient.Web.Core;
-using BootstrapClient.Web.Shared.Services;
-using BootstrapClient.Web.Shared.Utils;
-using System.Collections.Concurrent;
-using PetaPoco;
-using RJCP.IO.Ports;
-using BootstrapClient.Web.Shared.Extensions;
-using BootstrapBlazor.Components;
 using BootstrapClient.Web.Shared.Components;
+using BootstrapClient.Web.Shared.Extensions;
+using BootstrapClient.Web.Shared.Services;
+using PetaPoco;
 
 namespace BootstrapClient.Web.Shared.Pages;
 
@@ -118,7 +114,7 @@ public partial class Dhlc2
     {
         await ToastService.Information("点火进度", $"进行点火测试……");
         await DialogService.ShowIgnition2Dialog();
-        
+
     }
 
     private async Task TestAlertAsync(IEnumerable<Dhlc2Entity> items)

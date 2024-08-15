@@ -1,0 +1,167 @@
+﻿// Copyright (c) Argo Zhang (argo@163.com). All rights reserved.
+// Licensed under the LGPL License, Version 3.0. See License.txt in the project root for license information.
+// Website: https://admin.blazor.zone
+
+using BootstrapClient.DataAccess.Models;
+using BootstrapClient.Web.Shared.Utils;
+using Microsoft.Extensions.Logging;
+using System.Collections.Concurrent;
+using System.Text;
+
+namespace BootstrapClient.Web.Shared.Services;
+
+/// <summary>
+/// 压力流量计采集服务
+/// </summary>
+class SamplesTcpClientService2(ILogger<SamplesTcpClientService2> logger) : ISampleTcpClientService2, IDisposable
+{
+    private CancellationTokenSource? _cancellationTokenSource;
+
+    private CancellationTokenSource? _reConnectTokenSource;
+
+    private SampleItem2 _sampleItem = new();
+
+    public bool IsRunning { get; private set; }
+
+    private int _sampleInterval = 500;
+
+    private readonly ConcurrentDictionary<string, ITcpClientService> _clientCache = new();
+
+    public void Start(Dhlllan2Entity entity)
+    {
+        if (IsRunning)
+        {
+            return;
+        }
+
+        IsRunning = true;
+
+        var client = new DefaultTcpClientService(logger);
+
+        string key = $"{entity.IPADD}:{entity.PORT}";
+        _clientCache.TryAdd(key, client);
+
+        _ = Task.Run(async () =>
+        {
+            // 重连逻辑
+            _reConnectTokenSource = new CancellationTokenSource();
+            while (_reConnectTokenSource is { IsCancellationRequested: false })
+            {
+                _cancellationTokenSource = new();
+                try
+                {
+                    await ConnectAsync(client, entity.IPADD, entity.PORT, _cancellationTokenSource.Token);
+
+                    if (client.IsConnected)
+                    {
+                        await LoopFetchAsync(client, entity, _cancellationTokenSource.Token);
+                    }
+                    else
+                    {
+                        // 2 秒后重试链接
+                        await Task.Delay(2000, _reConnectTokenSource.Token);
+                    }
+                }
+                catch (OperationCanceledException) { }
+            }
+        });
+    }
+
+    private async Task ConnectAsync(ITcpClientService client, string host, int port, CancellationToken token)
+    {
+        using var tokenSource = new CancellationTokenSource(600);
+        var connectTokenSource = CancellationTokenSource.CreateLinkedTokenSource(token, tokenSource.Token);
+        try
+        {
+            await client.ConnectAsync(host, port, connectTokenSource.Token);
+        }
+        catch (OperationCanceledException) { }
+        catch (Exception ex)
+        {
+            logger.LogError(ex, "ConnectAsync");
+        }
+    }
+
+    private async Task LoopFetchAsync(ITcpClientService client, Dhlllan2Entity entity, CancellationToken token)
+    {
+        while (!token.IsCancellationRequested)
+        {
+            await client.SendAsync(MessageHelper.ConvertFromHexString($"{entity.CXZZL}"), token);
+
+            var receiveData = await client.Receive(d => Check(d), token);
+            if (receiveData.Any())
+            {
+                UpdateValue([.. receiveData]);
+                await Task.Delay(_sampleInterval, token);
+            }
+            else
+            {
+                logger.LogError($"{DateTime.Now} 未收到任何数据");
+                await Task.Delay(3000);
+            }
+        }
+    }
+
+    private static int Check(byte[] data)
+    {
+        var index = data.ToList().IndexOf(0x0D);
+        return index;
+    }
+
+    private void UpdateValue(byte[] data)
+    {
+        //返回数据包
+        var segs = Encoding.ASCII.GetString(data).Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        _sampleItem.Value1 = segs.Length >= 3 ? segs[3] : "0";
+        _sampleItem.Name = segs.Length >= 5 ? segs[5] : "气体";
+    }
+
+    public void Stop()
+    {
+        IsRunning = false;
+        Dispose(true);
+        _sampleItem = new();
+    }
+
+    public SampleItem2 GetValue() => _sampleItem;
+
+
+    /// <summary>
+    /// <inheritdoc/>
+    /// </summary>
+    /// <param name="disposing"></param>
+    protected virtual void Dispose(bool disposing)
+    {
+        if (disposing)
+        {
+            if (_reConnectTokenSource != null)
+            {
+                _reConnectTokenSource.Cancel();
+                _reConnectTokenSource.Dispose();
+                _reConnectTokenSource = null;
+            }
+
+            if (_cancellationTokenSource != null)
+            {
+                _cancellationTokenSource.Cancel();
+                _cancellationTokenSource.Dispose();
+                _cancellationTokenSource = null;
+            }
+
+            foreach (var client in _clientCache.Values)
+            {
+                client.Close();
+                client.Dispose();
+            }
+        }
+    }
+
+    /// <summary>
+    /// 销毁资源
+    /// </summary>
+    public void Dispose()
+    {
+        Dispose(true);
+        GC.SuppressFinalize(this);
+    }
+}

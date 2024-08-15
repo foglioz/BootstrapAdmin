@@ -68,7 +68,7 @@ public partial class Dhll1Chart : IDisposable
         var sql = new Sql("SELECT max(Id) as ID ,max(DYYCMBZ1) as DYYCMBZ1, max(DYYCHCZ1) as DYYCHCZ1, max(TIME) as TIME, max(WDMIN )as WDMIN ,max(WDMAX )as WDMAX from PIDDYYCLOG1 where TIME > DateAdd(minute, -5, getdate()) group by format(TIME, 'yyyyMMddHHmmss')");
         var data = Piddyyclog1Service.GetAll(sql);
 
-        ds.Options.Title = "低压压传1表曲线图";
+        ds.Options.Title = "流量计数据-曲线图";
         ds.Options.X.Title = "采集时间区间";
         ds.Options.Y.Title = "压力值（Kpa）";
         ds.Options.ShowXScales = true;

@@ -3,53 +3,29 @@
 @page "/Dhlc2"
 
 <div class="dhlc">
+    <label class="form-label">阳极点火电源</label>
+    <Light Color="@GetColor("001")"></Light>
+    <BootstrapInput Value="@Ignition2Service.Value1" ShowLabel="true" DisplayText="电流值"></BootstrapInput>
+    <BootstrapInput Value="@Ignition2Service.Vol1" ShowLabel="true" DisplayText="电压值"></BootstrapInput>
+
+    <label class="form-label">励磁电源</label>
+    <Light Color="@GetColor("002")"></Light>
+    <BootstrapInput Value="@Ignition2Service.Value2" ShowLabel="true" DisplayText="电流值"></BootstrapInput>
+    <BootstrapInput Value="@Ignition2Service.Vol2" ShowLabel="true" DisplayText="电压值"></BootstrapInput>
+
+    <DhllComponent></DhllComponent>
+
     <div class="row g-3 form-inline">
-        <Divider Text="实验档案选择" class="mt-4"></Divider>
         <div class="col-12 col-sm-12">
             <Select Items="@DhsydaItems" @bind-Value="SelectedBdItem" ShowLabel="true" DisplayText="点火实验档案:"></Select>
         </div>
-
-        <Divider Text="电源连接状态" class="mt-4"></Divider>
-        <div class="row g-3 form-inline row-online">
-
-            <div class="col-12 col-sm-6 col-lg-3">
-                <label class="form-label">阳极点火电源</label>
-                <Light Color="@GetColor("001")"></Light>
-            </div>
-            <div class="col-12 col-sm-6 col-lg-3">
-                <label class="form-label">励磁电源</label>
-                <Light Color="@GetColor("002")"></Light>
-            </div>
-        </div>
-        <Divider Text="电源实时状态" class="mt-4"></Divider>
-        <div class="col-12 col-sm-6">
-            <BootstrapInput Value="@Ignition2Service.Value1" ShowLabel="true" DisplayText="阳极点火电源--实时电流值"></BootstrapInput>
-        </div>
-        <div class="col-12 col-sm-6">
-            <BootstrapInput Value="@Ignition2Service.Vol1" ShowLabel="true" DisplayText="阳极点火电源--实时电压值"></BootstrapInput>
-        </div>
-        <div class="col-12 col-sm-6">
-            <BootstrapInput Value="@Ignition2Service.Value2" ShowLabel="true" DisplayText="励磁电源--实时电流值"></BootstrapInput>
-        </div>
-        <div class="col-12 col-sm-6">
-            <BootstrapInput Value="@Ignition2Service.Vol2" ShowLabel="true" DisplayText="励磁电源--实时电压值"></BootstrapInput>
-        </div>
-       
-    </div>
-    
-     <Divider Text="流量计状态" class="mt-4"></Divider>
-    <div class="row g-3 form-inline row-online">
-        <div class="col-12 col-sm-6">
-            <BootstrapInput Value="@Ignition2Service.Value1" ShowLabel="true" DisplayText="流量计1--实时流量"></BootstrapInput>
-        </div>
-        
     </div>
 
     <Dhll1Chart></Dhll1Chart>
 
     <Table TItem="BootstrapClient.DataAccess.Models.Dhlc2Entity" IsStriped="true" IsBordered="true"
            CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" SortString="LCPX"
-           ShowSearch="true" ShowAdvancedSearch="true" IsFixedHeader="false" ShowColumnList="true" class="mt-3" 
+           ShowSearch="true" ShowAdvancedSearch="true" IsFixedHeader="false" ShowColumnList="true" class="mt-3"
            ShowExtendButtons="true" IsMultipleSelect="true" IsExtendButtonsInRowHeader="true"
            ShowToolbar="true" ShowAddButton="true" ShowEditButton="true" ShowDeleteButton="true" OnDeleteAsync="OnDeleteAsync" OnSaveAsync="OnSaveAsync" OnQueryAsync="@OnQueryAsync" ShowExportButton="true" @ref="TableDhlc2">
         <CustomerSearchTemplate>
@@ -59,14 +35,9 @@
             }
         </CustomerSearchTemplate>
         <TableToolbarTemplate>
-            <TableToolbarButton TItem="BootstrapClient.DataAccess.Models.Dhlc2Entity" Color="Color.Primary" Icon="fa-fw fa-solid fa-floppy-disk" Text="连接所有电源" OnClickCallback="@ConnectAsync" IsDisabledCallback="_ => Ignition2Service.IsConnected" />
-            <TableToolbarButton TItem="BootstrapClient.DataAccess.Models.Dhlc2Entity" Color="Color.Danger" Icon="fa-fw fa-solid fa-floppy-disk" Text="断开所有电源" OnClickCallback="@DisconnectAsync" />
-            <TableToolbarButton TItem="BootstrapClient.DataAccess.Models.Dhlc2Entity" Color="Color.Primary" Icon="fa-fw fa-solid fa-floppy-disk" Text="连接所有流量计" OnClickCallback="@ConnectAsync" IsDisabledCallback="_ => Ignition2Service.IsConnected" />
-            <TableToolbarButton TItem="BootstrapClient.DataAccess.Models.Dhlc2Entity" Color="Color.Danger" Icon="fa-fw fa-solid fa-floppy-disk" Text="断开所有流量计" OnClickCallback="@DisconnectAsync" />
             <TableToolbarButton TItem="BootstrapClient.DataAccess.Models.Dhlc2Entity" Color="Color.Success" Icon="fa-fw fa-solid fa-floppy-disk" Text="开始点火" OnClickCallback="@RunAsync" IsDisabledCallback="_ => !Ignition2Service.IsConnected" />
             <TableToolbarButton TItem="BootstrapClient.DataAccess.Models.Dhlc2Entity" Color="Color.Primary" Icon="fa-fw fa-solid fa-floppy-disk" Text="点火进度" OnClickCallback="@LogAsync" IsDisabledCallback="_ => !Ignition2Service.IsConnected" />
             <TableToolbarButton TItem="BootstrapClient.DataAccess.Models.Dhlc2Entity" Color="Color.Warning" Icon="fa-fw fa-solid fa-floppy-disk" Text="异常报警测试" OnClickCallback="@TestAlertAsync" IsDisabledCallback="_ => Ignition2Service.IsConnected" />
-            <TableToolbarButton TItem="BootstrapClient.DataAccess.Models.Dhlc2Entity" Color="Color.Danger" Icon="fa-fw fa-solid fa-floppy-disk" Text="急停关闭所有电源" OnClickCallback="@StopAsync" IsDisabledCallback="_ => !Ignition2Service.IsConnected" />
         </TableToolbarTemplate>
         <ExportButtonDropdownTemplate>
             <DownloadDropdown Context="context" ExportExcelAsync="ExportExcelAsync" DownloadFileName="@FileName" />
