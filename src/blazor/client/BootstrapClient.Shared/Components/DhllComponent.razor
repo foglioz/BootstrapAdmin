@@ -1,5 +1,5 @@
 ﻿<div class="row g-2 form-inline">
-    <div class="col-12 align-items-center">
+    <div class="col-12">
         <Light class="me-3" Color="LightColor"></Light>
         <Button Size="Size.ExtraSmall" Icon="fa-solid fa-play" Text="开始采集" class="btn-star" Color="Color.Success" OnClick="OnClickStartButton" IsDisabled="@SampleTcpClientService.IsRunning"></Button>
         <Button Size="Size.ExtraSmall" Icon="fa-solid fa-stop" Text="停止采集" class="btn-stop ms-1" Color="Color.Danger" OnClick="OnClickStopButton" IsDisabled="@(!SampleTcpClientService.IsRunning)"></Button>

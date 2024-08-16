@@ -13,3 +13,7 @@
 ::deep .form-control + .form-label {
     margin-left: 2rem;
 }
+
+::deep span:has(.light) {
+    display: inline-flex;
+}
