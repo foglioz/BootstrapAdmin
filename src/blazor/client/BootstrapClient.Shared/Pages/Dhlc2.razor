@@ -3,24 +3,15 @@
 @page "/Dhlc2"
 
 <div class="dhlc">
-    <label class="form-label">阳极点火电源</label>
-    <Light Color="@GetColor("001")"></Light>
-    <BootstrapInput Value="@Ignition2Service.Value1" ShowLabel="true" DisplayText="电流值"></BootstrapInput>
-    <BootstrapInput Value="@Ignition2Service.Vol1" ShowLabel="true" DisplayText="电压值"></BootstrapInput>
+    <GroupBox Title="点火实验档案">
+        <Select Items="@DhsydaItems" @bind-Value="SelectedBdItem"></Select>
+    </GroupBox>
 
-    <label class="form-label">励磁电源</label>
-    <Light Color="@GetColor("002")"></Light>
-    <BootstrapInput Value="@Ignition2Service.Value2" ShowLabel="true" DisplayText="电流值"></BootstrapInput>
-    <BootstrapInput Value="@Ignition2Service.Vol2" ShowLabel="true" DisplayText="电压值"></BootstrapInput>
-
-    <DhllComponent></DhllComponent>
-
-    <div class="row g-3 form-inline">
-        <div class="col-12 col-sm-12">
-            <Select Items="@DhsydaItems" @bind-Value="SelectedBdItem" ShowLabel="true" DisplayText="点火实验档案:"></Select>
-        </div>
-    </div>
-
+    <GroupBox Title="阳极点火电源"><DhllPower1></DhllPower1></GroupBox>
+    <GroupBox Title="励磁电源"><DhllPower2></DhllPower2></GroupBox>
+    <GroupBox Title="流量计"><DhllComponent></DhllComponent></GroupBox>
+    
+    
     <Dhll1Chart></Dhll1Chart>
 
     <Table TItem="BootstrapClient.DataAccess.Models.Dhlc2Entity" IsStriped="true" IsBordered="true"

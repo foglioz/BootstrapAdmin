@@ -104,11 +104,9 @@ public partial class Dhlc2
         var item = Dhsyda2Service.GetAll().Find(i => i.ID == SelectedBdItem);
         if (item != null)
         {
-            await Ignition2Service.RunAsync(item);
+            //await Ignition2Service.RunAsync(item);
         }
     }
-
-    private Color GetColor(string number) => Ignition2Service.GetStatus(number) ? Color.Success : Color.None;
 
     private async Task LogAsync(IEnumerable<Dhlc2Entity> items)
     {
@@ -127,12 +125,6 @@ public partial class Dhlc2
             PreventDuplicates = true,
             ChildContent = BootstrapDynamicComponent.CreateComponent<Audio>().Render()
         });
-    }
-
-    private async Task StopAsync(IEnumerable<Dhlc2Entity> items)
-    {
-        await Ignition2Service.StopAsync();
-        await ToastService.Information("急停操作", $"已关闭所有电源");
     }
 
     private Task<bool> OnSaveAsync(Dhlc2Entity itema, ItemChangedType itemChangedType)

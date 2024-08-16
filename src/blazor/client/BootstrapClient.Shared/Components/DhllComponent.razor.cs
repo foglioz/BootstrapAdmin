@@ -25,6 +25,7 @@ public partial class DhllComponent : IDisposable
 
     private SampleItem2 _sampleItem = new();
 
+    private Color LightColor => SampleTcpClientService.IsRunning ? Color.Success : Color.None;
 
     /// <summary>
     /// <inheritdoc/>
