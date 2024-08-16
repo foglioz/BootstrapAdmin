@@ -1,7 +1,15 @@
 ﻿.dhlc {
-    --bb-row-label-width: 190px;
+    --bb-row-label-width: 60px;
 }
 
 .row-online .form-label {
     text-align: end;
+}
+
+::deep .groupbox:not(:first-child) {
+    margin-top: 1.5rem;
+}
+
+::deep .form-control + .form-label {
+    margin-left: 2rem;
 }
