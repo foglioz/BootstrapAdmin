@@ -444,25 +444,25 @@ public class Canlog1v2v1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "备份阴极点火 / 触持电源加电状态")]
+    [Display(Name = "保留")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT068 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "备份励磁电源加电状态")]
+    [Display(Name = "保留")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT069 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "备份阳极电源加电状态")]
+    [Display(Name = "阳极电流均流超差故障")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT070 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "备份阴极加热电源加电状态")]
+    [Display(Name = "使用单阴极除气")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT071 { get; set; }
     /// <summary>

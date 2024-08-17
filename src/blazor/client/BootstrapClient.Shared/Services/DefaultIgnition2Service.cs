@@ -39,12 +39,12 @@ class DefaultIgnition2Service(IDhdypz2 dhdypz2Service, ITcpClientFactory tcpClie
             while (!_cts.IsCancellationRequested)
             {
                 await ReadCurrentValue(item);
-                await Task.Delay(10);
+                await Task.Delay(100);
 
                 await ReadVoltValue(item);
-                await Task.Delay(10);
+                await Task.Delay(100);
 
-                await Task.Delay(1000);
+                await Task.Delay(500);
             }
         });
     }

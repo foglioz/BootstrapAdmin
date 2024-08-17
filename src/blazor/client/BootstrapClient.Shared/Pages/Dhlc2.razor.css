@@ -17,3 +17,8 @@
 ::deep span:has(.light) {
     display: inline-flex;
 }
+
+::deep .form-control.is-display {
+    width: 120px;
+    flex: 0 0 auto;
+}
