@@ -29,15 +29,12 @@ class DefaultIgnition3Service(IDhdypz2 dhdypz2Service, ITcpClientFactory tcpClie
 
     public string? Ip { get; private set; }
 
-    public string? Port { get; private set; }
-
     public async Task ConnectAsync()
     {
         // 连接后轮询读取电流值
         var items = dhdypz2Service.GetAll();
         var item = items.First(i => i.DYBH == "002");
-        Ip = item.DYIP;
-        Port = $"{item.DYPORT}";
+        Ip = $"{item.DYIP}:{item.DYPORT}";
         _client = await tcpClientFactory.GetService(item.DYIP, item.DYPORT);
 
         _ = Task.Run(async () =>

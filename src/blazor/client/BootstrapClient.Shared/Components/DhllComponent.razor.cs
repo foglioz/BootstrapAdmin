@@ -29,8 +29,6 @@ public partial class DhllComponent : IDisposable
 
     private string? _ip;
 
-    private string? _port;
-
     /// <summary>
     /// <inheritdoc/>
     /// </summary>
@@ -62,8 +60,7 @@ public partial class DhllComponent : IDisposable
         var item = items.FirstOrDefault();
         if (item != null)
         {
-            _ip = item.IPADD;
-            _port = $"{item.PORT}";
+            _ip = $"{item.IPADD}:{item.PORT}";
             SampleTcpClientService.Start(item);
         }
     }

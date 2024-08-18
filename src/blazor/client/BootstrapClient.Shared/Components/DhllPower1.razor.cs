@@ -26,8 +26,6 @@ public partial class DhllPower1 : IDisposable
 
     private string? _ip;
 
-    private string? _port;
-
     /// <summary>
     /// <inheritdoc/>
     /// </summary>
@@ -61,8 +59,7 @@ public partial class DhllPower1 : IDisposable
         var result = Ignition2Service.IsConnected ? "成功" : "失败";
         await ToastService.Information("连接电源", $"连接电源{result}");
 
-        _ip = Ignition2Service.Ip;
-        _port = Ignition2Service.Port;
+        _ip = $"{Ignition2Service.Ip}:{Ignition2Service.Port}";
     }
 
 
