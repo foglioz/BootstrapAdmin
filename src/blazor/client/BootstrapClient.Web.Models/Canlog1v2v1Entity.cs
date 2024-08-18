@@ -1095,12 +1095,25 @@ public class Canlog1v2v1Entity
     [Display(Name = "软件版本号")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT176 { get; set; }
+   
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "阳极电流A")]
+    [AutoGenerateColumn(Sortable = true)]
+    public decimal? TMT177 { get; set; }
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "阳极电流B")]
+    [AutoGenerateColumn(Sortable = true)]
+    public decimal? TMT178 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "校验和")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT177 { get; set; }
-
-
+    public string? TMT179 { get; set; }
 }

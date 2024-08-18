@@ -10,10 +10,6 @@
     margin-top: 1.5rem;
 }
 
-::deep .form-control + .form-label {
-    margin-left: 2rem;
-}
-
 ::deep span:has(.light) {
     display: inline-flex;
 }
@@ -22,3 +18,23 @@
     width: 120px;
     flex: 0 0 auto;
 }
+
+::deep .dhll-group {
+}
+
+::deep .dhll-item {
+    display: flex;
+    justify-content: flex-start;
+}
+
+    ::deep .dhll-item:not(:first-child) {
+        margin-top: 1rem;
+    }
+
+    ::deep .dhll-item .form-label {
+        margin: 7px 0;
+    }
+
+        ::deep .dhll-item .form-label + .form-control {
+            margin-left: 1rem;
+        }

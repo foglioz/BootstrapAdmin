@@ -141,7 +141,7 @@ class DefaultTcpClientService(ILogger logger) : ITcpClientService
             }
             catch (Exception ex)
             {
-                logger.LogError($"{DateTime.Now} 粘包 {_client.Client.LocalEndPoint} - {_client.Client.RemoteEndPoint}");
+                //logger.LogError($"{DateTime.Now} 粘包 {_client.Client.LocalEndPoint} - {_client.Client.RemoteEndPoint}");
                 break;
             }
         }

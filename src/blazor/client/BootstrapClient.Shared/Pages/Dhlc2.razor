@@ -7,29 +7,38 @@
         <Select Items="@DhsydaItems" @bind-Value="SelectedBdItem"></Select>
     </GroupBox>
 
-    <GroupBox Title="阳极点火电源"><DhllPower1></DhllPower1></GroupBox>
-    <GroupBox Title="励磁电源"><DhllPower2></DhllPower2></GroupBox>
-    <GroupBox Title="流量计"><DhllComponent></DhllComponent></GroupBox> 
-   
-    
+    <div class="row g-2 mt-1 my-2">
+        <div class="col-auto">
+            <GroupBox Title="阳极点火电源">
+                <DhllPower1></DhllPower1>
+            </GroupBox>
+        </div>
+        <div class="col-auto">
+            <GroupBox Title="励磁电源">
+                <DhllPower2></DhllPower2>
+            </GroupBox>
+        </div>
+        <div class="col-auto">
+            <GroupBox Title="流量计">
+                <DhllComponent></DhllComponent>
+            </GroupBox>
+        </div>
+    </div>
+
     <Dhll1Chart></Dhll1Chart>
 
+    <div class="mt-2">
+        <Button TItem="BootstrapClient.DataAccess.Models.Dhlc2Entity" Color="Color.Success" Icon="fa-fw fa-solid fa-floppy-disk" Text="开始点火" />
+        <Button TItem="BootstrapClient.DataAccess.Models.Dhlc2Entity" Color="Color.Primary" Icon="fa-fw fa-solid fa-floppy-disk" Text="点火进度" />
+        <Button TItem="BootstrapClient.DataAccess.Models.Dhlc2Entity" Color="Color.Warning" Icon="fa-fw fa-solid fa-floppy-disk" Text="异常报警测试" />
+    </div>
+
     <Table TItem="BootstrapClient.DataAccess.Models.Dhlc2Entity" IsStriped="true" IsBordered="true"
-           CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" SortString="LCPX"
-           ShowSearch="true" ShowAdvancedSearch="true" IsFixedHeader="false" ShowColumnList="true" class="mt-3"
+           AutoGenerateColumns="true" SortString="LCPX"
+           IsFixedHeader="false" ShowColumnList="true" class="mt-3"
            ShowExtendButtons="true" IsMultipleSelect="true" IsExtendButtonsInRowHeader="true"
-           ShowToolbar="true" ShowAddButton="true" ShowEditButton="true" ShowDeleteButton="true" OnDeleteAsync="OnDeleteAsync" OnSaveAsync="OnSaveAsync" OnQueryAsync="@OnQueryAsync" ShowExportButton="true" @ref="TableDhlc2">
-        <CustomerSearchTemplate>
-            @if (context is Dhlc2SearchModel searchModel)
-            {
-                <Dhlc2Search @bind-Value="@searchModel"></Dhlc2Search>
-            }
-        </CustomerSearchTemplate>
-        <TableToolbarTemplate>
-            <TableToolbarButton TItem="BootstrapClient.DataAccess.Models.Dhlc2Entity" Color="Color.Success" Icon="fa-fw fa-solid fa-floppy-disk" Text="开始点火" OnClickCallback="@RunAsync" IsDisabledCallback="_ => !Ignition2Service.IsConnected" />
-            <TableToolbarButton TItem="BootstrapClient.DataAccess.Models.Dhlc2Entity" Color="Color.Primary" Icon="fa-fw fa-solid fa-floppy-disk" Text="点火进度" OnClickCallback="@LogAsync" IsDisabledCallback="_ => !Ignition2Service.IsConnected" />
-            <TableToolbarButton TItem="BootstrapClient.DataAccess.Models.Dhlc2Entity" Color="Color.Warning" Icon="fa-fw fa-solid fa-floppy-disk" Text="异常报警测试" OnClickCallback="@TestAlertAsync" IsDisabledCallback="_ => Ignition2Service.IsConnected" />
-        </TableToolbarTemplate>
+           ShowToolbar="true" ShowAddButton="true" ShowEditButton="true" ShowDeleteButton="true" OnDeleteAsync="OnDeleteAsync"
+           OnSaveAsync="OnSaveAsync" OnQueryAsync="@OnQueryAsync" ShowExportButton="true" @ref="TableDhlc2">
         <ExportButtonDropdownTemplate>
             <DownloadDropdown Context="context" ExportExcelAsync="ExportExcelAsync" DownloadFileName="@FileName" />
         </ExportButtonDropdownTemplate>

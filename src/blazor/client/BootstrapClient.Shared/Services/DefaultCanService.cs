@@ -889,6 +889,8 @@ class DefaultCanService : ICanService, IDisposable
                 log.TMT175 = Can1v2Items[175].GCZ;
                 log.TMT176 = Can1v2Items[176].GCZ;
                 log.TMT177 = Can1v2Items[177].GCZ;
+                log.TMT178 = Can1v2Items[178].GCZ;
+                log.TMT179 = Can1v2Items[179].GCZ;
 
 
                 log.Time = DateTime.Now;
