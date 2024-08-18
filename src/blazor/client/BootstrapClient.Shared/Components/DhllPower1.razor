@@ -1,6 +1,8 @@
 ﻿<div class="dhll-group">
     <div class="dhll-item">
+        <div class="me-2">IP地址：@_ip 端口：@_port</div>
         <Light class="me-3" Color="LightColor"></Light>
+       
         <Button Size="Size.ExtraSmall" Icon="fa-solid fa-play" Text="开始采集" class="btn-star" Color="Color.Success" OnClick="OnClickStartButton" IsDisabled="@Ignition2Service.IsConnected"></Button>
         <Button Size="Size.ExtraSmall" Icon="fa-solid fa-stop" Text="停止采集" class="btn-stop ms-1" Color="Color.Danger" OnClick="OnClickStopButton" IsDisabled="@(!Ignition2Service.IsConnected)"></Button>
     </div>

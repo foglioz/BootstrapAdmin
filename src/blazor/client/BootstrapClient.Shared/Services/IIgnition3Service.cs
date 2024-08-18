@@ -37,4 +37,14 @@ public interface IIgnition3Service
     /// 
     /// </summary>
     string? Vol1 { get; set; }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    string? Ip { get; }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    string? Port { get; }
 }

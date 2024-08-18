@@ -27,11 +27,17 @@ class DefaultIgnition2Service(IDhdypz2 dhdypz2Service, ITcpClientFactory tcpClie
 
     private readonly CancellationTokenSource _cts = new();
 
+    public string? Ip { get; private set; }
+
+    public string? Port { get; private set; }
+
     public async Task ConnectAsync()
     {
         // 连接后轮询读取电流值
         var items = dhdypz2Service.GetAll();
         var item = items.First(i => i.DYBH == "001");
+        Ip = item.DYIP;
+        Port = $"{item.DYPORT}";
         _client = await tcpClientFactory.GetService(item.DYIP, item.DYPORT);
 
         _ = Task.Run(async () =>
