@@ -16,7 +16,6 @@ public partial class DhllPower2 : IDisposable
     [NotNull]
     private IIgnition3Service? Ignition3Service { get; set; }
 
-
     [Inject]
     [NotNull]
     private ToastService? ToastService { get; set; }

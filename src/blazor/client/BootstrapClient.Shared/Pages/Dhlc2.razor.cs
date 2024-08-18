@@ -22,6 +22,14 @@ public partial class Dhlc2
 
     [Inject]
     [NotNull]
+    private IIgnition3Service? Ignition3Service { get; set; }
+
+    [Inject]
+    [NotNull]
+    private ISampleTcpClientService2? SampleTcpClientService { get; set; }
+
+    [Inject]
+    [NotNull]
     private IDhlc2? Dhlc2Service { get; set; }
 
     [Inject]
@@ -96,16 +104,10 @@ public partial class Dhlc2
         await ToastService.Information("断开电源", $"已成功断开所有电源");
     }
 
-    private async Task RunAsync(IEnumerable<Dhlc2Entity> items)
+    private async Task RunAsync(IEnumerable<Dhlc2Entity> _)
     {
         await ToastService.Information("点火测试", $"开始进行点火测试");
-        await DialogService.ShowIgnition2Dialog();
-
-        var item = Dhsyda2Service.GetAll().Find(i => i.ID == SelectedBdItem);
-        if (item != null)
-        {
-            //await Ignition2Service.RunAsync(item);
-        }
+        await DialogService.ShowIgnition3Dialog();
     }
 
     private async Task LogAsync(IEnumerable<Dhlc2Entity> items)
@@ -146,6 +148,8 @@ public partial class Dhlc2
             Task.Run(Loop);
         }
     }
+
+    private bool GetDisalbedState() => !Ignition2Service.IsConnected || !Ignition3Service.IsConnected || !SampleTcpClientService.IsRunning;
 
     private async Task Loop()
     {
