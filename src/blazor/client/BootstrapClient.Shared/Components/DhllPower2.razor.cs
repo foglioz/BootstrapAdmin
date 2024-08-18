@@ -55,7 +55,7 @@ public partial class DhllPower2 : IDisposable
     {
         await Ignition3Service.ConnectAsync();
 
-        _ip = $"{Ignition3Service.Ip}:{Ignition3Service.Port}";
+        _ip = Ignition3Service.Ip;
 
         var result = Ignition3Service.IsConnected ? "成功" : "失败";
         await ToastService.Information("连接电源", $"连接电源{result}");

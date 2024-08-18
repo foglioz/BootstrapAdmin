@@ -2,8 +2,6 @@
 // Licensed under the LGPL License, Version 3.0. See License.txt in the project root for license information.
 // Website: https://admin.blazor.zone
 
-using BootstrapClient.DataAccess.Models;
-
 namespace BootstrapClient.Web.Shared.Services;
 
 /// <summary>
@@ -32,7 +30,7 @@ public interface IIgnition2Service
     /// 
     /// </summary>
     string? Value1 { get; set; }
-  
+
     /// <summary>
     /// 
     /// </summary>
@@ -42,9 +40,4 @@ public interface IIgnition2Service
     /// 
     /// </summary>
     string? Ip { get; }
-
-    /// <summary>
-    /// 
-    /// </summary>
-    string? Port { get; }
 }
