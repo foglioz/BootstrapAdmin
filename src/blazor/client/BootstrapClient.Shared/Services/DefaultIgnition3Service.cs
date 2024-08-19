@@ -41,12 +41,17 @@ class DefaultIgnition3Service(IDhdypz2 dhdypz2Service, ITcpClientFactory tcpClie
         {
             while (!_cts.IsCancellationRequested)
             {
+                if (_data != null)
+                {
+                    await _client!.SendAsync(_data);
+                    _data = null;
+                    await Task.Delay(100);
+                }
+
                 await ReadCurrentValue(item);
                 await Task.Delay(100);
 
                 await ReadVoltValue(item);
-                await Task.Delay(100);
-
                 await Task.Delay(500);
             }
         });
@@ -83,6 +88,18 @@ class DefaultIgnition3Service(IDhdypz2 dhdypz2Service, ITcpClientFactory tcpClie
         return Task.CompletedTask;
     }
 
+    private byte[]? _data;
+
+    /// <summary>
+    /// <inheritdoc/>
+    /// </summary>
+    /// <param name="data"></param>
+    /// <returns></returns>
+    public Task SendAsync(byte[] data)
+    {
+        _data = data;
+        return Task.CompletedTask;
+    }
 
     private void Dispose(bool disposing)
     {

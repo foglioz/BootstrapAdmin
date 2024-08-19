@@ -101,6 +101,8 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IDhsylog1, Dhsylog1Service>();//点火实验日志
         services.AddSingleton<IDhsylog2, Dhsylog2Service>();//点火实验日志
         services.AddSingleton<IDhlllan2, Dhlllan2Service>();//点火流量计
+        services.AddSingleton<IDhlcpz2, Dhlcpz2Service>();//点火流量计
+
 
         services.AddSingleton<ICan1v1, Can1v1Service>();//CAN遥测快摇
         services.AddSingleton<ICan1v2, Can1v2Service>();//CAN遥测快摇

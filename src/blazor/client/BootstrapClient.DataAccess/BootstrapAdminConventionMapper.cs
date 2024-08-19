@@ -84,6 +84,7 @@ class BootstrapAdminConventionMapper : ConventionMapper
             "Dhsylog1Entity" => "DHSYLOG",
             "Dhsylog2Entity" => "DHSYLOG2",
             "Dhlllan2Entity" => "DHLLLAN2",
+            "Dhlcpz2Entity" => "DHLC2",
             "Can1v1Entity" => "CANAPIDQ",
             "Can1v2Entity" => "CANAPIDQ2",
             "Can1v4Entity" => "CANAPIDQ4",

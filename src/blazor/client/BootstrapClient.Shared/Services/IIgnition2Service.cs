@@ -24,6 +24,13 @@ public interface IIgnition2Service
     /// <summary>
     /// 
     /// </summary>
+    /// <param name="data"></param>
+    /// <returns></returns>
+    Task SendAsync(byte[] data);
+
+    /// <summary>
+    /// 
+    /// </summary>
     bool IsConnected { get; }
 
     /// <summary>

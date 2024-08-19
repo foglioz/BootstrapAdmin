@@ -65,4 +65,25 @@ internal class Dhlc2Service : IDhlc2
         db.DeleteBatch(items);
         return true;
     }
+
+    public bool UpdateItemStartTime(int id)
+    {
+        using var db = DBManager.CreateClient();
+        db.Execute("Update Dhlc2 set StartTime=GETDATE() where ID = @0", id);
+        return true;
+    }
+
+    public bool UpdateItemEndTime(int id)
+    {
+        using var db = DBManager.CreateClient();
+        db.Execute("Update Dhlc2 set EndTime=GETDATE() where ID = @0", id);
+        return true;
+    }
+
+    public bool ResetTime()
+    {
+        using var db = DBManager.CreateClient();
+        db.Execute("update Dhlc2 set StartTime=null, EndTime=null");
+        return true;
+    }
 }

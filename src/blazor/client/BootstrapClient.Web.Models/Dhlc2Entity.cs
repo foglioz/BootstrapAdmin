@@ -21,77 +21,99 @@ public class Dhlc2Entity
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "ID序号")]
-    [AutoGenerateColumn(Sortable = true)]
+    
     [NotNull]
     public int ID { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "电源编号")]
-    [AutoGenerateColumn(Sortable = true)]
+    
     [NotNull]
     public string? DYBH { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "电源名称")]
-    [AutoGenerateColumn(Sortable = true)]
+    
     [NotNull]
     public string? DYMC{ get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "指令名称")]
-    [AutoGenerateColumn(Sortable = true)]
+   
     [NotNull]
     public string? ZLMC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "电源指令")]
-    [AutoGenerateColumn(Sortable = true)]
+    
     [NotNull]
     public string? DYZL { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "电源指令排序")]
-    [AutoGenerateColumn(Sortable = true)]
+    
     [NotNull]
     public string? LCPX { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "参数值")]
-    [AutoGenerateColumn(Sortable = true)]
+    
     [NotNull]
     public string? DYCS { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "判断值")]
-    [AutoGenerateColumn(Sortable = true)]
+    
     [NotNull]
     public float PDTJ1 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "电源延时")]
-    [AutoGenerateColumn(Sortable = true)]
+    
     [NotNull]
     public int DYYS { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "算法模式")]
-    [AutoGenerateColumn(Sortable = true)]
+    
     [NotNull]
     public int? CLLX { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "是否生效")]
-    [AutoGenerateColumn(Sortable = true)]
+   
     [NotNull]
     public bool YXX { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "开始时间")]
+   
+    public DateTime? StartTime { get; set; }
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "完成时间")]
+    
+    
+    public DateTime? EndTime { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "完成状态")]
+    
+    [NotNull]
+    public bool WCZT { get; set; }
+
 }

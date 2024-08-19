@@ -36,4 +36,24 @@ public interface IDhlc2
     /// </summary>
     /// <returns></returns>
     List<Dhlc2Entity> GetAll(Sql? sql = null);
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="id"></param>
+    /// <returns></returns>
+    bool UpdateItemStartTime(int id);
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="id"></param>
+    /// <returns></returns>
+    bool UpdateItemEndTime(int id);
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <returns></returns>
+    bool ResetTime();
 }
