@@ -77,16 +77,16 @@ public partial class DhTable
                 var data = string.IsNullOrEmpty(item.DYCS) ? $"{item.DYZL}\r" : $"{item.DYZL} {item.DYCS}\r";
                 if (item.DYBH == "001")
                 {
-                    //await Ignition2Service.SendAsync(Encoding.ASCII.GetBytes(data));
+                    await Ignition2Service.SendAsync(Encoding.ASCII.GetBytes(data));
                 }
                 else if (item.DYBH == "002")
                 {
-                    //await Ignition3Service.SendAsync(Encoding.ASCII.GetBytes(data));
+                    await Ignition3Service.SendAsync(Encoding.ASCII.GetBytes(data));
                 }
 
                 // 更新开始时间
                 Dhlc2Service.UpdateItemStartTime(item.ID);
-                await Task.Delay(4000);
+                await Task.Delay(item.DYYS);
                 Dhlc2Service.UpdateItemEndTime(item.ID);
             }
         });
