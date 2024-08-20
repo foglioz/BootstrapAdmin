@@ -4,11 +4,11 @@
         ShowToolbar="true" ShowAddButton="false" ShowEditButton="false" ShowDeleteButton="false"
         OnQueryAsync="@OnQueryAsync">
     <TableToolbarTemplate>
-        <TableToolbarButton TItem="BootstrapClient.DataAccess.Models.Dhlc2Entity" Color="Color.Success" Icon="fa-fw fa-solid fa-floppy-disk" Text="开始点火" OnClickCallback="@RunAsync" IsDisabledCallback="@( _ => GetDisalbedState())" />
+        <TableToolbarButton TItem="BootstrapClient.DataAccess.Models.Dhlc2Entity" Color="Color.Success" Icon="fa-fw fa-solid fa-floppy-disk" Text="开始单次点火" OnClickCallback="@RunAsync" IsDisabledCallback="@( _ => GetDisalbedState())" />
         <TableToolbarButton TItem="BootstrapClient.DataAccess.Models.Dhlc2Entity" Color="Color.Warning" Icon="fa-fw fa-solid fa-floppy-disk" Text="异常报警测试" OnClickCallback="@TestAlertAsync" />
     </TableToolbarTemplate>
     <TableColumns>
-        <TableColumn @bind-Field="@context.StartTime" Text="执行状态">
+        <TableTemplateColumn Text="执行状态">
             <Template Context="v">
                 @if(v.Row.StartTime != null && v.Row.EndTime != null)
                 {
@@ -23,8 +23,7 @@
                     </div>
                 }
             </Template>
-        </TableColumn>
-        <TableColumn @bind-Field="@context.EndTime" Ignore="true"></TableColumn>
+        </TableTemplateColumn>
         <TableColumn @bind-Field="@context.YXX" Ignore="true"></TableColumn>
         <TableColumn @bind-Field="@context.WCZT" Ignore="true"></TableColumn>
     </TableColumns>

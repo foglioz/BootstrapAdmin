@@ -52,7 +52,7 @@ class DefaultIgnition3Service(IDhdypz2 dhdypz2Service, ITcpClientFactory tcpClie
                 await Task.Delay(100);
 
                 await ReadVoltValue(item);
-                await Task.Delay(500);
+                await Task.Delay(100);
             }
         });
     }
