@@ -70,4 +70,10 @@ internal class Dhlllog2Service : IDhlllog2
         db.DeleteBatch(items);
         return true;
     }
+
+    public void Log(List<Dhlllog2Entity> items)
+    {
+        using var db = DBManager.CreateClient();
+        db.InsertBatch(items);
+    }
 }

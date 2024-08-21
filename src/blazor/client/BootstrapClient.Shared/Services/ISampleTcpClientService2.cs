@@ -33,6 +33,16 @@ public interface ISampleTcpClientService2
     /// </summary>
     /// <returns></returns>
     SampleItem2 GetValue();
+
+    /// <summary>
+    /// 
+    /// </summary>
+    void StartLog();
+
+    /// <summary>
+    /// 
+    /// </summary>
+    void StopLog();
 }
 
 /// <summary>

@@ -40,4 +40,9 @@ public interface IDhlllog2
     /// <returns></returns>
     List<Dhlllog2Entity> GetAll(Sql sql);
 
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="logs"></param>
+    void Log(List<Dhlllog2Entity> logs);
 }

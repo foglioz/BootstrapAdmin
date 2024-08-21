@@ -3,9 +3,11 @@
 // Website: https://admin.blazor.zone
 
 using BootstrapClient.DataAccess.Models;
+using BootstrapClient.Web.Core;
 using BootstrapClient.Web.Shared.Utils;
 using Microsoft.Extensions.Logging;
 using System.Collections.Concurrent;
+using System.Diagnostics;
 using System.Text;
 
 namespace BootstrapClient.Web.Shared.Services;
@@ -13,7 +15,7 @@ namespace BootstrapClient.Web.Shared.Services;
 /// <summary>
 /// 压力流量计采集服务
 /// </summary>
-class SamplesTcpClientService2(ILogger<SamplesTcpClientService2> logger) : ISampleTcpClientService2, IDisposable
+class SamplesTcpClientService2(ILogger<SamplesTcpClientService2> logger, IDhlllog2 log) : ISampleTcpClientService2, IDisposable
 {
     private CancellationTokenSource? _cancellationTokenSource;
 
@@ -23,7 +25,7 @@ class SamplesTcpClientService2(ILogger<SamplesTcpClientService2> logger) : ISamp
 
     public bool IsRunning { get; private set; }
 
-    private int _sampleInterval = 500;
+    private int _sampleInterval = 100;
 
     private readonly ConcurrentDictionary<string, ITcpClientService> _clientCache = new();
 
@@ -82,6 +84,10 @@ class SamplesTcpClientService2(ILogger<SamplesTcpClientService2> logger) : ISamp
         }
     }
 
+    private Stopwatch? watch;
+
+    private List<Dhlllog2Entity> _logs = new();
+
     private async Task LoopFetchAsync(ITcpClientService client, Dhlllan2Entity entity, CancellationToken token)
     {
         while (!token.IsCancellationRequested)
@@ -92,6 +98,31 @@ class SamplesTcpClientService2(ILogger<SamplesTcpClientService2> logger) : ISamp
             if (receiveData.Any())
             {
                 UpdateValue([.. receiveData]);
+                if (_startLog || _logs.Count > 0)
+                {
+                    watch ??= Stopwatch.StartNew();
+                    if (watch.ElapsedMilliseconds > 1000)
+                    {
+                        // 保存数据库
+                        log.Log(_logs);
+                        _logs.Clear();
+                        watch.Restart();
+                    }
+                    else
+                    {
+                        _logs.Add(new()
+                        {
+                            llz = _sampleItem.Value1,
+                            qtz = _sampleItem.Name,
+                            Time = DateTime.Now
+                        });
+                    }
+                }
+                else if (watch != null)
+                {
+                    watch.Stop();
+                    watch = null;
+                }
                 await Task.Delay(_sampleInterval, token);
             }
             else
@@ -125,6 +156,23 @@ class SamplesTcpClientService2(ILogger<SamplesTcpClientService2> logger) : ISamp
 
     public SampleItem2 GetValue() => _sampleItem;
 
+    private bool _startLog;
+
+    /// <summary>
+    /// 
+    /// </summary>
+    public void StartLog()
+    {
+        _startLog = true;
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    public void StopLog()
+    {
+        _startLog = false;
+    }
 
     /// <summary>
     /// <inheritdoc/>

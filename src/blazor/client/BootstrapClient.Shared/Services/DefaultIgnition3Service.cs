@@ -45,14 +45,14 @@ class DefaultIgnition3Service(IDhdypz2 dhdypz2Service, ITcpClientFactory tcpClie
                 {
                     await _client!.SendAsync(_data);
                     _data = null;
-                    await Task.Delay(100);
+                    await Task.Delay(500);
                 }
 
                 await ReadCurrentValue(item);
-                await Task.Delay(100);
+                await Task.Delay(500);
 
                 await ReadVoltValue(item);
-                await Task.Delay(100);
+                await Task.Delay(500);
             }
         });
     }

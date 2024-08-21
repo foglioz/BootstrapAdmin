@@ -69,6 +69,7 @@ public partial class DhTable
 
         _ = Task.Run(async () =>
         {
+            SampleTcpClientService.StartLog();
             Dhlc2Service.ResetTime();
             var sql = new Sql("select A.ID,A.DYBH,B.DYMC,A.ZLMC,A.LCPX,A.DYZL,A.DYCS,A.DYYS,A.PDTJ1,A.CLLX,A.YXX from Dhlc2 A  LEFT   join DHDYPZ2 B on A.DYBH=B.DYBH  where yxx = 1 order by lcpx");
             var items = Dhlc2Service.GetAll(sql);
@@ -89,6 +90,7 @@ public partial class DhTable
                 await Task.Delay(item.DYYS);
                 Dhlc2Service.UpdateItemEndTime(item.ID);
             }
+            SampleTcpClientService.StopLog();
         });
     }
 

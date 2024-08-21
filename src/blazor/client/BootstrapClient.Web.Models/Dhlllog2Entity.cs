@@ -28,7 +28,7 @@ public class Dhlllog2Entity
     /// </summary>
     [Display(Name = "流量值")]
     [AutoGenerateColumn(Sortable = true)]
-    public decimal? llz { get; set; }
+    public string? llz { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>

@@ -8,6 +8,16 @@
         <TableToolbarButton TItem="BootstrapClient.DataAccess.Models.Dhlc2Entity" Color="Color.Warning" Icon="fa-fw fa-solid fa-floppy-disk" Text="异常报警测试" OnClickCallback="@TestAlertAsync" />
     </TableToolbarTemplate>
     <TableColumns>
+        <TableColumn @bind-Field="@context.StartTime">
+            <Template Context="v">
+                <div>@v.Value?.ToString("mm:ss")</div>
+            </Template>
+        </TableColumn>
+        <TableColumn @bind-Field="@context.EndTime">
+            <Template Context="v">
+                <div>@v.Value?.ToString("mm:ss")</div>
+            </Template>
+        </TableColumn>
         <TableTemplateColumn Text="执行状态">
             <Template Context="v">
                 @if(v.Row.StartTime != null && v.Row.EndTime != null)
