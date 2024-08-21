@@ -10,12 +10,12 @@
     <TableColumns>
         <TableColumn @bind-Field="@context.StartTime">
             <Template Context="v">
-                <div>@v.Value?.ToString("mm:ss")</div>
+                <div>@v.Value?.ToString("mm:ss:fff")</div>
             </Template>
         </TableColumn>
         <TableColumn @bind-Field="@context.EndTime">
             <Template Context="v">
-                <div>@v.Value?.ToString("mm:ss")</div>
+                <div>@v.Value?.ToString("mm:ss:fff")</div>
             </Template>
         </TableColumn>
         <TableTemplateColumn Text="执行状态">

@@ -45,4 +45,9 @@ public interface IDhlllog2
     /// </summary>
     /// <param name="logs"></param>
     void Log(List<Dhlllog2Entity> logs);
+
+    /// <summary>
+    /// 
+    /// </summary>
+    void Reset();
 }

@@ -164,6 +164,7 @@ class SamplesTcpClientService2(ILogger<SamplesTcpClientService2> logger, IDhlllo
     public void StartLog()
     {
         _startLog = true;
+        log.Reset();
     }
 
     /// <summary>

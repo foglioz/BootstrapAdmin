@@ -15,7 +15,7 @@ internal class Dhlllog2Service : IDhlllog2
     /// <summary>
     /// 
     /// </summary>
-    
+
     private IDBManager DBManager { get; }
 
     /// <summary>
@@ -56,10 +56,10 @@ internal class Dhlllog2Service : IDhlllog2
     }
     public bool SaveAsync1(Dhlllog2Entity items)
     {
-        
+
 
         using var db = DBManager.CreateClient();
-        db.Save(items);       
+        db.Save(items);
         return true;
     }
 
@@ -75,5 +75,15 @@ internal class Dhlllog2Service : IDhlllog2
     {
         using var db = DBManager.CreateClient();
         db.InsertBatch(items);
+    }
+
+
+    /// <summary>
+    /// 
+    /// </summary>
+    public void Reset()
+    {
+        using var db = DBManager.CreateClient();
+        db.Execute("TRUNCATE TABLE DHLLLOG2");
     }
 }
