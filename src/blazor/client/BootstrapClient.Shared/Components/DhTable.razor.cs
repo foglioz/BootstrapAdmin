@@ -35,6 +35,8 @@ public partial class DhTable
     [NotNull]
     private IDhlc2? Dhlc2Service { get; set; }
 
+    private Dhll1Chart _dhll1Chart1 = default!;
+
 
     private async Task TestAlertAsync(IEnumerable<Dhlc2Entity> items)
     {
@@ -70,6 +72,7 @@ public partial class DhTable
         _ = Task.Run(async () =>
         {
             SampleTcpClientService.StartLog();
+            _dhll1Chart1.Start();
             Dhlc2Service.ResetTime();
             var sql = new Sql("select A.ID,A.DYBH,B.DYMC,A.ZLMC,A.LCPX,A.DYZL,A.DYCS,A.DYYS,A.PDTJ1,A.CLLX,A.YXX from Dhlc2 A  LEFT   join DHDYPZ2 B on A.DYBH=B.DYBH  where yxx = 1 order by lcpx");
             var items = Dhlc2Service.GetAll(sql);
@@ -91,6 +94,7 @@ public partial class DhTable
                 Dhlc2Service.UpdateItemEndTime(item.ID);
             }
             SampleTcpClientService.StopLog();
+            await _dhll1Chart1.Stop();
         });
     }
 
