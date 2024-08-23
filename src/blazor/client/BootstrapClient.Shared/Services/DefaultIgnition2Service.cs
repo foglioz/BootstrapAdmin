@@ -5,6 +5,7 @@
 using BootstrapClient.DataAccess.Models;
 using BootstrapClient.Web.Core;
 using BootstrapClient.Web.Shared.Utils;
+using System.Runtime.ConstrainedExecution;
 
 namespace BootstrapClient.Web.Shared.Services;
 
@@ -45,36 +46,31 @@ class DefaultIgnition2Service(IDhdypz2 dhdypz2Service, ITcpClientFactory tcpClie
                 {
                     await _client!.SendAsync(_data);
                     _data = null;
-                    await Task.Delay(500);
                 }
 
-                await ReadCurrentValue(item);
-                await Task.Delay(500);
-
-                await ReadVoltValue(item);
-                await Task.Delay(500);
+                await ReadValue(item);
+                await Task.Delay(50);
             }
         });
     }
 
-    private async Task ReadCurrentValue(Dhdypz2Entity item)
+    private async Task ReadValue(Dhdypz2Entity item)
     {
         var data = MessageHelper.GetBytes($"{item.CXDYSSDL}\n");
         await _client!.SendAsync(data);
 
         // 读取电流值
         var cur = await _client!.Receive(b => b.ToList().IndexOf(0x0A));
-        Value1 = MessageHelper.GetString(cur);
-    }
-
-    private async Task ReadVoltValue(Dhdypz2Entity item)
-    {
-        var data = MessageHelper.GetBytes($"{item.CXDYSSDY}\n");
-        await _client!.SendAsync(data);
-
-        // 读取电流值
-        var vol = await _client!.Receive(b => b.ToList().IndexOf(0x0A));
-        Vol1 = MessageHelper.GetString(vol);
+        var d = MessageHelper.GetString(cur);
+        var segs = d.Split(',', StringSplitOptions.RemoveEmptyEntries);
+        if (segs.Length > 1)
+        {
+            Vol1 = segs[0];
+        }
+        if(segs.Length > 2)
+        {
+            Value1 = segs[1];
+        }
     }
 
     public Task DisconnectAsync()

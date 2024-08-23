@@ -86,4 +86,6 @@ internal class Dhlc2Service : IDhlc2
         db.Execute("update Dhlc2 set StartTime=null, EndTime=null");
         return true;
     }
+
+
 }

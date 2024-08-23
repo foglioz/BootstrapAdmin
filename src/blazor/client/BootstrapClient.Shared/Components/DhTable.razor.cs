@@ -65,6 +65,8 @@ public partial class DhTable
         return Task.FromResult(ret);
     }
 
+
+
     private async Task RunAsync(IEnumerable<Dhlc2Entity> entity)
     {
         await ToastService.Information("点火测试", $"开始进行点火测试");

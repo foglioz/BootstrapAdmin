@@ -25,7 +25,7 @@ class SamplesTcpClientService2(ILogger<SamplesTcpClientService2> logger, IDhlllo
 
     public bool IsRunning { get; private set; }
 
-    private int _sampleInterval = 100;
+    private int _sampleInterval = 50;
 
     private readonly ConcurrentDictionary<string, ITcpClientService> _clientCache = new();
 

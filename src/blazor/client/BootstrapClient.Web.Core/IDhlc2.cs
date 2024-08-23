@@ -56,4 +56,6 @@ public interface IDhlc2
     /// </summary>
     /// <returns></returns>
     bool ResetTime();
+
+   
 }
