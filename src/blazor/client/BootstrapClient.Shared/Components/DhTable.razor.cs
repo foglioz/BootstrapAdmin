@@ -37,6 +37,13 @@ public partial class DhTable
 
     private Dhll1Chart _dhll1Chart1 = default!;
 
+    private List<SelectedItem> _fireModes = new List<SelectedItem>
+    {
+        new("0", "倒计时"),
+        new("1", "不倒计时")
+    };
+
+    private string _fireMode = "0";
 
     private async Task TestAlertAsync(IEnumerable<Dhlc2Entity> items)
     {
@@ -65,45 +72,79 @@ public partial class DhTable
         return Task.FromResult(ret);
     }
 
-    private bool _fire;
+    private CountDown _countDown = default!;
 
+    private bool _fire;
+    private CancellationTokenSource? _cancellationRunTokenSource;
     private async Task RunAsync(IEnumerable<Dhlc2Entity> entity)
+    {
+        if(_fireMode == "0")
+        {
+            // 倒计时
+            await _countDown.StartAsync();
+        }
+        await ImplRunAsync();
+    }
+
+    private async Task ImplRunAsync()
     {
         _fire = true;
         await ToastService.Information("点火测试", $"开始进行点火测试");
 
         _ = Task.Run(async () =>
         {
-            SampleTcpClientService.StartLog();
-            _dhll1Chart1.Start();
-            Dhlc2Service.ResetTime();
-            var sql = new Sql("select A.ID,A.DYBH,B.DYMC,A.ZLMC,A.LCPX,A.DYZL,A.DYCS,A.DYYS,A.PDTJ1,A.CLLX,A.YXX from Dhlc2 A  LEFT   join DHDYPZ2 B on A.DYBH=B.DYBH  where yxx = 1 order by lcpx");
-            var items = Dhlc2Service.GetAll(sql);
-            foreach (var item in items)
+            try
             {
-                var data = string.IsNullOrEmpty(item.DYCS) ? $"{item.DYZL}\r" : $"{item.DYZL} {item.DYCS}\r";
-                if (item.DYBH == "001")
+                _cancellationRunTokenSource ??= new();
+                SampleTcpClientService.StartLog();
+                _dhll1Chart1.Start();
+                Dhlc2Service.ResetTime();
+                var sql = new Sql("select A.ID,A.DYBH,B.DYMC,A.ZLMC,A.LCPX,A.DYZL,A.DYCS,A.DYYS,A.PDTJ1,A.CLLX,A.YXX from Dhlc2 A  LEFT   join DHDYPZ2 B on A.DYBH=B.DYBH  where yxx = 1 order by lcpx");
+                var items = Dhlc2Service.GetAll(sql);
+                foreach (var item in items)
                 {
-                    await Ignition2Service.SendAsync(Encoding.ASCII.GetBytes(data));
-                }
-                else if (item.DYBH == "002")
-                {
-                    await Ignition3Service.SendAsync(Encoding.ASCII.GetBytes(data));
-                }
+                    var data = string.IsNullOrEmpty(item.DYCS) ? $"{item.DYZL}\r" : $"{item.DYZL} {item.DYCS}\r";
+                    if (item.DYBH == "001")
+                    {
+                        await Ignition2Service.SendAsync(Encoding.ASCII.GetBytes(data));
+                    }
+                    else if (item.DYBH == "002")
+                    {
+                        await Ignition3Service.SendAsync(Encoding.ASCII.GetBytes(data));
+                    }
 
-                // 更新开始时间
-                Dhlc2Service.UpdateItemStartTime(item.ID);
-                await Task.Delay(item.DYYS);
-                Dhlc2Service.UpdateItemEndTime(item.ID);
+                    // 更新开始时间
+                    Dhlc2Service.UpdateItemStartTime(item.ID);
+                    await Task.Delay(item.DYYS, _cancellationRunTokenSource.Token);
+                    Dhlc2Service.UpdateItemEndTime(item.ID);
+                }
+                SampleTcpClientService.StopLog();
+                await Task.Delay(1000, _cancellationRunTokenSource.Token);
+                _dhll1Chart1.Stop();
             }
-            SampleTcpClientService.StopLog();
-            await _dhll1Chart1.Stop();
+            catch (Exception ex)
+            {
+
+            }
             _fire = false;
             await InvokeAsync(StateHasChanged);
         });
     }
 
+    private async Task StopAsync(IEnumerable<Dhlc2Entity> entity)
+    {
+        await Ignition2Service.StopAsync();
+        await Ignition3Service.StopAsync();
+        _dhll1Chart1.Stop();
+        SampleTcpClientService.StopLog();
+        _cancellationRunTokenSource?.Cancel();
+        _cancellationRunTokenSource?.Dispose();
+        _cancellationRunTokenSource = null;
+    }
+
     private bool GetDisalbedState() => !Ignition2Service.IsConnected || !Ignition3Service.IsConnected || !SampleTcpClientService.IsRunning || _fire;
+
+    private bool GetStopDisalbedState() => !_fire;
 
     /// <summary>
     /// <inheritdoc/>

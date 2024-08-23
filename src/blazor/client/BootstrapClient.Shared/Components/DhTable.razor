@@ -1,43 +1,64 @@
-﻿<Dhll1Chart @ref="_dhll1Chart1"></Dhll1Chart>
+﻿<HeadContent>
+    <style>
+        .count-down {
+            color: var(--bs-danger);
+            font-weight: bold;
+            position: absolute;
+            top: 0;
+            left: 560px;
+            font-size: 1.5rem;
+        }
+    </style>
+</HeadContent>
 
-<Table TItem="BootstrapClient.DataAccess.Models.Dhlc2Entity" IsStriped="true" IsBordered="true"
-        AutoGenerateColumns="true" IsFixedHeader="true" ShowColumnList="true" class="mt-3"
-        IsAutoRefresh="true" AutoRefreshInterval="1000" 
-        ShowToolbar="true" ShowAddButton="false" ShowEditButton="false" ShowDeleteButton="false"
-        OnQueryAsync="@OnQueryAsync">
-    <TableToolbarTemplate>
-        <TableToolbarButton TItem="BootstrapClient.DataAccess.Models.Dhlc2Entity" Color="Color.Success" Icon="fa-fw fa-solid fa-floppy-disk" Text="开始单次点火" OnClickCallback="@RunAsync" IsDisabledCallback="@( _ => GetDisalbedState())" />
-  
-        <TableToolbarButton TItem="BootstrapClient.DataAccess.Models.Dhlc2Entity" Color="Color.Warning" Icon="fa-fw fa-solid fa-floppy-disk" Text="异常报警测试" OnClickCallback="@TestAlertAsync" />
-    </TableToolbarTemplate>
-    <TableColumns>
-        <TableColumn @bind-Field="@context.StartTime">
-            <Template Context="v">
-                <div>@v.Value?.ToString("mm:ss:fff")</div>
-            </Template>
-        </TableColumn>
-        <TableColumn @bind-Field="@context.EndTime">
-            <Template Context="v">
-                <div>@v.Value?.ToString("mm:ss:fff")</div>
-            </Template>
-        </TableColumn>
-        <TableTemplateColumn Text="执行状态">
-            <Template Context="v">
-                @if(v.Row.StartTime != null && v.Row.EndTime != null)
-                {
-                    <div style="margin: 0 auto;">
-                        <i class="fa-solid fa-circle-check text-success"></i>
-                    </div>
-                }
-                else if(v.Row.StartTime != null && v.Row.EndTime == null)
-                {
-                    <div style="margin: 0 auto;">
-                        <i class="fa-solid fa-spinner fa-spin"></i>
-                    </div>
-                }
-            </Template>
-        </TableTemplateColumn>
-        <TableColumn @bind-Field="@context.YXX" Ignore="true"></TableColumn>
-        <TableColumn @bind-Field="@context.WCZT" Ignore="true"></TableColumn>
-    </TableColumns>
-</Table>
+<Dhll1Chart @ref="_dhll1Chart1"></Dhll1Chart>
+
+<div style="position: relative;">
+    <Table TItem="BootstrapClient.DataAccess.Models.Dhlc2Entity" IsStriped="true" IsBordered="true"
+           AutoGenerateColumns="true" IsFixedHeader="true" ShowColumnList="true" class="mt-3"
+           IsAutoRefresh="true" AutoRefreshInterval="1000" RenderMode="TableRenderMode.Table"
+           ShowToolbar="true" ShowAddButton="false" ShowEditButton="false" ShowDeleteButton="false"
+           OnQueryAsync="@OnQueryAsync">
+        <TableToolbarTemplate>
+            <TableToolbarButton TItem="BootstrapClient.DataAccess.Models.Dhlc2Entity" Color="Color.Success" Icon="fa-fw fa-solid fa-fire" Text="开始单次点火" OnClickCallback="@RunAsync" IsDisabledCallback="@( _ => GetDisalbedState())" />
+            <TableToolbarComponent>
+                <Select Items="_fireModes" @bind-Value="_fireMode"></Select>
+            </TableToolbarComponent>
+            <TableToolbarButton TItem="BootstrapClient.DataAccess.Models.Dhlc2Entity" Color="Color.Warning" Icon="fa-fw fa-solid fa-bell" Text="异常报警测试" OnClickCallback="@TestAlertAsync" />
+            <TableToolbarButton TItem="BootstrapClient.DataAccess.Models.Dhlc2Entity" Color="Color.Danger" Icon="fa-fw fa-solid fa-hand" Text="急停" OnClickCallback="@StopAsync" IsDisabledCallback="@( _ => GetStopDisalbedState())" />
+        </TableToolbarTemplate>
+        <TableColumns>
+            <TableColumn @bind-Field="@context.StartTime">
+                <Template Context="v">
+                    <div>@v.Value?.ToString("mm:ss:fff")</div>
+                </Template>
+            </TableColumn>
+            <TableColumn @bind-Field="@context.EndTime">
+                <Template Context="v">
+                    <div>@v.Value?.ToString("mm:ss:fff")</div>
+                </Template>
+            </TableColumn>
+            <TableTemplateColumn Text="执行状态">
+                <Template Context="v">
+                    @if (v.Row.StartTime != null && v.Row.EndTime != null)
+                    {
+                        <div style="margin: 0 auto;">
+                            <i class="fa-solid fa-circle-check text-success"></i>
+                        </div>
+                    }
+                    else if (v.Row.StartTime != null && v.Row.EndTime == null)
+                    {
+                        <div style="margin: 0 auto;">
+                            <i class="fa-solid fa-spinner fa-spin"></i>
+                        </div>
+                    }
+                </Template>
+            </TableTemplateColumn>
+            <TableColumn @bind-Field="@context.YXX" Ignore="true"></TableColumn>
+            <TableColumn @bind-Field="@context.WCZT" Ignore="true"></TableColumn>
+        </TableColumns>
+    </Table>
+
+    <CountDown @ref="_countDown"></CountDown>
+</div>
+

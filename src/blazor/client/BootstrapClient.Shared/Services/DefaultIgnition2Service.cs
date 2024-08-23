@@ -30,11 +30,13 @@ class DefaultIgnition2Service(IDhdypz2 dhdypz2Service, ITcpClientFactory tcpClie
 
     public string? Ip { get; private set; }
 
+    private Dhdypz2Entity item = default!;
+
     public async Task ConnectAsync()
     {
         // 连接后轮询读取电流值
         var items = dhdypz2Service.GetAll();
-        var item = items.First(i => i.DYBH == "001");
+        item = items.First(i => i.DYBH == "001");
         Ip = $"{item.DYIP}:{item.DYPORT}";
         _client = await tcpClientFactory.GetService(item.DYIP, item.DYPORT);
 
@@ -95,6 +97,21 @@ class DefaultIgnition2Service(IDhdypz2 dhdypz2Service, ITcpClientFactory tcpClie
     {
         _data = data;
         return Task.CompletedTask;
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <returns></returns>
+    public async Task StopAsync()
+    {
+        _data = MessageHelper.GetBytes($"{item.DYSZDY0}\r");
+        await Task.Delay(100);
+
+        _data = MessageHelper.GetBytes($"{item.DYSZDL0}\r");
+        await Task.Delay(100);
+
+        _data = MessageHelper.GetBytes($"{item.DYGB}\r");
     }
 
     private void Dispose(bool disposing)

@@ -31,6 +31,12 @@ public interface IIgnition2Service
     /// <summary>
     /// 
     /// </summary>
+    /// <returns></returns>
+    Task StopAsync();
+
+    /// <summary>
+    /// 
+    /// </summary>
     bool IsConnected { get; }
 
     /// <summary>

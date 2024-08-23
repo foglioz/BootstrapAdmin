@@ -34,7 +34,7 @@ public partial class Dhll1Chart : IDisposable
 
                 try
                 {
-                    await Task.Delay(500, _cancellationTokenSource.Token);
+                    await Task.Delay(100, _cancellationTokenSource.Token);
                 }
                 catch (OperationCanceledException) { }
             }
@@ -45,9 +45,8 @@ public partial class Dhll1Chart : IDisposable
     /// 
     /// </summary>
     /// <returns></returns>
-    public async Task Stop()
+    public void Stop()
     {
-        await Task.Delay(1000);
         _cancellationTokenSource?.Cancel();
         _cancellationTokenSource?.Dispose();
         _cancellationTokenSource = null;
