@@ -65,10 +65,11 @@ public partial class DhTable
         return Task.FromResult(ret);
     }
 
-
+    private bool _fire;
 
     private async Task RunAsync(IEnumerable<Dhlc2Entity> entity)
     {
+        _fire = true;
         await ToastService.Information("点火测试", $"开始进行点火测试");
 
         _ = Task.Run(async () =>
@@ -97,10 +98,12 @@ public partial class DhTable
             }
             SampleTcpClientService.StopLog();
             await _dhll1Chart1.Stop();
+            _fire = false;
+            await InvokeAsync(StateHasChanged);
         });
     }
 
-    private bool GetDisalbedState() => !Ignition2Service.IsConnected || !Ignition3Service.IsConnected || !SampleTcpClientService.IsRunning;
+    private bool GetDisalbedState() => !Ignition2Service.IsConnected || !Ignition3Service.IsConnected || !SampleTcpClientService.IsRunning || _fire;
 
     /// <summary>
     /// <inheritdoc/>
@@ -120,7 +123,7 @@ public partial class DhTable
     {
         while (true)
         {
-            await Task.Delay(1000);
+            await Task.Delay(500);
             await InvokeAsync(StateHasChanged);
         }
     }
