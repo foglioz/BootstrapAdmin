@@ -76,66 +76,80 @@ public partial class DhTable
 
     private bool _fire;
     private CancellationTokenSource? _cancellationRunTokenSource;
-    private async Task RunAsync(IEnumerable<Dhlc2Entity> entity)
+    private Task RunAsync(IEnumerable<Dhlc2Entity> entity)
     {
-        if(_fireMode == "0")
+        _fire = true;
+        _ = Task.Run(async () =>
         {
-            // 倒计时
-            await _countDown.StartAsync();
-        }
-        await ImplRunAsync();
+            if (_fireMode == "0")
+            {
+                // 倒计时
+                try
+                {
+                    await _countDown.StartAsync();
+                }
+                catch
+                {
+                    _fire = false;
+                    await InvokeAsync(StateHasChanged);
+                    return;
+                }
+            }
+            await ImplRunAsync();
+        });
+        StateHasChanged();
+        return Task.CompletedTask;
     }
 
     private async Task ImplRunAsync()
     {
-        _fire = true;
         await ToastService.Information("点火测试", $"开始进行点火测试");
 
-        _ = Task.Run(async () =>
+        try
         {
-            try
+            _cancellationRunTokenSource ??= new();
+            SampleTcpClientService.StartLog();
+            _dhll1Chart1.Start();
+            Dhlc2Service.ResetTime();
+            var sql = new Sql("select A.ID,A.DYBH,B.DYMC,A.ZLMC,A.LCPX,A.DYZL,A.DYCS,A.DYYS,A.PDTJ1,A.CLLX,A.YXX from Dhlc2 A  LEFT   join DHDYPZ2 B on A.DYBH=B.DYBH  where yxx = 1 order by lcpx");
+            var items = Dhlc2Service.GetAll(sql);
+            foreach (var item in items)
             {
-                _cancellationRunTokenSource ??= new();
-                SampleTcpClientService.StartLog();
-                _dhll1Chart1.Start();
-                Dhlc2Service.ResetTime();
-                var sql = new Sql("select A.ID,A.DYBH,B.DYMC,A.ZLMC,A.LCPX,A.DYZL,A.DYCS,A.DYYS,A.PDTJ1,A.CLLX,A.YXX from Dhlc2 A  LEFT   join DHDYPZ2 B on A.DYBH=B.DYBH  where yxx = 1 order by lcpx");
-                var items = Dhlc2Service.GetAll(sql);
-                foreach (var item in items)
+                var data = string.IsNullOrEmpty(item.DYCS) ? $"{item.DYZL}\r" : $"{item.DYZL} {item.DYCS}\r";
+                if (item.DYBH == "001")
                 {
-                    var data = string.IsNullOrEmpty(item.DYCS) ? $"{item.DYZL}\r" : $"{item.DYZL} {item.DYCS}\r";
-                    if (item.DYBH == "001")
-                    {
-                        await Ignition2Service.SendAsync(Encoding.ASCII.GetBytes(data));
-                    }
-                    else if (item.DYBH == "002")
-                    {
-                        await Ignition3Service.SendAsync(Encoding.ASCII.GetBytes(data));
-                    }
-
-                    // 更新开始时间
-                    Dhlc2Service.UpdateItemStartTime(item.ID);
-                    await Task.Delay(item.DYYS, _cancellationRunTokenSource.Token);
-                    Dhlc2Service.UpdateItemEndTime(item.ID);
+                    await Ignition2Service.SendAsync(Encoding.ASCII.GetBytes(data));
                 }
-                SampleTcpClientService.StopLog();
-                await Task.Delay(1000, _cancellationRunTokenSource.Token);
-                _dhll1Chart1.Stop();
-            }
-            catch (Exception ex)
-            {
+                else if (item.DYBH == "002")
+                {
+                    await Ignition3Service.SendAsync(Encoding.ASCII.GetBytes(data));
+                }
 
+                // 更新开始时间
+                Dhlc2Service.UpdateItemStartTime(item.ID);
+                await Task.Delay(item.DYYS, _cancellationRunTokenSource.Token);
+                Dhlc2Service.UpdateItemEndTime(item.ID);
             }
-            _fire = false;
-            await InvokeAsync(StateHasChanged);
-        });
+            SampleTcpClientService.StopLog();
+            await Task.Delay(1000, _cancellationRunTokenSource.Token);
+            _dhll1Chart1.Stop();
+        }
+        catch
+        {
+
+        }
+        _fire = false;
+        await InvokeAsync(StateHasChanged);
     }
 
     private async Task StopAsync(IEnumerable<Dhlc2Entity> entity)
     {
+        await ToastService.Information("点火测试", "系统急停，关闭所有电源");
+
         await Ignition2Service.StopAsync();
         await Ignition3Service.StopAsync();
         _dhll1Chart1.Stop();
+        _countDown.Stop();
         SampleTcpClientService.StopLog();
         _cancellationRunTokenSource?.Cancel();
         _cancellationRunTokenSource?.Dispose();

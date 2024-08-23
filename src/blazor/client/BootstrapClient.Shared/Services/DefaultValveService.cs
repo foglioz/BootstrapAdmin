@@ -92,9 +92,13 @@ class DefaultValveService(ILogger<DefaultValveService> logger) : IValveService
             //电磁阀1  KGBH 16
             flag = binary.Substring(64, 1);
             ValveStateCache.AddOrUpdate(5, flag == "1", (i, v) => flag == "1");
-            //电磁阀1  KGBH 10
+            //真空泵  KGBH 10
             flag = binary.Substring(70, 1);
             ValveStateCache.AddOrUpdate(6, flag == "1", (i, v) => flag == "1");
+            //小真空泵  KGBH 17
+            flag = binary.Substring(63, 1);
+            ValveStateCache.AddOrUpdate(7, flag == "1", (i, v) => flag == "1");
+
         }
 
         ValveStateCache.GetOrAdd(-1, false);

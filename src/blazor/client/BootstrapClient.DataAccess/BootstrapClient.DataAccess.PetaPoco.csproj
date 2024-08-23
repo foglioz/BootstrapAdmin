@@ -5,7 +5,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="BootstrapBlazor" Version="8.7.4" />
+    <PackageReference Include="BootstrapBlazor" Version="8.8.4-beta07" />
     <PackageReference Include="Longbow.Security.Cryptography" Version="7.0.0" />
     <PackageReference Include="PetaPoco.Extensions" Version="6.0.0" />
   </ItemGroup>
