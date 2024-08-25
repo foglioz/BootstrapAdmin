@@ -25,6 +25,7 @@ public partial class DhllPower2 : IDisposable
     private Color LightColor => Ignition3Service.IsConnected ? Color.Success : Color.None;
 
     private string? _ip;
+    private string? _xh;
 
     /// <summary>
     /// <inheritdoc/>
@@ -56,6 +57,7 @@ public partial class DhllPower2 : IDisposable
         await Ignition3Service.ConnectAsync();
 
         _ip = Ignition3Service.Ip;
+        _xh = Ignition3Service.Xh;
 
         var result = Ignition3Service.IsConnected ? "成功" : "失败";
         await ToastService.Information("连接电源", $"连接电源{result}");

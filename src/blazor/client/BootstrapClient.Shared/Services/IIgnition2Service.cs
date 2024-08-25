@@ -53,4 +53,9 @@ public interface IIgnition2Service
     /// 
     /// </summary>
     string? Ip { get; }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    string? Xh { get; }
 }

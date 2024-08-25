@@ -30,6 +30,9 @@ class DefaultIgnition2Service(IDhdypz2 dhdypz2Service, ITcpClientFactory tcpClie
 
     public string? Ip { get; private set; }
 
+
+    public string? Xh { get; private set; }
+
     private Dhdypz2Entity item = default!;
 
     public async Task ConnectAsync()
@@ -38,12 +41,18 @@ class DefaultIgnition2Service(IDhdypz2 dhdypz2Service, ITcpClientFactory tcpClie
         var items = dhdypz2Service.GetAll();
         item = items.First(i => i.DYBH == "001");
         Ip = $"{item.DYIP}:{item.DYPORT}";
+        Xh = $"{item.DYXH}";
         _client = await tcpClientFactory.GetService(item.DYIP, item.DYPORT);
 
         _ = Task.Run(async () =>
         {
             while (!_cts.IsCancellationRequested)
             {
+                while (_stopList.TryDequeue(out var stop))
+                {
+                    await _client!.SendAsync(stop);
+                }
+
                 if (_data != null)
                 {
                     await _client!.SendAsync(_data);
@@ -69,7 +78,7 @@ class DefaultIgnition2Service(IDhdypz2 dhdypz2Service, ITcpClientFactory tcpClie
         {
             Vol1 = segs[0];
         }
-        if(segs.Length > 2)
+        if (segs.Length > 2)
         {
             Value1 = segs[1];
         }
@@ -99,19 +108,17 @@ class DefaultIgnition2Service(IDhdypz2 dhdypz2Service, ITcpClientFactory tcpClie
         return Task.CompletedTask;
     }
 
+    private Queue<byte[]> _stopList = [];
     /// <summary>
     /// 
     /// </summary>
     /// <returns></returns>
-    public async Task StopAsync()
+    public Task StopAsync()
     {
-        _data = MessageHelper.GetBytes($"{item.DYSZDY0}\r");
-        await Task.Delay(100);
-
-        _data = MessageHelper.GetBytes($"{item.DYSZDL0}\r");
-        await Task.Delay(100);
-
-        _data = MessageHelper.GetBytes($"{item.DYGB}\r");
+        _stopList.Enqueue(MessageHelper.GetBytes($"{item.DYGB}\r"));
+        _stopList.Enqueue(MessageHelper.GetBytes($"{item.DYSZDY0}\r"));
+        _stopList.Enqueue(MessageHelper.GetBytes($"{item.DYSZDL0}\r"));
+        return Task.CompletedTask;
     }
 
     private void Dispose(bool disposing)

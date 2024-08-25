@@ -28,6 +28,7 @@ public partial class DhllComponent : IDisposable
     private Color LightColor => SampleTcpClientService.IsRunning ? Color.Success : Color.None;
 
     private string? _ip;
+    private string? _xh;
 
     /// <summary>
     /// <inheritdoc/>
@@ -61,6 +62,8 @@ public partial class DhllComponent : IDisposable
         if (item != null)
         {
             _ip = $"{item.IPADD}:{item.PORT}";
+            _xh = $"{item.MODEL}";
+
             SampleTcpClientService.Start(item);
         }
     }

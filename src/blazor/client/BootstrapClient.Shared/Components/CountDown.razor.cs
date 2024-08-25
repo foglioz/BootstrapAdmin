@@ -14,7 +14,7 @@ public partial class CountDown
 
     private int _count;
 
-    private List<string> _words = ["开始点火", "一", "二", "三", "四", "五", "六", "七", "八", "九", "十"];
+    private List<string> _words = ["开始单次点火", "一", "二", "三", "四", "五", "六", "七", "八", "九", "十"];
 
     private WebSpeechSynthesizer? _synthesizer;
 

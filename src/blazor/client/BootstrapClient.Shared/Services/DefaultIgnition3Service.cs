@@ -28,6 +28,7 @@ class DefaultIgnition3Service(IDhdypz2 dhdypz2Service, ITcpClientFactory tcpClie
     private readonly CancellationTokenSource _cts = new();
 
     public string? Ip { get; private set; }
+    public string? Xh { get; private set; }
 
     private Dhdypz2Entity item = default!;
 
@@ -37,12 +38,18 @@ class DefaultIgnition3Service(IDhdypz2 dhdypz2Service, ITcpClientFactory tcpClie
         var items = dhdypz2Service.GetAll();
         item = items.First(i => i.DYBH == "002");
         Ip = $"{item.DYIP}:{item.DYPORT}";
+        Xh = $"{item.DYXH}";
         _client = await tcpClientFactory.GetService(item.DYIP, item.DYPORT);
 
         _ = Task.Run(async () =>
         {
             while (!_cts.IsCancellationRequested)
             {
+                while (_stopList.TryDequeue(out var stop))
+                {
+                    await _client!.SendAsync(stop);
+                }
+
                 if (_data != null)
                 {
                     await _client.SendAsync(_data);
@@ -113,19 +120,17 @@ class DefaultIgnition3Service(IDhdypz2 dhdypz2Service, ITcpClientFactory tcpClie
         return Task.CompletedTask;
     }
 
+    private Queue<byte[]> _stopList = [];
     /// <summary>
     /// 
     /// </summary>
     /// <returns></returns>
-    public async Task StopAsync()
+    public Task StopAsync()
     {
-        _data = MessageHelper.GetBytes(item.DYSZDY0);
-        await Task.Delay(100);
-
-        _data = MessageHelper.GetBytes(item.DYSZDL0);
-        await Task.Delay(100);
-
-        _data = MessageHelper.GetBytes(item.DYGB);
+        _stopList.Enqueue(MessageHelper.GetBytes(item.DYGB));
+        _stopList.Enqueue(MessageHelper.GetBytes(item.DYSZDY0));
+        _stopList.Enqueue(MessageHelper.GetBytes(item.DYSZDL0));
+        return Task.CompletedTask;
     }
 
     private void Dispose(bool disposing)

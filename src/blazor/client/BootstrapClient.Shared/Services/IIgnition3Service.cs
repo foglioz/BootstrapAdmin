@@ -53,4 +53,8 @@ public interface IIgnition3Service
     /// 
     /// </summary>
     string? Ip { get; }
+    /// <summary>
+    /// 
+    /// </summary>
+    string? Xh { get; }
 }
