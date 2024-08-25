@@ -3,24 +3,30 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid '68fbe2f09753d728944447c08b571d5704031a50'
-    oldFile: !uuid '305635d7e9c6335fa5f7911ca8858fedd0d898fd'
+    newFile: !uuid 'c58d585190b15743f7130a6d43f106879772b545'
+    oldFile: !uuid '68fbe2f09753d728944447c08b571d5704031a50'
   /src/blazor:
-    newFile: !uuid 'e982c14ea5c2633a40e4dda983e3aa1ac5116589'
-    oldFile: !uuid 'e95308790310c5f1c7d387f68be6fc1f647b3edb'
+    newFile: !uuid '1a95a8be84beb1d6c405df6507ba12c649e5785e'
+    oldFile: !uuid 'e982c14ea5c2633a40e4dda983e3aa1ac5116589'
   /src/blazor/admin:
-    newFile: !uuid '13850b3cd3a477fe5a35512adede84103ccee0e5'
-    oldFile: !uuid '88d3256801f5411875b19a1a2f64b261a416304c'
-  /src/blazor/admin/BootstrapAdmin.Web:
-    newFile: !uuid '9188d1c9a68217d575092751985caf248ab8497c'
-    oldFile: !uuid '9122cc8c1463ac8c68008f6a04635bcc1d7a35cc'
-  /src/blazor/admin/BootstrapAdmin.Web/Components:
-    newFile: !uuid '6f5ba84d9a3de660de5d3e2a01330dd4247497d1'
-    oldFile: !uuid '27e5d90959792925167ce290a1be2e36c3646cde'
-  /src/blazor/admin/BootstrapAdmin.Web/Components/AdminLoginGitee.razor:
-    newFile: !uuid 'ada3252b75aef738a5ad260320cc2a6e15898c7b'
-    oldFile: !uuid '7196074a6a67474aa22a601149eab569ffb43e15'
-gitCommitId: !uuid '07a8093d12ce2a5598ef21d1788f3ca0b4e14627'
+    newFile: !uuid 'c7849f7c2561326c659873c79e72651dff5fbfc6'
+    oldFile: !uuid '13850b3cd3a477fe5a35512adede84103ccee0e5'
+  /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco:
+    newFile: !uuid '0b07bb2adcbc82e08e6000b6ba016ad492e85e1c'
+    oldFile: !uuid 'c6f8d61e44ffbc246ffcac3d1d2fe2ce1269e848'
+  /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco/BootstrapAdmin.DataAccess.PetaPoco.csproj:
+    newFile: !uuid '4c66d2d05c08aa5ab57888d6220f1df29f55a69d'
+    oldFile: !uuid '0734691fc3058b98676ef64ec3ead7b7c4539c74'
+  /src/blazor/client:
+    newFile: !uuid 'ddb5176ba55c2b5144ab03d368fcb55b18330fe4'
+    oldFile: !uuid '4f835bafb1b852921871c832537214937fc8f6b1'
+  /src/blazor/client/BootstrapClient.DataAccess:
+    newFile: !uuid 'c7fae15be8dcdab9f56ee60ad512efde86497764'
+    oldFile: !uuid '40b0332eb97a97d15bfa227f6dc7081d58b65931'
+  /src/blazor/client/BootstrapClient.DataAccess/BootstrapClient.DataAccess.PetaPoco.csproj:
+    newFile: !uuid '23ec637d0f98c56115edfb3b11f05ceb8c783806'
+    oldFile: !uuid '1402b029745b3add643ec5e223e8de0eae98e307'
+gitCommitId: !uuid 'c3959e52cd70ed8c5012e032867469e6d6e24d0e'
 renames: {
   }
-revisionId: 3045
+revisionId: 3046
