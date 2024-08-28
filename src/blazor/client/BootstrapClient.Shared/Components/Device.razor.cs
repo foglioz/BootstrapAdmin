@@ -4,7 +4,9 @@
 
 using BootstrapClient.Web.Core;
 using BootstrapClient.Web.Shared.Services;
+using BootstrapClient.Web.Shared.Utils;
 using PetaPoco;
+using System.Text;
 
 namespace BootstrapClient.Web.Shared.Components;
 
@@ -13,6 +15,9 @@ public partial class Device
     [Inject]
     [NotNull]
     private ISampleTcpClientService? SampleTcpClientService { get; set; }
+
+    [Inject, NotNull]
+    private IUdpClientFactory? UdpClientFactory { get; set; }
 
     [Inject]
     [NotNull]
@@ -82,4 +87,20 @@ public partial class Device
         }
         return Task.CompletedTask;
     }
+
+    private Task ConnectUdp() => Task.Run(async () =>
+    {
+        var client = UdpClientFactory.GetService("192.168.117.114", 50200);
+        client.Bind("192.168.117.114", 50200);
+
+        while (true)
+        {
+            var data = await client.ReceiveAsync(b =>
+            {
+                return b.Count();
+            });
+            var payload = MessageHelper.ConvertToHexString([.. data]);
+            System.Console.WriteLine(payload);
+        }
+    });
 }

@@ -23,6 +23,9 @@ namespace Microsoft.Extensions.DependencyInjection
             // 增加 ITcpClientFactory 服务
             services.AddSingleton<ITcpClientFactory, DefaultTcpClientFactory>();
 
+            // 增加 IUdpClientFactory 服务
+            services.AddSingleton<IUdpClientFactory, DefaultUdpClientFactory>();
+
             // 增加采样服务
             services.AddSingleton<ISampleTcpClientService, SamplesTcpClientService>();
             services.AddSingleton<ISampleTcpClientService2, SamplesTcpClientService2>();

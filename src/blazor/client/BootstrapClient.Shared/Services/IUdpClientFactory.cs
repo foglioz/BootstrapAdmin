@@ -1,0 +1,16 @@
+﻿// Copyright (c) Argo Zhang (argo@163.com). All rights reserved.
+// Licensed under the LGPL License, Version 3.0. See License.txt in the project root for license information.
+// Website: https://admin.blazor.zone
+
+namespace BootstrapClient.Web.Shared.Services;
+
+/// <summary>
+/// 串口通讯工厂接口
+/// </summary>
+public interface IUdpClientFactory
+{
+    /// <summary>
+    /// 获得串口通讯服务
+    /// </summary>
+    IUdpClientService GetService(string ip, int port);
+}
