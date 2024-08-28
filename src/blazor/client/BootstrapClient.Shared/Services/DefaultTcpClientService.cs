@@ -74,6 +74,7 @@ class DefaultTcpClientService(ILogger logger) : ITcpClientService
             await stream.WriteAsync(buffer, token.Token);
         }
         catch (OperationCanceledException) { }
+        catch (Exception ex) { }
     }
 
     /// <summary>

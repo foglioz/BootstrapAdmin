@@ -61,12 +61,12 @@ public class SampleItem2
     public string Flow { get; set; } = "0";
 
     /// <summary>
-    /// 
+    /// 流量值
     /// </summary>
     public string Value1 { get; set; } = "";
 
     /// <summary>
-    /// 
+    /// 气体符号
     /// </summary>
     public string? Name { get; set; }
 }

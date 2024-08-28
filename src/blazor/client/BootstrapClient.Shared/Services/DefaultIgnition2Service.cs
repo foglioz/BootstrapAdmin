@@ -51,6 +51,7 @@ class DefaultIgnition2Service(IDhdypz2 dhdypz2Service, ITcpClientFactory tcpClie
                 while (_stopList.TryDequeue(out var stop))
                 {
                     await _client!.SendAsync(stop);
+                    await Task.Delay(5);
                 }
 
                 if (_data != null)
@@ -116,8 +117,11 @@ class DefaultIgnition2Service(IDhdypz2 dhdypz2Service, ITcpClientFactory tcpClie
     public Task StopAsync()
     {
         _stopList.Enqueue(MessageHelper.GetBytes($"{item.DYGB}\r"));
+         Task.Delay(200);
         _stopList.Enqueue(MessageHelper.GetBytes($"{item.DYSZDY0}\r"));
+        Task.Delay(200);
         _stopList.Enqueue(MessageHelper.GetBytes($"{item.DYSZDL0}\r"));
+         Task.Delay(200);
         return Task.CompletedTask;
     }
 

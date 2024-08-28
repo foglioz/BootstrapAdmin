@@ -108,14 +108,14 @@ public class Dhsylog2Entity
     /// </summary>
     [Display(Name = "电源实时电压001")]
     [AutoGenerateColumn(Sortable = true)]
-    public decimal DYSSDY001 { get; set; }
+    public string? DYSSDY001 { get; set; }
 
     // <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "电源实时电流001")]
     [AutoGenerateColumn(Sortable = true)]
-    public decimal DYSSDL001 { get; set; }
+    public string? DYSSDL001 { get; set; }
 
     /// <summary>
     /// 获得/设置 Name
@@ -136,19 +136,19 @@ public class Dhsylog2Entity
     /// </summary>
     [Display(Name = "电源实时电压002")]
     [AutoGenerateColumn(Sortable = true)]
-    public decimal DYSSDY002 { get; set; }
+    public string? DYSSDY002 { get; set; }
     // <summary>
     /// 获得/设置 Name
     ///</summary>
     [Display(Name = "电源实时电流002")]
     [AutoGenerateColumn(Sortable = true)]
-    public decimal DYSSDL002 { get; set; }
+    public string? DYSSDL002 { get; set; }
     // <summary>
     /// 获得/设置 Name
     ///</summary>
     [Display(Name = "实时流量值")]
     [AutoGenerateColumn(Sortable = true)]
-    public decimal LLZ1 { get; set; }
+    public string? LLZ1 { get; set; }
     // <summary>
     /// 获得/设置 Name
     ///</summary>

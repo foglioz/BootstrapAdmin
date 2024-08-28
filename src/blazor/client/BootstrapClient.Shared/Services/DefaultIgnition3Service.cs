@@ -127,9 +127,12 @@ class DefaultIgnition3Service(IDhdypz2 dhdypz2Service, ITcpClientFactory tcpClie
     /// <returns></returns>
     public Task StopAsync()
     {
-        _stopList.Enqueue(MessageHelper.GetBytes(item.DYGB));
-        _stopList.Enqueue(MessageHelper.GetBytes(item.DYSZDY0));
-        _stopList.Enqueue(MessageHelper.GetBytes(item.DYSZDL0));
+        _stopList.Enqueue(MessageHelper.GetBytes($"{item.DYGB}\r"));
+        Task.Delay(200);
+        _stopList.Enqueue(MessageHelper.GetBytes($"{item.DYSZDY0}\r"));
+        Task.Delay(200);
+        _stopList.Enqueue(MessageHelper.GetBytes($"{item.DYSZDL0}\r"));
+        Task.Delay(200);
         return Task.CompletedTask;
     }
 

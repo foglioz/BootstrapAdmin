@@ -143,7 +143,7 @@ class SamplesTcpClientService2(ILogger<SamplesTcpClientService2> logger, IDhlllo
     {
         //返回数据包
         var segs = Encoding.ASCII.GetString(data).Split(' ', StringSplitOptions.RemoveEmptyEntries);
-        _sampleItem.Value1 = segs.Length >= 3 ? segs[3] : "0";
+        _sampleItem.Value1 = segs.Length >= 4 ? segs[4] : "0";
         _sampleItem.Name = segs.Length >= 5 ? segs[5] : "气体";
     }
 

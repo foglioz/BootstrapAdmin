@@ -4,6 +4,7 @@
 
 using BootstrapClient.DataAccess.Models;
 using BootstrapClient.Web.Core;
+using BootstrapClient.Web.Shared.Pages;
 using BootstrapClient.Web.Shared.Services;
 using PetaPoco;
 using System.Text;
@@ -13,7 +14,7 @@ namespace BootstrapClient.Web.Shared.Components;
 /// <summary>
 /// 
 /// </summary>
-public partial class DhTable
+public partial class DhTable : IDisposable
 {
     [Inject]
     [NotNull]
@@ -30,6 +31,9 @@ public partial class DhTable
     [Inject]
     [NotNull]
     private ISampleTcpClientService2? SampleTcpClientService { get; set; }
+
+    [Inject, NotNull]
+    private IDhsylog2? DhsyLog2 { get; set; }
 
     [Inject]
     [NotNull]
@@ -101,6 +105,7 @@ public partial class DhTable
         return Task.CompletedTask;
     }
 
+    private bool _dyLog = false;
     private async Task ImplRunAsync()
     {
         await ToastService.Information("点火测试", $"开始进行点火测试");
@@ -113,6 +118,7 @@ public partial class DhTable
             Dhlc2Service.ResetTime();
             var sql = new Sql("select A.ID,A.DYBH,B.DYMC,A.ZLMC,A.LCPX,A.DYZL,A.DYCS,A.DYYS,A.PDTJ1,A.CLLX,A.YXX from Dhlc2 A  LEFT   join DHDYPZ2 B on A.DYBH=B.DYBH  where yxx = 1 order by lcpx");
             var items = Dhlc2Service.GetAll(sql);
+            _dyLog = true;
             foreach (var item in items)
             {
                 var data = string.IsNullOrEmpty(item.DYCS) ? $"{item.DYZL}\r" : $"{item.DYZL} {item.DYCS}\r";
@@ -130,6 +136,7 @@ public partial class DhTable
                 await Task.Delay(item.DYYS, _cancellationRunTokenSource.Token);
                 Dhlc2Service.UpdateItemEndTime(item.ID);
             }
+            _dyLog = false;
             SampleTcpClientService.StopLog();
             await Task.Delay(1000, _cancellationRunTokenSource.Token);
             _dhll1Chart1.Stop();
@@ -171,6 +178,55 @@ public partial class DhTable
         if (firstRender)
         {
             Task.Run(Loop);
+
+            Task.Run(LogObserver);
+        }
+    }
+
+    private async Task LogObserver()
+    {
+        _cancellationTokenSourceDyLog ??= new();
+        while (_cancellationTokenSourceDyLog is { IsCancellationRequested: false })
+        {
+            try
+            {
+                if (_dyLog)
+                {
+                    // 开始记录日志
+
+                    var log = new Dhsylog2Entity()
+                    {
+                        //YID = _entity.ID,//档案选定值同步
+                        //SYBH = item.DYBH,
+                        ////LJCS = _entity.SYLJCS,
+                        //LCPX = item.LCPX,
+                        //DQZXDYBH = item.DYBH,
+                        //DQZXDYMC = item.DYMC,
+                        ////BCLJCS = index,
+                        //ZLMC = item.ZLMC,
+                        //DYCS = item.DYCS,
+                        //PDTJ1 = item.PDTJ1,
+                        DYBH001 = $"001",
+                        DYMC001 = $"阳极电源",
+                        DYSSDY001 = Ignition2Service.Vol1,
+                        DYSSDL001 = Ignition2Service.Value1,
+                        DYBH002 = $"002",
+                        DYMC002 = $"励磁电源",
+                        DYSSDY002 = Ignition3Service.Vol1,
+                        DYSSDL002 = Ignition3Service.Value1,
+                        //LLZ1 = SampleTcpClientService.Value1,
+                        //LLQTLX1 = SampleTcpClientService.Name,
+                        TIME = DateTime.Now
+                    };
+                    DhsyLog2.Save(log);
+                }
+                await Task.Delay(1000, _cancellationTokenSourceDyLog.Token);
+            }
+            catch (OperationCanceledException) { }
+            catch (Exception ex)
+            {
+
+            }
         }
     }
 
@@ -181,5 +237,29 @@ public partial class DhTable
             await Task.Delay(500);
             await InvokeAsync(StateHasChanged);
         }
+    }
+
+    private CancellationTokenSource? _cancellationTokenSourceDyLog;
+
+    private void Dispose(bool dispsoing)
+    {
+        if (dispsoing)
+        {
+            if (_cancellationTokenSourceDyLog != null)
+            {
+                _cancellationTokenSourceDyLog.Cancel();
+                _cancellationTokenSourceDyLog.Dispose();
+                _cancellationTokenSourceDyLog = null;
+            }
+        }
+    }
+
+    /// <summary>
+    /// <inheritdoc/>
+    /// </summary>
+    public void Dispose()
+    {
+        Dispose(true);
+        GC.SuppressFinalize(this);
     }
 }
