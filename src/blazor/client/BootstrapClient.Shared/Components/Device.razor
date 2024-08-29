@@ -1,4 +1,4 @@
-﻿<Card IsCollapsible="true" HeaderText="流量标定（阴极）—— 仪器仪表" class="mb-3">
+﻿<Card IsCollapsible="true" HeaderText="流量标定 —— 仪器仪表" class="mb-3">
     <HeaderTemplate>
         <Button Size="Size.ExtraSmall" Icon="fa-solid fa-play" Text="开始采集" class="btn-star" Color="Color.Success" OnClick="OnClickStartButton" IsDisabled="@SampleTcpClientService.IsRunning"></Button>
         <Button Size="Size.ExtraSmall" Icon="fa-solid fa-stop" Text="停止采集" class="btn-stop ms-1" Color="Color.Danger" OnClick="OnClickStopButton" IsDisabled="@(!SampleTcpClientService.IsRunning)"></Button>
@@ -53,23 +53,6 @@
                 <label>压力(pa)</label>
             </div>
         </GroupBox>
-        <GroupBox Title="压传" class="mt-3">
-            <Button Text="连接" OnClickWithoutRender="ConnectUdp"></Button>
-            <div>
-                <img src="/_content/BootstrapClient.Web.Shared/images/ycz1.jpg" height="300" />
-            </div>
-            <input type="text" readonly value="@_sampleValue.HighPressureVoltage1" class="input-flow3" />
-            <label>高压压传——电压(V)</label>
-            <input type="text" readonly value="@_sampleValue.LowPressureVoltage1" class="input-flow4" />
-            <label>低压压传1——电压(V)</label>
-            <input type="text" readonly value="@_sampleValue.LowPressureVoltage2" class="input-flow5" />
-            <label>低压压传2——电压(V)</label>
-            <input type="text" readonly value="@_sampleValue.HighPressure1" class="input-flow8" />
-            <label>高压压传——压力(Mpa)</label>
-            <input type="text" readonly value="@_sampleValue.LowPressure1" class="input-flow9" />
-            <label>低压压传1——压力(Kpa)</label>
-            <input type="text" readonly value="@_sampleValue.LowPressure2" class="input-flow10" />
-            <label>低压压传2——压力(Kpa)</label>
-        </GroupBox>
+        
     </BodyTemplate>
 </Card>

@@ -16,11 +16,6 @@ class DefaultUdpClientService(ILogger logger) : IUdpClientService
     private Socket? _server;
 
     /// <summary>
-    /// 
-    /// </summary>
-    public bool IsConnected { get; private set; }
-
-    /// <summary>
     /// 异步连接主机方法
     /// </summary>
     /// <param name="host"></param>

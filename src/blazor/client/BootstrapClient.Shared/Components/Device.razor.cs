@@ -10,7 +10,10 @@ using System.Text;
 
 namespace BootstrapClient.Web.Shared.Components;
 
-public partial class Device
+/// <summary>
+/// 
+/// </summary>
+public partial class Device : IDisposable
 {
     [Inject]
     [NotNull]
@@ -88,19 +91,64 @@ public partial class Device
         return Task.CompletedTask;
     }
 
+    private CancellationTokenSource? _udpCancellationTokenSource;
+
     private Task ConnectUdp() => Task.Run(async () =>
     {
         var client = UdpClientFactory.GetService("192.168.117.114", 50200);
         client.Bind("192.168.117.114", 50200);
 
-        while (true)
+        _udpCancellationTokenSource ??= new();
+        while (_udpCancellationTokenSource is { IsCancellationRequested: false })
         {
-            var data = await client.ReceiveAsync(b =>
+            try
             {
-                return b.Count();
-            });
-            var payload = MessageHelper.ConvertToHexString([.. data]);
-            System.Console.WriteLine(payload);
+                var data = await client.ReceiveAsync(b =>
+                {
+                    return b.Count();
+                });
+                var payload = MessageHelper.ConvertToHexString([.. data]);
+
+                await InvokeAsync(StateHasChanged);
+
+                await Task.Delay(200, _udpCancellationTokenSource.Token);
+            }
+            catch (OperationCanceledException)
+            {
+
+            }
         }
     });
+
+    private Task CloseUdp()
+    {
+        if (_udpCancellationTokenSource is { IsCancellationRequested: false })
+        {
+            _udpCancellationTokenSource.Cancel();
+            _udpCancellationTokenSource.Dispose();
+            _udpCancellationTokenSource = null;
+
+            var client = UdpClientFactory.GetService("192.168.117.114", 50200);
+            client.Close();
+        }
+        return Task.CompletedTask;
+    }
+
+    private void Dispose(bool disposing)
+    {
+        if (disposing)
+        {
+            CloseUdp();
+        }
+    }
+
+    /// <summary>
+    /// <inheritdoc/>
+    /// </summary>
+    /// <exception cref="NotImplementedException"></exception>
+    public void Dispose()
+    {
+        Dispose(true);
+        GC.SuppressFinalize(this);
+    }
 }

@@ -12,11 +12,6 @@ public interface IUdpClientService : IDisposable
     /// <summary>
     /// 
     /// </summary>
-    bool IsConnected { get; }
-
-    /// <summary>
-    /// 
-    /// </summary>
     /// <param name="host"></param>
     /// <param name="port"></param>
     /// <returns></returns>

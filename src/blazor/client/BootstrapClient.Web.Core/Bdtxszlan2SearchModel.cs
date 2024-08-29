@@ -13,7 +13,7 @@ namespace BootstrapClient.Web.Core;
 /// <summary>
 /// 
 /// </summary>
-public class Dhlllan2SearchModel : ITableSearchModel
+public class Bdtxszlan2SearchModel : ITableSearchModel
 {
     /// <summary>
     /// 获得/设置 Name
@@ -125,7 +125,7 @@ public class Dhlllan2SearchModel : ITableSearchModel
     /// <summary>
     /// 
     /// </summary>
-    public Dhlllan2SearchModel()
+    public Bdtxszlan2SearchModel()
     {
         Reset();
     }
@@ -142,7 +142,7 @@ public class Dhlllan2SearchModel : ITableSearchModel
 
         if (!string.IsNullOrEmpty(ID))
         {
-            ret.Add(new SearchFilterAction(nameof(Dhlllan2Entity.ID), ID));
+            ret.Add(new SearchFilterAction(nameof(Bdtxszlan2Entity.ID), ID));
         }
        
       

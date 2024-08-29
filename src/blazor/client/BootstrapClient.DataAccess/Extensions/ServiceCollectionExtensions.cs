@@ -54,6 +54,20 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IBwyjkg1v1, Bwyjkg1v1Service>();
         services.AddSingleton<IBwyjkg2v2, Bwyjkg2v2Service>();
         services.AddSingleton<IBwyjkg2, Bwyjkg2Service>();
+        services.AddSingleton<IBdtxszlan1, Bdtxszlan1Service>();
+        services.AddSingleton<IBdtxszlan2, Bdtxszlan2Service>();
+        services.AddSingleton<IBdkzkg1, Bdkzkg1Service>();
+        services.AddSingleton<IBdkzkgsb1, Bdkzkgsb1Service>();
+        services.AddSingleton<IBdkzkgsb2, Bdkzkgsb2Service>();
+        services.AddSingleton<IBdda1, Bdda1Service>();
+        services.AddSingleton<IBdcgq1, Bdcgq1Service>();
+
+        
+        services.AddSingleton<IBdyllog1, Bdyllog1Service>();
+        services.AddSingleton<IBdlllog1, Bdlllog1Service>();
+        services.AddSingleton<IBdlllog2, Bdlllog2Service>();
+
+
         services.AddSingleton<IFzzl1, Fzzl1Service>();
         services.AddSingleton<IFzzl1v1, Fzzl1v1Service>();
         services.AddSingleton<ICssc1, Cssc1Service>();
@@ -73,23 +87,17 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<ICxapidqlog3v1, Cxapidqlog3v1Service>();
         services.AddSingleton<IFzzlupdate1, Fzzlupdate1Service>();
         services.AddSingleton<IFzzlupdate1v1, Fzzlupdate1v1Service>();
-        services.AddSingleton<IBdtxszlan1, Bdtxszlan1Service>();
-        services.AddSingleton<IBdyllog1, Bdyllog1Service>();
-        services.AddSingleton<IBdlllog1, Bdlllog1Service>();
-        services.AddSingleton<IBdlllog2, Bdlllog2Service>();
+       
         services.AddSingleton<IGddzcszr1, Gddzcszr1Service>();
         services.AddSingleton<IGddzcszr2, Gddzcszr2Service>();
         services.AddSingleton<IPidkz1, Pidkz1Service>();
         services.AddSingleton<ICkbd1, Ckbd1Service>();
         services.AddSingleton<IPidcjlog1, Pidcjlog1Service>();
         services.AddSingleton<IZllog1, Zllog1Service>();
-        services.AddSingleton<IBdkzkg1, Bdkzkg1Service>();
-        services.AddSingleton<IBdkzkgsb1, Bdkzkgsb1Service>();
-        services.AddSingleton<IBdkzkgsb2, Bdkzkgsb2Service>();
-        services.AddSingleton<IBdda1, Bdda1Service>();
+       
         services.AddSingleton<IPiddyyclog1, Piddyyclog1Service>();
         services.AddSingleton<IPiddyyclog2, Piddyyclog2Service>();
-        services.AddSingleton<IBdcgq1, Bdcgq1Service>();
+        
         services.AddSingleton<IDhdypz1, Dhdypz1Service>();//点火电源配置
         services.AddSingleton<IDhdypz2, Dhdypz2Service>();//点火电源配置
         services.AddSingleton<IDhlc1, Dhlc1Service>();//点火电源流程
