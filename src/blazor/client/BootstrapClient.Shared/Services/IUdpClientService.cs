@@ -12,6 +12,11 @@ public interface IUdpClientService : IDisposable
     /// <summary>
     /// 
     /// </summary>
+    bool IsRunning { get; }
+
+    /// <summary>
+    /// 
+    /// </summary>
     /// <param name="host"></param>
     /// <param name="port"></param>
     /// <returns></returns>
@@ -21,7 +26,7 @@ public interface IUdpClientService : IDisposable
     /// 异步接受数据方法
     /// </summary>
     /// <returns></returns>
-    Task<List<byte>> ReceiveAsync(Func<IEnumerable<byte>, int>? callback = null, CancellationToken cancellationToken = default);
+    Task<List<byte>> ReceiveAsync(Func<ArraySegment<byte>, int, int> callback, CancellationToken cancellationToken = default);
 
     /// <summary>
     /// 关闭连接方法

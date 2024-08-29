@@ -16,6 +16,11 @@ class DefaultUdpClientService(ILogger logger) : IUdpClientService
     private Socket? _server;
 
     /// <summary>
+    /// 
+    /// </summary>
+    public bool IsRunning { get; private set; }
+
+    /// <summary>
     /// 异步连接主机方法
     /// </summary>
     /// <param name="host"></param>
@@ -30,13 +35,15 @@ class DefaultUdpClientService(ILogger logger) : IUdpClientService
 
         // 建立连接
         _server.Bind(new IPEndPoint(IPAddress.Parse(host), port));
+
+        IsRunning = true;
     }
 
     /// <summary>
     /// 异步接受数据方法
     /// </summary>
     /// <returns></returns>
-    public async Task<List<byte>> ReceiveAsync(Func<IEnumerable<byte>, int>? callback = null, CancellationToken cancellationToken = default)
+    public async Task<List<byte>> ReceiveAsync(Func<ArraySegment<byte>, int, int> callback, CancellationToken cancellationToken = default)
     {
         var data = new List<byte>();
         if (_server != null)
@@ -46,14 +53,10 @@ class DefaultUdpClientService(ILogger logger) : IUdpClientService
             var len = await _server.ReceiveAsync(segment);
             if (len > 0)
             {
-                var payload = buffer.Take(len);
-                if (callback != null)
+                len = callback(segment, len);
+                if (len > 0)
                 {
-                    len = callback(payload);
-                    if (len > 0)
-                    {
-                        data.AddRange(payload.Take(len));
-                    }
+                    data.AddRange(segment.Take(len));
                 }
             }
         }
@@ -65,6 +68,8 @@ class DefaultUdpClientService(ILogger logger) : IUdpClientService
     /// </summary>
     public void Close()
     {
+        IsRunning = false;
+
         if (_server != null)
         {
             _server.Shutdown(SocketShutdown.Both);
