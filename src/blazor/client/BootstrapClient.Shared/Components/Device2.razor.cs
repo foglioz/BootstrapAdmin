@@ -59,11 +59,19 @@ public partial class Device2
                 {
                     try
                     {
-                        var data = await client.ReceiveAsync(CheckData);
-                        var payload = MessageHelper.ConvertToHexString([.. data]);
-                        ParseData(payload);
-                        await InvokeAsync(StateHasChanged);
-                        await Task.Delay(200, _udpCancellationTokenSource.Token);
+                        if (client.IsRunning)
+                        {
+                            var data = await client.ReceiveAsync(CheckData);
+                            var payload = MessageHelper.ConvertToHexString([.. data]);
+                            ParseData(payload);
+                            await InvokeAsync(StateHasChanged);
+                            await Task.Delay(200, _udpCancellationTokenSource.Token);
+                        }
+                        else
+                        {
+                            OnClickStopButton();
+                            break;
+                        }
                     }
                     catch (OperationCanceledException)
                     {
@@ -81,11 +89,11 @@ public partial class Device2
             _udpCancellationTokenSource.Cancel();
             _udpCancellationTokenSource.Dispose();
             _udpCancellationTokenSource = null;
+        }
 
-            if (client != null)
-            {
-                client.Close();
-            }
+        if (client != null)
+        {
+            client.Close();
         }
     }
 
