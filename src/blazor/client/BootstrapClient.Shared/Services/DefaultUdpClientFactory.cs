@@ -7,7 +7,7 @@ using System.Collections.Concurrent;
 
 namespace BootstrapClient.Web.Shared.Services;
 
-class DefaultUdpClientFactory(ILogger<DefaultTcpClientFactory> logger) : IUdpClientFactory
+class DefaultUdpClientFactory : IUdpClientFactory
 {
     private readonly ConcurrentDictionary<string, IUdpClientService> _services = new();
 
@@ -19,7 +19,7 @@ class DefaultUdpClientFactory(ILogger<DefaultTcpClientFactory> logger) : IUdpCli
     /// <returns></returns>
     public IUdpClientService GetService(string ip, int port)
     {
-        var client = _services.GetOrAdd($"{ip}:{port}", key => new DefaultUdpClientService(logger));
+        var client = _services.GetOrAdd($"{ip}:{port}", key => new DefaultUdpClientService());
         return client;
     }
 }

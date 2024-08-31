@@ -2,6 +2,8 @@
 // Licensed under the LGPL License, Version 3.0. See License.txt in the project root for license information.
 // Website: https://admin.blazor.zone
 
+using BootstrapClient.DataAccess.Models;
+
 namespace BootstrapClient.Web.Shared.Services;
 
 /// <summary>
@@ -20,16 +22,16 @@ public interface IUdpClientService : IDisposable
     /// <param name="host"></param>
     /// <param name="port"></param>
     /// <returns></returns>
-    void Bind(string host, int port);
+    void Start(string host, int port);
 
     /// <summary>
-    /// 异步接受数据方法
+    /// 
+    /// </summary>
+    void Stop();
+
+    /// <summary>
+    /// 
     /// </summary>
     /// <returns></returns>
-    Task<List<byte>> ReceiveAsync(Func<ArraySegment<byte>, int, int> callback, CancellationToken cancellationToken = default);
-
-    /// <summary>
-    /// 关闭连接方法
-    /// </summary>
-    void Close();
+    UdpDeviceItem GetData(Bdtxszlan2Entity item);
 }

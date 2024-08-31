@@ -265,9 +265,6 @@ class SamplesTcpClientService(ILogger<SamplesTcpClientService> logger) : ISample
                 gyyl = (float)canshu1 * gcln1 - canshu2;
             }
 
-            _sampleItem.HighPressureVoltage1 = $"{gcln1:F4}";
-            _sampleItem.HighPressure1 = $"{gyyl:F4}";
-
             //低压压传1
             //string binary242 = y2;
             //int segs1binary322 = Convert.ToInt32(binary242.ToString(), 2);
@@ -285,12 +282,6 @@ class SamplesTcpClientService(ILogger<SamplesTcpClientService> logger) : ISample
                 gcln12 = (float)gcln2 / 1000f + dybcnew;//采集电压值
                 gyyl2 = (canshu12 * gcln12) * 1000f - canshu22;
             }
-
-            _sampleItem.LowPressureVoltage1 = $"{gcln12:F4}";
-            _sampleItem.LowPressure1 = $"{gyyl2:F4}";
-            _sampleItem.LowPressureVoltage1dybc = dybc;
-            _sampleItem.LowPressureVoltage1cs1 = canshu12;
-            _sampleItem.LowPressureVoltage1cs2 = canshu22;
 
             //低压压传2
             //string binary243 = binary.Substring(56, 16);
@@ -310,12 +301,6 @@ class SamplesTcpClientService(ILogger<SamplesTcpClientService> logger) : ISample
                 gcln13 = (float)gcln3 / 1000f + dybcnew;
                 gyyl3 = (canshu13 * gcln13) * 1000f - canshu23;
             }
-
-            _sampleItem.LowPressureVoltage2 = $"{gcln13:F4}";
-            _sampleItem.LowPressure2 = $"{gyyl3:F4}";
-            _sampleItem.LowPressureVoltage2dybc = dybc;
-            _sampleItem.LowPressureVoltage2cs1 = canshu13;
-            _sampleItem.LowPressureVoltage2cs2 = canshu23;
         }
     }
 

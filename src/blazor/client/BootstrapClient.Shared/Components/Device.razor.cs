@@ -61,7 +61,7 @@ public partial class Device
     {
         if (!SampleTcpClientService.IsRunning)
         {
-            var _items = Bdtxszlan1Service.GetAll(new Sql("SELECT * from BDSBTXLAN"));
+            var _items = Bdtxszlan1Service.GetAll();
             SampleTcpClientService.Start(_items);
         }
     }

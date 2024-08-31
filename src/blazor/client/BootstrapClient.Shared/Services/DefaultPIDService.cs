@@ -4,6 +4,7 @@
 
 using BootstrapClient.DataAccess.Models;
 using BootstrapClient.Web.Core;
+using BootstrapClient.Web.Shared.Pages;
 using BootstrapClient.Web.Shared.Utils;
 using Microsoft.Extensions.Logging;
 
@@ -12,6 +13,8 @@ namespace BootstrapClient.Web.Shared.Services;
 class DefaultPIDService(
     ISampleTcpClientService SampleTcpClientService,
     IPIDAlgorithmService PIDAlgorithmService,
+    IUdpClientFactory UdpClientFactory,
+    IBdtxszlan2 Bdtxszlan2,
     ICkbd1 Ckbd1Service,
     IBdda1 Bdda1Service,
     IPidcjlog1 logService,
@@ -44,6 +47,8 @@ class DefaultPIDService(
 
     private CancellationTokenSource? _cancellationTokenSource;
     private CancellationTokenSource? _readCancellationTokenSource;
+
+    private IUdpClientService _udpClientService = default!;
 
     /// <summary>
     /// 异步连接主机方法
@@ -288,6 +293,10 @@ class DefaultPIDService(
             await Open();
         }
 
+        var updItems = Bdtxszlan2.GetAll();
+        var updItem = updItems.First();
+        _udpClientService = UdpClientFactory.GetService(updItem.IPADD, updItem.PORT);
+
         SampleTcpClientService.SetSampleInterval(SetCycleValue);
 
         _initializedCurrent = 0.03;//初始默认值电流
@@ -302,7 +311,7 @@ class DefaultPIDService(
                 Ckbd1Service.SaveAsync(item);
             }
 
-            await Calc(item, bddaEntity, xzcs, CancellationToken.None);
+            await Calc(item, bddaEntity, xzcs, updItem, CancellationToken.None);
 
             if (item.EndTime == null)
             {
@@ -323,7 +332,7 @@ class DefaultPIDService(
         _locker.Set();
     }
 
-    private async Task Calc(Ckbd1Entity item, Bdda1Entity bddaEntity, string xzcs, CancellationToken cancellationToken)
+    private async Task Calc(Ckbd1Entity item, Bdda1Entity bddaEntity, string xzcs, Bdtxszlan2Entity deviceItem, CancellationToken cancellationToken)
     {
         var begin = DateTime.Now;
         int fwz = item.StaError;//8% 默认值
@@ -340,9 +349,12 @@ class DefaultPIDService(
                 break;
             }
 
-            var sampleValue = SampleTcpClientService.GetValue();
-            float mbyldy = (item.TarKpa + sampleValue.LowPressureVoltage1cs2) / sampleValue.LowPressureVoltage1cs1 / 1000f;//计算目标压力的压传 电压值
-            var currentValue = PIDAlgorithmService.Calculate(mbyldy, float.Parse(sampleValue.LowPressureVoltage1), item.PIDKP, item.PIDKI, item.PIDKD, item.StaTime) / 1000f;
+            var sampleValue = SampleTcpClientService.GetValue();//获取压传值通过服务
+            var udpDeviceValue = _udpClientService.GetData(deviceItem);
+            float mbyldy = (item.TarKpa + udpDeviceValue.LowPressureVoltage1cs2) / udpDeviceValue.LowPressureVoltage1cs1 / 1000f;//计算目标压力的压传 电压值
+
+
+            var currentValue = PIDAlgorithmService.Calculate(mbyldy, float.Parse(udpDeviceValue.LowPressureVoltage1), item.PIDKP, item.PIDKI, item.PIDKD, item.StaTime) / 1000f;
             _initializedCurrent += currentValue;
             // 把计算后的电流值发送给设备
             if (_initializedCurrent < 0.081f)
@@ -363,7 +375,7 @@ class DefaultPIDService(
                 // 插入数据库
                 float pidcv = float.Parse(CurrentValue) * 1000f;
 
-                if (float.TryParse(sampleValue.LowPressure1, out var v) && v > wdmin && v < wdmax)
+                if (float.TryParse(udpDeviceValue.LowPressure1, out var v) && v > wdmin && v < wdmax)
                 {
                     if (item.StableTime == null)
                     {
@@ -377,7 +389,7 @@ class DefaultPIDService(
                     item.StableTime = null;
                 }
 
-                Log(item, bddaEntity, xzcs, sampleValue, pidcv);
+                Log(item, bddaEntity, xzcs, sampleValue, pidcv, udpDeviceValue);
             }
 
             if (!_isRunning)
@@ -387,7 +399,8 @@ class DefaultPIDService(
         }
     }
 
-    private void Log(Ckbd1Entity item, Bdda1Entity bddaEntity, string xzcs, SampleItem sampleValue, float pidcv)
+
+    private void Log(Ckbd1Entity item, Bdda1Entity bddaEntity, string xzcs, SampleItem sampleValue, float pidcv, UdpDeviceItem udpDeviceValue)
     {
         // 保存主日志
         logService.Save(new Pidcjlog1Entity()
@@ -400,11 +413,11 @@ class DefaultPIDService(
             PIDOptionCurrentValue = $"{pidcv}",
             BDMBYL = item.TarKpa,
             GYKP = sampleValue.Pressure,
-            DYKP1 = $"{sampleValue.LowPressure1}",
-            DYKP2 = sampleValue.LowPressure2,
-            GYMV = sampleValue.HighPressureVoltage1,
-            DYMV1 = sampleValue.LowPressureVoltage1,
-            DYMV2 = sampleValue.LowPressureVoltage2,
+            DYKP1 = $"{udpDeviceValue.LowPressure1}",
+            DYKP2 = udpDeviceValue.LowPressure2,
+            GYMV = udpDeviceValue.HighPressureVoltage1,
+            DYMV1 = udpDeviceValue.LowPressureVoltage1,
+            DYMV2 = udpDeviceValue.LowPressureVoltage2,
             LLJ1 = sampleValue.Flow111,
             LLJ1LL = sampleValue.Flow1,
             LLJ1AIR = sampleValue.Flow112,
@@ -415,7 +428,7 @@ class DefaultPIDService(
             CJTIME = DateTime.Now
         });
 
-        _ = float.TryParse(sampleValue.LowPressure1, out var cz);
+        _ = float.TryParse(udpDeviceValue.LowPressure1, out var cz);
         int fwz = item.StaError;//8% 默认值
         float wdmin = item.TarKpa - (item.TarKpa * fwz / 100) / 2;//计算稳定最小值
         float wdmax = item.TarKpa + (item.TarKpa * fwz / 100) / 2;//计算稳定最大值

@@ -115,67 +115,6 @@ public class SampleItem
     public string Pump { get; set; } = "0";
 
     /// <summary>
-    /// 高压压力值
-    /// </summary>
-    public string HighPressure1 { get; set; } = "0";
-
-    /// <summary>
-    /// 高压电压值
-    /// </summary>
-    public string HighPressureVoltage1 { get; set; } = "0";
-
-    /// <summary>
-    /// 低压压力值1
-    /// </summary>
-    public string LowPressure1 { get; set; } = "0";
-
-    /// <summary>
-    /// 低压压力值2
-    /// </summary>
-    public string LowPressure2 { get; set; } = "0";
-
-    /// <summary>
-    /// 低压电压值1
-    /// </summary>
-    public string LowPressureVoltage1 { get; set; } = "0";
-
-    /// <summary>
-    /// 低压电压值1电源补偿
-    /// </summary>
-    public string LowPressureVoltage1dybc { get; set; } = "0";
-
-
-    /// <summary>
-    /// 低压电压值1电源参数1
-    /// </summary>
-    public float LowPressureVoltage1cs1 { get; set; } = 0f;
-    /// <summary>
-    /// 低压电压值1电源参数2
-    /// </summary>
-    public float LowPressureVoltage1cs2 { get; set; } = 0f;
-
-
-    /// <summary>
-    /// 低压电压值2
-    /// </summary>
-    public string LowPressureVoltage2 { get; set; } = "0";
-
-    /// <summary>
-    /// 低压电压值2电源补偿
-    /// </summary>
-    public string LowPressureVoltage2dybc { get; set; } = "0";
-
-    /// <summary>
-    /// 低压电压值2电源参数1
-    /// </summary>
-    public float LowPressureVoltage2cs1 { get; set; } = 0f;
-
-    /// <summary>
-    /// 低压电压值2电源参数2
-    /// </summary>
-    public float LowPressureVoltage2cs2 { get; set; } = 0f;
-
-    /// <summary>
     /// 比例阀1电压
     /// </summary>
     public string ProportionalVoltage { get; set; } = "0";

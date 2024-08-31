@@ -40,12 +40,12 @@ internal class Bdtxszlan1Service : IBdtxszlan1
     /// <summary>
     /// <inheritdoc/>
     /// </summary>
-    /// <param name="sql"></param>
+  
     /// <returns></returns>
-    public List<Bdtxszlan1Entity> GetAll(Sql sql)
+    public List<Bdtxszlan1Entity> GetAll()
     {
         using var db = DBManager.CreateClient();
-        return db.Fetch<Bdtxszlan1Entity>(sql);
+        return db.Fetch<Bdtxszlan1Entity>();
     }
 
     public bool SaveAsync(Bdtxszlan1Entity item)

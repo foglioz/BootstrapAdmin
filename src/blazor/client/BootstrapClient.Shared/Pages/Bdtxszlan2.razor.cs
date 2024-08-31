@@ -46,7 +46,8 @@ public partial class Bdtxszlan2
     private Task<QueryData<Bdtxszlan2Entity>> OnQueryAsync(QueryPageOptions options)
     {
         // 拼接数据库查询条件
-        var sql = new Sql("SELECT * from BDSBTXLAN1");
+        //var sql = new Sql("SELECT * from BDSBTXLAN1");
+        var sql = new Sql();
         foreach (var searchs in options.CustomerSearches)
         {
             var f = searchs.GetFilterConditions();
@@ -93,7 +94,8 @@ public partial class Bdtxszlan2
 
     private async Task ExportExcelAsync(ITableExportContext<Bdtxszlan2Entity> context)
     {
-        var sql = new Sql(" SELECT * from BDSBTXLAN1 ");
+        //var sql = new Sql(" SELECT * from BDSBTXLAN1 ");
+        var sql = new Sql();
 
         var options = context.BuildQueryPageOptions();
         foreach (var searchs in options.CustomerSearches)
@@ -123,7 +125,7 @@ public partial class Bdtxszlan2
             }
         }
 
-        var data = Bdtxszlan2Service.GetAll(sql);
+        var data = Bdtxszlan2Service.GetAll();
         if (data != null)
         {
             var exportTitle = "导出 Excel 操作";

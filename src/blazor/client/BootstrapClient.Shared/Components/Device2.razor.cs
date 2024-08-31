@@ -5,7 +5,6 @@
 using BootstrapClient.DataAccess.Models;
 using BootstrapClient.Web.Core;
 using BootstrapClient.Web.Shared.Services;
-using BootstrapClient.Web.Shared.Utils;
 using PetaPoco;
 
 namespace BootstrapClient.Web.Shared.Components;
@@ -13,20 +12,22 @@ namespace BootstrapClient.Web.Shared.Components;
 /// <summary>
 /// 
 /// </summary>
-public partial class Device2
+public partial class Device2 : IDisposable
 {
     [Inject, NotNull]
     private IUdpClientFactory? UdpClientFactory { get; set; }
 
     [Inject]
     [NotNull]
-    private IBdtxszlan1? Bdtxszlan1Service { get; set; }
+    private IBdtxszlan2? Bdtxszlan2Service { get; set; }
 
-    private Bdtxszlan1Entity? item;
+    private Bdtxszlan2Entity? item;
 
     private IUdpClientService? client;
 
     private CancellationTokenSource? _udpCancellationTokenSource;
+
+    private UdpDeviceItem _deviceItem = new();
 
     private bool IsRunning => client?.IsRunning ?? false;
 
@@ -37,7 +38,7 @@ public partial class Device2
     {
         base.OnInitialized();
 
-        var _items = Bdtxszlan1Service.GetAll(new Sql("SELECT * from BDSBTXLAN1"));
+        var _items = Bdtxszlan2Service.GetAll();
         item = _items.FirstOrDefault();
 
         if (item != null)
@@ -46,32 +47,36 @@ public partial class Device2
         }
     }
 
-    private void OnClickStartButton()
+    /// <summary>
+    /// <inheritdoc/>
+    /// </summary>
+    /// <param name="firstRender"></param>
+    protected override void OnAfterRender(bool firstRender)
     {
-        if (item != null && client != null)
+        base.OnAfterRender(firstRender);
+
+        if (firstRender)
         {
             Task.Run(async () =>
             {
-                client.Bind(item.IPADD, item.PORT);
-
                 _udpCancellationTokenSource ??= new();
                 while (_udpCancellationTokenSource is { IsCancellationRequested: false })
                 {
                     try
                     {
-                        if (client.IsRunning)
+                        if (client is { IsRunning: true })
                         {
-                            var data = await client.ReceiveAsync(CheckData);
-                            var payload = MessageHelper.ConvertToHexString([.. data]);
-                            ParseData(payload);
-                            await InvokeAsync(StateHasChanged);
-                            await Task.Delay(200, _udpCancellationTokenSource.Token);
+                            if (item != null)
+                            {
+                                _deviceItem = client.GetData(item);
+                            }
                         }
                         else
                         {
-                            OnClickStopButton();
-                            break;
+                            _deviceItem = new();
                         }
+                        await InvokeAsync(StateHasChanged);
+                        await Task.Delay(500);
                     }
                     catch (OperationCanceledException)
                     {
@@ -82,33 +87,38 @@ public partial class Device2
         }
     }
 
+    private void OnClickStartButton()
+    {
+        if (item != null && client != null)
+        {
+            client.Start(item.IPADD, item.PORT);
+        }
+    }
+
     private void OnClickStopButton()
     {
-        if (_udpCancellationTokenSource is { IsCancellationRequested: false })
-        {
-            _udpCancellationTokenSource.Cancel();
-            _udpCancellationTokenSource.Dispose();
-            _udpCancellationTokenSource = null;
-        }
-
         if (client != null)
         {
-            client.Close();
+            client.Stop();
         }
     }
 
-    private int CheckData(ArraySegment<byte> data, int len)
+    private void Dispose(bool disposing)
     {
-        var ret = len;
-        if (data[len - 1] != 0xFF)
+        if (disposing)
         {
-            ret = 0;
+            _udpCancellationTokenSource?.Cancel();
+            _udpCancellationTokenSource?.Dispose();
+            _udpCancellationTokenSource = null;
         }
-        return ret;
     }
 
-    private void ParseData(string payload)
+    /// <summary>
+    /// <inheritdoc/>
+    /// </summary>
+    public void Dispose()
     {
-        System.Console.WriteLine(payload);
+        Dispose(true);
+        GC.SuppressFinalize(this);
     }
 }
