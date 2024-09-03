@@ -29,7 +29,7 @@ public interface IPiddyyclog1
     /// <param name="itemc"></param>
     /// <returns></returns>
     bool Save(Piddyyclog1Entity itemc);
-
+     
     /// <summary>
     /// 
     /// </summary>

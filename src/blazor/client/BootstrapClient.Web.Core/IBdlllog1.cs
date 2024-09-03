@@ -23,6 +23,12 @@ public interface IBdlllog1
     /// <param name="items"></param>
     /// <returns></returns>
     bool DeleteAsync(IEnumerable<Bdlllog1Entity> items);
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="itemc"></param>
+    /// <returns></returns>
+    bool Save(Bdlllog1Entity itemc);
 
     /// <summary>
     /// 

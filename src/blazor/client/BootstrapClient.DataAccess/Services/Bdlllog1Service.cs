@@ -54,6 +54,17 @@ internal class Bdlllog1Service : IBdlllog1
         db.Save(item);
         return true;
     }
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="itemc"></param>
+    /// <returns></returns>
+    public bool Save(Bdlllog1Entity itemc)
+    {
+        using var db = DBManager.CreateClient();
+        db.Save(itemc);
+        return true;
+    }
 
     public bool DeleteAsync(IEnumerable<Bdlllog1Entity> items)
     {

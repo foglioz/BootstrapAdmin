@@ -28,22 +28,22 @@ public class Bdlllog1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "设置电流值")]
+    [Display(Name = "流量计值")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? MBYLZ { get; set; }
+    public string? LLJZ { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "反馈电流值")]
+    [Display(Name = "流量计气体")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? FKYLZ { get; set; }
+    public string? LLJQT { get; set; }
 
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "生成时间")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TIME { get; set; }
+    public DateTime TIME { get; set; }
 
      
 

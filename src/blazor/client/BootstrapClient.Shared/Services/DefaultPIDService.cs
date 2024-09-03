@@ -19,6 +19,7 @@ class DefaultPIDService(
     IBdda1 Bdda1Service,
     IPidcjlog1 logService,
     IPiddyyclog1 logService1,
+    IBdlllog1 Bdlllog1Service,
     ILogger<DefaultPIDService> logger) : IPIDService
 {
     private readonly ITcpClientService _client = new DefaultTcpClientService(logger);
@@ -327,8 +328,7 @@ class DefaultPIDService(
             //跟据前台设置控制时间
             await Task.Delay(SetCycleValue);
         }
-        SampleTcpClientService.SetSampleInterval(1000);
-
+        _isRunning = false;
         _locker.Set();
     }
 
@@ -399,7 +399,7 @@ class DefaultPIDService(
         }
     }
 
-
+    
     private void Log(Ckbd1Entity item, Bdda1Entity bddaEntity, string xzcs, SampleItem sampleValue, float pidcv, UdpDeviceItem udpDeviceValue)
     {
         // 保存主日志
@@ -442,12 +442,20 @@ class DefaultPIDService(
             WDMAX = wdmax,
             TIME = DateTime.Now
         });
+
+        Bdlllog1Service.Save(new Bdlllog1Entity()
+        {
+            LLJZ = sampleValue.Flow111,//根据最流量计 流量值
+            LLJQT = sampleValue.Flow112,//根据流量计 获取气体值
+            TIME = DateTime.Now
+        });
     }
 
-    public Task Stop()
+    public async Task Stop()
     {
         _isRunning = false;
-        return Task.CompletedTask;
+        await Task.Delay(500);
+        await Close();
     }
 
     public Task Next()

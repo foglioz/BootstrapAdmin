@@ -428,10 +428,10 @@ class DefaultCanService : ICanService, IDisposable
         {
             apidysz = binDataString.Substring(0, 32); //用来区分数据包返回值属于APID  多帧
         }
-        else if (id == "0000030F")
-        {
-            apidysz = binDataString.Substring(16, 8); //用来区分数据包返回值属于APID  多帧
-        }
+        //else if (id == "0000030F")//灵知05星
+        //{
+        //    apidysz = binDataString.Substring(16, 16); //用来区分数据包返回值属于APID  多帧
+        //}
 
         else
         {
@@ -1109,9 +1109,9 @@ class DefaultCanService : ICanService, IDisposable
                     item.YSZ16 = ysz16;
 
                     var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info);
-                    if (item.SFGZ == true )
+                    if (item.SFGZ == true )//是否时关注
                     {
-                        if (item.GZZ != gcz)
+                        if (item.GZZ != gcz)//根据锁定值来判断
                         {
                             item.GCZ = gcz;
                             item.GCZ2 = 2;
@@ -1123,7 +1123,7 @@ class DefaultCanService : ICanService, IDisposable
                     }
                     else
                     {
-                        if (item.GCZ != gcz)
+                        if (item.GCZ != gcz)//根据上一次值来判断
                         {
                             item.GCZ = gcz;
                             item.GCZ2 = 1;

@@ -119,7 +119,7 @@ public partial class Pidcjlog1
                 }
             }
         }
-
+        sql.OrderBy($"TIME ASC");
         var data = Pidcjlog1Service.GetAll();
         if (data != null)
         {
@@ -132,7 +132,7 @@ public partial class Pidcjlog1
             };
             await ToastService.Show(option);
 
-            var ret = await ExcelExport.ExportAsync(data, TablePidcjlog1.Columns, $"PIDCJLOG-{DateTime.Now:yyyyMMddHHmmss}.xlsx");
+            var ret = await ExcelExport.ExportExcelAsync(data, TablePidcjlog1.Columns, $"PIDCJLOG-{DateTime.Now:yyyyMMddHHmmss}.xlsx");
 
             option = new ToastOption
             {

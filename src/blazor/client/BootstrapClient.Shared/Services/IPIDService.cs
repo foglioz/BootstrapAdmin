@@ -88,6 +88,9 @@ public interface IPIDService : IDisposable
     /// <returns></returns>
     Task Run(int calibrationId, string sensorName);
 
+
+
+
     /// <summary>
     /// 停止 PID 计算
     /// </summary>

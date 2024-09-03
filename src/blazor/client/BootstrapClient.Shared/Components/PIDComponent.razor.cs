@@ -144,6 +144,22 @@ public partial class PIDComponent : IDisposable
         }
         return ret;
     }
+    /// <summary>
+    /// PID控制选择
+    /// </summary>
+    /// <returns></returns>
+    private async Task OnClickSAVEStartButton()
+    {
+        await ToastService.Information("采集参数记录保存", "已经开始运行");
+        //_autoRefreshProgress = true;
+        //_ = Task.Run(() => PIDService.Save(SelectedBdItem, SelectedCgq));
+    }
+    private async Task OnClickSAVEStopButton()
+    {
+        await PIDService.Stop();
+        //_autoRefreshProgress = false;
+    }
+
 
     /// <summary>
     /// PID控制选择
@@ -153,7 +169,7 @@ public partial class PIDComponent : IDisposable
     {
         await ToastService.Information("PID控制", "已经开始运行");
         _autoRefreshProgress = true;
-        await PIDService.Run(SelectedBdItem, SelectedCgq);
+        _ = Task.Run(() => PIDService.Run(SelectedBdItem, SelectedCgq));
     }
 
     private async Task OnClickPIDStopButton()

@@ -122,7 +122,7 @@ public partial class Piddyyclog1
                 }
             }
         }
-
+        sql.OrderBy($"TIME ASC");
         var data = Piddyyclog1Service.GetAll(sql);
         if (data != null)
         {
@@ -135,7 +135,7 @@ public partial class Piddyyclog1
             };
             await ToastService.Show(option);
 
-            var ret = await ExcelExport.ExportAsync(data, TablePiddyyclog1.Columns, $"PIDDYYCLOG1-{DateTime.Now:yyyyMMddHHmmss}.xlsx");
+            var ret = await ExcelExport.ExportExcelAsync(data, TablePiddyyclog1.Columns, $"PIDDYYCLOG1-{DateTime.Now:yyyyMMddHHmmss}.xlsx");
 
             option = new ToastOption
             {
