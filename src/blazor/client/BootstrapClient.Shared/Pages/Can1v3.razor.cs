@@ -2,26 +2,16 @@
 // Licensed under the LGPL License, Version 3.0. See License.txt in the project root for license information.
 // Website: https://admin.blazor.zone
 
-using BootstrapBlazor.Components;
 using BootstrapClient.DataAccess.Models;
 using BootstrapClient.Web.Core;
-using BootstrapClient.Web.Shared.Extensions;
+using BootstrapClient.Web.Shared.Components;
 using BootstrapClient.Web.Shared.Services;
-using BootstrapClient.Web.Shared.Utils;
-using Microsoft.AspNetCore;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.JSInterop;
 using MiniExcelLibs;
 using PetaPoco;
-using System.Data.SqlClient;
 using System.Data;
-using System.IO;
-using System.Reflection.PortableExecutable;
-using System.Text;
-using System.Threading;
-using System.Xml.Linq;
-using static System.Runtime.InteropServices.JavaScript.JSType;
-using Microsoft.JSInterop;
-using BootstrapClient.Web.Shared.Components;
+using System.Data.SqlClient;
 
 namespace BootstrapClient.Web.Shared.Pages;
 /// <summary>
@@ -45,7 +35,9 @@ public partial class Can1v3
     [NotNull]
     private ITableExport? ExcelExport { get; set; }
 
-    [NotNull]
+    [Inject, NotNull]
+    private DefaultGZService<Can1v3Entity>? GZService { get; set; }
+
     private ITableSearchModel CustomerSearchModel { get; set; } = new Can1v3SearchModel();
 
     private IEnumerable<Can1v3Entity>? Data { get; set; }
@@ -115,7 +107,7 @@ public partial class Can1v3
             Can1v3Service.Truncate();
 
         }
-      
+
         var fileName = Path.Combine(WebHost.WebRootPath, $"upload\\CANAPIDQ3\\{DateTimeOffset.Now:yyyyMMdd}", $"CANAPIDQ3-{file.OriginFileName}");
         var ret = await file.SaveToFileAsync(fileName, file.Size);
 
@@ -210,7 +202,21 @@ public partial class Can1v3
         });
     }
 
+    /// <summary>
+    /// <inheritdoc/>
+    /// </summary>
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
 
+        GZService.GetOrAdd("CANAPIDQ3", FetchData);
+    }
+
+    private List<Can1v3Entity> FetchData(string key)
+    {
+        var sql = new Sql("SELECT * from CANAPIDQ3");
+        return Can1v3Service.GetAll(sql);
+    }
 
     private IEnumerable<ConsoleMessageItem> _logMessages = [];
 
@@ -305,9 +311,6 @@ public partial class Can1v3
         var ret = Can1v3Service.DeleteAsync(items);
         return Task.FromResult(ret);
     }
-
-
-
 
     private Task<QueryData<Can1v3Entity>> OnQueryAsync(QueryPageOptions options)
     {
