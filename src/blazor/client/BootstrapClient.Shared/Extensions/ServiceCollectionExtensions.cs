@@ -51,6 +51,9 @@ namespace Microsoft.Extensions.DependencyInjection
             // 注册 RS422 通讯服务
             services.AddSingleton<IRs422Service, DefaultRs422Service>();
 
+            // 注册 关注服务
+            services.AddSingleton(typeof(DefaultGZService<>));
+
             return services;
         }
     }
