@@ -5,8 +5,6 @@
 using BootstrapBlazor.Components;
 using BootstrapClient.DataAccess.Models;
 using System.ComponentModel.DataAnnotations;
-using System.Data;
-using static System.Collections.Specialized.BitVector32;
 
 
 namespace BootstrapClient.Web.Core;
@@ -172,8 +170,8 @@ public class Pidcjlog1SearchModel : ITableSearchModel
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "采集时间")]
-
-    public DateTime CJTIME { get; set; }
+    [AutoGenerateColumn(Sortable = true)]
+    public DateTimeRangeValue CJTIME { get; set; }
 
 
 
@@ -208,7 +206,15 @@ public class Pidcjlog1SearchModel : ITableSearchModel
         {
             ret.Add(new SearchFilterAction(nameof(Pidcjlog1Entity.YID), YID));
         }
+        if (CJTIME.Start > DateTime.MinValue)
+        {
+            ret.Add(new SearchFilterAction(nameof(Pidcjlog1Entity.CJTIME), CJTIME.Start, FilterAction.GreaterThanOrEqual));
+        }
 
+        if (CJTIME.End > DateTime.MinValue)
+        {
+            ret.Add(new SearchFilterAction(nameof(Pidcjlog1Entity.CJTIME), CJTIME.End, FilterAction.LessThanOrEqual));
+        }
 
         return ret;
     }
@@ -223,7 +229,11 @@ public class Pidcjlog1SearchModel : ITableSearchModel
         Statistics1 = null;
         YID = null;
 
-
+        CJTIME = new DateTimeRangeValue
+        {
+            Start = DateTime.Now.AddDays(-1),
+            End = DateTime.Now
+        };
 
     }
 }

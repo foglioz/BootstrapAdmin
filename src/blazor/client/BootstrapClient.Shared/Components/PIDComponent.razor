@@ -64,11 +64,23 @@
                 <BootstrapInputNumber @bind-Value="@PIDService.SetCycleValue" ShowLabel="true" DisplayText="控制周期(ms):" inputmode="tel"></BootstrapInputNumber>
             </div>
             <div class="col-12 col-sm-6 justify-content-sm-end">
-                <Button Icon="fa fa-gear" Text="记录保存开始" IsDisabled="PIDService.IsRunning" OnClick="OnClickSAVEStartButton" Color="Color.Primary" />
-                <Button Icon="fa fa-gear" Text="记录保存结束" IsDisabled="!PIDService.IsRunning" OnClick="OnClickSAVEStopButton" Color="Color.Danger" class="ms-2" />
-                <Button Icon="fa fa-gear" Text="PID控制开始" IsDisabled="PIDService.IsRunning" OnClick="OnClickPIDStartButton" Color="Color.Primary" class="ms-2" />
-                <Button Icon="fa fa-gear" Text="PID控制结束" IsDisabled="!PIDService.IsRunning" OnClick="OnClickPIDStopButton" Color="Color.Danger" class="ms-2" />
+                @if (PIDService.IsLogging || !PIDService.IsRunning)
+                {
+                    <Button Icon="fa fa-gear" Text="记录保存开始" IsDisabled="(PIDService.IsLogging || PIDService.IsRunning)" OnClick="OnClickSAVEStartButton" Color="Color.Primary" />
+                }
+                @if (PIDService.IsLogging)
+                {
+                    <Button Icon="fa fa-gear" Text="记录保存结束" IsDisabled="!PIDService.IsLogging" OnClick="OnClickSAVEStopButton" Color="Color.Danger" class="ms-2" />
+                }
+                @if (!PIDService.IsLogging || PIDService.IsRunning)
+                {
+                    <Button Icon="fa fa-gear" Text="PID控制开始" IsDisabled="(PIDService.IsLogging || PIDService.IsRunning)" OnClick="OnClickPIDStartButton" Color="Color.Primary" class="ms-2" />
+                }
+                @if (PIDService.IsRunning)
+                {
+                <Button Icon="fa fa-gear" Text="PID控制结束" IsDisabled="PIDService.IsLogging || !PIDService.IsRunning" OnClick="OnClickPIDStopButton" Color="Color.Danger" class="ms-2" />
                 <Button Icon="fa fa-gear" Text="下一个" IsDisabled="!PIDService.IsRunning" OnClick="OnClickPIDNextButton" Color="Color.Success" class="ms-2" />
+                }
             </div>
         </div>
 

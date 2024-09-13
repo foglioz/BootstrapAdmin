@@ -4,6 +4,7 @@
 
 using BootstrapBlazor.Components;
 using BootstrapClient.DataAccess.Models;
+using System;
 using System.ComponentModel.DataAnnotations;
 using static System.Collections.Specialized.BitVector32;
 
@@ -15,13 +16,13 @@ namespace BootstrapClient.Web.Core;
 /// </summary>
 public class Dhsylog2SearchModel : ITableSearchModel
 {
+
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "ID序号")]
     [AutoGenerateColumn(Sortable = true)]
     public string? ID { get; set; }
-
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
@@ -38,11 +39,55 @@ public class Dhsylog2SearchModel : ITableSearchModel
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "累计次数")]
+    [Display(Name = "实验累计次数")]
     [AutoGenerateColumn(Sortable = true)]
     public int? LJCS { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "本次实验累计次数")]
+    [AutoGenerateColumn(Sortable = true)]
+    public int? BCLJCS { get; set; }
 
-  
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "点火流程排序号")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? LCPX { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "点火执行电源编号")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? DQZXDYBH { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "点火执行电源名称")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? DQZXDYMC { get; set; }
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "点火指令名称")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? ZLMC { get; set; }
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "点火指令参数值")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? DYCS { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "点火指令判断值")]
+    [AutoGenerateColumn(Sortable = true)]
+    public float PDTJ1 { get; set; }
 
     /// <summary>
     /// 获得/设置 Name
@@ -63,13 +108,14 @@ public class Dhsylog2SearchModel : ITableSearchModel
     /// </summary>
     [Display(Name = "电源实时电压001")]
     [AutoGenerateColumn(Sortable = true)]
-    public float? DYSSDY001 { get; set; }
+    public string? DYSSDY001 { get; set; }
+
     // <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "电源实时电流001")]
     [AutoGenerateColumn(Sortable = true)]
-    public float? DYSSDL001 { get; set; }
+    public string? DYSSDL001 { get; set; }
 
     /// <summary>
     /// 获得/设置 Name
@@ -90,21 +136,37 @@ public class Dhsylog2SearchModel : ITableSearchModel
     /// </summary>
     [Display(Name = "电源实时电压002")]
     [AutoGenerateColumn(Sortable = true)]
-    public float? DYSSDY002 { get; set; }
+    public string? DYSSDY002 { get; set; }
     // <summary>
     /// 获得/设置 Name
-    /// </summary>
+    ///</summary>
     [Display(Name = "电源实时电流002")]
     [AutoGenerateColumn(Sortable = true)]
-    public float? DYSSDL002 { get; set; }
+    public string? DYSSDL002 { get; set; }
+    // <summary>
+    /// 获得/设置 Name
+    ///</summary>
+    [Display(Name = "实时流量值")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? LLZ1 { get; set; }
+    // <summary>
+    /// 获得/设置 Name
+    ///</summary>
+    [Display(Name = "流量计气体类型")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? LLQTLX1 { get; set; }
 
-   
+
+
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "生成时间")]
+    [Display(Name = "时间戳")]
     [AutoGenerateColumn(Sortable = true)]
-    public DateTime TIME { get; set; }
+    public DateTimeRangeValue TIME { get; set; }
+
+
+
 
 
     /// <summary>
@@ -123,14 +185,24 @@ public class Dhsylog2SearchModel : ITableSearchModel
     {
         var ret = new List<IFilterAction>();
 
-        
+       
 
         if (!string.IsNullOrEmpty(ID))
         {
             ret.Add(new SearchFilterAction(nameof(Dhsylog2Entity.ID), ID));
         }
-       
       
+
+        if (TIME.Start > DateTime.MinValue)
+        {
+            ret.Add(new SearchFilterAction(nameof(Dhsylog2Entity.TIME), TIME.Start, FilterAction.GreaterThanOrEqual));
+        }
+
+        if (TIME.End > DateTime.MinValue)
+        {
+            ret.Add(new SearchFilterAction(nameof(Dhsylog2Entity.TIME), TIME.End, FilterAction.LessThanOrEqual));
+        }
+
         return ret;
     }
 
@@ -141,8 +213,14 @@ public class Dhsylog2SearchModel : ITableSearchModel
     public void Reset()
     {
         ID = null;
-       
-       
+
+
+        TIME = new DateTimeRangeValue
+        {
+            Start = DateTime.Now.AddDays(-1),
+            End = DateTime.Now
+        };
+
 
     }
 }

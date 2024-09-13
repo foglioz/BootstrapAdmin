@@ -25,9 +25,12 @@ class SamplesTcpClientService2(ILogger<SamplesTcpClientService2> logger, IDhlllo
 
     public bool IsRunning { get; private set; }
 
-    private int _sampleInterval = 50;
-
     private readonly ConcurrentDictionary<string, ITcpClientService> _clientCache = new();
+
+    /// <summary>
+    /// 
+    /// </summary>
+    public int ReceiveInterval { get; set; } = 3000;
 
     public void Start(Dhlllan2Entity entity)
     {
@@ -123,7 +126,7 @@ class SamplesTcpClientService2(ILogger<SamplesTcpClientService2> logger, IDhlllo
                     watch.Stop();
                     watch = null;
                 }
-                await Task.Delay(_sampleInterval, token);
+                await Task.Delay(ReceiveInterval, token);
             }
             else
             {

@@ -88,8 +88,24 @@ public interface IPIDService : IDisposable
     /// <returns></returns>
     Task Run(int calibrationId, string sensorName);
 
+    /// <summary>
+    /// 是否正在计日志
+    /// </summary>
+    bool IsLogging { get; }
 
+    /// <summary>
+    /// 开始计日志
+    /// </summary>
+    /// <param name="calibrationId"></param>
+    /// <param name="sensorName"></param>
+    /// <returns></returns>
+    Task Log(int calibrationId, string sensorName);
 
+    /// <summary>
+    /// 结束计日志
+    /// </summary>
+    /// <returns></returns>
+    Task StopLog();
 
     /// <summary>
     /// 停止 PID 计算

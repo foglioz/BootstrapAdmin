@@ -28,6 +28,7 @@ class DefaultCanService : ICanService, IDisposable
 
     private readonly ICan1v1 _can1v1Service;
     private readonly ICan1v2 _can1v2Service;
+    private readonly ICan1v3 _can1v3Service;
     private readonly ICan1v4 _can1v4Service;
     private readonly ICan1v5 _can1v5Service;
     private readonly ICan6v1 _can6v1Service;
@@ -73,6 +74,7 @@ class DefaultCanService : ICanService, IDisposable
 
     private List<Can1v1Entity> Can1v1Items = [];
     private List<Can1v2Entity> Can1v2Items = [];
+    private List<Can1v3Entity> Can1v3Items = [];
     private List<Can1v4Entity> Can1v4Items = [];
     private List<Can1v5Entity> Can1v5Items = [];
     private List<Can6v1Entity> Can6v1Items = [];
@@ -96,12 +98,13 @@ class DefaultCanService : ICanService, IDisposable
 
     private readonly ILogger<DefaultCanService> _logger;
 
-    public DefaultCanService(ICan11v1 log, ICan1v1 can1v1Service, ICan1v2 can1v2Service, ICan1v4 can1v4Service, ICan1v5 can1v5Service, ICangzpz1 gzService, ICan6v1 can6v1Service, ICan6v5 can6v5Service, ICan7v1 can7v1Service, ICan7v2 can7v2Service, ICan7v5 can7v5Service, ICan2v1 can2v1Service, ICan2v2 can2v2Service, ICan2v4 can2v4Service, ICan2v5 can2v5Service, ICan8v1 can8v1Service, ICan8v2 can8v2Service, ICan8v5 can8v5Service, ICan9v1 can9v1Service, ICan9v2 can9v2Service, ICan9v5 can9v5Service, ICan10v1 can10v1Service, ICan12v2 can12v2Service , ICan12v5 can12v5Service, ICanlog1 canlog1Service, ICanlog1v2 canlog1v2Service, ICanlog1v4 canlog1v4Service, ICanlog1v5 canlog1v5Service, ICanlog2 canlog2Service, ICanlog2v4 canlog2v4Service, ICanlog2v5 canlog2v5Service, ICanlog3 canlog3Service, ICanlog3v2 canlog3v2Service, ICanlog3v5 canlog3v5Service, ICanlog4 canlog4Service, ICanlog4v2 canlog4v2Service, ICanlog4v5 canlog4v5Service, ICanlog5 canlog5Service, ICanlog5v2 canlog5v2Service, ICanlog5v5 canlog5v5Service, ICanlog6v5 canlog6v5Service, ICanlog7 canlog7Service, ICanlog7v2 canlog7v2Service, ICanlog7v5 canlog7v5Service, ILogger<DefaultCanService> logger)
+    public DefaultCanService(ICan11v1 log, ICan1v1 can1v1Service, ICan1v2 can1v2Service, ICan1v3 can1v3Service, ICan1v4 can1v4Service, ICan1v5 can1v5Service, ICangzpz1 gzService, ICan6v1 can6v1Service, ICan6v5 can6v5Service, ICan7v1 can7v1Service, ICan7v2 can7v2Service, ICan7v5 can7v5Service, ICan2v1 can2v1Service, ICan2v2 can2v2Service, ICan2v4 can2v4Service, ICan2v5 can2v5Service, ICan8v1 can8v1Service, ICan8v2 can8v2Service, ICan8v5 can8v5Service, ICan9v1 can9v1Service, ICan9v2 can9v2Service, ICan9v5 can9v5Service, ICan10v1 can10v1Service, ICan12v2 can12v2Service , ICan12v5 can12v5Service, ICanlog1 canlog1Service, ICanlog1v2 canlog1v2Service, ICanlog1v4 canlog1v4Service, ICanlog1v5 canlog1v5Service, ICanlog2 canlog2Service, ICanlog2v4 canlog2v4Service, ICanlog2v5 canlog2v5Service, ICanlog3 canlog3Service, ICanlog3v2 canlog3v2Service, ICanlog3v5 canlog3v5Service, ICanlog4 canlog4Service, ICanlog4v2 canlog4v2Service, ICanlog4v5 canlog4v5Service, ICanlog5 canlog5Service, ICanlog5v2 canlog5v2Service, ICanlog5v5 canlog5v5Service, ICanlog6v5 canlog6v5Service, ICanlog7 canlog7Service, ICanlog7v2 canlog7v2Service, ICanlog7v5 canlog7v5Service, ILogger<DefaultCanService> logger)
     {
         _logger = logger;
         _log1 = log;
         _can1v1Service = can1v1Service;
         _can1v2Service = can1v2Service;
+        _can1v3Service = can1v3Service;
         _can1v4Service = can1v4Service;
         _can1v5Service = can1v5Service;
         _can6v1Service = can6v1Service;
@@ -146,6 +149,7 @@ class DefaultCanService : ICanService, IDisposable
 
         Can1v1Items = _can1v1Service.GetAll(new PetaPoco.Sql("select * from CANAPIDQ"));//Can1v1 常规遥测1(快帧) C0
         Can1v2Items = _can1v2Service.GetAll(new PetaPoco.Sql("select * from CANAPIDQ2"));//Can1v2 常规遥测1(快帧) C0
+        Can1v3Items = _can1v3Service.GetAll(new PetaPoco.Sql("select * from CANAPIDQ3"));//Can1v2 常规遥测1(快帧) C0
         Can1v4Items = _can1v4Service.GetAll(new PetaPoco.Sql("select * from CANAPIDQ4"));//Can1v4 常规遥测1(快帧) C0
         Can1v5Items = _can1v5Service.GetAll(new PetaPoco.Sql("select * from CANAPIDQ5"));//Can1v5 常规遥测1(快帧) C0
         Can6v1Items = _can6v1Service.GetAll(new PetaPoco.Sql("select * from CANAPIDS"));//Can6v1 常规遥测2(慢帧) C4
@@ -378,6 +382,8 @@ class DefaultCanService : ICanService, IDisposable
         //获取实时显示C0 
         var can1v2Item = Can1v2Items.Last();
         //获取实时显示C0 
+        var can1v3Item = Can1v3Items.Last();
+        //获取实时显示C0 
         var can1v4Item = Can1v4Items.Last();
         //获取实时显示C0 
         var can1v5Item = Can1v5Items.Last();
@@ -448,6 +454,8 @@ class DefaultCanService : ICanService, IDisposable
             var xyid1c0 = can1v1Item.XYID;
             //获取协议ID2
             var xyid2c0 = can1v2Item.XYID;
+            //获取协议ID3
+            var xyid3c0 = can1v3Item.XYID;
             //获取协议ID4
             var xyid4c0 = can1v4Item.XYID;
             //获取协议ID5
@@ -895,6 +903,59 @@ class DefaultCanService : ICanService, IDisposable
 
                 log.Time = DateTime.Now;
                 _canlog1v2Service.SaveAsync(log);
+            }
+            else if (xyid3c0 == "3" && id == "0000030B")
+            {
+                if (binDataString.Length < (can1v3Item.bitsLength + can1v3Item.bitsStart))
+                {
+                    return;
+                }
+
+                foreach (var item in Can1v3Items)//根据实时显示界面 抓取最新数据
+                {
+                    var a1 = binDataString.Substring(item.bitsStart, item.bitsLength);
+                    string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
+                    item.YSZ16 = ysz16;
+
+                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info);
+                    if (item.SFGZ == true)//是否时关注
+                    {
+                        if (item.GZZ != gcz)//根据锁定值来判断
+                        {
+                            item.GCZ = gcz;
+                            item.GCZ2 = 2;
+                        }
+                        else
+                        {
+                            item.GCZ2 = 0;
+                        }
+                    }
+                    else
+                    {
+                        if (item.GCZ != gcz)//根据上一次值来判断
+                        {
+                            item.GCZ = gcz;
+                            item.GCZ2 = 1;
+                        }
+                        else
+                        {
+                            item.GCZ2 = 0;
+                        }
+                    }
+                    item.Time = DateTime.Now;
+                }
+                // 批量更新数据库
+                _can1v3Service.Update(Can1v3Items);
+
+                //存储历史LOG记录
+
+                //Canlog1v3Entity log = new();
+
+                //log.APID_00C0 = Can1v3Items[0].GCZ;
+                
+
+                //log.Time = DateTime.Now;
+                //_canlog1v2Service.SaveAsync(log);
             }
             else if (xyid4c0 == "4" && id == "03FF7260")
             {

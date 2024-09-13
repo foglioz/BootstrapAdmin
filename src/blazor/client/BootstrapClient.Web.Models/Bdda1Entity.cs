@@ -105,8 +105,59 @@ public class Bdda1Entity
     [AutoGenerateColumn(Sortable = true)]
     public string? SYDG { get; set; }
 
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "电源补偿")]
+    [AutoGenerateColumn(Sortable = true)]
+    [NotNull]
+    public string? DYBC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "高压压传斜率")]
+    [AutoGenerateColumn(Sortable = true)]
+    [NotNull]
+    public string? CS1 { get; set; }
 
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "高压压传截距")]
+    [AutoGenerateColumn(Sortable = true)]
+    [NotNull]
+    public string? CS2 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "低压压传1斜率")]
+    [AutoGenerateColumn(Sortable = true)]
+    [NotNull]
+    public string? CS3 { get; set; }
 
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "低压压传1截距")]
+    [AutoGenerateColumn(Sortable = true)]
+    [NotNull]
+    public string? CS4 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "低压压传2斜率")]
+    [AutoGenerateColumn(Sortable = true)]
+    [NotNull]
+    public string? CS5 { get; set; }
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "低压压传2截距")]
+    [AutoGenerateColumn(Sortable = true)]
+    [NotNull]
+    public string? CS6 { get; set; }
+  
 
 
 

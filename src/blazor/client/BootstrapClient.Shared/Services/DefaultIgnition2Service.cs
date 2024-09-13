@@ -35,6 +35,8 @@ class DefaultIgnition2Service(IDhdypz2 dhdypz2Service, ITcpClientFactory tcpClie
 
     private Dhdypz2Entity item = default!;
 
+    public int ReceiveInterval { get; set; } = 3000;
+
     public async Task ConnectAsync()
     {
         // 连接后轮询读取电流值
@@ -51,7 +53,7 @@ class DefaultIgnition2Service(IDhdypz2 dhdypz2Service, ITcpClientFactory tcpClie
                 while (_stopList.TryDequeue(out var stop))
                 {
                     await _client!.SendAsync(stop);
-                    await Task.Delay(5);
+                    await Task.Delay(50);
                 }
 
                 if (_data != null)
@@ -61,7 +63,7 @@ class DefaultIgnition2Service(IDhdypz2 dhdypz2Service, ITcpClientFactory tcpClie
                 }
 
                 await ReadValue(item);
-                await Task.Delay(50);
+                await Task.Delay(ReceiveInterval);
             }
         });
     }
@@ -117,11 +119,11 @@ class DefaultIgnition2Service(IDhdypz2 dhdypz2Service, ITcpClientFactory tcpClie
     public Task StopAsync()
     {
         _stopList.Enqueue(MessageHelper.GetBytes($"{item.DYGB}\r"));
-         Task.Delay(200);
+        Task.Delay(600);
         _stopList.Enqueue(MessageHelper.GetBytes($"{item.DYSZDY0}\r"));
-        Task.Delay(200);
+        Task.Delay(600);
         _stopList.Enqueue(MessageHelper.GetBytes($"{item.DYSZDL0}\r"));
-         Task.Delay(200);
+        Task.Delay(600);
         return Task.CompletedTask;
     }
 

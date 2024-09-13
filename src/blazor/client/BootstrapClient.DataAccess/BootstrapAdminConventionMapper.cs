@@ -96,6 +96,7 @@ class BootstrapAdminConventionMapper : ConventionMapper
 
             "Can1v1Entity" => "CANAPIDQ",
             "Can1v2Entity" => "CANAPIDQ2",
+            "Can1v3Entity" => "CANAPIDQ3",
             "Can1v4Entity" => "CANAPIDQ4",
             "Can1v5Entity" => "CANAPIDQ5",
             "Can1v5v1Entity" => "CANAPIDQ5",

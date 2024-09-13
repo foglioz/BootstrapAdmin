@@ -47,6 +47,18 @@ public partial class DhTable : IDisposable
         new("1", "不倒计时")
     };
 
+    private List<SelectedItem> _fireTimes = new List<SelectedItem>
+    {
+        new("200", "测试实验低延时200ms"),
+        new("500", "测试实验低延时500ms"),
+        new("1000", "寿命实验高延时1S"),
+        new("2000", "寿命实验高延时2S"),
+        new("3000", "寿命实验高延时3S"),
+        new("5000", "寿命实验高延时5S"),
+        new("10000", "寿命实验高延时10S")
+    };
+
+    private int _fireTime = 3000;
     private string _fireMode = "0";
 
     private async Task TestAlertAsync(IEnumerable<Dhlc2Entity> items)
@@ -116,6 +128,9 @@ public partial class DhTable : IDisposable
             SampleTcpClientService.StartLog();
             _dhll1Chart1.Start();
             Dhlc2Service.ResetTime();
+            Ignition2Service.ReceiveInterval = _fireTime;
+            Ignition3Service.ReceiveInterval = _fireTime;
+            SampleTcpClientService.ReceiveInterval = _fireTime;
             var sql = new Sql("select A.ID,A.DYBH,B.DYMC,A.ZLMC,A.LCPX,A.DYZL,A.DYCS,A.DYYS,A.PDTJ1,A.CLLX,A.YXX from Dhlc2 A  LEFT   join DHDYPZ2 B on A.DYBH=B.DYBH  where yxx = 1 order by lcpx");
             var items = Dhlc2Service.GetAll(sql);
             _dyLog = true;
@@ -234,7 +249,7 @@ public partial class DhTable : IDisposable
     {
         while (true)
         {
-            await Task.Delay(500);
+            await Task.Delay(1200);
             await InvokeAsync(StateHasChanged);
         }
     }

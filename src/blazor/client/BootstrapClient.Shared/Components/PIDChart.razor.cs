@@ -65,7 +65,7 @@ public partial class PIDChart : IDisposable
     private Task<ChartDataSource> OnInit1()
     {
         var ds = new ChartDataSource();
-        var sql = new Sql("SELECT max(Id) as ID ,max(DYYCMBZ1) as DYYCMBZ1, max(DYYCHCZ1) as DYYCHCZ1, max(TIME) as TIME, max(WDMIN )as WDMIN ,max(WDMAX )as WDMAX from PIDDYYCLOG1 where TIME > DateAdd(minute, -5, getdate()) group by format(TIME, 'yyyyMMddHHmmss')");
+        var sql = new Sql("SELECT max(Id) as ID ,max(DYYCMBZ1) as DYYCMBZ1, max(DYYCHCZ1) as DYYCHCZ1, max(TIME) as TIME, max(WDMIN )as WDMIN ,max(WDMAX )as WDMAX from PIDDYYCLOG1 where TIME > DateAdd(minute, -1, getdate()) group by format(TIME, 'yyyyMMddHHmmss')");
         var data = Piddyyclog1Service.GetAll(sql);
 
         ds.Options.Title = "低压压传1表曲线图";
@@ -117,60 +117,6 @@ public partial class PIDChart : IDisposable
         return Task.FromResult(ds);
     }
 
-    private Task<ChartDataSource> OnInit3()
-    {
-        var ds = new ChartDataSource();
-        var sql = new Sql("SELECT * from PIDDYYCLOG2 ");
-        var data = Piddyyclog2Service.GetAll(sql);
-
-        ds.Options.Title = "低压压传2表曲线图";
-        ds.Options.X.Title = "采集时间区间";
-        ds.Options.Y.Title = "电流（mA）";
-        ds.Options.X.Stacked = true;
-        ds.Options.Y.Stacked = true;
-        //ds.Labels = data.Select(i => i.TIME.ToString("dd"));
-
-        ds.Data.Add(new ChartDataset()
-        {
-            Label = "设点压力",
-            Data = data.Select(i => i.DYYCMBZ2).Cast<object>()
-        });
-        ds.Data.Add(new ChartDataset()
-        {
-            Label = "反馈压力",
-            Data = data.Select(i => i.DYYCHCZ2).Cast<object>()
-        });
-
-
-        return Task.FromResult(ds);
-    }
-    private Task<ChartDataSource> OnInit4()
-    {
-        var ds = new ChartDataSource();
-        var sql = new Sql("SELECT * from BDLLLOG2 ");
-        var data = Bdyllog1Service.GetAll(sql);
-
-        ds.Options.Title = "压力板流量计2曲线图";
-        ds.Options.X.Title = "采集时间区间";
-        ds.Options.Y.Title = "电流（mA）";
-        ds.Options.X.Stacked = true;
-        ds.Options.Y.Stacked = true;
-        //ds.Labels = data.Select(i => i.TIME.ToString("dd"));
-
-        ds.Data.Add(new ChartDataset()
-        {
-            Label = "设定电流",
-            Data = data.Select(i => i.MBYLZ).Cast<object>()
-        });
-        ds.Data.Add(new ChartDataset()
-        {
-            Label = "反馈电流",
-            Data = data.Select(i => i.FKYLZ).Cast<object>()
-        });
-
-
-        return Task.FromResult(ds);
-    }
 
     private void Dispose(bool disposing)
     {

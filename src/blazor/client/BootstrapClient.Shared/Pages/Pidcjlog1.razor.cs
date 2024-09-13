@@ -85,42 +85,39 @@ public partial class Pidcjlog1
         return Task.FromResult(ret);
     }
 
-
+    //private Task ExportExcelAsync()
+    //{
+    //    return Task.CompletedTask;
+    //}
 
 
     private async Task ExportExcelAsync(ITableExportContext<Pidcjlog1Entity> context)
     {
-        var sql = new Sql(" SELECT * from Pidcjlog1 ");
+        var sql = new Sql(" SELECT * from PIDCJLOG ");
 
         var options = context.BuildQueryPageOptions();
         foreach (var searchs in options.CustomerSearches)
         {
-            var filter = searchs.GetFilterConditions();
-            if (filter.Filters != null)
+            var f = searchs.GetFilterConditions();
+            if (f.FilterAction == FilterAction.GreaterThanOrEqual)
             {
-                foreach (var f in filter.Filters)
-                {
-                    if (f.FilterAction == FilterAction.GreaterThanOrEqual)
-                    {
-                        sql.Where($"{f.FieldKey} >= @0", f.FieldValue);
-                    }
-                    else if (f.FilterAction == FilterAction.Contains)
-                    {
-                        sql.Where($"{f.FieldKey} like @0", $"%{f.FieldValue}%");
-                    }
-                    else if (f.FilterAction == FilterAction.LessThanOrEqual)
-                    {
-                        sql.Where($"{f.FieldKey} <= @0", f.FieldValue);
-                    }
-                    else
-                    {
-                        sql.Where($"{f.FieldKey} = @0", f.FieldValue);
-                    }
-                }
+                sql.Where($"{f.FieldKey} >= @0", f.FieldValue);
+            }
+            else if (f.FilterAction == FilterAction.Contains)
+            {
+                sql.Where($"{f.FieldKey} like @0", $"%{f.FieldValue}%");
+            }
+            else if (f.FilterAction == FilterAction.LessThanOrEqual)
+            {
+                sql.Where($"{f.FieldKey} <= @0", f.FieldValue);
+            }
+            else
+            {
+                sql.Where($"{f.FieldKey} = @0", f.FieldValue);
             }
         }
-        sql.OrderBy($"TIME ASC");
-        var data = Pidcjlog1Service.GetAll();
+        sql.OrderBy($"CJTIME ASC");
+        var data = Pidcjlog1Service.GetAll(sql);
         if (data != null)
         {
             var exportTitle = "导出 Excel 操作";
@@ -147,7 +144,6 @@ public partial class Pidcjlog1
             await ToastService.Information("文件下载", "请先查询数据");
         }
     }
-
 
 
 

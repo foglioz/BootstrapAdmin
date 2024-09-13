@@ -59,7 +59,7 @@ public partial class PIDChart2 : IDisposable
     private Task<ChartDataSource> OnInit1()
     {
         var ds = new ChartDataSource();
-        var sql = new Sql("SELECT max(Id) as ID ,max(LLJZ) as LLJZ , max(TIME) as TIME from Bdlllog1 where TIME > DateAdd(minute, -5, getdate()) group by format(TIME, 'yyyyMMddHHmmss')");
+        var sql = new Sql("SELECT max(Id) as ID ,max(LLJZ) as LLJZ , max(TIME) as TIME from Bdlllog1 where TIME > DateAdd(minute, -1, getdate()) group by format(TIME, 'yyyyMMddHHmmss')");
         var data = Bdlllog1Service.GetAll(sql);
 
         ds.Options.Title = "流量计表1 曲线图";

@@ -40,12 +40,12 @@ internal class Pidcjlog1Service : IPidcjlog1
     /// <summary>
     /// <inheritdoc/>
     /// </summary>
-    
+    /// <param name="sql"></param>
     /// <returns></returns>
-    public List<Pidcjlog1Entity> GetAll()
+    public List<Pidcjlog1Entity> GetAll(Sql sql)
     {
         using var db = DBManager.CreateClient();
-        return db.Fetch<Pidcjlog1Entity>();
+        return db.Fetch<Pidcjlog1Entity>(sql);
     }
 
     public List<Pidcjlog1Entity> GetTop()

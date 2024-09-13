@@ -51,6 +51,27 @@ public class Pidcjlog1Entity
 
     public float? BDMBYL { get; set; }
 
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "PID-P比例")]
+
+    public float? KP { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "PID-I积分")]
+
+    public float? KI { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "PID-D微分")]
+
+    public float? KD { get; set; }
+
+
+
 
     /// <summary>
     /// 获得/设置 Name

@@ -42,6 +42,11 @@ public interface IIgnition3Service
     /// <summary>
     /// 
     /// </summary>
+    int ReceiveInterval { get; set; }
+
+    /// <summary>
+    /// 
+    /// </summary>
     string? Value1 { get; set; }
 
     /// <summary>

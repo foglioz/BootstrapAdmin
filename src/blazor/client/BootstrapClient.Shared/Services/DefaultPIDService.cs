@@ -4,7 +4,6 @@
 
 using BootstrapClient.DataAccess.Models;
 using BootstrapClient.Web.Core;
-using BootstrapClient.Web.Shared.Pages;
 using BootstrapClient.Web.Shared.Utils;
 using Microsoft.Extensions.Logging;
 
@@ -245,6 +244,83 @@ class DefaultPIDService(
 
     private double _initializedCurrent = 0.00;
 
+    public bool IsLogging { get; private set; }
+
+    /// <summary>
+    /// <inheritdoc/>
+    /// </summary>
+    /// <param name="calibrationId"></param>
+    /// <param name="sensorName"></param>
+    /// <returns></returns>
+    public async Task Log(int calibrationId, string sensorName)
+    {
+        var items = Ckbd1Service.GetAll();
+        if (items.Count == 0)
+        {
+            return;
+        }
+
+        // 获得标定档案数据
+        var bddaEntity = Bdda1Service.GetAll().Find(i => i.ID == calibrationId);
+
+        if (bddaEntity == null)
+        {
+            return;
+        }
+
+        if (IsLogging)
+        {
+            return;
+        }
+
+        IsLogging = true;
+
+        // 数据库标定次数 +1
+        bddaEntity.SYYCCS += 1;
+
+        Bdda1Service.Save(bddaEntity);
+
+        // 传感器名称
+        var xzcs = sensorName;
+
+        var updItems = Bdtxszlan2.GetAll();
+        var updItem = updItems.First();
+        _udpClientService = UdpClientFactory.GetService(updItem.IPADD, updItem.PORT);
+
+        SampleTcpClientService.SetSampleInterval(SetCycleValue);
+
+        _logCancellationTokenSource ??= new();
+        while (_logCancellationTokenSource is { IsCancellationRequested: false })
+        {
+            try
+            {
+                var sampleValue = SampleTcpClientService.GetValue();//获取压传值通过服务
+                var udpDeviceValue = _udpClientService.GetData(updItem);
+                Log2(bddaEntity, xzcs, sampleValue, udpDeviceValue);
+                await Task.Delay(SetCycleValue, _logCancellationTokenSource.Token);
+            }
+            catch (OperationCanceledException) { }
+        }
+
+        IsLogging = false;
+    }
+
+    private CancellationTokenSource? _logCancellationTokenSource;
+
+    /// <summary>
+    /// <inheritdoc/>
+    /// </summary>
+    /// <returns></returns>
+    public Task StopLog()
+    {
+        _logCancellationTokenSource?.Cancel();
+        _logCancellationTokenSource?.Dispose();
+        _logCancellationTokenSource = null;
+        IsLogging = false;
+        return Task.CompletedTask;
+    }
+
+
     public async Task Run(int calibrationId, string sensorName)
     {
         var items = Ckbd1Service.GetAll();
@@ -328,6 +404,7 @@ class DefaultPIDService(
             //跟据前台设置控制时间
             await Task.Delay(SetCycleValue);
         }
+
         _isRunning = false;
         _locker.Set();
     }
@@ -389,7 +466,7 @@ class DefaultPIDService(
                     item.StableTime = null;
                 }
 
-                Log(item, bddaEntity, xzcs, sampleValue, pidcv, udpDeviceValue);
+                Log1(item, bddaEntity, xzcs, sampleValue, pidcv, udpDeviceValue);
             }
 
             if (!_isRunning)
@@ -399,8 +476,8 @@ class DefaultPIDService(
         }
     }
 
-    
-    private void Log(Ckbd1Entity item, Bdda1Entity bddaEntity, string xzcs, SampleItem sampleValue, float pidcv, UdpDeviceItem udpDeviceValue)
+
+    private void Log1(Ckbd1Entity item, Bdda1Entity bddaEntity, string xzcs, SampleItem sampleValue, float pidcv, UdpDeviceItem udpDeviceValue)
     {
         // 保存主日志
         logService.Save(new Pidcjlog1Entity()
@@ -412,6 +489,9 @@ class DefaultPIDService(
             PIDOption = xzcs,//传感器名字
             PIDOptionCurrentValue = $"{pidcv}",
             BDMBYL = item.TarKpa,
+            KP= item.PIDKP,
+            KI= item.PIDKI,
+            KD= item.PIDKD,
             GYKP = sampleValue.Pressure,
             DYKP1 = $"{udpDeviceValue.LowPressure1}",
             DYKP2 = udpDeviceValue.LowPressure2,
@@ -445,7 +525,41 @@ class DefaultPIDService(
 
         Bdlllog1Service.Save(new Bdlllog1Entity()
         {
-            LLJZ = sampleValue.Flow111,//根据最流量计 流量值
+            LLJZ = sampleValue.Flow1,//根据最流量计 流量值
+            LLJQT = sampleValue.Flow112,//根据流量计 获取气体值
+            TIME = DateTime.Now
+        });
+    }
+
+    private void Log2(Bdda1Entity bddaEntity, string xzcs, SampleItem sampleValue, UdpDeviceItem udpDeviceValue)
+    {
+        // 保存主日志
+        logService.Save(new Pidcjlog1Entity()
+        {
+            YID = bddaEntity.ID,
+            Statistics1 = bddaEntity.SYYCCS,//已检测次数
+            CPDH = bddaEntity.CPDH,
+            CPBM = bddaEntity.CPBM,
+            PIDOption = xzcs,//传感器名字
+            GYKP = sampleValue.Pressure,
+            DYKP1 = $"{udpDeviceValue.LowPressure1}",
+            DYKP2 = udpDeviceValue.LowPressure2,
+            GYMV = udpDeviceValue.HighPressureVoltage1,
+            DYMV1 = udpDeviceValue.LowPressureVoltage1,
+            DYMV2 = udpDeviceValue.LowPressureVoltage2,
+            LLJ1 = sampleValue.Flow111,
+            LLJ1LL = sampleValue.Flow1,
+            LLJ1AIR = sampleValue.Flow112,
+            LLJ2 = sampleValue.Flow221,
+            LLJ2LL = sampleValue.Flow2,
+            LLJ2AIR = sampleValue.Flow222,
+            BLFMA1 = CurrentValue,
+            CJTIME = DateTime.Now
+        });
+
+        Bdlllog1Service.Save(new Bdlllog1Entity()
+        {
+            LLJZ = sampleValue.Flow1,//根据最流量计 流量值
             LLJQT = sampleValue.Flow112,//根据流量计 获取气体值
             TIME = DateTime.Now
         });

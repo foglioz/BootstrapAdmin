@@ -46,7 +46,7 @@ public partial class Dhsylog2
     private Task<QueryData<Dhsylog2Entity>> OnQueryAsync(QueryPageOptions options)
     {
         // 拼接数据库查询条件
-        var sql = new Sql("SELECT * from DHSYLOG2");
+        var sql = new Sql("SELECT * from Dhsylog2");
         foreach (var searchs in options.CustomerSearches)
         {
             var f = searchs.GetFilterConditions();
@@ -69,7 +69,8 @@ public partial class Dhsylog2
         }
         if (!string.IsNullOrEmpty(options.SortName))
         {
-            sql.OrderBy($"{options.SortName} {options.SortOrder}");
+            //sql.OrderBy($"{options.SortName} {options.SortOrder} ");
+            sql.OrderBy($"TIME ASC");
         }
         var items = Dhsylog2Service.GetItemsByPageIndex(options.PageIndex, options.PageItems, sql);
 
@@ -93,36 +94,35 @@ public partial class Dhsylog2
 
     private async Task ExportExcelAsync(ITableExportContext<Dhsylog2Entity> context)
     {
-        var sql = new Sql(" SELECT * from DHSYLOG2 ");
+        var sql = new Sql(" SELECT * from Dhsylog2 ");
 
         var options = context.BuildQueryPageOptions();
         foreach (var searchs in options.CustomerSearches)
         {
-            var filter = searchs.GetFilterConditions();
-            if (filter.Filters != null)
+            var f = searchs.GetFilterConditions();
+            if (f.FilterAction == FilterAction.GreaterThanOrEqual)
             {
-                foreach (var f in filter.Filters)
-                {
-                    if (f.FilterAction == FilterAction.GreaterThanOrEqual)
-                    {
-                        sql.Where($"{f.FieldKey} >= @0", f.FieldValue);
-                    }
-                    else if (f.FilterAction == FilterAction.Contains)
-                    {
-                        sql.Where($"{f.FieldKey} like @0", $"%{f.FieldValue}%");
-                    }
-                    else if (f.FilterAction == FilterAction.LessThanOrEqual)
-                    {
-                        sql.Where($"{f.FieldKey} <= @0", f.FieldValue);
-                    }
-                    else
-                    {
-                        sql.Where($"{f.FieldKey} = @0", f.FieldValue);
-                    }
-                }
+                sql.Where($"{f.FieldKey} >= @0", f.FieldValue);
+            }
+            else if (f.FilterAction == FilterAction.Contains)
+            {
+                sql.Where($"{f.FieldKey} like @0", $"%{f.FieldValue}%");
+            }
+            else if (f.FilterAction == FilterAction.LessThanOrEqual)
+            {
+                sql.Where($"{f.FieldKey} <= @0", f.FieldValue);
+            }
+            else
+            {
+                sql.Where($"{f.FieldKey} = @0", f.FieldValue);
             }
         }
-
+        if (!string.IsNullOrEmpty(options.SortName))
+        {
+            //sql.OrderBy($"{options.SortName} {options.SortOrder} ");
+            sql.OrderBy($"TIME ASC");
+        }
+        sql.OrderBy($"TIME ASC");
         var data = Dhsylog2Service.GetAll(sql);
         if (data != null)
         {
@@ -135,7 +135,7 @@ public partial class Dhsylog2
             };
             await ToastService.Show(option);
 
-            var ret = await ExcelExport.ExportExcelAsync(data, TableDhsylog2.Columns, $"DHSYLOG2-{DateTime.Now:yyyyMMddHHmmss}.xlsx");
+            var ret = await ExcelExport.ExportExcelAsync(data, TableDhsylog2.Columns, $"Dhsylog2-{DateTime.Now:yyyyMMddHHmmss}.xlsx");
 
             option = new ToastOption
             {
@@ -168,7 +168,7 @@ public partial class Dhsylog2
                 //await stream.WriteAsync(Encoding.GetEncoding("GB2312").GetBytes($" {item.ID},{item.HZXOrderNO},{item.SUB11},{item.SUB3},{item.FSTATUS},{item.ItemCode},{item.ItemName},{item.Station},{item.SXH},{item.CGDH1},{item.JHGDSL},{item.CGSL},{item.JDHGS},{item.JDBHGS},{item.JDHGRKLPL},{item.JDBHGRKLPL},{item.TCS},{item.GDLPS},{item.HZXHGL},{item.YGDIDTCS},{item.YGDIDLPS}\r\n"));
             }
             stream.Position = 0;
-            await DownloadService.DownloadFromStreamAsync($"DHSYLOG2-{DateTime.Now:yyyyMMddHHmmss}.csv", stream);
+            await DownloadService.DownloadFromStreamAsync($"Dhsylog2-{DateTime.Now:yyyyMMddHHmmss}.csv", stream);
             await ToastService.Information("文件下载", "下载成功");
             stream.Close();
         }
@@ -177,7 +177,7 @@ public partial class Dhsylog2
             await ToastService.Information("文件下载", "请先查询数据");
         }
     }
-    private string FileName => $"DHSYLOG2-{DateTime.Now:yyyyMMddHHmmss}.xlsx";
+    private string FileName => $"Dhsylog2-{DateTime.Now:yyyyMMddHHmmss}.xlsx";
 
 }
 

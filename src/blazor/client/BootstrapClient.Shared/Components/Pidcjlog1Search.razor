@@ -10,4 +10,10 @@
     <div class="col-sm-6 col-md-6">
         <BootstrapInput @bind-Value="Value.YID" ShowLabel="true" />
     </div>
+    <div class="col-sm-6">
+        <DateTimePicker @bind-Value="Value.CJTIME.Start" ShowLabel="true" DisplayText="开始时间" ViewMode="DatePickerViewMode.DateTime" />
+    </div>
+    <div class="col-sm-6">
+        <DateTimePicker @bind-Value="Value.CJTIME.End" ShowLabel="true" DisplayText="结束时间" ViewMode="DatePickerViewMode.DateTime" />
+    </div>
 </div>

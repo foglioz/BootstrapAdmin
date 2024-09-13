@@ -24,6 +24,9 @@
             <TableToolbarComponent>
                 <Select Items="_fireModes" @bind-Value="_fireMode"></Select>
             </TableToolbarComponent>
+            <TableToolbarComponent>
+                <Select Items="_fireTimes" @bind-Value="_fireTime"></Select>
+            </TableToolbarComponent>
             <TableToolbarButton TItem="BootstrapClient.DataAccess.Models.Dhlc2Entity" Color="Color.Warning" Icon="fa-fw fa-solid fa-bell" Text="异常报警测试" OnClickCallback="@TestAlertAsync" />
             <TableToolbarButton TItem="BootstrapClient.DataAccess.Models.Dhlc2Entity" Color="Color.Danger" Icon="fa-fw fa-solid fa-hand" Text="急停" OnClickCallback="@StopAsync" IsDisabledCallback="@( _ => GetStopDisalbedState())" />
         </TableToolbarTemplate>

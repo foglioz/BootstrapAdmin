@@ -42,9 +42,9 @@ public interface IPidcjlog1
     /// <summary>
     /// 获得 全部数据
     /// </summary>
-
+    /// <param name="sql"></param>
     /// <returns></returns>
-    List<Pidcjlog1Entity> GetAll();
+    List<Pidcjlog1Entity> GetAll(Sql sql);
 
     /// <summary>
     /// 获得 数据库前 10 个

@@ -17,6 +17,11 @@ public interface ISampleTcpClientService2
     bool IsRunning { get; }
 
     /// <summary>
+    /// 
+    /// </summary>
+    int ReceiveInterval { get; set; }
+
+    /// <summary>
     /// 开始采集
     /// </summary>
     /// <param name="entity"></param>

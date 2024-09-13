@@ -25,6 +25,8 @@ class DefaultIgnition3Service(IDhdypz2 dhdypz2Service, ITcpClientFactory tcpClie
 
     private ITcpClientService? _client;
 
+    public int ReceiveInterval { get; set; } = 3000;
+
     private readonly CancellationTokenSource _cts = new();
 
     public string? Ip { get; private set; }
@@ -48,6 +50,7 @@ class DefaultIgnition3Service(IDhdypz2 dhdypz2Service, ITcpClientFactory tcpClie
                 while (_stopList.TryDequeue(out var stop))
                 {
                     await _client!.SendAsync(stop);
+                    await Task.Delay(50);
                 }
 
                 if (_data != null)
@@ -57,7 +60,7 @@ class DefaultIgnition3Service(IDhdypz2 dhdypz2Service, ITcpClientFactory tcpClie
                 }
 
                 await ReadValue(item);
-                await Task.Delay(50);
+                await Task.Delay(ReceiveInterval);
             }
         });
     }
@@ -128,11 +131,11 @@ class DefaultIgnition3Service(IDhdypz2 dhdypz2Service, ITcpClientFactory tcpClie
     public Task StopAsync()
     {
         _stopList.Enqueue(MessageHelper.GetBytes($"{item.DYGB}\r"));
-        Task.Delay(200);
+        Task.Delay(600);
         _stopList.Enqueue(MessageHelper.GetBytes($"{item.DYSZDY0}\r"));
-        Task.Delay(200);
+        Task.Delay(600);
         _stopList.Enqueue(MessageHelper.GetBytes($"{item.DYSZDL0}\r"));
-        Task.Delay(200);
+        Task.Delay(600);
         return Task.CompletedTask;
     }
 

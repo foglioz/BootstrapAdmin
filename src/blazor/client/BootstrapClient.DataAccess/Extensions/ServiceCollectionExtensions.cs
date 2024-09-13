@@ -114,7 +114,7 @@ public static class ServiceCollectionExtensions
 
         services.AddSingleton<ICan1v1, Can1v1Service>();//CAN遥测快摇
         services.AddSingleton<ICan1v2, Can1v2Service>();//CAN遥测快摇
-       
+        services.AddSingleton<ICan1v3, Can1v3Service>();//CAN遥测快摇
         services.AddSingleton<ICan1v4, Can1v4Service>();//CAN遥测快摇
         services.AddSingleton<ICan1v5, Can1v5Service>();//CAN遥测快摇
         services.AddSingleton<ICan1v5v1, Can1v5v1Service>();//CAN遥测快摇
