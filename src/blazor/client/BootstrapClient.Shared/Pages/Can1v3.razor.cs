@@ -89,6 +89,7 @@ public partial class Can1v3
     private Task<bool> OnSaveAsync(Can1v3Entity itema, ItemChangedType itemChangedType)
     {
         var ret = Can1v3Service.SaveAsync(itema);
+        GZService.AddOrUpdate("CANAPIDQ3", FetchData);
         return Task.FromResult(ret);
     }
 
@@ -309,6 +310,7 @@ public partial class Can1v3
     private Task<bool> OnDeleteAsync(IEnumerable<Can1v3Entity> items)
     {
         var ret = Can1v3Service.DeleteAsync(items);
+        GZService.AddOrUpdate("CANAPIDQ3", FetchData);
         return Task.FromResult(ret);
     }
 

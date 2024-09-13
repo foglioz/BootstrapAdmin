@@ -11,4 +11,6 @@ internal class DefaultGZService<TItem>
     public readonly ConcurrentDictionary<string, List<TItem>> _cache = new();
 
     public List<TItem> GetOrAdd(string key, Func<string, List<TItem>> valueFactory) => _cache.GetOrAdd(key, valueFactory);
+
+    public List<TItem> AddOrUpdate(string key, Func<string, List<TItem>> valueFactory) => _cache.AddOrUpdate(key, valueFactory, (key, v) => valueFactory(key));
 }
