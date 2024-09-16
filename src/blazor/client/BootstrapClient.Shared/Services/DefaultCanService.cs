@@ -915,6 +915,18 @@ class DefaultCanService : ICanService, IDisposable
                 {
                     return;
                 }
+                // 更新是否关注状态
+                var gzValues = _gzService.AddOrUpdate("CANAPIDQ3", FetchData);
+                foreach (var item in Can1v3Items)
+                {
+                    var v = gzValues.Find(i => i.ID == item.ID);
+                    if (v != null)
+                    {
+                        item.SFGZ = v.SFGZ;
+                    }
+                }
+                // 批量更新数据库
+                _can1v3Service.Update(Can1v3Items);
 
                 foreach (var item in Can1v3Items)//根据实时显示界面 抓取最新数据
                 {
@@ -950,18 +962,8 @@ class DefaultCanService : ICanService, IDisposable
                     item.Time = DateTime.Now;
                 }
 
-                // 更新是否关注状态
-                var gzValues = _gzService.AddOrUpdate("CANAPIDQ3", FetchData);
-                foreach (var item in Can1v3Items)
-                {
-                    var v = gzValues.Find(i => i.ID == item.ID);
-                    if (v != null)
-                    {
-                        item.SFGZ = v.SFGZ;
-                    }
-                }
-                // 批量更新数据库
-                _can1v3Service.Update(Can1v3Items);
+               
+                
 
                 //存储历史LOG记录
 

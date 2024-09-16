@@ -32,7 +32,7 @@ public partial class Valve
 
     private Color GetStatus()
     {
-        var color = Color.Secondary;
+        var color = Color.None;
         if (ValveService.Status.TryGetValue(Item.KGID, out var v) && v)
         {
             color = Color.Success;

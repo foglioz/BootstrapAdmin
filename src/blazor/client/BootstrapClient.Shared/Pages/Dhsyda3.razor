@@ -1,0 +1,31 @@
+﻿@using BootstrapClient.Web.Core
+@using BootstrapClient.Web.Shared.Components
+@page "/Dhsyda3"
+
+<Table TItem="BootstrapClient.DataAccess.Models.Dhsyda3Entity" IsPagination="true" IsStriped="true" IsBordered="true"
+       CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" PageItemsSource="new int [] { 10, 20, 40, 80,1000,20000,30000,40000}"
+       ShowSearch="true" ShowAdvancedSearch="true" IsFixedHeader="false" ShowColumnList="true" class="table-mesh" ShowExtendButtons="true" IsMultipleSelect="true"
+       ShowToolbar="true" ShowAddButton="true" ShowEditButton="true" ShowDeleteButton="true" OnSaveAsync="OnSaveAsync" OnQueryAsync="@OnQueryAsync" ShowExportButton="true" @ref="TableDhsyda3">
+    <CustomerSearchTemplate>
+        @if (context is Dhsyda3SearchModel searchModel)
+        {
+            <Dhsyda3Search @bind-Value="@searchModel"></Dhsyda3Search>
+        }
+    </CustomerSearchTemplate>
+    <TableColumns>
+        <TableColumn @bind-Field="@context.SYDG">
+            <Template Context="v">
+                @if(IsValid(v.Value))
+                {
+                    <LinkButton Text="@GetText(v.Value)" Url="@GetUrl(v.Value)" Target="_blank" class="me-2"></LinkButton>
+                }
+                <Button Text="删除" Icon="fa-solid fa-xmark" Color="Color.Danger" Size="Size.ExtraSmall" OnClickWithoutRender="@(() => OnDeleteFile(v.Row))" class="me-2"></Button>
+                <ButtonUpload TValue="string" DisplayText="上传" ShowUploadFileList="false" Size="Size.ExtraSmall" OnChange="@(f => OnUploadFile(f, v.Row))"></ButtonUpload>
+            </Template>
+        </TableColumn>
+    </TableColumns>
+    <ExportButtonDropdownTemplate>
+        <DownloadDropdown Context="context" ExportExcelAsync="ExportExcelAsync" DownloadFileName="@FileName" />
+    </ExportButtonDropdownTemplate>
+
+</Table>

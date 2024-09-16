@@ -1,0 +1,42 @@
+﻿<Card IsCollapsible="true" HeaderText="阴极点火试验—— 阀门控制--真空泵控制" class="mb-3">
+    <HeaderTemplate>
+        <Button Text="连接" Size="Size.ExtraSmall" Icon="fa-solid fa-play" Color="Color.Success" IsDisabled="ValveService3.IsConnected" OnClick="OnConnectAsync"></Button>
+        <Button Text="断开" Size="Size.ExtraSmall" Icon="fa-solid fa-stop" Color="Color.Danger" IsDisabled="!ValveService3.IsConnected" OnClick="OnCloseAsync" class="ms-1"></Button>
+        @if (Valves.Count > 0)
+        {
+            <div class="text-end">
+                <Button Text="读取状态" Size="Size.ExtraSmall" Icon="fa-solid fa-arrows-rotate" Color="Color.Success" IsDisabled="!ValveService3.IsConnected" class="ms-1" OnClick="OnReadAllValue"></Button>
+                <Button Text="全部关闭" Size="Size.ExtraSmall" Icon="fa-regular fa-circle-stop" Color="Color.Danger" IsDisabled="!ValveService3.IsConnected" class="ms-1" OnClick="OnStopAll"></Button>
+            </div>
+        }
+    </HeaderTemplate>
+    <BodyTemplate>
+        <div>
+            注意事项：
+            <br />
+            1.控制开关前需要先点击连接设备，设备正常连接后等待2秒获取开关状态之后可以正常使用；
+            <br />
+            2.自锁阀是80ms脉冲信号，开关状态是内存记录状态，有不确定性，谨慎操作；
+        </div>
+        <div class="xz-device-container my-2">
+            @foreach (var item in Valves.Where(i => i.KGLX == 6))
+            {
+                <Valve3 @key="item" Item="item" OnStatusChanged="OnStatusChanged"></Valve3>
+            }
+        </div>
+        <div class="xz-device-container my-2">
+            @foreach (var item in Valves.Where(i => i.KGLX == 1))
+            {
+                <Valve3 @key="item" Item="item" OnStatusChanged="OnStatusChanged"></Valve3>
+            }
+        </div>
+        <div class="xz-device-container">
+            @foreach (var item in Valves.Where(i => i.KGLX == 2))
+            {
+                <Valve3 @key="item" Item="item" OnStatusChanged="OnStatusChanged"></Valve3>
+            }
+        </div>
+       
+    </BodyTemplate>
+</Card>
+

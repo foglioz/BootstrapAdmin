@@ -100,17 +100,23 @@ public static class ServiceCollectionExtensions
         
         services.AddSingleton<IDhdypz1, Dhdypz1Service>();//点火电源配置
         services.AddSingleton<IDhdypz2, Dhdypz2Service>();//点火电源配置
+        services.AddSingleton<IDhdypz3, Dhdypz3Service>();//点火电源配置
+        services.AddSingleton<IDhkzkgsb3, Dhkzkgsb3Service>();//点火控制继电器
         services.AddSingleton<IDhlc1, Dhlc1Service>();//点火电源流程
         services.AddSingleton<IDhlc2, Dhlc2Service>();//点火电源流程
+      
         services.AddSingleton<IDhdysf1, Dhdysf1Service>();//点火电源算法
         services.AddSingleton<IDhdysf2, Dhdysf2Service>();//点火电源算法
         services.AddSingleton<IDhsyda1, Dhsyda1Service>();//点火实验档案
         services.AddSingleton<IDhsyda2, Dhsyda2Service>();//点火实验档案
+        services.AddSingleton<IDhsyda3, Dhsyda3Service>();//点火实验档案
         services.AddSingleton<IDhsylog1, Dhsylog1Service>();//点火实验日志
         services.AddSingleton<IDhsylog2, Dhsylog2Service>();//点火实验日志
         services.AddSingleton<IDhlllan2, Dhlllan2Service>();//点火流量计
-        services.AddSingleton<IDhlcpz2, Dhlcpz2Service>();//点火流量计
+        services.AddSingleton<IDhlcpz2, Dhlcpz2Service>();//点火流程
+        services.AddSingleton<IDhlcpz3, Dhlcpz3Service>();//点火流程
         services.AddSingleton<IDhlllog2, Dhlllog2Service>();//点火流量计
+        services.AddSingleton<IDhkzkg3, Dhkzkg3Service>();//点火开关
 
         services.AddSingleton<ICan1v1, Can1v1Service>();//CAN遥测快摇
         services.AddSingleton<ICan1v2, Can1v2Service>();//CAN遥测快摇

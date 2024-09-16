@@ -1,0 +1,11 @@
+﻿@using BootstrapClient.Web.Core
+@using BootstrapClient.Web.Shared.Components
+@page "/Dhlc3"
+
+<div class="dhlc">
+    <GroupBox Title="点火阴极试验档案">
+        <Select Items="@DhsydaItems" @bind-Value="SelectedBdItem"></Select>
+    </GroupBox>
+    <ValveList3></ValveList3>
+    <img src="./images/yinjikongzhi1-09.jpg" style="width: 2048px;" />
+</div>
