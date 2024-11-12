@@ -98,28 +98,22 @@ public partial class Canlog4
         var options = context.BuildQueryPageOptions();
         foreach (var searchs in options.CustomerSearches)
         {
-            var filter = searchs.GetFilterConditions();
-            if (filter.Filters != null)
+            var f = searchs.GetFilterConditions();
+            if (f.FilterAction == FilterAction.GreaterThanOrEqual)
             {
-                foreach (var f in filter.Filters)
-                {
-                    if (f.FilterAction == FilterAction.GreaterThanOrEqual)
-                    {
-                        sql.Where($"{f.FieldKey} >= @0", f.FieldValue);
-                    }
-                    else if (f.FilterAction == FilterAction.Contains)
-                    {
-                        sql.Where($"{f.FieldKey} like @0", $"%{f.FieldValue}%");
-                    }
-                    else if (f.FilterAction == FilterAction.LessThanOrEqual)
-                    {
-                        sql.Where($"{f.FieldKey} <= @0", f.FieldValue);
-                    }
-                    else
-                    {
-                        sql.Where($"{f.FieldKey} = @0", f.FieldValue);
-                    }
-                }
+                sql.Where($"{f.FieldKey} >= @0", f.FieldValue);
+            }
+            else if (f.FilterAction == FilterAction.Contains)
+            {
+                sql.Where($"{f.FieldKey} like @0", $"%{f.FieldValue}%");
+            }
+            else if (f.FilterAction == FilterAction.LessThanOrEqual)
+            {
+                sql.Where($"{f.FieldKey} <= @0", f.FieldValue);
+            }
+            else
+            {
+                sql.Where($"{f.FieldKey} = @0", f.FieldValue);
             }
         }
         sql.OrderBy($"TIME ASC");
@@ -150,6 +144,8 @@ public partial class Canlog4
             await ToastService.Information("文件下载", "请先查询数据");
         }
     }
+
+
 
 
 

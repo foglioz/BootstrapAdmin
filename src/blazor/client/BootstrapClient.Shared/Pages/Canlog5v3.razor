@@ -1,0 +1,18 @@
+﻿@using BootstrapClient.Web.Core
+@using BootstrapClient.Web.Shared.Components
+@page "/Canlog5v3"
+
+<Table TItem="BootstrapClient.DataAccess.Models.Canlog5v3Entity" IsPagination="true" IsStriped="true" IsBordered="true"
+       CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" PageItemsSource="new int [] { 10, 20, 40, 80,1000,20000,30000,40000}"
+       ShowSearch="true" ShowAdvancedSearch="true" IsFixedHeader="false" ShowColumnList="true" class="table-mesh" ShowExtendButtons="true" IsMultipleSelect="true"
+       ShowToolbar="true" ShowAddButton="true" ShowEditButton="true" ShowDeleteButton="true" OnSaveAsync="OnSaveAsync" OnQueryAsync="@OnQueryAsync" ShowExportButton="true" @ref="TableCanlog5v3">
+    <CustomerSearchTemplate>
+        @if (context is Canlog5v3SearchModel searchModel)
+        {
+            <Canlog5v3Search @bind-Value="@searchModel"></Canlog5v3Search>
+        }
+    </CustomerSearchTemplate>
+    <ExportButtonDropdownTemplate>
+        <DownloadDropdown Context="context" ExportExcelAsync="ExportExcelAsync" DownloadFileName="@FileName" />
+    </ExportButtonDropdownTemplate>
+</Table>

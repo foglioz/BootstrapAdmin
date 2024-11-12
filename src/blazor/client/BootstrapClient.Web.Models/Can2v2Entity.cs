@@ -18,7 +18,6 @@ public class Can2v2Entity
 {
 
 
-
     /// <summary>
     /// 获得/设置 Name
     /// </summary>

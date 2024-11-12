@@ -2,8 +2,6 @@
 // Licensed under the LGPL License, Version 3.0. See License.txt in the project root for license information.
 // Website: https://admin.blazor.zone
 
-using BootstrapAdmin.Web.Core;
-using BootstrapAdmin.Web.Services;
 using Microsoft.AspNetCore.Components.Web;
 
 namespace BootstrapAdmin.Web.Components;

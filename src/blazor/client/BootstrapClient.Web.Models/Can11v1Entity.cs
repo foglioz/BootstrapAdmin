@@ -77,6 +77,13 @@ public class Can11v1Entity
     [AutoGenerateColumn(Sortable = true)]
     [NotNull]
     public string? XYID { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "用户ID")]
+    [AutoGenerateColumn(Sortable = true)]
+    [NotNull]
+    public string? YHID { get; set; }
 
     /// <summary>
     /// 获得/设置 Name

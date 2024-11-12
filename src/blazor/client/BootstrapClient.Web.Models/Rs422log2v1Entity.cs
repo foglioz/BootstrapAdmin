@@ -166,7 +166,7 @@ public class Rs422log2v1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "期望控制流量计算误差值")]
+    [Display(Name = "期望控制流量计算误差")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT114 { get; set; }
     /// <summary>
@@ -208,7 +208,7 @@ public class Rs422log2v1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "当前模式中立即令应答计数")]
+    [Display(Name = "当前模式下立即令应答计数")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT121 { get; set; }
     /// <summary>
@@ -232,25 +232,25 @@ public class Rs422log2v1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "励磁电源电流有效性标志")]
+    [Display(Name = "励磁电源电流有效性标志     ")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT125 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "点火电源电流有效性标志")]
+    [Display(Name = "点火电源电压有效性标志     ")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT126 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "阳极电源有效性标志")]
+    [Display(Name = "阳极电源有效性标志     ")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT127 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "阴极加热电源电流有效性标志")]
+    [Display(Name = "阴极加热电源电流有效性标志 ")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT128 { get; set; }
     /// <summary>
@@ -262,43 +262,43 @@ public class Rs422log2v1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "电源允许故障诊断标志")]
+    [Display(Name = "电源允许故障诊断标志       ")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT130 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "电源可用性标志")]
+    [Display(Name = "电源可用性标志             ")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT131 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "低压传感器数据有效标志")]
+    [Display(Name = "低压传感器数据有效标志            ")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT132 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "贮供流量单元使能 / 屏蔽状态")]
+    [Display(Name = "贮供流量单元使能 / 屏蔽状态 ")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT133 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "比例阀使能状态")]
+    [Display(Name = "比例阀使能状态           ")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT134 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "比例阀有效性标志")]
+    [Display(Name = "比例阀有效性标志          ")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT135 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "低压传感器使能状态")]
+    [Display(Name = "低压传感器使能状态       ")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT136 { get; set; }
     /// <summary>
@@ -328,19 +328,19 @@ public class Rs422log2v1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 进入二次点火故障类型")]
+    [Display(Name = "进入二次点火故障类型")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT141 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 正常点火 / 二次点火")]
+    [Display(Name = "正常点火 / 二次点火            ")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT142 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 二次点火次数")]
+    [Display(Name = "二次点火次数")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT143 { get; set; }
     /// <summary>
@@ -352,7 +352,7 @@ public class Rs422log2v1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "自锁阀自主开关")]
+    [Display(Name = "自锁阀自主开关 ")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT145 { get; set; }
     /// <summary>
@@ -370,7 +370,7 @@ public class Rs422log2v1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "低压传感器诊断使能标志")]
+    [Display(Name = "低压传感器诊断使能标志  ")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT148 { get; set; }
     /// <summary>
@@ -382,19 +382,19 @@ public class Rs422log2v1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 比例阀固定开环控制使能标志")]
+    [Display(Name = "比例阀固定开环控制使能标志")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT150 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 固定控制固定开环控制标志")]
+    [Display(Name = "固定控制固定开环控制标志")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT151 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 固定地址注入成功标志")]
+    [Display(Name = "固定地址注入成功标志  ")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT152 { get; set; }
     /// <summary>
@@ -406,13 +406,13 @@ public class Rs422log2v1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 阳极电流自主闭环开关")]
+    [Display(Name = "阳极电流自主闭环开关  ")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT154 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 微分开关")]
+    [Display(Name = "微分开关")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT155 { get; set; }
     /// <summary>
@@ -424,31 +424,31 @@ public class Rs422log2v1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 自锁阀自主开关序号")]
+    [Display(Name = "自锁阀自主开关序号       ")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT157 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "比例阀回采电流误差异常")]
+    [Display(Name = "比例阀回采电流误差异常 ")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT158 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "比例阀流量调节控制异常")]
+    [Display(Name = "比例阀流量调节控制异常 ")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT159 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "比例阀工作状态")]
+    [Display(Name = "比例阀工作状态             ")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT160 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 触持电源自主关闭")]
+    [Display(Name = "触持电源自主关闭       ")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT161 { get; set; }
     /// <summary>
@@ -460,31 +460,31 @@ public class Rs422log2v1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "阳极电流滤波使能")]
+    [Display(Name = "阳极电流滤波使能       ")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT163 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "低压传感器压力滤波使能")]
+    [Display(Name = "低压传感器压力滤波使能 ")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT164 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 引入积分控制项")]
+    [Display(Name = "引入积分控制项         ")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT165 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 允许比例阀控制输出")]
+    [Display(Name = "允许比例阀控制输出     ")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT166 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 比例阀允许滤波开关")]
+    [Display(Name = "比例阀允许滤波开关     ")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT167 { get; set; }
     /// <summary>
@@ -496,61 +496,61 @@ public class Rs422log2v1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 阳极电流控制使能标志")]
+    [Display(Name = "阳极电流控制使能标志 ")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT169 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 扩张状态滤波发散")]
+    [Display(Name = "扩张状态滤波发散 ")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT170 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 电磁阀1使能 / 屏蔽")]
+    [Display(Name = "电磁阀1使能 / 屏蔽 ")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT171 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 电磁阀2使能 / 屏蔽")]
+    [Display(Name = "电磁阀2使能 / 屏蔽 ")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT172 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 电磁阀3使能 / 屏蔽")]
+    [Display(Name = "电磁阀3使能 / 屏蔽 ")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT173 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 电磁阀1驱动主备状态")]
+    [Display(Name = "电磁阀1驱动主备状态")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT174 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 电磁阀2驱动主备状态")]
+    [Display(Name = "电磁阀2驱动主备状态")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT175 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 电磁阀3驱动主备状态")]
+    [Display(Name = "电磁阀3驱动主备状态")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT176 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 工作子模式异常退出")]
+    [Display(Name = "工作子模式异常退出")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT177 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 保留")]
+    [Display(Name = "保留")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT178 { get; set; }
     /// <summary>
@@ -562,15 +562,9 @@ public class Rs422log2v1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 保留")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? TMT180 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
     [Display(Name = "校验和")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT181 { get; set; }
+    public string? TMT180 { get; set; }
 
 
 

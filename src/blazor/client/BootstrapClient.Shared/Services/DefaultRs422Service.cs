@@ -8,7 +8,6 @@ using BootstrapClient.Web.Shared.Utils;
 using Microsoft.Extensions.Logging;
 using System.Collections.Concurrent;
 using System.Text;
-using System.Threading;
 
 namespace BootstrapClient.Web.Shared.Services;
 
@@ -215,7 +214,7 @@ class DefaultRs422Service : IRs422Service, IDisposable
         return Task.CompletedTask;
     }
 
-
+    private bool _receiveing = false;
 
     private async Task SendItemAsync(IRs4227vEntity item, ITcpClientService client, Rs422lanpz1Entity entry)
     {
@@ -235,10 +234,9 @@ class DefaultRs422Service : IRs422Service, IDisposable
                 XYID = item.XYBH
             });
 
-
             if (item.FHCD > 0)
             {
-                var receiveData = await client.Receive(d => item.FHCD, new CancellationTokenSource(500).Token);
+                var receiveData = await client.Receive(d => item.FHCD, new CancellationTokenSource(2000).Token);
 
                 if (receiveData.Count() == item.FHCD)
                 {
@@ -257,7 +255,7 @@ class DefaultRs422Service : IRs422Service, IDisposable
                     });
 
                     // 解包
-                    _ = Task.Run(() => UnpackageMessage(message.Replace(" ", "")));
+                    UnpackageMessage(message.Replace(" ", ""));
                 }
             }
 
@@ -409,7 +407,7 @@ class DefaultRs422Service : IRs422Service, IDisposable
             var xyid1c0 = rs4222v1Item.XYID;
             if (xyid1c0 == "1")
             {
-                if (binDataString.Length < (rs4222v1Item.bitsLength + rs4222v1Item.bitsStart))//456  152 390
+                if (binDataString.Length < (rs4222v1Item.bitsLength + rs4222v1Item.bitsStart))
                 {
                     return;
                 }
@@ -438,7 +436,7 @@ class DefaultRs422Service : IRs422Service, IDisposable
                 //存储历史LOG记录
 
                 Rs422log2v1Entity log = new();
-                
+
                 log.APID_00C1 = Rs4222v1Items[1].GCZ;
                 log.TB001 = Rs4222v1Items[1].GCZ;
                 log.TB002 = Rs4222v1Items[2].GCZ;
@@ -528,7 +526,7 @@ class DefaultRs422Service : IRs422Service, IDisposable
                 log.TMT178 = Rs4222v1Items[86].GCZ;
                 log.TMT179 = Rs4222v1Items[87].GCZ;
                 log.TMT180 = Rs4222v1Items[88].GCZ;
-                log.TMT181 = Rs4222v1Items[89].GCZ;
+
 
 
 
@@ -571,7 +569,7 @@ class DefaultRs422Service : IRs422Service, IDisposable
                 _rs4224v1Service.Update(Rs4224v1Items);
                 //存储历史LOG记录
                 Rs422log4v1Entity log = new();
-                                
+
                 log.APID_00C3 = Rs4224v1Items[1].GCZ;
                 log.TB001 = Rs4224v1Items[1].GCZ;
                 log.TB002 = Rs4224v1Items[2].GCZ;
@@ -893,7 +891,7 @@ class DefaultRs422Service : IRs422Service, IDisposable
                 try
                 {
                     _callback(_item);
-                    await Task.Delay(_item.LXJG, _rs422cellationTokenSource.Token);
+                    await Task.Delay(_item.Delay, _rs422cellationTokenSource.Token);
                 }
                 catch (OperationCanceledException)
                 {

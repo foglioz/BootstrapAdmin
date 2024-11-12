@@ -259,6 +259,12 @@ public interface IRs4227vEntity
     /// 
     /// </summary>
     int LXJG { get; set; }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    int Delay { get; set; }
+
     /// <summary>
     /// 
     /// </summary>

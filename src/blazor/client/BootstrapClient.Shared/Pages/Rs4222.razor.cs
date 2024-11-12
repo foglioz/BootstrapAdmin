@@ -99,13 +99,13 @@ public partial class Rs4222
     private Task ImportFile(string fileName) => Task.Run(() =>
     {
         using var fs = File.OpenRead(fileName);
-        var rows = fs.Query(startCell: "A2").ToList();
+        var rows = fs.Query(startCell: "A3").ToList();
 
         // 构造 DataTable
         var dt = new DataTable();
         dt.Columns.Add(new DataColumn("SXH", typeof(string)));
         dt.Columns.Add(new DataColumn("SIDN", typeof(string)));
-        dt.Columns.Add(new DataColumn("SNAME", typeof(string)));
+        dt.Columns.Add(new DataColumn("ZLMC", typeof(string)));
         dt.Columns.Add(new DataColumn("Delay", typeof(string)));
         dt.Columns.Add(new DataColumn("TypeH", typeof(string)));
         dt.Columns.Add(new DataColumn("TypeD", typeof(string)));

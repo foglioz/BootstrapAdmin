@@ -29,6 +29,7 @@ namespace Microsoft.Extensions.DependencyInjection
             // 增加采样服务
             services.AddSingleton<ISampleTcpClientService, SamplesTcpClientService>();
             services.AddSingleton<ISampleTcpClientService2, SamplesTcpClientService2>();
+            services.AddSingleton<ISampleTcpClientService3, SamplesTcpClientService3>();
 
             // 增加电磁阀设备服务
             services.AddSingleton<IValveService, DefaultValveService>();

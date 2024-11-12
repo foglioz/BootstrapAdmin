@@ -37,11 +37,13 @@ public interface ICan7v1
     /// <param name="sql"></param>
     /// <returns></returns>
     List<Can7v1Entity> GetAll(Sql sql);
+
     /// <summary>
     /// 
     /// </summary>
     /// <param name="sql"></param>
     void Execute(Sql sql);
+
     /// <summary>
     /// 
     /// </summary>
@@ -49,6 +51,27 @@ public interface ICan7v1
     /// <summary>
     /// 
     /// </summary>
+    void UpdateResetGzzAll();
+    /// <summary>
+    /// 
+    /// </summary>
+    void UpdateGzzAll();
+
+    /// <summary>
+    /// 
+    /// </summary>
     /// <param name="items"></param>
     void Update(List<Can7v1Entity> items);
+    /// <summary>
+    /// 
+    /// </summary>
+    void Truncate();
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="id"></param>
+    /// <param name="val"></param>
+    /// <param name="gzz"></param>
+    void UpdateGZById(int id, bool val,string gzz);
 }

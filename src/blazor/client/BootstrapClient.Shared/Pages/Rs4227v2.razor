@@ -23,12 +23,7 @@
         </div>
     </BodyTemplate>
 </Card>
-<Card HeaderText="通讯协议" class="mb-3">
-    <BodyTemplate>
-       
-        <Select Items="@_rs422daItems" Value="_selectedRs422daItem" OnSelectedItemChanged="OnSelectedItemChanged" ShowLabel="true" DisplayText="通讯协议切换:"></Select> 
-    </BodyTemplate>
-</Card>
+
 @if (_selectedRs422daItem == 1)
 {
     <Card HeaderText="固定地址参数包头信息" class="mb-3">

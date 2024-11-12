@@ -69,6 +69,10 @@ public class SampleItem2
     /// 流量值
     /// </summary>
     public string Value1 { get; set; } = "";
+    /// <summary>
+    /// 流量值
+    /// </summary>
+    public string Value2 { get; set; } = "";
 
     /// <summary>
     /// 气体符号

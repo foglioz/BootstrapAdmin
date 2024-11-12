@@ -1,0 +1,26 @@
+﻿
+<div class="dhll-group">
+        <div class="dhll-item">
+            <div class="me-2">IP地址：@_ip</div>            
+            <Light class="me-3" Color="LightColor"></Light>
+        
+            <Button Size="Size.ExtraSmall" Icon="fa-solid fa-play" Text="开始采集" class="btn-star" Color="Color.Success" OnClick="OnClickStartButton" IsDisabled="@SampleTcpClientService.IsRunning"></Button>
+            <Button Size="Size.ExtraSmall" Icon="fa-solid fa-stop" Text="停止采集" class="btn-stop ms-1" Color="Color.Danger" OnClick="OnClickStopButton" IsDisabled="@(!SampleTcpClientService.IsRunning)"></Button>
+        </div>
+   @*  <div class="dhll-item">
+
+        <div class="me-2">真空计型号：@_xh</div>
+
+    </div> *@
+        <div class="dhll-item">
+
+        
+        <Display Value="@_sampleItem.Value1" ShowLabel="true" DisplayText="B真空管路压力"></Display>
+        <label class="form-label mx-3">pa</label>
+       
+        </div>
+    <div class="dhll-item">
+    <Display Value="@_sampleItem.Value2" ShowLabel="true" DisplayText="B真空大仓压力"></Display>
+    <label class="form-label mx-3">pa</label>
+    </div>
+</div> 

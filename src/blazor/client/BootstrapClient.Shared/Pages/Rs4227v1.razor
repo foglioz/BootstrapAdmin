@@ -2,18 +2,24 @@
 @using BootstrapClient.Web.Shared.Components
 @page "/Rs4227v1"
 
+<Card HeaderText="通讯协议" class="mb-3">
+    <BodyTemplate>
+        <Select Items="@_rs422daItems" Value="_selectedRs422daItem" OnSelectedItemChanged="OnSelectedItemChanged" ShowLabel="true" DisplayText="通讯协议切换:"></Select>
+    </BodyTemplate>
+</Card>
 <Card HeaderText="通讯分组" class="mb-3">
     <BodyTemplate>
         <Select Items="@_rs422packItems" Value="_selectedRs422packItem" OnSelectedItemChanged="OnGroupSelectedItemChanged" ShowLabel="true" DisplayText="通讯通道切换:"></Select>
     </BodyTemplate>
 </Card>
-@*< Card HeaderText="通讯连接" class="mb-3">
+
+<Card HeaderText="通讯连接" class="mb-3">
     <BodyTemplate>
         <div class="row g-3 form-inline row-online">
-            @foreach (var item in _rs422LanConfigs)
+            @foreach (var item in _rs422LanConfigs.Where(i => i.RS422IP == _selectedRs422packItem.Text))
             {
                 <div class="col-12" @key="item">
-                    <label class="form-label">@item.RS422MC (@item.RS422IP:@item.RS422PORT)</label>
+                    <label class="form-label">@item.RS422PFZ @item.RS422MC (@item.RS422IP:@item.RS422PORT)</label>
                     <Light Color="GetColor(item)"></Light>
                     <div class="text-end flex-fill">
                         <Button Size="Size.ExtraSmall" Icon="fa-solid fa-play" Text="连接" class="btn-star" Color="Color.Success" OnClick="() => OnClickStartButton(item)"></Button>
@@ -23,41 +29,19 @@
             }
         </div>
     </BodyTemplate>
-</Card> *@
-<Card HeaderText="通讯连接" class="mb-3">
-    <BodyTemplate>
-        <div class="row g-3 form-inline row-online">
-            @foreach (var item in _rs422LanConfigs.Where(i => i.RS422IP == _selectedRs422packItem.Text))
-            {
-                    <div class="col-12" @key="item">
-                                <label class="form-label">@item.RS422PFZ @item.RS422MC (@item.RS422IP:@item.RS422PORT)</label>
-                        <Light Color="GetColor(item)"></Light>
-                        <div class="text-end flex-fill">
-                            <Button Size="Size.ExtraSmall" Icon="fa-solid fa-play" Text="连接" class="btn-star" Color="Color.Success" OnClick="() => OnClickStartButton(item)"></Button>
-                            <Button Size="Size.ExtraSmall" Icon="fa-solid fa-stop" Text="断开" class="btn-stop ms-1" Color="Color.Danger" OnClick="() => OnClickStopButton(item)"></Button>
-                        </div>
-                    </div>
-            }
-        </div>
-    </BodyTemplate>
 </Card>
 
-<Card HeaderText="通讯协议" class="mb-3">
-    <BodyTemplate>
-        <Select Items="@_rs422daItems" Value="_selectedRs422daItem" OnSelectedItemChanged="OnSelectedItemChanged" ShowLabel="true" DisplayText="通讯协议切换:"></Select>
-    </BodyTemplate>
-</Card>
 
 <div class="main">
     <div class="main-left">
         <Card HeaderText="指令控制菜单">
-            <BodyTemplate >
+            <BodyTemplate>
                 <Tab IsCard="true">
                     <TabItem Text="全部指令">
                         <div class="mb-2">
                             <BootstrapInputGroup>
                                 <BootstrapInput @bind-Value="@searchText"></BootstrapInput>
-                                <Button Text="清除"  Color="Color.Success" OnClick="OnReset"></Button>
+                                <Button Text="清除" Color="Color.Success" OnClick="OnReset"></Button>
                                 <Button Text="搜索" OnClick="OnSearch"></Button>
                             </BootstrapInputGroup>
                         </div>
@@ -99,7 +83,7 @@
                             <BootstrapInput Value="@_currentItem.SIDN" readonly ShowLabel="true" DisplayText="指令代码"></BootstrapInput>
                         </div>
                         <div class="col-12 col-sm-6">
-                            <BootstrapInput Value="@_currentItem.ZLC" readonly ShowLabel="true" DisplayText="指令编码"></BootstrapInput>
+                            <BootstrapInput @bind-Value="@_zlc"  ShowLabel="true" DisplayText="指令编码"></BootstrapInput>
                         </div>
                         <div class="col-12 col-sm-6">
                             <BootstrapInput Value="@_currentItem.MessageLength" readonly ShowLabel="true" DisplayText="预计返回长度"></BootstrapInput>
@@ -110,7 +94,7 @@
                         <div class="col-12 col-sm-6">
                             <BootstrapInput Value="@_currentItem.XYBH" readonly ShowLabel="true" DisplayText="通讯协议ID"></BootstrapInput>
                         </div>
-                        
+
                         <div class="col-12 col-sm-6">
                             <BootstrapInput Value="@_currentItem.BTBBSW" readonly ShowLabel="true" DisplayText="包头标识"></BootstrapInput>
                         </div>
@@ -133,7 +117,7 @@
                         <div class="col-12">
                             <Textarea Value="@_showValue" readonly ShowLabel="true" DisplayText="组包指令码" rows="3"></Textarea>
                         </div>
-                        
+
                         <div class="col-12 col-sm-6">
                             <BootstrapInput Value="@_currentItem.Delay" readonly ShowLabel="true" DisplayText="轮询间隔"></BootstrapInput>
                         </div>
@@ -152,13 +136,13 @@
                                     @RenderItem(context)
                                 </ItemTemplate>
                             </Console>
-                        </div> 
+                        </div>
                     </div>
                 }
             </BodyTemplate>
         </Card>
     </div>
-</div> 
+</div>
 
 <Table TItem="BootstrapClient.DataAccess.Models.Rs4227v1Entity" IsStriped="false" IsBordered="true" AutoRefreshInterval="2000" IsAutoRefresh="true"
        CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" IsExtendButtonsInRowHeader="true" PageItemsSource="new int [] {200 }"

@@ -252,6 +252,7 @@ class DefaultPIDService(
     /// <param name="calibrationId"></param>
     /// <param name="sensorName"></param>
     /// <returns></returns>
+    /// PID自动控制
     public async Task Log(int calibrationId, string sensorName)
     {
         var items = Ckbd1Service.GetAll();
@@ -296,7 +297,9 @@ class DefaultPIDService(
             {
                 var sampleValue = SampleTcpClientService.GetValue();//获取压传值通过服务
                 var udpDeviceValue = _udpClientService.GetData(updItem);
-                Log2(bddaEntity, xzcs, sampleValue, udpDeviceValue);
+                // 获取回采电流值
+                await ReadCurrentValuesCur(_logCancellationTokenSource.Token);
+                Log2(bddaEntity, xzcs, sampleValue, udpDeviceValue, CurrentValue);//获取比例阀电流值
                 await Task.Delay(SetCycleValue, _logCancellationTokenSource.Token);
             }
             catch (OperationCanceledException) { }
@@ -475,8 +478,16 @@ class DefaultPIDService(
             }
         }
     }
-
-
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="item"></param>
+    /// <param name="bddaEntity"></param>
+    /// <param name="xzcs"></param>
+    /// <param name="sampleValue"></param>
+    /// <param name="pidcv"></param>
+    /// <param name="udpDeviceValue"></param>
+    /// 自动PID存储
     private void Log1(Ckbd1Entity item, Bdda1Entity bddaEntity, string xzcs, SampleItem sampleValue, float pidcv, UdpDeviceItem udpDeviceValue)
     {
         // 保存主日志
@@ -530,8 +541,16 @@ class DefaultPIDService(
             TIME = DateTime.Now
         });
     }
-
-    private void Log2(Bdda1Entity bddaEntity, string xzcs, SampleItem sampleValue, UdpDeviceItem udpDeviceValue)
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="bddaEntity"></param>
+    /// <param name="xzcs"></param>
+    /// <param name="sampleValue"></param>
+    /// <param name="udpDeviceValue"></param>
+    /// <param name="currentValue"></param>
+    /// 手动存储
+    private void Log2(Bdda1Entity bddaEntity, string xzcs, SampleItem sampleValue, UdpDeviceItem udpDeviceValue, string currentValue)
     {
         // 保存主日志
         logService.Save(new Pidcjlog1Entity()
@@ -541,8 +560,9 @@ class DefaultPIDService(
             CPDH = bddaEntity.CPDH,
             CPBM = bddaEntity.CPBM,
             PIDOption = xzcs,//传感器名字
+            PIDOptionCurrentValue = currentValue,
             GYKP = sampleValue.Pressure,
-            DYKP1 = $"{udpDeviceValue.LowPressure1}",
+            DYKP1 = udpDeviceValue.LowPressure1,
             DYKP2 = udpDeviceValue.LowPressure2,
             GYMV = udpDeviceValue.HighPressureVoltage1,
             DYMV1 = udpDeviceValue.LowPressureVoltage1,

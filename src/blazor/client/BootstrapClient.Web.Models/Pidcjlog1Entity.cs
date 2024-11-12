@@ -41,7 +41,7 @@ public class Pidcjlog1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "比例阀回采电流（mA）")]    
+    [Display(Name = "比例阀回采电流（A）")]    
 
     public string? PIDOptionCurrentValue { get; set; }
     /// <summary>
@@ -118,7 +118,7 @@ public class Pidcjlog1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "压传高压（mV）")]
+    [Display(Name = "压传高压（V）")]
      
     public string? GYMV { get; set; }
 
@@ -126,14 +126,14 @@ public class Pidcjlog1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "压传低压1（mV）")]
+    [Display(Name = "压传低压1（V）")]
      
     public string? DYMV1 { get; set; }
 
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "压传低压2（mV）")]
+    [Display(Name = "压传低压2（V）")]
      
     public string? DYMV2 { get; set; }
 

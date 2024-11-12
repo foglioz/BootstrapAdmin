@@ -200,8 +200,8 @@ public partial class Rs4222v1
 
                             var topdata = fhzall[0..18];
                             var len = fhzall[18..24];
-                            var data = fhzall[24..228];
-                            var jyh = fhzall[228..];
+                            var data = fhzall[24..189];
+                            var jyh = fhzall[189..];
                             ////根据分组继续拆分
 
                             ////data 提取所有数据位组合

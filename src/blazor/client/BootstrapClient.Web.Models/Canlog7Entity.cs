@@ -26,6 +26,14 @@ public class Canlog7Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
+    [Display(Name = "时间戳")]
+    [AutoGenerateColumn(Sortable = true)]
+    public DateTime Time { get; set; }
+
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
     [Display(Name = "应用过程标识")]
     [AutoGenerateColumn(Sortable = true)]
     public string? APID_00C1 { get; set; }
@@ -56,28 +64,36 @@ public class Canlog7Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "主备份表示")]
+    [Display(Name = "CAN通道号")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT802 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "设备工作状态")]
+    [Display(Name = "PPU工作状态")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT803 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "巡检包发送计数")]
+    [Display(Name = "备用")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT804 { get; set; }
-
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "时间戳")]
+    [Display(Name = "巡检包发送计数")]
     [AutoGenerateColumn(Sortable = true)]
-    public DateTime Time { get; set; }
+    public string? TMT805 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "校验和")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT806 { get; set; }
+
+
+
 
 
 

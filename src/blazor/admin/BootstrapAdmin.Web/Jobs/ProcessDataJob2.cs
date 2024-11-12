@@ -4,14 +4,14 @@
 
 using BootstrapAdmin.DataAccess.PetaPoco.Services;
 using Longbow.Tasks;
-using System.Diagnostics.Eventing.Reader;
 
 namespace BootstrapAdmin.Web.Jobs;
 
 /// <summary>
 /// 
 /// </summary>
-public class ProcessDataJob2 : ITask{
+public class ProcessDataJob2 : ITask
+{
     private IDBManager DBManager { get; set; }
     private ILogger<ProcessDataJob2> Logger { get; set; }
     /// <summary>

@@ -183,7 +183,7 @@ public partial class Can3v1
 
     private async Task OnClickStartButton(Canlanpz1Entity item) //连接串口
     {
-        await CanService.ConnectAsync(item);
+        await CanService.ConnectAsync(item, _selectedCandaItem.Value);
         _canRunning = true;
     }
 
@@ -374,9 +374,7 @@ public partial class Can3v1
                 List<string> segs1 = MessageHelper.SplitHexString($"{zlsj}", 2);
                 zlsj = string.Join(" ", segs1);
             }
-               
-
-
+          
         }
 
         if (zlcd == "02")
@@ -415,7 +413,7 @@ public partial class Can3v1
         }
         else if (zlcd == "03")
         {
-            if (xybh == "2")
+            if (xybh == "2"|| xybh == "6" )
             {
                 if (!zlsj.Contains(' ') && int.TryParse(zlsj, out var d))
                 {
@@ -432,11 +430,25 @@ public partial class Can3v1
         }
         else if (zlcd == "04")
         {
+            if (xybh == "3")
+            {
 
+                if (!zlsj.Contains(' ') && int.TryParse(zlsj, out var d))
+                {
+                    zlsj = d.ToString("X2");
+                }
+                zlsj = string.Join(' ', MessageHelper.SplitHexString(zlsj.Replace(" ", "").PadLeft(4, '0'), 2));
+
+                var message = "06 00 00 " + _currentItem.CANID + " " + _currentItem.APID + " " + _currentItem.ZLDM + " " + zlsj + " 00 00 00 00 ";
+
+
+                _value = message;
+
+            }
         }
         else if (zlcd == "05")
         {
-            if (xybh == "2")
+            if (xybh == "2" || xybh == "6")
             {
 
                 if (!zlsj.Contains(' ') && int.TryParse(zlsj, out var d))
@@ -501,6 +513,8 @@ public partial class Can3v1
 
                     _value = message + " " + sumstring[0].ToUpper() + " 00 00 00 00 00";
                 }
+               
+
 
                 else if (xybh == "5")
                 {
@@ -530,7 +544,182 @@ public partial class Can3v1
                 }
 
 
+                else if (xybh == "3")
+                {
+                    var ljcs = Convert.ToString(_currentItem.ZLLJCS, 16).PadLeft(3, '0');
+                    List<string> segs = MessageHelper.SplitHexString($"{_currentItem.ZLBBS}{ljcs}", 2);
+                    ljcs = string.Join(" ", segs);
+                    var csfhzcd = (14).ToString("X2").PadLeft(4, '0');
 
+
+                    //var zlcd1 = (datasegs.Count / 2 + 2).ToString("X2").PadLeft(4, '0');
+                    List<string> stringarrycsfhzcd = MessageHelper.SplitHexString(csfhzcd.Replace(" ", ""), 2);
+                    var stringarrycsfhzcd1 = string.Join(" ", stringarrycsfhzcd);
+                    //var message = "08" + " 00 00 " + _currentItem.CANFHID1 + " " + stringarrycsfhzcd1 + _currentItem.ZLFHZCD + " " + _currentItem.APID + " " + ljcs + " " + _currentItem.ZLBCD + " 08" + " 00 00 " + _currentItem.CANFHID3 + " " + _currentItem.ZLDM + " " + zlsj;
+                    var message = "08" + " 00 00 " + _currentItem.CANFHID1 + " "  + _currentItem.ZLFHZCD + " " + _currentItem.APID + " " + "00 00" + " " + _currentItem.ZLBCD + " 06" + " 00 00 " + _currentItem.CANFHID3 + " " + _currentItem.ZLDM + " " + zlsj;
+                    var messagejyh = _currentItem.APID + " " + "00 00" + " " + _currentItem.ZLBCD + " " + _currentItem.ZLDM + " " + zlsj;
+                    List<string> stringarry3 = MessageHelper.SplitHexString(messagejyh.Replace(" ", ""), 4);
+                    int sum = 0;
+                    foreach (string arrayElement in stringarry3)
+                    {
+                        sum += Convert.ToInt16(arrayElement, 16);
+                    }
+                    sum = ~sum;
+                    sum &= 0xFFFF;
+                    string stringsum = Convert.ToString(sum, 16).ToUpper().PadLeft(4, '0');
+                    List<string> sumstring = MessageHelper.SplitHexString(stringsum, 2);
+                    _value = message + " " + sumstring[0].ToUpper() + " " + sumstring[1].ToUpper() + " 00 00";
+                }
+
+
+
+
+                else
+                {
+                    var ljcs = Convert.ToString(_currentItem.ZLLJCS, 16).PadLeft(3, '0');
+                    List<string> segs = MessageHelper.SplitHexString($"{_currentItem.ZLBBS}{ljcs}", 2);
+                    ljcs = string.Join(" ", segs);
+                    var message = "08" + " 00 00 " + _currentItem.CANFHID1 + " " + _currentItem.ZLFHZCD + " " + _currentItem.APID + " " + ljcs + " " + _currentItem.ZLBCD + " 08" + " 00 00 " + _currentItem.CANFHID3 + " " + _currentItem.ZLDM + " " + zlsj;
+                    var messagejyh = _currentItem.APID + " " + ljcs + " " + _currentItem.ZLBCD + " " + _currentItem.ZLDM + " " + zlsj;
+                    List<string> stringarry3 = MessageHelper.SplitHexString(messagejyh.Replace(" ", ""), 4);
+                    int sum = 0;
+                    foreach (string arrayElement in stringarry3)
+                    {
+                        sum += Convert.ToInt16(arrayElement, 16);
+                    }
+                    sum = ~sum;
+                    sum &= 0xFFFF;
+                    string stringsum = Convert.ToString(sum, 16).ToUpper().PadLeft(4, '0');
+                    List<string> sumstring = MessageHelper.SplitHexString(stringsum, 2);
+                    _value = message + " " + sumstring[0].ToUpper() + " " + sumstring[1].ToUpper() ;
+                }
+
+
+
+
+            }
+            else
+            {
+                var ljcs = Convert.ToString(_currentItem.ZLLJCS, 16).PadLeft(3, '0');
+                List<string> segs = MessageHelper.SplitHexString($"{_currentItem.ZLBBS}{ljcs}", 2);
+                ljcs = string.Join(" ", segs);
+                var message = "08" + " 00 00 " + _currentItem.CANFHID1 + " " + _currentItem.ZLFHZCD + " " + _currentItem.APID + " " + "00 00" + " " + _currentItem.ZLBCD + " 08" + " 00 00 " + _currentItem.CANFHID3 + " " + _currentItem.ZLDM + " " + zlsj;
+                var messagejyh = _currentItem.APID + " " + "00 00" + " " + _currentItem.ZLBCD + " " + _currentItem.ZLDM + " " + zlsj;
+                List<string> stringarry3 = MessageHelper.SplitHexString(messagejyh.Replace(" ", ""), 4);
+                int sum = 0;
+                foreach (string arrayElement in stringarry3)
+                {
+                    sum += Convert.ToInt16(arrayElement, 16);
+                }
+                sum = ~sum;
+                sum &= 0xFFFF;
+                string stringsum = Convert.ToString(sum, 16).ToUpper().PadLeft(4, '0');
+                List<string> sumstring = MessageHelper.SplitHexString(stringsum, 2);
+                _value = message + " " + sumstring[0].ToUpper() + " " + sumstring[1].ToUpper();
+            }
+        }
+        else if (zlcd == "07")
+        {
+            if (kqjs)
+            {
+
+                if (canfhid1 == "84 00 00 60 72")
+                {
+                    var ljcs = Convert.ToString(_currentItem.ZLLJCS, 16).PadLeft(3, '0');
+                    List<string> segs = MessageHelper.SplitHexString($"{_currentItem.ZLBBS}{ljcs}", 2);
+                    ljcs = string.Join(" ", segs);
+                    var message = _currentItem.CANFHID1 + " " + _currentItem.CANTBZ + " " + _currentItem.CANFSZ + " " + zlsj + " 00 00 00";
+
+
+                    _value = message;
+
+
+                }
+                else if (canfhid1 == "88 0F 00 60 72")
+                {
+                    var ljcs = Convert.ToString(_currentItem.ZLLJCS, 16).PadLeft(3, '0');
+                    List<string> segs = MessageHelper.SplitHexString($"{_currentItem.ZLBBS}{ljcs}", 2);
+                    ljcs = string.Join(" ", segs);
+
+
+                    if (!zlsj.Contains(' ') && int.TryParse(zlsj, out var d))
+                    {
+                        zlsj = d.ToString("X2");
+                    }
+                    zlsj = string.Join(' ', MessageHelper.SplitHexString(zlsj.Replace(" ", "").PadLeft(4, '0'), 2));
+                    var message = _currentItem.CANFHID1 + " " + _currentItem.CANTBZ + " " + _currentItem.CANFSZ + " " + _currentItem.ZLCD + " " + _currentItem.ZLDM + " 00 00" + " " + _currentItem.CANFHID3 + " " + zlsj;
+
+                    var messagejyh = _currentItem.CANFSZ + " " + _currentItem.ZLCD + " " + _currentItem.ZLDM + " " + zlsj;
+                    List<string> stringarry3 = MessageHelper.SplitHexString(messagejyh.Replace(" ", ""), 2);
+
+                    int sum = 0;
+                    foreach (string arrayElement in stringarry3)
+                    {
+                        sum ^= Convert.ToInt16(arrayElement, 16);
+                    }
+
+                    sum &= 0xFF;
+                    string stringsum = Convert.ToString(sum, 16).ToUpper().PadLeft(2, '0');
+                    List<string> sumstring = MessageHelper.SplitHexString(stringsum, 2);
+
+
+                    _value = message + " " + sumstring[0].ToUpper() + " 00 00 00 00 00";
+                }
+
+                else if (xybh == "1")
+                {
+                    var ljcs = Convert.ToString(_currentItem.ZLLJCS, 16).PadLeft(3, '0');
+                    List<string> segs = MessageHelper.SplitHexString($"{_currentItem.ZLBBS}{ljcs}", 2);
+                    ljcs = string.Join(" ", segs);
+                    var csfhzcd = (14).ToString("X2").PadLeft(4, '0');
+
+
+                    //var zlcd1 = (datasegs.Count / 2 + 2).ToString("X2").PadLeft(4, '0');
+                    List<string> stringarrycsfhzcd = MessageHelper.SplitHexString(csfhzcd.Replace(" ", ""), 2);
+                    var stringarrycsfhzcd1 = string.Join(" ", stringarrycsfhzcd);
+
+                    var message = "08" + " 00 00 " + _currentItem.CANFHID1 + " " + stringarrycsfhzcd1 + _currentItem.ZLFHZCD + " " + _currentItem.APID + " " + ljcs + " " + _currentItem.ZLBCD + " 08" + " 00 00 " + _currentItem.CANFHID3 + " " + _currentItem.ZLDM + " " + zlsj;
+                    var messagejyh = _currentItem.APID + " " + ljcs + " " + _currentItem.ZLBCD + " " + _currentItem.ZLDM + " " + zlsj;
+                    List<string> stringarry3 = MessageHelper.SplitHexString(messagejyh.Replace(" ", ""), 4);
+                    int sum = 0;
+                    foreach (string arrayElement in stringarry3)
+                    {
+                        sum += Convert.ToInt16(arrayElement, 16);
+                    }
+                    sum = ~sum;
+                    sum &= 0xFFFF;
+                    string stringsum = Convert.ToString(sum, 16).ToUpper().PadLeft(4, '0');
+                    List<string> sumstring = MessageHelper.SplitHexString(stringsum, 2);
+                    _value = message + " " + sumstring[0].ToUpper() + " " + sumstring[1].ToUpper();
+                }
+
+
+                else if (xybh == "3")
+                {
+                    var ljcs = Convert.ToString(_currentItem.ZLLJCS, 16).PadLeft(3, '0');
+                    List<string> segs = MessageHelper.SplitHexString($"{_currentItem.ZLBBS}{ljcs}", 2);
+                    ljcs = string.Join(" ", segs);
+                    var csfhzcd = (14).ToString("X2").PadLeft(4, '0');
+
+
+                    //var zlcd1 = (datasegs.Count / 2 + 2).ToString("X2").PadLeft(4, '0');
+                    List<string> stringarrycsfhzcd = MessageHelper.SplitHexString(csfhzcd.Replace(" ", ""), 2);
+                    var stringarrycsfhzcd1 = string.Join(" ", stringarrycsfhzcd);
+                    //var message = "08" + " 00 00 " + _currentItem.CANFHID1 + " " + stringarrycsfhzcd1 + _currentItem.ZLFHZCD + " " + _currentItem.APID + " " + ljcs + " " + _currentItem.ZLBCD + " 08" + " 00 00 " + _currentItem.CANFHID3 + " " + _currentItem.ZLDM + " " + zlsj;
+                    var message = "08" + " 00 00 " + _currentItem.CANFHID1 + " " + _currentItem.ZLFHZCD + " " + _currentItem.APID + " " + "00 00" + " " + _currentItem.ZLBCD + " 08" + " 00 00 " + _currentItem.CANFHID3 + " " + _currentItem.ZLDM + " " + zlsj;
+                    var messagejyh = _currentItem.APID + " " + "00 00" + " " + _currentItem.ZLBCD + " " + _currentItem.ZLDM + " " + zlsj;
+                    List<string> stringarry3 = MessageHelper.SplitHexString(messagejyh.Replace(" ", ""), 4);
+                    int sum = 0;
+                    foreach (string arrayElement in stringarry3)
+                    {
+                        sum += Convert.ToInt16(arrayElement, 16);
+                    }
+                    sum = ~sum;
+                    sum &= 0xFFFF;
+                    string stringsum = Convert.ToString(sum, 16).ToUpper().PadLeft(4, '0');
+                    List<string> sumstring = MessageHelper.SplitHexString(stringsum, 2);
+                    _value = message + " " + sumstring[0].ToUpper() + " " + sumstring[1].ToUpper();
+                }
 
 
 
@@ -583,15 +772,15 @@ public partial class Can3v1
             if (kqjs)
             {
 
-                if (xybh != "5")
+                if (xybh == "1")
                 {
                     var ljcs = Convert.ToString(_currentItem.ZLLJCS, 16).PadLeft(3, '0');
                     List<string> segs = MessageHelper.SplitHexString($"{_currentItem.ZLBBS}{ljcs}", 2);
                     ljcs = string.Join(" ", segs);
 
-                    var message = "08" + " 00 00 " + _currentItem.CANFHID1 + " " + _currentItem.ZLFHZCD + " " + _currentItem.APID + " " + ljcs + " " + _currentItem.ZLBCD + " 08" + " 00 00 " + _currentItem.CANFHID2 + " " + _currentItem.ZLDM + " " + _currentItem.ZLSJ + " 02" + " 00 00 " + _currentItem.CANFHID3;
+                    var message = "08" + " 00 00 " + _currentItem.CANFHID1 + " " + _currentItem.ZLFHZCD + " " + _currentItem.APID + " " + ljcs + " " + _currentItem.ZLBCD + " 08" + " 00 00 " + _currentItem.CANFHID2 + " " + _currentItem.ZLDM + " " + zlsj + " 02" + " 00 00 " + _currentItem.CANFHID3;
 
-                    var messagejyh = _currentItem.APID + " " + ljcs + " " + _currentItem.ZLBCD + " " + _currentItem.ZLDM + " " + _currentItem.ZLSJ;
+                    var messagejyh = _currentItem.APID + " " + ljcs + " " + _currentItem.ZLBCD + " " + _currentItem.ZLDM + " " + zlsj;
 
                     List<string> stringarry3 = MessageHelper.SplitHexString(messagejyh.Replace(" ", ""), 4);
 
@@ -607,6 +796,37 @@ public partial class Can3v1
                     _value = message + " " + sumstring[0].ToUpper() + " " + sumstring[1].ToUpper() + " 00 00 00 00 00 00";
 
                 }
+                else if (xybh == "3")
+                {
+
+
+                    var ljcs = Convert.ToString(_currentItem.ZLLJCS, 16).PadLeft(3, '0');
+                    List<string> segs = MessageHelper.SplitHexString($"{_currentItem.ZLBBS}{ljcs}", 2);
+                    ljcs = string.Join(" ", segs);
+                    var csfhzcd = (16).ToString("X2").PadLeft(4, '0');
+
+
+                    //var zlcd1 = (datasegs.Count / 2 + 2).ToString("X2").PadLeft(4, '0');
+                    List<string> stringarrycsfhzcd = MessageHelper.SplitHexString(csfhzcd.Replace(" ", ""), 2);
+                    var stringarrycsfhzcd1 = string.Join(" ", stringarrycsfhzcd);
+
+                    var message = "08" + " 00 00 " + _currentItem.CANFHID1 + " " + stringarrycsfhzcd1 + " " + _currentItem.APID + " " + ljcs + " " + _currentItem.ZLBCD + " 08" + " 00 00 " + _currentItem.CANFHID2 + " " + _currentItem.ZLDM + " " + zlsj;
+                    var messagejyh = _currentItem.APID + " " + ljcs + " " + _currentItem.ZLBCD + " " + _currentItem.ZLDM + " " + zlsj;
+                    List<string> stringarry3 = MessageHelper.SplitHexString(messagejyh.Replace(" ", ""), 4);
+                    int sum = 0;
+                    foreach (string arrayElement in stringarry3)
+                    {
+                        sum += Convert.ToInt16(arrayElement, 16);
+                    }
+                    sum = ~sum;
+                    sum &= 0xFFFF;
+                    string stringsum = Convert.ToString(sum, 16).ToUpper().PadLeft(4, '0');
+                    List<string> sumstring = MessageHelper.SplitHexString(stringsum, 2);
+                    _value = message + " 02" + " 00 00 " + _currentItem.CANFHID3 + " " + sumstring[0].ToUpper() + " " + sumstring[1].ToUpper() + " 00 00 00 00 00 00";
+
+                }
+
+
                 else if (xybh == "5")
                 {
 
@@ -636,6 +856,36 @@ public partial class Can3v1
                     _value = message + " 02" + " 00 00 "+ _currentItem.CANFHID3 + " " + sumstring[0].ToUpper() + " " + sumstring[1].ToUpper() + " 00 00 00 00 00 00";
 
                 }
+
+
+                else  
+                {
+                    var ljcs = Convert.ToString(_currentItem.ZLLJCS, 16).PadLeft(3, '0');
+                    List<string> segs = MessageHelper.SplitHexString($"{_currentItem.ZLBBS}{ljcs}", 2);
+                    ljcs = string.Join(" ", segs);
+
+                    var message = "08" + " 00 00 " + _currentItem.CANFHID1 + " " + _currentItem.ZLFHZCD + " " + _currentItem.APID + " " + ljcs + " " + _currentItem.ZLBCD + " 08" + " 00 00 " + _currentItem.CANFHID2 + " " + _currentItem.ZLDM + " " + _currentItem.ZLSJ + " 02" + " 00 00 " + _currentItem.CANFHID3;
+
+                    var messagejyh = _currentItem.APID + " " + ljcs + " " + _currentItem.ZLBCD + " " + _currentItem.ZLDM + " " + _currentItem.ZLSJ;
+
+                    List<string> stringarry3 = MessageHelper.SplitHexString(messagejyh.Replace(" ", ""), 4);
+
+                    int sum = 0;
+                    foreach (string arrayElement in stringarry3)
+                    {
+                        sum += Convert.ToInt32(arrayElement, 16);
+                    }
+                    sum = ~sum;
+                    sum &= 0xFFFF;
+                    string stringsum = Convert.ToString(sum, 16).ToUpper().PadLeft(4, '0');
+                    List<string> sumstring = MessageHelper.SplitHexString(stringsum, 2);
+                    _value = message + " " + sumstring[0].ToUpper() + " " + sumstring[1].ToUpper() + " 00 00 00 00 00 00";
+
+                }
+
+
+
+
 
             }
             

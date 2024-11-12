@@ -1,0 +1,23 @@
+﻿@using BootstrapClient.Web.Core
+@using BootstrapClient.Web.Shared.Components
+@page "/Cangddzcszr1v6"
+
+<Table TItem="BootstrapClient.DataAccess.Models.Cangddzcszr1v6Entity" IsPagination="true" IsStriped="true" IsBordered="true"
+       CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" PageItemsSource="new int [] { 10, 20, 40, 80,1000,20000,30000,40000}"
+       ShowSearch="true" ShowAdvancedSearch="true" IsFixedHeader="false" ShowColumnList="true" class="table-mesh" ShowExtendButtons="true" IsMultipleSelect="true"
+       ShowToolbar="true" ShowAddButton="true" ShowEditButton="true" ShowDeleteButton="true" OnSaveAsync="OnSaveAsync" OnQueryAsync="@OnQueryAsync" ShowExportButton="true" @ref="TableCangddzcszr1v6">
+    <CustomerSearchTemplate>
+        @if (context is Cangddzcszr1v6SearchModel searchModel)
+        {
+            <Cangddzcszr1v6Search @bind-Value="@searchModel"></Cangddzcszr1v6Search>
+        }
+    </CustomerSearchTemplate>
+    <TableExtensionToolbarTemplate>
+        <a href="../tools/gudingdizhi1.xlsx" class="btn btn-secondary" target="_blank"><i class="fa fa-file"></i><span>模板下载</span></a>
+        <ButtonUpload TValue="string" BrowserButtonText="参数导入" ShowUploadFileList="false" BrowserButtonClass="btn-secondary" OnChange="OnClickImportButton" />
+
+    </TableExtensionToolbarTemplate>
+    <ExportButtonDropdownTemplate>
+        <DownloadDropdown Context="context" ExportExcelAsync="ExportExcelAsync" DownloadFileName="@FileName" />
+    </ExportButtonDropdownTemplate>
+</Table>

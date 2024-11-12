@@ -57,7 +57,7 @@ internal class Cangddzcszrbt1v5Service : ICangddzcszrbt1v5
     public void Truncate()
     {
         using var db = DBManager.CreateClient();
-        db.Execute("truncate table Cangddzcszrbt");
+        db.Execute("truncate table Cangddzcszrbt5");
     }
     public bool DeleteAsync(IEnumerable<Cangddzcszrbt1v5Entity> items)
     {

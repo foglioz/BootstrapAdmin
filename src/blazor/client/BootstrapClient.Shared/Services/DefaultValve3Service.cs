@@ -86,28 +86,101 @@ class DefaultValve3Service(ILogger<DefaultValve3Service> logger) : IValveService
             //氪气电磁阀1  KGBH 3
              flag = binary.Substring(77, 1);
             ValveStateCache.AddOrUpdate(3, flag == "1", (i, v) => flag == "1");
-
-            //电磁阀1  KGBH 12
-            flag = binary.Substring(68, 1);
+            flag = binary.Substring(76, 1);
+            ValveStateCache.AddOrUpdate(4, flag == "1", (i, v) => flag == "1");
+            flag = binary.Substring(75, 1);
+            ValveStateCache.AddOrUpdate(5, flag == "1", (i, v) => flag == "1");
+            flag = binary.Substring(74, 1);
             ValveStateCache.AddOrUpdate(6, flag == "1", (i, v) => flag == "1");
-            //电磁阀1  KGBH 13
-            flag = binary.Substring(67, 1);
+            flag = binary.Substring(73, 1);
             ValveStateCache.AddOrUpdate(7, flag == "1", (i, v) => flag == "1");
-            //电磁阀1  KGBH 14
-            flag = binary.Substring(66, 1);
+            flag = binary.Substring(72, 1);
             ValveStateCache.AddOrUpdate(8, flag == "1", (i, v) => flag == "1");
-            //电磁阀1  KGBH 15
-            flag = binary.Substring(65, 1);
+            flag = binary.Substring(71, 1);
             ValveStateCache.AddOrUpdate(9, flag == "1", (i, v) => flag == "1");
-            //电磁阀1  KGBH 16
-            flag = binary.Substring(64, 1);
-            ValveStateCache.AddOrUpdate(10, flag == "1", (i, v) => flag == "1");
-            //真空泵  KGBH 10
             flag = binary.Substring(70, 1);
+            ValveStateCache.AddOrUpdate(10, flag == "1", (i, v) => flag == "1");
+            flag = binary.Substring(69, 1);
             ValveStateCache.AddOrUpdate(11, flag == "1", (i, v) => flag == "1");
-            //小真空泵  KGBH 17
-            flag = binary.Substring(63, 1);
+            flag = binary.Substring(68, 1);
             ValveStateCache.AddOrUpdate(12, flag == "1", (i, v) => flag == "1");
+            flag = binary.Substring(67, 1);
+            ValveStateCache.AddOrUpdate(13, flag == "1", (i, v) => flag == "1");
+            flag = binary.Substring(66, 1);
+            ValveStateCache.AddOrUpdate(14, flag == "1", (i, v) => flag == "1");
+            flag = binary.Substring(65, 1);
+            ValveStateCache.AddOrUpdate(15, flag == "1", (i, v) => flag == "1");
+            flag = binary.Substring(64, 1);
+            ValveStateCache.AddOrUpdate(16, flag == "1", (i, v) => flag == "1");
+            flag = binary.Substring(63, 1);
+            ValveStateCache.AddOrUpdate(17, flag == "1", (i, v) => flag == "1");
+            flag = binary.Substring(62, 1);
+            ValveStateCache.AddOrUpdate(18, flag == "1", (i, v) => flag == "1");
+            flag = binary.Substring(61, 1);
+            ValveStateCache.AddOrUpdate(19, flag == "1", (i, v) => flag == "1");
+            flag = binary.Substring(60, 1);
+            ValveStateCache.AddOrUpdate(20, flag == "1", (i, v) => flag == "1");
+            flag = binary.Substring(59, 1);
+            ValveStateCache.AddOrUpdate(21, flag == "1", (i, v) => flag == "1");
+            flag = binary.Substring(58, 1);
+            ValveStateCache.AddOrUpdate(22, flag == "1", (i, v) => flag == "1");
+            flag = binary.Substring(57, 1);
+            ValveStateCache.AddOrUpdate(23, flag == "1", (i, v) => flag == "1");
+            flag = binary.Substring(56, 1);
+            ValveStateCache.AddOrUpdate(24, flag == "1", (i, v) => flag == "1");
+            flag = binary.Substring(55, 1);
+            ValveStateCache.AddOrUpdate(25, flag == "1", (i, v) => flag == "1");
+            flag = binary.Substring(54, 1);
+            ValveStateCache.AddOrUpdate(26, flag == "1", (i, v) => flag == "1");
+            flag = binary.Substring(53, 1);
+            ValveStateCache.AddOrUpdate(27, flag == "1", (i, v) => flag == "1");
+            flag = binary.Substring(52, 1);
+            ValveStateCache.AddOrUpdate(28, flag == "1", (i, v) => flag == "1");
+            flag = binary.Substring(51, 1);
+            ValveStateCache.AddOrUpdate(29, flag == "1", (i, v) => flag == "1");
+            flag = binary.Substring(50, 1);
+            ValveStateCache.AddOrUpdate(30, flag == "1", (i, v) => flag == "1");
+            flag = binary.Substring(49, 1);
+            ValveStateCache.AddOrUpdate(31, flag == "1", (i, v) => flag == "1");
+            flag = binary.Substring(48, 1);
+            ValveStateCache.AddOrUpdate(32, flag == "1", (i, v) => flag == "1");
+            flag = binary.Substring(47, 1);
+            ValveStateCache.AddOrUpdate(33, flag == "1", (i, v) => flag == "1");
+            flag = binary.Substring(46, 1);
+            ValveStateCache.AddOrUpdate(34, flag == "1", (i, v) => flag == "1");
+            flag = binary.Substring(45, 1);
+            ValveStateCache.AddOrUpdate(35, flag == "1", (i, v) => flag == "1");
+            flag = binary.Substring(44, 1);
+            ValveStateCache.AddOrUpdate(36, flag == "1", (i, v) => flag == "1");
+            flag = binary.Substring(43, 1);
+            ValveStateCache.AddOrUpdate(37, flag == "1", (i, v) => flag == "1");
+            flag = binary.Substring(42, 1);
+            ValveStateCache.AddOrUpdate(38, flag == "1", (i, v) => flag == "1");
+            flag = binary.Substring(41, 1);
+            ValveStateCache.AddOrUpdate(39, flag == "1", (i, v) => flag == "1");
+            flag = binary.Substring(40, 1);
+            ValveStateCache.AddOrUpdate(40, flag == "1", (i, v) => flag == "1");
+            flag = binary.Substring(39, 1);
+            ValveStateCache.AddOrUpdate(41, flag == "1", (i, v) => flag == "1");
+            flag = binary.Substring(38, 1);
+            ValveStateCache.AddOrUpdate(42, flag == "1", (i, v) => flag == "1");
+            flag = binary.Substring(37, 1);
+            ValveStateCache.AddOrUpdate(43, flag == "1", (i, v) => flag == "1");
+            flag = binary.Substring(36, 1);
+            ValveStateCache.AddOrUpdate(44, flag == "1", (i, v) => flag == "1");
+            flag = binary.Substring(35, 1);
+            ValveStateCache.AddOrUpdate(45, flag == "1", (i, v) => flag == "1");
+            flag = binary.Substring(34, 1);
+            ValveStateCache.AddOrUpdate(46, flag == "1", (i, v) => flag == "1");
+            flag = binary.Substring(33, 1);
+            ValveStateCache.AddOrUpdate(47, flag == "1", (i, v) => flag == "1");
+            flag = binary.Substring(32, 1);
+            ValveStateCache.AddOrUpdate(48, flag == "1", (i, v) => flag == "1");
+
+
+
+
+
 
         }
 

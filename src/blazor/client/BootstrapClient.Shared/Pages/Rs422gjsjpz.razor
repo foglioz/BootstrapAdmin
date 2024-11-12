@@ -1,0 +1,26 @@
+﻿@using BootstrapClient.Web.Core
+@using BootstrapClient.Web.Shared.Components
+@page "/Rs422gjsjpz"
+
+
+<Table TItem="BootstrapClient.DataAccess.Models.Rs422gjsjpzEntity" IsBordered="true" AutoRefreshInterval="1000" IsAutoRefresh="true" AllowResizing="true" AllowDragColumn="true"
+       CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" IsExtendButtonsInRowHeader="true" PageItemsSource="new int [] { 200 }" ExtendButtonColumnWidth="240"
+       ShowSearch="true" ShowAdvancedSearch="true" IsFixedHeader="true" ShowColumnList="true" class="table-mesh" ShowExtendButtons="true" IsMultipleSelect="true"
+       ShowToolbar="true" ShowAddButton="true" ShowEditButton="false" ShowDeleteButton="false" OnSaveAsync="OnSaveAsync" OnQueryAsync="@OnQueryAsync" OnDeleteAsync="OnDeleteAsync" ShowExportButton="true" @ref="TableRs422gjsjpz">
+    <CustomerSearchTemplate>
+        @if (context is Rs422gjsjpzSearchModel searchModel)
+        {
+            <Rs422gjsjpzSearch @bind-Value="@searchModel"></Rs422gjsjpzSearch>
+        }
+    </CustomerSearchTemplate>
+
+   
+    <TableExtensionToolbarTemplate>
+        <a href="../tools/CANhaishao20240612.xlsx" class="btn btn-secondary" target="_blank"><i class="fa fa-file"></i><span>模板下载</span></a>
+        <ButtonUpload TValue="string" BrowserButtonText="参数导入" ShowUploadFileList="false" BrowserButtonClass="btn-secondary" OnChange="OnClickImportButton" />
+    </TableExtensionToolbarTemplate>
+    <ExportButtonDropdownTemplate>
+        <DownloadDropdown Context="context" ExportExcelAsync="ExportExcelAsync" DownloadFileName="@FileName" />
+    </ExportButtonDropdownTemplate>
+    
+</Table>

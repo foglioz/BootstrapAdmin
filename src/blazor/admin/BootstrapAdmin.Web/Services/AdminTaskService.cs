@@ -3,8 +3,6 @@
 // Website: https://admin.blazor.zone
 
 using BootstrapAdmin.Web.Core;
-using BootstrapAdmin.Web.Jobs;
-using Longbow.Tasks;
 
 namespace BootstrapAdmin.Web.Services;
 

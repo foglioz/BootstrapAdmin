@@ -25,6 +25,13 @@ public class Canlog1SearchModel : ITableSearchModel
     public string? ID { get; set; }
 
 
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "时间戳")]
+    [AutoGenerateColumn(Sortable = true)]
+    public DateTime TIME { get; set; }
+
 
     /// <summary>
     /// 获得/设置 Name
@@ -620,11 +627,7 @@ public class Canlog1SearchModel : ITableSearchModel
             ret.Add(new SearchFilterAction(nameof(Canlog1Entity.APID_00C0), APID_00C0));
         }
 
-        if (!string.IsNullOrEmpty(ID))
-        {
-            ret.Add(new SearchFilterAction(nameof(Canlog1Entity.ID), ID));
-        }
-       
+  
 
 
         return ret;
@@ -636,11 +639,10 @@ public class Canlog1SearchModel : ITableSearchModel
     /// <exception cref="NotImplementedException"></exception>
     public void Reset()
     {
-        ID = null;
+        
         APID_00C0 = null;
       
-        
-         
+       
 
     }
 }

@@ -1,7 +1,11 @@
 ﻿@using BootstrapClient.Web.Core
 @using BootstrapClient.Web.Shared.Components
 @page "/Can3v1"
-
+<Card HeaderText="通讯协议" class="mb-3">
+    <BodyTemplate>
+        <Select Items="@_candaItems" Value="_selectedCandaItem" OnSelectedItemChanged="OnSelectedItemChanged" ShowLabel="true" DisplayText="通讯协议切换:"></Select>
+    </BodyTemplate>
+</Card>
 
 <Card HeaderText="通讯分组" class="mb-3">
     <BodyTemplate>
@@ -28,11 +32,7 @@
     </BodyTemplate>
 </Card>
 
-<Card HeaderText="通讯协议" class="mb-3">
-    <BodyTemplate>
-        <Select Items="@_candaItems" Value="_selectedCandaItem" OnSelectedItemChanged="OnSelectedItemChanged" ShowLabel="true" DisplayText="通讯协议切换:"></Select>
-    </BodyTemplate>
-</Card>
+
 
 <div class="main">
     <div class="main-left">

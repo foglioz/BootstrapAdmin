@@ -23,8 +23,6 @@ public class Rs4227v2Entity : IRs4227vEntity
     [NotNull]
     public int ID { get; set; }
 
-
-
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
@@ -89,5 +87,10 @@ public class Rs4227v2Entity : IRs4227vEntity
     /// 
     /// </summary>
     public bool RS422MODE { get; set; }
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    public int Delay { get; set; }
 
 }

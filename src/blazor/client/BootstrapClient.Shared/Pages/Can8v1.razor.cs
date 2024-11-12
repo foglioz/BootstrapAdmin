@@ -2,9 +2,26 @@
 // Licensed under the LGPL License, Version 3.0. See License.txt in the project root for license information.
 // Website: https://admin.blazor.zone
 
+using BootstrapBlazor.Components;
 using BootstrapClient.DataAccess.Models;
 using BootstrapClient.Web.Core;
+using BootstrapClient.Web.Shared.Extensions;
+using BootstrapClient.Web.Shared.Services;
+using BootstrapClient.Web.Shared.Utils;
+using Microsoft.AspNetCore;
+using Microsoft.AspNetCore.Hosting;
+using MiniExcelLibs;
 using PetaPoco;
+using System.Data.SqlClient;
+using System.Data;
+using System.IO;
+using System.Reflection.PortableExecutable;
+using System.Text;
+using System.Threading;
+using System.Xml.Linq;
+using static System.Runtime.InteropServices.JavaScript.JSType;
+using Microsoft.JSInterop;
+using BootstrapClient.Web.Shared.Components;
 
 namespace BootstrapClient.Web.Shared.Pages;
 /// <summary>
@@ -35,25 +52,168 @@ public partial class Can8v1
 
     [NotNull]
     private Table<Can8v1Entity>? TableCan8v1 { get; set; }
-    private Table<Can6v1Entity>? TableCan6v1 { get; set; }
+
     [Inject]
     [NotNull]
     private ICan11v1? Can11v1Service { get; set; }
+    [Inject]
+    [NotNull]
+    private IWebHostEnvironment? WebHost { get; set; }
+
+    [Inject]
+    [NotNull]
+    private IJSRuntime? JSRuntime { get; set; }
+
+    private JSModule? _utilityModule;
 
     private Can8v1Entity? _currentItem;
 
     private Can8v1Entity? _bitsStartItem;
+
+    private string? GetIcon(Can8v1Entity row) => row.SFGZ ? "fa-solid fa-eye-slash" : "fa-solid fa-eye";
+
+    private Color GetColor(Can8v1Entity row) => row.SFGZ ? Color.Secondary : Color.Primary;
+
+    private string GetText(Can8v1Entity row) => row.SFGZ ? "忽略" : "关注";
+
+    private Task UpdateView(Can8v1Entity row)
+    {
+        var gz = !row.SFGZ;
+        var gzz = row.GCZ;
+        Can8v1Service.UpdateGZById(row.ID, gz, gzz);
+        return Task.CompletedTask;
+    }
+
+    private async Task ShowDetail(Can8v1Entity row)
+    {
+        if (_utilityModule == null)
+        {
+            _utilityModule = await JSRuntime.LoadUtility();
+        }
+
+        await _utilityModule.OpenUrl("./Can8v1v1");
+    }
 
     private Task<bool> OnSaveAsync(Can8v1Entity itema, ItemChangedType itemChangedType)
     {
         var ret = Can8v1Service.SaveAsync(itema);
         return Task.FromResult(ret);
     }
-    private Task<bool> OnDeleteAsync(IEnumerable<Can8v1Entity> items)
+
+    private bool File1Clear { get; set; }
+
+    private async Task OnClickImportButton(UploadFile file)
     {
-        var ret = Can8v1Service.DeleteAsync(items);
-        return Task.FromResult(ret);
+        if (File1Clear)
+        {
+
+            Can8v1Service.Truncate();
+        }
+        else
+        {
+
+            Can8v1Service.Truncate();
+
+        }
+        // Server Side 使用
+        // Web Assembly 模式下必须使用 webapi 方式去保存文件到服务器或者数据库中
+        // 生成写入文件名称
+        //var fileName = Path.Combine(WebHost.WebRootPath, $"upload\\PIDDYCGQ1\\{DateTimeOffset.Now:yyyyMMdd}", $"PIDDYCGQ1-{file.OriginFileName}");
+        //var ret = await file.SaveToFileAsync(fileName, file.Size);
+        var fileName = Path.Combine(WebHost.WebRootPath, $"upload\\CANAPIDX2\\{DateTimeOffset.Now:yyyyMMdd}", $"CANAPIDX2-{file.OriginFileName}");
+        var ret = await file.SaveToFileAsync(fileName, file.Size);
+
+        if (ret)
+        {
+            await ToastService.Success("上传文件", "文件保存成功");
+            await ToastService.Success("导入文件", "开始导入文件 ...");
+            await ImportFile(fileName);
+        }
+        else
+        {
+            await ToastService.Error("上传文件", "文件保存失败");
+        }
     }
+
+    private Task ImportFile(string fileName) => Task.Run(() =>
+    {
+        using var fs = File.OpenRead(fileName);
+        var rows = fs.Query(startCell: "A2").ToList();
+        // 构造 DataTable
+        var dt = new DataTable();
+        dt.Columns.Add(new DataColumn("CSMC", typeof(string)));
+        dt.Columns.Add(new DataColumn("CSDH", typeof(string)));
+        dt.Columns.Add(new DataColumn("CLLX", typeof(string)));
+        dt.Columns.Add(new DataColumn("CLBF", typeof(string)));
+        dt.Columns.Add(new DataColumn("bitsStart", typeof(string)));
+        dt.Columns.Add(new DataColumn("bitsLength", typeof(string)));
+        dt.Columns.Add(new DataColumn("state_info", typeof(string)));
+        dt.Columns.Add(new DataColumn("digits", typeof(string)));
+        dt.Columns.Add(new DataColumn("unit", typeof(string)));
+        dt.Columns.Add(new DataColumn("alarm_setting", typeof(string)));
+        dt.Columns.Add(new DataColumn("description", typeof(string)));
+        dt.Columns.Add(new DataColumn("FileName", typeof(string)));
+
+        var url1 = fileName.Replace(WebHost.WebRootPath, "").Replace("\\", "/");
+
+
+        for (var index = 0; index < rows.Count; index += 1)
+        {
+            dt.Rows.Add(rows[index].A, rows[index].B, rows[index].C, rows[index].D, rows[index].E, rows[index].F, rows[index].G, rows[index].H, rows[index].I, rows[index].J, rows[index].K, url1);
+        }
+        dt.AcceptChanges();
+
+        if (dt.Rows.Count > 0)
+        {
+            // 插入数据库
+            var connString = "Data Source=192.168.117.116;Initial Catalog=HZXLOGDATA;User ID=sa;Password=Xckj@2024";
+            if (!string.IsNullOrEmpty(connString))
+            {
+                using var bulkCopy = new SqlBulkCopy(connString);
+                bulkCopy.DestinationTableName = "CANAPIDX2";
+                bulkCopy.WriteToServer(dt);
+            }
+        }
+    });
+
+
+    private async Task ResetGcz(IEnumerable<Can8v1Entity> items) //重置参数
+    {
+        Can8v1Service.UpdateResetGcz();
+
+        await ToastService.Information("重置设置", $"工程值重置完成 原始值重置完成");
+        return;
+    }
+
+
+
+    private async Task ResetGzzAll(IEnumerable<Can8v1Entity> items)
+    {
+        Can8v1Service.UpdateResetGzzAll();
+
+        await ToastService.Information("已经取消全部关注", $"参数值重置完成");
+        return;
+    }
+    private async Task GzzAll(IEnumerable<Can8v1Entity> items)
+    {
+        Can8v1Service.UpdateGzzAll();
+
+        await ToastService.Information("已经关注全部数据", $"参数值锁定完成");
+        return;
+    }
+
+    private async Task TestAlertAsync(IEnumerable<Can8v1Entity> items)
+    {
+        await ToastService.Show(new ToastOption()
+        {
+            Title = "异常报警",
+            //IsAutoHide = false,
+            Category = ToastCategory.Error,
+            PreventDuplicates = true,
+            ChildContent = BootstrapDynamicComponent.CreateComponent<Audio>().Render()
+        });
+    }
+
 
 
     private IEnumerable<ConsoleMessageItem> _logMessages = [];
@@ -61,14 +221,6 @@ public partial class Can8v1
     private CancellationTokenSource? _cancellationTokenSource;
 
     private int _maxMessageCount = 1;
-
-    private async Task ResetGcz(IEnumerable<Can8v1Entity> items)
-    {
-        Can8v1Service.UpdateResetGcz();
-
-        await ToastService.Information("重置设置", $"工程值重置完成 原始值重置完成");
-        return;
-    }
 
     /// <summary>
     /// <inheritdoc/>
@@ -115,8 +267,9 @@ public partial class Can8v1
                                 fhzbin += data;
 
                                 var fb = i / 26;//获取帧的序列个数
-                                message += $"<div class=\"msg-send\">第 {fb} 帧  数据长度：{len}  CANID：{id}  数据位：{data}</div>";
+                                message += $"<div class=\"msg-send\">第 {fb + 1} 帧  数据长度：{len}  CANID：{id}  数据位：{data}</div>";
                             }
+
 
 
 
@@ -144,19 +297,18 @@ public partial class Can8v1
 
 
 
-
-
-
-
-
-
-
     private static RenderFragment RenderItem(ConsoleMessageItem item) => builder =>
     {
         builder.OpenElement(0, "div");
         builder.AddContent(1, new MarkupString(item.Message!));
         builder.CloseElement();
     };
+
+    private Task<bool> OnDeleteAsync(IEnumerable<Can8v1Entity> items)
+    {
+        var ret = Can8v1Service.DeleteAsync(items);
+        return Task.FromResult(ret);
+    }
 
 
 
@@ -197,6 +349,7 @@ public partial class Can8v1
         _currentItem = items.Items.FirstOrDefault();
         _bitsStartItem = items.Items.FirstOrDefault();
 
+
         var ret = new QueryData<Can8v1Entity>()
         {
             Items = items.Items,
@@ -204,11 +357,6 @@ public partial class Can8v1
             IsAdvanceSearch = options.CustomerSearches.Any()
         };
         return Task.FromResult(ret);
-    }
-
-    private Task ExportExcelAsync()
-    {
-        return Task.CompletedTask;
     }
 
 
@@ -256,7 +404,7 @@ public partial class Can8v1
             };
             await ToastService.Show(option);
 
-            var ret = await ExcelExport.ExportAsync(data, TableCan8v1.Columns, $"CANAPIDX2-{DateTime.Now:yyyyMMddHHmmss}.xlsx");
+            var ret = await ExcelExport.ExportExcelAsync(data, TableCan8v1.Columns, $"CANAPIDX2-{DateTime.Now:yyyyMMddHHmmss}.xlsx");
 
             option = new ToastOption
             {

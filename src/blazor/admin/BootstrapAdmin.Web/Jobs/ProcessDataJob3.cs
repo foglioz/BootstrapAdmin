@@ -4,7 +4,6 @@
 
 using BootstrapAdmin.DataAccess.PetaPoco.Services;
 using Longbow.Tasks;
-using System.Collections.Generic;
 
 namespace BootstrapAdmin.Web.Jobs;
 
@@ -86,17 +85,17 @@ public class ProcessDataJob3 : ITask
                     gcl = $"{gcln}";
 
                 }
-                else 
+                else
                 {
                     lx = item.DQCLTYPES;
                     sid = item.DSSIDN;
                     bbs = item.DSBBS;
-                    gcl =$"0";
+                    gcl = $"0";
 
 
                 }
                 //插入存储过程 
-                db.Execute("  insert APIDQ_LOG_EX2 (YSID,DQSIDN,DQBBS,DQGCZ) Values (@0, @1, @2, @3)", id, sid, bbs, gcl );
+                db.Execute("  insert APIDQ_LOG_EX2 (YSID,DQSIDN,DQBBS,DQGCZ) Values (@0, @1, @2, @3)", id, sid, bbs, gcl);
                 //更新回写 实时显示
                 db.Execute("  merge into APIDQ_Script   TARGET   USING( SELECT   A.DQSIDN,A.DQBBS  ,B.DQGCZ  FROM APIDQ_Script A   LEFT JOIN   (SELECT DISTINCT  max(ID)as  idN,DQSIDN ,DQGCZ   FROM APIDQ_LOG_EX2  GROUP BY  DQSIDN,DQGCZ  )         B on A.DQSIDN=B.DQSIDN ) SOURCE  ON (TARGET.DQSIDN=SOURCE.DQSIDN and  TARGET.DQBBS=SOURCE.DQBBS   )  WHEN MATCHED THEN  UPDATE  SET  TARGET.DQGCZ=SOURCE.DQGCZ  ; ");
                 db.CompleteTransaction();

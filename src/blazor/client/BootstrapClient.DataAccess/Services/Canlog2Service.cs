@@ -54,6 +54,13 @@ internal class Canlog2Service : ICanlog2
         db.Save(item);
         return true;
     }
+    public bool DeleteAll()
+    {
+        using var db = DBManager.CreateClient();
+        db.Execute("TRUNCATE TABLE CANAPIDSLOG");
+        return true;
+    }
+
     public bool SaveAsync1(Canlog2Entity items)
     {
         

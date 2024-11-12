@@ -45,7 +45,7 @@ public class Rs4229v1Entity
     /// </summary>
     [Display(Name = "指令名称")]
     [AutoGenerateColumn(Sortable = true, Searchable = true)]
-    public string? SNAME { get; set; }
+    public string? ZLMC { get; set; }
 
 
     /// <summary>

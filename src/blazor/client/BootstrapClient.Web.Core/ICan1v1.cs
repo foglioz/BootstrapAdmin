@@ -48,10 +48,30 @@ public interface ICan1v1
     /// 
     /// </summary>
     void UpdateResetGcz();
+    /// <summary>
+    /// 
+    /// </summary>
+    void UpdateResetGzzAll();
+    /// <summary>
+    /// 
+    /// </summary>
+    void UpdateGzzAll();
 
     /// <summary>
     /// 
     /// </summary>
     /// <param name="items"></param>
     void Update(List<Can1v1Entity> items);
+    /// <summary>
+    /// 
+    /// </summary>
+    void Truncate();
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="id"></param>
+    /// <param name="val"></param>
+    /// <param name="gzz"></param>
+    void UpdateGZById(int id, bool val,string gzz);
 }

@@ -6,6 +6,28 @@
     <GroupBox Title="点火阴极试验档案">
         <Select Items="@DhsydaItems" @bind-Value="SelectedBdItem"></Select>
     </GroupBox>
+    <div class="row g-2 mt-1 my-2">
+       @*  <div class="col-auto">
+            <GroupBox Title="阳极点火电源实时状态">
+                <DhllPower1></DhllPower1>
+            </GroupBox>
+        </div>
+        <div class="col-auto">
+            <GroupBox Title="励磁电源实时状态">
+                <DhllPower2></DhllPower2>
+            </GroupBox>
+        </div> *@
+        <div class="col-auto">
+            <GroupBox Title="流量计实时状态">
+                <DhllComponent></DhllComponent>
+            </GroupBox>
+        </div>
+        <div class="col-auto">
+            <GroupBox Title="真空计实时状态">
+                <DhllComponentB></DhllComponentB>
+            </GroupBox>
+        </div>
+    </div>
     <ValveList3></ValveList3>
     <img src="./images/yinjikongzhi1-09.jpg" style="width: 2048px;" />
 </div>

@@ -1,0 +1,171 @@
+﻿@using BootstrapClient.Web.Core
+@using BootstrapClient.Web.Shared.Components
+@page "/Can8v3"
+<div>
+    <Console Items="_logMessages" ShowAutoScroll="true">
+        <ItemTemplate>
+            @RenderItem(context)
+        </ItemTemplate>
+    </Console>
+</div>
+<br />
+
+<Table TItem="BootstrapClient.DataAccess.Models.Can8v3Entity" IsBordered="true" AutoRefreshInterval="1000" IsAutoRefresh="true" AllowResizing="true" AllowDragColumn="true"
+       CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" IsExtendButtonsInRowHeader="true" PageItemsSource="new int [] { 200 }" ExtendButtonColumnWidth="240"
+       ShowSearch="true" ShowAdvancedSearch="true" IsFixedHeader="true" ShowColumnList="true" class="table-mesh" ShowExtendButtons="true" IsMultipleSelect="true"
+       ShowToolbar="true" ShowAddButton="true" ShowEditButton="false" ShowDeleteButton="false" OnSaveAsync="OnSaveAsync" OnQueryAsync="@OnQueryAsync" OnDeleteAsync="OnDeleteAsync" ShowExportButton="true" @ref="TableCan8v3">
+    <CustomerSearchTemplate>
+        @if (context is Can8v3SearchModel searchModel)
+        {
+            <Can8v3Search @bind-Value="@searchModel"></Can8v3Search>
+        }
+    </CustomerSearchTemplate>
+
+    <TableColumns>
+        <TableColumn @bind-Field="@context.CSDH">
+            <Template Context="v">
+                @if (v.Row.GCZ2 == 1)
+                {
+                    if (v.Row.SFGZ)
+                    {
+                        <span class="cell-danger">@v.Value</span>
+                    }
+                    else
+                    {
+                        <span class="text-danger" style="font-weight: bold;">@v.Value</span>
+                    }
+                }
+                else
+                {
+                    <span>@v.Value</span>
+                }
+            </Template>
+        </TableColumn>
+
+        <TableColumn @bind-Field="@context.GCZ">
+            <Template Context="v">
+                @if (v.Row.GCZ2 == 1)
+                {
+                    if (v.Row.SFGZ)
+                    {
+                        <span class="cell-danger">@v.Value</span>
+                    }
+                    else
+                    {
+                        <span class="text-danger" style="font-weight: bold;">@v.Value</span>
+                    }
+                }
+                else
+                {
+                    <span>@v.Value</span>
+                }
+            </Template>
+        </TableColumn>
+        <TableColumn @bind-Field="@context.CSMC">
+            <Template Context="v">
+                @if (v.Row.GCZ2 == 1)
+                {
+                    if (v.Row.SFGZ)
+                    {
+                        <span class="cell-danger">@v.Value</span>
+                    }
+                    else
+                    {
+                        <span class="text-danger" style="font-weight: bold;">@v.Value</span>
+                    }
+                }
+                else
+                {
+                    <span>@v.Value</span>
+                }
+            </Template>
+        </TableColumn>
+
+        <TableColumn @bind-Field="@context.Time">
+            <Template Context="v">
+                @if (v.Row.GCZ2 == 1)
+                {
+                    if (v.Row.SFGZ)
+                    {
+                        <span class="cell-danger">@v.Value</span>
+                    }
+                    else
+                    {
+                        <span class="text-danger" style="font-weight: bold;">@v.Value</span>
+                    }
+                }
+                else
+                {
+                    <span>@v.Value</span>
+                }
+            </Template>
+        </TableColumn>
+
+        <TableColumn @bind-Field="@context.YSZ16">
+            <Template Context="v">
+                @if (v.Row.GCZ2 == 1)
+                {
+                    if (v.Row.SFGZ)
+                    {
+                        <span class="cell-danger">@v.Value</span>
+                    }
+                    else
+                    {
+                        <span class="text-danger" style="font-weight: bold;">@v.Value</span>
+                    }
+                }
+                else
+                {
+                    <span>@v.Value</span>
+                }
+            </Template>
+        </TableColumn>
+        <TableColumn @bind-Field="@context.state_info">
+            <Template Context="v">
+                @if (v.Row.GCZ2 == 1)
+                {
+                    if (v.Row.SFGZ)
+                    {
+                        <span class="cell-danger">@v.Value</span>
+                    }
+                    else
+                    {
+                        <span class="text-danger" style="font-weight: bold;">@v.Value</span>
+                    }
+                }
+                else
+                {
+                    <span>@v.Value</span>
+                }
+            </Template>
+        </TableColumn>
+
+        <TableColumn @bind-Field="@context.BJD" Visible="false">
+            <Template Context="v">
+                <div class="table-cell">
+                    @if (true)
+                    {
+                        <Light Color="Color.None"></Light>
+                    }
+                </div>
+            </Template>
+        </TableColumn>
+    </TableColumns>
+    <TableToolbarTemplate>
+        <TableToolbarButton TItem="BootstrapClient.DataAccess.Models.Can8v3Entity" Color="Color.Primary" Icon="fa-fw fa-solid fa-lock" Text="锁定全部关注" OnClickCallback="@GzzAll" />
+        <TableToolbarButton TItem="BootstrapClient.DataAccess.Models.Can8v3Entity" Color="Color.Secondary" Icon="fa-fw fa-solid fa-lock-open" Text="取消全部关注" OnClickCallback="@ResetGzzAll" />
+        <TableToolbarButton TItem="BootstrapClient.DataAccess.Models.Can8v3Entity" Color="Color.Warning" Icon="fa-fw fa-solid fa-radiation" Text="异常报警测试" OnClickCallback="@TestAlertAsync" />
+        <TableToolbarButton TItem="BootstrapClient.DataAccess.Models.Can8v3Entity" Color="Color.Success" Icon="fa-fw fa-solid fa-clock-rotate-left" Text="重置工程值与原始值16" OnClickCallback="@ResetGcz" />
+    </TableToolbarTemplate>
+    <TableExtensionToolbarTemplate>
+        <a href="../tools/CANhaishao20240612.xlsx" class="btn btn-secondary" target="_blank"><i class="fa fa-file"></i><span>模板下载</span></a>
+        <ButtonUpload TValue="string" BrowserButtonText="参数导入" ShowUploadFileList="false" BrowserButtonClass="btn-secondary" OnChange="OnClickImportButton" />
+    </TableExtensionToolbarTemplate>
+    <ExportButtonDropdownTemplate>
+        <DownloadDropdown Context="context" ExportExcelAsync="ExportExcelAsync" DownloadFileName="@FileName" />
+    </ExportButtonDropdownTemplate>
+    <RowButtonTemplate Context="v">
+        <TableCellButton Text="@GetText(v)" Icon="@GetIcon(v)" Color="@GetColor(v)" AutoSelectedRowWhenClick="false" OnClickWithoutRender="() => UpdateView(v)"></TableCellButton>
+        <TableCellButton Text="曲线" Icon="fa-solid fa-chart-line" OnClickWithoutRender="() => ShowDetail(v)"></TableCellButton>
+    </RowButtonTemplate>
+</Table>

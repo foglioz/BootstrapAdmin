@@ -11,7 +11,7 @@ namespace BootstrapClient.DataAccess.Models;
 /// <summary>
 /// 数据库实体类
 /// </summary>
-[TableName("CANAPIDX1LOG")]
+[TableName("CANAPIDX2LOG")]
 [PrimaryKey("ID")]
 
 public class Canlog5Entity
@@ -22,6 +22,14 @@ public class Canlog5Entity
     [Display(Name = "ID序号")]
     [AutoGenerateColumn(Sortable = true)]
     public string? ID { get; set; }
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "时间戳")]
+    [AutoGenerateColumn(Sortable = true)]
+    public DateTime Time { get; set; }
+
 
     /// <summary>
     /// 获得/设置 Name
@@ -146,7 +154,7 @@ public class Canlog5Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "点火完毕阴极除气整秒计时器")]
+    [Display(Name = "点火完毕阴极除气时间（整秒）")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT517 { get; set; }
     /// <summary>
@@ -278,55 +286,55 @@ public class Canlog5Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "压传 IIR滤波器系数a1")]
+    [Display(Name = "压传IIR滤波器系数a1")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT539 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "压传 IIR滤波器系数a2")]
+    [Display(Name = "压传IIR滤波器系数a2")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT540 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "压传 IIR滤波器系数a3")]
+    [Display(Name = "压传IIR滤波器系数a3")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT541 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "压传 IIR滤波器系数a4")]
+    [Display(Name = "压传IIR滤波器系数a4")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT542 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "压传 IIR滤波器系数a5")]
+    [Display(Name = "压传IIR滤波器系数a5")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT543 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "压传 IIR滤波器系数a6")]
+    [Display(Name = "压传IIR滤波器系数a6")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT544 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "压传 IIR滤波器系数a7")]
+    [Display(Name = "压传IIR滤波器系数a7")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT545 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "压传 IIR滤波器系数a8")]
+    [Display(Name = "压传IIR滤波器系数a8")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT546 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "压传 IIR滤波器系数a9")]
+    [Display(Name = "压传IIR滤波器系数a9")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT547 { get; set; }
     /// <summary>
@@ -386,37 +394,37 @@ public class Canlog5Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "流量 - 电压标定斜率b(低压传感器1)")]
+    [Display(Name = "流量 - 电压标定斜率b（低压传感器LP1）")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT557 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "流量 - 电压标定截距a(低压传感器1)")]
+    [Display(Name = "流量 - 电压标定截距a（低压传感器LP1）")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT558 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "流量 - 电压标定斜率b(低压传感器2)")]
+    [Display(Name = "流量 - 电压标定斜率b（低压传感器LP2）")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT559 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "流量 - 电压标定截距a(低压传感器2)")]
+    [Display(Name = "流量 - 电压标定截距a（低压传感器LP2）")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT560 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "流量 - 开环控制电流标定斜率b(比例阀)")]
+    [Display(Name = "流量 - 开环控制电流标定斜率b(比例阀P1)")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT561 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "流量 - 开环控制电流标定截距a(比例阀)")]
+    [Display(Name = "流量 - 开环控制电流标定截距a(比例阀P1)")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT562 { get; set; }
     /// <summary>
@@ -458,19 +466,19 @@ public class Canlog5Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "低压压传校正系数")]
+    [Display(Name = "低压压传温度校正系数")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT569 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "电流维持误差门限")]
+    [Display(Name = "电流维持误差门限系数")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT570 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "电压维持误差门限")]
+    [Display(Name = "电压维持误差门限系数")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT571 { get; set; }
     /// <summary>
@@ -554,7 +562,7 @@ public class Canlog5Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "阴极加热电流2, 9A")]
+    [Display(Name = "阴极加热电流2.9A")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT585 { get; set; }
     /// <summary>
@@ -590,7 +598,7 @@ public class Canlog5Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "阴极冲洗流量值")]
+    [Display(Name = "推力器熄火后阴极冲洗流量值")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT591 { get; set; }
     /// <summary>
@@ -644,12 +652,6 @@ public class Canlog5Entity
 
 
 
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "时间戳")]
-    [AutoGenerateColumn(Sortable = true)]
-    public DateTime Time { get; set; }
 
 
 

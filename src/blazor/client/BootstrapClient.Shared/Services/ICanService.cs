@@ -25,7 +25,7 @@ public interface ICanService
     /// <summary>
     /// 
     /// </summary>
-    Task ConnectAsync(Canlanpz1Entity item);
+   Task ConnectAsync(Canlanpz1Entity item, string xybh);
 
     /// <summary>
     /// 

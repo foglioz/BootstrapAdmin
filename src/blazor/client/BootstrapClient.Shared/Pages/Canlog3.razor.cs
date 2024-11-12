@@ -91,6 +91,66 @@ public partial class Canlog3
     //}
 
 
+    //private async Task ExportExcelAsync(ITableExportContext<Canlog3Entity> context)
+    //{
+    //    var sql = new Sql(" SELECT * from CANAPIDPQLOG ");
+
+    //    var options = context.BuildQueryPageOptions();
+    //    foreach (var searchs in options.CustomerSearches)
+    //    {
+    //        var filter = searchs.GetFilterConditions();
+    //        if (filter.Filters != null)
+    //        {
+    //            foreach (var f in filter.Filters)
+    //            {
+    //                if (f.FilterAction == FilterAction.GreaterThanOrEqual)
+    //                {
+    //                    sql.Where($"{f.FieldKey} >= @0", f.FieldValue);
+    //                }
+    //                else if (f.FilterAction == FilterAction.Contains)
+    //                {
+    //                    sql.Where($"{f.FieldKey} like @0", $"%{f.FieldValue}%");
+    //                }
+    //                else if (f.FilterAction == FilterAction.LessThanOrEqual)
+    //                {
+    //                    sql.Where($"{f.FieldKey} <= @0", f.FieldValue);
+    //                }
+    //                else
+    //                {
+    //                    sql.Where($"{f.FieldKey} = @0", f.FieldValue);
+    //                }
+    //            }
+    //        }
+    //    }
+    //    sql.OrderBy($"TIME ASC");
+    //    var data = Canlog3Service.GetAll(sql);
+    //    if (data != null)
+    //    {
+    //        var exportTitle = "导出 Excel 操作";
+    //        var option = new ToastOption
+    //        {
+    //            Title = exportTitle,
+    //            Category = ToastCategory.Information,
+    //            Content = "正在导出 Excel 请稍等"
+    //        };
+    //        await ToastService.Show(option);
+
+    //        var ret = await ExcelExport.ExportExcelAsync(data, TableCanlog3.Columns, $"CANAPIDPQLOG-{DateTime.Now:yyyyMMddHHmmss}.xlsx");
+
+    //        option = new ToastOption
+    //        {
+    //            Title = exportTitle,
+    //            Category = ret ? ToastCategory.Success : ToastCategory.Error,
+    //            Content = ret ? "文件下载成功" : "文件下载失败"
+    //        };
+    //        await ToastService.Show(option);
+    //    }
+    //    else
+    //    {
+    //        await ToastService.Information("文件下载", "请先查询数据");
+    //    }
+    //}
+
     private async Task ExportExcelAsync(ITableExportContext<Canlog3Entity> context)
     {
         var sql = new Sql(" SELECT * from CANAPIDPQLOG ");
@@ -98,28 +158,22 @@ public partial class Canlog3
         var options = context.BuildQueryPageOptions();
         foreach (var searchs in options.CustomerSearches)
         {
-            var filter = searchs.GetFilterConditions();
-            if (filter.Filters != null)
+            var f = searchs.GetFilterConditions();
+            if (f.FilterAction == FilterAction.GreaterThanOrEqual)
             {
-                foreach (var f in filter.Filters)
-                {
-                    if (f.FilterAction == FilterAction.GreaterThanOrEqual)
-                    {
-                        sql.Where($"{f.FieldKey} >= @0", f.FieldValue);
-                    }
-                    else if (f.FilterAction == FilterAction.Contains)
-                    {
-                        sql.Where($"{f.FieldKey} like @0", $"%{f.FieldValue}%");
-                    }
-                    else if (f.FilterAction == FilterAction.LessThanOrEqual)
-                    {
-                        sql.Where($"{f.FieldKey} <= @0", f.FieldValue);
-                    }
-                    else
-                    {
-                        sql.Where($"{f.FieldKey} = @0", f.FieldValue);
-                    }
-                }
+                sql.Where($"{f.FieldKey} >= @0", f.FieldValue);
+            }
+            else if (f.FilterAction == FilterAction.Contains)
+            {
+                sql.Where($"{f.FieldKey} like @0", $"%{f.FieldValue}%");
+            }
+            else if (f.FilterAction == FilterAction.LessThanOrEqual)
+            {
+                sql.Where($"{f.FieldKey} <= @0", f.FieldValue);
+            }
+            else
+            {
+                sql.Where($"{f.FieldKey} = @0", f.FieldValue);
             }
         }
         sql.OrderBy($"TIME ASC");
@@ -150,7 +204,6 @@ public partial class Canlog3
             await ToastService.Information("文件下载", "请先查询数据");
         }
     }
-
 
 
 

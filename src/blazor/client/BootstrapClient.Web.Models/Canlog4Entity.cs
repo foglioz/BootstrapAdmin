@@ -26,6 +26,15 @@ public class Canlog4Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
+    [Display(Name = "时间戳")]
+    [AutoGenerateColumn(Sortable = true)]
+    public DateTime Time { get; set; }
+
+
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
     [Display(Name = "应用过程标识")]
     [AutoGenerateColumn(Sortable = true)]
     public string? APID_00C3 { get; set; }
@@ -86,13 +95,13 @@ public class Canlog4Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "比例阀开环控制电流增量值")]
+    [Display(Name = "保留")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT307 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "阴极加热电流系数")]
+    [Display(Name = "保留")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT308 { get; set; }
     /// <summary>
@@ -146,18 +155,19 @@ public class Canlog4Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "校验和")]
+    [Display(Name = "保留")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT317 { get; set; }
-
-
-
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "时间戳")]
+    [Display(Name = "校验和")]
     [AutoGenerateColumn(Sortable = true)]
-    public DateTime Time { get; set; }
+    public string? TMT0000 { get; set; }
+
+
+
+
 
 
 

@@ -26,6 +26,14 @@ public class Canlog3Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
+    [Display(Name = "时间戳")]
+    [AutoGenerateColumn(Sortable = true)]
+    public DateTime Time { get; set; }
+
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
     [Display(Name = "应用过程标识")]
     [AutoGenerateColumn(Sortable = true)]
     public string? APID_00C7 { get; set; }
@@ -62,19 +70,13 @@ public class Canlog3Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "阳极电源输出电流")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? TMT004 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
     [Display(Name = "触持输出电压")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT005 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "励磁电源输出电流")]
+    [Display(Name = "阳极励磁电流")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT008 { get; set; }
     /// <summary>
@@ -82,7 +84,109 @@ public class Canlog3Entity
     /// </summary>
     [Display(Name = "高压传感器压力滤波值")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT117 { get; set; }
+    public string? TMT109 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = " >> 流量调节异常超时退出")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT014_b7 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = " >> 阳极点火时间超时异常退出")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT014_b6 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = " >> 阴极点火时间超时异常退出")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT014_b5 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = " >> 阴极加热电流异常退出")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT014_b4 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = " >> 阴极点火电压异常退出")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT014_b3 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = " >> PPCU电源断电退出")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT014_b2 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = " >> 阳极电压异常退出")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT014_b1 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = " >> 指令 / 时间到退出")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT014_b0 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = " >> 阳极过流保护退出")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT015_b7 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = " >> 阳极电流限流长时间维持退出")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT015_b6 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = " >> 流量控制超差异常退出")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT015_b5 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = " >> 自锁阀未开退出")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT015_b4 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = " >> 励磁电流异常退出")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT015_b3 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = " >> 阳极低功率退出")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT015_b2 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = " >> 阳极高功率退出")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT015_b1 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = " >> 工作子模式字异常退出")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT015_b0 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "阳极电源输出电流")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT004 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
@@ -92,133 +196,37 @@ public class Canlog3Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "点火过程退出原因1 - 流量调节异常超时退出")]
+    [Display(Name = " >> 二次点火使能")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT014_7 { get; set; }
+    public string? TMT028_b7 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "点火过程退出原因1 - 阳极点火时间超时异常退出")]
+    [Display(Name = " >> 压传与阳极电流失配")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT014_6 { get; set; }
+    public string? TMT028_b6 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "点火过程退出原因1 - 阴极点火时间超时异常退出")]
+    [Display(Name = " >> 流量控制模式切换使能")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT014_5 { get; set; }
+    public string? TMT028_b5 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "点火过程退出原因1 - 阴极加热电流异常退出")]
+    [Display(Name = " >> 进入二次点火故障类型")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT014_4 { get; set; }
+    public string? TMT028_b4b3 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "点火过程退出原因1 - 阴极点火电压异常退出")]
+    [Display(Name = " >> 二次点火次数")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT014_3 { get; set; }
+    public string? TMT028_b2b1b0 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "点火过程退出原因1 - PPCU电源断电退出")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? TMT014_2 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "点火过程退出原因1 - 阳极电压异常退出")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? TMT014_1 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "点火过程退出原因1 - 指令 / 时间到异常退出")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? TMT014_0 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "点火过程退出原因2 - 阳极过流保护退出")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? TMT015_7 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "点火过程退出原因2 - 阳极电流限流长时间维持退出")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? TMT015_6 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "点火过程退出原因2 - 流量控制超差异常退出")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? TMT015_5 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "点火过程退出原因2 - 自锁阀未开退出")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? TMT015_4 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "点火过程退出原因2 - 励磁电流异常退出")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? TMT015_3 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "点火过程退出原因2 - 阳极低功率退出")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? TMT015_2 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "点火过程退出原因2 - 阳极高功率退出")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? TMT015_1 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "点火过程退出原因2 - 工作子模式字异常退出")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? TMT015_0 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "二次点火状态 - 二次点火使能")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? TMT028_7 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "二次点火状态 - 压传与阳极电流失配")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? TMT028_6 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "二次点火状态 - 流量控制模式切换使能")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? TMT028_5 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "二次点火状态 - 进入二次点火故障类型")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? TMT028_43 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "二次点火状态 - 二次点火次数")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? TMT028_20 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "二次点火剩余时长")]
+    [Display(Name = "二次点火剩余时间")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT027 { get; set; }
     /// <summary>
@@ -236,99 +244,99 @@ public class Canlog3Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "功率模块加电状态 - 阳极电源加电状态")]
+    [Display(Name = " >> 阳极电源加电状态")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT022_7 { get; set; }
+    public string? TMT022_b7 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "功率模块加电状态 - 阴极点火电源加电状态")]
+    [Display(Name = " >> 阴极点火电源加电状态")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT022_6 { get; set; }
+    public string? TMT022_b6 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "功率模块加电状态 - 加热电源加电状态")]
+    [Display(Name = " >> 加热电源加电状态")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT022_5 { get; set; }
+    public string? TMT022_b5 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "功率模块加电状态 - 励磁电源加电状态")]
+    [Display(Name = " >> 励磁电源加电状态")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT022_4 { get; set; }
+    public string? TMT022_b4 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "功率模块加电状态 - 主份功率母线")]
+    [Display(Name = " >> 主份功率母线")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT022_3 { get; set; }
+    public string? TMT022_b3 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "功率模块加电状态 - 备份功率母线")]
+    [Display(Name = " >> 备份功率母线")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT022_2 { get; set; }
+    public string? TMT022_b2 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "功率模块加电状态 - PPU单元主备使用")]
+    [Display(Name = " >> PPU单元主备使用")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT022_1 { get; set; }
+    public string? TMT022_b1 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "功率模块加电状态 - 主备阴极使用")]
+    [Display(Name = " >> 主备阴极使用保留")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT022_0 { get; set; }
+    public string? TMT022_b0 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "控制阀部件加电状态 - 比例阀P1加电状态")]
+    [Display(Name = " >> 比例阀P1加电状态")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT021_7 { get; set; }
+    public string? TMT021_b7 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "控制阀部件加电状态 - SV1加电状态")]
+    [Display(Name = " >> 电磁阀SV1加电状态")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT021_6 { get; set; }
+    public string? TMT021_b6 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "控制阀部件加电状态 - SV2加电状态")]
+    [Display(Name = " >> 电磁阀SV2加电状态")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT021_5 { get; set; }
+    public string? TMT021_b5 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "控制阀部件加电状态 - SV3加电状态")]
+    [Display(Name = " >> 电磁阀SV3加电状态")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT021_4 { get; set; }
+    public string? TMT021_b4 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "控制阀部件加电状态 - SV4加电状态")]
+    [Display(Name = " >> 电磁阀SV4加电状态")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT021_3 { get; set; }
+    public string? TMT021_b3 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "控制阀部件加电状态 - SV5加电状态")]
+    [Display(Name = " >> 电磁阀SV5加电状态")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT021_2 { get; set; }
+    public string? TMT021_b2 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "控制阀部件加电状态 - 高压自锁阀2开 / 关")]
+    [Display(Name = " >> 高压自锁阀2开 / 关")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT021_1 { get; set; }
+    public string? TMT021_b1 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "控制阀部件加电状态 - 高压自锁阀1开 / 关")]
+    [Display(Name = " >> 高压自锁阀1开 / 关")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT021_0 { get; set; }
+    public string? TMT021_b0 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
@@ -338,14 +346,6 @@ public class Canlog3Entity
 
 
 
-
-
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "时间戳")]
-    [AutoGenerateColumn(Sortable = true)]
-    public DateTime Time { get; set; }
 
 
 

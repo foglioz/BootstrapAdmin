@@ -53,7 +53,7 @@ public partial class Rs4227v1
     [NotNull]
     private IRs422da1? Rs422da1Service { get; set; }
 
-
+    private string? _zlc;
 
     [NotNull]
     private Table<Rs4227v1Entity>? TableRs4227v1 { get; set; }
@@ -115,7 +115,7 @@ public partial class Rs4227v1
                         items.Reverse();
                         _logMessages = items.Select(i => new ConsoleMessageItem()
                         {
-                            Message = $"<div class=\"msg-send\"><span class=\"text-success\">{i.TIME} </span> : <span>CAN接口： {i.RS422JK} <span> <span>指令名称： {i.ZLMC} <span>   <span>指令代号： {i.ZLDH}<span>  <span > {i.ZLZB} <span> <span class=\"text-success\"> {i.FHZ} <span></div>",
+                            Message = $"<div class=\"msg-send\"><span class=\"text-success\">{i.TIME} </span> : <span>RS422接口： {i.RS422JK} <span> <span>指令名称： {i.ZLMC} <span>   <span>指令代号： {i.ZLDH}<span>  <span > {i.ZLZB} <span> <span class=\"text-success\"> {i.FHZ} <span></div>",
                             IsHtml = true
                         });
                         StateHasChanged();
@@ -143,7 +143,7 @@ public partial class Rs4227v1
 
         _items = Rs4227v1Service.GetAll(new Sql(" SELECT * from Rs422ZLPZ "));
         _currentItem = _items.FirstOrDefault();
-        //_zlsj = _currentItem?.ZLSJ;
+        _zlc = _currentItem?.ZLC;
         _rs422daItems.AddRange(Rs422da1Service.GetAll().Select(i => new SelectedItem(i.XYBH.ToString(), $"{i.XYMC}（{i.XYBH}-{i.DABH}）")));
 
         var groups = Rs422lanpz1Service.GetAll().Select(i => new SelectedItem(i.RS422PFZ.ToString(), $"{i.RS422IP}")).DistinctBy(i => i.Value);
@@ -325,6 +325,20 @@ public partial class Rs4227v1
             return;
         }
 
+
+        var zlsj = _zlc ?? "0";
+        if (!zlsj.Contains(" "))
+        {
+                zlsj = _zlc;
+          
+        }
+        if (!zlsj.Contains(' ') && int.TryParse(zlsj, out var d))
+        {
+            zlsj = d.ToString("X2");
+        }
+        zlsj = string.Join(' ', MessageHelper.SplitHexString(zlsj.Replace(" ", "").PadLeft(4, '0'), 2));
+
+
         //获取数据库中每次发送的命令间隔ms 默认1000ms
         int interval = _currentItem.Delay;
         //获取命令长度
@@ -333,9 +347,9 @@ public partial class Rs4227v1
         List<string> ljcssegs = MessageHelper.SplitHexString($"{_currentItem.ZLBBS}{ljcs}", 2);
         ljcs = string.Join(" ", ljcssegs);
         //获取指令数据
-        var message = _currentItem.BTBBSW + " " + _currentItem.BTGDZ + " " + ljcs + " " + _currentItem.BTZLCD + " " + _currentItem.ZLC;
+        var message = _currentItem.BTBBSW + " " + _currentItem.BTGDZ + " " + ljcs + " " + _currentItem.BTZLCD + " " + zlsj;
         //获取指令数据
-        var messagejs = _currentItem.BTGDZ + " " + ljcs + " " + _currentItem.BTZLCD + " " + _currentItem.ZLC;
+        var messagejs = _currentItem.BTGDZ + " " + ljcs + " " + _currentItem.BTZLCD + " " + zlsj;
         //计算校验和累加
         var total = messagejs.Split(' ').Skip(0).Sum(i => Convert.ToInt32(i, 16));
         //计算校验和值取反
@@ -373,7 +387,7 @@ public partial class Rs4227v1
         _currentItem = entity;
         _value = string.Empty;
         _showValue = string.Empty;
-        //_zlsj = _currentItem.ZLSJ;
+        _zlc = _currentItem.ZLC;
     }
 
     private Task<bool> OnSaveAsync(Rs4227v1Entity itema, ItemChangedType itemChangedType)

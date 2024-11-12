@@ -1,0 +1,458 @@
+﻿// Copyright (c) Argo Zhang (argo@163.com). All rights reserved.
+// Licensed under the LGPL License, Version 3.0. See License.txt in the project root for license information.
+// Website: https://admin.blazor.zone
+
+using BootstrapClient.DataAccess.Models;
+using BootstrapClient.Web.Core;
+using BootstrapClient.Web.Shared.Components;
+using BootstrapClient.Web.Shared.Services;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.JSInterop;
+using MiniExcelLibs;
+using PetaPoco;
+using System.Data;
+using System.Data.SqlClient;
+
+namespace BootstrapClient.Web.Shared.Pages;
+/// <summary>
+/// 
+/// </summary>
+public partial class Can1v6
+{
+    [Inject]
+    [NotNull]
+    private ICan1v6? Can1v6Service { get; set; }
+
+    [Inject]
+    [NotNull]
+    private ToastService? ToastService { get; set; }
+
+    [Inject]
+    [NotNull]
+    private DownloadService? DownloadService { get; set; }
+
+    [Inject]
+    [NotNull]
+    private ITableExport? ExcelExport { get; set; }
+
+    [Inject, NotNull]
+    private DefaultGZService<Can1v6Entity>? GZService { get; set; }
+
+    private ITableSearchModel CustomerSearchModel { get; set; } = new Can1v6SearchModel();
+
+    private IEnumerable<Can1v6Entity>? Data { get; set; }
+
+    [NotNull]
+    private Table<Can1v6Entity>? TableCan1v6 { get; set; }
+
+    [Inject]
+    [NotNull]
+    private ICan11v1? Can11v1Service { get; set; }
+    [Inject]
+    [NotNull]
+    private IWebHostEnvironment? WebHost { get; set; }
+
+    [Inject]
+    [NotNull]
+    private IJSRuntime? JSRuntime { get; set; }
+
+    private JSModule? _utilityModule;
+
+    private Can1v6Entity? _currentItem;
+
+    private Can1v6Entity? _bitsStartItem;
+
+    private string? GetIcon(Can1v6Entity row) => row.SFGZ ? "fa-solid fa-eye-slash" : "fa-solid fa-eye";
+
+    private Color GetColor(Can1v6Entity row) => row.SFGZ ? Color.Secondary : Color.Primary;
+
+    private string GetText(Can1v6Entity row) => row.SFGZ ? "忽略" : "关注";
+
+    private Task UpdateView(Can1v6Entity row)
+    {
+        var gz = !row.SFGZ;
+        var gzz = row.GCZ;
+        Can1v6Service.UpdateGZById(row.ID, gz, gzz);
+        return Task.CompletedTask;
+    }
+
+    private async Task ShowDetail(Can1v6Entity row)
+    {
+        if (_utilityModule == null)
+        {
+            _utilityModule = await JSRuntime.LoadUtility();
+        }
+
+        await _utilityModule.OpenUrl("./Can1v6");
+    }
+
+    private Task<bool> OnSaveAsync(Can1v6Entity itema, ItemChangedType itemChangedType)
+    {
+        var ret = Can1v6Service.SaveAsync(itema);
+        GZService.AddOrUpdate("CANAPIDQ6", FetchData);
+        return Task.FromResult(ret);
+    }
+
+    private bool File1Clear { get; set; }
+
+    private async Task OnClickImportButton(UploadFile file)
+    {
+        if (File1Clear)
+        {
+
+            Can1v6Service.Truncate();
+        }
+        else
+        {
+
+            Can1v6Service.Truncate();
+
+        }
+
+        var fileName = Path.Combine(WebHost.WebRootPath, $"upload\\CANAPIDQ6\\{DateTimeOffset.Now:yyyyMMdd}", $"CANAPIDQ6-{file.OriginFileName}");
+        var ret = await file.SaveToFileAsync(fileName, file.Size);
+
+        if (ret)
+        {
+            await ToastService.Success("上传文件", "文件保存成功");
+            await ToastService.Success("导入文件", "开始导入文件 ...");
+            await ImportFile(fileName);
+        }
+        else
+        {
+            await ToastService.Error("上传文件", "文件保存失败");
+        }
+    }
+
+    private Task ImportFile(string fileName) => Task.Run(() =>
+    {
+        using var fs = File.OpenRead(fileName);
+        var rows = fs.Query(startCell: "A2").ToList();
+        // 构造 DataTable
+        var dt = new DataTable();
+        dt.Columns.Add(new DataColumn("CSMC", typeof(string)));
+        dt.Columns.Add(new DataColumn("CSDH", typeof(string)));
+        dt.Columns.Add(new DataColumn("CLLX", typeof(string)));
+        dt.Columns.Add(new DataColumn("CLBF", typeof(string)));
+        dt.Columns.Add(new DataColumn("bitsStart", typeof(string)));
+        dt.Columns.Add(new DataColumn("bitsLength", typeof(string)));
+        dt.Columns.Add(new DataColumn("state_info", typeof(string)));
+        dt.Columns.Add(new DataColumn("digits", typeof(string)));
+        dt.Columns.Add(new DataColumn("unit", typeof(string)));
+        dt.Columns.Add(new DataColumn("alarm_setting", typeof(string)));
+        dt.Columns.Add(new DataColumn("description", typeof(string)));
+        dt.Columns.Add(new DataColumn("FileName", typeof(string)));
+
+        var url1 = fileName.Replace(WebHost.WebRootPath, "").Replace("\\", "/");
+
+
+        for (var index = 0; index < rows.Count; index += 1)
+        {
+            dt.Rows.Add(rows[index].A, rows[index].B, rows[index].C, rows[index].D, rows[index].E, rows[index].F, rows[index].G, rows[index].H, rows[index].I, rows[index].J, rows[index].K, url1);
+        }
+        dt.AcceptChanges();
+
+        if (dt.Rows.Count > 0)
+        {
+            // 插入数据库
+            var connString = "Data Source=192.168.117.116;Initial Catalog=HZXLOGDATA;User ID=sa;Password=Xckj@2024";
+            if (!string.IsNullOrEmpty(connString))
+            {
+                using var bulkCopy = new SqlBulkCopy(connString);
+                bulkCopy.DestinationTableName = "CANAPIDQ6";
+                bulkCopy.WriteToServer(dt);
+            }
+        }
+    });
+
+
+    private async Task ResetGcz(IEnumerable<Can1v6Entity> items) //重置参数
+    {
+        Can1v6Service.UpdateResetGcz();
+
+        await ToastService.Information("重置设置", $"工程值重置完成 原始值重置完成");
+        return;
+    }
+
+
+
+    private async Task ResetGzzAll(IEnumerable<Can1v6Entity> items)
+    {
+        Can1v6Service.UpdateResetGzzAll();
+
+        await ToastService.Information("已经取消全部关注", $"参数值重置完成");
+        return;
+    }
+    private async Task GzzAll(IEnumerable<Can1v6Entity> items)
+    {
+        Can1v6Service.UpdateGzzAll();
+
+        await ToastService.Information("已经关注全部数据", $"参数值锁定完成");
+        return;
+    }
+
+    private async Task TestAlertAsync(IEnumerable<Can1v6Entity> items)
+    {
+        await ToastService.Show(new ToastOption()
+        {
+            Title = "异常报警",
+            //IsAutoHide = false,
+            Category = ToastCategory.Error,
+            PreventDuplicates = true,
+            ChildContent = BootstrapDynamicComponent.CreateComponent<Audio>().Render()
+        });
+    }
+
+    /// <summary>
+    /// <inheritdoc/>
+    /// </summary>
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+
+        GZService.GetOrAdd("CANAPIDQ6", FetchData);
+    }
+
+    private List<Can1v6Entity> FetchData(string key)
+    {
+        var sql = new Sql("SELECT * from CANAPIDQ6");
+        return Can1v6Service.GetAll(sql);
+    }
+
+    private IEnumerable<ConsoleMessageItem> _logMessages = [];
+
+    private CancellationTokenSource? _cancellationTokenSource;
+
+    private int _maxMessageCount = 1;
+
+    /// <summary>
+    /// <inheritdoc/>
+    /// </summary>
+    /// <param name="firstRender"></param>
+    /// <returns></returns>
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        await base.OnAfterRenderAsync(firstRender);
+
+        if (firstRender)
+        {
+            _cancellationTokenSource = new();
+            while (_cancellationTokenSource is { IsCancellationRequested: false })
+            {
+                try
+                {
+
+                    if (_currentItem != null)
+                    {
+                        var item = Can11v1Service.GetItemsByZldh(_currentItem.CSDH, _currentItem.XYID);
+                        if (item != null)
+                        {
+                            var fhzall = item.FHZ;//带空格
+                            var fhzall3 = item.FHZ!.Replace(" ", "");
+                            var message = $"<div class=\"msg-send\"><span class=\"text-success\">{item.TIME}</span> </div><div class=\"msg-send\"><span class=\"text-success\">CAN接口： {item.CANJK} </span> </div><div class=\"msg-send\"><span>指令名称： {item.ZLMC} </span>   <span>指令代号： {item.ZLDH}</span></div><div class=\"msg-send\"><span>返回数据： {fhzall} </span>   </div><div class=\"msg-send\"><span>按照CAN通讯解包帧： </span>   </div>";
+                            var fhz2 = fhzall3.Substring(0, 2); ;
+
+                            var fhzbin = "";
+
+                            var dataString = Convert.ToString(Convert.ToInt16(fhzall3.Substring(0, 2)), 2);//测试取数据2进制
+                            var dataString1 = Convert.ToInt32(dataString, 2);//测试2进制转换16进制
+
+                            //按照can帧 分组
+                            for (int i = 0; i < fhzall3.Length; i += 26)
+                            {
+                                var segs = fhzall3.Substring(i, 26);
+                                var len = segs[0..2];
+                                var id = segs[2..10];
+                                var data = segs[10..];
+                                //根据分组继续拆分
+
+                                //data 提取所有数据位组合
+                                fhzbin += data;
+
+                                var fb = i / 26;//获取帧的序列个数
+                                message += $"<div class=\"msg-send\">第 {fb + 1} 帧  数据长度：{len}  CANID：{id}  数据位：{data}</div>";
+                            }
+
+
+
+
+
+                            //控制台显示
+                            _logMessages = [ new ConsoleMessageItem()
+                        {
+                            Message = message,
+                            IsHtml = true
+                        }];
+
+
+
+                            StateHasChanged();
+                        }
+                    }
+                    await Task.Delay(1000, _cancellationTokenSource.Token);
+                }
+                catch (OperationCanceledException) { }
+            }
+        }
+    }
+
+
+
+
+
+    private static RenderFragment RenderItem(ConsoleMessageItem item) => builder =>
+    {
+        builder.OpenElement(0, "div");
+        builder.AddContent(1, new MarkupString(item.Message!));
+        builder.CloseElement();
+    };
+
+    private Task<bool> OnDeleteAsync(IEnumerable<Can1v6Entity> items)
+    {
+        var ret = Can1v6Service.DeleteAsync(items);
+        GZService.AddOrUpdate("CANAPIDQ6", FetchData);
+        return Task.FromResult(ret);
+    }
+
+    private Task<QueryData<Can1v6Entity>> OnQueryAsync(QueryPageOptions options)
+    {
+        // 拼接数据库查询条件
+        var sql = new Sql("SELECT * from CANAPIDQ6");
+        foreach (var searchs in options.CustomerSearches)
+        {
+            var f = searchs.GetFilterConditions();
+            if (f.FilterAction == FilterAction.GreaterThanOrEqual)
+            {
+                sql.Where($"{f.FieldKey} >= @0", f.FieldValue);
+            }
+            else if (f.FilterAction == FilterAction.LessThanOrEqual)
+            {
+                sql.Where($"{f.FieldKey} <= @0", f.FieldValue);
+            }
+            else if (f.FilterAction == FilterAction.Contains)
+            {
+                sql.Where($"{f.FieldKey} like @0", $"%{f.FieldValue}%");
+            }
+            else
+            {
+                sql.Where($"{f.FieldKey} = @0", f.FieldValue);
+            }
+        }
+        if (!string.IsNullOrEmpty(options.SortName))
+        {
+            sql.OrderBy($"{options.SortName} {options.SortOrder}");
+        }
+        var items = Can1v6Service.GetItemsByPageIndex(options.PageIndex, options.PageItems, sql);
+
+        // 保存数据用于下载
+        Data = items.Items;
+
+        _currentItem = items.Items.FirstOrDefault();
+        _bitsStartItem = items.Items.FirstOrDefault();
+
+
+        var ret = new QueryData<Can1v6Entity>()
+        {
+            Items = items.Items,
+            TotalCount = int.Parse(items.TotalItems.ToString()),
+            IsAdvanceSearch = options.CustomerSearches.Any()
+        };
+        return Task.FromResult(ret);
+    }
+
+
+    private async Task ExportExcelAsync(ITableExportContext<Can1v6Entity> context)
+    {
+        var sql = new Sql(" SELECT * from CANAPIDQ6 ");
+
+        var options = context.BuildQueryPageOptions();
+        foreach (var searchs in options.CustomerSearches)
+        {
+            var filter = searchs.GetFilterConditions();
+            if (filter.Filters != null)
+            {
+                foreach (var f in filter.Filters)
+                {
+                    if (f.FilterAction == FilterAction.GreaterThanOrEqual)
+                    {
+                        sql.Where($"{f.FieldKey} >= @0", f.FieldValue);
+                    }
+                    else if (f.FilterAction == FilterAction.Contains)
+                    {
+                        sql.Where($"{f.FieldKey} like @0", $"%{f.FieldValue}%");
+                    }
+                    else if (f.FilterAction == FilterAction.LessThanOrEqual)
+                    {
+                        sql.Where($"{f.FieldKey} <= @0", f.FieldValue);
+                    }
+                    else
+                    {
+                        sql.Where($"{f.FieldKey} = @0", f.FieldValue);
+                    }
+                }
+            }
+        }
+
+        var data = Can1v6Service.GetAll(sql);
+        if (data != null)
+        {
+            var exportTitle = "导出 Excel 操作";
+            var option = new ToastOption
+            {
+                Title = exportTitle,
+                Category = ToastCategory.Information,
+                Content = "正在导出 Excel 请稍等"
+            };
+            await ToastService.Show(option);
+
+            var ret = await ExcelExport.ExportExcelAsync(data, TableCan1v6.Columns, $"CANAPIDQ6-{DateTime.Now:yyyyMMddHHmmss}.xlsx");
+
+            option = new ToastOption
+            {
+                Title = exportTitle,
+                Category = ret ? ToastCategory.Success : ToastCategory.Error,
+                Content = ret ? "文件下载成功" : "文件下载失败"
+            };
+            await ToastService.Show(option);
+        }
+        else
+        {
+            await ToastService.Information("文件下载", "请先查询数据");
+        }
+    }
+
+
+
+
+
+    private async Task ExportCsvAsync()
+    {
+        if (Data != null)
+        {
+            using var stream = new MemoryStream();
+            //await stream.WriteAsync(Encoding.GetEncoding("GB2312").GetBytes("序号 ,HZX工单号,真芯工单号,真芯单别,金蝶工单状态,真芯产品编码,真芯产品名称,HZX过站名称,HZX过站顺序,真芯采购单号,真芯工单数量,真芯采购数量,金蝶良品数,金蝶不良品数,金蝶良品率,金蝶不良品率,HZX实际投产数,HZX实际工单良品数,HZX实际工单良品率,HZX实际投产数ID,HZX实际投良品ID\r\n"));
+            foreach (var item in Data)
+
+
+            {
+                //await stream.WriteAsync(Encoding.GetEncoding("GB2312").GetBytes($" {item.ID},{item.HZXOrderNO},{item.SUB11},{item.SUB3},{item.FSTATUS},{item.ItemCode},{item.ItemName},{item.Station},{item.SXH},{item.CGDH1},{item.JHGDSL},{item.CGSL},{item.JDHGS},{item.JDBHGS},{item.JDHGRKLPL},{item.JDBHGRKLPL},{item.TCS},{item.GDLPS},{item.HZXHGL},{item.YGDIDTCS},{item.YGDIDLPS}\r\n"));
+            }
+            stream.Position = 0;
+            await DownloadService.DownloadFromStreamAsync($"CANAPIDQ6-{DateTime.Now:yyyyMMddHHmmss}.csv", stream);
+            await ToastService.Information("文件下载", "下载成功");
+            stream.Close();
+        }
+        else
+        {
+            await ToastService.Information("文件下载", "请先查询数据");
+        }
+    }
+    private string FileName => $"CANAPIDQ6-{DateTime.Now:yyyyMMddHHmmss}.xlsx";
+
+}
+
+
+
+
+
+
