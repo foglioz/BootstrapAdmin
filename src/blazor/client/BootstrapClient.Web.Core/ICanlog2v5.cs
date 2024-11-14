@@ -39,5 +39,12 @@ public interface ICanlog2v5
     /// <param name="sql"></param>
     /// <returns></returns>
     List<Canlog2v5Entity> GetAll(Sql sql);
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="count"></param>
+    /// <param name="itemslog2v5"></param>
+    /// <returns></returns>
+    bool TryTake(int count, out List<Canlog2v5Entity> itemslog2v5);
 
 }

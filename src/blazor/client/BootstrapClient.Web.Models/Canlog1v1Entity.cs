@@ -27,6 +27,13 @@ public class Canlog1v1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
+    [Display(Name = "时间戳")]
+    [AutoGenerateColumn(Sortable = true)]
+    public DateTime TIME { get; set; }
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
     [Display(Name = "应用过程标识")]
     [AutoGenerateColumn(Sortable = true)]
     public string? APID_00C0 { get; set; }
@@ -1184,12 +1191,5 @@ public class Canlog1v1Entity
 
 
 
-
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "时间戳")]
-    [AutoGenerateColumn(Sortable = true)]
-    public DateTime TIME { get; set; }
 
 }
