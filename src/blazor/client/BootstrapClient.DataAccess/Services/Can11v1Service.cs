@@ -12,6 +12,9 @@ namespace BootstrapClient.DataAccess.PetaPoco.Services;
 
 internal class Can11v1Service : ICan11v1
 {
+    /// <summary>
+    /// 
+    /// </summary>
     private readonly BlockingCollection<Can11v1Entity> _logQueue = new(new ConcurrentQueue<Can11v1Entity>());
 
     /// <summary>

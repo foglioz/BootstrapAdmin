@@ -54,6 +54,14 @@ internal class Canlog1v5v1Service : ICanlog1v5v1
         db.Save(item);
         return true;
     }
+    public bool DeleteAll()
+    {
+        using var db = DBManager.CreateClient();
+        db.Execute("TRUNCATE TABLE CANAPIDQ5LOG");
+        return true;
+    }
+
+
     public bool SaveAsync1(Canlog1v5v1Entity items)
     {
         

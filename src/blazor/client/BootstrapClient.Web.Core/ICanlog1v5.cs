@@ -23,6 +23,12 @@ public interface ICanlog1v5
     /// <param name="items"></param>
     /// <returns></returns>
     bool DeleteAsync(IEnumerable<Canlog1v5Entity> items);
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <returns></returns>
+    bool DeleteAll();
+
 
     /// <summary>
     /// 
@@ -44,8 +50,8 @@ public interface ICanlog1v5
     /// 
     /// </summary>
     /// <param name="count"></param>
-    /// <param name="items"></param>
+    /// <param name="items1v5"></param>
     /// <returns></returns>
-    bool TryTake(int count, out List<Canlog1v5Entity> items);
+    bool TryTake(int count, out List<Canlog1v5Entity> items1v5);
 
 }

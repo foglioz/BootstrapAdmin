@@ -30,6 +30,11 @@ public interface ICanlog2v5v1
     /// <param name="item"></param>
     /// <returns></returns>
     bool SaveAsync(Canlog2v5v1Entity item);
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <returns></returns>
+    bool DeleteAll();
 
 
 

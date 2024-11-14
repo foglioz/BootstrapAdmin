@@ -44,6 +44,12 @@ public partial class Canlog1v5
         var ret = Canlog1v5Service.SaveAsync(itema);
         return Task.FromResult(ret);
     }
+    private Task OnDeleteAsyncAll(IEnumerable<Canlog1v5Entity> items)
+    {
+        Canlog1v5Service.DeleteAll();
+        return Task.CompletedTask;
+    }
+
 
 
     private Task<QueryData<Canlog1v5Entity>> OnQueryAsync(QueryPageOptions options)

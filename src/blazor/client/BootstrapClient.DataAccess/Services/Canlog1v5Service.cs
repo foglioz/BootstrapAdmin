@@ -12,6 +12,9 @@ namespace BootstrapClient.DataAccess.PetaPoco.Services;
 
 internal class Canlog1v5Service : ICanlog1v5
 {
+    /// <summary>
+    /// 
+    /// </summary>
     private readonly BlockingCollection<Canlog1v5Entity> _logQueue = new(new ConcurrentQueue<Canlog1v5Entity>());
     /// <summary>
     /// 
@@ -51,9 +54,7 @@ internal class Canlog1v5Service : ICanlog1v5
 
     public bool SaveAsync(Canlog1v5Entity item)
     {
-        //using var db = DBManager.CreateClient();
-        //db.Save(item);
-        //return true;
+        
         return _logQueue.TryAdd(item);
     }
 
@@ -85,6 +86,14 @@ internal class Canlog1v5Service : ICanlog1v5
         db.Save(items);       
         return true;
     }
+
+    public bool DeleteAll()
+    {
+        using var db = DBManager.CreateClient();
+        db.Execute("TRUNCATE TABLE CANAPIDQ5LOG");
+        return true;
+    }
+
 
 
     public bool DeleteAsync(IEnumerable<Canlog1v5Entity> items)

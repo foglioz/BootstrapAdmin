@@ -39,5 +39,11 @@ public interface ICanlog1
     /// <param name="sql"></param>
     /// <returns></returns>
     List<Canlog1Entity> GetAll(Sql sql);
-
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="count"></param>
+    /// <param name="itemslog1"></param>
+    /// <returns></returns>
+    bool TryTake(int count, out List<Canlog1Entity> itemslog1);
 }
