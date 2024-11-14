@@ -80,4 +80,9 @@ public class Can3v3Entity : ICan3vEntity
     /// 
     /// </summary>
     public bool CANMODE { get; set; }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    public string? APID { get; set; }
 }

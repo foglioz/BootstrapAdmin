@@ -132,7 +132,12 @@ public class Can1v1Entity
     [Display(Name = "原始值2进制")]
     [AutoGenerateColumn(Sortable = true, Visible = false)]
     public string? YSZ2 { get; set; }
-
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "原始值10进制")]
+    [AutoGenerateColumn(Sortable = true, Visible = false)]
+    public string? YSZ10 { get; set; }
 
 
     /// <summary>

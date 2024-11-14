@@ -243,4 +243,10 @@ public interface ICan3vEntity
     /// 
     /// </summary>
     bool CANMODE { get; set; }
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    string? APID { get; set; }
+
 }

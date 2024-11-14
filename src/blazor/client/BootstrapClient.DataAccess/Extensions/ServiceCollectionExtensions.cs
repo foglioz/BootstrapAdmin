@@ -2,19 +2,9 @@
 // Licensed under the LGPL License, Version 3.0. See License.txt in the project root for license information.
 // Website: https://admin.blazor.zone
 
-using BootstrapBlazor.Components;
-using BootstrapClient.DataAccess.Models;
-using BootstrapClient.DataAccess.PetaPoco;
 using BootstrapClient.DataAccess.PetaPoco.Services;
 using BootstrapClient.Web.Core;
-using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.DependencyInjection.Extensions;
-using Microsoft.Extensions.Hosting;
-using Microsoft.Extensions.Logging;
-using PetaPoco;
-using System.Collections.Specialized;
-using System.Data.Common;
-using System.Text;
 
 namespace Microsoft.Extensions.DependencyInjection;
 
@@ -62,7 +52,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IBdda1, Bdda1Service>();
         services.AddSingleton<IBdcgq1, Bdcgq1Service>();
 
-        
+
         services.AddSingleton<IBdyllog1, Bdyllog1Service>();
         services.AddSingleton<IBdlllog1, Bdlllog1Service>();
         services.AddSingleton<IBdlllog2, Bdlllog2Service>();
@@ -87,24 +77,24 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<ICxapidqlog3v1, Cxapidqlog3v1Service>();
         services.AddSingleton<IFzzlupdate1, Fzzlupdate1Service>();
         services.AddSingleton<IFzzlupdate1v1, Fzzlupdate1v1Service>();
-       
+
         services.AddSingleton<IGddzcszr1, Gddzcszr1Service>();
         services.AddSingleton<IGddzcszr2, Gddzcszr2Service>();
         services.AddSingleton<IPidkz1, Pidkz1Service>();
         services.AddSingleton<ICkbd1, Ckbd1Service>();
         services.AddSingleton<IPidcjlog1, Pidcjlog1Service>();
         services.AddSingleton<IZllog1, Zllog1Service>();
-       
+
         services.AddSingleton<IPiddyyclog1, Piddyyclog1Service>();
         services.AddSingleton<IPiddyyclog2, Piddyyclog2Service>();
-        
+
         services.AddSingleton<IDhdypz1, Dhdypz1Service>();//点火电源配置
         services.AddSingleton<IDhdypz2, Dhdypz2Service>();//点火电源配置
         services.AddSingleton<IDhdypz3, Dhdypz3Service>();//点火电源配置
         services.AddSingleton<IDhkzkgsb3, Dhkzkgsb3Service>();//点火控制继电器
         services.AddSingleton<IDhlc1, Dhlc1Service>();//点火电源流程
         services.AddSingleton<IDhlc2, Dhlc2Service>();//点火电源流程
-      
+
         services.AddSingleton<IDhdysf1, Dhdysf1Service>();//点火电源算法
         services.AddSingleton<IDhdysf2, Dhdysf2Service>();//点火电源算法
         services.AddSingleton<IDhsyda1, Dhsyda1Service>();//点火实验档案
@@ -212,7 +202,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<ICangddzcszr1v2, Cangddzcszr1v2Service>();
         services.AddSingleton<ICangddzcszr1v3, Cangddzcszr1v3Service>();
         services.AddSingleton<ICangddzcszr1v5, Cangddzcszr1v5Service>();
-        
+
         services.AddSingleton<ICangddzcszr2v1, Cangddzcszr2v1Service>();
         services.AddSingleton<ICangddzcszr2v2, Cangddzcszr2v2Service>();
         services.AddSingleton<ICangddzcszr3v1, Cangddzcszr3v1Service>();
@@ -239,14 +229,14 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<ICangddzcszr8v3, Cangddzcszr8v3Service>();
 
 
-      
+
         services.AddSingleton<ICangddzcszr2v5, Cangddzcszr2v5Service>();
         services.AddSingleton<ICangddzcszr3v5, Cangddzcszr3v5Service>();
         services.AddSingleton<ICangddzcszr4v5, Cangddzcszr4v5Service>();
         services.AddSingleton<ICangddzcszr5v5, Cangddzcszr5v5Service>();
         services.AddSingleton<ICangddzcszr6v5, Cangddzcszr6v5Service>();
         services.AddSingleton<ICangddzcszr7v5, Cangddzcszr7v5Service>();
-        services.AddSingleton<ICangddzcszr8v5, Cangddzcszr8v5Service>();        
+        services.AddSingleton<ICangddzcszr8v5, Cangddzcszr8v5Service>();
         services.AddSingleton<ICangddzcszr9v5, Cangddzcszr9v5Service>();
 
         services.AddSingleton<ICangddzcszr1v6, Cangddzcszr1v6Service>();
@@ -258,7 +248,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<ICangddzcszr7v6, Cangddzcszr7v6Service>();
         services.AddSingleton<ICangddzcszr8v6, Cangddzcszr8v6Service>();
         services.AddSingleton<ICangddzcszr9v6, Cangddzcszr9v6Service>();
-                                                            
+
 
         services.AddSingleton<ICangddzcszrcd1, Cangddzcszrcd1Service>();
         services.AddSingleton<ICangddzcszrbt1, Cangddzcszrbt1Service>();
@@ -295,6 +285,9 @@ public static class ServiceCollectionExtensions
 
         // 增加示例数据服务
         services.AddSingleton<IDummy, DummyService>();
+
+        // 增加后台任务服务
+        services.AddHostedService<DatabaseTaskService>();
         return services;
     }
 }

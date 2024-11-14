@@ -6,16 +6,17 @@ using BootstrapClient.DataAccess.Models;
 using BootstrapClient.Web.Core;
 using PetaPoco;
 using PetaPoco.Extensions;
+using System.Collections.Concurrent;
 
 namespace BootstrapClient.DataAccess.PetaPoco.Services;
 
 internal class Canlog1v5Service : ICanlog1v5
 {
-
+    private readonly BlockingCollection<Canlog1v5Entity> _logQueue = new(new ConcurrentQueue<Canlog1v5Entity>());
     /// <summary>
     /// 
     /// </summary>
-    
+
     private IDBManager DBManager { get; }
 
     /// <summary>
@@ -50,10 +51,32 @@ internal class Canlog1v5Service : ICanlog1v5
 
     public bool SaveAsync(Canlog1v5Entity item)
     {
-        using var db = DBManager.CreateClient();
-        db.Save(item);
-        return true;
+        //using var db = DBManager.CreateClient();
+        //db.Save(item);
+        //return true;
+        return _logQueue.TryAdd(item);
     }
+
+    public bool TryTake(int count, out List<Canlog1v5Entity> items)
+    {
+        items = [];
+        while (items.Count < count)
+        {
+            if (_logQueue.TryTake(out var item))
+            {
+                items.Add(item);
+            }
+            else
+            {
+                break;
+            }
+        }
+        return items.Count > 0;
+    }
+
+
+
+
     public bool SaveAsync1(Canlog1v5Entity items)
     {
         

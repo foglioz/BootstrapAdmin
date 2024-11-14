@@ -6,6 +6,7 @@ using BootstrapClient.DataAccess.Models;
 using BootstrapClient.Web.Core;
 using PetaPoco;
 using PetaPoco.Extensions;
+using System.Collections.Concurrent;
 
 namespace BootstrapClient.DataAccess.PetaPoco.Services;
 
@@ -54,6 +55,10 @@ internal class Canlog1Service : ICanlog1
         db.Save(item);
         return true;
     }
+
+
+
+
     public bool SaveAsync1(Canlog1Entity items)
     {
         

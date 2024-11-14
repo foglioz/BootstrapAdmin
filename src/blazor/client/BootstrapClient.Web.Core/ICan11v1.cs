@@ -55,4 +55,11 @@ public interface ICan11v1
     /// <returns></returns>
     Can11v1Entity? GetItemsByZldh(string zldh, string xyid);
 
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="count"></param>
+    /// <param name="items"></param>
+    /// <returns></returns>
+    bool TryTake(int count, out List<Can11v1Entity> items);
 }
