@@ -2,10 +2,10 @@
 // Licensed under the LGPL License, Version 3.0. See License.txt in the project root for license information.
 // Website: https://admin.blazor.zone
 
+using BootstrapBlazor.Components;
 using BootstrapClient.DataAccess.Models;
 using BootstrapClient.Web.Core;
 using BootstrapClient.Web.Shared.Utils;
-using Microsoft.AspNetCore.Http.Metadata;
 using Microsoft.Extensions.Logging;
 using PetaPoco;
 using System.Collections.Concurrent;
@@ -127,7 +127,7 @@ class DefaultCanService : ICanService, IDisposable
 
     private readonly DefaultGZService<Can1v3Entity> _gzService;
 
-    public DefaultCanService(ICan11v1 log, ICan1v1 can1v1Service, ICan1v2 can1v2Service, ICan1v3 can1v3Service, ICan1v4 can1v4Service, ICan1v5 can1v5Service, ICan1v6 can1v6Service, ICangzpz1 gzService, ICan6v1 can6v1Service, ICan6v3 can6v3Service, ICan6v5 can6v5Service, ICan7v1 can7v1Service, ICan7v2 can7v2Service, ICan7v5 can7v5Service, ICan2v1 can2v1Service, ICan2v2 can2v2Service,ICan2v3 can2v3Service, ICan2v4 can2v4Service, ICan2v5 can2v5Service, ICan2v6 can2v6Service, ICan8v1 can8v1Service, ICan8v2 can8v2Service, ICan8v3 can8v3Service, ICan8v5 can8v5Service, ICan8v6 can8v6Service, ICan9v1 can9v1Service, ICan9v2 can9v2Service, ICan9v5 can9v5Service, ICan10v1 can10v1Service, ICan12v1 can12v1Service, ICan12v2 can12v2Service, ICan12v5 can12v5Service, ICan12v6 can12v6Service, ICanlog1 canlog1Service, ICanlog1v2 canlog1v2Service, ICanlog1v3 canlog1v3Service, ICanlog1v4 canlog1v4Service, ICanlog1v5 canlog1v5Service, ICanlog1v6 canlog1v6Service, ICanlog2 canlog2Service, ICanlog2v3 canlog2v3Service, ICanlog2v4 canlog2v4Service, ICanlog2v5 canlog2v5Service, ICanlog3 canlog3Service, ICanlog3v2 canlog3v2Service, ICanlog3v5 canlog3v5Service, ICanlog4 canlog4Service, ICanlog4v2 canlog4v2Service, ICanlog4v3 canlog4v3Service, ICanlog4v5 canlog4v5Service, ICanlog4v6 canlog4v6Service, ICanlog5 canlog5Service, ICanlog5v2 canlog5v2Service, ICanlog5v3 canlog5v3Service, ICanlog5v5 canlog5v5Service, ICanlog5v6 canlog5v6Service, ICanlog6v5 canlog6v5Service, ICanlog7 canlog7Service, ICanlog7v2 canlog7v2Service, ICanlog7v5 canlog7v5Service, ICanlog7v6 canlog7v6Service, ICanlog8 canlog8Service, ILogger<DefaultCanService> logger, DefaultGZService<Can1v3Entity> gz2Service)
+    public DefaultCanService(ICan11v1 log, ICan1v1 can1v1Service, ICan1v2 can1v2Service, ICan1v3 can1v3Service, ICan1v4 can1v4Service, ICan1v5 can1v5Service, ICan1v6 can1v6Service, ICangzpz1 gzService, ICan6v1 can6v1Service, ICan6v3 can6v3Service, ICan6v5 can6v5Service, ICan7v1 can7v1Service, ICan7v2 can7v2Service, ICan7v5 can7v5Service, ICan2v1 can2v1Service, ICan2v2 can2v2Service, ICan2v3 can2v3Service, ICan2v4 can2v4Service, ICan2v5 can2v5Service, ICan2v6 can2v6Service, ICan8v1 can8v1Service, ICan8v2 can8v2Service, ICan8v3 can8v3Service, ICan8v5 can8v5Service, ICan8v6 can8v6Service, ICan9v1 can9v1Service, ICan9v2 can9v2Service, ICan9v5 can9v5Service, ICan10v1 can10v1Service, ICan12v1 can12v1Service, ICan12v2 can12v2Service, ICan12v5 can12v5Service, ICan12v6 can12v6Service, ICanlog1 canlog1Service, ICanlog1v2 canlog1v2Service, ICanlog1v3 canlog1v3Service, ICanlog1v4 canlog1v4Service, ICanlog1v5 canlog1v5Service, ICanlog1v6 canlog1v6Service, ICanlog2 canlog2Service, ICanlog2v3 canlog2v3Service, ICanlog2v4 canlog2v4Service, ICanlog2v5 canlog2v5Service, ICanlog3 canlog3Service, ICanlog3v2 canlog3v2Service, ICanlog3v5 canlog3v5Service, ICanlog4 canlog4Service, ICanlog4v2 canlog4v2Service, ICanlog4v3 canlog4v3Service, ICanlog4v5 canlog4v5Service, ICanlog4v6 canlog4v6Service, ICanlog5 canlog5Service, ICanlog5v2 canlog5v2Service, ICanlog5v3 canlog5v3Service, ICanlog5v5 canlog5v5Service, ICanlog5v6 canlog5v6Service, ICanlog6v5 canlog6v5Service, ICanlog7 canlog7Service, ICanlog7v2 canlog7v2Service, ICanlog7v5 canlog7v5Service, ICanlog7v6 canlog7v6Service, ICanlog8 canlog8Service, ILogger<DefaultCanService> logger, DefaultGZService<Can1v3Entity> gz2Service)
     {
         _logger = logger;
         _log1 = log;
@@ -262,7 +262,7 @@ class DefaultCanService : ICanService, IDisposable
 
 
     //协议初始值
-    private string _xybh = ""; 
+    private string _xybh = "";
 
     public async Task ConnectAsync(Canlanpz1Entity item, string xybh)
     {
@@ -371,39 +371,101 @@ class DefaultCanService : ICanService, IDisposable
         return Task.CompletedTask;
     }
 
+
+
     private async Task SendItemAsync(ICan3vEntity item, ITcpClientService client, Canlanpz1Entity entry)
     {
         if (client.IsConnected && !string.IsNullOrEmpty(item.ZLZB))
         {
+
             var zlzb1 = item.ZLZB;
             await client.SendAsync(MessageHelper.ConvertFromHexString(item.ZLZB));
-            _log1.SaveAsync(new Can11v1Entity()
-            {
-                TIME = DateTime.Now,
-                YID = item.ID,
-                ZLDH = item.ZLDH,
-                ZLMC = item.ZLMC,
-                ZLZB = $"发送指令：",
-                FHZ = $"{item.ZLZB}",
-                CANJK = $"{entry.CANMC} {entry.CANIP}:{entry.CANPORT}",
-                XYID = item.XYBH,
-                YHID = $"1"//获取发送用户id
-            });
 
             if (item.FHCD > 0)
             {
-                var receiveData = await client.Receive(d => item.FHCD, new CancellationTokenSource(500).Token);
+                var receiveData = await client.Receive(d => item.FHCD, CancellationToken.None);
 
+                // 解包
                 if (receiveData.Count() == item.FHCD)
                 {
                     var message = MessageHelper.ConvertToHexString(receiveData.ToArray());
                     //把接收到的数据保存到数据库中
+                    var me2 = message.Replace(" ", "");
+
+                    var apidcan = item.APID;
+
+                    // 先解析数据包，再解包
+                    // 转换 2 进制
+                    var data = new StringBuilder();
+                    var id = "";
+                    for (int i = 0; i < me2.Length; i += 26)
+                    {
+                        var segs = me2.Substring(i, 26);
+                        var segString = segs[10..];
+                        id = segs[2..10];
+                        for (int index = 0; index < segString.Length; index += 2)
+                        {
+                            data.Append(Convert.ToString(Convert.ToInt32(segString.Substring(index, 2), 16), 2).PadLeft(8, '0'));
+                        }
+                    }
+
+                    var binDataString = data.ToString();
+
+                    //获取帧ID1 ~ ID0   单帧 00
+
+                    var apidysz = "";
+
+                    if (id == "00000310")//区分 单帧还是 多帧
+                    {
+                        apidysz = binDataString.Substring(0, 16); //用来区分数据包返回值属于APID 单帧
+                    }
+                    else if (id == "00000783" || id == "00000782" || id == "00000787")//海哨1号 600W 20241102
+                    {
+                        apidysz = binDataString.Substring(24, 8); //用来区分数据包返回值属于APID  多帧
+                    }
+                    else if (id == "03FF7260")
+                    {
+                        apidysz = binDataString.Substring(0, 32); //用来区分数据包返回值属于APID  多帧
+                    }
+                    else if (id == "0000030B")//灵知06星 20241009
+                    {
+                        apidysz = binDataString.Substring(16, 16); //用来区分数据包返回值属于APID  多帧
+                    }
+                    else if (id == "0000078B" || id == "0000078F")//海哨1号400W 20241030
+                    {
+                        apidysz = binDataString.Substring(24, 8); //用来区分数据包返回值属于APID  多帧
+                    }
+
+                    else
+                    {
+                        apidysz = binDataString.Substring(16, 16); //用来区分数据包返回值属于APID  多帧
+                    }
+
+                    var apid16 = $"00 {Convert.ToInt32(apidysz, 2).ToString("X2")}";//转换16进制
+                    var zldh = $"APID_00{Convert.ToInt32(apidysz, 2).ToString("X2")}";
+
+
+
+
                     _log1.SaveAsync(new Can11v1Entity()
                     {
                         TIME = DateTime.Now,
                         YID = item.ID,
                         ZLDH = item.ZLDH,
                         ZLMC = item.ZLMC,
+                        ZLZB = $"发送指令：",
+                        FHZ = $"{item.ZLZB}",
+                        CANJK = $"{entry.CANMC} {entry.CANIP}:{entry.CANPORT}",
+                        XYID = item.XYBH,
+                        YHID = $"1"//获取发送用户id
+                    });
+
+                    _log1.SaveAsync(new Can11v1Entity()
+                    {
+                        TIME = DateTime.Now,
+                        YID = item.ID,
+                        ZLDH = zldh,
+                        ZLMC = $"返回值：",
                         CANJK = $"{entry.CANMC} {entry.CANIP}:{entry.CANPORT}",
                         ZLZB = $"返回指令：",
                         FHZ = message,
@@ -411,9 +473,32 @@ class DefaultCanService : ICanService, IDisposable
                         YHID = $"1"//获取发送用户id
                     });
 
+                    //lastMessage = message;
                     // 解包
                     _ = Task.Run(() => UnpackageMessage(message.Replace(" ", "")));
+
+
+
+
+
+
+
                 }
+            }
+            else
+            {
+                _log1.SaveAsync(new Can11v1Entity()
+                {
+                    TIME = DateTime.Now,
+                    YID = item.ID,
+                    ZLDH = item.ZLDH,
+                    ZLMC = item.ZLMC,
+                    ZLZB = $"发送指令：",
+                    FHZ = $"{item.ZLZB}",
+                    CANJK = $"{entry.CANMC} {entry.CANIP}:{entry.CANPORT}",
+                    XYID = item.XYBH,
+                    YHID = $"1"//获取发送用户id
+                });
             }
         }
     }
@@ -421,26 +506,7 @@ class DefaultCanService : ICanService, IDisposable
 
     private void UnpackageMessage(string message)
     {
-        // 先解析数据包，再解包
-        // 转换 2 进制
-        var data = new StringBuilder();
-        var id = "";
-        for (int i = 0; i < message.Length; i += 26)
-        {
-            var segs = message.Substring(i, 26);
-            var segString = segs[10..];
-            id = segs[2..10];
-            for (int index = 0; index < segString.Length; index += 2)
-            {
-                data.Append(Convert.ToString(Convert.ToInt32(segString.Substring(index, 2), 16), 2).PadLeft(8, '0'));
-            }
-        }
 
-        var binDataString = data.ToString();
-
-        //获取帧ID1 ~ ID0   单帧 00
-
-        var apidysz = "";
         //获取实时显示C0 
         var can1v1Item = Can1v1Items.Last();
         //获取实时显示C0 
@@ -500,7 +566,27 @@ class DefaultCanService : ICanService, IDisposable
         //获取实时显示CA
         var can12v6Item = Can12v6Items.Last();
 
+        //获取帧ID1 ~ ID0   单帧 00
 
+        var apidysz = "";
+
+
+        // 先解析数据包，再解包
+        // 转换 2 进制
+        var data = new StringBuilder();
+        var id = "";
+        for (int i = 0; i < message.Length; i += 26)
+        {
+            var segs = message.Substring(i, 26);
+            var segString = segs[10..];
+            id = segs[2..10];
+            for (int index = 0; index < segString.Length; index += 2)
+            {
+                data.Append(Convert.ToString(Convert.ToInt32(segString.Substring(index, 2), 16), 2).PadLeft(8, '0'));
+            }
+        }
+
+        var binDataString = data.ToString();
 
         if (id == "00000310")//区分 单帧还是 多帧
         {
@@ -518,7 +604,7 @@ class DefaultCanService : ICanService, IDisposable
         {
             apidysz = binDataString.Substring(16, 16); //用来区分数据包返回值属于APID  多帧
         }
-        else if (id == "0000078B"|| id == "0000078F" )//海哨1号400W 20241030
+        else if (id == "0000078B" || id == "0000078F")//海哨1号400W 20241030
         {
             apidysz = binDataString.Substring(24, 8); //用来区分数据包返回值属于APID  多帧
         }
@@ -527,15 +613,11 @@ class DefaultCanService : ICanService, IDisposable
         {
             apidysz = binDataString.Substring(16, 16); //用来区分数据包返回值属于APID  多帧
         }
-
         var apid16 = Convert.ToString(Convert.ToInt32(apidysz, 2), 16);//转换16进制
 
 
         //根据选择协议执行 20241010
         var fsid = _xybh;
-
-
-
 
         if (apid16 == "c0" || apid16 == "eb901111")//C0 工作APIID 常规遥测1 C0
         {
@@ -552,7 +634,11 @@ class DefaultCanService : ICanService, IDisposable
                 {
                     var a1 = binDataString.Substring(item.bitsStart + 16, item.bitsLength);
                     string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
+                    var ysz10 = Convert.ToInt32(a1, 2);
+
+
                     item.YSZ16 = ysz16;
+
 
                     var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID);
                     if (item.SFGZ == true)//是否时关注
@@ -579,6 +665,26 @@ class DefaultCanService : ICanService, IDisposable
                             item.GCZ2 = 0;
                         }
                     }
+
+                    string cllx = $"{item.CLLX}";
+
+                    string ysz10dec = "";
+                    if (cllx == "28" || cllx == "27" || cllx == "24")
+                    {
+                        ysz10dec = ysz10.ToString();
+                    }
+                    else if (cllx == "21" || cllx == "31" || cllx == "29" || cllx == "30")
+                    {
+                        ysz10dec = $"{gcz}";
+
+                    }
+                    else
+                    {
+                        ysz10dec = ysz10.ToString();
+                    }
+
+                    item.YSZ10 = $"{ysz10dec}";
+
                     item.Time = DateTime.Now;
                 }
                 // 批量更新数据库
@@ -681,6 +787,106 @@ class DefaultCanService : ICanService, IDisposable
                 log.TMT029_b1 = Can1v1Items[92].GCZ;
                 log.TMT029_b0 = Can1v1Items[93].GCZ;
                 log.TMT030 = Can1v1Items[94].GCZ;
+
+                log.APID_00C0DEC = Can1v1Items[0].YSZ10;
+                log.SID_00C0DEC = Can1v1Items[1].YSZ10;
+                log.CNT_00C0DEC = Can1v1Items[2].YSZ10;
+                log.LEN_00C0DEC = Can1v1Items[3].YSZ10;
+                log.TMT001DEC = Can1v1Items[4].YSZ10;
+                log.TMT002DEC = Can1v1Items[5].YSZ10;
+                log.TMT003DEC = Can1v1Items[6].YSZ10;
+                log.TMT004DEC = Can1v1Items[7].YSZ10;
+                log.TMT005DEC = Can1v1Items[8].YSZ10;
+                log.TMT006DEC = Can1v1Items[9].YSZ10;
+                log.TMT007DEC = Can1v1Items[10].YSZ10;
+                log.TMT008DEC = Can1v1Items[11].YSZ10;
+                log.TMT009DEC = Can1v1Items[12].YSZ10;
+                log.TMT010DEC = Can1v1Items[13].YSZ10;
+                log.TMT011DEC = Can1v1Items[14].YSZ10;
+                log.TMT012DEC = Can1v1Items[15].YSZ10;
+                log.TMT013DEC = Can1v1Items[16].YSZ10;
+                log.TMT014_b7DEC = Can1v1Items[17].YSZ10;
+                log.TMT014_b6DEC = Can1v1Items[18].YSZ10;
+                log.TMT014_b5DEC = Can1v1Items[19].YSZ10;
+                log.TMT014_b4DEC = Can1v1Items[20].YSZ10;
+                log.TMT014_b3DEC = Can1v1Items[21].YSZ10;
+                log.TMT014_b2DEC = Can1v1Items[22].YSZ10;
+                log.TMT014_b1DEC = Can1v1Items[23].YSZ10;
+                log.TMT014_b0DEC = Can1v1Items[24].YSZ10;
+                log.TMT015_b7DEC = Can1v1Items[25].YSZ10;
+                log.TMT015_b6DEC = Can1v1Items[26].YSZ10;
+                log.TMT015_b5DEC = Can1v1Items[27].YSZ10;
+                log.TMT015_b4DEC = Can1v1Items[28].YSZ10;
+                log.TMT015_b3DEC = Can1v1Items[29].YSZ10;
+                log.TMT015_b2DEC = Can1v1Items[30].YSZ10;
+                log.TMT015_b1DEC = Can1v1Items[31].YSZ10;
+                log.TMT015_b0DEC = Can1v1Items[32].YSZ10;
+                log.TMT016_b7b6b5b4DEC = Can1v1Items[33].YSZ10;
+                log.TMT016_b3DEC = Can1v1Items[34].YSZ10;
+                log.TMT016_b2DEC = Can1v1Items[35].YSZ10;
+                log.TMT016_b1DEC = Can1v1Items[36].YSZ10;
+                log.TMT016_b0DEC = Can1v1Items[37].YSZ10;
+                log.TMT017DEC = Can1v1Items[38].YSZ10;
+                log.TMT018DEC = Can1v1Items[39].YSZ10;
+                log.TMT019DEC = Can1v1Items[40].YSZ10;
+                log.TMT020_b7DEC = Can1v1Items[41].YSZ10;
+                log.TMT020_b6DEC = Can1v1Items[42].YSZ10;
+                log.TMT020_b5DEC = Can1v1Items[43].YSZ10;
+                log.TMT020_b4DEC = Can1v1Items[44].YSZ10;
+                log.TMT020_b3DEC = Can1v1Items[45].YSZ10;
+                log.TMT020_b2DEC = Can1v1Items[46].YSZ10;
+                log.TMT020_b1DEC = Can1v1Items[47].YSZ10;
+                log.TMT020_b0DEC = Can1v1Items[48].YSZ10;
+                log.TMT021_b7DEC = Can1v1Items[49].YSZ10;
+                log.TMT021_b6DEC = Can1v1Items[50].YSZ10;
+                log.TMT021_b5DEC = Can1v1Items[51].YSZ10;
+                log.TMT021_b4DEC = Can1v1Items[52].YSZ10;
+                log.TMT021_b3DEC = Can1v1Items[53].YSZ10;
+                log.TMT021_b2DEC = Can1v1Items[54].YSZ10;
+                log.TMT021_b1DEC = Can1v1Items[55].YSZ10;
+                log.TMT021_b0DEC = Can1v1Items[56].YSZ10;
+                log.TMT022_b7DEC = Can1v1Items[57].YSZ10;
+                log.TMT022_b6DEC = Can1v1Items[58].YSZ10;
+                log.TMT022_b5DEC = Can1v1Items[59].YSZ10;
+                log.TMT022_b4DEC = Can1v1Items[60].YSZ10;
+                log.TMT022_b3DEC = Can1v1Items[61].YSZ10;
+                log.TMT022_b2DEC = Can1v1Items[62].YSZ10;
+                log.TMT022_b1DEC = Can1v1Items[63].YSZ10;
+                log.TMT022_b0DEC = Can1v1Items[64].YSZ10;
+                log.TMT023_b7DEC = Can1v1Items[65].YSZ10;
+                log.TMT023_b6DEC = Can1v1Items[66].YSZ10;
+                log.TMT023_b5DEC = Can1v1Items[67].YSZ10;
+                log.TMT023_b4DEC = Can1v1Items[68].YSZ10;
+                log.TMT023_b3DEC = Can1v1Items[69].YSZ10;
+                log.TMT023_b2DEC = Can1v1Items[70].YSZ10;
+                log.TMT023_b1DEC = Can1v1Items[71].YSZ10;
+                log.TMT023_b0DEC = Can1v1Items[72].YSZ10;
+                log.TMT024_b7b6DEC = Can1v1Items[73].YSZ10;
+                log.TMT024_b5b4DEC = Can1v1Items[74].YSZ10;
+                log.TMT024_b3b2DEC = Can1v1Items[75].YSZ10;
+                log.TMT024_b1DEC = Can1v1Items[76].YSZ10;
+                log.TMT024_b0DEC = Can1v1Items[77].YSZ10;
+                log.TMT025DEC = Can1v1Items[78].YSZ10;
+                log.TMT026DEC = Can1v1Items[79].YSZ10;
+                log.TMT027DEC = Can1v1Items[80].YSZ10;
+                log.TMT028_b7DEC = Can1v1Items[81].YSZ10;
+                log.TMT028_b6DEC = Can1v1Items[82].YSZ10;
+                log.TMT028_b5DEC = Can1v1Items[83].YSZ10;
+                log.TMT028_b4b3DEC = Can1v1Items[84].YSZ10;
+                log.TMT028_b2b1b0DEC = Can1v1Items[85].YSZ10;
+                log.TMT029_b7DEC = Can1v1Items[86].YSZ10;
+                log.TMT029_b6DEC = Can1v1Items[87].YSZ10;
+                log.TMT029_b5DEC = Can1v1Items[88].YSZ10;
+                log.TMT029_b4DEC = Can1v1Items[89].YSZ10;
+                log.TMT029_b3DEC = Can1v1Items[90].YSZ10;
+                log.TMT029_b2DEC = Can1v1Items[91].YSZ10;
+                log.TMT029_b1DEC = Can1v1Items[92].YSZ10;
+                log.TMT029_b0DEC = Can1v1Items[93].YSZ10;
+                log.TMT030DEC = Can1v1Items[94].YSZ10;
+
+
+
+
 
                 log.TIME = DateTime.Now;
                 _canlog1Service.SaveAsync(log);
@@ -1589,7 +1795,7 @@ class DefaultCanService : ICanService, IDisposable
                     var a1 = binDataString.Substring(item.bitsStart, item.bitsLength);
                     string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
                     item.YSZ16 = ysz16;
-                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info,item.ID);
+                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID);
                     if (item.SFGZ == true)//是否时关注
                     {
                         if (item.GZZ != gcz)//根据锁定值来判断
@@ -1633,7 +1839,7 @@ class DefaultCanService : ICanService, IDisposable
                 log.TMT803 = Can10v1Items[6].GCZ;
                 log.TMT804 = Can10v1Items[7].GCZ;
                 log.TMT805 = Can10v1Items[8].GCZ;
-                
+
 
 
                 log.Time = DateTime.Now;
@@ -1696,7 +1902,7 @@ class DefaultCanService : ICanService, IDisposable
 
         else if (apid16 == "c3" || apid16 == "eb902222")//C3 工作APIID 查询包 C3
         {
-         
+
 
             if (fsid == "1" && id == "0000030F")
             {
@@ -1917,7 +2123,7 @@ class DefaultCanService : ICanService, IDisposable
                     var a1 = binDataString.Substring(item.bitsStart, item.bitsLength);
                     string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
                     item.YSZ16 = ysz16;
-                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info,item.ID);
+                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID);
                     if (item.GCZ != gcz)
                     {
                         item.GCZ = gcz;
@@ -4227,7 +4433,7 @@ class DefaultCanService : ICanService, IDisposable
         return _can1v3Service.GetAll(sql);
     }
 
-    private string CalcGCZ(int cllx, string a1, string clbf, string state_info , int id)
+    private string CalcGCZ(int cllx, string a1, string clbf, string state_info, int id)
     {
         var gcz = "";
         var ysz16 = Convert.ToInt32(a1, 2).ToString("X");
@@ -4425,7 +4631,7 @@ class DefaultCanService : ICanService, IDisposable
                 try
                 {
                     _callback(_item);
-                    await Task.Delay(_item.LXJG, _cancellationTokenSource.Token);
+                    await Task.Delay(_item.LXJG, _cancellationTokenSource.Token);//lun轮询间隔
                 }
                 catch (OperationCanceledException)
                 {

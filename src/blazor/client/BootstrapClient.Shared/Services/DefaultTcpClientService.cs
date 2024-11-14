@@ -89,8 +89,8 @@ class DefaultTcpClientService(ILogger logger) : ITcpClientService
             throw new InvalidOperationException("Tcp 链接未建立，请先调用 ConnectAsync 方法");
         }
 
+
         // 接数据
-        _client.ReceiveTimeout = 900;
         var stream = _client.GetStream();
         var buffer = new byte[1024];
         var data = new List<byte>();
@@ -98,9 +98,6 @@ class DefaultTcpClientService(ILogger logger) : ITcpClientService
 
         while (_client.Connected)
         {
-            using var cts = new CancellationTokenSource(1000);
-            var token = CancellationTokenSource.CreateLinkedTokenSource(cts.Token, cancellationToken);
-
             try
             {
                 var len = stream.Read(buffer, 0, 1024);
