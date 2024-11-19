@@ -66,7 +66,7 @@ internal class Can6v1Service : ICan6v1
     public void UpdateResetGcz()
     {
         using var db = DBManager.CreateClient();
-        db.Execute("update CANAPIDS SET GCZ = null, YSZ16 = null, GCZ2 = 0,Time = null  ");
+        db.Execute("update CANAPIDS SET GCZ = null, YSZ16 = null, YSZ10 = null, GCZ2 = 0,Time = null  ");
     }
 
     public void UpdateResetGzzAll()
@@ -121,11 +121,11 @@ internal class Can6v1Service : ICan6v1
             if (sfgz == true)
             {
 
-                sqls.Add($"update CANAPIDS set GCZ = '{item.GCZ}', GCZ2 = '{item.GCZ2}'  , YSZ16 = '{item.YSZ16}', Time='{item.Time:yyy-MM-dd HH:mm:ss}' where Id = {item.ID}");
+                sqls.Add($"update CANAPIDS set GCZ = '{item.GCZ}', GCZ2 = '{item.GCZ2}'  , YSZ16 = '{item.YSZ16}' , YSZ10 = '{item.YSZ10}', Time='{item.Time:yyy-MM-dd HH:mm:ss}' where Id = {item.ID}");
             }
             else
             {
-                sqls.Add($"update CANAPIDS set GCZ = '{item.GCZ}', GCZ2 = '{item.GCZ2}'  , YSZ16 = '{item.YSZ16}', Time='{item.Time:yyy-MM-dd HH:mm:ss}' where Id = {item.ID}");
+                sqls.Add($"update CANAPIDS set GCZ = '{item.GCZ}', GCZ2 = '{item.GCZ2}'  , YSZ16 = '{item.YSZ16}' , YSZ10 = '{item.YSZ10}', Time='{item.Time:yyy-MM-dd HH:mm:ss}' where Id = {item.ID}");
             }
 
 

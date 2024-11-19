@@ -59,6 +59,9 @@ public class Can1v1Entity
     [AutoGenerateColumn(Sortable = true)]
     public string? YSZ16 { get; set; }
 
+ 
+
+
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
@@ -135,7 +138,7 @@ public class Can1v1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "原始值10进制")]
+    [Display(Name = "10进制数据量")]
     [AutoGenerateColumn(Sortable = true, Visible = false)]
     public string? YSZ10 { get; set; }
 
