@@ -9,7 +9,7 @@
     <PackageReference Include="Longbow.Logging" Version="9.0.0" />
     <PackageReference Include="BootstrapBlazor.Chart" Version="9.0.0" />
     <PackageReference Include="BootstrapBlazor.TableExport" Version="9.0.0" />
-    <PackageReference Include="BootstrapBlazor.WinBox" Version="9.0.0" />
+    <PackageReference Include="BootstrapBlazor.WinBox" Version="9.0.2" />
     <PackageReference Include="SerialPortStream" Version="2.4.2" />
   </ItemGroup>
 

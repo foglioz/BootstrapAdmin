@@ -62,6 +62,13 @@ public class Can1v5v1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
+    [Display(Name = "10进制数据量")]
+    [AutoGenerateColumn(Sortable = true, Visible = false)]
+    public string? YSZ10 { get; set; }
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
     [Display(Name = "参数值")]
     [AutoGenerateColumn(Sortable = true)]
     [NotNull]

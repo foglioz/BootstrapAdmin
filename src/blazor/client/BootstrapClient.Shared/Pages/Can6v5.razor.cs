@@ -59,9 +59,9 @@ public partial class Can6v5
     [Inject]
     [NotNull]
     private IWebHostEnvironment? WebHost { get; set; }
-    [Inject]
-    [NotNull]
-    private IJSRuntime? JSRuntime { get; set; }
+
+    [Inject, NotNull]
+    private WinBoxService? WinBoxService { get; set; }
 
     private JSModule? _utilityModule;
 
@@ -86,12 +86,10 @@ public partial class Can6v5
 
     private async Task ShowDetail(Can6v5Entity row)
     {
-        if (_utilityModule == null)
+        await WinBoxService.Show<Can6v5>($"曲线查看器{row.ID} 参数代号：{row.CSDH} 参数名称：{row.CSMC} 转换关系：{row.state_info}", null, new WinBoxOption()
         {
-            _utilityModule = await JSRuntime.LoadUtility();
-        }
-
-        await _utilityModule.OpenUrl("./Can1v5v1");
+            Top = "50px"
+        });
     }
 
 

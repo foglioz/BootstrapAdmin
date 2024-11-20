@@ -87,7 +87,7 @@ internal class Can1v1Service : ICan1v1
         db.Execute("truncate table CANAPIDQ");
     }
 
-    public void UpdateGZById(int id, bool val,string gzz)
+    public void UpdateGZById(int id, bool val, string gzz)
     {
         using var db = DBManager.CreateClient();
 
@@ -97,7 +97,7 @@ internal class Can1v1Service : ICan1v1
         }
         else
         {
-            db.Execute("update CANAPIDQ SET SFGZ = @1, GZZ= null,SDTime = getdate() where Id = @0", id, val ? 1 : 0 );
+            db.Execute("update CANAPIDQ SET SFGZ = @1, GZZ= null,SDTime = getdate() where Id = @0", id, val ? 1 : 0);
         }
     }
 
@@ -111,7 +111,7 @@ internal class Can1v1Service : ICan1v1
         using var db = DBManager.CreateClient();
         List<string> sqls = [];
 
-       
+
         for (var index = 0; index < items.Count; index++)
         {
             var item = items[index];

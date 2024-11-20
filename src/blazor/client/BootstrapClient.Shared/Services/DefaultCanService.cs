@@ -1479,6 +1479,24 @@ class DefaultCanService : ICanService, IDisposable
                             item.GCZ2 = 0;
                         }
                     }
+                    string cllx = $"{item.CLLX}";
+                    var ysz10 = Convert.ToInt32(a1, 2);
+                    string ysz10dec = "";
+                    if (cllx == "28" || cllx == "27" || cllx == "24" || cllx == "30")
+                    {
+                        ysz10dec = ysz10.ToString();
+                    }
+                    else if (cllx == "21" || cllx == "31" || cllx == "29")
+                    {
+                        ysz10dec = $"{gcz}";
+
+                    }
+                    else
+                    {
+                        ysz10dec = ysz10.ToString();
+                    }
+
+                    item.YSZ10 = $"{ysz10dec}";
                     item.Time = DateTime.Now;
                 }
                 // 批量更新数据库
@@ -1562,6 +1580,80 @@ class DefaultCanService : ICanService, IDisposable
                 log.TMT068 = Can1v5Items[72].GCZ;
                 log.TMT069 = Can1v5Items[73].GCZ;
                 log.TMT070 = Can1v5Items[74].GCZ;
+                log.FRA_LEN_00C0DEC = Can1v5Items[1].YSZ10;
+                log.APID_00C0DEC = Can1v5Items[2].YSZ10;
+                log.SCNT_00C0DEC = Can1v5Items[3].YSZ10;
+                log.LEN_00C0DEC = Can1v5Items[4].YSZ10;
+                log.TMT001DEC = Can1v5Items[5].YSZ10;
+                log.TMT002DEC = Can1v5Items[6].YSZ10;
+                log.TMT003DEC = Can1v5Items[7].YSZ10;
+                log.TMT004DEC = Can1v5Items[8].YSZ10;
+                log.TMT005DEC = Can1v5Items[9].YSZ10;
+                log.TMT006DEC = Can1v5Items[10].YSZ10;
+                log.TMT007DEC = Can1v5Items[11].YSZ10;
+                log.TMT008DEC = Can1v5Items[12].YSZ10;
+                log.TMT009DEC = Can1v5Items[13].YSZ10;
+                log.TMT010DEC = Can1v5Items[14].YSZ10;
+                log.TMT011DEC = Can1v5Items[15].YSZ10;
+                log.TMT012DEC = Can1v5Items[16].YSZ10;
+                log.TMT013DEC = Can1v5Items[17].YSZ10;
+                log.TMT014DEC = Can1v5Items[18].YSZ10;
+                log.TMT015DEC = Can1v5Items[19].YSZ10;
+                log.TMT016DEC = Can1v5Items[20].YSZ10;
+                log.TMT017DEC = Can1v5Items[21].YSZ10;
+                log.TMT018DEC = Can1v5Items[22].YSZ10;
+                log.TMT019DEC = Can1v5Items[23].YSZ10;
+                log.TMT020DEC = Can1v5Items[24].YSZ10;
+                log.TMT021DEC = Can1v5Items[25].YSZ10;
+                log.TMT022DEC = Can1v5Items[26].YSZ10;
+                log.TMT023DEC = Can1v5Items[27].YSZ10;
+                log.TMT024DEC = Can1v5Items[28].YSZ10;
+                log.TMT025DEC = Can1v5Items[29].YSZ10;
+                log.TMT026DEC = Can1v5Items[30].YSZ10;
+                log.TMT027DEC = Can1v5Items[31].YSZ10;
+                log.TMT028DEC = Can1v5Items[32].YSZ10;
+                log.TMT029DEC = Can1v5Items[33].YSZ10;
+                log.TMT030DEC = Can1v5Items[34].YSZ10;
+                log.TMT031DEC = Can1v5Items[35].YSZ10;
+                log.TMT032DEC = Can1v5Items[36].YSZ10;
+                log.TMT033DEC = Can1v5Items[37].YSZ10;
+                log.TMT034DEC = Can1v5Items[38].YSZ10;
+                log.TMT035DEC = Can1v5Items[39].YSZ10;
+                log.TMT036DEC = Can1v5Items[40].YSZ10;
+                log.TMT037DEC = Can1v5Items[41].YSZ10;
+                log.TMT038DEC = Can1v5Items[42].YSZ10;
+                log.TMT039DEC = Can1v5Items[43].YSZ10;
+                log.TMT040DEC = Can1v5Items[44].YSZ10;
+                log.TMT041DEC = Can1v5Items[45].YSZ10;
+                log.TMT042DEC = Can1v5Items[46].YSZ10;
+                log.TMT043DEC = Can1v5Items[47].YSZ10;
+                log.TMT044DEC = Can1v5Items[48].YSZ10;
+                log.TMT045DEC = Can1v5Items[49].YSZ10;
+                log.TMT046DEC = Can1v5Items[50].YSZ10;
+                log.TMT047DEC = Can1v5Items[51].YSZ10;
+                log.TMT048DEC = Can1v5Items[52].YSZ10;
+                log.TMT049DEC = Can1v5Items[53].YSZ10;
+                log.TMT050DEC = Can1v5Items[54].YSZ10;
+                log.TMT051DEC = Can1v5Items[55].YSZ10;
+                log.TMT052DEC = Can1v5Items[56].YSZ10;
+                log.TMT053DEC = Can1v5Items[57].YSZ10;
+                log.TMT054DEC = Can1v5Items[58].YSZ10;
+                log.TMT055DEC = Can1v5Items[59].YSZ10;
+                log.TMT056DEC = Can1v5Items[60].YSZ10;
+                log.TMT057DEC = Can1v5Items[61].YSZ10;
+                log.TMT058DEC = Can1v5Items[62].YSZ10;
+                log.TMT059DEC = Can1v5Items[63].YSZ10;
+                log.TMT060DEC = Can1v5Items[64].YSZ10;
+                log.TMT061DEC = Can1v5Items[65].YSZ10;
+                log.TMT062DEC = Can1v5Items[66].YSZ10;
+                log.TMT063DEC = Can1v5Items[67].YSZ10;
+                log.TMT064DEC = Can1v5Items[68].YSZ10;
+                log.TMT065DEC = Can1v5Items[69].YSZ10;
+                log.TMT066DEC = Can1v5Items[70].YSZ10;
+                log.TMT067DEC = Can1v5Items[71].YSZ10;
+                log.TMT068DEC = Can1v5Items[72].YSZ10;
+                log.TMT069DEC = Can1v5Items[73].YSZ10;
+                log.TMT070DEC = Can1v5Items[74].YSZ10;
 
 
 

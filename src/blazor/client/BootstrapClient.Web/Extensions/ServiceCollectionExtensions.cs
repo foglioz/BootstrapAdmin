@@ -43,6 +43,9 @@ namespace Microsoft.Extensions.DependencyInjection
             // 增加 Shared 层服务
             services.AddSharedServices();
 
+            // 增加 WinBox 弹窗服务
+            services.AddBootstrapBlazorWinBoxService();
+
             // 增加多语言支持配置信息
             services.AddRequestLocalization<IOptionsMonitor<BootstrapBlazorOptions>>((localizerOption, blazorOption) =>
             {
