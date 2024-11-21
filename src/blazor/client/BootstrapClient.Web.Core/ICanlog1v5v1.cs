@@ -44,5 +44,4 @@ public interface ICanlog1v5v1
     /// <param name="sql"></param>
     /// <returns></returns>
     List<Canlog1v5v1Entity> GetAll(Sql sql);
-
 }

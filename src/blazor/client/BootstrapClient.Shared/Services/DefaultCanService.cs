@@ -634,7 +634,7 @@ class DefaultCanService : ICanService, IDisposable
                 {
                     var a1 = binDataString.Substring(item.bitsStart + 16, item.bitsLength);
                     string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
-                    
+
 
 
                     item.YSZ16 = ysz16;
@@ -673,7 +673,7 @@ class DefaultCanService : ICanService, IDisposable
                     {
                         ysz10dec = ysz10.ToString();
                     }
-                    else if (cllx == "21" || cllx == "31" || cllx == "29" )
+                    else if (cllx == "21" || cllx == "31" || cllx == "29")
                     {
                         ysz10dec = $"{gcz}";
 
@@ -2489,7 +2489,7 @@ class DefaultCanService : ICanService, IDisposable
         }
         else if (apid16 == "c4")//C4 工作APIID 遥测查询包1 C4   慢摇
         {
-           
+
 
             if (fsid == "1" && id == "0000030B")
             {
@@ -2909,6 +2909,24 @@ class DefaultCanService : ICanService, IDisposable
                             item.GCZ2 = 0;
                         }
                     }
+                    string cllx = $"{item.CLLX}";
+                    var ysz10 = Convert.ToInt32(a1, 2);
+                    string ysz10dec = "";
+                    if (cllx == "28" || cllx == "27" || cllx == "24" || cllx == "30")
+                    {
+                        ysz10dec = ysz10.ToString();
+                    }
+                    else if (cllx == "21" || cllx == "31" || cllx == "29")
+                    {
+                        ysz10dec = $"{gcz}";
+
+                    }
+                    else
+                    {
+                        ysz10dec = ysz10.ToString();
+                    }
+
+                    item.YSZ10 = $"{ysz10dec}";
                     item.Time = DateTime.Now;
                 }
                 // 批量更新数据库
@@ -2992,6 +3010,78 @@ class DefaultCanService : ICanService, IDisposable
                 log.TMT167 = Can6v5Items[71].GCZ;
                 log.TMT168 = Can6v5Items[72].GCZ;
 
+                log.FRA_LEN_00C4DEC = Can6v5Items[1].YSZ10;
+                log.APID_00C4DEC = Can6v5Items[2].YSZ10;
+                log.SCNT_00C4DEC = Can6v5Items[3].YSZ10;
+                log.LEN_00C4DEC = Can6v5Items[4].YSZ10;
+                log.TMT101DEC = Can6v5Items[5].YSZ10;
+                log.TMT102DEC = Can6v5Items[6].YSZ10;
+                log.TMT103DEC = Can6v5Items[7].YSZ10;
+                log.TMT104DEC = Can6v5Items[8].YSZ10;
+                log.TMT105DEC = Can6v5Items[9].YSZ10;
+                log.TMT106DEC = Can6v5Items[10].YSZ10;
+                log.TMT107DEC = Can6v5Items[11].YSZ10;
+                log.TMT108DEC = Can6v5Items[12].YSZ10;
+                log.TMT109DEC = Can6v5Items[13].YSZ10;
+                log.TMT110DEC = Can6v5Items[14].YSZ10;
+                log.TMT111DEC = Can6v5Items[15].YSZ10;
+                log.TMT112DEC = Can6v5Items[16].YSZ10;
+                log.TMT113DEC = Can6v5Items[17].YSZ10;
+                log.TMT114DEC = Can6v5Items[18].YSZ10;
+                log.TMT115DEC = Can6v5Items[19].YSZ10;
+                log.TMT116DEC = Can6v5Items[20].YSZ10;
+                log.TMT117DEC = Can6v5Items[21].YSZ10;
+                log.TMT118DEC = Can6v5Items[22].YSZ10;
+                log.TMT119DEC = Can6v5Items[23].YSZ10;
+                log.TMT120DEC = Can6v5Items[24].YSZ10;
+                log.TMT121DEC = Can6v5Items[25].YSZ10;
+                log.TMT122DEC = Can6v5Items[26].YSZ10;
+                log.TMT123DEC = Can6v5Items[27].YSZ10;
+                log.TMT124DEC = Can6v5Items[28].YSZ10;
+                log.TMT125DEC = Can6v5Items[29].YSZ10;
+                log.TMT126DEC = Can6v5Items[30].YSZ10;
+                log.TMT127DEC = Can6v5Items[31].YSZ10;
+                log.TMT128DEC = Can6v5Items[32].YSZ10;
+                log.TMT129DEC = Can6v5Items[33].YSZ10;
+                log.TMT130DEC = Can6v5Items[34].YSZ10;
+                log.TMT131DEC = Can6v5Items[35].YSZ10;
+                log.TMT132DEC = Can6v5Items[36].YSZ10;
+                log.TMT133DEC = Can6v5Items[37].YSZ10;
+                log.TMT134DEC = Can6v5Items[38].YSZ10;
+                log.TMT135DEC = Can6v5Items[39].YSZ10;
+                log.TMT136DEC = Can6v5Items[40].YSZ10;
+                log.TMT137DEC = Can6v5Items[41].YSZ10;
+                log.TMT138DEC = Can6v5Items[42].YSZ10;
+                log.TMT139DEC = Can6v5Items[43].YSZ10;
+                log.TMT140DEC = Can6v5Items[44].YSZ10;
+                log.TMT141DEC = Can6v5Items[45].YSZ10;
+                log.TMT142DEC = Can6v5Items[46].YSZ10;
+                log.TMT143DEC = Can6v5Items[47].YSZ10;
+                log.TMT144DEC = Can6v5Items[48].YSZ10;
+                log.TMT145DEC = Can6v5Items[49].YSZ10;
+                log.TMT146DEC = Can6v5Items[50].YSZ10;
+                log.TMT147DEC = Can6v5Items[51].YSZ10;
+                log.TMT148DEC = Can6v5Items[52].YSZ10;
+                log.TMT149DEC = Can6v5Items[53].YSZ10;
+                log.TMT150DEC = Can6v5Items[54].YSZ10;
+                log.TMT151DEC = Can6v5Items[55].YSZ10;
+                log.TMT152DEC = Can6v5Items[56].YSZ10;
+                log.TMT153DEC = Can6v5Items[57].YSZ10;
+                log.TMT154DEC = Can6v5Items[58].YSZ10;
+                log.TMT155DEC = Can6v5Items[59].YSZ10;
+                log.TMT156DEC = Can6v5Items[60].YSZ10;
+                log.TMT157DEC = Can6v5Items[61].YSZ10;
+                log.TMT158DEC = Can6v5Items[62].YSZ10;
+                log.TMT159DEC = Can6v5Items[63].YSZ10;
+                log.TMT160DEC = Can6v5Items[64].YSZ10;
+                log.TMT161DEC = Can6v5Items[65].YSZ10;
+                log.TMT162DEC = Can6v5Items[66].YSZ10;
+                log.TMT163DEC = Can6v5Items[67].YSZ10;
+                log.TMT164DEC = Can6v5Items[68].YSZ10;
+                log.TMT165DEC = Can6v5Items[69].YSZ10;
+                log.TMT166DEC = Can6v5Items[70].YSZ10;
+                log.TMT167DEC = Can6v5Items[71].YSZ10;
+                log.TMT168DEC = Can6v5Items[72].YSZ10;
 
 
                 log.Time = DateTime.Now;

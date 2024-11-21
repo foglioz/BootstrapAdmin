@@ -3,7 +3,6 @@
 // Website: https://admin.blazor.zone
 
 using BootstrapClient.Web.Core;
-using BootstrapClient.Web.Shared.Services;
 using PetaPoco;
 
 namespace BootstrapClient.Web.Shared.Components;

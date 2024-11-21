@@ -85,7 +85,11 @@ public partial class Can1v5
 
     private async Task ShowDetail(Can1v5Entity row)
     {
-        await WinBoxService.Show<Can1v5v1>($"曲线查看器{row.ID} 参数代号：{row.CSDH} 参数名称：{row.CSMC} 转换关系：{row.state_info}", null, new WinBoxOption()
+        await WinBoxService.Show<Can1v5v1>($"曲线查看器{row.ID} 参数代号：{row.CSDH} 参数名称：{row.CSMC} 转换关系：{row.state_info}", new Dictionary<string, object?>()
+        {
+            { "Entity", row }
+        },
+        new WinBoxOption()
         {
             Top = "50px"
         });

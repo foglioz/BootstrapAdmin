@@ -492,7 +492,7 @@ public class Canlog1v5v1Entity
     /// </summary>
     [Display(Name = "应用过程标识")]
     [AutoGenerateColumn(Sortable = true)]
-    public decimal? APID_00C0DEC { get; set; }
+    public decimal APID_00C0DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
