@@ -20,11 +20,23 @@ public partial class Can1v5v1 : IDisposable
     [Inject, NotNull]
     private ICanlog1v5v1? Log { get; set; }
 
+    private List<SelectedItem> Items { get; } = new List<SelectedItem>
+    {
+        new("query", "历史查询模式"),
+        new("loop", "实时刷新模式")
+    };
+
+    private string CurrentMode { get; set; } = "loop";
+
     /// <summary>
     /// 
     /// </summary>
     [Parameter, NotNull]
     public Can1v5Entity? Entity { get; set; }
+
+    private DateTime StartTime { get; set; } = DateTime.Now;
+
+    private DateTime EndTime { get; set; } = DateTime.Now;
 
     /// <summary>
     /// <inheritdoc/>
@@ -41,7 +53,11 @@ public partial class Can1v5v1 : IDisposable
                 _cancellationTokenSource ??= new();
                 while (_cancellationTokenSource is { IsCancellationRequested: false })
                 {
-                    await _chart1.Update(ChartAction.Reload);
+                    if (CurrentMode == "loop")
+                    {
+                        EndTime = DateTime.Now;
+                        await _chart1.Update(ChartAction.Reload);
+                    }
 
                     try
                     {
@@ -53,10 +69,15 @@ public partial class Can1v5v1 : IDisposable
         }
     }
 
+    private async Task OnClick()
+    {
+        await _chart1.Update(ChartAction.Reload);
+    }
+
     private Task<ChartDataSource> OnInit1()
     {
         var ds = new ChartDataSource();
-        var sql = new Sql("select * from CANAPIDQ5LOG order by [time]");
+        var sql = new Sql("select * from CANAPIDQ5LOG where [time] between @0 and @1 order by [time]", StartTime.ToString("yyyy-MM-dd HH:mm:ss"), EndTime.ToString("yyyy-MM-dd HH:mm:ss"));
 
         var data = Log.GetAll(sql);
 
@@ -65,7 +86,7 @@ public partial class Can1v5v1 : IDisposable
         ds.Options.Y.Title = $"{Entity.CSDH}";
         ds.Options.ShowXScales = true;
         ds.Options.ShowYScales = true;
-        ds.Labels = data.Select(i => i.Time.ToString("mm:ss"));
+        ds.Labels = data.Select(i => i.Time.ToString("HH:mm:ss"));
         var lname = $"{Entity.CSDH}DEC";
         if (lname == "APID_00C0DEC")
         {
