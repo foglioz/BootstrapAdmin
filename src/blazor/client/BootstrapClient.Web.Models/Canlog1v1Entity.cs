@@ -29,7 +29,7 @@ public class Canlog1v1Entity
     /// </summary>
     [Display(Name = "时间戳")]
     [AutoGenerateColumn(Sortable = true)]
-    public DateTime TIME { get; set; }
+    public DateTime Time { get; set; }
 
     /// <summary>
     /// 获得/设置 Name
@@ -602,576 +602,577 @@ public class Canlog1v1Entity
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT030 { get; set; }
 
+
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "应用过程标识")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? APID_00C0DEC { get; set; }
+    public decimal APID_00C0DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "包序列标志")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? SID_00C0DEC { get; set; }
+    public decimal SID_00C0DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "包序列计数")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? CNT_00C0DEC { get; set; }
+    public decimal CNT_00C0DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "包长度")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? LEN_00C0DEC { get; set; }
+    public decimal LEN_00C0DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "电推进工作模式字")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT001DEC { get; set; }
+    public decimal TMT001DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "电推进工作子模式字")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT002DEC { get; set; }
+    public decimal TMT002DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "阳极电源输出电压")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT003DEC { get; set; }
+    public decimal TMT003DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "阳极电源输出电流")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT004DEC { get; set; }
+    public decimal TMT004DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "触持输出电流")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT005DEC { get; set; }
+    public decimal TMT005DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "阴极点火电压")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT006DEC { get; set; }
+    public decimal TMT006DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "阴极加热电流")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT007DEC { get; set; }
+    public decimal TMT007DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "阳极励磁电流")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT008DEC { get; set; }
+    public decimal TMT008DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "本次阳极点火时长")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT009DEC { get; set; }
+    public decimal TMT009DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "低压传感器LP1压力采样值")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT010DEC { get; set; }
+    public decimal TMT010DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "低压传感器LP2压力采样值")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT011DEC { get; set; }
+    public decimal TMT011DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "推力器点火累计时长（整秒）")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT012DEC { get; set; }
+    public decimal TMT012DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "阳极电源输出电流滤波值")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT013DEC { get; set; }
+    public decimal TMT013DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 流量调节异常超时退出")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT014_b7DEC { get; set; }
+    public decimal TMT014_b7DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 阳极点火时间超时异常退出")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT014_b6DEC { get; set; }
+    public decimal TMT014_b6DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 阴极点火时间超时异常退出")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT014_b5DEC { get; set; }
+    public decimal TMT014_b5DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 阴极加热电流异常退出")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT014_b4DEC { get; set; }
+    public decimal TMT014_b4DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 阴极点火电压异常退出")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT014_b3DEC { get; set; }
+    public decimal TMT014_b3DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> PPCU电源断电退出")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT014_b2DEC { get; set; }
+    public decimal TMT014_b2DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 阳极电压异常退出")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT014_b1DEC { get; set; }
+    public decimal TMT014_b1DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 指令 / 时间到退出")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT014_b0DEC { get; set; }
+    public decimal TMT014_b0DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 阳极过流保护退出")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT015_b7DEC { get; set; }
+    public decimal TMT015_b7DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 阳极电流限流长时间维持退出")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT015_b6DEC { get; set; }
+    public decimal TMT015_b6DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 流量控制超差异常退出")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT015_b5DEC { get; set; }
+    public decimal TMT015_b5DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 自锁阀未开退出")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT015_b4DEC { get; set; }
+    public decimal TMT015_b4DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 励磁电流异常退出")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT015_b3DEC { get; set; }
+    public decimal TMT015_b3DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 阳极低功率退出")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT015_b2DEC { get; set; }
+    public decimal TMT015_b2DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 阳极高功率退出")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT015_b1DEC { get; set; }
+    public decimal TMT015_b1DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 工作子模式字异常退出")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT015_b0DEC { get; set; }
+    public decimal TMT015_b0DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 流量支路组合情况")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT016_b7b6b5b4DEC { get; set; }
+    public decimal TMT016_b7b6b5b4DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 阳极电流均流超差")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT016_b3DEC { get; set; }
+    public decimal TMT016_b3DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 控制稳态标志")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT016_b2DEC { get; set; }
+    public decimal TMT016_b2DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 电源允许故障诊断标志")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT016_b1DEC { get; set; }
+    public decimal TMT016_b1DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 电源可用性标志")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT016_b0DEC { get; set; }
+    public decimal TMT016_b0DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "比例阀 / 稳压器控制误差")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT017DEC { get; set; }
+    public decimal TMT017DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "触持电压")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT018DEC { get; set; }
+    public decimal TMT018DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "比例阀P1回采控制电流")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT019DEC { get; set; }
+    public decimal TMT019DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 低压传感器LP1数据有效标志")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT020_b7DEC { get; set; }
+    public decimal TMT020_b7DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 低压传感器LP1数值异常跳动")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT020_b6DEC { get; set; }
+    public decimal TMT020_b6DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 低压传感器LP1数值异常故障")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT020_b5DEC { get; set; }
+    public decimal TMT020_b5DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 低压传感器LP1常值故障")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT020_b4DEC { get; set; }
+    public decimal TMT020_b4DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 低压传感器LP2数据有效标志")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT020_b3DEC { get; set; }
+    public decimal TMT020_b3DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 低压传感器LP2数值异常跳动")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT020_b2DEC { get; set; }
+    public decimal TMT020_b2DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 低压传感器LP2数值异常故障")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT020_b1DEC { get; set; }
+    public decimal TMT020_b1DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 低压传感器LP2常值故障")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT020_b0DEC { get; set; }
+    public decimal TMT020_b0DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 比例阀P1加电状态")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT021_b7DEC { get; set; }
+    public decimal TMT021_b7DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 电磁阀SV1加电状态")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT021_b6DEC { get; set; }
+    public decimal TMT021_b6DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 电磁阀SV2加电状态")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT021_b5DEC { get; set; }
+    public decimal TMT021_b5DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 电磁阀SV3加电状态")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT021_b4DEC { get; set; }
+    public decimal TMT021_b4DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 电磁阀SV4加电状态")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT021_b3DEC { get; set; }
+    public decimal TMT021_b3DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 电磁阀SV5加电状态")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT021_b2DEC { get; set; }
+    public decimal TMT021_b2DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 高压自锁阀2开 / 关")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT021_b1DEC { get; set; }
+    public decimal TMT021_b1DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 高压自锁阀1开 / 关")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT021_b0DEC { get; set; }
+    public decimal TMT021_b0DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 阳极电源加电状态")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT022_b7DEC { get; set; }
+    public decimal TMT022_b7DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 阴极点火电源加电状态")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT022_b6DEC { get; set; }
+    public decimal TMT022_b6DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 加热电源加电状态")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT022_b5DEC { get; set; }
+    public decimal TMT022_b5DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 励磁电源加电状态")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT022_b4DEC { get; set; }
+    public decimal TMT022_b4DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 主份功率母线")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT022_b3DEC { get; set; }
+    public decimal TMT022_b3DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 备份功率母线")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT022_b2DEC { get; set; }
+    public decimal TMT022_b2DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> PPU单元主备使用")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT022_b1DEC { get; set; }
+    public decimal TMT022_b1DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 主备阴极使用保留")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT022_b0DEC { get; set; }
+    public decimal TMT022_b0DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 贮供流量单元使能 / 屏蔽")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT023_b7DEC { get; set; }
+    public decimal TMT023_b7DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "保留")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT023_b6DEC { get; set; }
+    public decimal TMT023_b6DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 比例阀P1使能 / 屏蔽")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT023_b5DEC { get; set; }
+    public decimal TMT023_b5DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "保留")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT023_b4DEC { get; set; }
+    public decimal TMT023_b4DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 比例阀有效性标志")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT023_b3DEC { get; set; }
+    public decimal TMT023_b3DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 低压传感器LP1使能 / 屏蔽")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT023_b2DEC { get; set; }
+    public decimal TMT023_b2DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 低压传感器LP2使能 / 屏蔽")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT023_b1DEC { get; set; }
+    public decimal TMT023_b1DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 推力器固定启动时间超时与否")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT023_b0DEC { get; set; }
+    public decimal TMT023_b0DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 流量控制模式")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT024_b7b6DEC { get; set; }
+    public decimal TMT024_b7b6DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 控制策略类型")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT024_b5b4DEC { get; set; }
+    public decimal TMT024_b5b4DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "保留")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT024_b3b2DEC { get; set; }
+    public decimal TMT024_b3b2DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 低压传感器LP1使用")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT024_b1DEC { get; set; }
+    public decimal TMT024_b1DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 低压传感器LP2使用")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT024_b0DEC { get; set; }
+    public decimal TMT024_b0DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "推力器点火累计开机次数")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT025DEC { get; set; }
+    public decimal TMT025DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "当前模式下立即令应答计数")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT026DEC { get; set; }
+    public decimal TMT026DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "二次点火剩余时间")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT027DEC { get; set; }
+    public decimal TMT027DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 二次点火使能")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT028_b7DEC { get; set; }
+    public decimal TMT028_b7DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 压传与阳极电流失配")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT028_b6DEC { get; set; }
+    public decimal TMT028_b6DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 流量控制模式切换使能")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT028_b5DEC { get; set; }
+    public decimal TMT028_b5DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 进入二次点火故障类型")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT028_b4b3DEC { get; set; }
+    public decimal TMT028_b4b3DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 二次点火次数")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT028_b2b1b0DEC { get; set; }
+    public decimal TMT028_b2b1b0DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 主份励磁电源电流有效性标志")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT029_b7DEC { get; set; }
+    public decimal TMT029_b7DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 主份点火电源电压有效性标志")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT029_b6DEC { get; set; }
+    public decimal TMT029_b6DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 主份阳极电源有效性标志")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT029_b5DEC { get; set; }
+    public decimal TMT029_b5DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 主份阴极加热电源电流有效性标志")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT029_b4DEC { get; set; }
+    public decimal TMT029_b4DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 备份励磁电源电流有效性标志")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT029_b3DEC { get; set; }
+    public decimal TMT029_b3DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 备份点火电源电压有效性标志")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT029_b2DEC { get; set; }
+    public decimal TMT029_b2DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 备份阳极电源有效性标志")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT029_b1DEC { get; set; }
+    public decimal TMT029_b1DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 备份阴极加热电源电流有效性标志")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT029_b0DEC { get; set; }
+    public decimal TMT029_b0DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "校验和")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT030DEC { get; set; }
+    public decimal TMT030DEC { get; set; }
 
 
 
