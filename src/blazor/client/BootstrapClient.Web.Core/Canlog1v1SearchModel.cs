@@ -31,7 +31,7 @@ public class Canlog1v1SearchModel : ITableSearchModel
     /// </summary>
     [Display(Name = "时间戳")]
     [AutoGenerateColumn(Sortable = true)]
-    public DateTimeRangeValue TIME { get; set; }
+    public DateTimeRangeValue Time { get; set; }
 
     /// <summary>
     /// 
@@ -52,14 +52,14 @@ public class Canlog1v1SearchModel : ITableSearchModel
 
 
 
-        if (TIME.Start > DateTime.MinValue)
+        if (Time.Start > DateTime.MinValue)
         {
-            ret.Add(new SearchFilterAction(nameof(Canlog1v1Entity.TIME), TIME.Start, FilterAction.GreaterThanOrEqual));
+            ret.Add(new SearchFilterAction(nameof(Canlog1v1Entity.Time), Time.Start, FilterAction.GreaterThanOrEqual));
         }
 
-        if (TIME.End > DateTime.MinValue)
+        if (Time.End > DateTime.MinValue)
         {
-            ret.Add(new SearchFilterAction(nameof(Canlog1v1Entity.TIME), TIME.End, FilterAction.LessThanOrEqual));
+            ret.Add(new SearchFilterAction(nameof(Canlog1v1Entity.Time), Time.End, FilterAction.LessThanOrEqual));
         }
 
         return ret;
@@ -74,7 +74,7 @@ public class Canlog1v1SearchModel : ITableSearchModel
 
 
 
-        TIME = new DateTimeRangeValue
+        Time = new DateTimeRangeValue
         {
             Start = DateTime.Now.AddDays(-1),
             End = DateTime.Now
