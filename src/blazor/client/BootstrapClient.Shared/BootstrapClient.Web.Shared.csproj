@@ -23,4 +23,11 @@
     <Using Include="Microsoft.AspNetCore.Components" />
   </ItemGroup>
 
+
+  <ItemGroup>
+    <Content Update="Pages\Can6v1v1.razor">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+    </Content>
+  </ItemGroup>
+
 </Project>

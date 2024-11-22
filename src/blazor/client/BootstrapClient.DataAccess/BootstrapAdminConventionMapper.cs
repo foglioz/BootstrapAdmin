@@ -74,12 +74,12 @@ class BootstrapAdminConventionMapper : ConventionMapper
             "Pidkz1Entity" => "PIDDYCGQ1",
             "Pidcjlog1Entity" => "PIDCJLOG",
             "Zllog1Entity" => "ZL_Script_LOG",
-            
+
             "Ckbd1Entity" => "PIDDYCGQ1",
-           
+
             "Piddyyclog1Entity" => "PIDDYYCLOG1",
             "Piddyyclog2Entity" => "PIDDYYCLOG2",
-           
+
             "Dhdypz1Entity" => "DHDYPZ",
             "Dhdypz2Entity" => "DHDYPZ2",
             "Dhdypz3Entity" => "DHDYPZ3",
@@ -157,6 +157,7 @@ class BootstrapAdminConventionMapper : ConventionMapper
             "Canlog1v6Entity" => "CANAPIDQ6LOG",
             "Canlog1v6v1Entity" => "CANAPIDQ6LOG",
             "Canlog2Entity" => "CANAPIDSLOG",
+            "Canlog2v1v1Entity" => "CANAPIDSLOG",
             "Canlog2v3Entity" => "CANAPIDS3LOG",
             "Canlog2v4Entity" => "CANAPIDX1V4LOG",
             "Canlog2v5Entity" => "CANAPIDS5LOG",
@@ -263,7 +264,7 @@ class BootstrapAdminConventionMapper : ConventionMapper
             "Rs42211v1Entity" => "RS422LOG",
             "Rs422da1Entity" => "RS422DA",
             "Rs422gjsjpzEntity" => "RS422GJSJPZ",
-            
+
             "Rs422gddzcszrcd1Entity" => "RS422GDDZCSZRCD",
             "Rs422gddzcszr1v1Entity" => "RS422GDDZCSZR1V1",
             "Rs422gddzcszr2v1Entity" => "RS422GDDZCSZR2V1",
