@@ -2,186 +2,184 @@
 @using BootstrapClient.Web.Shared.Components
 @page "/Can3v1"
 
-<div>
-    <Card HeaderText="通讯协议" class="mb-3">
-        <BodyTemplate>
-            <Select Items="@_candaItems" Value="_selectedCandaItem" OnSelectedItemChanged="OnSelectedItemChanged" ShowLabel="true" DisplayText="通讯协议切换:"></Select>
-        </BodyTemplate>
-    </Card>
+<Card HeaderText="通讯协议" class="mb-3">
+    <BodyTemplate>
+        <Select Items="@_candaItems" Value="_selectedCandaItem" OnSelectedItemChanged="OnSelectedItemChanged" ShowLabel="true" DisplayText="通讯协议切换:"></Select>
+    </BodyTemplate>
+</Card>
 
-    <Card HeaderText="通讯分组" class="mb-3">
-        <BodyTemplate>
-            <Select Items="@_canpackItems" Value="_selectedCanpackItem" OnSelectedItemChanged="OnGroupSelectedItemChanged" ShowLabel="true" DisplayText="通讯通道切换:"></Select>
-        </BodyTemplate>
-    </Card>
+<Card HeaderText="通讯分组" class="mb-3">
+    <BodyTemplate>
+        <Select Items="@_canpackItems" Value="_selectedCanpackItem" OnSelectedItemChanged="OnGroupSelectedItemChanged" ShowLabel="true" DisplayText="通讯通道切换:"></Select>
+    </BodyTemplate>
+</Card>
 
 
-    <Card HeaderText="通讯连接" class="mb-3">
-        <BodyTemplate>
-            <div class="row g-3 form-inline row-online">
-                @foreach (var item in _canLanConfigs.Where(i => i.CANIP == _selectedCanpackItem.Text))
+<Card HeaderText="通讯连接" class="mb-3">
+    <BodyTemplate>
+        <div class="row g-3 form-inline row-online">
+            @foreach (var item in _canLanConfigs.Where(i => i.CANIP == _selectedCanpackItem.Text))
+            {
+                <div class="col-12" @key="item">
+                    <label class="form-label">@item.CANPFZ @item.CANMC (@item.CANIP:@item.CANPORT)</label>
+                    <Light Color="GetColor(item)"></Light>
+                    <div class="text-end flex-fill">
+                        <Button Size="Size.ExtraSmall" Icon="fa-solid fa-play" Text="连接" class="btn-star" Color="Color.Success" OnClick="() => OnClickStartButton(item)"></Button>
+                        <Button Size="Size.ExtraSmall" Icon="fa-solid fa-stop" Text="断开" class="btn-stop ms-1" Color="Color.Danger" OnClick="() => OnClickStopButton(item)"></Button>
+                    </div>
+                </div>
+            }
+        </div>
+    </BodyTemplate>
+</Card>
+
+
+
+<div class="main">
+    <div class="main-left">
+        <Card HeaderText="指令控制菜单">
+            <BodyTemplate>
+                <Tab IsCard="true">
+                    <TabItem Text="全部指令">
+                        <div class="mb-2">
+                            <BootstrapInputGroup>
+                                <BootstrapInput @bind-Value="@searchText"></BootstrapInput>
+                                <Button Text="清除" Color="Color.Success" OnClick="OnReset"></Button>
+                                <Button Text="搜索" OnClick="OnSearch"></Button>
+                            </BootstrapInputGroup>
+                        </div>
+                        @foreach (var item in GetFilterItems(false))
+                        {
+                            <div class="@GetItemClassString(item)" @onclick="() => ActiveEntity(item)">
+                                <span class="can-item-title">@item.ZLDH</span>
+                                <span class="can-item-zl">@item.ZLMC</span>
+                                <i class="@GetMarkClassString(item.SFSC)" @onclick:stopPropagation="true" @onclick="() => OnToggleMark(item)"></i>
+                                <Light Color="GetStatus(item)" IsFlat="true"></Light>
+                            </div>
+                        }
+                    </TabItem>
+                    <TabItem Text="收藏指令">
+                        @foreach (var item in GetFilterItems(true))
+                        {
+                            <div class="@GetItemClassString(item)" @onclick="() => ActiveEntity(item)">
+                                <span class="can-item-title">@item.ZLDH</span>
+                                <span class="can-item-zl">@item.ZLMC</span>
+                                <i class="fa-solid fa-xmark" @onclick:stopPropagation="true" @onclick="() => OnToggleMark(item)"></i>
+                                <Light Color="GetStatus(item)" IsFlat="true"></Light>
+                            </div>
+                        }
+                    </TabItem>
+                </Tab>
+            </BodyTemplate>
+        </Card>
+    </div>
+    <div class="main-right">
+        <Card HeaderText="操作属性面板">
+            <BodyTemplate>
+                @if (_currentItem != null)
                 {
-                    <div class="col-12" @key="item">
-                        <label class="form-label">@item.CANPFZ @item.CANMC (@item.CANIP:@item.CANPORT)</label>
-                        <Light Color="GetColor(item)"></Light>
-                        <div class="text-end flex-fill">
-                            <Button Size="Size.ExtraSmall" Icon="fa-solid fa-play" Text="连接" class="btn-star" Color="Color.Success" OnClick="() => OnClickStartButton(item)"></Button>
-                            <Button Size="Size.ExtraSmall" Icon="fa-solid fa-stop" Text="断开" class="btn-stop ms-1" Color="Color.Danger" OnClick="() => OnClickStopButton(item)"></Button>
+                    <div class="row g-3 form-inline">
+                        <div class="col-12 col-sm-6">
+                            <BootstrapInput Value="@_currentItem.ZLMC" readonly ShowLabel="true" DisplayText="指令名称"></BootstrapInput>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <BootstrapInput Value="@_currentItem.ZLDH" readonly ShowLabel="true" DisplayText="指令代码"></BootstrapInput>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <BootstrapInput Value="@_currentItem.ZLDM" readonly ShowLabel="true" DisplayText="指令编码"></BootstrapInput>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <BootstrapInput Value="@_currentItem.ZLCD" readonly ShowLabel="true" DisplayText="指令长度"></BootstrapInput>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <BootstrapInput Value="@_currentItem.APID" readonly ShowLabel="true" DisplayText="指令APID"></BootstrapInput>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <BootstrapInput Value="@_currentItem.CANID" readonly ShowLabel="true" DisplayText="CANID"></BootstrapInput>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <BootstrapInput Value="@_currentItem.ZLFHZCD" readonly ShowLabel="true" DisplayText="复合帧总长度"></BootstrapInput>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <BootstrapInput Value="@_currentItem.ZLBBS" readonly ShowLabel="true" DisplayText="指令计数标识位"></BootstrapInput>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <BootstrapInput Value="@_currentItem.ZLBCD" readonly ShowLabel="true" DisplayText="指令包长度"></BootstrapInput>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <BootstrapInput Value="@_currentItem.CANTBZ" readonly ShowLabel="true" DisplayText="同步字"></BootstrapInput>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <BootstrapInput Value="@_currentItem.CANFSZ" readonly ShowLabel="true" DisplayText="方式字"></BootstrapInput>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <BootstrapInput Value="@_currentItem.CANFHID1" readonly ShowLabel="true" DisplayText="复合帧开始ID"></BootstrapInput>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <BootstrapInput Value="@_currentItem.CANFHID2" readonly ShowLabel="true" DisplayText="复合帧中间ID"></BootstrapInput>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <BootstrapInput Value="@_currentItem.CANFHID3" readonly ShowLabel="true" DisplayText="复合帧结束ID"></BootstrapInput>
+                        </div>
+                        <div class="col-12">
+                            <Textarea Value="@_showValue" readonly ShowLabel="true" DisplayText="组包指令码" rows="3"></Textarea>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <Switch Value="@_currentItem.SFKQLJ" ShowLabel="true" OnValueChanged="UpdateLJ" DisplayText="开启累计计数"></Switch>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <Switch Value="@_currentItem.CANMODE" ShowLabel="true" OnValueChanged="UpdateMode" DisplayText="开启并发"></Switch>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <BootstrapInput Value="@_currentItem.ZLLJCS" readonly ShowLabel="true" DisplayText="累计发送次数"></BootstrapInput>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <BootstrapInput @bind-Value="@_zlsj" ShowLabel="true" DisplayText="指令参数"></BootstrapInput>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <BootstrapInput Value="@_currentItem.LXJG" readonly ShowLabel="true" DisplayText="轮询间隔ms"></BootstrapInput>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <BootstrapInput Value="@_currentItem.XYBH" readonly ShowLabel="true" DisplayText="协议编号"></BootstrapInput>
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+                            <Button Text="指令组包" Color="Color.Success" Icon="fa-fw fa-solid fa-floppy-disk" OnClick="OnClickCompound"></Button>
+                            <Button Text="单次发送" class="ms-3" OnClick="() => OnClickSend(_currentItem)"></Button>
+                            @if (_currentItem.ZLLX > 0)
+                            {
+                                <Button Text="轮询发送" class="ms-3" OnClick="() => OnClickLoopSend(_currentItem)"></Button>
+                                <Button Text="轮询停止" Color="Color.Danger" class="ms-3" OnClick="() => OnClickStopLoopSend(_currentItem)"></Button>
+                            }
+                        </div>
+                        <div class="col-12">
+                            <Console Items="_logMessages" ShowAutoScroll="true">
+                                <ItemTemplate>
+                                    @RenderItem(context)
+                                </ItemTemplate>
+                            </Console>
                         </div>
                     </div>
                 }
-            </div>
-        </BodyTemplate>
-    </Card>
-
-
-
-    <div class="main">
-        <div class="main-left">
-            <Card HeaderText="指令控制菜单">
-                <BodyTemplate>
-                    <Tab IsCard="true">
-                        <TabItem Text="全部指令">
-                            <div class="mb-2">
-                                <BootstrapInputGroup>
-                                    <BootstrapInput @bind-Value="@searchText"></BootstrapInput>
-                                    <Button Text="清除" Color="Color.Success" OnClick="OnReset"></Button>
-                                    <Button Text="搜索" OnClick="OnSearch"></Button>
-                                </BootstrapInputGroup>
-                            </div>
-                            @foreach (var item in GetFilterItems(false))
-                            {
-                                <div class="@GetItemClassString(item)" @onclick="() => ActiveEntity(item)">
-                                    <span class="can-item-title">@item.ZLDH</span>
-                                    <span class="can-item-zl">@item.ZLMC</span>
-                                    <i class="@GetMarkClassString(item.SFSC)" @onclick:stopPropagation="true" @onclick="() => OnToggleMark(item)"></i>
-                                    <Light Color="GetStatus(item)" IsFlat="true"></Light>
-                                </div>
-                            }
-                        </TabItem>
-                        <TabItem Text="收藏指令">
-                            @foreach (var item in GetFilterItems(true))
-                            {
-                                <div class="@GetItemClassString(item)" @onclick="() => ActiveEntity(item)">
-                                    <span class="can-item-title">@item.ZLDH</span>
-                                    <span class="can-item-zl">@item.ZLMC</span>
-                                    <i class="fa-solid fa-xmark" @onclick:stopPropagation="true" @onclick="() => OnToggleMark(item)"></i>
-                                    <Light Color="GetStatus(item)" IsFlat="true"></Light>
-                                </div>
-                            }
-                        </TabItem>
-                    </Tab>
-                </BodyTemplate>
-            </Card>
-        </div>
-        <div class="main-right">
-            <Card HeaderText="操作属性面板">
-                <BodyTemplate>
-                    @if (_currentItem != null)
-                    {
-                        <div class="row g-3 form-inline">
-                            <div class="col-12 col-sm-6">
-                                <BootstrapInput Value="@_currentItem.ZLMC" readonly ShowLabel="true" DisplayText="指令名称"></BootstrapInput>
-                            </div>
-                            <div class="col-12 col-sm-6">
-                                <BootstrapInput Value="@_currentItem.ZLDH" readonly ShowLabel="true" DisplayText="指令代码"></BootstrapInput>
-                            </div>
-                            <div class="col-12 col-sm-6">
-                                <BootstrapInput Value="@_currentItem.ZLDM" readonly ShowLabel="true" DisplayText="指令编码"></BootstrapInput>
-                            </div>
-                            <div class="col-12 col-sm-6">
-                                <BootstrapInput Value="@_currentItem.ZLCD" readonly ShowLabel="true" DisplayText="指令长度"></BootstrapInput>
-                            </div>
-                            <div class="col-12 col-sm-6">
-                                <BootstrapInput Value="@_currentItem.APID" readonly ShowLabel="true" DisplayText="指令APID"></BootstrapInput>
-                            </div>
-                            <div class="col-12 col-sm-6">
-                                <BootstrapInput Value="@_currentItem.CANID" readonly ShowLabel="true" DisplayText="CANID"></BootstrapInput>
-                            </div>
-                            <div class="col-12 col-sm-6">
-                                <BootstrapInput Value="@_currentItem.ZLFHZCD" readonly ShowLabel="true" DisplayText="复合帧总长度"></BootstrapInput>
-                            </div>
-                            <div class="col-12 col-sm-6">
-                                <BootstrapInput Value="@_currentItem.ZLBBS" readonly ShowLabel="true" DisplayText="指令计数标识位"></BootstrapInput>
-                            </div>
-                            <div class="col-12 col-sm-6">
-                                <BootstrapInput Value="@_currentItem.ZLBCD" readonly ShowLabel="true" DisplayText="指令包长度"></BootstrapInput>
-                            </div>
-                            <div class="col-12 col-sm-6">
-                                <BootstrapInput Value="@_currentItem.CANTBZ" readonly ShowLabel="true" DisplayText="同步字"></BootstrapInput>
-                            </div>
-                            <div class="col-12 col-sm-6">
-                                <BootstrapInput Value="@_currentItem.CANFSZ" readonly ShowLabel="true" DisplayText="方式字"></BootstrapInput>
-                            </div>
-                            <div class="col-12 col-sm-6">
-                                <BootstrapInput Value="@_currentItem.CANFHID1" readonly ShowLabel="true" DisplayText="复合帧开始ID"></BootstrapInput>
-                            </div>
-                            <div class="col-12 col-sm-6">
-                                <BootstrapInput Value="@_currentItem.CANFHID2" readonly ShowLabel="true" DisplayText="复合帧中间ID"></BootstrapInput>
-                            </div>
-                            <div class="col-12 col-sm-6">
-                                <BootstrapInput Value="@_currentItem.CANFHID3" readonly ShowLabel="true" DisplayText="复合帧结束ID"></BootstrapInput>
-                            </div>
-                            <div class="col-12">
-                                <Textarea Value="@_showValue" readonly ShowLabel="true" DisplayText="组包指令码" rows="3"></Textarea>
-                            </div>
-                            <div class="col-12 col-sm-6">
-                                <Switch Value="@_currentItem.SFKQLJ" ShowLabel="true" OnValueChanged="UpdateLJ" DisplayText="开启累计计数"></Switch>
-                            </div>
-                            <div class="col-12 col-sm-6">
-                                <Switch Value="@_currentItem.CANMODE" ShowLabel="true" OnValueChanged="UpdateMode" DisplayText="开启并发"></Switch>
-                            </div>
-                            <div class="col-12 col-sm-6">
-                                <BootstrapInput Value="@_currentItem.ZLLJCS" readonly ShowLabel="true" DisplayText="累计发送次数"></BootstrapInput>
-                            </div>
-                            <div class="col-12 col-sm-6">
-                                <BootstrapInput @bind-Value="@_zlsj" ShowLabel="true" DisplayText="指令参数"></BootstrapInput>
-                            </div>
-                            <div class="col-12 col-sm-6">
-                                <BootstrapInput Value="@_currentItem.LXJG" readonly ShowLabel="true" DisplayText="轮询间隔ms"></BootstrapInput>
-                            </div>
-                            <div class="col-12 col-sm-6">
-                                <BootstrapInput Value="@_currentItem.XYBH" readonly ShowLabel="true" DisplayText="协议编号"></BootstrapInput>
-                            </div>
-
-                            <div class="col-12 col-sm-6">
-                                <Button Text="指令组包" Color="Color.Success" Icon="fa-fw fa-solid fa-floppy-disk" OnClick="OnClickCompound"></Button>
-                                <Button Text="单次发送" class="ms-3" OnClick="() => OnClickSend(_currentItem)"></Button>
-                                @if (_currentItem.ZLLX > 0)
-                                {
-                                    <Button Text="轮询发送" class="ms-3" OnClick="() => OnClickLoopSend(_currentItem)"></Button>
-                                    <Button Text="轮询停止" Color="Color.Danger" class="ms-3" OnClick="() => OnClickStopLoopSend(_currentItem)"></Button>
-                                }
-                            </div>
-                            <div class="col-12">
-                                <Console Items="_logMessages" ShowAutoScroll="true">
-                                    <ItemTemplate>
-                                        @RenderItem(context)
-                                    </ItemTemplate>
-                                </Console>
-                            </div>
-                        </div>
-                    }
-                </BodyTemplate>
-            </Card>
-        </div>
+            </BodyTemplate>
+        </Card>
     </div>
-
-    <Table TItem="BootstrapClient.DataAccess.Models.Can3v1Entity" IsStriped="true" IsBordered="true" AutoRefreshInterval="2000" IsAutoRefresh="true"
-           CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" IsExtendButtonsInRowHeader="true" PageItemsSource="new int [] { 100,200 }"
-           ShowSearch="true" ShowAdvancedSearch="true" IsFixedHeader="true" ShowColumnList="true" class="d-none" ShowExtendButtons="true" IsMultipleSelect="true"
-           ShowToolbar="true" ShowAddButton="true" ShowEditButton="true" ShowDeleteButton="true" OnSaveAsync="OnSaveAsync" OnQueryAsync="@OnQueryAsync" ShowExportButton="true" @ref="TableCan3v1">
-        <CustomerSearchTemplate>
-            @if (context is Can3v1SearchModel searchModel)
-            {
-                <Can3v1Search @bind-Value="@searchModel"></Can3v1Search>
-            }
-        </CustomerSearchTemplate>
-
-
-
-        <ExportButtonDropdownTemplate>
-            <DownloadDropdown Context="context" ExportExcelAsync="ExportExcelAsync" DownloadFileName="@FileName" />
-        </ExportButtonDropdownTemplate>
-    </Table>
 </div>
+
+<Table TItem="BootstrapClient.DataAccess.Models.Can3v1Entity" IsStriped="true" IsBordered="true" AutoRefreshInterval="2000" IsAutoRefresh="true"
+       CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" IsExtendButtonsInRowHeader="true" PageItemsSource="new int [] { 100,200 }"
+       ShowSearch="true" ShowAdvancedSearch="true" IsFixedHeader="true" ShowColumnList="true" class="d-none" ShowExtendButtons="true" IsMultipleSelect="true"
+       ShowToolbar="true" ShowAddButton="true" ShowEditButton="true" ShowDeleteButton="true" OnSaveAsync="OnSaveAsync" OnQueryAsync="@OnQueryAsync" ShowExportButton="true" @ref="TableCan3v1">
+    <CustomerSearchTemplate>
+        @if (context is Can3v1SearchModel searchModel)
+        {
+            <Can3v1Search @bind-Value="@searchModel"></Can3v1Search>
+        }
+    </CustomerSearchTemplate>
+
+
+
+    <ExportButtonDropdownTemplate>
+        <DownloadDropdown Context="context" ExportExcelAsync="ExportExcelAsync" DownloadFileName="@FileName" />
+    </ExportButtonDropdownTemplate>
+</Table>
