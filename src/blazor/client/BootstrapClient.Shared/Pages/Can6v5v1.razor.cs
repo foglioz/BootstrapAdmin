@@ -81,7 +81,7 @@ public partial class Can6v5v1 : IDisposable
 
         var data = Log.GetAll(sql);
 
-        ds.Options.Title = $"曲线图";
+        ds.Options.Title = $"常规遥测包2（慢帧）曲线图";
         ds.Options.X.Title = "采集时间区间";
         ds.Options.Y.Title = $"{Entity.CSDH}";
         ds.Options.ShowXScales = true;
