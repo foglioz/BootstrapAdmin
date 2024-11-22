@@ -17,14 +17,6 @@
         top: 0.5rem;
     }
 
-.page-layout-demo-footer-link {
-    color: #ebeef5;
-}
-
-    .page-layout-demo-footer-link:hover {
-        color: #fff;
-    }
-
 .page-layout-demo-option {
     margin-top: 1.5rem;
     border: 1px solid rgba(0,0,0,.125);
@@ -52,6 +44,7 @@
 
 .layout {
     --bb-layout-sidebar-width: 264px;
+    --bb-layout-footer-color: var(--bs-body-color);
 }
 
 .layout-drawer {
