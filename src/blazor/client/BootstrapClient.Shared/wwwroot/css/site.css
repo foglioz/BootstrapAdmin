@@ -345,3 +345,7 @@ td:has(.cell-danger) {
         scrollbar-width: thin;
     }
 }
+
+.winbox {
+    --bb-winbox-bg: #409eff !important;
+}
