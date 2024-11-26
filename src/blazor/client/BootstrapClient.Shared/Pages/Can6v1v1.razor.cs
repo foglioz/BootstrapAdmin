@@ -84,7 +84,7 @@ public partial class Can6v1v1 : IDisposable
         ds.Options.Y.Title = $"{Entity.CSDH}";
         ds.Options.ShowXScales = true;
         ds.Options.ShowYScales = true;
-        ds.Labels = data.Select(i => i.Time.ToString("HH:mm:ss"));
+        ds.Labels = data.Select(i => i.Time.ToString("yyyy-MM-dd HH:mm:ss"));
         var lname = $"{Entity.CSDH}DEC";
         if (lname == "APID_00C4DEC")
         {

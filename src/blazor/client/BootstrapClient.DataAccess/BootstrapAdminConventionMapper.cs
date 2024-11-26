@@ -136,6 +136,8 @@ class BootstrapAdminConventionMapper : ConventionMapper
 
 
             "Canda1Entity" => "CANDA",
+            "Canda2Entity" => "CANDA2",
+            "Canda3Entity" => "CANDA3",
             "Can10v1Entity" => "CANZE",
             "Can11v1Entity" => "CANLOG",
             "Can11v2Entity" => "CANZRLOG",
