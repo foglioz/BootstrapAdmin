@@ -475,14 +475,7 @@ class DefaultCanService : ICanService, IDisposable
 
                     //lastMessage = message;
                     // 解包
-                    _ = Task.Run(() => UnpackageMessage(message.Replace(" ", "")));
-
-
-
-
-
-
-
+                    UnpackageMessage(message.Replace(" ", ""));
                 }
             }
             else

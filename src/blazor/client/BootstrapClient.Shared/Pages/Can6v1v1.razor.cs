@@ -28,7 +28,11 @@ public partial class Can6v1v1 : IDisposable
     private List<SelectedItem> Items { get; } = new List<SelectedItem>
     {
         new("query", "历史查询模式"),
-        new("loop", "实时刷新模式")
+        new("loop", "实时刷新模式"),
+        new("loop10s", "实时刷新模式10s"),
+        new("loop20s", "实时刷新模式20s"),
+        new("loop30s", "实时刷新模式30s"),
+        new("loop60s", "实时刷新模式60s")
     };
 
     private string CurrentMode { get; set; } = "loop";
@@ -55,6 +59,38 @@ public partial class Can6v1v1 : IDisposable
                     if (CurrentMode == "loop")
                     {
                         EndTime = DateTime.Now;
+                        await _chart1.Update(ChartAction.Reload);
+                    }
+                    else if (CurrentMode == "loop10s")
+                    {
+                        EndTime = DateTime.Now;
+
+                        string time1 = $"{EndTime.Year}/{EndTime.Month}/{EndTime.Day} {EndTime.Hour}:{EndTime.Minute}:{EndTime.Second - 10}";
+                        StartTime = DateTime.Parse(time1);
+                        await _chart1.Update(ChartAction.Reload);
+                    }
+                    else if (CurrentMode == "loop20s")
+                    {
+                        EndTime = DateTime.Now;
+
+                        string time1 = $"{EndTime.Year}/{EndTime.Month}/{EndTime.Day} {EndTime.Hour}:{EndTime.Minute}:{EndTime.Second - 20}";
+                        StartTime = DateTime.Parse(time1);
+                        await _chart1.Update(ChartAction.Reload);
+                    }
+                    else if (CurrentMode == "loop30s")
+                    {
+                        EndTime = DateTime.Now;
+
+                        string time1 = $"{EndTime.Year}/{EndTime.Month}/{EndTime.Day} {EndTime.Hour}:{EndTime.Minute}:{EndTime.Second - 30}";
+                        StartTime = DateTime.Parse(time1);
+                        await _chart1.Update(ChartAction.Reload);
+                    }
+                    else if (CurrentMode == "loop60s")
+                    {
+                        EndTime = DateTime.Now;
+
+                        string time1 = $"{EndTime.Year}/{EndTime.Month}/{EndTime.Day} {EndTime.Hour}:{EndTime.Minute - 1}:{EndTime.Second}";
+                        StartTime = DateTime.Parse(time1);
                         await _chart1.Update(ChartAction.Reload);
                     }
 
