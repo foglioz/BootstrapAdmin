@@ -56,16 +56,26 @@ public partial class Can6v1v1 : IDisposable
                 _cancellationTokenSource ??= new();
                 while (_cancellationTokenSource is { IsCancellationRequested: false })
                 {
+                    var time1 = "";
                     if (CurrentMode == "loop")
                     {
                         EndTime = DateTime.Now;
                         await _chart1.Update(ChartAction.Reload);
                     }
+
                     else if (CurrentMode == "loop10s")
                     {
                         EndTime = DateTime.Now;
 
-                        string time1 = $"{EndTime.Year}/{EndTime.Month}/{EndTime.Day} {EndTime.Hour}:{EndTime.Minute}:{EndTime.Second - 10}";
+                        if (EndTime.Second >= 10)
+                        {
+                            time1 = $"{EndTime.Year}/{EndTime.Month}/{EndTime.Day} {EndTime.Hour}:{EndTime.Minute}:{EndTime.Second - 10}";
+                        }
+                        else
+                        {
+                            time1 = $"{EndTime.Year}/{EndTime.Month}/{EndTime.Day} {EndTime.Hour}:{EndTime.Minute - 1}:{EndTime.Second + 50}";
+
+                        }
                         StartTime = DateTime.Parse(time1);
                         await _chart1.Update(ChartAction.Reload);
                     }
@@ -73,7 +83,15 @@ public partial class Can6v1v1 : IDisposable
                     {
                         EndTime = DateTime.Now;
 
-                        string time1 = $"{EndTime.Year}/{EndTime.Month}/{EndTime.Day} {EndTime.Hour}:{EndTime.Minute}:{EndTime.Second - 20}";
+                        if (EndTime.Second >= 20)
+                        {
+                            time1 = $"{EndTime.Year}/{EndTime.Month}/{EndTime.Day} {EndTime.Hour}:{EndTime.Minute}:{EndTime.Second - 20}";
+                        }
+                        else
+                        {
+                            time1 = $"{EndTime.Year}/{EndTime.Month}/{EndTime.Day} {EndTime.Hour}:{EndTime.Minute - 1}:{EndTime.Second + 40}";
+
+                        }
                         StartTime = DateTime.Parse(time1);
                         await _chart1.Update(ChartAction.Reload);
                     }
@@ -81,7 +99,16 @@ public partial class Can6v1v1 : IDisposable
                     {
                         EndTime = DateTime.Now;
 
-                        string time1 = $"{EndTime.Year}/{EndTime.Month}/{EndTime.Day} {EndTime.Hour}:{EndTime.Minute}:{EndTime.Second - 30}";
+                        if (EndTime.Second >= 30)
+                        {
+                            time1 = $"{EndTime.Year}/{EndTime.Month}/{EndTime.Day} {EndTime.Hour}:{EndTime.Minute}:{EndTime.Second - 30}";
+                        }
+                        else
+                        {
+                            time1 = $"{EndTime.Year}/{EndTime.Month}/{EndTime.Day} {EndTime.Hour}:{EndTime.Minute - 1}:{EndTime.Second + 30}";
+
+
+                        }
                         StartTime = DateTime.Parse(time1);
                         await _chart1.Update(ChartAction.Reload);
                     }
@@ -89,7 +116,16 @@ public partial class Can6v1v1 : IDisposable
                     {
                         EndTime = DateTime.Now;
 
-                        string time1 = $"{EndTime.Year}/{EndTime.Month}/{EndTime.Day} {EndTime.Hour}:{EndTime.Minute - 1}:{EndTime.Second}";
+                        if (EndTime.Minute >= 1)
+                        {
+                            time1 = $"{EndTime.Year}/{EndTime.Month}/{EndTime.Day} {EndTime.Hour}:{EndTime.Minute - 1}:{EndTime.Second}";
+                        }
+                        else
+                        {
+                            time1 = $"{EndTime.Year}/{EndTime.Month}/{EndTime.Day} {EndTime.Hour}:{EndTime.Minute}:{EndTime.Second - 59}";
+
+
+                        }
                         StartTime = DateTime.Parse(time1);
                         await _chart1.Update(ChartAction.Reload);
                     }
