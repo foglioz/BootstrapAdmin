@@ -25,7 +25,7 @@ public interface ICanService
     /// <summary>
     /// 
     /// </summary>
-   Task ConnectAsync(Canlanpz1Entity item, string xybh);
+    Task ConnectAsync(Canlanpz1Entity item, string xybh);
 
     /// <summary>
     /// 
@@ -59,4 +59,9 @@ public interface ICanService
     /// <param name="item"></param>
     /// <returns></returns>
     bool IsLoopSend(ICan3vEntity item);
+
+    /// <summary>
+    /// 
+    /// </summary>
+    long Count { get; }
 }

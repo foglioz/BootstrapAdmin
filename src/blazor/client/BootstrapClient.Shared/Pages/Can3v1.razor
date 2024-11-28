@@ -166,12 +166,16 @@
                             }
                         </div>
                         <div class="col-12">
+                            <div>队列内待发送数量：@CanService.Count 条</div>
+                        </div>
+                        <div class="col-12">
                             <Console Items="_logMessages" ShowAutoScroll="true">
                                 <ItemTemplate>
                                     @RenderItem(context)
                                 </ItemTemplate>
                             </Console>
                         </div>
+                     
                     </div>
                 }
             </BodyTemplate>

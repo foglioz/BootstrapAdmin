@@ -28,6 +28,8 @@ class DefaultCanService : ICanService, IDisposable
 
     public bool IsConnected => _clients.Count > 0 && _clients.Values.Any(i => i.Client.IsConnected);
 
+    public long Count => _messageQueue.Count;
+
     private readonly ICan1v1 _can1v1Service;
     private readonly ICan1v2 _can1v2Service;
     private readonly ICan1v3 _can1v3Service;
@@ -246,7 +248,7 @@ class DefaultCanService : ICanService, IDisposable
             {
                 _logger.LogError(ex, "");
             }
-            await Task.Delay(200);
+            await Task.Delay(100);//20241128升级缩小队列排队等待时间200变100
         }
     }
 
@@ -475,7 +477,9 @@ class DefaultCanService : ICanService, IDisposable
 
                     //lastMessage = message;
                     // 解包
-                    UnpackageMessage(message.Replace(" ", ""));
+                    //_ = Task.Run(() => UnpackageMessage(message.Replace(" ", "")));//异步解包
+                    UnpackageMessage(message.Replace(" ", ""));//同步解包
+
                 }
             }
             else
