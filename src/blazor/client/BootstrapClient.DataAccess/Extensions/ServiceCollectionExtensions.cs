@@ -116,6 +116,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<ICan1v5, Can1v5Service>();//CAN遥测快摇
         services.AddSingleton<ICan1v5v1, Can1v5v1Service>();//CAN遥测快摇
         services.AddSingleton<ICan1v6, Can1v6Service>();//CAN遥测快摇
+        services.AddSingleton<ICan1v8, Can1v8Service>();//CAN遥测快摇
 
         services.AddSingleton<ICan2v1, Can2v1Service>();//CAN遥测查询1
         services.AddSingleton<ICan2v2, Can2v2Service>();//CAN遥测查询1
@@ -123,6 +124,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<ICan2v4, Can2v4Service>();//CAN遥测查询1
         services.AddSingleton<ICan2v5, Can2v5Service>();//CAN遥测查询1
         services.AddSingleton<ICan2v6, Can2v6Service>();//CAN遥测查询1
+        services.AddSingleton<ICan2v8, Can2v8Service>();//CAN遥测查询1
         services.AddSingleton<ICan1, Can1Service>();
         services.AddSingleton<ICan3v1, Can3v1Service>();//立即遥控指令
         services.AddSingleton<ICan3v2, Can3v2Service>();//固定地址参数
@@ -152,6 +154,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<ICan12v2, Can12v2Service>();//CAN遥测查询4
         services.AddSingleton<ICan12v5, Can12v5Service>();//CAN遥测查询4
         services.AddSingleton<ICan12v6, Can12v6Service>();//CAN遥测查询4
+        services.AddSingleton<ICan12v8, Can12v8Service>();//CAN遥测查询4
         services.AddSingleton<ICanlog1, Canlog1Service>();
         services.AddSingleton<ICanlog1v1, Canlog1v1Service>();
         services.AddSingleton<ICanlog1v2, Canlog1v2Service>();

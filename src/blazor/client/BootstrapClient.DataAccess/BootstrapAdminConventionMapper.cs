@@ -107,12 +107,14 @@ class BootstrapAdminConventionMapper : ConventionMapper
             "Can1v5Entity" => "CANAPIDQ5",
             "Can1v5v1Entity" => "CANAPIDQ5",
             "Can1v6Entity" => "CANAPIDQ6",
+            "Can1v8Entity" => "CANAPIDQ8",
             "Can2v1Entity" => "CANAPIDX1",
             "Can2v2Entity" => "CANAPIDX1V2",
             "Can2v3Entity" => "CANAPIDX1V3",
             "Can2v4Entity" => "CANAPIDX1V4",
             "Can2v5Entity" => "CANAPIDX1V5",
             "Can2v6Entity" => "CANAPIDX1V6",
+            "Can2v8Entity" => "CANAPIDX1V8",
             "Can3v1Entity" => "CANZLPZ",
             "Can3v2Entity" => "CANGDDZCSZRCD",
             "Can3v3Entity" => "CANGDDZCSZRCD",
@@ -145,6 +147,7 @@ class BootstrapAdminConventionMapper : ConventionMapper
             "Can12v2Entity" => "CANAPIDX4V2",
             "Can12v5Entity" => "CANAPIDX4V5",
             "Can12v6Entity" => "CANAPIDX4V6",
+            "Can12v8Entity" => "CANAPIDX4V8",
 
 
             "Canlog1Entity" => "CANAPIDQLOG",
