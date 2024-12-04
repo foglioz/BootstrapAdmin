@@ -166,6 +166,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<ICanlog1v5v1, Canlog1v5v1Service>();
         services.AddSingleton<ICanlog1v6, Canlog1v6Service>();
         services.AddSingleton<ICanlog1v6v1, Canlog1v6v1Service>();
+        services.AddSingleton<ICanlog1v8, Canlog1v8Service>();
         services.AddSingleton<ICanlog2, Canlog2Service>();
         services.AddSingleton<ICanlog2v1v1, Canlog2v1v1Service>();
         services.AddSingleton<ICanlog2v3, Canlog2v3Service>();
@@ -180,6 +181,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<ICanlog4v3, Canlog4v3Service>();
         services.AddSingleton<ICanlog4v5, Canlog4v5Service>();
         services.AddSingleton<ICanlog4v6, Canlog4v6Service>();//查询包1log
+        services.AddSingleton<ICanlog4v8, Canlog4v8Service>();//查询包1log
         services.AddSingleton<ICanlog5, Canlog5Service>();
         services.AddSingleton<ICanlog5v2, Canlog5v2Service>();
         services.AddSingleton<ICanlog5v3, Canlog5v3Service>();//查询包2log

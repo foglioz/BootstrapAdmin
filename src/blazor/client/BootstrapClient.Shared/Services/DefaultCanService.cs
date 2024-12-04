@@ -70,6 +70,7 @@ class DefaultCanService : ICanService, IDisposable
     private readonly ICanlog1v4 _canlog1v4Service;
     private readonly ICanlog1v5 _canlog1v5Service;
     private readonly ICanlog1v6 _canlog1v6Service;
+    private readonly ICanlog1v8 _canlog1v8Service;
     private readonly ICanlog2 _canlog2Service;
     private readonly ICanlog2v3 _canlog2v3Service;
     private readonly ICanlog2v4 _canlog2v4Service;
@@ -82,6 +83,7 @@ class DefaultCanService : ICanService, IDisposable
     private readonly ICanlog4v3 _canlog4v3Service;
     private readonly ICanlog4v5 _canlog4v5Service;
     private readonly ICanlog4v6 _canlog4v6Service;
+    private readonly ICanlog4v8 _canlog4v8Service;
     private readonly ICanlog5 _canlog5Service;
     private readonly ICanlog5v2 _canlog5v2Service;
     private readonly ICanlog5v3 _canlog5v3Service;
@@ -135,7 +137,7 @@ class DefaultCanService : ICanService, IDisposable
 
     private readonly DefaultGZService<Can1v3Entity> _gzService;
 
-    public DefaultCanService(ICan11v1 log, ICan1v1 can1v1Service, ICan1v2 can1v2Service, ICan1v3 can1v3Service, ICan1v4 can1v4Service, ICan1v5 can1v5Service, ICan1v6 can1v6Service, ICan1v8 can1v8Service, ICangzpz1 gzService, ICan6v1 can6v1Service, ICan6v3 can6v3Service, ICan6v5 can6v5Service, ICan7v1 can7v1Service, ICan7v2 can7v2Service, ICan7v5 can7v5Service, ICan2v1 can2v1Service, ICan2v2 can2v2Service, ICan2v3 can2v3Service, ICan2v4 can2v4Service, ICan2v5 can2v5Service, ICan2v6 can2v6Service, ICan2v8 can2v8Service, ICan8v1 can8v1Service, ICan8v2 can8v2Service, ICan8v3 can8v3Service, ICan8v5 can8v5Service, ICan8v6 can8v6Service, ICan9v1 can9v1Service, ICan9v2 can9v2Service, ICan9v5 can9v5Service, ICan10v1 can10v1Service, ICan12v1 can12v1Service, ICan12v2 can12v2Service, ICan12v5 can12v5Service, ICan12v6 can12v6Service, ICan12v8 can12v8Service, ICanlog1 canlog1Service, ICanlog1v2 canlog1v2Service, ICanlog1v3 canlog1v3Service, ICanlog1v4 canlog1v4Service, ICanlog1v5 canlog1v5Service, ICanlog1v6 canlog1v6Service, ICanlog2 canlog2Service, ICanlog2v3 canlog2v3Service, ICanlog2v4 canlog2v4Service, ICanlog2v5 canlog2v5Service, ICanlog3 canlog3Service, ICanlog3v2 canlog3v2Service, ICanlog3v5 canlog3v5Service, ICanlog4 canlog4Service, ICanlog4v2 canlog4v2Service, ICanlog4v3 canlog4v3Service, ICanlog4v5 canlog4v5Service, ICanlog4v6 canlog4v6Service, ICanlog5 canlog5Service, ICanlog5v2 canlog5v2Service, ICanlog5v3 canlog5v3Service, ICanlog5v5 canlog5v5Service, ICanlog5v6 canlog5v6Service, ICanlog6v5 canlog6v5Service, ICanlog7 canlog7Service, ICanlog7v2 canlog7v2Service, ICanlog7v5 canlog7v5Service, ICanlog7v6 canlog7v6Service, ICanlog8 canlog8Service, ILogger<DefaultCanService> logger, DefaultGZService<Can1v3Entity> gz2Service)
+    public DefaultCanService(ICan11v1 log, ICan1v1 can1v1Service, ICan1v2 can1v2Service, ICan1v3 can1v3Service, ICan1v4 can1v4Service, ICan1v5 can1v5Service, ICan1v6 can1v6Service, ICan1v8 can1v8Service, ICangzpz1 gzService, ICan6v1 can6v1Service, ICan6v3 can6v3Service, ICan6v5 can6v5Service, ICan7v1 can7v1Service, ICan7v2 can7v2Service, ICan7v5 can7v5Service, ICan2v1 can2v1Service, ICan2v2 can2v2Service, ICan2v3 can2v3Service, ICan2v4 can2v4Service, ICan2v5 can2v5Service, ICan2v6 can2v6Service, ICan2v8 can2v8Service, ICan8v1 can8v1Service, ICan8v2 can8v2Service, ICan8v3 can8v3Service, ICan8v5 can8v5Service, ICan8v6 can8v6Service, ICan9v1 can9v1Service, ICan9v2 can9v2Service, ICan9v5 can9v5Service, ICan10v1 can10v1Service, ICan12v1 can12v1Service, ICan12v2 can12v2Service, ICan12v5 can12v5Service, ICan12v6 can12v6Service, ICan12v8 can12v8Service, ICanlog1 canlog1Service, ICanlog1v2 canlog1v2Service, ICanlog1v3 canlog1v3Service, ICanlog1v4 canlog1v4Service, ICanlog1v5 canlog1v5Service, ICanlog1v6 canlog1v6Service, ICanlog1v8 canlog1v8Service, ICanlog2 canlog2Service, ICanlog2v3 canlog2v3Service, ICanlog2v4 canlog2v4Service, ICanlog2v5 canlog2v5Service, ICanlog3 canlog3Service, ICanlog3v2 canlog3v2Service, ICanlog3v5 canlog3v5Service, ICanlog4 canlog4Service, ICanlog4v2 canlog4v2Service, ICanlog4v3 canlog4v3Service, ICanlog4v5 canlog4v5Service, ICanlog4v6 canlog4v6Service, ICanlog4v8 canlog4v8Service, ICanlog5 canlog5Service, ICanlog5v2 canlog5v2Service, ICanlog5v3 canlog5v3Service, ICanlog5v5 canlog5v5Service, ICanlog5v6 canlog5v6Service, ICanlog6v5 canlog6v5Service, ICanlog7 canlog7Service, ICanlog7v2 canlog7v2Service, ICanlog7v5 canlog7v5Service, ICanlog7v6 canlog7v6Service, ICanlog8 canlog8Service, ILogger<DefaultCanService> logger, DefaultGZService<Can1v3Entity> gz2Service)
     {
         _logger = logger;
         _log1 = log;
@@ -179,6 +181,7 @@ class DefaultCanService : ICanService, IDisposable
         _canlog1v4Service = canlog1v4Service;
         _canlog1v5Service = canlog1v5Service;
         _canlog1v6Service = canlog1v6Service;
+        _canlog1v8Service = canlog1v8Service;
         _canlog2Service = canlog2Service;
         _canlog2v3Service = canlog2v3Service;
         _canlog2v4Service = canlog2v4Service;
@@ -191,6 +194,7 @@ class DefaultCanService : ICanService, IDisposable
         _canlog4v3Service = canlog4v3Service;
         _canlog4v5Service = canlog4v5Service;
         _canlog4v6Service = canlog4v6Service;
+        _canlog4v8Service = canlog4v8Service;
         _canlog5Service = canlog5Service;
         _canlog5v2Service = canlog5v2Service;
         _canlog5v3Service = canlog5v3Service;
@@ -1925,7 +1929,7 @@ class DefaultCanService : ICanService, IDisposable
             apidysz = me2.Substring(14, 2); //用来区分数据包返回值属于APID 单帧
 
 
-            if (apidysz == "FE")
+            if (apidysz == "FE")//查询包1
             {
                 if (binDataString.Length < (can2v8Item.bitsLength + can2v8Item.bitsStart))
                 {
@@ -1966,9 +1970,89 @@ class DefaultCanService : ICanService, IDisposable
                 }
                 // 批量更新数据库
                 _can2v8Service.Update(Can2v8Items);
+                //存储历史LOG记录
+
+                Canlog4v8Entity log = new();
+                log.APID_00FE = Can2v8Items[1].GCZ;
+                log.DataLen = Can2v8Items[2].GCZ;
+                log.TMT = Can2v8Items[3].GCZ;
+                log.D1 = Can2v8Items[4].GCZ;
+                log.D2_1 = Can2v8Items[5].GCZ;
+                log.D2_2 = Can2v8Items[6].GCZ;
+                log.D3 = Can2v8Items[7].GCZ;
+                log.D4 = Can2v8Items[8].GCZ;
+                log.W1W2 = Can2v8Items[9].GCZ;
+                log.W3W4 = Can2v8Items[10].GCZ;
+                log.W5W6 = Can2v8Items[11].GCZ;
+                log.W7W8 = Can2v8Items[12].GCZ;
+                log.W9W10 = Can2v8Items[13].GCZ;
+                log.W11W12 = Can2v8Items[14].GCZ;
+                log.W13W14 = Can2v8Items[15].GCZ;
+                log.W15W16 = Can2v8Items[16].GCZ;
+                log.W17W18 = Can2v8Items[17].GCZ;
+                log.W19W20 = Can2v8Items[18].GCZ;
+                log.W21W22 = Can2v8Items[19].GCZ;
+                log.W23W24 = Can2v8Items[20].GCZ;
+                log.W25W26 = Can2v8Items[21].GCZ;
+                log.W27W28 = Can2v8Items[22].GCZ;
+                log.W29W30 = Can2v8Items[23].GCZ;
+                log.W31W32 = Can2v8Items[24].GCZ;
+                log.W33W34 = Can2v8Items[25].GCZ;
+                log.W35W36 = Can2v8Items[26].GCZ;
+                log.W37W38 = Can2v8Items[27].GCZ;
+                log.W39W40 = Can2v8Items[28].GCZ;
+                log.W41W42 = Can2v8Items[29].GCZ;
+                log.W43W44 = Can2v8Items[30].GCZ;
+                log.W45W46 = Can2v8Items[31].GCZ;
+                log.W47W48 = Can2v8Items[32].GCZ;
+                log.W49W50 = Can2v8Items[33].GCZ;
+                log.W51W52 = Can2v8Items[34].GCZ;
+                log.W53W54 = Can2v8Items[35].GCZ;
+                log.W55W56 = Can2v8Items[36].GCZ;
+                log.W57W58 = Can2v8Items[37].GCZ;
+                log.W59W60 = Can2v8Items[38].GCZ;
+                log.W61W62 = Can2v8Items[39].GCZ;
+                log.W63W64 = Can2v8Items[40].GCZ;
+                log.W65W66 = Can2v8Items[41].GCZ;
+                log.W67W68 = Can2v8Items[42].GCZ;
+                log.W69W70 = Can2v8Items[43].GCZ;
+                log.W71W72 = Can2v8Items[44].GCZ;
+                log.W73W74 = Can2v8Items[45].GCZ;
+                log.W75W76 = Can2v8Items[46].GCZ;
+                log.W77W78 = Can2v8Items[47].GCZ;
+                log.W79W80 = Can2v8Items[48].GCZ;
+                log.W81W82 = Can2v8Items[49].GCZ;
+                log.W83W84 = Can2v8Items[50].GCZ;
+                log.W85W86 = Can2v8Items[51].GCZ;
+                log.W87W88 = Can2v8Items[52].GCZ;
+                log.W89W90 = Can2v8Items[53].GCZ;
+                log.W91W92 = Can2v8Items[54].GCZ;
+                log.W93W94 = Can2v8Items[55].GCZ;
+                log.W95W96 = Can2v8Items[56].GCZ;
+                log.W97W98 = Can2v8Items[57].GCZ;
+                log.W99W100 = Can2v8Items[58].GCZ;
+                log.W101W102 = Can2v8Items[59].GCZ;
+                log.W103W104 = Can2v8Items[60].GCZ;
+                log.W105W106 = Can2v8Items[61].GCZ;
+                log.W107W108 = Can2v8Items[62].GCZ;
+                log.W109W110 = Can2v8Items[63].GCZ;
+                log.W111W112 = Can2v8Items[64].GCZ;
+                log.W113W114 = Can2v8Items[65].GCZ;
+                log.W115W116 = Can2v8Items[66].GCZ;
+                log.W117W118 = Can2v8Items[67].GCZ;
+                log.W119W120 = Can2v8Items[68].GCZ;
+                log.SUM = Can2v8Items[69].GCZ;
+
+
+
+
+                log.Time = DateTime.Now;
+                _canlog4v8Service.SaveAsync(log);
+
+
 
             }
-            else if (apidysz == "FD")
+            else if (apidysz == "FD")//标定参数
             {
                 if (binDataString.Length < (can12v8Item.bitsLength + can12v8Item.bitsStart))
                 {
@@ -2009,8 +2093,9 @@ class DefaultCanService : ICanService, IDisposable
                 }
                 // 批量更新数据库
                 _can12v8Service.Update(Can12v8Items);
+
             }
-            else
+            else//遥测查询
             {
                 if (binDataString.Length < (can1v8Item.bitsLength + can1v8Item.bitsStart))
                 {
