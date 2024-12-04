@@ -28,6 +28,9 @@ public partial class Can11v2
     [Inject]
     [NotNull]
     private ITableExport? ExcelExport { get; set; }
+    [Inject]
+    [NotNull]
+    private Microsoft.Extensions.Configuration.IConfiguration? Configuration { get; set; }
 
     [NotNull]
     private ITableSearchModel CustomerSearchModel { get; set; } = new Can11v2SearchModel();

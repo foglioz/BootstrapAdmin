@@ -1934,7 +1934,7 @@ class DefaultCanService : ICanService, IDisposable
 
                 foreach (var item in Can2v8Items)
                 {
-                    var a1 = binDataString.Substring(item.bitsStart + 16, item.bitsLength);
+                    var a1 = binDataString.Substring(item.bitsStart, item.bitsLength);
                     string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
                     item.YSZ16 = ysz16;
                     var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID);
@@ -1977,7 +1977,7 @@ class DefaultCanService : ICanService, IDisposable
 
                 foreach (var item in Can12v8Items)
                 {
-                    var a1 = binDataString.Substring(item.bitsStart + 16, item.bitsLength);
+                    var a1 = binDataString.Substring(item.bitsStart, item.bitsLength);
                     string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
                     item.YSZ16 = ysz16;
                     var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID);
@@ -2019,7 +2019,7 @@ class DefaultCanService : ICanService, IDisposable
 
                 foreach (var item in Can1v8Items)
                 {
-                    var a1 = binDataString.Substring(item.bitsStart + 16, item.bitsLength);
+                    var a1 = binDataString.Substring(item.bitsStart, item.bitsLength);
                     string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
                     item.YSZ16 = ysz16;
                     var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID);

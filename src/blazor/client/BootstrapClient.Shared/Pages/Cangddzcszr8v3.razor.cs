@@ -9,6 +9,7 @@ using MiniExcelLibs;
 using PetaPoco;
 using System.Data.SqlClient;
 using System.Data;
+using Microsoft.Extensions.Configuration;
 
 namespace BootstrapClient.Web.Shared.Pages;
 /// <summary>
@@ -31,7 +32,9 @@ public partial class Cangddzcszr8v3
     [Inject]
     [NotNull]
     private ITableExport? ExcelExport { get; set; }
-
+    [Inject]
+    [NotNull]
+    private Microsoft.Extensions.Configuration.IConfiguration? Configuration { get; set; }
     [NotNull]
     private ITableSearchModel CustomerSearchModel { get; set; } = new Cangddzcszr8v3SearchModel();
 
@@ -152,7 +155,7 @@ public partial class Cangddzcszr8v3
         if (dt.Rows.Count > 0)
         {
             // 插入数据库
-            var connString = "Data Source=192.168.117.116;Initial Catalog=HZXLOGDATA;User ID=sa;Password=Xckj@2024";
+            var connString = Configuration.GetConnectionString("zxrh");
             if (!string.IsNullOrEmpty(connString))
             {
                 using var bulkCopy = new SqlBulkCopy(connString);

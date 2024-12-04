@@ -7,6 +7,7 @@ using BootstrapClient.Web.Core;
 using BootstrapClient.Web.Shared.Components;
 using BootstrapClient.Web.Shared.Services;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.Extensions.Configuration;
 using Microsoft.JSInterop;
 using MiniExcelLibs;
 using PetaPoco;
@@ -34,7 +35,9 @@ public partial class Rs422gjsjpz
     [Inject]
     [NotNull]
     private ITableExport? ExcelExport { get; set; }
-
+    [Inject]
+    [NotNull]
+    private Microsoft.Extensions.Configuration.IConfiguration? Configuration { get; set; }
     [Inject, NotNull]
     private DefaultGZService<Rs422gjsjpzEntity>? GZService { get; set; }
 
@@ -62,7 +65,7 @@ public partial class Rs422gjsjpz
 
     private Rs422gjsjpzEntity? _bitsStartItem;
 
-   
+
 
     private async Task ShowDetail(Rs422gjsjpzEntity row)
     {
@@ -143,7 +146,7 @@ public partial class Rs422gjsjpz
         if (dt.Rows.Count > 0)
         {
             // 插入数据库
-            var connString = "Data Source=192.168.117.116;Initial Catalog=HZXLOGDATA;User ID=sa;Password=Xckj@2024";
+            var connString = Configuration.GetConnectionString("zxrh");
             if (!string.IsNullOrEmpty(connString))
             {
                 using var bulkCopy = new SqlBulkCopy(connString);
@@ -178,7 +181,7 @@ public partial class Rs422gjsjpz
 
     private int _maxMessageCount = 1;
 
-    
+
 
 
 

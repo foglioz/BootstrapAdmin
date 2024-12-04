@@ -2,26 +2,16 @@
 // Licensed under the LGPL License, Version 3.0. See License.txt in the project root for license information.
 // Website: https://admin.blazor.zone
 
-using BootstrapBlazor.Components;
 using BootstrapClient.DataAccess.Models;
 using BootstrapClient.Web.Core;
-using BootstrapClient.Web.Shared.Extensions;
-using BootstrapClient.Web.Shared.Services;
-using BootstrapClient.Web.Shared.Utils;
-using Microsoft.AspNetCore;
+using BootstrapClient.Web.Shared.Components;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.Extensions.Configuration;
+using Microsoft.JSInterop;
 using MiniExcelLibs;
 using PetaPoco;
-using System.Data.SqlClient;
 using System.Data;
-using System.IO;
-using System.Reflection.PortableExecutable;
-using System.Text;
-using System.Threading;
-using System.Xml.Linq;
-using static System.Runtime.InteropServices.JavaScript.JSType;
-using Microsoft.JSInterop;
-using BootstrapClient.Web.Shared.Components;
+using System.Data.SqlClient;
 
 namespace BootstrapClient.Web.Shared.Pages;
 /// <summary>
@@ -44,6 +34,10 @@ public partial class Can1v1
     [Inject]
     [NotNull]
     private ITableExport? ExcelExport { get; set; }
+
+    [Inject]
+    [NotNull]
+    private Microsoft.Extensions.Configuration.IConfiguration? Configuration { get; set; }
 
     [NotNull]
     private ITableSearchModel CustomerSearchModel { get; set; } = new Can1v1SearchModel();
@@ -171,7 +165,7 @@ public partial class Can1v1
         if (dt.Rows.Count > 0)
         {
             // 插入数据库
-            var connString = "Data Source=192.168.117.116;Initial Catalog=HZXLOGDATA;User ID=sa;Password=Xckj@2024";
+            var connString = Configuration.GetConnectionString("zxrh"); // "Data Source=192.168.117.116;Initial Catalog=HZXLOGDATA;User ID=sa;Password=Xckj@2024";
             if (!string.IsNullOrEmpty(connString))
             {
                 using var bulkCopy = new SqlBulkCopy(connString);

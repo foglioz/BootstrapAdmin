@@ -27,6 +27,9 @@ public partial class Can9v1
     [Inject]
     [NotNull]
     private ITableExport? ExcelExport { get; set; }
+    [Inject]
+    [NotNull]
+    private Microsoft.Extensions.Configuration.IConfiguration? Configuration { get; set; }
 
     [NotNull]
     private ITableSearchModel CustomerSearchModel { get; set; } = new Can9v1SearchModel();
@@ -87,7 +90,7 @@ public partial class Can9v1
 
                     if (_currentItem != null)
                     {
-                        var item = Can11v1Service.GetItemsByZldh(_currentItem.CSDH,_currentItem.XYID);
+                        var item = Can11v1Service.GetItemsByZldh(_currentItem.CSDH, _currentItem.XYID);
                         if (item != null)
                         {
                             var fhzall = item.FHZ;//带空格

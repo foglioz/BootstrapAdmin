@@ -6,6 +6,7 @@ using BootstrapClient.DataAccess.Models;
 using BootstrapClient.Web.Core;
 using BootstrapClient.Web.Shared.Services;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.Extensions.Configuration;
 using MiniExcelLibs;
 using System.Data;
 using System.Data.SqlClient;
@@ -36,6 +37,9 @@ public partial class PIDComponent : IDisposable
     [Inject]
     [NotNull]
     private ITableExport? ExcelExport { get; set; }
+    [Inject]
+    [NotNull]
+    private Microsoft.Extensions.Configuration.IConfiguration? Configuration { get; set; }
 
     [Inject]
     [NotNull]
@@ -298,7 +302,7 @@ public partial class PIDComponent : IDisposable
         if (dt.Rows.Count > 0)
         {
             // 插入数据库
-            var connString = "Data Source=192.168.117.116;Initial Catalog=HZXLOGDATA;User ID=sa;Password=Xckj@2024";
+            var connString = Configuration.GetConnectionString("zxrh");
             if (!string.IsNullOrEmpty(connString))
             {
                 using var bulkCopy = new SqlBulkCopy(connString);
