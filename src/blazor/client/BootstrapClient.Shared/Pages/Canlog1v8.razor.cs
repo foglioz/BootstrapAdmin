@@ -85,12 +85,12 @@ public partial class Canlog1v8
         return Task.FromResult(ret);
     }
 
-    //private Task ExportExcelAsync()
-    //{
-    //    return Task.CompletedTask;
-    //}
 
-
+    private Task OnDeleteAsyncAll(IEnumerable<Canlog1v8Entity> items)
+    {
+        Canlog1v8Service.DeleteAll();
+        return Task.CompletedTask;
+    }
 
 
 

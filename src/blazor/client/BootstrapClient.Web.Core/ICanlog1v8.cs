@@ -39,5 +39,11 @@ public interface ICanlog1v8
     /// <param name="sql"></param>
     /// <returns></returns>
     List<Canlog1v8Entity> GetAll(Sql sql);
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <returns></returns>
+    bool DeleteAll();
+
 
 }

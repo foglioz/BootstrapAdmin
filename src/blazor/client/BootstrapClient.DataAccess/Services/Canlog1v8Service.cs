@@ -15,7 +15,7 @@ internal class Canlog1v8Service : ICanlog1v8
     /// <summary>
     /// 
     /// </summary>
-    
+
     private IDBManager DBManager { get; }
 
     /// <summary>
@@ -56,10 +56,16 @@ internal class Canlog1v8Service : ICanlog1v8
     }
     public bool SaveAsync1(Canlog1v8Entity items)
     {
-        
+
 
         using var db = DBManager.CreateClient();
-        db.Save(items);       
+        db.Save(items);
+        return true;
+    }
+    public bool DeleteAll()
+    {
+        using var db = DBManager.CreateClient();
+        db.Execute("TRUNCATE TABLE CANAPIDQ8LOG");
         return true;
     }
 
