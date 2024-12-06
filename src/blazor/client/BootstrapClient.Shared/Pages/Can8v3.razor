@@ -1,6 +1,7 @@
 ﻿@using BootstrapClient.Web.Core
 @using BootstrapClient.Web.Shared.Components
 @page "/Can8v3"
+@inject IStringLocalizer<Can8v3> Localizer
 <div>
     <Console Items="_logMessages" ShowAutoScroll="true">
         <ItemTemplate>
@@ -22,18 +23,18 @@
     </CustomerSearchTemplate>
 
     <TableColumns>
-        <TableColumn @bind-Field="@context.CSDH">
+        <TableColumn @bind-Field="@context.CSDH" Text=@Localizer["TatelText1"]>
             <Template Context="v">
                 @if (v.Row.GCZ2 == 1)
                 {
-                    if (v.Row.SFGZ)
-                    {
-                        <span class="cell-danger">@v.Value</span>
-                    }
-                    else
-                    {
-                        <span class="text-danger" style="font-weight: bold;">@v.Value</span>
-                    }
+
+                    <span class="text-danger" style="font-weight: bold;">@v.Value</span>
+
+                }
+                else if (v.Row.GCZ2 == 2)
+                {
+
+                    <span class="cell-danger">@v.Value</span>
                 }
                 else
                 {
@@ -42,18 +43,18 @@
             </Template>
         </TableColumn>
 
-        <TableColumn @bind-Field="@context.GCZ">
+        <TableColumn @bind-Field="@context.GCZ" Text=@Localizer["TatelText7"]>
             <Template Context="v">
                 @if (v.Row.GCZ2 == 1)
                 {
-                    if (v.Row.SFGZ)
-                    {
-                        <span class="cell-danger">@v.Value</span>
-                    }
-                    else
-                    {
-                        <span class="text-danger" style="font-weight: bold;">@v.Value</span>
-                    }
+
+                    <span class="text-danger" style="font-weight: bold;">@v.Value</span>
+
+                }
+                else if (v.Row.GCZ2 == 2)
+                {
+
+                    <span class="cell-danger">@v.Value</span>
                 }
                 else
                 {
@@ -61,18 +62,18 @@
                 }
             </Template>
         </TableColumn>
-        <TableColumn @bind-Field="@context.CSMC">
+        <TableColumn @bind-Field="@context.CSMC" Text=@Localizer["TatelText6"]>
             <Template Context="v">
                 @if (v.Row.GCZ2 == 1)
                 {
-                    if (v.Row.SFGZ)
-                    {
-                        <span class="cell-danger">@v.Value</span>
-                    }
-                    else
-                    {
-                        <span class="text-danger" style="font-weight: bold;">@v.Value</span>
-                    }
+
+                    <span class="text-danger" style="font-weight: bold;">@v.Value</span>
+
+                }
+                else if (v.Row.GCZ2 == 2)
+                {
+
+                    <span class="cell-danger">@v.Value</span>
                 }
                 else
                 {
@@ -81,18 +82,18 @@
             </Template>
         </TableColumn>
 
-        <TableColumn @bind-Field="@context.Time">
+        <TableColumn @bind-Field="@context.Time" Text=@Localizer["TatelText2"]>
             <Template Context="v">
                 @if (v.Row.GCZ2 == 1)
                 {
-                    if (v.Row.SFGZ)
-                    {
-                        <span class="cell-danger">@v.Value</span>
-                    }
-                    else
-                    {
-                        <span class="text-danger" style="font-weight: bold;">@v.Value</span>
-                    }
+
+                    <span class="text-danger" style="font-weight: bold;">@v.Value</span>
+
+                }
+                else if (v.Row.GCZ2 == 2)
+                {
+
+                    <span class="cell-danger">@v.Value</span>
                 }
                 else
                 {
@@ -101,18 +102,18 @@
             </Template>
         </TableColumn>
 
-        <TableColumn @bind-Field="@context.YSZ16">
+        <TableColumn @bind-Field="@context.YSZ16" Text=@Localizer["TatelText3"]>
             <Template Context="v">
                 @if (v.Row.GCZ2 == 1)
                 {
-                    if (v.Row.SFGZ)
-                    {
-                        <span class="cell-danger">@v.Value</span>
-                    }
-                    else
-                    {
-                        <span class="text-danger" style="font-weight: bold;">@v.Value</span>
-                    }
+
+                    <span class="text-danger" style="font-weight: bold;">@v.Value</span>
+
+                }
+                else if (v.Row.GCZ2 == 2)
+                {
+
+                    <span class="cell-danger">@v.Value</span>
                 }
                 else
                 {
@@ -120,18 +121,18 @@
                 }
             </Template>
         </TableColumn>
-        <TableColumn @bind-Field="@context.state_info">
+        <TableColumn @bind-Field="@context.state_info" Text=@Localizer["TatelText4"]>
             <Template Context="v">
                 @if (v.Row.GCZ2 == 1)
                 {
-                    if (v.Row.SFGZ)
-                    {
-                        <span class="cell-danger">@v.Value</span>
-                    }
-                    else
-                    {
-                        <span class="text-danger" style="font-weight: bold;">@v.Value</span>
-                    }
+
+                    <span class="text-danger" style="font-weight: bold;">@v.Value</span>
+
+                }
+                else if (v.Row.GCZ2 == 2)
+                {
+
+                    <span class="cell-danger">@v.Value</span>
                 }
                 else
                 {
@@ -140,7 +141,7 @@
             </Template>
         </TableColumn>
 
-        <TableColumn @bind-Field="@context.BJD" Visible="false">
+        <TableColumn @bind-Field="@context.BJD" Visible="false" Text=@Localizer["TatelText5"]>
             <Template Context="v">
                 <div class="table-cell">
                     @if (true)
@@ -150,22 +151,52 @@
                 </div>
             </Template>
         </TableColumn>
+        <TableColumn @bind-Field="@context.ID" Visible="false" Text=@Localizer["TatelText8"]>
+        </TableColumn>
+        <TableColumn @bind-Field="@context.GZZ" Visible="false" Text=@Localizer["TatelText9"]>
+        </TableColumn>
+        <TableColumn @bind-Field="@context.SFGZ" Visible="false" Text=@Localizer["TatelText10"]>
+        </TableColumn>
+        <TableColumn @bind-Field="@context.SDTime" Visible="false" Text=@Localizer["TatelText11"]>
+        </TableColumn>
+        <TableColumn @bind-Field="@context.digits" Visible="false" Text=@Localizer["TatelText12"]>
+        </TableColumn>
+        <TableColumn @bind-Field="@context.unit" Visible="false" Text=@Localizer["TatelText13"]>
+        </TableColumn>
+        <TableColumn @bind-Field="@context.alarm_setting" Visible="false" Text=@Localizer["TatelText14"]>
+        </TableColumn>
+        <TableColumn @bind-Field="@context.description" Visible="false" Text=@Localizer["TatelText15"]>
+        </TableColumn>
+        <TableColumn @bind-Field="@context.XYID" Visible="false" Text=@Localizer["TatelText16"]>
+        </TableColumn>
+        <TableColumn @bind-Field="@context.YSZ2" Visible="false" Text=@Localizer["TatelText17"]>
+        </TableColumn>
+        <TableColumn @bind-Field="@context.CLLX" Visible="false" Text=@Localizer["TatelText18"]>
+        </TableColumn>
+        <TableColumn @bind-Field="@context.CLBF" Visible="false" Text=@Localizer["TatelText19"]>
+        </TableColumn>
+        <TableColumn @bind-Field="@context.bitsStart" Visible="false" Text=@Localizer["TatelText20"]>
+        </TableColumn>
+        <TableColumn @bind-Field="@context.bitsLength" Visible="false" Text=@Localizer["TatelText21"]>
+        </TableColumn>
+        <TableColumn @bind-Field="@context.GCZ2" Visible="false" Text=@Localizer["TatelText22"]>
+        </TableColumn>
     </TableColumns>
     <TableToolbarTemplate>
-        <TableToolbarButton TItem="BootstrapClient.DataAccess.Models.Can8v3Entity" Color="Color.Primary" Icon="fa-fw fa-solid fa-lock" Text="锁定全部关注" OnClickCallback="@GzzAll" />
-        <TableToolbarButton TItem="BootstrapClient.DataAccess.Models.Can8v3Entity" Color="Color.Secondary" Icon="fa-fw fa-solid fa-lock-open" Text="取消全部关注" OnClickCallback="@ResetGzzAll" />
-        <TableToolbarButton TItem="BootstrapClient.DataAccess.Models.Can8v3Entity" Color="Color.Warning" Icon="fa-fw fa-solid fa-radiation" Text="异常报警测试" OnClickCallback="@TestAlertAsync" />
-        <TableToolbarButton TItem="BootstrapClient.DataAccess.Models.Can8v3Entity" Color="Color.Success" Icon="fa-fw fa-solid fa-clock-rotate-left" Text="重置工程值与原始值16" OnClickCallback="@ResetGcz" />
+        <TableToolbarButton TItem="BootstrapClient.DataAccess.Models.Can8v3Entity" Color="Color.Primary" Icon="fa-fw fa-solid fa-lock" Text=@Localizer["ExeTipText"] OnClickCallback="@GzzAll" />
+        <TableToolbarButton TItem="BootstrapClient.DataAccess.Models.Can8v3Entity" Color="Color.Secondary" Icon="fa-fw fa-solid fa-lock-open" Text=@Localizer["ExeTipText1"] OnClickCallback="@ResetGzzAll" />
+        <TableToolbarButton TItem="BootstrapClient.DataAccess.Models.Can8v3Entity" Color="Color.Warning" Icon="fa-fw fa-solid fa-radiation" Text=@Localizer["ExeTipText2"] OnClickCallback="@TestAlertAsync" />
+        <TableToolbarButton TItem="BootstrapClient.DataAccess.Models.Can8v3Entity" Color="Color.Success" Icon="fa-fw fa-solid fa-clock-rotate-left" Text=@Localizer["ExeTipText3"] OnClickCallback="@ResetGcz" />
     </TableToolbarTemplate>
     <TableExtensionToolbarTemplate>
-        <a href="../tools/CANhaishao20240612.xlsx" class="btn btn-secondary" target="_blank"><i class="fa fa-file"></i><span>模板下载</span></a>
-        <ButtonUpload TValue="string" BrowserButtonText="参数导入" ShowUploadFileList="false" BrowserButtonClass="btn-secondary" OnChange="OnClickImportButton" />
+        <a href="../tools/CANhaishao20240612.xlsx" class="btn btn-secondary" target="_blank"><i class="fa fa-file"></i><span>@Localizer["ExeTipText4"]</span></a>
+        <ButtonUpload TValue="string" BrowserButtonText=@Localizer["ExeTipText5"] ShowUploadFileList="false" BrowserButtonClass="btn-secondary" OnChange="OnClickImportButton" />
     </TableExtensionToolbarTemplate>
     <ExportButtonDropdownTemplate>
         <DownloadDropdown Context="context" ExportExcelAsync="ExportExcelAsync" DownloadFileName="@FileName" />
     </ExportButtonDropdownTemplate>
     <RowButtonTemplate Context="v">
         <TableCellButton Text="@GetText(v)" Icon="@GetIcon(v)" Color="@GetColor(v)" AutoSelectedRowWhenClick="false" OnClickWithoutRender="() => UpdateView(v)"></TableCellButton>
-        <TableCellButton Text="曲线" Icon="fa-solid fa-chart-line" OnClickWithoutRender="() => ShowDetail(v)"></TableCellButton>
+        <TableCellButton Text=@Localizer["ExeTipText6"] Icon="fa-solid fa-chart-line" OnClickWithoutRender="() => ShowDetail(v)"></TableCellButton>
     </RowButtonTemplate>
 </Table>

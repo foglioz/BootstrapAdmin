@@ -58,6 +58,7 @@ namespace Microsoft.Extensions.DependencyInjection
                     var supportedCultures = option.GetSupportedCultures();
                     localizerOption.SupportedCultures = supportedCultures;
                     localizerOption.SupportedUICultures = supportedCultures;
+
                 }
             });
 

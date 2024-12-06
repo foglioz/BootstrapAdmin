@@ -192,6 +192,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<ICanlog7v2, Canlog7v2Service>();
         services.AddSingleton<ICanlog7v5, Canlog7v5Service>();
         services.AddSingleton<ICanlog7v6, Canlog7v6Service>();
+        services.AddSingleton<ICanlog7v8, Canlog7v8Service>();
         services.AddSingleton<ICanlog8, Canlog8Service>();
         services.AddSingleton<ICangzpz1, Cangzpz1Service>();
         services.AddSingleton<ICanda1, Canda1Service>();//can通信协议档案

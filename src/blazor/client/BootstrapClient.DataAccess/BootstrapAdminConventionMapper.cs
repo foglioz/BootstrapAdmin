@@ -189,6 +189,7 @@ class BootstrapAdminConventionMapper : ConventionMapper
             "Canlog7v2Entity" => "CANAPIDX4V2LOG",
             "Canlog7v5Entity" => "CANAPIDX4V5LOG",
             "Canlog7v6Entity" => "CANAPIDX4V6LOG",
+            "Canlog7v8Entity" => "CANAPIDX4V8LOG",
             "Canlog8Entity" => "CANAPIDX4LOG",
 
             "Cangzpz1Entity" => "CANGZPZ",
