@@ -11,7 +11,7 @@ namespace BootstrapClient.DataAccess.Models;
 /// <summary>
 /// 数据库实体类
 /// </summary>
-[TableName("CANGDDZCSZRBT1v1")]
+[TableName("CANGDDZCSZRBT1")]
 [PrimaryKey("ID")]
 
 public class Cangddzcszrbt1v1Entity

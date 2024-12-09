@@ -110,6 +110,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IDhzkjlan3, Dhzkjlan3Service>();//点火真空计
 
         services.AddSingleton<ICan1v1, Can1v1Service>();//CAN遥测快摇
+
         services.AddSingleton<ICan1v2, Can1v2Service>();//CAN遥测快摇
         services.AddSingleton<ICan1v3, Can1v3Service>();//CAN遥测快摇
         services.AddSingleton<ICan1v4, Can1v4Service>();//CAN遥测快摇
@@ -117,6 +118,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<ICan1v5v1, Can1v5v1Service>();//CAN遥测快摇
         services.AddSingleton<ICan1v6, Can1v6Service>();//CAN遥测快摇
         services.AddSingleton<ICan1v8, Can1v8Service>();//CAN遥测快摇
+        services.AddSingleton<ICan1v9, Can1v9Service>();//CAN遥测快摇
 
         services.AddSingleton<ICan2v1, Can2v1Service>();//CAN遥测查询1
         services.AddSingleton<ICan2v2, Can2v2Service>();//CAN遥测查询1
@@ -258,6 +260,16 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<ICangddzcszr8v6, Cangddzcszr8v6Service>();
         services.AddSingleton<ICangddzcszr9v6, Cangddzcszr9v6Service>();
 
+        services.AddSingleton<ICangddzcszr1v9, Cangddzcszr1v9Service>();
+        services.AddSingleton<ICangddzcszr2v9, Cangddzcszr2v9Service>();
+        services.AddSingleton<ICangddzcszr3v9, Cangddzcszr3v9Service>();
+        services.AddSingleton<ICangddzcszr4v9, Cangddzcszr4v9Service>();
+        services.AddSingleton<ICangddzcszr5v9, Cangddzcszr5v9Service>();
+        services.AddSingleton<ICangddzcszr6v9, Cangddzcszr6v9Service>();
+        services.AddSingleton<ICangddzcszr7v9, Cangddzcszr7v9Service>();
+        services.AddSingleton<ICangddzcszr8v9, Cangddzcszr8v9Service>();
+        services.AddSingleton<ICangddzcszr9v9, Cangddzcszr9v9Service>();
+
 
         services.AddSingleton<ICangddzcszrcd1, Cangddzcszrcd1Service>();
         services.AddSingleton<ICangddzcszrbt1, Cangddzcszrbt1Service>();
@@ -266,6 +278,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<ICangddzcszrbt1v3, Cangddzcszrbt1v3Service>();
         services.AddSingleton<ICangddzcszrbt1v5, Cangddzcszrbt1v5Service>();
         services.AddSingleton<ICangddzcszrbt1v6, Cangddzcszrbt1v6Service>();
+        services.AddSingleton<ICangddzcszrbt1v9, Cangddzcszrbt1v9Service>();
 
 
         services.AddSingleton<IRs422gzpz1, Rs422gzpz1Service>();
