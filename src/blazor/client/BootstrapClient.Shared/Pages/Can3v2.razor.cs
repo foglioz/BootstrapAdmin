@@ -202,6 +202,37 @@ public partial class Can3v2
 
 
 
+    [Inject]
+    [NotNull]
+    private ICangddzcszr1v9? Cangddzcszr1v9Service { get; set; }
+    [Inject]
+    [NotNull]
+    private ICangddzcszr2v9? Cangddzcszr2v9Service { get; set; }
+    [Inject]
+    [NotNull]
+    private ICangddzcszr3v9? Cangddzcszr3v9Service { get; set; }
+    [Inject]
+    [NotNull]
+    private ICangddzcszr4v9? Cangddzcszr4v9Service { get; set; }
+    [Inject]
+    [NotNull]
+    private ICangddzcszr5v9? Cangddzcszr5v9Service { get; set; }
+    [Inject]
+    [NotNull]
+    private ICangddzcszr6v9? Cangddzcszr6v9Service { get; set; }
+    [Inject]
+    [NotNull]
+    private ICangddzcszr7v9? Cangddzcszr7v9Service { get; set; }
+    [Inject]
+    [NotNull]
+    private ICangddzcszr8v9? Cangddzcszr8v9Service { get; set; }
+    [Inject]
+    [NotNull]
+    private ICangddzcszr9v9? Cangddzcszr9v9Service { get; set; }
+
+
+
+
 
 
     [Inject]
@@ -226,6 +257,9 @@ public partial class Can3v2
     [Inject]
     [NotNull]
     private ICangddzcszrbt1v6? Cangddzcszrbt1v6Service { get; set; }
+    [Inject]
+    [NotNull]
+    private ICangddzcszrbt1v9? Cangddzcszrbt1v9Service { get; set; }
 
     [Inject]
     [NotNull]
@@ -373,23 +407,42 @@ public partial class Can3v2
 
     [NotNull]
     private Table<Cangddzcszr1v6Entity>? TableCangddzcszr1v6 { get; set; }
-                                                           
-    [NotNull]                                              
+
+    [NotNull]
     private Table<Cangddzcszr2v6Entity>? TableCangddzcszr2v6 { get; set; }
-    [NotNull]                                              
+    [NotNull]
     private Table<Cangddzcszr3v6Entity>? TableCangddzcszr3v6 { get; set; }
-    [NotNull]                                              
+    [NotNull]
     private Table<Cangddzcszr4v6Entity>? TableCangddzcszr4v6 { get; set; }
-    [NotNull]                                              
+    [NotNull]
     private Table<Cangddzcszr5v6Entity>? TableCangddzcszr5v6 { get; set; }
-    [NotNull]                                              
+    [NotNull]
     private Table<Cangddzcszr6v6Entity>? TableCangddzcszr6v6 { get; set; }
-    [NotNull]                                              
+    [NotNull]
     private Table<Cangddzcszr7v6Entity>? TableCangddzcszr7v6 { get; set; }
-    [NotNull]                                              
+    [NotNull]
     private Table<Cangddzcszr8v6Entity>? TableCangddzcszr8v6 { get; set; }
-    [NotNull]                                              
+    [NotNull]
     private Table<Cangddzcszr9v6Entity>? TableCangddzcszr9v6 { get; set; }
+    [NotNull]
+    private Table<Cangddzcszr1v9Entity>? TableCangddzcszr1v9 { get; set; }
+
+    [NotNull]
+    private Table<Cangddzcszr2v9Entity>? TableCangddzcszr2v9 { get; set; }
+    [NotNull]
+    private Table<Cangddzcszr3v9Entity>? TableCangddzcszr3v9 { get; set; }
+    [NotNull]
+    private Table<Cangddzcszr4v9Entity>? TableCangddzcszr4v9 { get; set; }
+    [NotNull]
+    private Table<Cangddzcszr5v9Entity>? TableCangddzcszr5v9 { get; set; }
+    [NotNull]
+    private Table<Cangddzcszr6v9Entity>? TableCangddzcszr6v9 { get; set; }
+    [NotNull]
+    private Table<Cangddzcszr7v9Entity>? TableCangddzcszr7v9 { get; set; }
+    [NotNull]
+    private Table<Cangddzcszr8v9Entity>? TableCangddzcszr8v9 { get; set; }
+    [NotNull]
+    private Table<Cangddzcszr9v9Entity>? TableCangddzcszr9v9 { get; set; }
 
 
 
@@ -409,6 +462,8 @@ public partial class Can3v2
     private Table<Cangddzcszrbt1v5Entity>? TableCangddzcszrbt1v5 { get; set; }
     [NotNull]
     private Table<Cangddzcszrbt1v6Entity>? TableCangddzcszrbt1v6 { get; set; }
+    [NotNull]
+    private Table<Cangddzcszrbt1v9Entity>? TableCangddzcszrbt1v9 { get; set; }
 
 
 
@@ -2351,6 +2406,47 @@ public partial class Can3v2
         };
         return Task.FromResult(ret);
     }
+    private Task<QueryData<Cangddzcszrbt1v9Entity>> OnQueryAsyncbt1v9(QueryPageOptions options)
+    {
+        // 拼接数据库查询条件
+        var sql = new Sql("SELECT * from Cangddzcszrbt9");
+        foreach (var searchs in options.CustomerSearches)
+        {
+            var f = searchs.GetFilterConditions();
+            if (f.FilterAction == FilterAction.GreaterThanOrEqual)
+            {
+                sql.Where($"{f.FieldKey} >= @0", f.FieldValue);
+            }
+            else if (f.FilterAction == FilterAction.LessThanOrEqual)
+            {
+                sql.Where($"{f.FieldKey} <= @0", f.FieldValue);
+            }
+            else if (f.FilterAction == FilterAction.Contains)
+            {
+                sql.Where($"{f.FieldKey} like @0", $"%{f.FieldValue}%");
+            }
+            else
+            {
+                sql.Where($"{f.FieldKey} = @0", f.FieldValue);
+            }
+        }
+        if (!string.IsNullOrEmpty(options.SortName))
+        {
+            sql.OrderBy($"{options.SortName} {options.SortOrder}");
+        }
+        var items = Cangddzcszrbt1v9Service.GetItemsByPageIndex(options.PageIndex, options.PageItems, sql);
+
+        // 保存数据用于下载
+        //Data = items.Items;
+
+        var ret = new QueryData<Cangddzcszrbt1v9Entity>()
+        {
+            Items = items.Items,
+            TotalCount = int.Parse(items.TotalItems.ToString()),
+            IsAdvanceSearch = options.CustomerSearches.Any()
+        };
+        return Task.FromResult(ret);
+    }
 
     private Task<QueryData<Cangddzcszr1v5Entity>> OnQueryAsync1v5(QueryPageOptions options)
     {
@@ -3270,9 +3366,429 @@ public partial class Can3v2
         return Task.FromResult(ret);
     }
 
+    private Task<QueryData<Cangddzcszr1v9Entity>> OnQueryAsync1v9(QueryPageOptions options)
+    {
+        // 拼接数据库查询条件
+        var sql = new Sql("SELECT * from CANGDDZCSZR1v9");
+        foreach (var searchs in options.CustomerSearches)
+        {
+            var f = searchs.GetFilterConditions();
+            if (f.FilterAction == FilterAction.GreaterThanOrEqual)
+            {
+                sql.Where($"{f.FieldKey} >= @0", f.FieldValue);
+            }
+            else if (f.FilterAction == FilterAction.LessThanOrEqual)
+            {
+                sql.Where($"{f.FieldKey} <= @0", f.FieldValue);
+            }
+            else if (f.FilterAction == FilterAction.Contains)
+            {
+                sql.Where($"{f.FieldKey} like @0", $"%{f.FieldValue}%");
+            }
+            else
+            {
+                sql.Where($"{f.FieldKey} = @0", f.FieldValue);
+            }
+        }
+        if (!string.IsNullOrEmpty(options.SortName))
+        {
+            sql.OrderBy($"{options.SortName} {options.SortOrder}");
+        }
+        var items = Cangddzcszr1v9Service.GetItemsByPageIndex(options.PageIndex, options.PageItems, sql);
+
+        //// 保存数据用于下载
+        //Data = items.Items;
+
+        var ret = new QueryData<Cangddzcszr1v9Entity>()
+        {
+            Items = items.Items,
+            TotalCount = int.Parse(items.TotalItems.ToString()),
+            IsAdvanceSearch = options.CustomerSearches.Any()
+        };
+        return Task.FromResult(ret);
+    }
+
+    private Task<bool> OnSaveAsync1v9(Cangddzcszr1v9Entity itema, ItemChangedType itemChangedType)
+    {
+        var ret = Cangddzcszr1v9Service.SaveAsync(itema);
+        return Task.FromResult(ret);
+    }
+
+    private Task<QueryData<Cangddzcszr2v9Entity>> OnQueryAsync2v9(QueryPageOptions options)
+    {
+        // 拼接数据库查询条件
+        var sql = new Sql("SELECT * from CANGDDZCSZR2v9");
+        foreach (var searchs in options.CustomerSearches)
+        {
+            var f = searchs.GetFilterConditions();
+            if (f.FilterAction == FilterAction.GreaterThanOrEqual)
+            {
+                sql.Where($"{f.FieldKey} >= @0", f.FieldValue);
+            }
+            else if (f.FilterAction == FilterAction.LessThanOrEqual)
+            {
+                sql.Where($"{f.FieldKey} <= @0", f.FieldValue);
+            }
+            else if (f.FilterAction == FilterAction.Contains)
+            {
+                sql.Where($"{f.FieldKey} like @0", $"%{f.FieldValue}%");
+            }
+            else
+            {
+                sql.Where($"{f.FieldKey} = @0", f.FieldValue);
+            }
+        }
+        if (!string.IsNullOrEmpty(options.SortName))
+        {
+            sql.OrderBy($"{options.SortName} {options.SortOrder}");
+        }
+        var items = Cangddzcszr2v9Service.GetItemsByPageIndex(options.PageIndex, options.PageItems, sql);
+
+        //// 保存数据用于下载
+        //Data = items.Items;
+
+        var ret = new QueryData<Cangddzcszr2v9Entity>()
+        {
+            Items = items.Items,
+            TotalCount = int.Parse(items.TotalItems.ToString()),
+            IsAdvanceSearch = options.CustomerSearches.Any()
+        };
+        return Task.FromResult(ret);
+    }
+
+    private Task<bool> OnSaveAsync2v9(Cangddzcszr2v9Entity itema, ItemChangedType itemChangedType)
+    {
+        var ret = Cangddzcszr2v9Service.SaveAsync(itema);
+        return Task.FromResult(ret);
+    }
+
+    private Task<QueryData<Cangddzcszr3v9Entity>> OnQueryAsync3v9(QueryPageOptions options)
+    {
+        // 拼接数据库查询条件
+        var sql = new Sql("SELECT * from CANGDDZCSZR3v9");
+        foreach (var searchs in options.CustomerSearches)
+        {
+            var f = searchs.GetFilterConditions();
+            if (f.FilterAction == FilterAction.GreaterThanOrEqual)
+            {
+                sql.Where($"{f.FieldKey} >= @0", f.FieldValue);
+            }
+            else if (f.FilterAction == FilterAction.LessThanOrEqual)
+            {
+                sql.Where($"{f.FieldKey} <= @0", f.FieldValue);
+            }
+            else if (f.FilterAction == FilterAction.Contains)
+            {
+                sql.Where($"{f.FieldKey} like @0", $"%{f.FieldValue}%");
+            }
+            else
+            {
+                sql.Where($"{f.FieldKey} = @0", f.FieldValue);
+            }
+        }
+        if (!string.IsNullOrEmpty(options.SortName))
+        {
+            sql.OrderBy($"{options.SortName} {options.SortOrder}");
+        }
+        var items = Cangddzcszr3v9Service.GetItemsByPageIndex(options.PageIndex, options.PageItems, sql);
+
+        //// 保存数据用于下载
+        //Data = items.Items;
+
+        var ret = new QueryData<Cangddzcszr3v9Entity>()
+        {
+            Items = items.Items,
+            TotalCount = int.Parse(items.TotalItems.ToString()),
+            IsAdvanceSearch = options.CustomerSearches.Any()
+        };
+        return Task.FromResult(ret);
+    }
+
+    private Task<bool> OnSaveAsync3v9(Cangddzcszr3v9Entity itema, ItemChangedType itemChangedType)
+    {
+        var ret = Cangddzcszr3v9Service.SaveAsync(itema);
+        return Task.FromResult(ret);
+    }
+    private Task<QueryData<Cangddzcszr4v9Entity>> OnQueryAsync4v9(QueryPageOptions options)
+    {
+        // 拼接数据库查询条件
+        var sql = new Sql("SELECT * from CANGDDZCSZR4v9");
+        foreach (var searchs in options.CustomerSearches)
+        {
+            var f = searchs.GetFilterConditions();
+            if (f.FilterAction == FilterAction.GreaterThanOrEqual)
+            {
+                sql.Where($"{f.FieldKey} >= @0", f.FieldValue);
+            }
+            else if (f.FilterAction == FilterAction.LessThanOrEqual)
+            {
+                sql.Where($"{f.FieldKey} <= @0", f.FieldValue);
+            }
+            else if (f.FilterAction == FilterAction.Contains)
+            {
+                sql.Where($"{f.FieldKey} like @0", $"%{f.FieldValue}%");
+            }
+            else
+            {
+                sql.Where($"{f.FieldKey} = @0", f.FieldValue);
+            }
+        }
+        if (!string.IsNullOrEmpty(options.SortName))
+        {
+            sql.OrderBy($"{options.SortName} {options.SortOrder}");
+        }
+        var items = Cangddzcszr4v9Service.GetItemsByPageIndex(options.PageIndex, options.PageItems, sql);
+
+        //// 保存数据用于下载
+        //Data = items.Items;
+
+        var ret = new QueryData<Cangddzcszr4v9Entity>()
+        {
+            Items = items.Items,
+            TotalCount = int.Parse(items.TotalItems.ToString()),
+            IsAdvanceSearch = options.CustomerSearches.Any()
+        };
+        return Task.FromResult(ret);
+    }
+
+    private Task<bool> OnSaveAsync4v9(Cangddzcszr4v9Entity itema, ItemChangedType itemChangedType)
+    {
+        var ret = Cangddzcszr4v9Service.SaveAsync(itema);
+        return Task.FromResult(ret);
+    }
+
+    private Task<QueryData<Cangddzcszr5v9Entity>> OnQueryAsync5v9(QueryPageOptions options)
+    {
+        // 拼接数据库查询条件
+        var sql = new Sql("SELECT * from CANGDDZCSZR5v9");
+        foreach (var searchs in options.CustomerSearches)
+        {
+            var f = searchs.GetFilterConditions();
+            if (f.FilterAction == FilterAction.GreaterThanOrEqual)
+            {
+                sql.Where($"{f.FieldKey} >= @0", f.FieldValue);
+            }
+            else if (f.FilterAction == FilterAction.LessThanOrEqual)
+            {
+                sql.Where($"{f.FieldKey} <= @0", f.FieldValue);
+            }
+            else if (f.FilterAction == FilterAction.Contains)
+            {
+                sql.Where($"{f.FieldKey} like @0", $"%{f.FieldValue}%");
+            }
+            else
+            {
+                sql.Where($"{f.FieldKey} = @0", f.FieldValue);
+            }
+        }
+        if (!string.IsNullOrEmpty(options.SortName))
+        {
+            sql.OrderBy($"{options.SortName} {options.SortOrder}");
+        }
+        var items = Cangddzcszr5v9Service.GetItemsByPageIndex(options.PageIndex, options.PageItems, sql);
 
 
 
+        var ret = new QueryData<Cangddzcszr5v9Entity>()
+        {
+            Items = items.Items,
+            TotalCount = int.Parse(items.TotalItems.ToString()),
+            IsAdvanceSearch = options.CustomerSearches.Any()
+        };
+        return Task.FromResult(ret);
+    }
+
+    private Task<bool> OnSaveAsync5v9(Cangddzcszr5v9Entity itema, ItemChangedType itemChangedType)
+    {
+        var ret = Cangddzcszr5v9Service.SaveAsync(itema);
+        return Task.FromResult(ret);
+    }
+
+    private Task<QueryData<Cangddzcszr6v9Entity>> OnQueryAsync6v9(QueryPageOptions options)
+    {
+        // 拼接数据库查询条件
+        var sql = new Sql("SELECT * from CANGDDZCSZR6v9");
+        foreach (var searchs in options.CustomerSearches)
+        {
+            var f = searchs.GetFilterConditions();
+            if (f.FilterAction == FilterAction.GreaterThanOrEqual)
+            {
+                sql.Where($"{f.FieldKey} >= @0", f.FieldValue);
+            }
+            else if (f.FilterAction == FilterAction.LessThanOrEqual)
+            {
+                sql.Where($"{f.FieldKey} <= @0", f.FieldValue);
+            }
+            else if (f.FilterAction == FilterAction.Contains)
+            {
+                sql.Where($"{f.FieldKey} like @0", $"%{f.FieldValue}%");
+            }
+            else
+            {
+                sql.Where($"{f.FieldKey} = @0", f.FieldValue);
+            }
+        }
+        if (!string.IsNullOrEmpty(options.SortName))
+        {
+            sql.OrderBy($"{options.SortName} {options.SortOrder}");
+        }
+        var items = Cangddzcszr6v9Service.GetItemsByPageIndex(options.PageIndex, options.PageItems, sql);
+
+
+
+        var ret = new QueryData<Cangddzcszr6v9Entity>()
+        {
+            Items = items.Items,
+            TotalCount = int.Parse(items.TotalItems.ToString()),
+            IsAdvanceSearch = options.CustomerSearches.Any()
+        };
+        return Task.FromResult(ret);
+    }
+
+    private Task<bool> OnSaveAsync6v9(Cangddzcszr6v9Entity itema, ItemChangedType itemChangedType)
+    {
+        var ret = Cangddzcszr6v9Service.SaveAsync(itema);
+        return Task.FromResult(ret);
+    }
+
+    private Task<QueryData<Cangddzcszr7v9Entity>> OnQueryAsync7v9(QueryPageOptions options)
+    {
+        // 拼接数据库查询条件
+        var sql = new Sql("SELECT * from CANGDDZCSZR7v9");
+        foreach (var searchs in options.CustomerSearches)
+        {
+            var f = searchs.GetFilterConditions();
+            if (f.FilterAction == FilterAction.GreaterThanOrEqual)
+            {
+                sql.Where($"{f.FieldKey} >= @0", f.FieldValue);
+            }
+            else if (f.FilterAction == FilterAction.LessThanOrEqual)
+            {
+                sql.Where($"{f.FieldKey} <= @0", f.FieldValue);
+            }
+            else if (f.FilterAction == FilterAction.Contains)
+            {
+                sql.Where($"{f.FieldKey} like @0", $"%{f.FieldValue}%");
+            }
+            else
+            {
+                sql.Where($"{f.FieldKey} = @0", f.FieldValue);
+            }
+        }
+        if (!string.IsNullOrEmpty(options.SortName))
+        {
+            sql.OrderBy($"{options.SortName} {options.SortOrder}");
+        }
+        var items = Cangddzcszr7v9Service.GetItemsByPageIndex(options.PageIndex, options.PageItems, sql);
+
+
+
+        var ret = new QueryData<Cangddzcszr7v9Entity>()
+        {
+            Items = items.Items,
+            TotalCount = int.Parse(items.TotalItems.ToString()),
+            IsAdvanceSearch = options.CustomerSearches.Any()
+        };
+        return Task.FromResult(ret);
+    }
+
+    private Task<bool> OnSaveAsync7v9(Cangddzcszr7v9Entity itema, ItemChangedType itemChangedType)
+    {
+        var ret = Cangddzcszr7v9Service.SaveAsync(itema);
+        return Task.FromResult(ret);
+    }
+    private Task<QueryData<Cangddzcszr8v9Entity>> OnQueryAsync8v9(QueryPageOptions options)
+    {
+        // 拼接数据库查询条件
+        var sql = new Sql("SELECT * from CANGDDZCSZR8v9");
+        foreach (var searchs in options.CustomerSearches)
+        {
+            var f = searchs.GetFilterConditions();
+            if (f.FilterAction == FilterAction.GreaterThanOrEqual)
+            {
+                sql.Where($"{f.FieldKey} >= @0", f.FieldValue);
+            }
+            else if (f.FilterAction == FilterAction.LessThanOrEqual)
+            {
+                sql.Where($"{f.FieldKey} <= @0", f.FieldValue);
+            }
+            else if (f.FilterAction == FilterAction.Contains)
+            {
+                sql.Where($"{f.FieldKey} like @0", $"%{f.FieldValue}%");
+            }
+            else
+            {
+                sql.Where($"{f.FieldKey} = @0", f.FieldValue);
+            }
+        }
+        if (!string.IsNullOrEmpty(options.SortName))
+        {
+            sql.OrderBy($"{options.SortName} {options.SortOrder}");
+        }
+        var items = Cangddzcszr8v9Service.GetItemsByPageIndex(options.PageIndex, options.PageItems, sql);
+
+
+
+        var ret = new QueryData<Cangddzcszr8v9Entity>()
+        {
+            Items = items.Items,
+            TotalCount = int.Parse(items.TotalItems.ToString()),
+            IsAdvanceSearch = options.CustomerSearches.Any()
+        };
+        return Task.FromResult(ret);
+    }
+
+    private Task<bool> OnSaveAsync8v9(Cangddzcszr8v9Entity itema, ItemChangedType itemChangedType)
+    {
+        var ret = Cangddzcszr8v9Service.SaveAsync(itema);
+        return Task.FromResult(ret);
+    }
+    private Task<QueryData<Cangddzcszr9v9Entity>> OnQueryAsync9v9(QueryPageOptions options)
+    {
+        // 拼接数据库查询条件
+        var sql = new Sql("SELECT * from CANGDDZCSZR9v9");
+        foreach (var searchs in options.CustomerSearches)
+        {
+            var f = searchs.GetFilterConditions();
+            if (f.FilterAction == FilterAction.GreaterThanOrEqual)
+            {
+                sql.Where($"{f.FieldKey} >= @0", f.FieldValue);
+            }
+            else if (f.FilterAction == FilterAction.LessThanOrEqual)
+            {
+                sql.Where($"{f.FieldKey} <= @0", f.FieldValue);
+            }
+            else if (f.FilterAction == FilterAction.Contains)
+            {
+                sql.Where($"{f.FieldKey} like @0", $"%{f.FieldValue}%");
+            }
+            else
+            {
+                sql.Where($"{f.FieldKey} = @0", f.FieldValue);
+            }
+        }
+        if (!string.IsNullOrEmpty(options.SortName))
+        {
+            sql.OrderBy($"{options.SortName} {options.SortOrder}");
+        }
+        var items = Cangddzcszr9v9Service.GetItemsByPageIndex(options.PageIndex, options.PageItems, sql);
+
+
+
+        var ret = new QueryData<Cangddzcszr9v9Entity>()
+        {
+            Items = items.Items,
+            TotalCount = int.Parse(items.TotalItems.ToString()),
+            IsAdvanceSearch = options.CustomerSearches.Any()
+        };
+        return Task.FromResult(ret);
+    }
+
+    private Task<bool> OnSaveAsync9v9(Cangddzcszr9v9Entity itema, ItemChangedType itemChangedType)
+    {
+        var ret = Cangddzcszr9v9Service.SaveAsync(itema);
+        return Task.FromResult(ret);
+    }
 
 
 
@@ -7495,146 +8011,12 @@ public partial class Can3v2
             }
 
         }
-
-        //else if (_selectedCandaItem == 6)
-        //{
-        //    var  data ;
-        //    if (_currentItem.ID == 45)
-        //    {
-        //         data = Cangddzcszr1v6Service.GetAll(new Sql("select * from [dbo].[CANGDDZCSZR1V6]"));
-        //    }
-        //    else if(_currentItem.ID == 46)
-        //    {
-        //         data = Cangddzcszr2v6Service.GetAll(new Sql("select * from [dbo].[CANGDDZCSZR2V6]"));
-        //    }
-        //    else if (_currentItem.ID == 47)
-        //    {
-        //        data = Cangddzcszr3v6Service.GetAll(new Sql("select * from [dbo].[CANGDDZCSZR3V6]"));
-        //    }
-        //    else if (_currentItem.ID == 48)
-        //    {
-        //        data = Cangddzcszr4v6Service.GetAll(new Sql("select * from [dbo].[CANGDDZCSZR4V6]"));
-        //    }
-        //    else if (_currentItem.ID == 49)
-        //    {
-        //        data = Cangddzcszr5v6Service.GetAll(new Sql("select * from [dbo].[CANGDDZCSZR5V6]"));
-        //    }
-        //    else if (_currentItem.ID == 50)
-        //    {
-        //        data = Cangddzcszr6v6Service.GetAll(new Sql("select * from [dbo].[CANGDDZCSZR6V6]"));
-        //    }
-        //    else if (_currentItem.ID == 51)
-        //    {
-        //        data = Cangddzcszr7v6Service.GetAll(new Sql("select * from [dbo].[CANGDDZCSZR7V6]"));
-        //    }
-        //    else if (_currentItem.ID == 52)
-        //    {
-        //        data = Cangddzcszr8v6Service.GetAll(new Sql("select * from [dbo].[CANGDDZCSZR8V6]"));
-        //    }
-        //    else if (_currentItem.ID == 53)
-        //    {
-        //        data = Cangddzcszr9v6Service.GetAll(new Sql("select * from [dbo].[CANGDDZCSZR9V6]"));
-        //    }
-
-
-        //    var builder = new StringBuilder();
-        //    foreach (var d in data)
-        //    {
-        //        byte[] b1;
-        //        if (d.ZLFL == 0)
-        //        {
-        //            b1 = BitConverter.GetBytes(Convert.ToSingle(d.ZLCS)).Reverse().ToArray();//高字节在前
-        //        }
-        //        else
-        //        {
-        //            b1 = BitConverter.GetBytes(Convert.ToInt32(d.ZLCS)).Reverse().ToArray();
-        //        }
-        //        for (int j = 0; j < b1.Length; j++)
-        //        {
-        //            builder.Append(string.Format("{0:X2}", b1[j]));
-        //        }
-        //    }
-
-
-        //    var header = Cangddzcszrbt1v6Service.GetAll(new Sql("select * from CANGDDZCSZRBT6")).FirstOrDefault(i => i.XYID == _selectedCandaItem && i.XXID == _currentItem.ID);
-
-        //    List<string> datasegs = MessageHelper.SplitHexString($"{builder}", 2);//计算指令数据个数
-
-
-        //    var ljcs = 0000;
-        //    List<string> segs3 = MessageHelper.SplitHexString($"{ljcs}", 2);//计算指令循环次数
-
-        //    var csfhzcd = (datasegs.Count + 6).ToString("X2").PadLeft(4, '0');
-        //    var zlcd = (datasegs.Count / 2 + 2).ToString("X2").PadLeft(4, '0');
-
-
-        //    if (header != null)
-        //    {
-        //        var cd = (data.Count * 4 + 3 * 2 - 1).ToString("X2").PadLeft(4, '0');
-        //        var data1 = $"{csfhzcd}{header.SJB1}{header.SJB2}{header.SJB5}{header.SJB6}{builder}";
-        //        //var data2 = $"{header.SJB5}{header.SJB6}{zlcd}{builder}";
-        //        List<string> stringarry3 = MessageHelper.SplitHexString(data1.Replace(" ", ""), 2);
-
-        //        int sum = 0;
-        //        foreach (string arrayElement in stringarry3)
-        //        {
-        //            sum += Convert.ToInt16(arrayElement, 16);
-        //        }
-
-
-        //        //sum = ~sum;
-        //        sum &= 0xFF;
-        //        string stringsum = Convert.ToString(sum, 16).ToUpper().PadLeft(4, '0');
-        //        List<string> sumstring = MessageHelper.SplitHexString(stringsum, 2);
-
-
-
-
-
-        //        var data3 = data1 + sumstring[1].ToUpper();
-        //        var t = data3.Length % 16;
-
-        //        var segs = MessageHelper.SplitHexString(data3, 16);// 按照16个字符切割
-        //        int segs1 = segs.Count;//
-        //        _currentItem.ZLZB = "";
-        //        var zlzbysz = "";
-
-        //        for (var index = 0; index < segs.Count; index++)
-        //        {
-
-        //            var seg = segs[index].PadRight(16, '0');
-        //            var seg1 = segs[index].Length / 2;
-        //            var xlid = "";
-        //            if (index == 0)
-        //            {
-        //                xlid = $"{header.ID1}";
-        //            }
-
-        //            else if (index + 1 == segs1)
-        //            {
-        //                xlid = $"{header.ID3}";
-
-        //            }
-        //            else
-        //            {
-        //                xlid = $"{header.ID2}";
-        //            }
-
-        //            zlzbysz += $"{header.CANS}{seg1}{header.KSZT}{xlid}{seg}";
-        //        }
-        //        List<string> sumstring2 = MessageHelper.SplitHexString(zlzbysz, 2);
-
-        //        _value = string.Join(" ", sumstring2);
-        //        _currentItem.ZLZB = _value;
-        //    }
-
-        //}
         else if (_selectedCandaItem == 6 && _currentItem.ID == 45)
         {
-            
-           
-               var data = Cangddzcszr1v6Service.GetAll(new Sql("select * from [dbo].[CANGDDZCSZR1V6]"));
-           
+
+
+            var data = Cangddzcszr1v6Service.GetAll(new Sql("select * from [dbo].[CANGDDZCSZR1V6]"));
+
 
 
             var builder = new StringBuilder();
@@ -8471,6 +8853,100 @@ public partial class Can3v2
 
 
                 var data3 = data1 + sumstring[1].ToUpper();
+                var t = data3.Length % 16;
+
+                var segs = MessageHelper.SplitHexString(data3, 16);// 按照16个字符切割
+                int segs1 = segs.Count;//
+                _currentItem.ZLZB = "";
+                var zlzbysz = "";
+
+                for (var index = 0; index < segs.Count; index++)
+                {
+
+                    var seg = segs[index].PadRight(16, '0');
+                    var seg1 = segs[index].Length / 2;
+                    var xlid = "";
+                    if (index == 0)
+                    {
+                        xlid = $"{header.ID1}";
+                    }
+
+                    else if (index + 1 == segs1)
+                    {
+                        xlid = $"{header.ID3}";
+
+                    }
+                    else
+                    {
+                        xlid = $"{header.ID2}";
+                    }
+
+                    zlzbysz += $"{header.CANS}{seg1}{header.KSZT}{xlid}{seg}";
+                }
+                List<string> sumstring2 = MessageHelper.SplitHexString(zlzbysz, 2);
+
+                _value = string.Join(" ", sumstring2);
+                _currentItem.ZLZB = _value;
+            }
+
+        }
+        else if (_selectedCandaItem == 9 && _currentItem.ID == 54)
+        {
+            var data = Cangddzcszr1v9Service.GetAll(new Sql("select * from CANGDDZCSZR1V9"));
+            var builder = new StringBuilder();
+            foreach (var d in data)
+            {
+                byte[] b1;
+                if (d.ZLFL == 0)
+                {
+                    b1 = BitConverter.GetBytes(Convert.ToSingle(d.ZLCS)).Reverse().ToArray();//高字节在前
+                }
+                else
+                {
+                    b1 = BitConverter.GetBytes(Convert.ToInt32(d.ZLCS)).Reverse().ToArray();
+                }
+                for (int j = 0; j < b1.Length; j++)
+                {
+                    builder.Append(string.Format("{0:X2}", b1[j]));
+                }
+            }
+
+            var header = Cangddzcszrbt1v9Service.GetAll(new Sql("select * from CANGDDZCSZRBT9")).FirstOrDefault(i => i.XYID == _selectedCandaItem && i.XXID == _currentItem.ID);
+
+            List<string> datasegs = MessageHelper.SplitHexString($"{builder}", 2);//计算指令数据个数
+
+
+            var ljcs = Convert.ToString(header.LJJS).PadLeft(3, '0');
+            List<string> segs3 = MessageHelper.SplitHexString($"{header.JSBS}{ljcs}", 2);//计算指令循环次数
+            ljcs = string.Join("", segs3);
+
+            var csfhzcd = (datasegs.Count + 12).ToString("X2").PadLeft(4, '0');
+            var zlbcd = (datasegs.Count + 6 - 1).ToString("X2").PadLeft(4, '0');
+            var zlcd = (datasegs.Count / 2 + 2).ToString("X2").PadLeft(4, '0');
+
+
+            if (header != null)
+            {
+
+                var cd = (data.Count * 4 - 1).ToString("X2").PadLeft(4, '0');
+                var data1 = $"{csfhzcd}{header.YYBS}{ljcs}{zlbcd}{header.SJB5}{header.SJB6}{zlcd}{builder}";
+                var data2 = $"{header.YYBS}{ljcs}{zlbcd}{header.SJB5}{header.SJB6}{zlcd}{builder}";
+                List<string> stringarry3 = MessageHelper.SplitHexString(data2.Replace(" ", ""), 4);
+
+                int sum = 0;
+                foreach (string arrayElement in stringarry3)
+                {
+                    sum += Convert.ToInt16(arrayElement, 16);
+                }
+
+
+                sum = ~sum;
+                sum &= 0xFFFF;
+                string stringsum = Convert.ToString(sum, 16).ToUpper().PadLeft(4, '0');
+                List<string> sumstring = MessageHelper.SplitHexString(stringsum, 2);
+
+
+                var data3 = data1 + sumstring[0].ToUpper() + sumstring[1].ToUpper();
                 var t = data3.Length % 16;
 
                 var segs = MessageHelper.SplitHexString(data3, 16);// 按照16个字符切割

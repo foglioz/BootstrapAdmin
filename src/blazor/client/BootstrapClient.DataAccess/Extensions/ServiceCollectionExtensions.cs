@@ -181,33 +181,47 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<ICanlog1v6, Canlog1v6Service>();
         services.AddSingleton<ICanlog1v6v1, Canlog1v6v1Service>();
         services.AddSingleton<ICanlog1v8, Canlog1v8Service>();
+        services.AddSingleton<ICanlog1v9, Canlog1v9Service>();
+
         services.AddSingleton<ICanlog2, Canlog2Service>();
         services.AddSingleton<ICanlog2v1v1, Canlog2v1v1Service>();
         services.AddSingleton<ICanlog2v3, Canlog2v3Service>();
         services.AddSingleton<ICanlog2v4, Canlog2v4Service>();
         services.AddSingleton<ICanlog2v5, Canlog2v5Service>();
         services.AddSingleton<ICanlog2v5v1, Canlog2v5v1Service>();
+        services.AddSingleton<ICanlog2v9, Canlog2v9Service>();
+
         services.AddSingleton<ICanlog3, Canlog3Service>();
         services.AddSingleton<ICanlog3v2, Canlog3v2Service>();
         services.AddSingleton<ICanlog3v5, Canlog3v5Service>();
+        services.AddSingleton<ICanlog3v9, Canlog3v9Service>();
+
         services.AddSingleton<ICanlog4, Canlog4Service>();
         services.AddSingleton<ICanlog4v2, Canlog4v2Service>();
         services.AddSingleton<ICanlog4v3, Canlog4v3Service>();
         services.AddSingleton<ICanlog4v5, Canlog4v5Service>();
         services.AddSingleton<ICanlog4v6, Canlog4v6Service>();//查询包1log
         services.AddSingleton<ICanlog4v8, Canlog4v8Service>();//查询包1log
+        services.AddSingleton<ICanlog4v9, Canlog4v9Service>();//查询包1log
+
         services.AddSingleton<ICanlog5, Canlog5Service>();
         services.AddSingleton<ICanlog5v2, Canlog5v2Service>();
         services.AddSingleton<ICanlog5v3, Canlog5v3Service>();//查询包2log
         services.AddSingleton<ICanlog5v5, Canlog5v5Service>();
         services.AddSingleton<ICanlog5v6, Canlog5v6Service>();
+        services.AddSingleton<ICanlog5v9, Canlog5v9Service>();
+
         services.AddSingleton<ICanlog6v5, Canlog6v5Service>();
         services.AddSingleton<ICanlog7, Canlog7Service>();
         services.AddSingleton<ICanlog7v2, Canlog7v2Service>();
         services.AddSingleton<ICanlog7v5, Canlog7v5Service>();
         services.AddSingleton<ICanlog7v6, Canlog7v6Service>();
         services.AddSingleton<ICanlog7v8, Canlog7v8Service>();
+        services.AddSingleton<ICanlog7v9, Canlog7v9Service>();
+
         services.AddSingleton<ICanlog8, Canlog8Service>();
+        services.AddSingleton<ICanlog8v9, Canlog8v9Service>();
+
         services.AddSingleton<ICangzpz1, Cangzpz1Service>();
         services.AddSingleton<ICanda1, Canda1Service>();//can通信协议档案
         services.AddSingleton<ICanda2, Canda2Service>();//推进器档案

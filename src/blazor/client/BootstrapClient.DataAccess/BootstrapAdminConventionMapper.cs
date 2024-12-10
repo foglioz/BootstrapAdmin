@@ -171,26 +171,37 @@ class BootstrapAdminConventionMapper : ConventionMapper
             "Canlog1v6Entity" => "CANAPIDQ6LOG",
             "Canlog1v6v1Entity" => "CANAPIDQ6LOG",
             "Canlog1v8Entity" => "CANAPIDQ8LOG",
+            "Canlog1v9Entity" => "CANAPIDQ9LOG",
+
+
             "Canlog2Entity" => "CANAPIDSLOG",
             "Canlog2v1v1Entity" => "CANAPIDSLOG",
             "Canlog2v3Entity" => "CANAPIDS3LOG",
             "Canlog2v4Entity" => "CANAPIDX1V4LOG",
             "Canlog2v5Entity" => "CANAPIDS5LOG",
             "Canlog2v5v1Entity" => "CANAPIDS5LOG",
+            "Canlog2v9Entity" => "CANAPIDS9LOG",
+
             "Canlog3Entity" => "CANAPIDPQLOG",
             "Canlog3v2Entity" => "CANAPIDPQ2LOG",
             "Canlog3v5Entity" => "CANAPIDPQ5LOG",
+            "Canlog3v9Entity" => "CANAPIDPQ9LOG",
+
             "Canlog4Entity" => "CANAPIDX1LOG",
             "Canlog4v2Entity" => "CANAPIDX1V2LOG",
             "Canlog4v3Entity" => "CANAPIDX1V3LOG",
             "Canlog4v5Entity" => "CANAPIDX1V5LOG",
             "Canlog4v6Entity" => "CANAPIDX1V6LOG",
             "Canlog4v8Entity" => "CANAPIDX1V8LOG",
+            "Canlog4v9Entity" => "CANAPIDX1V9LOG",
+
             "Canlog5Entity" => "CANAPIDX2LOG",
             "Canlog5v2Entity" => "CANAPIDX2V2LOG",
             "Canlog5v3Entity" => "CANAPIDX2V3LOG",
             "Canlog5v5Entity" => "CANAPIDX2V5LOG",
             "Canlog5v6Entity" => "CANAPIDX2V6LOG",
+            "Canlog5v9Entity" => "CANAPIDX2V9LOG",
+
 
             "Canlog6v5Entity" => "CANAPIDX3V5LOG",
 
@@ -199,7 +210,11 @@ class BootstrapAdminConventionMapper : ConventionMapper
             "Canlog7v5Entity" => "CANAPIDX4V5LOG",
             "Canlog7v6Entity" => "CANAPIDX4V6LOG",
             "Canlog7v8Entity" => "CANAPIDX4V8LOG",
+            "Canlog7v9Entity" => "CANZE9LOG",
+
             "Canlog8Entity" => "CANAPIDX4LOG",
+            "Canlog8v9Entity" => "CANAPIDX4V9LOG",
+
 
             "Cangzpz1Entity" => "CANGZPZ",
             "Cantestda1Entity" => "CANTESTDA",
