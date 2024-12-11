@@ -18,13 +18,13 @@ public partial class Can1v9v1 : IDisposable
     private CancellationTokenSource? _cancellationTokenSource;
 
     [Inject, NotNull]
-    private ICanlog1v1? Log { get; set; }
+    private ICanlog1v9? Log { get; set; }
 
     /// <summary>
     /// 
     /// </summary>
     [Parameter, NotNull]
-    public Can1v1Entity? Entity { get; set; }
+    public Can1v9Entity? Entity { get; set; }
     private List<SelectedItem> Items { get; } = new List<SelectedItem>
     {
         new("query", "历史查询模式"),
@@ -171,12 +171,47 @@ public partial class Can1v9v1 : IDisposable
             });
         }
 
+        else if (lname == "APID_00C0DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH}&{Entity.CSMC}",
 
+                Data = data.Select(i => (object)i.APID_00C0DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "FHLEN_00C0DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.FHLEN_00C0DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "TAPID_00C0DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.TAPID_00C0DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
         else if (lname == "SID_00C0DEC")
         {
             ds.Data.Add(new ChartDataset()
             {
-                Label = $"{Entity.CSDH} &{Entity.CSMC} ",
+                Label = $"{Entity.CSDH}&{Entity.CSMC}",
 
                 Data = data.Select(i => (object)i.SID_00C0DEC),
                 PointRadius = 1,
@@ -1300,6 +1335,7 @@ public partial class Can1v9v1 : IDisposable
                 ShowPointStyle = false
             });
         }
+
 
 
 

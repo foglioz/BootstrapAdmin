@@ -130,447 +130,447 @@ public class Canlog2v9Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 正常点火 / 二次点火")]
+    [Display(Name = ">>正常点火/二次点火")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT111 { get; set; }
+    public string? TMT111_b7 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 断电复位")]
+    [Display(Name = ">>断电复位")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT112 { get; set; }
+    public string? TMT111_b6 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 总线指令复位")]
+    [Display(Name = ">>总线指令复位")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT113 { get; set; }
+    public string? TMT111_b5 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 低压传感器连续4s数据采集异常")]
+    [Display(Name = ">>低压传感器连续4s数据采集异常")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT114 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "保留")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? TMT115 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 看门狗使能 / 屏蔽")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? TMT116 { get; set; }
+    public string? TMT111_b4 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "保留")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT117 { get; set; }
+    public string? TMT111_b3 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 流量支路选择与当前工作主备阴极不匹配")]
+    [Display(Name = ">>看门狗使能/屏蔽")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT118 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 比例阀诊断使能标志")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? TMT119 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 微分开关")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? TMT120 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 阴极累计点火超过阈值是否切换")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? TMT121 { get; set; }
+    public string? TMT111_b2 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "保留")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT122 { get; set; }
+    public string? TMT111_b1 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 低压传感器故障诊断")]
+    [Display(Name = ">>流量支路选择与当前工作主备阴极不匹配")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT123 { get; set; }
+    public string? TMT111_b0 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 单双阴极除气选择")]
+    [Display(Name = ">>比例阀诊断使能标志")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT124 { get; set; }
+    public string? TMT112_b7 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 比例阀固定开环控制标志")]
+    [Display(Name = ">>微分开关")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT125 { get; set; }
+    public string? TMT112_b6 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 固定开环控制标志")]
+    [Display(Name = ">>阴极累计点火超过阈值是否切换")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT126 { get; set; }
+    public string? TMT112_b5 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 允许进入测试模式")]
+    [Display(Name = "保留")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT127 { get; set; }
+    public string? TMT112_b4 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 黑盒数据保存使能 / 屏蔽")]
+    [Display(Name = ">>低压传感器故障诊断")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT128 { get; set; }
+    public string? TMT112_b3 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 固定地址注入成功标志")]
+    [Display(Name = ">>单双阴极除气选择")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT129 { get; set; }
+    public string? TMT112_b2 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 开环比例阀电流自主计算")]
+    [Display(Name = ">>比例阀固定开环控制标志")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT130 { get; set; }
+    public string? TMT112_b1 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 阳极电流自主闭环开关")]
+    [Display(Name = ">>固定开环控制标志")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT131 { get; set; }
+    public string? TMT112_b0 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 允许标定参数注入")]
+    [Display(Name = ">>允许进入测试模式")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT132 { get; set; }
+    public string? TMT113_b7 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 黑盒数据下载完成")]
+    [Display(Name = ">>黑盒数据保存使能/屏蔽")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT133 { get; set; }
+    public string? TMT113_b6 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 流量控制异常退出使能 / 屏蔽")]
+    [Display(Name = ">>固定地址注入成功标志")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT134 { get; set; }
+    public string? TMT113_b5 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 双CAN不通讯标志")]
+    [Display(Name = ">>开环比例阀电流自主计算")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT135 { get; set; }
+    public string? TMT113_b4 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> CAN A连续5sec不通讯")]
+    [Display(Name = ">>阳极电流自主闭环开关")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT136 { get; set; }
+    public string? TMT113_b3 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> CAN B连续5sec不通讯")]
+    [Display(Name = ">>允许标定参数注入")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT137 { get; set; }
+    public string? TMT113_b2 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> CAN数据帧丢包")]
+    [Display(Name = ">>黑盒数据下载完成")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT138 { get; set; }
+    public string? TMT113_b1 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> CAN通信校验和不对")]
+    [Display(Name = ">>流量控制异常退出使能/屏蔽")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT139 { get; set; }
+    public string? TMT113_b0 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> CAN通道编号")]
+    [Display(Name = ">>双CAN不通讯标志")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT140 { get; set; }
+    public string? TMT114_b7 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> CAN数据类型不对")]
+    [Display(Name = ">>CAN A连续5sec不通讯")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT141 { get; set; }
+    public string? TMT114_b6 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> CAN通讯帧超时")]
+    [Display(Name = ">>CAN B连续5sec不通讯")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT142 { get; set; }
+    public string? TMT114_b5 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">>CAN数据帧丢包")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT114_b4 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">>CAN通信校验和不对")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT114_b3 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">>CAN通道编号")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT114_b2 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">>CAN数据类型不对")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT114_b1 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">>CAN通讯帧超时")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT114_b0 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "PPCU复位次数")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT143 { get; set; }
+    public string? TMT115 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "保留")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT144 { get; set; }
+    public string? TMT116 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 高压自锁阀自主开关")]
+    [Display(Name = ">>高压自锁阀自主开关")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT145 { get; set; }
+    public string? TMT117_b7 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 工作子模式字异常")]
+    [Display(Name = ">>工作子模式字异常")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT146 { get; set; }
+    public string? TMT117_b6 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 自锁阀自主开关序号")]
+    [Display(Name = ">>自锁阀自主开关序号")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT147 { get; set; }
+    public string? TMT117_b5 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 比例阀流量调节控制异常")]
+    [Display(Name = ">>比例阀流量调节控制异常")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT148 { get; set; }
+    public string? TMT117_b4 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 流量控制超差使能 / 屏蔽")]
+    [Display(Name = ">>流量控制超差使能/屏蔽")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT149 { get; set; }
+    public string? TMT117_b3 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 比例阀状态")]
+    [Display(Name = ">>比例阀状态")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT150 { get; set; }
+    public string? TMT117_b2 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 电源允许故障诊断标志")]
+    [Display(Name = ">>电源允许故障诊断标志")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT151 { get; set; }
+    public string? TMT117_b1 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 触持电源自主关闭")]
+    [Display(Name = ">>触持电源自主关闭")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT152 { get; set; }
+    public string? TMT117_b0 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "低压传感器LP1压力滤波值")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT153 { get; set; }
+    public string? TMT118 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "低压传感器LP2压力滤波值")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT154 { get; set; }
+    public string? TMT119 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "保留")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT155 { get; set; }
+    public string? TMT120_b7 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 阳极电流滤波使能")]
+    [Display(Name = ">>阳极电流滤波使能")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT156 { get; set; }
+    public string? TMT120_b6 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 低压传感器滤波使能")]
+    [Display(Name = ">>低压传感器滤波使能")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT157 { get; set; }
+    public string? TMT120_b5 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 双压传数据融合")]
+    [Display(Name = ">>双压传数据融合")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT158 { get; set; }
+    public string? TMT120_b4 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 允许对当前PCM进行软件上注")]
+    [Display(Name = ">>允许对当前PCM进行软件上注")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT159 { get; set; }
+    public string? TMT120_b3 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 引入积分控制项")]
+    [Display(Name = ">>引入积分控制项")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT160 { get; set; }
+    public string? TMT120_b2 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 允许比例阀控制输出")]
+    [Display(Name = ">>允许比例阀控制输出")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT161 { get; set; }
+    public string? TMT120_b1 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 比例阀允许滤波开关")]
+    [Display(Name = ">>比例阀允许滤波开关")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT162 { get; set; }
+    public string? TMT120_b0 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "最近一次执行的遥控指令")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT163 { get; set; }
+    public string? TMT121 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "期望控制流量计算误差")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT164 { get; set; }
+    public string? TMT122 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 当前模式中立即令执行条数")]
+    [Display(Name = ">>当前模式中立即令执行条数")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT165 { get; set; }
+    public string? TMT123_b7b6b5 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 自检测电压健康信号")]
+    [Display(Name = ">>自检测电压健康信号")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT166 { get; set; }
+    public string? TMT123_b4 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 阳极电源发生过流保护")]
+    [Display(Name = ">>阳极电源发生过流保护")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT167 { get; set; }
+    public string? TMT123_b3 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 阳极电流控制使能标志")]
+    [Display(Name = ">>阳极电流控制使能标志")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT168 { get; set; }
+    public string? TMT123_b2 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 扩张状态滤波发散")]
+    [Display(Name = ">>扩张状态滤波发散")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT169 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "保留")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? TMT170 { get; set; }
+    public string? TMT123_b1 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "保留")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT171 { get; set; }
+    public string? TMT123_b0 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "保留")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT172 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> SV1使能 / 屏蔽")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? TMT173 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> SV2使能 / 屏蔽")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? TMT174 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> SV3使能 / 屏蔽")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? TMT175 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> SV4使能 / 屏蔽")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? TMT176 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> SV5使能 / 屏蔽")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? TMT177 { get; set; }
+    public string? TMT124_b7 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "保留")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT178 { get; set; }
+    public string? TMT124_b6 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">>SV1使能/屏蔽")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT124_b5 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">>SV2使能/屏蔽")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT124_b4 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">>SV3使能/屏蔽")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT124_b3 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">>SV4使能/屏蔽")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT124_b2 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">>SV5使能/屏蔽")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT124_b1 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "保留")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT179 { get; set; }
+    public string? TMT124_b0 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "保留")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT125 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "阳极电流A")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT180 { get; set; }
+    public string? TMT126 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "阳极电流B")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT181 { get; set; }
+    public string? TMT127 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "推力器启动时间")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT182 { get; set; }
+    public string? TMT128 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "软件版本号")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT183 { get; set; }
+    public string? TMT129 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "校验和")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT186 { get; set; }
+    public string? TMT130 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
@@ -670,448 +670,447 @@ public class Canlog2v9Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 正常点火 / 二次点火")]
+    [Display(Name = ">>正常点火/二次点火")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT111DEC { get; set; }
+    public string? TMT111_b7DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 断电复位")]
+    [Display(Name = ">>断电复位")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT112DEC { get; set; }
+    public string? TMT111_b6DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 总线指令复位")]
+    [Display(Name = ">>总线指令复位")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT113DEC { get; set; }
+    public string? TMT111_b5DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 低压传感器连续4s数据采集异常")]
+    [Display(Name = ">>低压传感器连续4s数据采集异常")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT114DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "保留")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? TMT115DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 看门狗使能 / 屏蔽")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? TMT116DEC { get; set; }
+    public string? TMT111_b4DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "保留")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT117DEC { get; set; }
+    public string? TMT111_b3DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 流量支路选择与当前工作主备阴极不匹配")]
+    [Display(Name = ">>看门狗使能/屏蔽")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT118DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 比例阀诊断使能标志")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? TMT119DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 微分开关")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? TMT120DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 阴极累计点火超过阈值是否切换")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? TMT121DEC { get; set; }
+    public string? TMT111_b2DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "保留")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT122DEC { get; set; }
+    public string? TMT111_b1DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 低压传感器故障诊断")]
+    [Display(Name = ">>流量支路选择与当前工作主备阴极不匹配")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT123DEC { get; set; }
+    public string? TMT111_b0DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 单双阴极除气选择")]
+    [Display(Name = ">>比例阀诊断使能标志")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT124DEC { get; set; }
+    public string? TMT112_b7DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 比例阀固定开环控制标志")]
+    [Display(Name = ">>微分开关")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT125DEC { get; set; }
+    public string? TMT112_b6DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 固定开环控制标志")]
+    [Display(Name = ">>阴极累计点火超过阈值是否切换")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT126DEC { get; set; }
+    public string? TMT112_b5DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 允许进入测试模式")]
+    [Display(Name = "保留")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT127DEC { get; set; }
+    public string? TMT112_b4DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 黑盒数据保存使能 / 屏蔽")]
+    [Display(Name = ">>低压传感器故障诊断")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT128DEC { get; set; }
+    public string? TMT112_b3DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 固定地址注入成功标志")]
+    [Display(Name = ">>单双阴极除气选择")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT129DEC { get; set; }
+    public string? TMT112_b2DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 开环比例阀电流自主计算")]
+    [Display(Name = ">>比例阀固定开环控制标志")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT130DEC { get; set; }
+    public string? TMT112_b1DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 阳极电流自主闭环开关")]
+    [Display(Name = ">>固定开环控制标志")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT131DEC { get; set; }
+    public string? TMT112_b0DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 允许标定参数注入")]
+    [Display(Name = ">>允许进入测试模式")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT132DEC { get; set; }
+    public string? TMT113_b7DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 黑盒数据下载完成")]
+    [Display(Name = ">>黑盒数据保存使能/屏蔽")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT133DEC { get; set; }
+    public string? TMT113_b6DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 流量控制异常退出使能 / 屏蔽")]
+    [Display(Name = ">>固定地址注入成功标志")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT134DEC { get; set; }
+    public string? TMT113_b5DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 双CAN不通讯标志")]
+    [Display(Name = ">>开环比例阀电流自主计算")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT135DEC { get; set; }
+    public string? TMT113_b4DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> CAN A连续5sec不通讯")]
+    [Display(Name = ">>阳极电流自主闭环开关")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT136DEC { get; set; }
+    public string? TMT113_b3DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> CAN B连续5sec不通讯")]
+    [Display(Name = ">>允许标定参数注入")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT137DEC { get; set; }
+    public string? TMT113_b2DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> CAN数据帧丢包")]
+    [Display(Name = ">>黑盒数据下载完成")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT138DEC { get; set; }
+    public string? TMT113_b1DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> CAN通信校验和不对")]
+    [Display(Name = ">>流量控制异常退出使能/屏蔽")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT139DEC { get; set; }
+    public string? TMT113_b0DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> CAN通道编号")]
+    [Display(Name = ">>双CAN不通讯标志")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT140DEC { get; set; }
+    public string? TMT114_b7DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> CAN数据类型不对")]
+    [Display(Name = ">>CAN A连续5sec不通讯")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT141DEC { get; set; }
+    public string? TMT114_b6DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> CAN通讯帧超时")]
+    [Display(Name = ">>CAN B连续5sec不通讯")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT142DEC { get; set; }
+    public string? TMT114_b5DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">>CAN数据帧丢包")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT114_b4DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">>CAN通信校验和不对")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT114_b3DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">>CAN通道编号")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT114_b2DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">>CAN数据类型不对")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT114_b1DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">>CAN通讯帧超时")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT114_b0DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "PPCU复位次数")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT143DEC { get; set; }
+    public string? TMT115DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "保留")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT144DEC { get; set; }
+    public string? TMT116DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 高压自锁阀自主开关")]
+    [Display(Name = ">>高压自锁阀自主开关")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT145DEC { get; set; }
+    public string? TMT117_b7DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 工作子模式字异常")]
+    [Display(Name = ">>工作子模式字异常")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT146DEC { get; set; }
+    public string? TMT117_b6DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 自锁阀自主开关序号")]
+    [Display(Name = ">>自锁阀自主开关序号")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT147DEC { get; set; }
+    public string? TMT117_b5DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 比例阀流量调节控制异常")]
+    [Display(Name = ">>比例阀流量调节控制异常")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT148DEC { get; set; }
+    public string? TMT117_b4DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 流量控制超差使能 / 屏蔽")]
+    [Display(Name = ">>流量控制超差使能/屏蔽")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT149DEC { get; set; }
+    public string? TMT117_b3DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 比例阀状态")]
+    [Display(Name = ">>比例阀状态")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT150DEC { get; set; }
+    public string? TMT117_b2DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 电源允许故障诊断标志")]
+    [Display(Name = ">>电源允许故障诊断标志")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT151DEC { get; set; }
+    public string? TMT117_b1DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 触持电源自主关闭")]
+    [Display(Name = ">>触持电源自主关闭")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT152DEC { get; set; }
+    public string? TMT117_b0DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "低压传感器LP1压力滤波值")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT153DEC { get; set; }
+    public string? TMT118DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "低压传感器LP2压力滤波值")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT154DEC { get; set; }
+    public string? TMT119DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "保留")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT155DEC { get; set; }
+    public string? TMT120_b7DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 阳极电流滤波使能")]
+    [Display(Name = ">>阳极电流滤波使能")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT156DEC { get; set; }
+    public string? TMT120_b6DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 低压传感器滤波使能")]
+    [Display(Name = ">>低压传感器滤波使能")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT157DEC { get; set; }
+    public string? TMT120_b5DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 双压传数据融合")]
+    [Display(Name = ">>双压传数据融合")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT158DEC { get; set; }
+    public string? TMT120_b4DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 允许对当前PCM进行软件上注")]
+    [Display(Name = ">>允许对当前PCM进行软件上注")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT159DEC { get; set; }
+    public string? TMT120_b3DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 引入积分控制项")]
+    [Display(Name = ">>引入积分控制项")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT160DEC { get; set; }
+    public string? TMT120_b2DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 允许比例阀控制输出")]
+    [Display(Name = ">>允许比例阀控制输出")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT161DEC { get; set; }
+    public string? TMT120_b1DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 比例阀允许滤波开关")]
+    [Display(Name = ">>比例阀允许滤波开关")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT162DEC { get; set; }
+    public string? TMT120_b0DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "最近一次执行的遥控指令")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT163DEC { get; set; }
+    public string? TMT121DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "期望控制流量计算误差")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT164DEC { get; set; }
+    public string? TMT122DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 当前模式中立即令执行条数")]
+    [Display(Name = ">>当前模式中立即令执行条数")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT165DEC { get; set; }
+    public string? TMT123_b7b6b5DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 自检测电压健康信号")]
+    [Display(Name = ">>自检测电压健康信号")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT166DEC { get; set; }
+    public string? TMT123_b4DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 阳极电源发生过流保护")]
+    [Display(Name = ">>阳极电源发生过流保护")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT167DEC { get; set; }
+    public string? TMT123_b3DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 阳极电流控制使能标志")]
+    [Display(Name = ">>阳极电流控制使能标志")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT168DEC { get; set; }
+    public string? TMT123_b2DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 扩张状态滤波发散")]
+    [Display(Name = ">>扩张状态滤波发散")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT169DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "保留")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? TMT170DEC { get; set; }
+    public string? TMT123_b1DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "保留")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT171DEC { get; set; }
+    public string? TMT123_b0DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "保留")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT172DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> SV1使能 / 屏蔽")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? TMT173DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> SV2使能 / 屏蔽")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? TMT174DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> SV3使能 / 屏蔽")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? TMT175DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> SV4使能 / 屏蔽")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? TMT176DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> SV5使能 / 屏蔽")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? TMT177DEC { get; set; }
+    public string? TMT124_b7DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "保留")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT178DEC { get; set; }
+    public string? TMT124_b6DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">>SV1使能/屏蔽")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT124_b5DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">>SV2使能/屏蔽")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT124_b4DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">>SV3使能/屏蔽")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT124_b3DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">>SV4使能/屏蔽")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT124_b2DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">>SV5使能/屏蔽")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT124_b1DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "保留")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT179DEC { get; set; }
+    public string? TMT124_b0DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "保留")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT125DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "阳极电流A")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT180DEC { get; set; }
+    public string? TMT126DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "阳极电流B")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT181DEC { get; set; }
+    public string? TMT127DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "推力器启动时间")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT182DEC { get; set; }
+    public string? TMT128DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "软件版本号")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT183DEC { get; set; }
+    public string? TMT129DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "校验和")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT186DEC { get; set; }
-
+    public string? TMT130DEC { get; set; }
 
 
 
