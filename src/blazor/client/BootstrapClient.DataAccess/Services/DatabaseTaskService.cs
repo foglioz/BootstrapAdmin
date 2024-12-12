@@ -9,7 +9,14 @@ using PetaPoco;
 
 namespace BootstrapClient.DataAccess.PetaPoco.Services;
 
-class DatabaseTaskService(IDBManager dbManager, ICan11v1 can11V1, ICanlog1 canlog1, ICanlog2 canlog2, ICanlog1v5 canlog1v5, ICanlog2v5 canlog2v5) : IHostedService
+class DatabaseTaskService(IDBManager dbManager, ICan11v1 can11V1, ICanlog1 canlog1,
+    ICanlog2 canlog2,
+    ICanlog1v5 canlog1v5,
+    ICanlog1v9 canlog1v9,
+    ICanlog2v5 canlog2v5,
+    ICanlog2v9 canlog2v9
+
+    ) : IHostedService
 {
     /// <summary>
     /// <inheritdoc/>
@@ -27,7 +34,8 @@ class DatabaseTaskService(IDBManager dbManager, ICan11v1 can11V1, ICanlog1 canlo
                     using var db = dbManager.CreateClient();
                     db.InsertBatch(items);
                 }
-               
+
+
                 if (canlog1.TryTake(10, out List<Canlog1Entity> itemslog1))
                 {
                     using var db = dbManager.CreateClient();
@@ -37,6 +45,17 @@ class DatabaseTaskService(IDBManager dbManager, ICan11v1 can11V1, ICanlog1 canlo
                 {
                     using var db = dbManager.CreateClient();
                     db.InsertBatch(itemslog2);
+                }
+
+                if (canlog1v9.TryTake(10, out List<Canlog1v9Entity> items1v9))
+                {
+                    using var db = dbManager.CreateClient();
+                    db.InsertBatch(items1v9);
+                }
+                if (canlog2v9.TryTake(10, out List<Canlog2v9Entity> items2v9))
+                {
+                    using var db = dbManager.CreateClient();
+                    db.InsertBatch(items2v9);
                 }
                 if (canlog1v5.TryTake(10, out List<Canlog1v5Entity> items1v5))
                 {

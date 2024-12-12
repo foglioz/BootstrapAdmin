@@ -109,6 +109,7 @@ class BootstrapAdminConventionMapper : ConventionMapper
             "Can1v6Entity" => "CANAPIDQ6",
             "Can1v8Entity" => "CANAPIDQ8",
             "Can1v9Entity" => "CANAPIDQ9",
+            "Can1v9v1Entity" => "CANAPIDQ9",
             "Can2v1Entity" => "CANAPIDX1",
             "Can2v2Entity" => "CANAPIDX1V2",
             "Can2v3Entity" => "CANAPIDX1V3",
@@ -172,6 +173,7 @@ class BootstrapAdminConventionMapper : ConventionMapper
             "Canlog1v6v1Entity" => "CANAPIDQ6LOG",
             "Canlog1v8Entity" => "CANAPIDQ8LOG",
             "Canlog1v9Entity" => "CANAPIDQ9LOG",
+            "Canlog1v9v1Entity" => "CANAPIDQ9LOG",
 
 
             "Canlog2Entity" => "CANAPIDSLOG",
@@ -181,6 +183,7 @@ class BootstrapAdminConventionMapper : ConventionMapper
             "Canlog2v5Entity" => "CANAPIDS5LOG",
             "Canlog2v5v1Entity" => "CANAPIDS5LOG",
             "Canlog2v9Entity" => "CANAPIDS9LOG",
+            "Canlog2v9v1Entity" => "CANAPIDS9LOG",
 
             "Canlog3Entity" => "CANAPIDPQLOG",
             "Canlog3v2Entity" => "CANAPIDPQ2LOG",

@@ -92,7 +92,13 @@ public class Can11v1Entity
     [AutoGenerateColumn(Sortable = true)]
     public DateTime TIME { get; set; }
 
-
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "返回数据长度")]
+    [AutoGenerateColumn(Sortable = true, Width = 60)]
+    [NotNull]
+    public int FHCD { get; set; }
 
 
 }
