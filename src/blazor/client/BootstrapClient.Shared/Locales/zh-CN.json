@@ -121,6 +121,52 @@
 
 
   },
+  "BootstrapClient.Web.Shared.Pages.Can3v2": {
+    "ExeTipText": "通讯协议",
+    "ExeTipText1": "通讯协议切换:",
+    "ExeTipText2": "通讯分组",
+    "ExeTipText3": "通讯通道切换:",
+    "ExeTipText4": "通讯连接",
+    "ExeTipText5": "连接",
+    "ExeTipText6": "断开",
+    "ExeTipText7": "指令控制菜单",
+    "ExeTipText8": "全部指令",
+    "ExeTipText9": "清除",
+    "ExeTipText10": "搜索",
+    "ExeTipText11": "收藏指令",
+    "ExeTipText12": "操作属性面板",
+    "ExeTipText13": "指令名称",
+    "ExeTipText14": "指令代码",
+    "ExeTipText15": "指令编码",
+    "ExeTipText16": "指令长度",
+    "ExeTipText17": "指令APID",
+    "ExeTipText18": "CANID",
+    "ExeTipText19": "复合帧总长度",
+    "ExeTipText20": "指令计数标识位",
+    "ExeTipText21": "指令包长度",
+    "ExeTipText22": "同步字",
+    "ExeTipText23": "方式字",
+    "ExeTipText24": "复合帧开始ID",
+    "ExeTipText25": "复合帧中间ID",
+    "ExeTipText26": "复合帧结束ID",
+    "ExeTipText27": "组包指令码",
+    "ExeTipText28": "开启累计计数",
+    "ExeTipText29": "开启并发",
+    "ExeTipText30": "累计发送次数",
+    "ExeTipText31": "指令参数",
+    "ExeTipText32": "轮询间隔ms",
+    "ExeTipText33": "协议编号",
+    "ExeTipText34": "指令组包",
+    "ExeTipText35": "单次发送",
+    "ExeTipText36": "轮询发送",
+    "ExeTipText37": "轮询停止",
+    "ExeTipText38": "队列内待发送数量：",
+    "ExeTipText39": "条"
+
+
+
+
+  },
 
   "BootstrapClient.Web.Shared.Pages.Can6v3": {
     "ExeTipText": "锁定全部关注",

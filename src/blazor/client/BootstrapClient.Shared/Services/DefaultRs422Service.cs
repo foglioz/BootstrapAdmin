@@ -236,7 +236,12 @@ class DefaultRs422Service : IRs422Service, IDisposable
 
             if (item.FHCD > 0)
             {
-                var receiveData = await client.Receive(d => item.FHCD, new CancellationTokenSource(2000).Token);
+                var receiveData = await client.Receive(d =>
+                {
+                    return d.Length < item.FHCD ? -1 : item.FHCD;
+                }, CancellationToken.None);
+
+                //解包
 
                 if (receiveData.Count() == item.FHCD)
                 {

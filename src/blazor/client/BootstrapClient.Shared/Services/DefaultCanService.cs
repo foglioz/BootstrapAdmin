@@ -421,13 +421,13 @@ class DefaultCanService : ICanService, IDisposable
         if (item.CANMODE)
         {
             await ConcurrentSendAsync(item);
-
         }
         else
         {
             await QueueSendAsync(item);
             //await Task.Delay(300);//20241128升级缩小队列排队等待时间200变100
         }
+        //await QueueSendAsync(item);
     }
 
     private async Task QueueSendAsync(ICan3vEntity item)
@@ -479,7 +479,10 @@ class DefaultCanService : ICanService, IDisposable
 
             if (item.FHCD > 0)
             {
-                var receiveData = await client.Receive(d => item.FHCD, CancellationToken.None);
+                var receiveData = await client.Receive(d =>
+                {
+                    return d.Length < item.FHCD ? -1 : item.FHCD;
+                }, CancellationToken.None);
 
                 // 解包
                 if (receiveData.Count() == item.FHCD)
@@ -536,7 +539,7 @@ class DefaultCanService : ICanService, IDisposable
                     else if (fsid == "9")
                     {
                         apidysz = me2.Substring(16, 2); //用来区分数据包返回值属于APID 单帧
-                        if (apidysz == "C0" || apidysz == "C3" || apidysz == "C4" || apidysz == "C7" || apidysz == "C8" || apidysz == "CA")
+                        if (apidysz == "C0" || apidysz == "C3" || apidysz == "C4" || apidysz == "C7" || apidysz == "C8" || apidysz == "C9" || apidysz == "CA")
                         {
                             zldh = $"APID_00{me2.Substring(16, 2)}";
                         }
@@ -1361,7 +1364,7 @@ class DefaultCanService : ICanService, IDisposable
             var xyid1c1 = can1v9Item.XYID;
             apidysz = me2.Substring(16, 2); //用来区分数据包返回值属于APID 单帧
 
-            if (apidysz == "C0" || apidysz == "C3" || apidysz == "C4" || apidysz == "C7" || apidysz == "C8" || apidysz == "CA")
+            if (apidysz == "C0" || apidysz == "C3" || apidysz == "C4" || apidysz == "C7" || apidysz == "C8" || apidysz == "C9" || apidysz == "CA")
             {
                 if (apidysz == "C0")
                 {
