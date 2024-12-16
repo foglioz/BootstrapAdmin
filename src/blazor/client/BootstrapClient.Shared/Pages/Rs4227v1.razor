@@ -1,6 +1,7 @@
 ﻿@using BootstrapClient.Web.Core
 @using BootstrapClient.Web.Shared.Components
 @page "/Rs4227v1"
+@inject IStringLocalizer<Rs4227v1> Localizer
 
 <Card HeaderText="通讯协议" class="mb-3">
     <BodyTemplate>
@@ -129,6 +130,9 @@
                                 <Button Text="轮询发送" class="ms-3" OnClick="() => OnClickLoopSend(_currentItem)"></Button>
                                 <Button Text="轮询停止" Color="Color.Danger" class="ms-3" OnClick="() => OnClickStopLoopSend(_currentItem)"></Button>
                             }
+                        </div>
+                        <div class="col-12">
+                            <div>@Localizer["ExeTipText38"]@Rs422Service.Count@Localizer["ExeTipText39"] </div>
                         </div>
                         <div class="col-12">
                             <Console Items="_logMessages" ShowAutoScroll="true">

@@ -58,4 +58,8 @@ public interface IRs422Service
     /// <param name="item"></param>
     /// <returns></returns>
     bool IsLoopSend(IRs4227vEntity item);
+    /// <summary>
+    /// 
+    /// </summary>
+    long Count { get; }
 }

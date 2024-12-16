@@ -467,7 +467,7 @@ public partial class Can3v1
         else if (zlcd == "81")
         {
             var ljcs = Convert.ToString(_currentItem.ZLLJCS, 16).PadLeft(2, '0');
-            var message = _currentItem.ZLCD + " " + _currentItem.CANID + " "+ ljcs + " " + _currentItem.ZLDM;
+            var message = _currentItem.ZLCD + " " + _currentItem.CANID + " " + ljcs + " " + _currentItem.ZLDM;
 
             if (!string.IsNullOrEmpty(_currentItem.ZLSJ))
             {
@@ -948,7 +948,30 @@ public partial class Can3v1
                     _value = message + " 02" + " 00 00 " + _currentItem.CANFHID3 + " " + sumstring[0].ToUpper() + " " + sumstring[1].ToUpper() + " 00 00 00 00 00 00";
 
                 }
+                else if (xybh == "9")
+                {
+                    var ljcs = Convert.ToString(_currentItem.ZLLJCS, 16).PadLeft(3, '0');
+                    List<string> segs = MessageHelper.SplitHexString($"{_currentItem.ZLBBS}{ljcs}", 2);
+                    ljcs = string.Join(" ", segs);
 
+                    var message = "08" + " 00 00 " + _currentItem.CANFHID1 + " " + _currentItem.ZLFHZCD + " " + _currentItem.APID + " " + ljcs + " " + _currentItem.ZLBCD + " 08" + " 00 00 " + _currentItem.CANFHID2 + " " + _currentItem.ZLDM + " " + zlsj + " 02" + " 00 00 " + _currentItem.CANFHID3;
+
+                    var messagejyh = _currentItem.APID + " " + ljcs + " " + _currentItem.ZLBCD + " " + _currentItem.ZLDM + " " + zlsj;
+
+                    List<string> stringarry3 = MessageHelper.SplitHexString(messagejyh.Replace(" ", ""), 4);
+
+                    int sum = 0;
+                    foreach (string arrayElement in stringarry3)
+                    {
+                        sum += Convert.ToInt32(arrayElement, 16);
+                    }
+                    sum = ~sum;
+                    sum &= 0xFFFF;
+                    string stringsum = Convert.ToString(sum, 16).ToUpper().PadLeft(4, '0');
+                    List<string> sumstring = MessageHelper.SplitHexString(stringsum, 2);
+                    _value = message + " " + sumstring[0].ToUpper() + " " + sumstring[1].ToUpper() + " 00 00 00 00 00 00";
+
+                }
 
                 else
                 {

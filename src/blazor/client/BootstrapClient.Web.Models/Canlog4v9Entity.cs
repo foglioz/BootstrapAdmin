@@ -82,7 +82,7 @@ public class Canlog4v9Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "下游管路除气预处理时间")]
+    [Display(Name = "阳极稳态电压加载节拍数")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT303 { get; set; }
     /// <summary>
@@ -106,13 +106,13 @@ public class Canlog4v9Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "主备阴极累计工作时间切换阈值")]
+    [Display(Name = "保留")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT307 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "阴极加热电压故障阈值")]
+    [Display(Name = "保留")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT308 { get; set; }
     /// <summary>
@@ -142,13 +142,13 @@ public class Canlog4v9Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "下游管路除气预处理时间")]
+    [Display(Name = "保留")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT313 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "保留")]
+    [Display(Name = "阳极电流变化率预警值")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT314 { get; set; }
     /// <summary>

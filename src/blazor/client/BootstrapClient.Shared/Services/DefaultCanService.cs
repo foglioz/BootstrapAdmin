@@ -2287,6 +2287,12 @@ class DefaultCanService : ICanService, IDisposable
                     log.TMT596 = Can8v9Items[101].GCZ;
                     log.TMT597 = Can8v9Items[102].GCZ;
                     log.TMT598 = Can8v9Items[103].GCZ;
+                    log.TMT599 = Can8v9Items[104].GCZ;
+                    log.TMT5100 = Can8v9Items[105].GCZ;
+                    log.TMT5101 = Can8v9Items[106].GCZ;
+                    log.TMT5102 = Can8v9Items[107].GCZ;
+                    log.TMT5103 = Can8v9Items[108].GCZ;
+                    log.TMT5104 = Can8v9Items[109].GCZ;
 
 
 

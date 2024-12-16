@@ -25,6 +25,7 @@ class DefaultRs422Service : IRs422Service, IDisposable
     private readonly ConcurrentDictionary<int, LoopSendTask> _loopCache = new();
 
     public bool IsConnected => _clients.Count > 0 && _clients.Values.Any(i => i.Client.IsConnected);
+    public long Count => _messageQueue.Count;
 
     private readonly IRs4221v1 _rs4221v1Service;
     private readonly IRs4222v1 _rs4222v1Service;

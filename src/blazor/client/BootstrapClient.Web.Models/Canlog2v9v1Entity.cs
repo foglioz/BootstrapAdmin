@@ -154,7 +154,7 @@ public class Canlog2v9v1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "保留")]
+    [Display(Name = "阳极电流变化率预警")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT111_b3 { get; set; }
     /// <summary>
@@ -166,7 +166,7 @@ public class Canlog2v9v1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "保留")]
+    [Display(Name = "阴极选择失败")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT111_b1 { get; set; }
     /// <summary>
@@ -196,7 +196,7 @@ public class Canlog2v9v1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "保留")]
+    [Display(Name = "当前工作阴极累计点火时间超时")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT112_b4 { get; set; }
     /// <summary>
@@ -394,7 +394,7 @@ public class Canlog2v9v1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "保留")]
+    [Display(Name = "安全模式已发生")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT120_b7 { get; set; }
     /// <summary>
@@ -484,7 +484,7 @@ public class Canlog2v9v1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "保留")]
+    [Display(Name = "励磁电流步长加载使能/屏蔽")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT123_b0 { get; set; }
     /// <summary>

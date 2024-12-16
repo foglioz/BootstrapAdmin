@@ -80,7 +80,7 @@ public partial class Rs4227v1
 
     [Inject]
     [NotNull]
-    private IRs422lanpz1?Rs422lanpz1Service { get; set; }
+    private IRs422lanpz1? Rs422lanpz1Service { get; set; }
 
 
 
@@ -208,7 +208,8 @@ public partial class Rs4227v1
     private void Package(Rs4227v1Entity item)
     {
         OnClickCompound();
-        item.ZLZB ??= _value;
+        //item.ZLZB ??= _value;
+        item.ZLZB = _value;
     }
 
     private async Task OnClickSend(Rs4227v1Entity item)
@@ -329,8 +330,8 @@ public partial class Rs4227v1
         var zlsj = _zlc ?? "0";
         if (!zlsj.Contains(" "))
         {
-                zlsj = _zlc;
-          
+            zlsj = _zlc;
+
         }
         if (!zlsj.Contains(' ') && int.TryParse(zlsj, out var d))
         {
