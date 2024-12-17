@@ -17,7 +17,7 @@ class DefaultCanService : ICanService, IDisposable
 {
     private readonly ConcurrentDictionary<string, (ITcpClientService Client, Canlanpz1Entity Item)> _clients = new();
 
-    private readonly BlockingCollection<ICan3vEntity> _messageQueue = new(new ConcurrentQueue<ICan3vEntity>());
+    private BlockingCollection<ICan3vEntity> _messageQueue = new(new ConcurrentQueue<ICan3vEntity>());
 
     private readonly ICan11v1 _log1;
 
@@ -416,6 +416,13 @@ class DefaultCanService : ICanService, IDisposable
         }
     }
 
+    public void Clear()
+    {
+        _messageQueue.CompleteAdding();
+        _messageQueue.Dispose();
+        _messageQueue = new(new ConcurrentQueue<ICan3vEntity>());
+    }
+
     private async Task InternalSendAsync(ICan3vEntity item)
     {
         if (item.CANMODE)
@@ -549,6 +556,20 @@ class DefaultCanService : ICanService, IDisposable
                         }
 
                     }
+                    else if (fsid == "7")
+                    {
+                        apidysz = me2.Substring(16, 2); //用来区分数据包返回值属于APID 单帧
+                        if (apidysz == "C0" || apidysz == "C3" || apidysz == "C4" || apidysz == "C7" || apidysz == "C8" || apidysz == "C9" || apidysz == "CA")
+                        {
+                            zldh = $"APID_00{me2.Substring(16, 2)}";
+                        }
+                        else
+                        {
+                            zldh = $"APID_00{me2.Substring(16, 2)}";
+                        }
+
+                    }
+
                     else
                     {
 
@@ -2288,11 +2309,11 @@ class DefaultCanService : ICanService, IDisposable
                     log.TMT597 = Can8v9Items[102].GCZ;
                     log.TMT598 = Can8v9Items[103].GCZ;
                     log.TMT599 = Can8v9Items[104].GCZ;
-                    log.TMT5100 = Can8v9Items[105].GCZ;
-                    log.TMT5101 = Can8v9Items[106].GCZ;
-                    log.TMT5102 = Can8v9Items[107].GCZ;
-                    log.TMT5103 = Can8v9Items[108].GCZ;
-                    log.TMT5104 = Can8v9Items[109].GCZ;
+                    log.TMT600 = Can8v9Items[105].GCZ;
+                    log.TMT601 = Can8v9Items[106].GCZ;
+                    log.TMT602 = Can8v9Items[107].GCZ;
+                    log.TMT603 = Can8v9Items[108].GCZ;
+                    log.TMT604 = Can8v9Items[109].GCZ;
 
 
 

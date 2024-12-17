@@ -117,6 +117,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<ICan1v5, Can1v5Service>();//CAN遥测快摇
         services.AddSingleton<ICan1v5v1, Can1v5v1Service>();//CAN遥测快摇
         services.AddSingleton<ICan1v6, Can1v6Service>();//CAN遥测快摇
+        services.AddSingleton<ICan1v7, Can1v7Service>();//CAN遥测快摇
         services.AddSingleton<ICan1v8, Can1v8Service>();//CAN遥测快摇
         services.AddSingleton<ICan1v9, Can1v9Service>();//CAN遥测快摇
 
@@ -128,6 +129,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<ICan2v6, Can2v6Service>();//CAN遥测查询1
         services.AddSingleton<ICan2v8, Can2v8Service>();//CAN遥测查询1
         services.AddSingleton<ICan2v8, Can2v8Service>();//CAN遥测查询1
+        services.AddSingleton<ICan2v7, Can2v7Service>();//CAN遥测查询1
         services.AddSingleton<ICan2v9, Can2v9Service>();//CAN遥测查询1
 
 
@@ -141,6 +143,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<ICan6v1, Can6v1Service>();//CAN遥测慢摇
         services.AddSingleton<ICan6v3, Can6v3Service>();//CAN遥测慢摇
         services.AddSingleton<ICan6v5, Can6v5Service>();//CAN遥测慢摇
+        services.AddSingleton<ICan6v7, Can6v7Service>();//CAN遥测慢摇
         services.AddSingleton<ICan6v9, Can6v9Service>();//CAN遥测慢摇
         services.AddSingleton<ICan7v1, Can7v1Service>();
         services.AddSingleton<ICan7v2, Can7v2Service>();
@@ -151,6 +154,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<ICan8v2, Can8v2Service>();//CAN遥测查询2
         services.AddSingleton<ICan8v5, Can8v5Service>();//CAN遥测查询2
         services.AddSingleton<ICan8v6, Can8v6Service>();//CAN遥测查询2
+        services.AddSingleton<ICan8v7, Can8v7Service>();//CAN遥测查询2
         services.AddSingleton<ICan8v9, Can8v9Service>();//CAN遥测查询2
 
         services.AddSingleton<ICan9v1, Can9v1Service>();//CAN遥测查询3
@@ -166,6 +170,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<ICan12v2, Can12v2Service>();//CAN遥测查询4
         services.AddSingleton<ICan12v5, Can12v5Service>();//CAN遥测查询4
         services.AddSingleton<ICan12v6, Can12v6Service>();//CAN遥测查询4
+        services.AddSingleton<ICan12v7, Can12v7Service>();//CAN遥测查询4
         services.AddSingleton<ICan12v8, Can12v8Service>();//CAN遥测查询4
         services.AddSingleton<ICan12v9, Can12v9Service>();//CAN遥测查询4
 

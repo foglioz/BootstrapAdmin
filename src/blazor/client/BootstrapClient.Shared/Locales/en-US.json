@@ -159,8 +159,8 @@
     "ExeTipText36": "Polled TX",
     "ExeTipText37": "Polling Stopped",
     "ExeTipText38": "Number of pending messages in the queue:",
-    "ExeTipText39": "Strip"
-
+    "ExeTipText39": "Strip",
+    "ExeTipText40": "Clear the queue"
 
 
 

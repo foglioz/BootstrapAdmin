@@ -154,7 +154,7 @@ public class Canlog4v9Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "剩余点火时长门限设定（整秒）")]
+    [Display(Name = "保留")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT315 { get; set; }
     /// <summary>

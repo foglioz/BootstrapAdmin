@@ -346,6 +346,8 @@ public partial class Can3v1
         CanService.StopLoopSend(item);
     }
 
+    private void OnClickClean() => CanService.Clear();
+
     private string _showValue = "";
 
     private Task UpdateLJ(bool v)
@@ -431,36 +433,72 @@ public partial class Can3v1
 
         if (zlcd == "02")
         {
-            var message = _currentItem.ZLCD + " 00 00 " + _currentItem.CANID + " " + _currentItem.ZLDM;
-
-            if (!string.IsNullOrEmpty(_currentItem.ZLSJ))
+            if (xybh == "7")
             {
-                message = $"{message} {_currentItem.ZLSJ}";
-            }
+                var message = "82" + " 00 " + _currentItem.CANID + " 00 " + _currentItem.ZLDM;
 
-            if (int.TryParse(_currentItem.ZLCD, out var length) && length < 8)
-            {
-                var padding = new List<string>();
-                for (int i = 0; i < 8 - length; i++)
+                if (!string.IsNullOrEmpty(_currentItem.ZLSJ))
                 {
-                    padding.Add("00");
+                    message = $"{message} {_currentItem.ZLSJ}";
                 }
-                message = $"{message} {string.Join(" ", padding)}";
+
+                if (int.TryParse(_currentItem.ZLCD, out var length) && length < 8)
+                {
+                    var padding = new List<string>();
+                    for (int i = 0; i < 8 - length; i++)
+                    {
+                        padding.Add("00");
+                    }
+                    message = $"{message} {string.Join(" ", padding)}";
+                }
+
+                List<string> stringarry2 = MessageHelper.SplitHexString(message.Replace(" ", ""), 4);
+
+                int sum = 0;
+                foreach (string arrayElement in stringarry2)
+                {
+                    sum += Convert.ToInt32(arrayElement, 16);
+                }
+                sum = ~sum;
+                sum &= 0xFFFF;
+                string stringsum = Convert.ToString(sum, 16).ToUpper().PadLeft(4, '0');
+                List<string> sumstring = MessageHelper.SplitHexString(stringsum, 2);
+                //_value = message + " " + sumstring[0].ToUpper() + " " + sumstring[1].ToUpper();
+                _value = message;
             }
-
-            List<string> stringarry2 = MessageHelper.SplitHexString(message.Replace(" ", ""), 4);
-
-            int sum = 0;
-            foreach (string arrayElement in stringarry2)
+            else
             {
-                sum += Convert.ToInt32(arrayElement, 16);
+                var message = _currentItem.ZLCD + " 00 00 " + _currentItem.CANID + " " + _currentItem.ZLDM;
+
+                if (!string.IsNullOrEmpty(_currentItem.ZLSJ))
+                {
+                    message = $"{message} {_currentItem.ZLSJ}";
+                }
+
+                if (int.TryParse(_currentItem.ZLCD, out var length) && length < 8)
+                {
+                    var padding = new List<string>();
+                    for (int i = 0; i < 8 - length; i++)
+                    {
+                        padding.Add("00");
+                    }
+                    message = $"{message} {string.Join(" ", padding)}";
+                }
+
+                List<string> stringarry2 = MessageHelper.SplitHexString(message.Replace(" ", ""), 4);
+
+                int sum = 0;
+                foreach (string arrayElement in stringarry2)
+                {
+                    sum += Convert.ToInt32(arrayElement, 16);
+                }
+                sum = ~sum;
+                sum &= 0xFFFF;
+                string stringsum = Convert.ToString(sum, 16).ToUpper().PadLeft(4, '0');
+                List<string> sumstring = MessageHelper.SplitHexString(stringsum, 2);
+                //_value = message + " " + sumstring[0].ToUpper() + " " + sumstring[1].ToUpper();
+                _value = message;
             }
-            sum = ~sum;
-            sum &= 0xFFFF;
-            string stringsum = Convert.ToString(sum, 16).ToUpper().PadLeft(4, '0');
-            List<string> sumstring = MessageHelper.SplitHexString(stringsum, 2);
-            //_value = message + " " + sumstring[0].ToUpper() + " " + sumstring[1].ToUpper();
-            _value = message;
 
         }
 
@@ -499,9 +537,6 @@ public partial class Can3v1
             _value = message;
 
         }
-
-
-
 
         else if (zlcd == "03")
         {

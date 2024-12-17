@@ -56,6 +56,11 @@ public interface ICanService
     /// <summary>
     /// 
     /// </summary>
+    void Clear();
+
+    /// <summary>
+    /// 
+    /// </summary>
     /// <param name="item"></param>
     /// <returns></returns>
     bool IsLoopSend(ICan3vEntity item);
