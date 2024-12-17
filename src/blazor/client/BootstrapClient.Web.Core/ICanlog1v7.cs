@@ -43,7 +43,7 @@ public interface ICanlog1v7
     /// 
     /// </summary>
     /// <param name="count"></param>
-    /// <param name="itemslog1"></param>
+    /// <param name="items1v7"></param>
     /// <returns></returns>
-    //bool TryTake(int count, out List<Canlog1v7Entity> itemslog1);
+    bool TryTake(int count, out List<Canlog1v7Entity> items1v7);
 }

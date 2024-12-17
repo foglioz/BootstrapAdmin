@@ -12,8 +12,10 @@ namespace BootstrapClient.DataAccess.PetaPoco.Services;
 class DatabaseTaskService(IDBManager dbManager, ICan11v1 can11V1, ICanlog1 canlog1,
     ICanlog2 canlog2,
     ICanlog1v5 canlog1v5,
+    ICanlog1v7 canlog1v7,
     ICanlog1v9 canlog1v9,
     ICanlog2v5 canlog2v5,
+    ICanlog2v7 canlog2v7,
     ICanlog2v9 canlog2v9
 
     ) : IHostedService
@@ -45,6 +47,16 @@ class DatabaseTaskService(IDBManager dbManager, ICan11v1 can11V1, ICanlog1 canlo
                 {
                     using var db = dbManager.CreateClient();
                     db.InsertBatch(itemslog2);
+                }
+                if (canlog1v7.TryTake(10, out List<Canlog1v7Entity> items1v7))
+                {
+                    using var db = dbManager.CreateClient();
+                    db.InsertBatch(items1v7);
+                }
+                if (canlog2v7.TryTake(10, out List<Canlog2v7Entity> items2v7))
+                {
+                    using var db = dbManager.CreateClient();
+                    db.InsertBatch(items2v7);
                 }
 
                 if (canlog1v9.TryTake(10, out List<Canlog1v9Entity> items1v9))
