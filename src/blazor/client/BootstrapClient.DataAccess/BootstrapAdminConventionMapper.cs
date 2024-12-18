@@ -202,6 +202,7 @@ class BootstrapAdminConventionMapper : ConventionMapper
             "Canlog4v3Entity" => "CANAPIDX1V3LOG",
             "Canlog4v5Entity" => "CANAPIDX1V5LOG",
             "Canlog4v6Entity" => "CANAPIDX1V6LOG",
+            "Canlog4v7Entity" => "CANAPIDX1V7LOG",
             "Canlog4v8Entity" => "CANAPIDX1V8LOG",
             "Canlog4v9Entity" => "CANAPIDX1V9LOG",
 
@@ -210,6 +211,7 @@ class BootstrapAdminConventionMapper : ConventionMapper
             "Canlog5v3Entity" => "CANAPIDX2V3LOG",
             "Canlog5v5Entity" => "CANAPIDX2V5LOG",
             "Canlog5v6Entity" => "CANAPIDX2V6LOG",
+            "Canlog5v7Entity" => "CANAPIDX2V7LOG",
             "Canlog5v9Entity" => "CANAPIDX2V9LOG",
 
 
@@ -223,6 +225,7 @@ class BootstrapAdminConventionMapper : ConventionMapper
             "Canlog7v9Entity" => "CANZE9LOG",
 
             "Canlog8Entity" => "CANAPIDX4LOG",
+            "Canlog8v7Entity" => "CANAPIDX4V7LOG",
             "Canlog8v9Entity" => "CANAPIDX4V9LOG",
 
 
@@ -284,6 +287,12 @@ class BootstrapAdminConventionMapper : ConventionMapper
             "Cangddzcszr7v6Entity" => "CANGDDZCSZR7V6",
             "Cangddzcszr8v6Entity" => "CANGDDZCSZR8V6",
             "Cangddzcszr9v6Entity" => "CANGDDZCSZR9V6",
+            "Cangddzcszr1v7Entity" => "CANGDDZCSZR1V7",
+            "Cangddzcszr2v7Entity" => "CANGDDZCSZR2V7",
+            "Cangddzcszr6v7Entity" => "CANGDDZCSZR6V7",
+            "Cangddzcszr7v7Entity" => "CANGDDZCSZR7V7",
+            "Cangddzcszr8v7Entity" => "CANGDDZCSZR8V7",
+            "Cangddzcszr9v7Entity" => "CANGDDZCSZR9V7",
             "Cangddzcszr1v9Entity" => "CANGDDZCSZR1V9",
             "Cangddzcszr2v9Entity" => "CANGDDZCSZR2V9",
             "Cangddzcszr3v9Entity" => "CANGDDZCSZR3V9",
@@ -302,6 +311,7 @@ class BootstrapAdminConventionMapper : ConventionMapper
             "Cangddzcszrbt1v3Entity" => "CANGDDZCSZRBT3",
             "Cangddzcszrbt1v5Entity" => "CANGDDZCSZRBT5",
             "Cangddzcszrbt1v6Entity" => "CANGDDZCSZRBT6",
+            "Cangddzcszrbt1v7Entity" => "CANGDDZCSZRBT7",
             "Cangddzcszrbt1v9Entity" => "CANGDDZCSZRBT9",
 
 
