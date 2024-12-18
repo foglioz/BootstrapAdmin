@@ -106,7 +106,7 @@ public class Canlog4v9Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "保留")]
+    [Display(Name = "比例阀控制电流上限值")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT307 { get; set; }
     /// <summary>
