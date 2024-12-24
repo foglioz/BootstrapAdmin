@@ -42,6 +42,12 @@ public interface ITcpClientService : IDisposable
     Task<IEnumerable<byte>> Receive(Func<byte[], int>? callback = null, CancellationToken cancellationToken = default);
 
     /// <summary>
+    /// 异步接受数据方法
+    /// </summary>
+    /// <returns></returns>
+    byte[] ReadExactly(int length);
+
+    /// <summary>
     /// 关闭连接方法
     /// </summary>
     void Close();

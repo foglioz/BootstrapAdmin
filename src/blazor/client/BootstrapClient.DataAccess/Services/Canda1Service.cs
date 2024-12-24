@@ -40,12 +40,23 @@ internal class Canda1Service : ICanda1
     /// <summary>
     /// <inheritdoc/>
     /// </summary>
-    
+
     /// <returns></returns>
     public List<Canda1Entity> GetAll()
     {
         using var db = DBManager.CreateClient();
         return db.Fetch<Canda1Entity>();
+    }
+ 
+    /// <summary>
+    /// <inheritdoc/>
+    /// </summary>
+    /// <param name="sql"></param>
+    /// <returns></returns>
+    public List<Canda1Entity> GetAllYX(Sql sql)
+    {
+        using var db = DBManager.CreateClient();
+        return db.Fetch<Canda1Entity>(sql);
     }
 
     /// <summary>

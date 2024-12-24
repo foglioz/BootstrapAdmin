@@ -160,29 +160,46 @@ public partial class Can1v9v1 : IDisposable
         var lname = $"{Entity.CSDH}DEC";
         if (lname == "APID_00C0DEC")
         {
+            
             ds.Data.Add(new ChartDataset()
             {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+                Label = $"TMT007 阴极加热电流",
 
-                Data = data.Select(i => (object)i.APID_00C0DEC),
+                Data = data.Select(i => (object)i.TMT007DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"TMT005 触持输出电流",
+
+                Data = data.Select(i => (object)i.TMT005DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"TMT004 阳极电源输出电流",
+
+                Data = data.Select(i => (object)i.TMT004DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"TMT008 阳极励磁电流",
+
+                Data = data.Select(i => (object)i.TMT008DEC),
                 PointRadius = 1,
                 BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
 
-        else if (lname == "APID_00C0DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
 
-                Data = data.Select(i => (object)i.APID_00C0DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
         else if (lname == "FHLEN_00C0DEC")
         {
             ds.Data.Add(new ChartDataset()

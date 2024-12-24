@@ -147,6 +147,34 @@ class DefaultTcpClientService(ILogger logger) : ITcpClientService
         return Task.FromResult(data.Take(count));
     }
 
+    public byte[] ReadExactly(int length)
+    {
+        if (_client == null)
+        {
+            throw new InvalidOperationException("Tcp 链接未建立，请先调用 ConnectAsync 方法");
+        }
+
+
+        // 接数据
+        var stream = _client.GetStream();
+        stream.ReadTimeout = 2000;
+        var buffer = new byte[length];
+
+        if (_client.Connected)
+        {
+            try
+            {
+                stream.ReadExactly(buffer, 0, length);
+            }
+            catch (Exception ex)
+            {
+                //logger.LogError($"{DateTime.Now} 粘包 {_client.Client.LocalEndPoint} - {_client.Client.RemoteEndPoint}");
+            }
+        }
+
+        return buffer;
+    }
+
     /// <summary>
     /// 关闭连接方法
     /// </summary>

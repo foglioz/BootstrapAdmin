@@ -36,4 +36,11 @@ public interface ICanda1
     /// </summary>
     /// <returns></returns>
     List<Canda1Entity> GetAll();
+
+    /// <summary>
+    /// 获得 全部数据
+    /// </summary>
+    /// <param name="sql"></param>
+    /// <returns></returns>
+    List<Canda1Entity> GetAllYX(Sql sql);
 }
