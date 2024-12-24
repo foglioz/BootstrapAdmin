@@ -31,7 +31,11 @@ public interface ICanlog1v7
     /// <returns></returns>
     bool SaveAsync(Canlog1v7Entity item);
 
-
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <returns></returns>
+    bool DeleteAll();
 
     /// <summary>
     /// 获得 全部数据

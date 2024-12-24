@@ -22,6 +22,7 @@ class DefaultCanService : ICanService, IDisposable
     private readonly ICan11v1 _log1;
 
 
+
     private readonly CancellationTokenSource _cancellationTokenSource = new();
 
     private readonly ConcurrentDictionary<int, LoopSendTask> _loopCache = new();
@@ -29,6 +30,7 @@ class DefaultCanService : ICanService, IDisposable
     public bool IsConnected => _clients.Count > 0 && _clients.Values.Any(i => i.Client.IsConnected);
 
     public long Count => _messageQueue.Count;
+    private readonly ICanyjdhsjlog _canyjdhsjlogService;
 
     private readonly ICan1v1 _can1v1Service;
     private readonly ICan1v2 _can1v2Service;
@@ -127,6 +129,7 @@ class DefaultCanService : ICanService, IDisposable
 
 
     private readonly List<Cangzpz1Entity> _gzItems = [];
+    private List<CanyjdhsjlogEntity> CanyjdhsjlogItems = [];
 
     private List<Can1v1Entity> Can1v1Items = [];
     private List<Can1v2Entity> Can1v2Items = [];
@@ -180,10 +183,11 @@ class DefaultCanService : ICanService, IDisposable
 
     private readonly DefaultGZService<Can1v3Entity> _gzService;
 
-    public DefaultCanService(ICan11v1 log, ICan1v1 can1v1Service, ICan1v2 can1v2Service, ICan1v3 can1v3Service, ICan1v4 can1v4Service, ICan1v5 can1v5Service, ICan1v6 can1v6Service, ICan1v7 can1v7Service, ICan1v8 can1v8Service, ICan1v9 can1v9Service, ICangzpz1 gzService, ICan6v1 can6v1Service, ICan6v3 can6v3Service, ICan6v5 can6v5Service, ICan6v7 can6v7Service, ICan6v9 can6v9Service, ICan7v1 can7v1Service, ICan7v2 can7v2Service, ICan7v5 can7v5Service, ICan7v9 can7v9Service, ICan2v1 can2v1Service, ICan2v2 can2v2Service, ICan2v3 can2v3Service, ICan2v4 can2v4Service, ICan2v5 can2v5Service, ICan2v6 can2v6Service, ICan2v7 can2v7Service, ICan2v8 can2v8Service, ICan2v9 can2v9Service, ICan8v1 can8v1Service, ICan8v2 can8v2Service, ICan8v3 can8v3Service, ICan8v5 can8v5Service, ICan8v6 can8v6Service, ICan8v7 can8v7Service, ICan8v9 can8v9Service, ICan9v1 can9v1Service, ICan9v2 can9v2Service, ICan9v5 can9v5Service, ICan10v1 can10v1Service, ICan10v9 can10v9Service, ICan12v1 can12v1Service, ICan12v2 can12v2Service, ICan12v5 can12v5Service, ICan12v6 can12v6Service, ICan12v7 can12v7Service, ICan12v8 can12v8Service, ICan12v9 can12v9Service, ICanlog1 canlog1Service, ICanlog1v2 canlog1v2Service, ICanlog1v3 canlog1v3Service, ICanlog1v4 canlog1v4Service, ICanlog1v5 canlog1v5Service, ICanlog1v6 canlog1v6Service, ICanlog1v7 canlog1v7Service, ICanlog1v8 canlog1v8Service, ICanlog1v9 canlog1v9Service, ICanlog2 canlog2Service, ICanlog2v3 canlog2v3Service, ICanlog2v4 canlog2v4Service, ICanlog2v5 canlog2v5Service, ICanlog2v7 canlog2v7Service, ICanlog2v9 canlog2v9Service, ICanlog3 canlog3Service, ICanlog3v2 canlog3v2Service, ICanlog3v5 canlog3v5Service, ICanlog3v9 canlog3v9Service, ICanlog4 canlog4Service, ICanlog4v2 canlog4v2Service, ICanlog4v3 canlog4v3Service, ICanlog4v5 canlog4v5Service, ICanlog4v6 canlog4v6Service, ICanlog4v7 canlog4v7Service, ICanlog4v8 canlog4v8Service, ICanlog4v9 canlog4v9Service, ICanlog5 canlog5Service, ICanlog5v2 canlog5v2Service, ICanlog5v3 canlog5v3Service, ICanlog5v5 canlog5v5Service, ICanlog5v6 canlog5v6Service, ICanlog5v7 canlog5v7Service, ICanlog5v9 canlog5v9Service, ICanlog6v5 canlog6v5Service, ICanlog7 canlog7Service, ICanlog7v2 canlog7v2Service, ICanlog7v5 canlog7v5Service, ICanlog7v6 canlog7v6Service, ICanlog7v8 canlog7v8Service, ICanlog7v9 canlog7v9Service, ICanlog8 canlog8Service, ICanlog8v7 canlog8v7Service, ICanlog8v9 canlog8v9Service, ILogger<DefaultCanService> logger, DefaultGZService<Can1v3Entity> gz2Service)
+    public DefaultCanService(ICan11v1 log, ICanyjdhsjlog canyjdhsjlogService, ICan1v1 can1v1Service, ICan1v2 can1v2Service, ICan1v3 can1v3Service, ICan1v4 can1v4Service, ICan1v5 can1v5Service, ICan1v6 can1v6Service, ICan1v7 can1v7Service, ICan1v8 can1v8Service, ICan1v9 can1v9Service, ICangzpz1 gzService, ICan6v1 can6v1Service, ICan6v3 can6v3Service, ICan6v5 can6v5Service, ICan6v7 can6v7Service, ICan6v9 can6v9Service, ICan7v1 can7v1Service, ICan7v2 can7v2Service, ICan7v5 can7v5Service, ICan7v9 can7v9Service, ICan2v1 can2v1Service, ICan2v2 can2v2Service, ICan2v3 can2v3Service, ICan2v4 can2v4Service, ICan2v5 can2v5Service, ICan2v6 can2v6Service, ICan2v7 can2v7Service, ICan2v8 can2v8Service, ICan2v9 can2v9Service, ICan8v1 can8v1Service, ICan8v2 can8v2Service, ICan8v3 can8v3Service, ICan8v5 can8v5Service, ICan8v6 can8v6Service, ICan8v7 can8v7Service, ICan8v9 can8v9Service, ICan9v1 can9v1Service, ICan9v2 can9v2Service, ICan9v5 can9v5Service, ICan10v1 can10v1Service, ICan10v9 can10v9Service, ICan12v1 can12v1Service, ICan12v2 can12v2Service, ICan12v5 can12v5Service, ICan12v6 can12v6Service, ICan12v7 can12v7Service, ICan12v8 can12v8Service, ICan12v9 can12v9Service, ICanlog1 canlog1Service, ICanlog1v2 canlog1v2Service, ICanlog1v3 canlog1v3Service, ICanlog1v4 canlog1v4Service, ICanlog1v5 canlog1v5Service, ICanlog1v6 canlog1v6Service, ICanlog1v7 canlog1v7Service, ICanlog1v8 canlog1v8Service, ICanlog1v9 canlog1v9Service, ICanlog2 canlog2Service, ICanlog2v3 canlog2v3Service, ICanlog2v4 canlog2v4Service, ICanlog2v5 canlog2v5Service, ICanlog2v7 canlog2v7Service, ICanlog2v9 canlog2v9Service, ICanlog3 canlog3Service, ICanlog3v2 canlog3v2Service, ICanlog3v5 canlog3v5Service, ICanlog3v9 canlog3v9Service, ICanlog4 canlog4Service, ICanlog4v2 canlog4v2Service, ICanlog4v3 canlog4v3Service, ICanlog4v5 canlog4v5Service, ICanlog4v6 canlog4v6Service, ICanlog4v7 canlog4v7Service, ICanlog4v8 canlog4v8Service, ICanlog4v9 canlog4v9Service, ICanlog5 canlog5Service, ICanlog5v2 canlog5v2Service, ICanlog5v3 canlog5v3Service, ICanlog5v5 canlog5v5Service, ICanlog5v6 canlog5v6Service, ICanlog5v7 canlog5v7Service, ICanlog5v9 canlog5v9Service, ICanlog6v5 canlog6v5Service, ICanlog7 canlog7Service, ICanlog7v2 canlog7v2Service, ICanlog7v5 canlog7v5Service, ICanlog7v6 canlog7v6Service, ICanlog7v8 canlog7v8Service, ICanlog7v9 canlog7v9Service, ICanlog8 canlog8Service, ICanlog8v7 canlog8v7Service, ICanlog8v9 canlog8v9Service, ILogger<DefaultCanService> logger, DefaultGZService<Can1v3Entity> gz2Service)
     {
         _logger = logger;
         _log1 = log;
+        _canyjdhsjlogService = canyjdhsjlogService;
         _can1v1Service = can1v1Service;
         _can1v2Service = can1v2Service;
         _can1v3Service = can1v3Service;
@@ -331,6 +335,7 @@ class DefaultCanService : ICanService, IDisposable
         Can12v8Items = _can12v8Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX4V8"));//Can12v8 标定包 CA
         Can12v9Items = _can12v9Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX4V9"));//Can12v9 标定包 CA
 
+        CanyjdhsjlogItems = _canyjdhsjlogService.GetAll(new PetaPoco.Sql("select * from CANYJDHLOG"));//存储阳极点火时间LOG
 
         _gzService = gz2Service;
 
@@ -462,7 +467,7 @@ class DefaultCanService : ICanService, IDisposable
         else
         {
             await QueueSendAsync(item);
-            //await Task.Delay(300);//20241128升级缩小队列排队等待时间200变100
+            //await Task.Delay(200);//20241128升级缩小队列排队等待时间200变100
         }
         //await QueueSendAsync(item);
     }
@@ -590,6 +595,7 @@ class DefaultCanService : ICanService, IDisposable
                         apidysz = me2.Substring(16, 2); //用来区分数据包返回值属于APID 单帧
 
                         zldh = $"APID_00{me2.Substring(16, 2)}";
+
 
 
                     }
@@ -1767,6 +1773,7 @@ class DefaultCanService : ICanService, IDisposable
                     log.TMT315 = Can2v9Items[20].GCZ;
                     log.TMT316 = Can2v9Items[21].GCZ;
                     log.TMT317 = Can2v9Items[22].GCZ;
+                    log.TMT0000 = Can2v9Items[23].GCZ;
 
                     log.Time = DateTime.Now;
                     _canlog4v9Service.SaveAsync(log);
@@ -1930,6 +1937,9 @@ class DefaultCanService : ICanService, IDisposable
                     log.TMT128 = Can6v9Items[87].GCZ;
                     log.TMT129 = Can6v9Items[88].GCZ;
                     log.TMT130 = Can6v9Items[89].GCZ;
+                    log.TMT131 = Can6v9Items[90].GCZ;
+                    log.TMT132 = Can6v9Items[91].GCZ;
+
                     log.APID_00C4DEC = Can6v9Items[0].YSZ10;
                     log.FHLEN_00C4DEC = Can6v9Items[1].YSZ10;
                     log.TAPID_00C4DEC = Can6v9Items[2].YSZ10;
@@ -2020,6 +2030,8 @@ class DefaultCanService : ICanService, IDisposable
                     log.TMT128DEC = Can6v9Items[87].YSZ10;
                     log.TMT129DEC = Can6v9Items[88].YSZ10;
                     log.TMT130DEC = Can6v9Items[89].YSZ10;
+                    log.TMT131DEC = Can6v9Items[90].YSZ10;
+                    log.TMT132DEC = Can6v9Items[91].YSZ10;
 
 
                     log.Time = DateTime.Now;
@@ -2104,7 +2116,7 @@ class DefaultCanService : ICanService, IDisposable
                     log.TMT003 = Can7v9Items[7].GCZ;
                     log.TMT018 = Can7v9Items[8].GCZ;
                     log.TMT008 = Can7v9Items[9].GCZ;
-                    log.TMT109 = Can7v9Items[10].GCZ;
+                    log.TMT110 = Can7v9Items[10].GCZ;
                     log.TMT014_b7 = Can7v9Items[11].GCZ;
                     log.TMT014_b6 = Can7v9Items[12].GCZ;
                     log.TMT014_b5 = Can7v9Items[13].GCZ;
@@ -2657,6 +2669,11 @@ class DefaultCanService : ICanService, IDisposable
                     }
                     // 批量更新数据库
                     _can1v7Service.Update(Can1v7Items);
+
+                    //更新阳极点火时间
+                    //_canyjdhsjlogService.Update(Can8v7Items);
+
+
                     //存储历史LOG记录
 
                     Canlog1v7Entity log = new();
@@ -3174,6 +3191,20 @@ class DefaultCanService : ICanService, IDisposable
                     }
                     // 批量更新数据库
                     _can8v7Service.Update(Can8v7Items);
+
+
+
+                    //存储阳极点火时间
+                    CanyjdhsjlogEntity log1 = new();
+                    log1.MBZ = Can8v7Items[10].GCZ;
+                    log1.XYID = fsid;
+                    log1.CSDH = Can8v7Items[10].CSDH;
+                    log1.CSMC = Can8v7Items[10].CSMC;
+
+                    log1.Time = DateTime.Now;
+                    _canyjdhsjlogService.SaveAsync(log1);
+
+
                     //存储历史LOG记录
 
                     Canlog5v7Entity log = new();

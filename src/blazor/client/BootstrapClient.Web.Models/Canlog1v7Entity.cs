@@ -257,7 +257,7 @@ public class Canlog1v7Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "保留")]
+    [Display(Name = "贮供流量单元使能/屏蔽")]
     [AutoGenerateColumn(Sortable = true)]
     public string? D4_34 { get; set; }
     /// <summary>
@@ -377,7 +377,7 @@ public class Canlog1v7Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "阴极点火 / 触持电源加电状态 ")]
+    [Display(Name = "阴极点火电源加电状态")]
     [AutoGenerateColumn(Sortable = true)]
     public string? D4_54 { get; set; }
     /// <summary>
@@ -401,7 +401,7 @@ public class Canlog1v7Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "贮供流量单元使能 / 屏蔽状态")]
+    [Display(Name = "触持电源加电状态")]
     [AutoGenerateColumn(Sortable = true)]
     public string? D4_58 { get; set; }
     /// <summary>

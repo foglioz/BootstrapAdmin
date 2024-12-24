@@ -46,6 +46,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IBwyjkg2, Bwyjkg2Service>();
         services.AddSingleton<IBdtxszlan1, Bdtxszlan1Service>();
         services.AddSingleton<IBdtxszlan2, Bdtxszlan2Service>();
+        services.AddSingleton<IBdtxszlan3, Bdtxszlan3Service>();
         services.AddSingleton<IBdkzkg1, Bdkzkg1Service>();
         services.AddSingleton<IBdkzkgsb1, Bdkzkgsb1Service>();
         services.AddSingleton<IBdkzkgsb2, Bdkzkgsb2Service>();
@@ -166,6 +167,8 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<ICan10v9, Can10v9Service>();//CAN巡检包
         services.AddSingleton<ICan11v1, Can11v1Service>();
         services.AddSingleton<ICan11v2, Can11v2Service>();
+        services.AddSingleton<ICanyjdhsjlog, CanyjdhsjlogService>();
+
         services.AddSingleton<ICan12v1, Can12v1Service>();//CAN遥测查询4
         services.AddSingleton<ICan12v2, Can12v2Service>();//CAN遥测查询4
         services.AddSingleton<ICan12v5, Can12v5Service>();//CAN遥测查询4
@@ -186,6 +189,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<ICanlog1v6, Canlog1v6Service>();
         services.AddSingleton<ICanlog1v6v1, Canlog1v6v1Service>();
         services.AddSingleton<ICanlog1v7, Canlog1v7Service>();
+        services.AddSingleton<ICanlog1v7v1, Canlog1v7v1Service>();
         services.AddSingleton<ICanlog1v8, Canlog1v8Service>();
         services.AddSingleton<ICanlog1v9, Canlog1v9Service>();
         services.AddSingleton<ICanlog1v9v1, Canlog1v9v1Service>();
@@ -197,6 +201,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<ICanlog2v5, Canlog2v5Service>();
         services.AddSingleton<ICanlog2v5v1, Canlog2v5v1Service>();
         services.AddSingleton<ICanlog2v7, Canlog2v7Service>();
+        services.AddSingleton<ICanlog2v7v1, Canlog2v7v1Service>();
         services.AddSingleton<ICanlog2v9, Canlog2v9Service>();
         services.AddSingleton<ICanlog2v9v1, Canlog2v9v1Service>();
 

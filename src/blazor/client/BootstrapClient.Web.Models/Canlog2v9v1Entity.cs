@@ -394,7 +394,7 @@ public class Canlog2v9v1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "安全模式已发生")]
+    [Display(Name = "保留")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT120_b7 { get; set; }
     /// <summary>
@@ -562,15 +562,39 @@ public class Canlog2v9v1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "软件版本号")]
+    [Display(Name = "保留")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT129 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "校验和")]
+    [Display(Name = "保留")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT130 { get; set; }
+
+
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "软件版本号")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT131 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "校验和")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT132 { get; set; }
+
+
+
+
+
+
+
+
+
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
@@ -1099,18 +1123,36 @@ public class Canlog2v9v1Entity
     [Display(Name = "推力器启动时间")]
     [AutoGenerateColumn(Sortable = true)]
     public decimal? TMT128DEC { get; set; }
+
+
+
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "软件版本号")]
+    [Display(Name = "保留")]
     [AutoGenerateColumn(Sortable = true)]
     public decimal? TMT129DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "校验和")]
+    [Display(Name = "保留")]
     [AutoGenerateColumn(Sortable = true)]
     public decimal? TMT130DEC { get; set; }
+
+
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "软件版本号")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT131DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "校验和")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT132DEC { get; set; }
 
 
 

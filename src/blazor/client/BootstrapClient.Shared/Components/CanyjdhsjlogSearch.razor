@@ -1,0 +1,20 @@
+﻿<div class="row g-3 form-inline">
+
+    <div class="col-sm-6 col-md-6">
+        <BootstrapInput @bind-Value="Value.XYID" ShowLabel="true" />
+    </div>
+    <div class="col-sm-6 col-md-6">
+        <BootstrapInput @bind-Value="Value.CSDH" ShowLabel="true" />
+    </div>
+    <div class="col-sm-6 col-md-6">
+        <BootstrapInput @bind-Value="Value.CSMC" ShowLabel="true" />
+    </div>
+
+    <div class="col-sm-6">
+        <DateTimePicker @bind-Value="Value.Time.Start" ShowLabel="true" DisplayText="开始时间" ViewMode="DatePickerViewMode.DateTime" />
+    </div>
+    <div class="col-sm-6">
+        <DateTimePicker @bind-Value="Value.Time.End" ShowLabel="true" DisplayText="结束时间" ViewMode="DatePickerViewMode.DateTime" />
+    </div>
+    
+</div>

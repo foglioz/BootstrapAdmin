@@ -106,13 +106,13 @@ public class Canlog4v9Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "比例阀控制电流上限值")]
+    [Display(Name = "比例阀控制电流上限阈值")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT307 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "保留")]
+    [Display(Name = "主主默认支路")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT308 { get; set; }
     /// <summary>
@@ -142,7 +142,7 @@ public class Canlog4v9Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "保留")]
+    [Display(Name = "备备默认支路")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT313 { get; set; }
     /// <summary>
@@ -169,6 +169,12 @@ public class Canlog4v9Entity
     [Display(Name = "保留")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT317 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "校验和")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT0000 { get; set; }
 
 
 

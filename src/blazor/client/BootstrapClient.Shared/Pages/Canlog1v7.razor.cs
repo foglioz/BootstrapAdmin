@@ -42,6 +42,11 @@ public partial class Canlog1v7
         return Task.FromResult(ret);
     }
 
+    private Task OnDeleteAsyncAll(IEnumerable<Canlog1v7Entity> items)
+    {
+        Canlog1v7Service.DeleteAll();
+        return Task.CompletedTask;
+    }
 
     private Task<QueryData<Canlog1v7Entity>> OnQueryAsync(QueryPageOptions options)
     {

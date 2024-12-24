@@ -141,7 +141,7 @@ public class Cangddzcszrbt1v7Entity
     [Display(Name = "包头4字节补偿值")]
     [AutoGenerateColumn(Sortable = true)]
     [NotNull]
-    public int SJB4 { get; set; }
+    public string? SJB4 { get; set; }
 
 
     /// <summary>

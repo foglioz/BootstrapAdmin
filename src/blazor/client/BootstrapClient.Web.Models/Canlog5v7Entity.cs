@@ -455,7 +455,7 @@ public class Canlog5v7Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "触持电流基准")]
+    [Display(Name = "阴极点火电压")]
     [AutoGenerateColumn(Sortable = true)]
     public string? D4_67 { get; set; }
     /// <summary>

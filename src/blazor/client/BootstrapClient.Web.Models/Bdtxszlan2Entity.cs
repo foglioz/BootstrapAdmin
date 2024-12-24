@@ -23,7 +23,7 @@ public class Bdtxszlan2Entity
     [AutoGenerateColumn(Sortable = true)]
     public string? ID { get; set; }
 
-    
+
 
     /// <summary>
     /// 获得/设置 Name
@@ -58,7 +58,7 @@ public class Bdtxszlan2Entity
     /// </summary>
     [Display(Name = "通讯设备类型")]
     [AutoGenerateColumn(Sortable = true)]
-    public int SBLX { get; set; }   
+    public int SBLX { get; set; }
 
     /// <summary>
     /// 获得/设置 Name
@@ -125,4 +125,52 @@ public class Bdtxszlan2Entity
     [AutoGenerateColumn(Sortable = true)]
     [NotNull]
     public string? DYBC { get; set; }
+
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "AD标定Y1K")]
+    [AutoGenerateColumn(Sortable = true)]
+    [NotNull]
+    public string? ADGY1K { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "AD标定Y2K")]
+    [AutoGenerateColumn(Sortable = true)]
+    [NotNull]
+    public string? ADGY2K { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "AD标定Y3K")]
+    [AutoGenerateColumn(Sortable = true)]
+    [NotNull]
+    public string? ADGY3K { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "AD标定Y1B")]
+    [AutoGenerateColumn(Sortable = true)]
+    [NotNull]
+    public string? ADGY1B { get; set; }
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "AD标定Y2B")]
+    [AutoGenerateColumn(Sortable = true)]
+    [NotNull]
+    public string? ADGY2B { get; set; }
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "AD标定Y3B")]
+    [AutoGenerateColumn(Sortable = true)]
+    [NotNull]
+    public string? ADGY3B { get; set; }
+
+
 }

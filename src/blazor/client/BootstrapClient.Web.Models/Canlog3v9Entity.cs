@@ -95,7 +95,7 @@ public class Canlog3v9Entity
     /// </summary>
     [Display(Name = "高压传感器压力滤波值")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT109 { get; set; }
+    public string? TMT110 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>

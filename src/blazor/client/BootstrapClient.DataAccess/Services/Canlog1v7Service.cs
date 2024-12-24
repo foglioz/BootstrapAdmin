@@ -76,7 +76,7 @@ internal class Canlog1v7Service : ICanlog1v7
     public bool DeleteAll()
     {
         using var db = DBManager.CreateClient();
-        db.Execute("TRUNCATE TABLE CANAPIDQ7");
+        db.Execute("TRUNCATE TABLE CANAPIDQ7LOG");
         return true;
     }
     public bool DeleteAsync(IEnumerable<Canlog1v7Entity> items)

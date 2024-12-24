@@ -82,8 +82,10 @@ class DefaultUdpClientService : IUdpClientService
             float y2 = (data[38] * 256 + data[39]) * 5 / 3;
             float y3 = (data[42] * 256 + data[43]) * 5 / 3;
 
+
+
             //高压压传1
-            float gcln = y1;//采集电压值
+            float gcln = (y1 * float.Parse(item.ADGY1K)) + float.Parse(item.ADGY1B);//采集电压值
             float gcln1 = 0;
             float canshu1 = float.Parse(item.CS1);//数据库里面的参数1
             float canshu2 = float.Parse(item.CS2);//数据库里面的参数2
@@ -104,7 +106,7 @@ class DefaultUdpClientService : IUdpClientService
             ret.HighPressure1 = $"{gyyl:F4}";
 
             //低压压传1
-            float gcln2 = y2;//采集电压值
+            float gcln2 = (y2 * float.Parse(item.ADGY2K)) + float.Parse(item.ADGY2B);//采集电压值
             float gcln12 = 0;
             float canshu12 = float.Parse(item.CS3);//低压斜率
             float canshu22 = float.Parse(item.CS4);//低压截距
@@ -127,7 +129,7 @@ class DefaultUdpClientService : IUdpClientService
 
             //低压压传2
 
-            float gcln3 = y3;
+            float gcln3 = (y3 * float.Parse(item.ADGY3K)) + float.Parse(item.ADGY3B);
             float gcln13 = 0;
             float gyyl3 = 0;
             float canshu13 = float.Parse(item.CS5);

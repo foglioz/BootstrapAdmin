@@ -10123,7 +10123,7 @@ public partial class Can3v2
                 }
             }
 
-            var header = Cangddzcszrbt1v9Service.GetAll(new Sql("select * from CANGDDZCSZRBT7")).FirstOrDefault(i => i.XYID == _selectedCandaItem && i.XXID == _currentItem.ID);
+            var header = Cangddzcszrbt1v7Service.GetAll(new Sql("select * from CANGDDZCSZRBT7")).FirstOrDefault(i => i.XYID == _selectedCandaItem && i.XXID == _currentItem.ID);
 
             List<string> datasegs = MessageHelper.SplitHexString($"{builder}", 2);//计算指令数据个数
 
@@ -10131,19 +10131,15 @@ public partial class Can3v2
             var ljcs = Convert.ToString(header.LJJS).PadLeft(3, '0');
             List<string> segs3 = MessageHelper.SplitHexString($"{header.JSBS}{ljcs}", 2);//计算指令循环次数
             ljcs = string.Join("", segs3);
-
             var csfhzcd = (datasegs.Count + 6).ToString("X2").PadLeft(4, '0');
-            var zlbcd = (datasegs.Count + 6 - 1).ToString("X2").PadLeft(4, '0');
-            var zlcd = (datasegs.Count / 2 + 2).ToString("X2").PadLeft(4, '0');
-
 
             if (header != null)
             {
 
                 var cd = (data.Count * 4 - 1).ToString("X2").PadLeft(4, '0');
-                var data1 = $"{csfhzcd}{header.SJB5}{header.SJB6}00000000{builder}";
-                var data2 = $"{header.SJB5}{header.SJB6}00000000{builder}";
-                List<string> stringarry3 = MessageHelper.SplitHexString(data2.Replace(" ", ""), 4);
+                var data1 = $"{csfhzcd}{header.SJB2}{header.SJB3}{header.SJB4}{header.SJB5}{header.SJB6}{header.SJB7}{builder}";
+                var data2 = $"{csfhzcd}{header.SJB2}{header.SJB3}{header.SJB4}{header.SJB5}{header.SJB6}{header.SJB7}{builder}";
+                List<string> stringarry3 = MessageHelper.SplitHexString(data2.Replace(" ", ""), 2);
 
                 int sum = 0;
                 foreach (string arrayElement in stringarry3)
@@ -10151,13 +10147,12 @@ public partial class Can3v2
                     sum += Convert.ToInt16(arrayElement, 16);
                 }
 
-                sum = ~sum;
-                sum &= 0xFFFF;
+                sum &= 0xFF;
                 string stringsum = Convert.ToString(sum, 16).ToUpper().PadLeft(4, '0');
                 List<string> sumstring = MessageHelper.SplitHexString(stringsum, 2);
 
 
-                var data3 = data1 + sumstring[0].ToUpper() + sumstring[1].ToUpper();
+                var data3 = data1 + sumstring[1].ToUpper();
                 var t = data3.Length % 16;
 
                 var segs = MessageHelper.SplitHexString(data3, 16);// 按照16个字符切割
@@ -10186,7 +10181,447 @@ public partial class Can3v2
                         xlid = $"{header.ID2}";
                     }
 
-                    zlzbysz += $"{header.CANS}{seg1}{header.KSZT}{xlid}{seg}";
+                    zlzbysz += $"{header.CANS}{seg1}{header.KSZT}{xlid}00{seg}";
+                }
+                List<string> sumstring2 = MessageHelper.SplitHexString(zlzbysz, 2);
+
+                _value = string.Join(" ", sumstring2);
+                _currentItem.ZLZB = _value;
+            }
+
+        }
+        else if (_selectedCandaItem == 7 && _currentItem.ID == 64)
+        {
+            var data = Cangddzcszr2v7Service.GetAll(new Sql("select * from CANGDDZCSZR2V7"));
+            var builder = new StringBuilder();
+            foreach (var d in data)
+            {
+                byte[] b1;
+                if (d.ZLFL == 0)
+                {
+                    b1 = BitConverter.GetBytes(Convert.ToSingle(d.ZLCS)).Reverse().ToArray();//高字节在前
+                }
+                else
+                {
+                    b1 = BitConverter.GetBytes(Convert.ToInt32(d.ZLCS)).Reverse().ToArray();
+                }
+                for (int j = 0; j < b1.Length; j++)
+                {
+                    builder.Append(string.Format("{0:X2}", b1[j]));
+                }
+            }
+
+            var header = Cangddzcszrbt1v7Service.GetAll(new Sql("select * from CANGDDZCSZRBT7")).FirstOrDefault(i => i.XYID == _selectedCandaItem && i.XXID == _currentItem.ID);
+
+            List<string> datasegs = MessageHelper.SplitHexString($"{builder}", 2);//计算指令数据个数
+
+
+            var ljcs = Convert.ToString(header.LJJS).PadLeft(3, '0');
+            List<string> segs3 = MessageHelper.SplitHexString($"{header.JSBS}{ljcs}", 2);//计算指令循环次数
+            ljcs = string.Join("", segs3);
+            var csfhzcd = (datasegs.Count + 6).ToString("X2").PadLeft(4, '0');
+
+            if (header != null)
+            {
+
+                var cd = (data.Count * 4 - 1).ToString("X2").PadLeft(4, '0');
+                var data1 = $"{csfhzcd}{header.SJB2}{header.SJB3}{header.SJB4}{header.SJB5}{header.SJB6}{header.SJB7}{builder}";
+                var data2 = $"{csfhzcd}{header.SJB2}{header.SJB3}{header.SJB4}{header.SJB5}{header.SJB6}{header.SJB7}{builder}";
+                List<string> stringarry3 = MessageHelper.SplitHexString(data2.Replace(" ", ""), 2);
+
+                int sum = 0;
+                foreach (string arrayElement in stringarry3)
+                {
+                    sum += Convert.ToInt16(arrayElement, 16);
+                }
+
+                sum &= 0xFF;
+                string stringsum = Convert.ToString(sum, 16).ToUpper().PadLeft(4, '0');
+                List<string> sumstring = MessageHelper.SplitHexString(stringsum, 2);
+
+
+                var data3 = data1 + sumstring[1].ToUpper();
+                var t = data3.Length % 16;
+
+                var segs = MessageHelper.SplitHexString(data3, 16);// 按照16个字符切割
+                int segs1 = segs.Count;//
+                _currentItem.ZLZB = "";
+                var zlzbysz = "";
+
+                for (var index = 0; index < segs.Count; index++)
+                {
+
+                    var seg = segs[index].PadRight(16, '0');
+                    var seg1 = segs[index].Length / 2;
+                    var xlid = "";
+                    if (index == 0)
+                    {
+                        xlid = $"{header.ID1}";
+                    }
+
+                    else if (index + 1 == segs1)
+                    {
+                        xlid = $"{header.ID3}";
+
+                    }
+                    else
+                    {
+                        xlid = $"{header.ID2}";
+                    }
+
+                    zlzbysz += $"{header.CANS}{seg1}{header.KSZT}{xlid}00{seg}";
+                }
+                List<string> sumstring2 = MessageHelper.SplitHexString(zlzbysz, 2);
+
+                _value = string.Join(" ", sumstring2);
+                _currentItem.ZLZB = _value;
+            }
+
+        }
+        else if (_selectedCandaItem == 7 && _currentItem.ID == 68)
+        {
+            var data = Cangddzcszr6v7Service.GetAll(new Sql("select * from CANGDDZCSZR6V7"));
+            var builder = new StringBuilder();
+            foreach (var d in data)
+            {
+                byte[] b1;
+                if (d.ZLFL == 0)
+                {
+                    b1 = BitConverter.GetBytes(Convert.ToSingle(d.ZLCS)).Reverse().ToArray();//高字节在前
+                }
+                else
+                {
+                    b1 = BitConverter.GetBytes(Convert.ToInt32(d.ZLCS)).Reverse().ToArray();
+                }
+                for (int j = 0; j < b1.Length; j++)
+                {
+                    builder.Append(string.Format("{0:X2}", b1[j]));
+                }
+            }
+
+            var header = Cangddzcszrbt1v7Service.GetAll(new Sql("select * from CANGDDZCSZRBT7")).FirstOrDefault(i => i.XYID == _selectedCandaItem && i.XXID == _currentItem.ID);
+
+            List<string> datasegs = MessageHelper.SplitHexString($"{builder}", 2);//计算指令数据个数
+
+
+            var ljcs = Convert.ToString(header.LJJS).PadLeft(3, '0');
+            List<string> segs3 = MessageHelper.SplitHexString($"{header.JSBS}{ljcs}", 2);//计算指令循环次数
+            ljcs = string.Join("", segs3);
+            var csfhzcd = (datasegs.Count + 6).ToString("X2").PadLeft(4, '0');
+
+            if (header != null)
+            {
+
+                var cd = (data.Count * 4 - 1).ToString("X2").PadLeft(4, '0');
+                var data1 = $"{csfhzcd}{header.SJB2}{header.SJB3}{header.SJB4}{header.SJB5}{header.SJB6}{header.SJB7}{builder}";
+                var data2 = $"{csfhzcd}{header.SJB2}{header.SJB3}{header.SJB4}{header.SJB5}{header.SJB6}{header.SJB7}{builder}";
+                List<string> stringarry3 = MessageHelper.SplitHexString(data2.Replace(" ", ""), 2);
+
+                int sum = 0;
+                foreach (string arrayElement in stringarry3)
+                {
+                    sum += Convert.ToInt16(arrayElement, 16);
+                }
+
+                sum &= 0xFF;
+                string stringsum = Convert.ToString(sum, 16).ToUpper().PadLeft(4, '0');
+                List<string> sumstring = MessageHelper.SplitHexString(stringsum, 2);
+
+
+                var data3 = data1 + sumstring[1].ToUpper();
+                var t = data3.Length % 16;
+
+                var segs = MessageHelper.SplitHexString(data3, 16);// 按照16个字符切割
+                int segs1 = segs.Count;//
+                _currentItem.ZLZB = "";
+                var zlzbysz = "";
+
+                for (var index = 0; index < segs.Count; index++)
+                {
+
+                    var seg = segs[index].PadRight(16, '0');
+                    var seg1 = segs[index].Length / 2;
+                    var xlid = "";
+                    if (index == 0)
+                    {
+                        xlid = $"{header.ID1}";
+                    }
+
+                    else if (index + 1 == segs1)
+                    {
+                        xlid = $"{header.ID3}";
+
+                    }
+                    else
+                    {
+                        xlid = $"{header.ID2}";
+                    }
+
+                    zlzbysz += $"{header.CANS}{seg1}{header.KSZT}{xlid}00{seg}";
+                }
+                List<string> sumstring2 = MessageHelper.SplitHexString(zlzbysz, 2);
+
+                _value = string.Join(" ", sumstring2);
+                _currentItem.ZLZB = _value;
+            }
+
+        }
+        else if (_selectedCandaItem == 7 && _currentItem.ID == 69)
+        {
+            var data = Cangddzcszr7v7Service.GetAll(new Sql("select * from CANGDDZCSZR7V7"));
+            var builder = new StringBuilder();
+            foreach (var d in data)
+            {
+                byte[] b1;
+                if (d.ZLFL == 0)
+                {
+                    b1 = BitConverter.GetBytes(Convert.ToSingle(d.ZLCS)).Reverse().ToArray();//高字节在前
+                }
+                else
+                {
+                    b1 = BitConverter.GetBytes(Convert.ToInt32(d.ZLCS)).Reverse().ToArray();
+                }
+                for (int j = 0; j < b1.Length; j++)
+                {
+                    builder.Append(string.Format("{0:X2}", b1[j]));
+                }
+            }
+
+            var header = Cangddzcszrbt1v7Service.GetAll(new Sql("select * from CANGDDZCSZRBT7")).FirstOrDefault(i => i.XYID == _selectedCandaItem && i.XXID == _currentItem.ID);
+
+            List<string> datasegs = MessageHelper.SplitHexString($"{builder}", 2);//计算指令数据个数
+
+
+            var ljcs = Convert.ToString(header.LJJS).PadLeft(3, '0');
+            List<string> segs3 = MessageHelper.SplitHexString($"{header.JSBS}{ljcs}", 2);//计算指令循环次数
+            ljcs = string.Join("", segs3);
+            var csfhzcd = (datasegs.Count + 6).ToString("X2").PadLeft(4, '0');
+
+            if (header != null)
+            {
+
+                var cd = (data.Count * 4 - 1).ToString("X2").PadLeft(4, '0');
+                var data1 = $"{csfhzcd}{header.SJB2}{header.SJB3}{header.SJB4}{header.SJB5}{header.SJB6}{header.SJB7}{builder}";
+                var data2 = $"{csfhzcd}{header.SJB2}{header.SJB3}{header.SJB4}{header.SJB5}{header.SJB6}{header.SJB7}{builder}";
+                List<string> stringarry3 = MessageHelper.SplitHexString(data2.Replace(" ", ""), 2);
+
+                int sum = 0;
+                foreach (string arrayElement in stringarry3)
+                {
+                    sum += Convert.ToInt16(arrayElement, 16);
+                }
+
+                sum &= 0xFF;
+                string stringsum = Convert.ToString(sum, 16).ToUpper().PadLeft(4, '0');
+                List<string> sumstring = MessageHelper.SplitHexString(stringsum, 2);
+
+
+                var data3 = data1 + sumstring[1].ToUpper();
+                var t = data3.Length % 16;
+
+                var segs = MessageHelper.SplitHexString(data3, 16);// 按照16个字符切割
+                int segs1 = segs.Count;//
+                _currentItem.ZLZB = "";
+                var zlzbysz = "";
+
+                for (var index = 0; index < segs.Count; index++)
+                {
+
+                    var seg = segs[index].PadRight(16, '0');
+                    var seg1 = segs[index].Length / 2;
+                    var xlid = "";
+                    if (index == 0)
+                    {
+                        xlid = $"{header.ID1}";
+                    }
+
+                    else if (index + 1 == segs1)
+                    {
+                        xlid = $"{header.ID3}";
+
+                    }
+                    else
+                    {
+                        xlid = $"{header.ID2}";
+                    }
+
+                    zlzbysz += $"{header.CANS}{seg1}{header.KSZT}{xlid}00{seg}";
+                }
+                List<string> sumstring2 = MessageHelper.SplitHexString(zlzbysz, 2);
+
+                _value = string.Join(" ", sumstring2);
+                _currentItem.ZLZB = _value;
+            }
+
+        }
+        else if (_selectedCandaItem == 7 && _currentItem.ID == 70)
+        {
+            var data = Cangddzcszr8v7Service.GetAll(new Sql("select * from CANGDDZCSZR8V7"));
+            var builder = new StringBuilder();
+            foreach (var d in data)
+            {
+                byte[] b1;
+                if (d.ZLFL == 0)
+                {
+                    b1 = BitConverter.GetBytes(Convert.ToSingle(d.ZLCS)).Reverse().ToArray();//高字节在前
+                }
+                else
+                {
+                    b1 = BitConverter.GetBytes(Convert.ToInt32(d.ZLCS)).Reverse().ToArray();
+                }
+                for (int j = 0; j < b1.Length; j++)
+                {
+                    builder.Append(string.Format("{0:X2}", b1[j]));
+                }
+            }
+
+            var header = Cangddzcszrbt1v7Service.GetAll(new Sql("select * from CANGDDZCSZRBT7")).FirstOrDefault(i => i.XYID == _selectedCandaItem && i.XXID == _currentItem.ID);
+
+            List<string> datasegs = MessageHelper.SplitHexString($"{builder}", 2);//计算指令数据个数
+
+
+            var ljcs = Convert.ToString(header.LJJS).PadLeft(3, '0');
+            List<string> segs3 = MessageHelper.SplitHexString($"{header.JSBS}{ljcs}", 2);//计算指令循环次数
+            ljcs = string.Join("", segs3);
+            var csfhzcd = (datasegs.Count + 6).ToString("X2").PadLeft(4, '0');
+
+            if (header != null)
+            {
+
+                var cd = (data.Count * 4 - 1).ToString("X2").PadLeft(4, '0');
+                var data1 = $"{csfhzcd}{header.SJB2}{header.SJB3}{header.SJB4}{header.SJB5}{header.SJB6}{header.SJB7}{builder}";
+                var data2 = $"{csfhzcd}{header.SJB2}{header.SJB3}{header.SJB4}{header.SJB5}{header.SJB6}{header.SJB7}{builder}";
+                List<string> stringarry3 = MessageHelper.SplitHexString(data2.Replace(" ", ""), 2);
+
+                int sum = 0;
+                foreach (string arrayElement in stringarry3)
+                {
+                    sum += Convert.ToInt16(arrayElement, 16);
+                }
+
+                sum &= 0xFF;
+                string stringsum = Convert.ToString(sum, 16).ToUpper().PadLeft(4, '0');
+                List<string> sumstring = MessageHelper.SplitHexString(stringsum, 2);
+
+
+                var data3 = data1 + sumstring[1].ToUpper();
+                var t = data3.Length % 16;
+
+                var segs = MessageHelper.SplitHexString(data3, 16);// 按照16个字符切割
+                int segs1 = segs.Count;//
+                _currentItem.ZLZB = "";
+                var zlzbysz = "";
+
+                for (var index = 0; index < segs.Count; index++)
+                {
+
+                    var seg = segs[index].PadRight(16, '0');
+                    var seg1 = segs[index].Length / 2;
+                    var xlid = "";
+                    if (index == 0)
+                    {
+                        xlid = $"{header.ID1}";
+                    }
+
+                    else if (index + 1 == segs1)
+                    {
+                        xlid = $"{header.ID3}";
+
+                    }
+                    else
+                    {
+                        xlid = $"{header.ID2}";
+                    }
+
+                    zlzbysz += $"{header.CANS}{seg1}{header.KSZT}{xlid}00{seg}";
+                }
+                List<string> sumstring2 = MessageHelper.SplitHexString(zlzbysz, 2);
+
+                _value = string.Join(" ", sumstring2);
+                _currentItem.ZLZB = _value;
+            }
+
+        }
+        else if (_selectedCandaItem == 7 && _currentItem.ID == 71)
+        {
+            var data = Cangddzcszr9v7Service.GetAll(new Sql("select * from CANGDDZCSZR9V7"));
+            var builder = new StringBuilder();
+            foreach (var d in data)
+            {
+                byte[] b1;
+                if (d.ZLFL == 0)
+                {
+                    b1 = BitConverter.GetBytes(Convert.ToSingle(d.ZLCS)).Reverse().ToArray();//高字节在前
+                }
+                else
+                {
+                    b1 = BitConverter.GetBytes(Convert.ToInt32(d.ZLCS)).Reverse().ToArray();
+                }
+                for (int j = 0; j < b1.Length; j++)
+                {
+                    builder.Append(string.Format("{0:X2}", b1[j]));
+                }
+            }
+
+            var header = Cangddzcszrbt1v7Service.GetAll(new Sql("select * from CANGDDZCSZRBT7")).FirstOrDefault(i => i.XYID == _selectedCandaItem && i.XXID == _currentItem.ID);
+
+            List<string> datasegs = MessageHelper.SplitHexString($"{builder}", 2);//计算指令数据个数
+
+
+            var ljcs = Convert.ToString(header.LJJS).PadLeft(3, '0');
+            List<string> segs3 = MessageHelper.SplitHexString($"{header.JSBS}{ljcs}", 2);//计算指令循环次数
+            ljcs = string.Join("", segs3);
+            var csfhzcd = (datasegs.Count + 6).ToString("X2").PadLeft(4, '0');
+
+            if (header != null)
+            {
+
+                var cd = (data.Count * 4 - 1).ToString("X2").PadLeft(4, '0');
+                var data1 = $"{csfhzcd}{header.SJB2}{header.SJB3}{header.SJB4}{header.SJB5}{header.SJB6}{header.SJB7}{builder}";
+                var data2 = $"{csfhzcd}{header.SJB2}{header.SJB3}{header.SJB4}{header.SJB5}{header.SJB6}{header.SJB7}{builder}";
+                List<string> stringarry3 = MessageHelper.SplitHexString(data2.Replace(" ", ""), 2);
+
+                int sum = 0;
+                foreach (string arrayElement in stringarry3)
+                {
+                    sum += Convert.ToInt16(arrayElement, 16);
+                }
+
+                sum &= 0xFF;
+                string stringsum = Convert.ToString(sum, 16).ToUpper().PadLeft(4, '0');
+                List<string> sumstring = MessageHelper.SplitHexString(stringsum, 2);
+
+
+                var data3 = data1 + sumstring[1].ToUpper();
+                var t = data3.Length % 16;
+
+                var segs = MessageHelper.SplitHexString(data3, 16);// 按照16个字符切割
+                int segs1 = segs.Count;//
+                _currentItem.ZLZB = "";
+                var zlzbysz = "";
+
+                for (var index = 0; index < segs.Count; index++)
+                {
+
+                    var seg = segs[index].PadRight(16, '0');
+                    var seg1 = segs[index].Length / 2;
+                    var xlid = "";
+                    if (index == 0)
+                    {
+                        xlid = $"{header.ID1}";
+                    }
+
+                    else if (index + 1 == segs1)
+                    {
+                        xlid = $"{header.ID3}";
+
+                    }
+                    else
+                    {
+                        xlid = $"{header.ID2}";
+                    }
+
+                    zlzbysz += $"{header.CANS}{seg1}{header.KSZT}{xlid}00{seg}";
                 }
                 List<string> sumstring2 = MessageHelper.SplitHexString(zlzbysz, 2);
 
