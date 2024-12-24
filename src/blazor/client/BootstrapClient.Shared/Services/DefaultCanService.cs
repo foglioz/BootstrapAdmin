@@ -2671,7 +2671,7 @@ class DefaultCanService : ICanService, IDisposable
                     _can1v7Service.Update(Can1v7Items);
 
                     //更新阳极点火时间
-                    //_canyjdhsjlogService.Update(Can8v7Items);
+                    _canyjdhsjlogService.Update(Can1v7Items);
 
 
                     //存储历史LOG记录

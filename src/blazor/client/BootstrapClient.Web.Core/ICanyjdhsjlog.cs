@@ -59,7 +59,7 @@ public interface ICanyjdhsjlog
     /// 
     /// </summary>
     /// <param name="items"></param>
-    void Update(List<Can8v7Entity> items);
+    void Update(List<Can1v7Entity> items);
 
 
     /// <summary>
@@ -68,5 +68,5 @@ public interface ICanyjdhsjlog
     /// <param name="count"></param>
     /// <param name="itemsyjdhsjlog"></param>
     /// <returns></returns>
-    bool TryTake(int count, out List<CanyjdhsjlogEntity> itemsitemsyjdhsjlog);
+    bool TryTake(int count, out List<CanyjdhsjlogEntity> itemsyjdhsjlog);
 }

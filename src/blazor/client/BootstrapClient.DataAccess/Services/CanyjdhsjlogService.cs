@@ -110,22 +110,23 @@ internal class CanyjdhsjlogService : ICanyjdhsjlog
         return db.FirstOrDefault<CanyjdhsjlogEntity>("select top 1 * from CANYJDHLOG where ZLDH = @0 and ZLZB='返回指令：'and FHZ IS NOT NULL and XYID =@1 order by TIME desc", zldh, xyid);
     }
 
-    public void Update(List<Can8v7Entity> items)
+    public void Update(List<Can1v7Entity> items)
     {
         using var db = DBManager.CreateClient();
         List<string> sqls = [];
 
 
-        for (var index = 0; index < items.Count; index++)
+        //for (var index = 73; index < items.Count; index++)
+        for (var index = 73; index < 74; index++)
         {
             var item = items[index];
 
 
-            sqls.Add($"update CANYJDHLOG set MBZ ='{item.GCZ}' , Time='{item.Time:yyy-MM-dd HH:mm:ss}' where ID='11' and XYID = {item.XYID} and CSDH = {item.CSDH}");
+            sqls.Add($"update CANYJDHLOG set GXZ ='{item.GCZ}' , Time='{item.Time:yyy-MM-dd HH:mm:ss}' where ID=(SELECT MAX(ID)as ID FROM CANYJDHLOG) and  XYID = '{item.XYID}' and CSDH = '{item.CSDH}'");
 
 
 
-            if (sqls.Count == 2)
+            if (sqls.Count == 10)
             {
                 db.Execute(string.Join(';', sqls));
                 sqls.Clear();

@@ -81,7 +81,7 @@ class DatabaseTaskService(IDBManager dbManager, ICan11v1 can11V1, ICanlog1 canlo
                     using var db = dbManager.CreateClient();
                     db.InsertBatch(items2v5);
                 }
-                if (canyjdhsjlog.TryTake(10, out List<CanyjdhsjlogEntity> itemsyjdhsjlog))
+                if (canyjdhsjlog.TryTake(1, out List<CanyjdhsjlogEntity> itemsyjdhsjlog))
                 {
                     using var db = dbManager.CreateClient();
                     db.InsertBatch(itemsyjdhsjlog);
