@@ -171,6 +171,12 @@
                                 <Button Text=@Localizer["ExeTipText40"] class="ms-3" Color="Color.Danger" OnClick="OnClickClean"></Button></div>
                         </div>
                         <div class="col-12">
+                            <div>
+                                <span>@Localizer["ExeTipText41"]@CanService.TimeoutCount@Localizer["ExeTipText42"]</span>
+                                <Button Text=@Localizer["ExeTipText43"] class="ms-3" Color="Color.Danger" OnClick="OnResetTimeout"></Button>
+                            </div>
+                        </div>
+                        <div class="col-12">
                             <Console Items="_logMessages" ShowAutoScroll="true">
                                 <ItemTemplate>
                                     @RenderItem(context)

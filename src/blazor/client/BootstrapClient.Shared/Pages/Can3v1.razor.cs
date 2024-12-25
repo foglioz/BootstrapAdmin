@@ -348,6 +348,8 @@ public partial class Can3v1
 
     private void OnClickClean() => CanService.Clear();
 
+    private void OnResetTimeout() => CanService.ResetTimeout();
+
     private string _showValue = "";
 
     private Task UpdateLJ(bool v)

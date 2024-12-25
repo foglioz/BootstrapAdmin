@@ -116,7 +116,10 @@
     "ExeTipText37": "轮询停止",
     "ExeTipText38": "队列内待发送数量：",
     "ExeTipText39": "条",
-    "ExeTipText40": "清除队列"
+    "ExeTipText40": "清除队列",
+    "ExeTipText41": "接收超时数量：",
+    "ExeTipText42": "次",
+    "ExeTipText43": "归零"
 
 
 

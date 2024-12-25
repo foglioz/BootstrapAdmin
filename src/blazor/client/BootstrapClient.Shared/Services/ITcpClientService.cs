@@ -48,6 +48,16 @@ public interface ITcpClientService : IDisposable
     byte[] ReadExactly(int length);
 
     /// <summary>
+    /// 获得/设置 超时计数器数值
+    /// </summary>
+    long TimeoutCount { get; }
+
+    /// <summary>
+    /// 超时计数器归零方法
+    /// </summary>
+    void ResetTimeout();
+
+    /// <summary>
     /// 关闭连接方法
     /// </summary>
     void Close();

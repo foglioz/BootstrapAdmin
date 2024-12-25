@@ -69,4 +69,14 @@ public interface ICanService
     /// 
     /// </summary>
     long Count { get; }
+
+    /// <summary>
+    /// 获得/设置 超时计数器数值
+    /// </summary>
+    long TimeoutCount { get; }
+
+    /// <summary>
+    /// 超时计数器归零方法
+    /// </summary>
+    void ResetTimeout();
 }
