@@ -44,6 +44,12 @@ public interface ICanlog1v8
     /// </summary>
     /// <returns></returns>
     bool DeleteAll();
-
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="count"></param>
+    /// <param name="itemslog1v8"></param>
+    /// <returns></returns>
+    bool TryTake(int count, out List<Canlog1v8Entity> itemslog1v8);
 
 }

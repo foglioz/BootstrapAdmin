@@ -78,7 +78,7 @@ public partial class Can3v1
     [NotNull]
     private Table<Can3v1Entity>? TableCan3v1 { get; set; }
 
-    private List<Can3v1Entity> _items = [];
+    private List<Can3v1Entity> _items = new();
 
     private Can3v1Entity? _currentItem;
 
@@ -200,6 +200,8 @@ public partial class Can3v1
             _canda3Items.AddRange(ppcuitems);
             _selectedCanda3Item = ppcuitems.First();
         }
+
+
 
         var groups = Canlanpz1Service.GetAll().Select(i => new SelectedItem(i.CANPFZ.ToString(), $"{i.CANIP}")).DistinctBy(i => i.Value);
 
@@ -504,10 +506,10 @@ public partial class Can3v1
 
         }
 
-        else if (zlcd == "81")
+        else if (zlcd == "88")
         {
             var ljcs = Convert.ToString(_currentItem.ZLLJCS, 16).PadLeft(2, '0');
-            var message = _currentItem.ZLCD + " " + _currentItem.CANID + " " + ljcs + " " + _currentItem.ZLDM;
+            var message = _currentItem.ZLCD + " " + _currentItem.CANID  + " " + _currentItem.ZLDM;
 
             if (!string.IsNullOrEmpty(_currentItem.ZLSJ))
             {
@@ -524,18 +526,7 @@ public partial class Can3v1
                 message = $"{message} {string.Join(" ", padding)}";
             }
 
-            //List<string> stringarry2 = MessageHelper.SplitHexString(message.Replace(" ", ""), 4);
-
-            //int sum = 0;
-            //foreach (string arrayElement in stringarry2)
-            //{
-            //    sum += Convert.ToInt32(arrayElement, 16);
-            //}
-            //sum = ~sum;
-            //sum &= 0xFFFF;
-            //string stringsum = Convert.ToString(sum, 16).ToUpper().PadLeft(4, '0');
-            //List<string> sumstring = MessageHelper.SplitHexString(stringsum, 2);
-            //_value = message + " " + sumstring[0].ToUpper() + " " + sumstring[1].ToUpper();
+           
             _value = message;
 
         }

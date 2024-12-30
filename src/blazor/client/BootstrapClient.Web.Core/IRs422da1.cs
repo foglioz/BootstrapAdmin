@@ -36,4 +36,10 @@ public interface IRs422da1
     /// </summary>
     /// <returns></returns>
     List<Rs422da1Entity> GetAll();
+    /// <summary>
+    /// 获得 全部数据
+    /// </summary>
+    /// <param name="sql"></param>
+    /// <returns></returns>
+    List<Rs422da1Entity> GetAllYX(Sql sql);
 }

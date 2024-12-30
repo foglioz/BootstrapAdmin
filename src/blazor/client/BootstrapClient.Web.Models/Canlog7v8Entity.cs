@@ -43,42 +43,7 @@ public class Canlog7v8Entity
     [Display(Name = "数据长度")]
     [AutoGenerateColumn(Sortable = true)]
     public string? DataLen { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "遥测分类号")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? TMT { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "遥测请求指令计数")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? D1 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "正确指令计数")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? D2_1 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "错误指令计数")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? D2_2 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "最近执行指令码")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? D3 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "备份数据接收计数")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? D4 { get; set; }
+
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
@@ -313,7 +278,6 @@ public class Canlog7v8Entity
     [Display(Name = "异或校验和")]
     [AutoGenerateColumn(Sortable = true)]
     public string? W153 { get; set; }
-
 
 
 

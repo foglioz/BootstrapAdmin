@@ -112,7 +112,7 @@ public class Canlog4v9Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "主主默认支路")]
+    [Display(Name = "主份阴极默认支路")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT308 { get; set; }
     /// <summary>
@@ -142,7 +142,7 @@ public class Canlog4v9Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "备备默认支路")]
+    [Display(Name = "备份阴极默认支路")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT313 { get; set; }
     /// <summary>

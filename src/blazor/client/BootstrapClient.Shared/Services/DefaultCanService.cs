@@ -67,6 +67,7 @@ class DefaultCanService : ICanService, IDisposable
     private readonly ICan8v5 _can8v5Service;
     private readonly ICan8v6 _can8v6Service;
     private readonly ICan8v7 _can8v7Service;
+    private readonly ICan8v8 _can8v8Service;
     private readonly ICan8v9 _can8v9Service;
     private readonly ICan9v1 _can9v1Service;
     private readonly ICan9v2 _can9v2Service;
@@ -80,6 +81,9 @@ class DefaultCanService : ICanService, IDisposable
     private readonly ICan12v7 _can12v7Service;
     private readonly ICan12v8 _can12v8Service;
     private readonly ICan12v9 _can12v9Service;
+
+    private readonly ICan13v9 _can13v9Service;
+
     private readonly ICanlog1 _canlog1Service;
     private readonly ICanlog1v2 _canlog1v2Service;
     private readonly ICanlog1v3 _canlog1v3Service;
@@ -114,6 +118,7 @@ class DefaultCanService : ICanService, IDisposable
     private readonly ICanlog5v5 _canlog5v5Service;
     private readonly ICanlog5v6 _canlog5v6Service;
     private readonly ICanlog5v7 _canlog5v7Service;
+    private readonly ICanlog5v8 _canlog5v8Service;
     private readonly ICanlog5v9 _canlog5v9Service;
     private readonly ICanlog6v5 _canlog6v5Service;
     private readonly ICanlog7 _canlog7Service;
@@ -126,7 +131,7 @@ class DefaultCanService : ICanService, IDisposable
     private readonly ICanlog8 _canlog8Service;
     private readonly ICanlog8v7 _canlog8v7Service;
     private readonly ICanlog8v9 _canlog8v9Service;
-
+    private readonly ICanlog9v9 _canlog9v9Service;
 
     private readonly List<Cangzpz1Entity> _gzItems = [];
     private List<CanyjdhsjlogEntity> CanyjdhsjlogItems = [];
@@ -165,6 +170,7 @@ class DefaultCanService : ICanService, IDisposable
     private List<Can8v5Entity> Can8v5Items = [];
     private List<Can8v6Entity> Can8v6Items = [];
     private List<Can8v7Entity> Can8v7Items = [];
+    private List<Can8v8Entity> Can8v8Items = [];
     private List<Can8v9Entity> Can8v9Items = [];
     private List<Can9v1Entity> Can9v1Items = [];
     private List<Can9v2Entity> Can9v2Items = [];
@@ -178,12 +184,13 @@ class DefaultCanService : ICanService, IDisposable
     private List<Can12v7Entity> Can12v7Items = [];
     private List<Can12v8Entity> Can12v8Items = [];
     private List<Can12v9Entity> Can12v9Items = [];
+    private List<Can13v9Entity> Can13v9Items = [];
 
     private readonly ILogger<DefaultCanService> _logger;
 
     private readonly DefaultGZService<Can1v3Entity> _gzService;
 
-    public DefaultCanService(ICan11v1 log, ICanyjdhsjlog canyjdhsjlogService, ICan1v1 can1v1Service, ICan1v2 can1v2Service, ICan1v3 can1v3Service, ICan1v4 can1v4Service, ICan1v5 can1v5Service, ICan1v6 can1v6Service, ICan1v7 can1v7Service, ICan1v8 can1v8Service, ICan1v9 can1v9Service, ICangzpz1 gzService, ICan6v1 can6v1Service, ICan6v3 can6v3Service, ICan6v5 can6v5Service, ICan6v7 can6v7Service, ICan6v9 can6v9Service, ICan7v1 can7v1Service, ICan7v2 can7v2Service, ICan7v5 can7v5Service, ICan7v9 can7v9Service, ICan2v1 can2v1Service, ICan2v2 can2v2Service, ICan2v3 can2v3Service, ICan2v4 can2v4Service, ICan2v5 can2v5Service, ICan2v6 can2v6Service, ICan2v7 can2v7Service, ICan2v8 can2v8Service, ICan2v9 can2v9Service, ICan8v1 can8v1Service, ICan8v2 can8v2Service, ICan8v3 can8v3Service, ICan8v5 can8v5Service, ICan8v6 can8v6Service, ICan8v7 can8v7Service, ICan8v9 can8v9Service, ICan9v1 can9v1Service, ICan9v2 can9v2Service, ICan9v5 can9v5Service, ICan10v1 can10v1Service, ICan10v9 can10v9Service, ICan12v1 can12v1Service, ICan12v2 can12v2Service, ICan12v5 can12v5Service, ICan12v6 can12v6Service, ICan12v7 can12v7Service, ICan12v8 can12v8Service, ICan12v9 can12v9Service, ICanlog1 canlog1Service, ICanlog1v2 canlog1v2Service, ICanlog1v3 canlog1v3Service, ICanlog1v4 canlog1v4Service, ICanlog1v5 canlog1v5Service, ICanlog1v6 canlog1v6Service, ICanlog1v7 canlog1v7Service, ICanlog1v8 canlog1v8Service, ICanlog1v9 canlog1v9Service, ICanlog2 canlog2Service, ICanlog2v3 canlog2v3Service, ICanlog2v4 canlog2v4Service, ICanlog2v5 canlog2v5Service, ICanlog2v7 canlog2v7Service, ICanlog2v9 canlog2v9Service, ICanlog3 canlog3Service, ICanlog3v2 canlog3v2Service, ICanlog3v5 canlog3v5Service, ICanlog3v9 canlog3v9Service, ICanlog4 canlog4Service, ICanlog4v2 canlog4v2Service, ICanlog4v3 canlog4v3Service, ICanlog4v5 canlog4v5Service, ICanlog4v6 canlog4v6Service, ICanlog4v7 canlog4v7Service, ICanlog4v8 canlog4v8Service, ICanlog4v9 canlog4v9Service, ICanlog5 canlog5Service, ICanlog5v2 canlog5v2Service, ICanlog5v3 canlog5v3Service, ICanlog5v5 canlog5v5Service, ICanlog5v6 canlog5v6Service, ICanlog5v7 canlog5v7Service, ICanlog5v9 canlog5v9Service, ICanlog6v5 canlog6v5Service, ICanlog7 canlog7Service, ICanlog7v2 canlog7v2Service, ICanlog7v5 canlog7v5Service, ICanlog7v6 canlog7v6Service, ICanlog7v8 canlog7v8Service, ICanlog7v9 canlog7v9Service, ICanlog8 canlog8Service, ICanlog8v7 canlog8v7Service, ICanlog8v9 canlog8v9Service, ILogger<DefaultCanService> logger, DefaultGZService<Can1v3Entity> gz2Service)
+    public DefaultCanService(ICan11v1 log, ICanyjdhsjlog canyjdhsjlogService, ICan1v1 can1v1Service, ICan1v2 can1v2Service, ICan1v3 can1v3Service, ICan1v4 can1v4Service, ICan1v5 can1v5Service, ICan1v6 can1v6Service, ICan1v7 can1v7Service, ICan1v8 can1v8Service, ICan1v9 can1v9Service, ICangzpz1 gzService, ICan6v1 can6v1Service, ICan6v3 can6v3Service, ICan6v5 can6v5Service, ICan6v7 can6v7Service, ICan6v9 can6v9Service, ICan7v1 can7v1Service, ICan7v2 can7v2Service, ICan7v5 can7v5Service, ICan7v9 can7v9Service, ICan2v1 can2v1Service, ICan2v2 can2v2Service, ICan2v3 can2v3Service, ICan2v4 can2v4Service, ICan2v5 can2v5Service, ICan2v6 can2v6Service, ICan2v7 can2v7Service, ICan2v8 can2v8Service, ICan2v9 can2v9Service, ICan8v1 can8v1Service, ICan8v2 can8v2Service, ICan8v3 can8v3Service, ICan8v5 can8v5Service, ICan8v6 can8v6Service, ICan8v7 can8v7Service, ICan8v8 can8v8Service, ICan8v9 can8v9Service, ICan9v1 can9v1Service, ICan9v2 can9v2Service, ICan9v5 can9v5Service, ICan10v1 can10v1Service, ICan10v9 can10v9Service, ICan12v1 can12v1Service, ICan12v2 can12v2Service, ICan12v5 can12v5Service, ICan12v6 can12v6Service, ICan12v7 can12v7Service, ICan12v8 can12v8Service, ICan12v9 can12v9Service, ICan13v9 can13v9Service, ICanlog1 canlog1Service, ICanlog1v2 canlog1v2Service, ICanlog1v3 canlog1v3Service, ICanlog1v4 canlog1v4Service, ICanlog1v5 canlog1v5Service, ICanlog1v6 canlog1v6Service, ICanlog1v7 canlog1v7Service, ICanlog1v8 canlog1v8Service, ICanlog1v9 canlog1v9Service, ICanlog2 canlog2Service, ICanlog2v3 canlog2v3Service, ICanlog2v4 canlog2v4Service, ICanlog2v5 canlog2v5Service, ICanlog2v7 canlog2v7Service, ICanlog2v9 canlog2v9Service, ICanlog3 canlog3Service, ICanlog3v2 canlog3v2Service, ICanlog3v5 canlog3v5Service, ICanlog3v9 canlog3v9Service, ICanlog4 canlog4Service, ICanlog4v2 canlog4v2Service, ICanlog4v3 canlog4v3Service, ICanlog4v5 canlog4v5Service, ICanlog4v6 canlog4v6Service, ICanlog4v7 canlog4v7Service, ICanlog4v8 canlog4v8Service, ICanlog4v9 canlog4v9Service, ICanlog5 canlog5Service, ICanlog5v2 canlog5v2Service, ICanlog5v3 canlog5v3Service, ICanlog5v5 canlog5v5Service, ICanlog5v6 canlog5v6Service, ICanlog5v7 canlog5v7Service, ICanlog5v8 canlog5v8Service, ICanlog5v9 canlog5v9Service, ICanlog6v5 canlog6v5Service, ICanlog7 canlog7Service, ICanlog7v2 canlog7v2Service, ICanlog7v5 canlog7v5Service, ICanlog7v6 canlog7v6Service, ICanlog7v8 canlog7v8Service, ICanlog7v9 canlog7v9Service, ICanlog8 canlog8Service, ICanlog8v7 canlog8v7Service, ICanlog8v9 canlog8v9Service, ICanlog9v9 canlog9v9Service, ILogger<DefaultCanService> logger, DefaultGZService<Can1v3Entity> gz2Service)
     {
         _logger = logger;
         _log1 = log;
@@ -221,6 +228,7 @@ class DefaultCanService : ICanService, IDisposable
         _can8v5Service = can8v5Service;
         _can8v6Service = can8v6Service;
         _can8v7Service = can8v7Service;
+        _can8v8Service = can8v8Service;
         _can8v9Service = can8v9Service;
         _can9v1Service = can9v1Service;
         _can9v2Service = can9v2Service;
@@ -234,6 +242,7 @@ class DefaultCanService : ICanService, IDisposable
         _can12v7Service = can12v7Service;
         _can12v8Service = can12v8Service;
         _can12v9Service = can12v9Service;
+        _can13v9Service = can13v9Service;
 
         _canlog1Service = canlog1Service;
         _canlog1v2Service = canlog1v2Service;
@@ -270,6 +279,7 @@ class DefaultCanService : ICanService, IDisposable
         _canlog5v5Service = canlog5v5Service;
         _canlog5v6Service = canlog5v6Service;
         _canlog5v7Service = canlog5v7Service;
+        _canlog5v8Service = canlog5v8Service;
         _canlog5v9Service = canlog5v9Service;
         _canlog6v5Service = canlog6v5Service;
         _canlog7Service = canlog7Service;
@@ -282,7 +292,7 @@ class DefaultCanService : ICanService, IDisposable
         _canlog8Service = canlog8Service;
         _canlog8v7Service = canlog8v7Service;
         _canlog8v9Service = canlog8v9Service;
-
+        _canlog9v9Service = canlog9v9Service;
 
         _gzItems.AddRange(gzService.GetAll(new PetaPoco.Sql("select * from CANGZPZ")).Where(i => i.YXX));
 
@@ -320,6 +330,7 @@ class DefaultCanService : ICanService, IDisposable
         Can8v5Items = _can8v5Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX2V5"));//Can8v5 遥测查询包2 C8
         Can8v6Items = _can8v6Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX2V6"));//Can8v5 遥测查询包2 C8
         Can8v7Items = _can8v7Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX2V7"));//Can8v5 遥测查询包2 C8
+        Can8v8Items = _can8v8Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX2V8"));//Can8v5 遥测查询包2 C8
         Can8v9Items = _can8v9Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX2V9"));//Can8v5 遥测查询包2 C8
         Can9v1Items = _can9v1Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX3"));//Can9v1 遥测查询包3 C9
         Can9v2Items = _can9v2Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX3V2"));//Can9v1 遥测查询包3 C9
@@ -334,6 +345,7 @@ class DefaultCanService : ICanService, IDisposable
         Can12v7Items = _can12v7Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX4V7"));//Can12v6 标定包 CA
         Can12v8Items = _can12v8Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX4V8"));//Can12v8 标定包 CA
         Can12v9Items = _can12v9Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX4V9"));//Can12v9 标定包 CA
+        Can13v9Items = _can13v9Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX5V9"));//Can13v9 标定包 CC
 
         CanyjdhsjlogItems = _canyjdhsjlogService.GetAll(new PetaPoco.Sql("select * from CANYJDHLOG"));//存储阳极点火时间LOG
 
@@ -542,6 +554,8 @@ class DefaultCanService : ICanService, IDisposable
             if (item.FHCD > 0)
             {
                 var receiveData = client.ReadExactly(item.FHCD);
+                var zldh = "";
+                var zldhysz = item.ZLDH;
                 TimeoutCount = client.TimeoutCount;
 
                 // 解包
@@ -570,33 +584,12 @@ class DefaultCanService : ICanService, IDisposable
                     }
 
                     var binDataString = data.ToString();
-                    var zldh = "";
+
                     var apid16 = "";
                     var apidysz = "";
 
-                    if (fsid == "8")
-                    {
 
-                        apidysz = me2.Substring(14, 2); //用来区分数据包返回值属于APID 单帧
-
-
-                        if (apidysz == "FE")
-                        {
-
-                            zldh = $"APID_00{me2.Substring(14, 2)}";
-                        }
-                        else if (apidysz == "FD")
-                        {
-                            zldh = $"APID_00{me2.Substring(14, 2)}";
-                        }
-                        else
-                        {
-                            zldh = $"APID_00FF";
-
-                        }
-
-                    }
-                    else if (fsid == "9")
+                    if (fsid == "9")
                     {
                         apidysz = me2.Substring(16, 2); //用来区分数据包返回值属于APID 单帧
                         if (apidysz == "C0" || apidysz == "C3" || apidysz == "C4" || apidysz == "C7" || apidysz == "C8" || apidysz == "C9" || apidysz == "CA" || apidysz == "CC")
@@ -656,26 +649,45 @@ class DefaultCanService : ICanService, IDisposable
                     }
                     //获取帧ID1 ~ ID0   单帧 00
 
-
-
-                    _log1.SaveAsync(new Can11v1Entity()//存储返回数据
+                    if (fsid == "8")
                     {
-                        TIME = DateTime.Now,
-                        YID = item.ID,
-                        ZLDH = zldh,
-                        ZLMC = item.ZLMC,
-                        CANJK = $"{entry.CANMC} {entry.CANIP}:{entry.CANPORT}",
-                        ZLZB = $"返回指令：",
-                        FHZ = message,
-                        FHCD = item.FHCD,
-                        XYID = item.XYBH,
-                        YHID = $"1"//获取发送用户id
-                    });
 
+                        _log1.SaveAsync(new Can11v1Entity()//存储返回数据
+                        {
+                            TIME = DateTime.Now,
+                            YID = item.ID,
+                            ZLDH = item.ZLDH,
+                            ZLMC = item.ZLMC,
+                            CANJK = $"{entry.CANMC} {entry.CANIP}:{entry.CANPORT}",
+                            ZLZB = $"返回指令：",
+                            FHZ = message,
+                            FHCD = item.FHCD,
+                            XYID = item.XYBH,
+                            YHID = $"1"//获取发送用户id
+                        });
+
+                    }
+                    else
+                    {
+                        _log1.SaveAsync(new Can11v1Entity()//存储返回数据
+                        {
+                            TIME = DateTime.Now,
+                            YID = item.ID,
+                            ZLDH = zldh,
+                            ZLMC = item.ZLMC,
+                            CANJK = $"{entry.CANMC} {entry.CANIP}:{entry.CANPORT}",
+                            ZLZB = $"返回指令：",
+                            FHZ = message,
+                            FHCD = item.FHCD,
+                            XYID = item.XYBH,
+                            YHID = $"1"//获取发送用户id
+                        });
+
+                    }
                     //lastMessage = message;
                     // 解包
                     //_ = Task.Run(() => UnpackageMessage(message.Replace(" ", "")));//异步解包
-                    UnpackageMessage(message.Replace(" ", ""));//同步解包
+                    UnpackageMessage(message.Replace(" ", ""), zldhysz);//同步解包
 
                 }
             }
@@ -683,7 +695,7 @@ class DefaultCanService : ICanService, IDisposable
     }
 
 
-    private void UnpackageMessage(string message)
+    private void UnpackageMessage(string message, string zldhysz)
     {
 
         //获取实时显示C0 
@@ -754,6 +766,8 @@ class DefaultCanService : ICanService, IDisposable
         //获取实时显示C8
         var can8v7Item = Can8v7Items.Last();
         //获取实时显示C8
+        var can8v8Item = Can8v8Items.Last();
+        //获取实时显示C8
         var can8v9Item = Can8v9Items.Last();
         //获取实时显示C9
         var can9v2Item = Can9v2Items.Last();
@@ -776,6 +790,8 @@ class DefaultCanService : ICanService, IDisposable
         var can12v8Item = Can12v8Items.Last();
         //获取实时显示CA
         var can12v9Item = Can12v9Items.Last();
+        //获取实时显示CC
+        var can13v9Item = Can13v9Items.Last();
 
 
         //获取帧ID1 ~ ID0   单帧 00
@@ -832,16 +848,15 @@ class DefaultCanService : ICanService, IDisposable
         //根据选择协议执行 20241010
         var fsid = _xybh;
 
+
         if (fsid == "8")//C1 工作APIID 巡检包 C1
         {
-            //获取实时显示C0 
-            var can10v1Item = Can10v1Items.Last();
-            //获取协议ID
-            var xyid1c1 = can10v1Item.XYID;
-            apidysz = me2.Substring(14, 2); //用来区分数据包返回值属于APID 单帧
+
+            //apidysz = me2.Substring(14, 2); //用来区分数据包返回值属于APID 单帧
 
 
-            if (apidysz == "FE")//查询包1
+
+            if (zldhysz == "APID_00FE")//查询包1
             {
                 if (binDataString.Length < (can2v8Item.bitsLength + can2v8Item.bitsStart))
                 {
@@ -851,9 +866,10 @@ class DefaultCanService : ICanService, IDisposable
                 foreach (var item in Can2v8Items)
                 {
                     var a1 = binDataString.Substring(item.bitsStart, item.bitsLength);
+                    var a2 = "";//判断符号位
                     string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
                     item.YSZ16 = ysz16;
-                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID);
+                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID, a2);
                     if (item.SFGZ == true)//是否时关注
                     {
                         if (item.GZZ != gcz)//根据锁定值来判断
@@ -961,7 +977,7 @@ class DefaultCanService : ICanService, IDisposable
 
 
             }
-            else if (apidysz == "FD")//标定参数
+            else if (zldhysz == "APID_00FD")//标定参数
             {
                 if (binDataString.Length < (can12v8Item.bitsLength + can12v8Item.bitsStart))
                 {
@@ -971,9 +987,10 @@ class DefaultCanService : ICanService, IDisposable
                 foreach (var item in Can12v8Items)
                 {
                     var a1 = binDataString.Substring(item.bitsStart, item.bitsLength);
+                    var a2 = "";//判断符号位
                     string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
                     item.YSZ16 = ysz16;
-                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID);
+                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID, a2);
                     if (item.SFGZ == true)//是否时关注
                     {
                         if (item.GZZ != gcz)//根据锁定值来判断
@@ -1005,53 +1022,48 @@ class DefaultCanService : ICanService, IDisposable
                 //存储历史LOG记录
 
                 Canlog7v8Entity log = new();
-                log.APID_00FD = Can12v8Items[0].GCZ;
+                log.APID_00FD = $"FD";
                 log.DataLen = Can12v8Items[1].GCZ;
-                log.TMT = Can12v8Items[2].GCZ;
-                log.D1 = Can12v8Items[3].GCZ;
-                log.D2_1 = Can12v8Items[4].GCZ;
-                log.D2_2 = Can12v8Items[5].GCZ;
-                log.D3 = Can12v8Items[6].GCZ;
-                log.D4 = Can12v8Items[7].GCZ;
-                log.W1W2W3W4 = Can12v8Items[8].GCZ;
-                log.W5W6W7W8 = Can12v8Items[9].GCZ;
-                log.W9W10W11W12 = Can12v8Items[10].GCZ;
-                log.W13W14W15W16 = Can12v8Items[11].GCZ;
-                log.W17W18W19W20 = Can12v8Items[12].GCZ;
-                log.W21W22W23W24 = Can12v8Items[13].GCZ;
-                log.W25W26W27W28 = Can12v8Items[14].GCZ;
-                log.W29W30W31W32 = Can12v8Items[15].GCZ;
-                log.W33W34W35W36 = Can12v8Items[16].GCZ;
-                log.W37W38W39W40 = Can12v8Items[17].GCZ;
-                log.W41W42W43W44 = Can12v8Items[18].GCZ;
-                log.W45W46W47W48 = Can12v8Items[19].GCZ;
-                log.W49W50W51W52 = Can12v8Items[20].GCZ;
-                log.W53W54W55W56 = Can12v8Items[21].GCZ;
-                log.W57W58W59W60 = Can12v8Items[22].GCZ;
-                log.W61W62W63W64 = Can12v8Items[23].GCZ;
-                log.W65W66W67W68 = Can12v8Items[24].GCZ;
-                log.W69W70W71W72 = Can12v8Items[25].GCZ;
-                log.W73W74W75W76 = Can12v8Items[26].GCZ;
-                log.W77W78W79W80 = Can12v8Items[27].GCZ;
-                log.W81W82W83W84 = Can12v8Items[28].GCZ;
-                log.W85W86W87W88 = Can12v8Items[29].GCZ;
-                log.W89W90W91W92 = Can12v8Items[30].GCZ;
-                log.W93W94W95W96 = Can12v8Items[31].GCZ;
-                log.W97W98W99W100 = Can12v8Items[32].GCZ;
-                log.W101W102W103W104 = Can12v8Items[33].GCZ;
-                log.W105W106W107W108 = Can12v8Items[34].GCZ;
-                log.W109W110W111W112 = Can12v8Items[35].GCZ;
-                log.W113W114W115W116 = Can12v8Items[36].GCZ;
-                log.W117W118W119W120 = Can12v8Items[37].GCZ;
-                log.W121W122W123W124 = Can12v8Items[38].GCZ;
-                log.W125W126W127W128 = Can12v8Items[39].GCZ;
-                log.W129W130W131W132 = Can12v8Items[40].GCZ;
-                log.W133W134W135W136 = Can12v8Items[41].GCZ;
-                log.W137W138W139W140 = Can12v8Items[42].GCZ;
-                log.W141W142W143W144 = Can12v8Items[43].GCZ;
-                log.W145W146W147W148 = Can12v8Items[44].GCZ;
-                log.W149W150W151W152 = Can12v8Items[45].GCZ;
-                log.W153 = Can12v8Items[46].GCZ;
+                log.W1W2W3W4 = Can12v8Items[2].GCZ;
+                log.W5W6W7W8 = Can12v8Items[3].GCZ;
+                log.W9W10W11W12 = Can12v8Items[4].GCZ;
+                log.W13W14W15W16 = Can12v8Items[5].GCZ;
+                log.W17W18W19W20 = Can12v8Items[6].GCZ;
+                log.W21W22W23W24 = Can12v8Items[7].GCZ;
+                log.W25W26W27W28 = Can12v8Items[8].GCZ;
+                log.W29W30W31W32 = Can12v8Items[9].GCZ;
+                log.W33W34W35W36 = Can12v8Items[10].GCZ;
+                log.W37W38W39W40 = Can12v8Items[11].GCZ;
+                log.W41W42W43W44 = Can12v8Items[12].GCZ;
+                log.W45W46W47W48 = Can12v8Items[13].GCZ;
+                log.W49W50W51W52 = Can12v8Items[14].GCZ;
+                log.W53W54W55W56 = Can12v8Items[15].GCZ;
+                log.W57W58W59W60 = Can12v8Items[16].GCZ;
+                log.W61W62W63W64 = Can12v8Items[17].GCZ;
+                log.W65W66W67W68 = Can12v8Items[18].GCZ;
+                log.W69W70W71W72 = Can12v8Items[19].GCZ;
+                log.W73W74W75W76 = Can12v8Items[20].GCZ;
+                log.W77W78W79W80 = Can12v8Items[21].GCZ;
+                log.W81W82W83W84 = Can12v8Items[22].GCZ;
+                log.W85W86W87W88 = Can12v8Items[23].GCZ;
+                log.W89W90W91W92 = Can12v8Items[24].GCZ;
+                log.W93W94W95W96 = Can12v8Items[25].GCZ;
+                log.W97W98W99W100 = Can12v8Items[26].GCZ;
+                log.W101W102W103W104 = Can12v8Items[27].GCZ;
+                log.W105W106W107W108 = Can12v8Items[28].GCZ;
+                log.W109W110W111W112 = Can12v8Items[29].GCZ;
+                log.W113W114W115W116 = Can12v8Items[30].GCZ;
+                log.W117W118W119W120 = Can12v8Items[31].GCZ;
+                log.W121W122W123W124 = Can12v8Items[32].GCZ;
+                log.W125W126W127W128 = Can12v8Items[33].GCZ;
+                log.W129W130W131W132 = Can12v8Items[34].GCZ;
+                log.W133W134W135W136 = Can12v8Items[35].GCZ;
+                log.W137W138W139W140 = Can12v8Items[36].GCZ;
+                log.W141W142W143W144 = Can12v8Items[37].GCZ;
+                log.W145W146W147W148 = Can12v8Items[38].GCZ;
+                log.W149W150W151W152 = Can12v8Items[39].GCZ;
+                log.W153 = Can12v8Items[40].GCZ;
+
 
 
 
@@ -1059,7 +1071,121 @@ class DefaultCanService : ICanService, IDisposable
                 log.Time = DateTime.Now;
                 _canlog7v8Service.SaveAsync(log);
             }
-            else//遥测查询FF
+            else if (zldhysz == "APID_00F0")//标定参数
+            {
+                if (binDataString.Length < (can8v8Item.bitsLength + can8v8Item.bitsStart))
+                {
+                    return;
+                }
+
+                foreach (var item in Can8v8Items)
+                {
+                    var a1 = binDataString.Substring(item.bitsStart, item.bitsLength);
+                    var a2 = "";//判断符号位
+                    string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
+                    item.YSZ16 = ysz16;
+                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID, a2);
+                    if (item.SFGZ == true)//是否时关注
+                    {
+                        if (item.GZZ != gcz)//根据锁定值来判断
+                        {
+                            item.GCZ = gcz;
+                            item.GCZ2 = 2;
+                        }
+                        else
+                        {
+                            item.GCZ2 = 0;
+                        }
+                    }
+                    else
+                    {
+                        if (item.GCZ != gcz)//根据上一次值来判断
+                        {
+                            item.GCZ = gcz;
+                            item.GCZ2 = 1;
+                        }
+                        else
+                        {
+                            item.GCZ2 = 0;
+                        }
+                    }
+                    item.Time = DateTime.Now;
+                }
+                // 批量更新数据库
+                _can8v8Service.Update(Can8v8Items);
+                //存储历史LOG记录
+
+                Canlog5v8Entity log = new();
+
+                log.APID_00F0 = $"F0";
+                log.DhDl = Can8v8Items[1].GCZ;
+                log.W0W1 = Can8v8Items[2].GCZ;
+                log.W2W3 = Can8v8Items[3].GCZ;
+                log.W4W5 = Can8v8Items[4].GCZ;
+                log.W6W7 = Can8v8Items[5].GCZ;
+                log.W8W9 = Can8v8Items[6].GCZ;
+                log.W10W11 = Can8v8Items[7].GCZ;
+                log.W12W13 = Can8v8Items[8].GCZ;
+                log.W14W15 = Can8v8Items[9].GCZ;
+                log.W16 = Can8v8Items[10].GCZ;
+                log.W17W18 = Can8v8Items[11].GCZ;
+                log.W19 = Can8v8Items[12].GCZ;
+                log.W20_b7654 = Can8v8Items[13].GCZ;
+                log.W20_b3 = Can8v8Items[14].GCZ;
+                log.W20_b2 = Can8v8Items[15].GCZ;
+                log.W20_b10 = Can8v8Items[16].GCZ;
+                log.W21 = Can8v8Items[17].GCZ;
+                log.W22W23 = Can8v8Items[18].GCZ;
+                log.W24W25 = Can8v8Items[19].GCZ;
+                log.W26W27 = Can8v8Items[20].GCZ;
+                log.W28W29 = Can8v8Items[21].GCZ;
+                log.W30W31 = Can8v8Items[22].GCZ;
+                log.W32W33 = Can8v8Items[23].GCZ;
+                log.W34W35 = Can8v8Items[24].GCZ;
+                log.W36W37 = Can8v8Items[25].GCZ;
+                log.W38W39W40 = Can8v8Items[26].GCZ;
+                log.W41W42 = Can8v8Items[27].GCZ;
+                log.W43 = Can8v8Items[28].GCZ;
+                log.W44W45W46 = Can8v8Items[29].GCZ;
+                log.W47W48 = Can8v8Items[30].GCZ;
+                log.W49 = Can8v8Items[31].GCZ;
+                log.W50W51W52 = Can8v8Items[32].GCZ;
+                log.W53W54 = Can8v8Items[33].GCZ;
+                log.W55 = Can8v8Items[34].GCZ;
+                log.W56W57W58 = Can8v8Items[35].GCZ;
+                log.W59W60 = Can8v8Items[36].GCZ;
+                log.W61 = Can8v8Items[37].GCZ;
+                log.W62W63W64 = Can8v8Items[38].GCZ;
+                log.W65W66 = Can8v8Items[39].GCZ;
+                log.W67 = Can8v8Items[40].GCZ;
+                log.W68W69W70 = Can8v8Items[41].GCZ;
+                log.W71W72 = Can8v8Items[42].GCZ;
+                log.W73 = Can8v8Items[43].GCZ;
+                log.W74W75W76 = Can8v8Items[44].GCZ;
+                log.W77W78 = Can8v8Items[45].GCZ;
+                log.W79 = Can8v8Items[46].GCZ;
+                log.W80W81W82 = Can8v8Items[47].GCZ;
+                log.W83W84 = Can8v8Items[48].GCZ;
+                log.W85 = Can8v8Items[49].GCZ;
+                log.W86W87 = Can8v8Items[50].GCZ;
+                log.W88W89 = Can8v8Items[51].GCZ;
+                log.W90W91 = Can8v8Items[52].GCZ;
+                log.W92W93 = Can8v8Items[53].GCZ;
+                log.W94W95 = Can8v8Items[54].GCZ;
+                log.W96W97 = Can8v8Items[55].GCZ;
+                log.W98W99 = Can8v8Items[56].GCZ;
+                log.W100W101 = Can8v8Items[57].GCZ;
+                log.W102W103 = Can8v8Items[58].GCZ;
+                log.SUM = Can8v8Items[59].GCZ;
+
+
+
+
+
+                log.Time = DateTime.Now;
+                _canlog5v8Service.SaveAsync(log);
+            }
+            else if (zldhysz == "APID_00FF")//遥测查询FF
             {
                 if (binDataString.Length < (can1v8Item.bitsLength + can1v8Item.bitsStart))
                 {
@@ -1068,10 +1194,12 @@ class DefaultCanService : ICanService, IDisposable
 
                 foreach (var item in Can1v8Items)
                 {
+
                     var a1 = binDataString.Substring(item.bitsStart, item.bitsLength);
+                    var a2 = "";//判断符号位
                     string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
                     item.YSZ16 = ysz16;
-                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID);
+                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID, a2);
                     if (item.SFGZ == true)//是否时关注
                     {
                         if (item.GZZ != gcz)//根据锁定值来判断
@@ -1103,7 +1231,7 @@ class DefaultCanService : ICanService, IDisposable
                     {
                         ysz10dec = ysz10.ToString();
                     }
-                    else if (cllx == "21" || cllx == "31" || cllx == "29")
+                    else if (cllx == "21" || cllx == "31" || cllx == "29" || cllx == "211")
                     {
                         ysz10dec = $"{gcz}";
 
@@ -1123,299 +1251,226 @@ class DefaultCanService : ICanService, IDisposable
                 //存储历史LOG记录
 
                 Canlog1v8Entity log = new();
-                log.APID_00FF = Can1v8Items[0].GCZ;
-                log.TMT = Can1v8Items[1].GCZ;
-                log.D1 = Can1v8Items[2].GCZ;
-                log.D2_1 = Can1v8Items[3].GCZ;
-                log.D2_2 = Can1v8Items[4].GCZ;
-                log.D3 = Can1v8Items[5].GCZ;
-                log.D4 = Can1v8Items[6].GCZ;
-                log.W1W2 = Can1v8Items[7].GCZ;
-                log.W3W4 = Can1v8Items[8].GCZ;
-                log.W5W6 = Can1v8Items[9].GCZ;
-                log.W7W8 = Can1v8Items[10].GCZ;
-                log.W9W10 = Can1v8Items[11].GCZ;
-                log.W11W12 = Can1v8Items[12].GCZ;
-                log.W13W14 = Can1v8Items[13].GCZ;
-                log.W15W16 = Can1v8Items[14].GCZ;
-                log.W17 = Can1v8Items[15].GCZ;
-                log.W18_b7 = Can1v8Items[16].GCZ;
-                log.W18_b6 = Can1v8Items[17].GCZ;
-                log.W18_b5 = Can1v8Items[18].GCZ;
-                log.W18_b4 = Can1v8Items[19].GCZ;
-                log.W18_b3 = Can1v8Items[20].GCZ;
-                log.W18_b2 = Can1v8Items[21].GCZ;
-                log.W18_b1 = Can1v8Items[22].GCZ;
-                log.W18_b0 = Can1v8Items[23].GCZ;
-                log.W19_b7b4 = Can1v8Items[24].GCZ;
-                log.W19_b3b0 = Can1v8Items[25].GCZ;
-                log.W20 = Can1v8Items[26].GCZ;
-                log.W21 = Can1v8Items[27].GCZ;
-                log.W22_b7b4 = Can1v8Items[28].GCZ;
-                log.W22_b3b0 = Can1v8Items[29].GCZ;
-                log.W23_b7b4 = Can1v8Items[30].GCZ;
-                log.W23_b3b0 = Can1v8Items[31].GCZ;
-                log.W24 = Can1v8Items[32].GCZ;
-                log.W25 = Can1v8Items[33].GCZ;
-                log.W26_b7 = Can1v8Items[34].GCZ;
-                log.W26_b6 = Can1v8Items[35].GCZ;
-                log.W26_b5 = Can1v8Items[36].GCZ;
-                log.W26_b4 = Can1v8Items[37].GCZ;
-                log.W26_b3 = Can1v8Items[38].GCZ;
-                log.W26_b2 = Can1v8Items[39].GCZ;
-                log.W26_b1 = Can1v8Items[40].GCZ;
-                log.W26_b0 = Can1v8Items[41].GCZ;
-                log.W27_b7 = Can1v8Items[42].GCZ;
-                log.W27_b6 = Can1v8Items[43].GCZ;
-                log.W27_b5 = Can1v8Items[44].GCZ;
-                log.W27_b4 = Can1v8Items[45].GCZ;
-                log.W27_b3 = Can1v8Items[46].GCZ;
-                log.W27_b2 = Can1v8Items[47].GCZ;
-                log.W27_b1 = Can1v8Items[48].GCZ;
-                log.W27_b0 = Can1v8Items[49].GCZ;
-                log.W28W29 = Can1v8Items[50].GCZ;
-                log.W30W31 = Can1v8Items[51].GCZ;
-                log.W32W33 = Can1v8Items[52].GCZ;
-                log.W34W35 = Can1v8Items[53].GCZ;
-                log.W36W37 = Can1v8Items[54].GCZ;
-                log.W38W39 = Can1v8Items[55].GCZ;
-                log.W40W41 = Can1v8Items[56].GCZ;
-                log.W42W43 = Can1v8Items[57].GCZ;
-                log.W44_b7 = Can1v8Items[58].GCZ;
-                log.W44_b6 = Can1v8Items[59].GCZ;
-                log.W44_b5 = Can1v8Items[60].GCZ;
-                log.W44_b4 = Can1v8Items[61].GCZ;
-                log.W44_b3 = Can1v8Items[62].GCZ;
-                log.W44_b2 = Can1v8Items[63].GCZ;
-                log.W44_b1 = Can1v8Items[64].GCZ;
-                log.W44_b0 = Can1v8Items[65].GCZ;
-                log.W45_b7 = Can1v8Items[66].GCZ;
-                log.W45_b6 = Can1v8Items[67].GCZ;
-                log.W45_b5 = Can1v8Items[68].GCZ;
-                log.W45_b4 = Can1v8Items[69].GCZ;
-                log.W45_b3 = Can1v8Items[70].GCZ;
-                log.W45_b2 = Can1v8Items[71].GCZ;
-                log.W45_b1 = Can1v8Items[72].GCZ;
-                log.W45_b0 = Can1v8Items[73].GCZ;
-                log.W46_b7 = Can1v8Items[74].GCZ;
-                log.W46_b6 = Can1v8Items[75].GCZ;
-                log.W46_b5 = Can1v8Items[76].GCZ;
-                log.W46_b4 = Can1v8Items[77].GCZ;
-                log.W46_b3 = Can1v8Items[78].GCZ;
-                log.W46_b2 = Can1v8Items[79].GCZ;
-                log.W46_b1 = Can1v8Items[80].GCZ;
-                log.W46_b0 = Can1v8Items[81].GCZ;
-                log.W47_b7 = Can1v8Items[82].GCZ;
-                log.W47_b6 = Can1v8Items[83].GCZ;
-                log.W47_b5 = Can1v8Items[84].GCZ;
-                log.W47_b4 = Can1v8Items[85].GCZ;
-                log.W47_b3 = Can1v8Items[86].GCZ;
-                log.W47_b2 = Can1v8Items[87].GCZ;
-                log.W47_b1 = Can1v8Items[88].GCZ;
-                log.W47_b0 = Can1v8Items[89].GCZ;
-                log.W48_b7b6 = Can1v8Items[90].GCZ;
-                log.W48_b5b4 = Can1v8Items[91].GCZ;
-                log.W48_b3b2 = Can1v8Items[92].GCZ;
-                log.W48_b1 = Can1v8Items[93].GCZ;
-                log.W48_b0 = Can1v8Items[94].GCZ;
-                log.W49_b7 = Can1v8Items[95].GCZ;
-                log.W49_b6 = Can1v8Items[96].GCZ;
-                log.W49_b5 = Can1v8Items[97].GCZ;
-                log.W49_b4b3 = Can1v8Items[98].GCZ;
-                log.W49_b2b0 = Can1v8Items[99].GCZ;
-                log.W50_b7 = Can1v8Items[100].GCZ;
-                log.W50_b6 = Can1v8Items[101].GCZ;
-                log.W50_b5 = Can1v8Items[102].GCZ;
-                log.W50_b4 = Can1v8Items[103].GCZ;
-                log.W50_b3 = Can1v8Items[104].GCZ;
-                log.W50_b2 = Can1v8Items[105].GCZ;
-                log.W50_b1 = Can1v8Items[106].GCZ;
-                log.W50_b0 = Can1v8Items[107].GCZ;
-                log.W51_b7 = Can1v8Items[108].GCZ;
-                log.W51_b6 = Can1v8Items[109].GCZ;
-                log.W51_b5 = Can1v8Items[110].GCZ;
-                log.W51_b4 = Can1v8Items[111].GCZ;
-                log.W51_b3 = Can1v8Items[112].GCZ;
-                log.W51_b2 = Can1v8Items[113].GCZ;
-                log.W51_b1 = Can1v8Items[114].GCZ;
-                log.W51_b0 = Can1v8Items[115].GCZ;
-                log.W52_b7 = Can1v8Items[116].GCZ;
-                log.W52_b6 = Can1v8Items[117].GCZ;
-                log.W52_b5 = Can1v8Items[118].GCZ;
-                log.W52_b4 = Can1v8Items[119].GCZ;
-                log.W52_b3 = Can1v8Items[120].GCZ;
-                log.W52_b2 = Can1v8Items[121].GCZ;
-                log.W52_b1 = Can1v8Items[122].GCZ;
-                log.W52_b0 = Can1v8Items[123].GCZ;
-                log.W53_b7 = Can1v8Items[124].GCZ;
-                log.W53_b6 = Can1v8Items[125].GCZ;
-                log.W53_b5 = Can1v8Items[126].GCZ;
-                log.W53_b4 = Can1v8Items[127].GCZ;
-                log.W53_b3 = Can1v8Items[128].GCZ;
-                log.W53_b2 = Can1v8Items[129].GCZ;
-                log.W53_b1 = Can1v8Items[130].GCZ;
-                log.W53_b0 = Can1v8Items[131].GCZ;
-                log.W54 = Can1v8Items[132].GCZ;
-                log.W55_b7b3 = Can1v8Items[133].GCZ;
-                log.W55_b2 = Can1v8Items[134].GCZ;
-                log.W55_b1 = Can1v8Items[135].GCZ;
-                log.W55_b0 = Can1v8Items[136].GCZ;
-                log.W56_b7 = Can1v8Items[137].GCZ;
-                log.W56_b6 = Can1v8Items[138].GCZ;
-                log.W56_b5 = Can1v8Items[139].GCZ;
-                log.W56_b4 = Can1v8Items[140].GCZ;
-                log.W56_b3 = Can1v8Items[141].GCZ;
-                log.W56_b2 = Can1v8Items[142].GCZ;
-                log.W56_b1 = Can1v8Items[143].GCZ;
-                log.W56_b0 = Can1v8Items[144].GCZ;
-                log.SUM = Can1v8Items[145].GCZ;
 
+                log.APID_00FF = $"FF";
+                log.DhDl = Can1v8Items[1].GCZ;
+                log.W0 = Can1v8Items[2].GCZ;
+                log.W1 = Can1v8Items[3].GCZ;
+                log.W2_b7654 = Can1v8Items[4].GCZ;
+                log.W2_b3210 = Can1v8Items[5].GCZ;
+                log.W3 = Can1v8Items[6].GCZ;
+                log.W4 = Can1v8Items[7].GCZ;
+                log.W5W6 = Can1v8Items[8].GCZ;
+                log.W7W8 = Can1v8Items[9].GCZ;
+                log.W9W10 = Can1v8Items[10].GCZ;
+                log.W11W12 = Can1v8Items[11].GCZ;
+                log.W13W14 = Can1v8Items[12].GCZ;
+                log.W15W16 = Can1v8Items[13].GCZ;
+                log.W17W18 = Can1v8Items[14].GCZ;
+                log.W19W20 = Can1v8Items[15].GCZ;
+                log.W21 = Can1v8Items[16].GCZ;
+                log.W22 = Can1v8Items[17].GCZ;
+                log.W23 = Can1v8Items[18].GCZ;
+                log.W24 = Can1v8Items[19].GCZ;
+                log.W25 = Can1v8Items[20].GCZ;
+                log.W26 = Can1v8Items[21].GCZ;
+                log.W27_b7654 = Can1v8Items[22].GCZ;
+                log.W27_b3210 = Can1v8Items[23].GCZ;
+                log.W28_b7654 = Can1v8Items[24].GCZ;
+                log.W28_b3210 = Can1v8Items[25].GCZ;
+                log.W29_b7 = Can1v8Items[26].GCZ;
+                log.W29_b6543 = Can1v8Items[27].GCZ;
+                log.W29_b210 = Can1v8Items[28].GCZ;
+                log.W30 = Can1v8Items[29].GCZ;
+                log.W31_b7 = Can1v8Items[30].GCZ;
+                log.W31_b6 = Can1v8Items[31].GCZ;
+                log.W31_b5 = Can1v8Items[32].GCZ;
+                log.W31_b4 = Can1v8Items[33].GCZ;
+                log.W31_b3 = Can1v8Items[34].GCZ;
+                log.W31_b2 = Can1v8Items[35].GCZ;
+                log.W31_b1 = Can1v8Items[36].GCZ;
+                log.W31_b0 = Can1v8Items[37].GCZ;
+                log.W32_b76 = Can1v8Items[38].GCZ;
+                log.W32_b54 = Can1v8Items[39].GCZ;
+                log.W32_b32 = Can1v8Items[40].GCZ;
+                log.W32_b10 = Can1v8Items[41].GCZ;
+                log.W33W34W35 = Can1v8Items[42].GCZ;
+                log.W36 = Can1v8Items[43].GCZ;
+                log.W37_b7 = Can1v8Items[44].GCZ;
+                log.W37_b6 = Can1v8Items[45].GCZ;
+                log.W37_b5 = Can1v8Items[46].GCZ;
+                log.W37_b43 = Can1v8Items[47].GCZ;
+                log.W37_b210 = Can1v8Items[48].GCZ;
+                log.W38_b7 = Can1v8Items[49].GCZ;
+                log.W38_b6 = Can1v8Items[50].GCZ;
+                log.W38_b5 = Can1v8Items[51].GCZ;
+                log.W38_b4 = Can1v8Items[52].GCZ;
+                log.W38_b3 = Can1v8Items[53].GCZ;
+                log.W38_b2 = Can1v8Items[54].GCZ;
+                log.W38_b1 = Can1v8Items[55].GCZ;
+                log.W38_b0 = Can1v8Items[56].GCZ;
+                log.W39_b7 = Can1v8Items[57].GCZ;
+                log.W39_b6 = Can1v8Items[58].GCZ;
+                log.W39_b5 = Can1v8Items[59].GCZ;
+                log.W39_b4 = Can1v8Items[60].GCZ;
+                log.W39_b3 = Can1v8Items[61].GCZ;
+                log.W39_b2 = Can1v8Items[62].GCZ;
+                log.W39_b1 = Can1v8Items[63].GCZ;
+                log.W39_b0 = Can1v8Items[64].GCZ;
+                log.W40_b7 = Can1v8Items[65].GCZ;
+                log.W40_b6 = Can1v8Items[66].GCZ;
+                log.W40_b5 = Can1v8Items[67].GCZ;
+                log.W40_b4 = Can1v8Items[68].GCZ;
+                log.W40_b3 = Can1v8Items[69].GCZ;
+                log.W40_b2 = Can1v8Items[70].GCZ;
+                log.W40_b1 = Can1v8Items[71].GCZ;
+                log.W40_b0 = Can1v8Items[72].GCZ;
+                log.W41_b76 = Can1v8Items[73].GCZ;
+                log.W41_b54 = Can1v8Items[74].GCZ;
+                log.W41_b32 = Can1v8Items[75].GCZ;
+                log.W41_b1 = Can1v8Items[76].GCZ;
+                log.W41_b0 = Can1v8Items[77].GCZ;
+                log.W42_b7 = Can1v8Items[78].GCZ;
+                log.W42_b6 = Can1v8Items[79].GCZ;
+                log.W42_b5 = Can1v8Items[80].GCZ;
+                log.W42_b4 = Can1v8Items[81].GCZ;
+                log.W42_b3 = Can1v8Items[82].GCZ;
+                log.W42_b2 = Can1v8Items[83].GCZ;
+                log.W42_b1 = Can1v8Items[84].GCZ;
+                log.W42_b0 = Can1v8Items[85].GCZ;
+                log.W43_b7 = Can1v8Items[86].GCZ;
+                log.W43_b6 = Can1v8Items[87].GCZ;
+                log.W43_b5 = Can1v8Items[88].GCZ;
+                log.W43_b4 = Can1v8Items[89].GCZ;
+                log.W43_b3 = Can1v8Items[90].GCZ;
+                log.W43_b2 = Can1v8Items[91].GCZ;
+                log.W43_b1 = Can1v8Items[92].GCZ;
+                log.W43_b0 = Can1v8Items[93].GCZ;
+                log.W44W45 = Can1v8Items[94].GCZ;
+                log.W46W47 = Can1v8Items[95].GCZ;
+                log.W48W49 = Can1v8Items[96].GCZ;
+                log.W50W51 = Can1v8Items[97].GCZ;
+                log.W52W53 = Can1v8Items[98].GCZ;
+                log.W54W55 = Can1v8Items[99].GCZ;
+                log.W56W57 = Can1v8Items[100].GCZ;
+                log.W58 = Can1v8Items[101].GCZ;
+                log.W59_b7 = Can1v8Items[102].GCZ;
+                log.W59_b6 = Can1v8Items[103].GCZ;
+                log.W59_b5 = Can1v8Items[104].GCZ;
+                log.W59_b4 = Can1v8Items[105].GCZ;
+                log.W59_b3210 = Can1v8Items[106].GCZ;
+                log.W60 = Can1v8Items[107].GCZ;
+                log.SUM = Can1v8Items[108].GCZ;
                 log.APID_00FFDEC = Can1v8Items[0].YSZ10;
-                log.TMTDEC = Can1v8Items[1].YSZ10;
-                log.D1DEC = Can1v8Items[2].YSZ10;
-                log.D2_1DEC = Can1v8Items[3].YSZ10;
-                log.D2_2DEC = Can1v8Items[4].YSZ10;
-                log.D3DEC = Can1v8Items[5].YSZ10;
-                log.D4DEC = Can1v8Items[6].YSZ10;
-                log.W1W2DEC = Can1v8Items[7].YSZ10;
-                log.W3W4DEC = Can1v8Items[8].YSZ10;
-                log.W5W6DEC = Can1v8Items[9].YSZ10;
-                log.W7W8DEC = Can1v8Items[10].YSZ10;
-                log.W9W10DEC = Can1v8Items[11].YSZ10;
-                log.W11W12DEC = Can1v8Items[12].YSZ10;
-                log.W13W14DEC = Can1v8Items[13].YSZ10;
-                log.W15W16DEC = Can1v8Items[14].YSZ10;
-                log.W17DEC = Can1v8Items[15].YSZ10;
-                log.W18_b7DEC = Can1v8Items[16].YSZ10;
-                log.W18_b6DEC = Can1v8Items[17].YSZ10;
-                log.W18_b5DEC = Can1v8Items[18].YSZ10;
-                log.W18_b4DEC = Can1v8Items[19].YSZ10;
-                log.W18_b3DEC = Can1v8Items[20].YSZ10;
-                log.W18_b2DEC = Can1v8Items[21].YSZ10;
-                log.W18_b1DEC = Can1v8Items[22].YSZ10;
-                log.W18_b0DEC = Can1v8Items[23].YSZ10;
-                log.W19_b7b4DEC = Can1v8Items[24].YSZ10;
-                log.W19_b3b0DEC = Can1v8Items[25].YSZ10;
-                log.W20DEC = Can1v8Items[26].YSZ10;
-                log.W21DEC = Can1v8Items[27].YSZ10;
-                log.W22_b7b4DEC = Can1v8Items[28].YSZ10;
-                log.W22_b3b0DEC = Can1v8Items[29].YSZ10;
-                log.W23_b7b4DEC = Can1v8Items[30].YSZ10;
-                log.W23_b3b0DEC = Can1v8Items[31].YSZ10;
-                log.W24DEC = Can1v8Items[32].YSZ10;
-                log.W25DEC = Can1v8Items[33].YSZ10;
-                log.W26_b7DEC = Can1v8Items[34].YSZ10;
-                log.W26_b6DEC = Can1v8Items[35].YSZ10;
-                log.W26_b5DEC = Can1v8Items[36].YSZ10;
-                log.W26_b4DEC = Can1v8Items[37].YSZ10;
-                log.W26_b3DEC = Can1v8Items[38].YSZ10;
-                log.W26_b2DEC = Can1v8Items[39].YSZ10;
-                log.W26_b1DEC = Can1v8Items[40].YSZ10;
-                log.W26_b0DEC = Can1v8Items[41].YSZ10;
-                log.W27_b7DEC = Can1v8Items[42].YSZ10;
-                log.W27_b6DEC = Can1v8Items[43].YSZ10;
-                log.W27_b5DEC = Can1v8Items[44].YSZ10;
-                log.W27_b4DEC = Can1v8Items[45].YSZ10;
-                log.W27_b3DEC = Can1v8Items[46].YSZ10;
-                log.W27_b2DEC = Can1v8Items[47].YSZ10;
-                log.W27_b1DEC = Can1v8Items[48].YSZ10;
-                log.W27_b0DEC = Can1v8Items[49].YSZ10;
-                log.W28W29DEC = Can1v8Items[50].YSZ10;
-                log.W30W31DEC = Can1v8Items[51].YSZ10;
-                log.W32W33DEC = Can1v8Items[52].YSZ10;
-                log.W34W35DEC = Can1v8Items[53].YSZ10;
-                log.W36W37DEC = Can1v8Items[54].YSZ10;
-                log.W38W39DEC = Can1v8Items[55].YSZ10;
-                log.W40W41DEC = Can1v8Items[56].YSZ10;
-                log.W42W43DEC = Can1v8Items[57].YSZ10;
-                log.W44_b7DEC = Can1v8Items[58].YSZ10;
-                log.W44_b6DEC = Can1v8Items[59].YSZ10;
-                log.W44_b5DEC = Can1v8Items[60].YSZ10;
-                log.W44_b4DEC = Can1v8Items[61].YSZ10;
-                log.W44_b3DEC = Can1v8Items[62].YSZ10;
-                log.W44_b2DEC = Can1v8Items[63].YSZ10;
-                log.W44_b1DEC = Can1v8Items[64].YSZ10;
-                log.W44_b0DEC = Can1v8Items[65].YSZ10;
-                log.W45_b7DEC = Can1v8Items[66].YSZ10;
-                log.W45_b6DEC = Can1v8Items[67].YSZ10;
-                log.W45_b5DEC = Can1v8Items[68].YSZ10;
-                log.W45_b4DEC = Can1v8Items[69].YSZ10;
-                log.W45_b3DEC = Can1v8Items[70].YSZ10;
-                log.W45_b2DEC = Can1v8Items[71].YSZ10;
-                log.W45_b1DEC = Can1v8Items[72].YSZ10;
-                log.W45_b0DEC = Can1v8Items[73].YSZ10;
-                log.W46_b7DEC = Can1v8Items[74].YSZ10;
-                log.W46_b6DEC = Can1v8Items[75].YSZ10;
-                log.W46_b5DEC = Can1v8Items[76].YSZ10;
-                log.W46_b4DEC = Can1v8Items[77].YSZ10;
-                log.W46_b3DEC = Can1v8Items[78].YSZ10;
-                log.W46_b2DEC = Can1v8Items[79].YSZ10;
-                log.W46_b1DEC = Can1v8Items[80].YSZ10;
-                log.W46_b0DEC = Can1v8Items[81].YSZ10;
-                log.W47_b7DEC = Can1v8Items[82].YSZ10;
-                log.W47_b6DEC = Can1v8Items[83].YSZ10;
-                log.W47_b5DEC = Can1v8Items[84].YSZ10;
-                log.W47_b4DEC = Can1v8Items[85].YSZ10;
-                log.W47_b3DEC = Can1v8Items[86].YSZ10;
-                log.W47_b2DEC = Can1v8Items[87].YSZ10;
-                log.W47_b1DEC = Can1v8Items[88].YSZ10;
-                log.W47_b0DEC = Can1v8Items[89].YSZ10;
-                log.W48_b7b6DEC = Can1v8Items[90].YSZ10;
-                log.W48_b5b4DEC = Can1v8Items[91].YSZ10;
-                log.W48_b3b2DEC = Can1v8Items[92].YSZ10;
-                log.W48_b1DEC = Can1v8Items[93].YSZ10;
-                log.W48_b0DEC = Can1v8Items[94].YSZ10;
-                log.W49_b7DEC = Can1v8Items[95].YSZ10;
-                log.W49_b6DEC = Can1v8Items[96].YSZ10;
-                log.W49_b5DEC = Can1v8Items[97].YSZ10;
-                log.W49_b4b3DEC = Can1v8Items[98].YSZ10;
-                log.W49_b2b0DEC = Can1v8Items[99].YSZ10;
-                log.W50_b7DEC = Can1v8Items[100].YSZ10;
-                log.W50_b6DEC = Can1v8Items[101].YSZ10;
-                log.W50_b5DEC = Can1v8Items[102].YSZ10;
-                log.W50_b4DEC = Can1v8Items[103].YSZ10;
-                log.W50_b3DEC = Can1v8Items[104].YSZ10;
-                log.W50_b2DEC = Can1v8Items[105].YSZ10;
-                log.W50_b1DEC = Can1v8Items[106].YSZ10;
-                log.W50_b0DEC = Can1v8Items[107].YSZ10;
-                log.W51_b7DEC = Can1v8Items[108].YSZ10;
-                log.W51_b6DEC = Can1v8Items[109].YSZ10;
-                log.W51_b5DEC = Can1v8Items[110].YSZ10;
-                log.W51_b4DEC = Can1v8Items[111].YSZ10;
-                log.W51_b3DEC = Can1v8Items[112].YSZ10;
-                log.W51_b2DEC = Can1v8Items[113].YSZ10;
-                log.W51_b1DEC = Can1v8Items[114].YSZ10;
-                log.W51_b0DEC = Can1v8Items[115].YSZ10;
-                log.W52_b7DEC = Can1v8Items[116].YSZ10;
-                log.W52_b6DEC = Can1v8Items[117].YSZ10;
-                log.W52_b5DEC = Can1v8Items[118].YSZ10;
-                log.W52_b4DEC = Can1v8Items[119].YSZ10;
-                log.W52_b3DEC = Can1v8Items[120].YSZ10;
-                log.W52_b2DEC = Can1v8Items[121].YSZ10;
-                log.W52_b1DEC = Can1v8Items[122].YSZ10;
-                log.W52_b0DEC = Can1v8Items[123].YSZ10;
-                log.W53_b7DEC = Can1v8Items[124].YSZ10;
-                log.W53_b6DEC = Can1v8Items[125].YSZ10;
-                log.W53_b5DEC = Can1v8Items[126].YSZ10;
-                log.W53_b4DEC = Can1v8Items[127].YSZ10;
-                log.W53_b3DEC = Can1v8Items[128].YSZ10;
-                log.W53_b2DEC = Can1v8Items[129].YSZ10;
-                log.W53_b1DEC = Can1v8Items[130].YSZ10;
-                log.W53_b0DEC = Can1v8Items[131].YSZ10;
-                log.W54DEC = Can1v8Items[132].YSZ10;
-                log.W55_b7b3DEC = Can1v8Items[133].YSZ10;
-                log.W55_b2DEC = Can1v8Items[134].YSZ10;
-                log.W55_b1DEC = Can1v8Items[135].YSZ10;
-                log.W55_b0DEC = Can1v8Items[136].YSZ10;
-                log.W56_b7DEC = Can1v8Items[137].YSZ10;
-                log.W56_b6DEC = Can1v8Items[138].YSZ10;
-                log.W56_b5DEC = Can1v8Items[139].YSZ10;
-                log.W56_b4DEC = Can1v8Items[140].YSZ10;
-                log.W56_b3DEC = Can1v8Items[141].YSZ10;
-                log.W56_b2DEC = Can1v8Items[142].YSZ10;
-                log.W56_b1DEC = Can1v8Items[143].YSZ10;
-                log.W56_b0DEC = Can1v8Items[144].YSZ10;
-                log.SUMDEC = Can1v8Items[145].YSZ10;
+                log.DhDlDEC = Can1v8Items[1].YSZ10;
+                log.W0DEC = Can1v8Items[2].YSZ10;
+                log.W1DEC = Can1v8Items[3].YSZ10;
+                log.W2_b7654DEC = Can1v8Items[4].YSZ10;
+                log.W2_b3210DEC = Can1v8Items[5].YSZ10;
+                log.W3DEC = Can1v8Items[6].YSZ10;
+                log.W4DEC = Can1v8Items[7].YSZ10;
+                log.W5W6DEC = Can1v8Items[8].YSZ10;
+                log.W7W8DEC = Can1v8Items[9].YSZ10;
+                log.W9W10DEC = Can1v8Items[10].YSZ10;
+                log.W11W12DEC = Can1v8Items[11].YSZ10;
+                log.W13W14DEC = Can1v8Items[12].YSZ10;
+                log.W15W16DEC = Can1v8Items[13].YSZ10;
+                log.W17W18DEC = Can1v8Items[14].YSZ10;
+                log.W19W20DEC = Can1v8Items[15].YSZ10;
+                log.W21DEC = Can1v8Items[16].YSZ10;
+                log.W22DEC = Can1v8Items[17].YSZ10;
+                log.W23DEC = Can1v8Items[18].YSZ10;
+                log.W24DEC = Can1v8Items[19].YSZ10;
+                log.W25DEC = Can1v8Items[20].YSZ10;
+                log.W26DEC = Can1v8Items[21].YSZ10;
+                log.W27_b7654DEC = Can1v8Items[22].YSZ10;
+                log.W27_b3210DEC = Can1v8Items[23].YSZ10;
+                log.W28_b7654DEC = Can1v8Items[24].YSZ10;
+                log.W28_b3210DEC = Can1v8Items[25].YSZ10;
+                log.W29_b7DEC = Can1v8Items[26].YSZ10;
+                log.W29_b6543DEC = Can1v8Items[27].YSZ10;
+                log.W29_b210DEC = Can1v8Items[28].YSZ10;
+                log.W30DEC = Can1v8Items[29].YSZ10;
+                log.W31_b7DEC = Can1v8Items[30].YSZ10;
+                log.W31_b6DEC = Can1v8Items[31].YSZ10;
+                log.W31_b5DEC = Can1v8Items[32].YSZ10;
+                log.W31_b4DEC = Can1v8Items[33].YSZ10;
+                log.W31_b3DEC = Can1v8Items[34].YSZ10;
+                log.W31_b2DEC = Can1v8Items[35].YSZ10;
+                log.W31_b1DEC = Can1v8Items[36].YSZ10;
+                log.W31_b0DEC = Can1v8Items[37].YSZ10;
+                log.W32_b76DEC = Can1v8Items[38].YSZ10;
+                log.W32_b54DEC = Can1v8Items[39].YSZ10;
+                log.W32_b32DEC = Can1v8Items[40].YSZ10;
+                log.W32_b10DEC = Can1v8Items[41].YSZ10;
+                log.W33W34W35DEC = Can1v8Items[42].YSZ10;
+                log.W36DEC = Can1v8Items[43].YSZ10;
+                log.W37_b7DEC = Can1v8Items[44].YSZ10;
+                log.W37_b6DEC = Can1v8Items[45].YSZ10;
+                log.W37_b5DEC = Can1v8Items[46].YSZ10;
+                log.W37_b43DEC = Can1v8Items[47].YSZ10;
+                log.W37_b210DEC = Can1v8Items[48].YSZ10;
+                log.W38_b7DEC = Can1v8Items[49].YSZ10;
+                log.W38_b6DEC = Can1v8Items[50].YSZ10;
+                log.W38_b5DEC = Can1v8Items[51].YSZ10;
+                log.W38_b4DEC = Can1v8Items[52].YSZ10;
+                log.W38_b3DEC = Can1v8Items[53].YSZ10;
+                log.W38_b2DEC = Can1v8Items[54].YSZ10;
+                log.W38_b1DEC = Can1v8Items[55].YSZ10;
+                log.W38_b0DEC = Can1v8Items[56].YSZ10;
+                log.W39_b7DEC = Can1v8Items[57].YSZ10;
+                log.W39_b6DEC = Can1v8Items[58].YSZ10;
+                log.W39_b5DEC = Can1v8Items[59].YSZ10;
+                log.W39_b4DEC = Can1v8Items[60].YSZ10;
+                log.W39_b3DEC = Can1v8Items[61].YSZ10;
+                log.W39_b2DEC = Can1v8Items[62].YSZ10;
+                log.W39_b1DEC = Can1v8Items[63].YSZ10;
+                log.W39_b0DEC = Can1v8Items[64].YSZ10;
+                log.W40_b7DEC = Can1v8Items[65].YSZ10;
+                log.W40_b6DEC = Can1v8Items[66].YSZ10;
+                log.W40_b5DEC = Can1v8Items[67].YSZ10;
+                log.W40_b4DEC = Can1v8Items[68].YSZ10;
+                log.W40_b3DEC = Can1v8Items[69].YSZ10;
+                log.W40_b2DEC = Can1v8Items[70].YSZ10;
+                log.W40_b1DEC = Can1v8Items[71].YSZ10;
+                log.W40_b0DEC = Can1v8Items[72].YSZ10;
+                log.W41_b76DEC = Can1v8Items[73].YSZ10;
+                log.W41_b54DEC = Can1v8Items[74].YSZ10;
+                log.W41_b32DEC = Can1v8Items[75].YSZ10;
+                log.W41_b1DEC = Can1v8Items[76].YSZ10;
+                log.W41_b0DEC = Can1v8Items[77].YSZ10;
+                log.W42_b7DEC = Can1v8Items[78].YSZ10;
+                log.W42_b6DEC = Can1v8Items[79].YSZ10;
+                log.W42_b5DEC = Can1v8Items[80].YSZ10;
+                log.W42_b4DEC = Can1v8Items[81].YSZ10;
+                log.W42_b3DEC = Can1v8Items[82].YSZ10;
+                log.W42_b2DEC = Can1v8Items[83].YSZ10;
+                log.W42_b1DEC = Can1v8Items[84].YSZ10;
+                log.W42_b0DEC = Can1v8Items[85].YSZ10;
+                log.W43_b7DEC = Can1v8Items[86].YSZ10;
+                log.W43_b6DEC = Can1v8Items[87].YSZ10;
+                log.W43_b5DEC = Can1v8Items[88].YSZ10;
+                log.W43_b4DEC = Can1v8Items[89].YSZ10;
+                log.W43_b3DEC = Can1v8Items[90].YSZ10;
+                log.W43_b2DEC = Can1v8Items[91].YSZ10;
+                log.W43_b1DEC = Can1v8Items[92].YSZ10;
+                log.W43_b0DEC = Can1v8Items[93].YSZ10;
+                log.W44W45DEC = Can1v8Items[94].YSZ10;
+                log.W46W47DEC = Can1v8Items[95].YSZ10;
+                log.W48W49DEC = Can1v8Items[96].YSZ10;
+                log.W50W51DEC = Can1v8Items[97].YSZ10;
+                log.W52W53DEC = Can1v8Items[98].YSZ10;
+                log.W54W55DEC = Can1v8Items[99].YSZ10;
+                log.W56W57DEC = Can1v8Items[100].YSZ10;
+                log.W58DEC = Can1v8Items[101].YSZ10;
+                log.W59_b7DEC = Can1v8Items[102].YSZ10;
+                log.W59_b6DEC = Can1v8Items[103].YSZ10;
+                log.W59_b5DEC = Can1v8Items[104].YSZ10;
+                log.W59_b4DEC = Can1v8Items[105].YSZ10;
+                log.W59_b3210DEC = Can1v8Items[106].YSZ10;
+                log.W60DEC = Can1v8Items[107].YSZ10;
+                log.SUMDEC = Can1v8Items[108].YSZ10;
+
 
                 log.Time = DateTime.Now;
                 _canlog1v8Service.SaveAsync(log);
@@ -1441,6 +1496,7 @@ class DefaultCanService : ICanService, IDisposable
                     foreach (var item in Can1v9Items)
                     {
                         var a1 = binDataString.Substring(item.bitsStart, item.bitsLength);
+                        var a2 = "";//判断符号位
                         string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
 
 
@@ -1448,7 +1504,7 @@ class DefaultCanService : ICanService, IDisposable
                         item.YSZ16 = ysz16;
 
 
-                        var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID);
+                        var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID, a2);
                         if (item.SFGZ == true)//是否时关注
                         {
                             if (item.GZZ != gcz)//根据锁定值来判断
@@ -1481,7 +1537,7 @@ class DefaultCanService : ICanService, IDisposable
                         {
                             ysz10dec = ysz10.ToString();
                         }
-                        else if (cllx == "21" || cllx == "31" || cllx == "29")
+                        else if (cllx == "21" || cllx == "31" || cllx == "29" || cllx == "211")
                         {
                             ysz10dec = $"{gcz}";
 
@@ -1710,6 +1766,7 @@ class DefaultCanService : ICanService, IDisposable
                     foreach (var item in Can2v9Items)
                     {
                         var a1 = binDataString.Substring(item.bitsStart, item.bitsLength);
+                        var a2 = "";//判断符号位
                         string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
 
 
@@ -1717,7 +1774,7 @@ class DefaultCanService : ICanService, IDisposable
                         item.YSZ16 = ysz16;
 
 
-                        var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID);
+                        var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID, a2);
                         if (item.SFGZ == true)//是否时关注
                         {
                             if (item.GZZ != gcz)//根据锁定值来判断
@@ -1750,7 +1807,7 @@ class DefaultCanService : ICanService, IDisposable
                         {
                             ysz10dec = ysz10.ToString();
                         }
-                        else if (cllx == "21" || cllx == "31" || cllx == "29")
+                        else if (cllx == "21" || cllx == "31" || cllx == "29" || cllx == "211")
                         {
                             ysz10dec = $"{gcz}";
 
@@ -1807,6 +1864,7 @@ class DefaultCanService : ICanService, IDisposable
                     foreach (var item in Can6v9Items)
                     {
                         var a1 = binDataString.Substring(item.bitsStart, item.bitsLength);
+                        var a2 = "";//判断符号位
                         string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
 
 
@@ -1814,7 +1872,7 @@ class DefaultCanService : ICanService, IDisposable
                         item.YSZ16 = ysz16;
 
 
-                        var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID);
+                        var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID, a2);
                         if (item.SFGZ == true)//是否时关注
                         {
                             if (item.GZZ != gcz)//根据锁定值来判断
@@ -1847,7 +1905,7 @@ class DefaultCanService : ICanService, IDisposable
                         {
                             ysz10dec = ysz10.ToString();
                         }
-                        else if (cllx == "21" || cllx == "31" || cllx == "29")
+                        else if (cllx == "21" || cllx == "31" || cllx == "29" || cllx == "211")
                         {
                             ysz10dec = $"{gcz}";
 
@@ -2066,6 +2124,7 @@ class DefaultCanService : ICanService, IDisposable
                     foreach (var item in Can7v9Items)
                     {
                         var a1 = binDataString.Substring(item.bitsStart, item.bitsLength);
+                        var a2 = "";//判断符号位
                         string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
 
 
@@ -2073,7 +2132,7 @@ class DefaultCanService : ICanService, IDisposable
                         item.YSZ16 = ysz16;
 
 
-                        var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID);
+                        var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID, a2);
                         if (item.SFGZ == true)//是否时关注
                         {
                             if (item.GZZ != gcz)//根据锁定值来判断
@@ -2106,7 +2165,7 @@ class DefaultCanService : ICanService, IDisposable
                         {
                             ysz10dec = ysz10.ToString();
                         }
-                        else if (cllx == "21" || cllx == "31" || cllx == "29")
+                        else if (cllx == "21" || cllx == "31" || cllx == "29" || cllx == "211")
                         {
                             ysz10dec = $"{gcz}";
 
@@ -2195,6 +2254,7 @@ class DefaultCanService : ICanService, IDisposable
                     foreach (var item in Can8v9Items)
                     {
                         var a1 = binDataString.Substring(item.bitsStart, item.bitsLength);
+                        var a2 = "";//判断符号位
                         string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
 
 
@@ -2202,7 +2262,7 @@ class DefaultCanService : ICanService, IDisposable
                         item.YSZ16 = ysz16;
 
 
-                        var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID);
+                        var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID, a2);
                         if (item.SFGZ == true)//是否时关注
                         {
                             if (item.GZZ != gcz)//根据锁定值来判断
@@ -2235,7 +2295,7 @@ class DefaultCanService : ICanService, IDisposable
                         {
                             ysz10dec = ysz10.ToString();
                         }
-                        else if (cllx == "21" || cllx == "31" || cllx == "29")
+                        else if (cllx == "21" || cllx == "31" || cllx == "29" || cllx == "211")
                         {
                             ysz10dec = $"{gcz}";
 
@@ -2355,6 +2415,7 @@ class DefaultCanService : ICanService, IDisposable
                     foreach (var item in Can12v9Items)
                     {
                         var a1 = binDataString.Substring(item.bitsStart, item.bitsLength);
+                        var a2 = "";//判断符号位
                         string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
 
 
@@ -2362,7 +2423,7 @@ class DefaultCanService : ICanService, IDisposable
                         item.YSZ16 = ysz16;
 
 
-                        var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID);
+                        var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID, a2);
                         if (item.SFGZ == true)//是否时关注
                         {
                             if (item.GZZ != gcz)//根据锁定值来判断
@@ -2395,7 +2456,7 @@ class DefaultCanService : ICanService, IDisposable
                         {
                             ysz10dec = ysz10.ToString();
                         }
-                        else if (cllx == "21" || cllx == "31" || cllx == "29")
+                        else if (cllx == "21" || cllx == "31" || cllx == "29" || cllx == "211")
                         {
                             ysz10dec = $"{gcz}";
 
@@ -2504,14 +2565,15 @@ class DefaultCanService : ICanService, IDisposable
                 }
                 else if (apidysz == "CC")
                 {
-                    if (binDataString.Length < (can12v9Item.bitsLength + can12v9Item.bitsStart))
+                    if (binDataString.Length < (can13v9Item.bitsLength + can13v9Item.bitsStart))
                     {
                         return;
                     }
 
-                    foreach (var item in Can12v9Items)
+                    foreach (var item in Can13v9Items)
                     {
                         var a1 = binDataString.Substring(item.bitsStart, item.bitsLength);
+                        var a2 = "";//判断符号位
                         string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
 
 
@@ -2519,7 +2581,7 @@ class DefaultCanService : ICanService, IDisposable
                         item.YSZ16 = ysz16;
 
 
-                        var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID);
+                        var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID, a2);
                         if (item.SFGZ == true)//是否时关注
                         {
                             if (item.GZZ != gcz)//根据锁定值来判断
@@ -2552,7 +2614,7 @@ class DefaultCanService : ICanService, IDisposable
                         {
                             ysz10dec = ysz10.ToString();
                         }
-                        else if (cllx == "21" || cllx == "31" || cllx == "29")
+                        else if (cllx == "21" || cllx == "31" || cllx == "29" || cllx == "211")
                         {
                             ysz10dec = $"{gcz}";
 
@@ -2567,13 +2629,49 @@ class DefaultCanService : ICanService, IDisposable
                         item.Time = DateTime.Now;
                     }
                     // 批量更新数据库
-                    _can12v9Service.Update(Can12v9Items);
+                    _can13v9Service.Update(Can13v9Items);
                     //存储历史LOG记录
 
-                    //Canlog8v9Entity log = new();
+                    Canlog9v9Entity log = new();
+                    log.APID_00CC = Can13v9Items[0].GCZ;
+                    log.FHZLEN_00CC = Can13v9Items[1].GCZ;
+                    log.TAPID_00CC = Can13v9Items[2].GCZ;
+                    log.SID_00CC = Can13v9Items[3].GCZ;
+                    log.CNT_00CC = Can13v9Items[4].GCZ;
+                    log.LEN_00CC = Can13v9Items[5].GCZ;
+                    log.TMT532 = Can13v9Items[6].GCZ;
+                    log.TMT533 = Can13v9Items[7].GCZ;
+                    log.TMT534 = Can13v9Items[8].GCZ;
+                    log.TMT535 = Can13v9Items[9].GCZ;
+                    log.TMT536 = Can13v9Items[10].GCZ;
+                    log.TMT537 = Can13v9Items[11].GCZ;
+                    log.TMT538 = Can13v9Items[12].GCZ;
+                    log.TMT539 = Can13v9Items[13].GCZ;
+                    log.TMT540 = Can13v9Items[14].GCZ;
+                    log.TMT541 = Can13v9Items[15].GCZ;
+                    log.TMT542 = Can13v9Items[16].GCZ;
+                    log.TMT543 = Can13v9Items[17].GCZ;
+                    log.TMT544 = Can13v9Items[18].GCZ;
+                    log.TMT545 = Can13v9Items[19].GCZ;
+                    log.TMT546 = Can13v9Items[20].GCZ;
+                    log.TMT547 = Can13v9Items[21].GCZ;
+                    log.TMT548 = Can13v9Items[22].GCZ;
+                    log.TMT549 = Can13v9Items[23].GCZ;
+                    log.TMT550 = Can13v9Items[24].GCZ;
+                    log.TMT551 = Can13v9Items[25].GCZ;
+                    log.TMT552 = Can13v9Items[26].GCZ;
+                    log.TMT553 = Can13v9Items[27].GCZ;
+                    log.TMT554 = Can13v9Items[28].GCZ;
+                    log.TMT555 = Can13v9Items[29].GCZ;
+                    log.TMT556 = Can13v9Items[30].GCZ;
+                    log.TMT557 = Can13v9Items[31].GCZ;
+                    log.TMT558 = Can13v9Items[32].GCZ;
+                    log.TMT605 = Can13v9Items[33].GCZ;
 
-                    //log.Time = DateTime.Now;
-                    //_canlog8v9Service.SaveAsync(log);
+
+
+                    log.Time = DateTime.Now;
+                    _canlog9v9Service.SaveAsync(log);
                 }
 
             }
@@ -2587,11 +2685,12 @@ class DefaultCanService : ICanService, IDisposable
                 foreach (var item in Can10v9Items)
                 {
                     var a1 = binDataString.Substring(item.bitsStart, item.bitsLength);
+                    var a2 = "";//判断符号位
                     string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
 
                     item.YSZ16 = ysz16;
 
-                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID);
+                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID, a2);
                     if (item.SFGZ == true)//是否时关注
                     {
                         if (item.GZZ != gcz)//根据锁定值来判断
@@ -2624,7 +2723,7 @@ class DefaultCanService : ICanService, IDisposable
                     {
                         ysz10dec = ysz10.ToString();
                     }
-                    else if (cllx == "21" || cllx == "31" || cllx == "29")
+                    else if (cllx == "21" || cllx == "31" || cllx == "29" || cllx == "211")
                     {
                         ysz10dec = $"{gcz}";
 
@@ -2680,6 +2779,7 @@ class DefaultCanService : ICanService, IDisposable
                     foreach (var item in Can1v7Items)
                     {
                         var a1 = binDataString.Substring(item.bitsStart, item.bitsLength);
+                        var a2 = "";//判断符号位
                         string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
 
 
@@ -2687,7 +2787,7 @@ class DefaultCanService : ICanService, IDisposable
                         item.YSZ16 = ysz16;
 
 
-                        var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID);
+                        var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID, a2);
                         if (item.SFGZ == true)//是否时关注
                         {
                             if (item.GZZ != gcz)//根据锁定值来判断
@@ -2720,7 +2820,7 @@ class DefaultCanService : ICanService, IDisposable
                         {
                             ysz10dec = ysz10.ToString();
                         }
-                        else if (cllx == "21" || cllx == "31" || cllx == "29")
+                        else if (cllx == "21" || cllx == "31" || cllx == "29" || cllx == "211")
                         {
                             ysz10dec = $"{gcz}";
 
@@ -2915,6 +3015,7 @@ class DefaultCanService : ICanService, IDisposable
                     foreach (var item in Can6v7Items)
                     {
                         var a1 = binDataString.Substring(item.bitsStart, item.bitsLength);
+                        var a2 = "";//判断符号位
                         string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
 
 
@@ -2922,7 +3023,7 @@ class DefaultCanService : ICanService, IDisposable
                         item.YSZ16 = ysz16;
 
 
-                        var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID);
+                        var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID, a2);
                         if (item.SFGZ == true)//是否时关注
                         {
                             if (item.GZZ != gcz)//根据锁定值来判断
@@ -2955,7 +3056,7 @@ class DefaultCanService : ICanService, IDisposable
                         {
                             ysz10dec = ysz10.ToString();
                         }
-                        else if (cllx == "21" || cllx == "31" || cllx == "29")
+                        else if (cllx == "21" || cllx == "31" || cllx == "29" || cllx == "211")
                         {
                             ysz10dec = $"{gcz}";
 
@@ -3144,9 +3245,10 @@ class DefaultCanService : ICanService, IDisposable
                     foreach (var item in Can2v7Items)
                     {
                         var a1 = binDataString.Substring(item.bitsStart, item.bitsLength);
+                        var a2 = "";//判断符号位
                         string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
                         item.YSZ16 = ysz16;
-                        var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID);
+                        var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID, a2);
                         if (item.SFGZ == true)//是否时关注
                         {
                             if (item.GZZ != gcz)//根据锁定值来判断
@@ -3218,6 +3320,7 @@ class DefaultCanService : ICanService, IDisposable
                     foreach (var item in Can8v7Items)
                     {
                         var a1 = binDataString.Substring(item.bitsStart, item.bitsLength);
+                        var a2 = "";//判断符号位
                         string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
 
 
@@ -3225,7 +3328,7 @@ class DefaultCanService : ICanService, IDisposable
                         item.YSZ16 = ysz16;
 
 
-                        var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID);
+                        var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID, a2);
                         if (item.SFGZ == true)//是否时关注
                         {
                             if (item.GZZ != gcz)//根据锁定值来判断
@@ -3365,11 +3468,12 @@ class DefaultCanService : ICanService, IDisposable
                     foreach (var item in Can12v7Items)
                     {
                         var a1 = binDataString.Substring(item.bitsStart, item.bitsLength);
+                        var a2 = "";//判断符号位
                         string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
 
                         item.YSZ16 = ysz16;
 
-                        var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID);
+                        var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID, a2);
                         if (item.SFGZ == true)//是否时关注
                         {
                             if (item.GZZ != gcz)//根据锁定值来判断
@@ -3466,11 +3570,12 @@ class DefaultCanService : ICanService, IDisposable
                 foreach (var item in Can10v9Items)
                 {
                     var a1 = binDataString.Substring(item.bitsStart, item.bitsLength);
+                    var a2 = "";//判断符号位
                     string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
 
                     item.YSZ16 = ysz16;
 
-                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID);
+                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID, a2);
                     if (item.SFGZ == true)//是否时关注
                     {
                         if (item.GZZ != gcz)//根据锁定值来判断
@@ -3503,7 +3608,7 @@ class DefaultCanService : ICanService, IDisposable
                     {
                         ysz10dec = ysz10.ToString();
                     }
-                    else if (cllx == "21" || cllx == "31" || cllx == "29")
+                    else if (cllx == "21" || cllx == "31" || cllx == "29" || cllx == "211")
                     {
                         ysz10dec = $"{gcz}";
 
@@ -3555,6 +3660,7 @@ class DefaultCanService : ICanService, IDisposable
                 foreach (var item in Can1v1Items)
                 {
                     var a1 = binDataString.Substring(item.bitsStart + 16, item.bitsLength);
+                    var a2 = "";//判断符号位
                     string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
 
 
@@ -3562,7 +3668,7 @@ class DefaultCanService : ICanService, IDisposable
                     item.YSZ16 = ysz16;
 
 
-                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID);
+                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID, a2);
                     if (item.SFGZ == true)//是否时关注
                     {
                         if (item.GZZ != gcz)//根据锁定值来判断
@@ -3595,7 +3701,7 @@ class DefaultCanService : ICanService, IDisposable
                     {
                         ysz10dec = ysz10.ToString();
                     }
-                    else if (cllx == "21" || cllx == "31" || cllx == "29")
+                    else if (cllx == "21" || cllx == "31" || cllx == "29" || cllx == "211")
                     {
                         ysz10dec = $"{gcz}";
 
@@ -3824,10 +3930,11 @@ class DefaultCanService : ICanService, IDisposable
                 foreach (var item in Can1v2Items)
                 {
                     var a1 = binDataString.Substring(item.bitsStart, item.bitsLength);
+                    var a2 = "";//判断符号位
                     string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
                     item.YSZ16 = ysz16;
 
-                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID);
+                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID, a2);
                     if (item.GCZ != gcz)
                     {
                         item.GCZ = gcz;
@@ -4044,10 +4151,11 @@ class DefaultCanService : ICanService, IDisposable
                 foreach (var item in Can1v3Items)//根据实时显示界面 抓取最新数据
                 {
                     var a1 = binDataString.Substring(item.bitsStart, item.bitsLength);
+                    var a2 = "";//判断符号位
                     string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
                     item.YSZ16 = ysz16;
 
-                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID);
+                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID, a2);
                     if (item.SFGZ == true)//是否时关注
                     {
                         if (item.GZZ != gcz)//根据锁定值来判断
@@ -4174,10 +4282,11 @@ class DefaultCanService : ICanService, IDisposable
                 foreach (var item in Can1v4Items)
                 {
                     var a1 = binDataString.Substring(item.bitsStart, item.bitsLength);
+                    var a2 = "";//判断符号位
                     string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
                     item.YSZ16 = ysz16;
 
-                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID);
+                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID, a2);
                     if (item.GCZ != gcz)
                     {
                         item.GCZ = gcz;
@@ -4373,10 +4482,11 @@ class DefaultCanService : ICanService, IDisposable
                 foreach (var item in Can1v5Items)
                 {
                     var a1 = binDataString.Substring(item.bitsStart, item.bitsLength);
+                    var a2 = "";//判断符号位
                     string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
                     item.YSZ16 = ysz16;
 
-                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID);
+                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID, a2);
                     if (item.SFGZ == true)//是否时关注
                     {
                         if (item.GZZ != gcz)//根据锁定值来判断
@@ -4408,7 +4518,7 @@ class DefaultCanService : ICanService, IDisposable
                     {
                         ysz10dec = ysz10.ToString();
                     }
-                    else if (cllx == "21" || cllx == "31" || cllx == "29")
+                    else if (cllx == "21" || cllx == "31" || cllx == "29" || cllx == "211")
                     {
                         ysz10dec = $"{gcz}";
 
@@ -4594,10 +4704,11 @@ class DefaultCanService : ICanService, IDisposable
                 foreach (var item in Can1v6Items)//根据实时显示界面 抓取最新数据
                 {
                     var a1 = binDataString.Substring(item.bitsStart, item.bitsLength);
+                    var a2 = "";//判断符号位
                     string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
                     item.YSZ16 = ysz16;
 
-                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID);
+                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID, a2);
                     if (item.SFGZ == true)//是否时关注
                     {
                         if (item.GZZ != gcz)//根据锁定值来判断
@@ -4808,9 +4919,10 @@ class DefaultCanService : ICanService, IDisposable
                 foreach (var item in Can10v1Items)
                 {
                     var a1 = binDataString.Substring(item.bitsStart, item.bitsLength);
+                    var a2 = "";//判断符号位
                     string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
                     item.YSZ16 = ysz16;
-                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID);
+                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID, a2);
                     if (item.SFGZ == true)//是否时关注
                     {
                         if (item.GZZ != gcz)//根据锁定值来判断
@@ -4929,9 +5041,10 @@ class DefaultCanService : ICanService, IDisposable
                 foreach (var item in Can2v1Items)
                 {
                     var a1 = binDataString.Substring(item.bitsStart + 16, item.bitsLength);
+                    var a2 = "";//判断符号位
                     string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
                     item.YSZ16 = ysz16;
-                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID);
+                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID, a2);
                     if (item.SFGZ == true)//是否时关注
                     {
                         if (item.GZZ != gcz)//根据锁定值来判断
@@ -5005,9 +5118,10 @@ class DefaultCanService : ICanService, IDisposable
                 foreach (var item in Can2v2Items)
                 {
                     var a1 = binDataString.Substring(item.bitsStart, item.bitsLength);
+                    var a2 = "";//判断符号位
                     string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
                     item.YSZ16 = ysz16;
-                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID);
+                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID, a2);
                     if (item.GCZ != gcz)
                     {
                         item.GCZ = gcz;
@@ -5064,9 +5178,10 @@ class DefaultCanService : ICanService, IDisposable
                 foreach (var item in Can2v3Items)
                 {
                     var a1 = binDataString.Substring(item.bitsStart, item.bitsLength);
+                    var a2 = "";//判断符号位
                     string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
                     item.YSZ16 = ysz16;
-                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID);
+                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID, a2);
                     if (item.SFGZ)
                     {
                         if (item.GZZ != gcz)
@@ -5136,9 +5251,10 @@ class DefaultCanService : ICanService, IDisposable
                 foreach (var item in Can2v4Items)
                 {
                     var a1 = binDataString.Substring(item.bitsStart, item.bitsLength);
+                    var a2 = "";//判断符号位
                     string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
                     item.YSZ16 = ysz16;
-                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID);
+                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID, a2);
                     if (item.GCZ != gcz)
                     {
                         item.GCZ = gcz;
@@ -5273,9 +5389,10 @@ class DefaultCanService : ICanService, IDisposable
                 foreach (var item in Can2v5Items)
                 {
                     var a1 = binDataString.Substring(item.bitsStart, item.bitsLength);
+                    var a2 = "";//判断符号位
                     string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
                     item.YSZ16 = ysz16;
-                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID);
+                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID, a2);
                     if (item.SFGZ)
                     {
                         if (item.GZZ != gcz)
@@ -5344,9 +5461,10 @@ class DefaultCanService : ICanService, IDisposable
                 foreach (var item in Can2v6Items)
                 {
                     var a1 = binDataString.Substring(item.bitsStart, item.bitsLength);
+                    var a2 = "";//判断符号位
                     string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
                     item.YSZ16 = ysz16;
-                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID);
+                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID, a2);
                     if (item.SFGZ)
                     {
                         if (item.GZZ != gcz)
@@ -5424,9 +5542,10 @@ class DefaultCanService : ICanService, IDisposable
                 foreach (var item in Can6v1Items)
                 {
                     var a1 = binDataString.Substring(item.bitsStart, item.bitsLength);
+                    var a2 = "";//判断符号位
                     string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
                     item.YSZ16 = ysz16;
-                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID);
+                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID, a2);
                     if (item.SFGZ == true)//是否时关注
                     {
                         if (item.GZZ != gcz)//根据锁定值来判断
@@ -5458,7 +5577,7 @@ class DefaultCanService : ICanService, IDisposable
                     {
                         ysz10dec = ysz10.ToString();
                     }
-                    else if (cllx == "21" || cllx == "31" || cllx == "29")
+                    else if (cllx == "21" || cllx == "31" || cllx == "29" || cllx == "211")
                     {
                         ysz10dec = $"{gcz}";
 
@@ -5679,9 +5798,10 @@ class DefaultCanService : ICanService, IDisposable
                 foreach (var item in Can6v3Items)
                 {
                     var a1 = binDataString.Substring(item.bitsStart, item.bitsLength);
+                    var a2 = "";//判断符号位
                     string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
                     item.YSZ16 = ysz16;
-                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID);
+                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID, a2);
                     if (item.SFGZ)
                     {
                         if (item.GZZ != gcz)
@@ -5805,9 +5925,10 @@ class DefaultCanService : ICanService, IDisposable
                 foreach (var item in Can6v5Items)
                 {
                     var a1 = binDataString.Substring(item.bitsStart, item.bitsLength);
+                    var a2 = "";//判断符号位
                     string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
                     item.YSZ16 = ysz16;
-                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID);
+                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID, a2);
                     if (item.SFGZ)
                     {
                         if (item.GZZ != gcz)
@@ -5839,7 +5960,7 @@ class DefaultCanService : ICanService, IDisposable
                     {
                         ysz10dec = ysz10.ToString();
                     }
-                    else if (cllx == "21" || cllx == "31" || cllx == "29")
+                    else if (cllx == "21" || cllx == "31" || cllx == "29" || cllx == "211")
                     {
                         ysz10dec = $"{gcz}";
 
@@ -6033,10 +6154,11 @@ class DefaultCanService : ICanService, IDisposable
                 foreach (var item in Can7v1Items)
                 {
                     var a1 = binDataString.Substring(item.bitsStart + 16, item.bitsLength);
+                    var a2 = "";//判断符号位
                     var time = $"{DateTime.Now}";
                     string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
                     item.YSZ16 = ysz16;
-                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID);
+                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID, a2);
                     if (item.GCZ != gcz)
                     {
                         item.GCZ = gcz;
@@ -6121,9 +6243,10 @@ class DefaultCanService : ICanService, IDisposable
                 foreach (var item in Can7v2Items)
                 {
                     var a1 = binDataString.Substring(item.bitsStart, item.bitsLength);
+                    var a2 = "";//判断符号位
                     string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
                     item.YSZ16 = ysz16;
-                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID);
+                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID, a2);
                     if (item.GCZ != gcz)
                     {
                         item.GCZ = gcz;
@@ -6211,9 +6334,10 @@ class DefaultCanService : ICanService, IDisposable
                 foreach (var item in Can7v5Items)
                 {
                     var a1 = binDataString.Substring(item.bitsStart, item.bitsLength);
+                    var a2 = "";//判断符号位
                     string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
                     item.YSZ16 = ysz16;
-                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID);
+                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID, a2);
                     if (item.SFGZ)
                     {
                         if (item.GZZ != gcz)
@@ -6318,10 +6442,11 @@ class DefaultCanService : ICanService, IDisposable
                 foreach (var item in Can8v1Items)
                 {
                     var a1 = binDataString.Substring(item.bitsStart + 16, item.bitsLength);
+                    var a2 = "";//判断符号位
                     var time = $"{DateTime.Now}";
                     string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
                     item.YSZ16 = ysz16;
-                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID);
+                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID, a2);
                     if (item.SFGZ)
                     {
                         if (item.GZZ != gcz)
@@ -6473,9 +6598,10 @@ class DefaultCanService : ICanService, IDisposable
                 foreach (var item in Can8v2Items)
                 {
                     var a1 = binDataString.Substring(item.bitsStart, item.bitsLength);
+                    var a2 = "";//判断符号位
                     string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
                     item.YSZ16 = ysz16;
-                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID);
+                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID, a2);
                     if (item.GCZ != gcz)
                     {
                         item.GCZ = gcz;
@@ -6617,9 +6743,10 @@ class DefaultCanService : ICanService, IDisposable
                 foreach (var item in Can8v3Items)
                 {
                     var a1 = binDataString.Substring(item.bitsStart, item.bitsLength);
+                    var a2 = "";//判断符号位
                     string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
                     item.YSZ16 = ysz16;
-                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID);
+                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID, a2);
                     if (item.SFGZ)
                     {
                         if (item.GZZ != gcz)
@@ -6769,9 +6896,10 @@ class DefaultCanService : ICanService, IDisposable
                 foreach (var item in Can8v5Items)
                 {
                     var a1 = binDataString.Substring(item.bitsStart, item.bitsLength);
+                    var a2 = "";//判断符号位
                     string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
                     item.YSZ16 = ysz16;
-                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID);
+                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID, a2);
                     if (item.SFGZ)
                     {
                         if (item.GZZ != gcz)
@@ -6921,9 +7049,10 @@ class DefaultCanService : ICanService, IDisposable
                 foreach (var item in Can8v6Items)
                 {
                     var a1 = binDataString.Substring(item.bitsStart, item.bitsLength);
+                    var a2 = "";//判断符号位
                     string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
                     item.YSZ16 = ysz16;
-                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID);
+                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID, a2);
                     if (item.SFGZ)
                     {
                         if (item.GZZ != gcz)
@@ -7088,10 +7217,11 @@ class DefaultCanService : ICanService, IDisposable
                 foreach (var item in Can9v2Items)
                 {
                     var a1 = binDataString.Substring(item.bitsStart + 16, item.bitsLength);
+                    var a2 = "";//判断符号位
                     var time = $"{DateTime.Now}";
                     string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
                     item.YSZ16 = ysz16;
-                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID);
+                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID, a2);
                     if (item.GCZ != gcz)
                     {
                         item.GCZ = gcz;
@@ -7124,9 +7254,10 @@ class DefaultCanService : ICanService, IDisposable
                 foreach (var item in Can9v5Items)
                 {
                     var a1 = binDataString.Substring(item.bitsStart, item.bitsLength);
+                    var a2 = "";//判断符号位
                     string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
                     item.YSZ16 = ysz16;
-                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID);
+                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID, a2);
                     if (item.SFGZ)
                     {
                         if (item.GZZ != gcz)
@@ -7220,10 +7351,11 @@ class DefaultCanService : ICanService, IDisposable
                 foreach (var item in Can12v2Items)
                 {
                     var a1 = binDataString.Substring(item.bitsStart, item.bitsLength);
+                    var a2 = "";//判断符号位
                     var time = $"{DateTime.Now}";
                     string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
                     item.YSZ16 = ysz16;
-                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID);
+                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID, a2);
                     if (item.SFGZ)
                     {
                         if (item.GZZ != gcz)
@@ -7345,10 +7477,11 @@ class DefaultCanService : ICanService, IDisposable
                 foreach (var item in Can12v1Items)
                 {
                     var a1 = binDataString.Substring(item.bitsStart, item.bitsLength);
+                    var a2 = "";//判断符号位
                     var time = $"{DateTime.Now}";
                     string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
                     item.YSZ16 = ysz16;
-                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID);
+                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID, a2);
                     if (item.SFGZ)
                     {
                         if (item.GZZ != gcz)
@@ -7471,10 +7604,11 @@ class DefaultCanService : ICanService, IDisposable
                 foreach (var item in Can12v5Items)
                 {
                     var a1 = binDataString.Substring(item.bitsStart, item.bitsLength);
+                    var a2 = "";//判断符号位
                     var time = $"{DateTime.Now}";
                     string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
                     item.YSZ16 = ysz16;
-                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID);
+                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID, a2);
                     if (item.SFGZ)
                     {
                         if (item.GZZ != gcz)
@@ -7560,10 +7694,11 @@ class DefaultCanService : ICanService, IDisposable
                 foreach (var item in Can12v6Items)
                 {
                     var a1 = binDataString.Substring(item.bitsStart, item.bitsLength);
+                    var a2 = "";//判断符号位
                     var time = $"{DateTime.Now}";
                     string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
                     item.YSZ16 = ysz16;
-                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID);
+                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, item.ID, a2);
                     if (item.SFGZ)
                     {
                         if (item.GZZ != gcz)
@@ -7647,12 +7782,37 @@ class DefaultCanService : ICanService, IDisposable
         return _can1v3Service.GetAll(sql);
     }
 
-    private string CalcGCZ(int cllx, string a1, string clbf, string state_info, int id)
+    private string CalcGCZ(int cllx, string a1, string clbf, string state_info, int id, string a2)
     {
         var gcz = "";
         var ysz16 = Convert.ToInt32(a1, 2).ToString("X");
         var ysz10 = Convert.ToInt32(a1, 2);
-        var zxid = id;
+
+        int fhw = 0;
+        if (a2 == "")
+        {
+            fhw = 0;
+        }
+        else
+        {
+            fhw = Convert.ToInt32(a2, 2);
+        }
+
+        var zxid = id;//执行ID
+
+        var fhwz = "";
+
+        if (fhw == 1)
+        {
+
+            fhwz = "-";
+        }
+        else
+        {
+            fhwz = "";
+        }
+
+
         if (cllx == 20)//处理类型 10进制
         {
 
@@ -7676,6 +7836,30 @@ class DefaultCanService : ICanService, IDisposable
                 }
                 var jsgcz = ysz10 * clbfk1 + clbfk0;
                 gcz = jsgcz.ToString();
+            }
+            else
+            {
+                gcz = "0";
+            }
+        }
+        else if (cllx == 211)//处理类型 10进制  K0; K1
+        {
+            var zxid28 = zxid;//已经执行的id
+            float clbfk0 = 0f;
+            float clbfk1 = 0f;
+            if (clbf?.Contains(';') ?? false)
+            {
+                var segs = clbf.Split(';').Where(i => i.Contains('=')).Select(i => i.Split('=').LastOrDefault()).ToList();
+                if (segs.Count > 0 && float.TryParse(segs[0], out var k0))
+                {
+                    clbfk0 = k0;
+                }
+                if (segs.Count > 1 && float.TryParse(segs[1], out var k1))
+                {
+                    clbfk1 = k1;
+                }
+                var jsgcz = ysz10 * clbfk1 + clbfk0;
+                gcz = fhwz + jsgcz.ToString();
             }
             else
             {
@@ -7735,6 +7919,10 @@ class DefaultCanService : ICanService, IDisposable
                 {
                     gcz = segs[ysz10];
                 }
+                else
+                {
+                    gcz = "无匹配项";
+                }
             }
             else
             {
@@ -7742,7 +7930,7 @@ class DefaultCanService : ICanService, IDisposable
             }
 
         }
-        else if (cllx == 29)//处理类型 高前低位再后 C
+        else if (cllx == 29)//处理类型 高前低位再后 C 左高
         {
             if (ysz16.Length == 8)
             {
@@ -7764,6 +7952,8 @@ class DefaultCanService : ICanService, IDisposable
 
 
         }
+
+
         else if (cllx == 30)//处理类型 10进制  判断类型 软件版本 计算
         {
             var r = Convert.ToInt32(a1, 2);

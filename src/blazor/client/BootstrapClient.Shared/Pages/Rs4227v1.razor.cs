@@ -2,6 +2,7 @@
 // Licensed under the LGPL License, Version 3.0. See License.txt in the project root for license information.
 // Website: https://admin.blazor.zone
 
+using BootstrapBlazor.Components;
 using BootstrapClient.DataAccess.Models;
 using BootstrapClient.Web.Core;
 using BootstrapClient.Web.Shared.Services;
@@ -112,15 +113,19 @@ public partial class Rs4227v1
                     if (_currentItem != null)
                     {
                         var items = Rs42211v1Service.GetItemsById(_currentItem.ID, _currentItem.ZLMC, _currentItem.XYBH);// _currentItem.ZLMC, _currentItem.XYBH
-                        items.Reverse();
-                        _logMessages = items.Select(i => new ConsoleMessageItem()
+                        if (items != null)
                         {
-                            Message = $"<div class=\"msg-send\"><span class=\"text-success\">{i.TIME} </span> : <span>RS422接口： {i.RS422JK} <span> <span>指令名称： {i.ZLMC} <span>   <span>指令代号： {i.ZLDH}<span>  <span > {i.ZLZB} <span> <span class=\"text-success\"> {i.FHZ} <span></div>",
-                            IsHtml = true
-                        });
-                        StateHasChanged();
-                        await Task.Delay(1000, _cancellationTokenSource.Token);
+                            items.Reverse();
+                            _logMessages = items.Select(i => new ConsoleMessageItem()
+                            {
+                                Message = $"<div class=\"msg-send\"><span class=\"text-success\">{i.TIME} </span> : <span>RS422接口： {i.RS422JK} <span> <span>指令名称： {i.ZLMC} <span>   <span>指令代号： {i.ZLDH}<span>  <span > {i.ZLZB} <span> <span class=\"text-success\"> {i.FHZ} <span></div>",
+                                IsHtml = true
+                            });
+                            StateHasChanged();
+                        }
+
                     }
+                    await Task.Delay(1000, _cancellationTokenSource.Token);
                 }
                 catch (OperationCanceledException) { }
             }
@@ -144,10 +149,18 @@ public partial class Rs4227v1
         _items = Rs4227v1Service.GetAll(new Sql(" SELECT * from Rs422ZLPZ "));
         _currentItem = _items.FirstOrDefault();
         _zlc = _currentItem?.ZLC;
-        _rs422daItems.AddRange(Rs422da1Service.GetAll().Select(i => new SelectedItem(i.XYBH.ToString(), $"{i.XYMC}（{i.XYBH}-{i.DABH}）")));
+        //_rs422daItems.AddRange(Rs422da1Service.GetAll().Select(i => new SelectedItem(i.XYBH.ToString(), $"{i.XYMC}（{i.XYBH}-{i.DABH}）")));
+        var items = Rs422da1Service.GetAllYX(new Sql(" SELECT *  FROM Rs422da  where XYYXX=1")).Select(i => new SelectedItem(i.XYBH.ToString(), $"{i.XYMC}（{i.XYBH}-{i.DABH}）"));
+
+        if (items.Any())
+        {
+            _rs422daItems.AddRange(items);
+            _selectedRs422daItem = items.First();
+        }
+
+
 
         var groups = Rs422lanpz1Service.GetAll().Select(i => new SelectedItem(i.RS422PFZ.ToString(), $"{i.RS422IP}")).DistinctBy(i => i.Value);
-
         if (groups.Any())
         {
             _rs422packItems.AddRange(groups);//获取Rs422分组
@@ -272,7 +285,10 @@ public partial class Rs4227v1
 
     private List<Rs4227v1Entity> GetFilterItems(bool bookmark)
     {
-        var items = _items.Where(i => (i.SIDN != null && i.SIDN.Contains(searchText, StringComparison.OrdinalIgnoreCase)) || (i.ZLMC != null && i.ZLMC.Contains(searchText, StringComparison.OrdinalIgnoreCase)));
+
+
+        var items = _items.Where(i => i.XYBH == _selectedRs422daItem.Value && ((i.SIDN != null && i.SIDN.Contains(searchText, StringComparison.OrdinalIgnoreCase)) || (i.ZLMC != null && i.ZLMC.Contains(searchText, StringComparison.OrdinalIgnoreCase))));
+
 
         if (bookmark)
         {
@@ -325,7 +341,7 @@ public partial class Rs4227v1
         {
             return;
         }
-
+        var xybh = _currentItem.XYBH;
 
         var zlsj = _zlc ?? "0";
         if (!zlsj.Contains(" "))
@@ -348,26 +364,49 @@ public partial class Rs4227v1
         List<string> ljcssegs = MessageHelper.SplitHexString($"{_currentItem.ZLBBS}{ljcs}", 2);
         ljcs = string.Join(" ", ljcssegs);
         //获取指令数据
-        var message = _currentItem.BTBBSW + " " + _currentItem.BTGDZ + " " + ljcs + " " + _currentItem.BTZLCD + " " + zlsj;
-        //获取指令数据
-        var messagejs = _currentItem.BTGDZ + " " + ljcs + " " + _currentItem.BTZLCD + " " + zlsj;
-        //计算校验和累加
-        var total = messagejs.Split(' ').Skip(0).Sum(i => Convert.ToInt32(i, 16));
-        //计算校验和值取反
-        int result = ~total;
-        //计算校验和保留后4位                
-        string crc = result.ToString("X2").PadLeft(4, '0');
-        string k = crc.Substring(crc.Length - 4, 4);
-        //指令数据+校验和
-        var dataString = $"{message} {k[..2]} {k[2..]}";
-        message = $"{dataString}";
-
-
-
-
-
-
+        var message = $"";
         _value = message;
+        if (xybh == "1")
+        {
+            message = _currentItem.BTBBSW + " " + _currentItem.BTGDZ + " " + ljcs + " " + _currentItem.BTZLCD + " " + zlsj;
+            //获取指令数据
+            var messagejs = _currentItem.BTGDZ + " " + ljcs + " " + _currentItem.BTZLCD + " " + zlsj;
+            //计算校验和累加
+            var total = messagejs.Split(' ').Skip(0).Sum(i => Convert.ToInt32(i, 16));
+            //计算校验和值取反
+            int result = ~total;
+            //计算校验和保留后4位                
+            string crc = result.ToString("X2").PadLeft(4, '0');
+            string k = crc.Substring(crc.Length - 4, 4);
+            //指令数据+校验和
+            var dataString = $"{message} {k[..2]} {k[2..]}";
+            message = $"{dataString}";
+
+        }
+        else if (xybh == "2")
+
+        {
+
+            message = _currentItem.BTBBSW + " " + _currentItem.BTZLCD + " " + _currentItem.ZLC;
+            ////获取指令数据
+            var messagejs = _currentItem.BTZLCD + " " + _currentItem.ZLC;
+            //计算校验和累加字节
+            List<string> stringarry2 = MessageHelper.SplitHexString(messagejs.Replace(" ", ""), 2);
+            int sum = 0;
+            foreach (string arrayElement in stringarry2)
+            {
+                sum += Convert.ToInt32(arrayElement, 16);
+            }
+
+            sum &= 0xFF;
+            string stringsum = Convert.ToString(sum, 16).ToUpper().PadLeft(2, '0');
+            List<string> sumstring = MessageHelper.SplitHexString(stringsum, 2);
+            //指令数据+校验和          
+            _value = message + " " + sumstring[0].ToUpper();
+        }
+
+
+
         if (!string.IsNullOrEmpty(_value))
         {
 

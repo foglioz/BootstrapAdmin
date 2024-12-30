@@ -143,6 +143,7 @@ class BootstrapAdminConventionMapper : ConventionMapper
             "Can8v5Entity" => "CANAPIDX2V5",
             "Can8v6Entity" => "CANAPIDX2V6",
             "Can8v7Entity" => "CANAPIDX2V7",
+            "Can8v8Entity" => "CANAPIDX2V8",
             "Can8v9Entity" => "CANAPIDX2V9",
 
             "Can9v1Entity" => "CANAPIDX3",
@@ -169,7 +170,7 @@ class BootstrapAdminConventionMapper : ConventionMapper
             "Can12v7Entity" => "CANAPIDX4V7",
             "Can12v8Entity" => "CANAPIDX4V8",
             "Can12v9Entity" => "CANAPIDX4V9",
-
+            "Can13v9Entity" => "CANAPIDX5V9",
 
             "Canlog1Entity" => "CANAPIDQLOG",
             "Canlog1v1Entity" => "CANAPIDQLOG",
@@ -220,6 +221,7 @@ class BootstrapAdminConventionMapper : ConventionMapper
             "Canlog5v5Entity" => "CANAPIDX2V5LOG",
             "Canlog5v6Entity" => "CANAPIDX2V6LOG",
             "Canlog5v7Entity" => "CANAPIDX2V7LOG",
+            "Canlog5v8Entity" => "CANAPIDX2V8LOG",
             "Canlog5v9Entity" => "CANAPIDX2V9LOG",
 
 
@@ -235,6 +237,7 @@ class BootstrapAdminConventionMapper : ConventionMapper
             "Canlog8Entity" => "CANAPIDX4LOG",
             "Canlog8v7Entity" => "CANAPIDX4V7LOG",
             "Canlog8v9Entity" => "CANAPIDX4V9LOG",
+            "Canlog9v9Entity" => "CANAPIDX5V9LOG",
 
 
             "Cangzpz1Entity" => "CANGZPZ",
@@ -329,8 +332,15 @@ class BootstrapAdminConventionMapper : ConventionMapper
 
             "Rs422lanpz1Entity" => "RS422LANPZ",
             "Rs4221v1Entity" => "RS422APIDQ",
+            "Rs4221v2Entity" => "RS422APIDQ2",
             "Rs4222v1Entity" => "RS422APIDS",
+            "Rs4222v2Entity" => "RS422APIDS2V2",
+            "Rs4223v2Entity" => "RS422APIDX1V2",
             "Rs4224v1Entity" => "RS422APIDX1V1",
+            "Rs4224v2Entity" => "RS422APIDX2V2",
+            "Rs4225v2Entity" => "RS422APIDX3V2",
+            "Rs4226v2Entity" => "RS422APIDX4V2",
+
             "Rs4227v1Entity" => "RS422ZLPZ",
             "Rs4229v1Entity" => "RS422ZLPZ",
             "Rs42211v1Entity" => "RS422LOG",

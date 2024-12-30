@@ -148,10 +148,13 @@
     </div>
 </div>
 
-<Table TItem="BootstrapClient.DataAccess.Models.Rs4227v1Entity" IsStriped="false" IsBordered="true" AutoRefreshInterval="2000" IsAutoRefresh="true"
-       CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" IsExtendButtonsInRowHeader="true" PageItemsSource="new int [] {200 }"
+
+
+    <Table TItem="BootstrapClient.DataAccess.Models.Rs4227v1Entity" IsStriped="true" IsBordered="true" AutoRefreshInterval="2000" IsAutoRefresh="true"
+       CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" IsExtendButtonsInRowHeader="true" PageItemsSource="new int [] { 100,200 }"
        ShowSearch="true" ShowAdvancedSearch="true" IsFixedHeader="true" ShowColumnList="true" class="d-none" ShowExtendButtons="true" IsMultipleSelect="true"
-       ShowToolbar="true" ShowAddButton="true" ShowEditButton="true" ShowDeleteButton="true" OnSaveAsync="OnSaveAsync" OnQueryAsync="@OnQueryAsync" ShowExportButton="true" @ref="TableRs4227v1">
+           ShowToolbar="true" ShowAddButton="true" ShowEditButton="true" ShowDeleteButton="true" OnSaveAsync="OnSaveAsync" OnQueryAsync="@OnQueryAsync" ShowExportButton="true" @ref="TableRs4227v1">
+
     <CustomerSearchTemplate>
         @if (context is Rs4227v1SearchModel searchModel)
         {

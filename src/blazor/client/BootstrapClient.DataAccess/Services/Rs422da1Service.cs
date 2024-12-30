@@ -40,12 +40,23 @@ internal class Rs422da1Service : IRs422da1
     /// <summary>
     /// <inheritdoc/>
     /// </summary>
-    
+
     /// <returns></returns>
     public List<Rs422da1Entity> GetAll()
     {
         using var db = DBManager.CreateClient();
         return db.Fetch<Rs422da1Entity>();
+    }
+
+    /// <summary>
+    /// <inheritdoc/>
+    /// </summary>
+    /// <param name="sql"></param>
+    /// <returns></returns>
+    public List<Rs422da1Entity> GetAllYX(Sql sql)
+    {
+        using var db = DBManager.CreateClient();
+        return db.Fetch<Rs422da1Entity>(sql);
     }
 
     /// <summary>

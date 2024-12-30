@@ -40,871 +40,649 @@ public class Canlog1v8Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
+    [Display(Name = "数据长度")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? DhDl { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
     [Display(Name = "软件版本号")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT { get; set; }
+    public string? W0 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "遥测请求指令计数")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? D1 { get; set; }
+    public string? W1 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "正确指令计数")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? D2_1 { get; set; }
+    public string? W2_b7654 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "错误指令计数")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? D2_2 { get; set; }
+    public string? W2_b3210 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "最近执行指令码")]
+    [Display(Name = "指令执行状态码")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? D3 { get; set; }
+    public string? W3 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "备份数据接收计数（保留）")]
+    [Display(Name = "预留")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? D4 { get; set; }
+    public string? W4 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "阴极加热电压")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W1W2 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "阴极加热电流")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W3W4 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "阴极触持电压")]
+    [Display(Name = "加热电源电压")]
     [AutoGenerateColumn(Sortable = true)]
     public string? W5W6 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "阴极触持电流")]
+    [Display(Name = "加热电源电流")]
     [AutoGenerateColumn(Sortable = true)]
     public string? W7W8 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "阳极电源输出电压")]
+    [Display(Name = "阴极电源电压")]
     [AutoGenerateColumn(Sortable = true)]
     public string? W9W10 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "阳极电源输出电流")]
+    [Display(Name = "阴极电源电流")]
     [AutoGenerateColumn(Sortable = true)]
     public string? W11W12 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "高压传感器压力值")]
+    [Display(Name = "阳极电源电压")]
     [AutoGenerateColumn(Sortable = true)]
     public string? W13W14 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "高压传感器压力采样值")]
+    [Display(Name = "阳极电源电流")]
     [AutoGenerateColumn(Sortable = true)]
     public string? W15W16 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
+    [Display(Name = "高压传感器（压传P1）")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? W17W18 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "低压传感器（压传P2）")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? W19W20 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
     [Display(Name = "CAN复位原因")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W17 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 励磁电源电流有效性标志")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W18_b7 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 点火电源电压有效性标志")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W18_b6 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 保留")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W18_b5 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 阳极电源有效性标志")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W18_b4 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 阴极加热电源有效性标志")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W18_b3 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 比例阀控制稳态标志")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W18_b2 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 电源允许故障诊断标志")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W18_b1 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 电源可用性标志")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W18_b0 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> CAN发送错误计数")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W19_b7b4 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> CAN接受错误计数")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W19_b3b0 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "保留")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W20 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "CAN持续丢失时间")]
     [AutoGenerateColumn(Sortable = true)]
     public string? W21 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 复位次数")]
+    [Display(Name = "点火成功标志位")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W22_b7b4 { get; set; }
+    public string? W22 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> CAN丢帧次数")]
+    [Display(Name = "CAN发送错误计数")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W22_b3b0 { get; set; }
+    public string? W23 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> CAN发送超过90的次数")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W23_b7b4 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> CAN接收超过90的次数")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W23_b3b0 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "电推进工作模式")]
+    [Display(Name = "CAN接收错误计数")]
     [AutoGenerateColumn(Sortable = true)]
     public string? W24 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "电推进工作子模式")]
+    [Display(Name = "接收指令代号")]
     [AutoGenerateColumn(Sortable = true)]
     public string? W25 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 比例阀调压控制异常退出")]
+    [Display(Name = "CAN持续丢失时间")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W26_b7 { get; set; }
+    public string? W26 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 阴极点火时间超时异常退出")]
+    [Display(Name = " >> 复位次数")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W26_b6 { get; set; }
+    public string? W27_b7654 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 阴极点火时间超时异常退出")]
+    [Display(Name = " >> CAN丢帧次数")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W26_b5 { get; set; }
+    public string? W27_b3210 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 阴极加热电流异常退出")]
+    [Display(Name = " >> CAN发送超过90的次数")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W26_b4 { get; set; }
+    public string? W28_b7654 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 阴极点火电压异常退出")]
+    [Display(Name = " >> CAN接收超过90的次数")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W26_b3 { get; set; }
+    public string? W28_b3210 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> PPCU电源断电退出")]
+    [Display(Name = " >> 预留")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W26_b2 { get; set; }
+    public string? W29_b7 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 阳极电压异常退出")]
+    [Display(Name = " >> 激活流程")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W26_b1 { get; set; }
+    public string? W29_b6543 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 指令 / 时间到退出")]
+    [Display(Name = " >> 除气流程")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W26_b0 { get; set; }
+    public string? W29_b210 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 母线过流保护退出")]
+    [Display(Name = "系统当前工作模式")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W27_b7 { get; set; }
+    public string? W30 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 阳极电流长时间限流维持退出")]
+    [Display(Name = " >> 阳极电流过高")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W27_b6 { get; set; }
+    public string? W31_b7 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 触持电流异常退出")]
+    [Display(Name = " >> 阳极电流过低")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W27_b5 { get; set; }
+    public string? W31_b6 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 阳极低功率退出")]
+    [Display(Name = " >> 低压区压力过高")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W27_b4 { get; set; }
+    public string? W31_b5 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 励磁电流异常退出")]
+    [Display(Name = " >> 低压区压力过低")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W27_b3 { get; set; }
+    public string? W31_b4 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 双CAN不通讯退出")]
+    [Display(Name = " >> 预留")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W27_b2 { get; set; }
+    public string? W31_b3 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 阳极高功率退出")]
+    [Display(Name = " >> 阳极延时未点着")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W27_b1 { get; set; }
+    public string? W31_b2 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 工作子模式字异常退出")]
+    [Display(Name = " >> 阳极电压异常")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W27_b0 { get; set; }
+    public string? W31_b1 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "比例阀回采控制电流")]
+    [Display(Name = " >> 阴极延时未点着")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W28W29 { get; set; }
+    public string? W31_b0 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "比例阀 / 稳压器控制误差")]
+    [Display(Name = " >> 阳极电源IO状态量")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W30W31 { get; set; }
+    public string? W32_b76 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "励磁电压")]
+    [Display(Name = " >> 加热电源1的IO状态量")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W32W33 { get; set; }
+    public string? W32_b54 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "励磁电流")]
+    [Display(Name = " >> 阴极电源1的IO状态量")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W34W35 { get; set; }
+    public string? W32_b32 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "阴极点火电压")]
+    [Display(Name = " >> 电磁阀的IO状态量")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W36W37 { get; set; }
+    public string? W32_b10 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "低压传感器压力滤波值")]
+    [Display(Name = "点火时长")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W38W39 { get; set; }
+    public string? W33W34W35 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "阳极电流变化率估计值")]
+    [Display(Name = "点火时长使能标志")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W40W41 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "比例阀增量控制电流")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W42W43 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 阴极点火电源加电状态")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W44_b7 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 阴极加热电源加电状态")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W44_b6 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 阳极电源加电状态")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W44_b5 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 励磁电源加电状态")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W44_b4 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 触持电源自主关闭")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W44_b3 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 保留")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W44_b2 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 保留")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W44_b1 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 保留")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W44_b0 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 比例阀1加电状态")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W45_b7 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 电磁阀1加电状态")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W45_b6 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 电磁阀2加电状态")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W45_b5 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 电磁阀3加电状态")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W45_b4 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 高压自锁阀1加电状态")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W45_b3 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 高压自锁阀2加电状态")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W45_b2 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 高压自锁阀自主开关序号")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W45_b1 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 高压自锁阀自主开关")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W45_b0 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 低压传感器数据有效标志")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W46_b7 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 低压传感器数值异常跳动")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W46_b6 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 低压传感器数值异常故障")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W46_b5 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 低压传感器常值故障")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W46_b4 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 比例阀回采电流误差异常")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W46_b3 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 比例阀流量调节控制异常")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W46_b2 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 比例阀状态")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W46_b1 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 保留")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W46_b0 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> CAN A连续5sec不通讯")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W47_b7 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> CAN B连续5sec不通讯")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W47_b6 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> CAN通信校验和不对")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W47_b5 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> CAN数据类型不对")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W47_b4 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> CAN通道编号")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W47_b3 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 断电复位")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W47_b2 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 双CAN不通讯标志")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W47_b1 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 看门狗使能 / 屏蔽")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W47_b0 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 流量控制模式（3种）")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W48_b7b6 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 控制策略类型（3种）")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W48_b5b4 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 保留")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W48_b3b2 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 保留")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W48_b1 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 保留")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W48_b0 { get; set; }
+    public string? W36 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 二次点火使能")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W49_b7 { get; set; }
+    public string? W37_b7 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 压传与阳极电流失配")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W49_b6 { get; set; }
+    public string? W37_b6 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 保留")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W49_b5 { get; set; }
+    public string? W37_b5 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 进入二次点火故障类型")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W49_b4b3 { get; set; }
+    public string? W37_b43 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 二次点火次数")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W49_b2b0 { get; set; }
+    public string? W37_b210 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 比例阀诊断使能标志")]
+    [Display(Name = " >> 流量调节异常超时退出")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W50_b7 { get; set; }
+    public string? W38_b7 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 允许标定参数注入（内部标志）")]
+    [Display(Name = " >> 阳极点火时间超时异常退出")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W50_b6 { get; set; }
+    public string? W38_b6 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 正常点火 | 二次点火")]
+    [Display(Name = " >> 阴极点火时间超时异常退出")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W50_b5 { get; set; }
+    public string? W38_b5 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 保留")]
+    [Display(Name = " >> 阴极加热电流异常退出")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W50_b4 { get; set; }
+    public string? W38_b4 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 低压传感器诊断使能标志")]
+    [Display(Name = " >> 阴极点火电压异常退出")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W50_b3 { get; set; }
+    public string? W38_b3 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 微分开关")]
+    [Display(Name = " >> PPCU电源断电退出")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W50_b2 { get; set; }
+    public string? W38_b2 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 比例阀固定开环控制标志")]
+    [Display(Name = " >> 阳极电压异常退出")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W50_b1 { get; set; }
+    public string? W38_b1 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 固定控制稳态控制标志")]
+    [Display(Name = " >> 指令 / 时间到退出")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W50_b0 { get; set; }
+    public string? W38_b0 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 阳极电源发生过流保护")]
+    [Display(Name = " >> 阳极过流保护退出")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W51_b7 { get; set; }
+    public string? W39_b7 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 保留")]
+    [Display(Name = " >> 阳极电流限流长时间维持退出")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W51_b6 { get; set; }
+    public string? W39_b6 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 固定地址注入成功标志")]
+    [Display(Name = " >> 流量控制超差异常退出")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W51_b5 { get; set; }
+    public string? W39_b5 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 校准参数注入成功标志（内部标志）")]
+    [Display(Name = " >> 自锁阀未开退出")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W51_b4 { get; set; }
+    public string? W39_b4 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 阳极电流自主闭环开关")]
+    [Display(Name = " >> 励磁电流异常退出")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W51_b3 { get; set; }
+    public string? W39_b3 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 推力器阳极启动超时")]
+    [Display(Name = " >> 阳极低功率退出")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W51_b2 { get; set; }
+    public string? W39_b2 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 保留")]
+    [Display(Name = " >> 阳极高功率退出")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W51_b1 { get; set; }
+    public string? W39_b1 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 保留")]
+    [Display(Name = " >> 工作子模式字异常退出")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W51_b0 { get; set; }
+    public string? W39_b0 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 允许对当前下位机软件更新")]
+    [Display(Name = " >> 比例阀P1加电状态")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W52_b7 { get; set; }
+    public string? W40_b7 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 阳极电流滤波使能")]
+    [Display(Name = " >> 电磁阀SV1加电状态")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W52_b6 { get; set; }
+    public string? W40_b6 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 低压传感器压力滤波使能")]
+    [Display(Name = " >> 电磁阀SV2加电状态")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W52_b5 { get; set; }
+    public string? W40_b5 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 扩张状态滤波发散")]
+    [Display(Name = " >> 电磁阀SV3加电状态")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W52_b4 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 阳极电流控制使能标志")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W52_b3 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 引入积分控制项")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W52_b2 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 允许比例阀控制输出")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W52_b1 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 比例阀允许滤波开关")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W52_b0 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 电磁阀1使能 / 屏蔽")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W53_b7 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 电磁阀2使能 / 屏蔽")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W53_b6 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 电磁阀3使能 / 屏蔽")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W53_b5 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 电磁阀1驱动主份 / 备份")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W53_b4 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 电磁阀2驱动主份 / 备份")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W53_b3 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 电磁阀3驱动主份 / 备份")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W53_b2 { get; set; }
+    public string? W40_b4 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 保留")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W53_b1 { get; set; }
+    public string? W40_b3 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 保留")]
+    [Display(Name = " >> 高压自锁阀2开 / 关")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W53_b0 { get; set; }
+    public string? W40_b2 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 保留")]
+    [Display(Name = " >> 高压自锁阀1开 / 关")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W54 { get; set; }
+    public string? W40_b1 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 固件版本")]
+    [Display(Name = " >> 高压自锁阀自主开关")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W55_b7b3 { get; set; }
+    public string? W40_b0 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = " >> 流量控制模式（3种）")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? W41_b76 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = " >> 控制策略类型（3种）")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? W41_b54 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = " >> 励磁电源IO状态量")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? W41_b32 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 看门狗使能 / 屏蔽")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W55_b2 { get; set; }
+    public string? W41_b1 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> CAN通信校验和错误")]
+    [Display(Name = " >> 阳极电流自主闭环开关")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W55_b1 { get; set; }
+    public string? W41_b0 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> CAN通讯数据类型错误")]
+    [Display(Name = " >> 电磁阀1使能 / 屏蔽")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W55_b0 { get; set; }
+    public string? W42_b7 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = " >> 电磁阀2使能 / 屏蔽")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? W42_b6 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = " >> 电磁阀3使能 / 屏蔽")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? W42_b5 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = " >> 电磁阀1驱动主份 / 备份")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? W42_b4 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = " >> 电磁阀2驱动主份 / 备份")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? W42_b3 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = " >> 电磁阀3驱动主份 / 备份")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? W42_b2 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 保留")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W56_b7 { get; set; }
+    public string? W42_b1 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 固件更新")]
+    [Display(Name = " >> 保留")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W56_b6 { get; set; }
+    public string? W42_b0 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> FALSH写入地址")]
+    [Display(Name = " >> 励磁电源电流有效性标志")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W56_b5 { get; set; }
+    public string? W43_b7 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> flash读写状态")]
+    [Display(Name = " >> 点火电源电压有效性标志")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W56_b4 { get; set; }
+    public string? W43_b6 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> CAN接收帧超时")]
+    [Display(Name = " >> 阳极电流滤波使能")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W56_b3 { get; set; }
+    public string? W43_b5 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 长时间未接收到数据")]
+    [Display(Name = " >> 阳极电源有效性标志")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W56_b2 { get; set; }
+    public string? W43_b4 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 启动指令是否发送")]
+    [Display(Name = " >> 阴极加热电源有效性标志")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W56_b1 { get; set; }
+    public string? W43_b3 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> boot当前状态")]
+    [Display(Name = " >> 比例阀控制稳态标志")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W56_b0 { get; set; }
+    public string? W43_b2 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "异或和校验")]
+    [Display(Name = " >> 电源允许故障诊断标志")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? W43_b1 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = " >> 电源可用性标志")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? W43_b0 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "比例阀回采控制电流")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? W44W45 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "比例阀 / 稳压器控制误差")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? W46W47 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "励磁电压")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? W48W49 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "励磁电流")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? W50W51 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "低压压传采样值")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? W52W53 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "比例阀增量控制电流")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? W54W55 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "推力器启动时间")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? W56W57 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "阴极加热时间")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? W58 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = " >> 比例阀固定开环控制标志")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? W59_b7 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = " >> 微分开关")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? W59_b6 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = " >> 引入积分控制项")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? W59_b5 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = " >> 扩张状态滤波发散")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? W59_b4 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = " >> 当前的点火方式")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? W59_b3210 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "指令错误原因")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? W60 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "校验和")]
     [AutoGenerateColumn(Sortable = true)]
     public string? SUM { get; set; }
 
@@ -917,875 +695,651 @@ public class Canlog1v8Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
+    [Display(Name = "数据长度")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? DhDlDEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
     [Display(Name = "软件版本号")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMTDEC { get; set; }
+    public string? W0DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "遥测请求指令计数")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? D1DEC { get; set; }
+    public string? W1DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "正确指令计数")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? D2_1DEC { get; set; }
+    public string? W2_b7654DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "错误指令计数")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? D2_2DEC { get; set; }
+    public string? W2_b3210DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "最近执行指令码")]
+    [Display(Name = "指令执行状态码")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? D3DEC { get; set; }
+    public string? W3DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "备份数据接收计数（保留）")]
+    [Display(Name = "预留")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? D4DEC { get; set; }
+    public string? W4DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "阴极加热电压")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W1W2DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "阴极加热电流")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W3W4DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "阴极触持电压")]
+    [Display(Name = "加热电源电压")]
     [AutoGenerateColumn(Sortable = true)]
     public string? W5W6DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "阴极触持电流")]
+    [Display(Name = "加热电源电流")]
     [AutoGenerateColumn(Sortable = true)]
     public string? W7W8DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "阳极电源输出电压")]
+    [Display(Name = "阴极电源电压")]
     [AutoGenerateColumn(Sortable = true)]
     public string? W9W10DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "阳极电源输出电流")]
+    [Display(Name = "阴极电源电流")]
     [AutoGenerateColumn(Sortable = true)]
     public string? W11W12DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "高压传感器压力值")]
+    [Display(Name = "阳极电源电压")]
     [AutoGenerateColumn(Sortable = true)]
     public string? W13W14DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "高压传感器压力采样值")]
+    [Display(Name = "阳极电源电流")]
     [AutoGenerateColumn(Sortable = true)]
     public string? W15W16DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
+    [Display(Name = "高压传感器（压传P1）")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? W17W18DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "低压传感器（压传P2）")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? W19W20DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
     [Display(Name = "CAN复位原因")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W17DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 励磁电源电流有效性标志")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W18_b7DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 点火电源电压有效性标志")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W18_b6DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 保留")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W18_b5DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 阳极电源有效性标志")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W18_b4DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 阴极加热电源有效性标志")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W18_b3DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 比例阀控制稳态标志")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W18_b2DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 电源允许故障诊断标志")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W18_b1DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 电源可用性标志")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W18_b0DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> CAN发送错误计数")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W19_b7b4DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> CAN接受错误计数")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W19_b3b0DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "保留")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W20DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "CAN持续丢失时间")]
     [AutoGenerateColumn(Sortable = true)]
     public string? W21DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 复位次数")]
+    [Display(Name = "点火成功标志位")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W22_b7b4DEC { get; set; }
+    public string? W22DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> CAN丢帧次数")]
+    [Display(Name = "CAN发送错误计数")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W22_b3b0DEC { get; set; }
+    public string? W23DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> CAN发送超过90的次数")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W23_b7b4DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> CAN接收超过90的次数")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W23_b3b0DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "电推进工作模式")]
+    [Display(Name = "CAN接收错误计数")]
     [AutoGenerateColumn(Sortable = true)]
     public string? W24DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "电推进工作子模式")]
+    [Display(Name = "接收指令代号")]
     [AutoGenerateColumn(Sortable = true)]
     public string? W25DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 比例阀调压控制异常退出")]
+    [Display(Name = "CAN持续丢失时间")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W26_b7DEC { get; set; }
+    public string? W26DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 阴极点火时间超时异常退出")]
+    [Display(Name = " >> 复位次数")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W26_b6DEC { get; set; }
+    public string? W27_b7654DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 阴极点火时间超时异常退出")]
+    [Display(Name = " >> CAN丢帧次数")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W26_b5DEC { get; set; }
+    public string? W27_b3210DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 阴极加热电流异常退出")]
+    [Display(Name = " >> CAN发送超过90的次数")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W26_b4DEC { get; set; }
+    public string? W28_b7654DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 阴极点火电压异常退出")]
+    [Display(Name = " >> CAN接收超过90的次数")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W26_b3DEC { get; set; }
+    public string? W28_b3210DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> PPCU电源断电退出")]
+    [Display(Name = " >> 预留")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W26_b2DEC { get; set; }
+    public string? W29_b7DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 阳极电压异常退出")]
+    [Display(Name = " >> 激活流程")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W26_b1DEC { get; set; }
+    public string? W29_b6543DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 指令 / 时间到退出")]
+    [Display(Name = " >> 除气流程")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W26_b0DEC { get; set; }
+    public string? W29_b210DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 母线过流保护退出")]
+    [Display(Name = "系统当前工作模式")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W27_b7DEC { get; set; }
+    public string? W30DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 阳极电流长时间限流维持退出")]
+    [Display(Name = " >> 阳极电流过高")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W27_b6DEC { get; set; }
+    public string? W31_b7DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 触持电流异常退出")]
+    [Display(Name = " >> 阳极电流过低")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W27_b5DEC { get; set; }
+    public string? W31_b6DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 阳极低功率退出")]
+    [Display(Name = " >> 低压区压力过高")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W27_b4DEC { get; set; }
+    public string? W31_b5DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 励磁电流异常退出")]
+    [Display(Name = " >> 低压区压力过低")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W27_b3DEC { get; set; }
+    public string? W31_b4DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 双CAN不通讯退出")]
+    [Display(Name = " >> 预留")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W27_b2DEC { get; set; }
+    public string? W31_b3DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 阳极高功率退出")]
+    [Display(Name = " >> 阳极延时未点着")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W27_b1DEC { get; set; }
+    public string? W31_b2DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 工作子模式字异常退出")]
+    [Display(Name = " >> 阳极电压异常")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W27_b0DEC { get; set; }
+    public string? W31_b1DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "比例阀回采控制电流")]
+    [Display(Name = " >> 阴极延时未点着")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W28W29DEC { get; set; }
+    public string? W31_b0DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "比例阀 / 稳压器控制误差")]
+    [Display(Name = " >> 阳极电源IO状态量")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W30W31DEC { get; set; }
+    public string? W32_b76DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "励磁电压")]
+    [Display(Name = " >> 加热电源1的IO状态量")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W32W33DEC { get; set; }
+    public string? W32_b54DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "励磁电流")]
+    [Display(Name = " >> 阴极电源1的IO状态量")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W34W35DEC { get; set; }
+    public string? W32_b32DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "阴极点火电压")]
+    [Display(Name = " >> 电磁阀的IO状态量")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W36W37DEC { get; set; }
+    public string? W32_b10DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "低压传感器压力滤波值")]
+    [Display(Name = "点火时长")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W38W39DEC { get; set; }
+    public string? W33W34W35DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "阳极电流变化率估计值")]
+    [Display(Name = "点火时长使能标志")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W40W41DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "比例阀增量控制电流")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W42W43DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 阴极点火电源加电状态")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W44_b7DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 阴极加热电源加电状态")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W44_b6DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 阳极电源加电状态")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W44_b5DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 励磁电源加电状态")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W44_b4DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 触持电源自主关闭")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W44_b3DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 保留")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W44_b2DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 保留")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W44_b1DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 保留")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W44_b0DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 比例阀1加电状态")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W45_b7DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 电磁阀1加电状态")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W45_b6DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 电磁阀2加电状态")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W45_b5DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 电磁阀3加电状态")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W45_b4DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 高压自锁阀1加电状态")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W45_b3DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 高压自锁阀2加电状态")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W45_b2DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 高压自锁阀自主开关序号")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W45_b1DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 高压自锁阀自主开关")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W45_b0DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 低压传感器数据有效标志")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W46_b7DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 低压传感器数值异常跳动")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W46_b6DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 低压传感器数值异常故障")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W46_b5DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 低压传感器常值故障")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W46_b4DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 比例阀回采电流误差异常")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W46_b3DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 比例阀流量调节控制异常")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W46_b2DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 比例阀状态")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W46_b1DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 保留")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W46_b0DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> CAN A连续5sec不通讯")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W47_b7DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> CAN B连续5sec不通讯")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W47_b6DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> CAN通信校验和不对")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W47_b5DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> CAN数据类型不对")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W47_b4DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> CAN通道编号")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W47_b3DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 断电复位")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W47_b2DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 双CAN不通讯标志")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W47_b1DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 看门狗使能 / 屏蔽")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W47_b0DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 流量控制模式（3种）")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W48_b7b6DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 控制策略类型（3种）")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W48_b5b4DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 保留")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W48_b3b2DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 保留")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W48_b1DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 保留")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W48_b0DEC { get; set; }
+    public string? W36DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 二次点火使能")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W49_b7DEC { get; set; }
+    public string? W37_b7DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 压传与阳极电流失配")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W49_b6DEC { get; set; }
+    public string? W37_b6DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 保留")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W49_b5DEC { get; set; }
+    public string? W37_b5DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 进入二次点火故障类型")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W49_b4b3DEC { get; set; }
+    public string? W37_b43DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 二次点火次数")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W49_b2b0DEC { get; set; }
+    public string? W37_b210DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 比例阀诊断使能标志")]
+    [Display(Name = " >> 流量调节异常超时退出")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W50_b7DEC { get; set; }
+    public string? W38_b7DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 允许标定参数注入（内部标志）")]
+    [Display(Name = " >> 阳极点火时间超时异常退出")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W50_b6DEC { get; set; }
+    public string? W38_b6DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 正常点火 | 二次点火")]
+    [Display(Name = " >> 阴极点火时间超时异常退出")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W50_b5DEC { get; set; }
+    public string? W38_b5DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 保留")]
+    [Display(Name = " >> 阴极加热电流异常退出")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W50_b4DEC { get; set; }
+    public string? W38_b4DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 低压传感器诊断使能标志")]
+    [Display(Name = " >> 阴极点火电压异常退出")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W50_b3DEC { get; set; }
+    public string? W38_b3DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 微分开关")]
+    [Display(Name = " >> PPCU电源断电退出")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W50_b2DEC { get; set; }
+    public string? W38_b2DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 比例阀固定开环控制标志")]
+    [Display(Name = " >> 阳极电压异常退出")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W50_b1DEC { get; set; }
+    public string? W38_b1DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 固定控制稳态控制标志")]
+    [Display(Name = " >> 指令 / 时间到退出")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W50_b0DEC { get; set; }
+    public string? W38_b0DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 阳极电源发生过流保护")]
+    [Display(Name = " >> 阳极过流保护退出")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W51_b7DEC { get; set; }
+    public string? W39_b7DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 保留")]
+    [Display(Name = " >> 阳极电流限流长时间维持退出")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W51_b6DEC { get; set; }
+    public string? W39_b6DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 固定地址注入成功标志")]
+    [Display(Name = " >> 流量控制超差异常退出")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W51_b5DEC { get; set; }
+    public string? W39_b5DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 校准参数注入成功标志（内部标志）")]
+    [Display(Name = " >> 自锁阀未开退出")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W51_b4DEC { get; set; }
+    public string? W39_b4DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 阳极电流自主闭环开关")]
+    [Display(Name = " >> 励磁电流异常退出")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W51_b3DEC { get; set; }
+    public string? W39_b3DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 推力器阳极启动超时")]
+    [Display(Name = " >> 阳极低功率退出")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W51_b2DEC { get; set; }
+    public string? W39_b2DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 保留")]
+    [Display(Name = " >> 阳极高功率退出")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W51_b1DEC { get; set; }
+    public string? W39_b1DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 保留")]
+    [Display(Name = " >> 工作子模式字异常退出")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W51_b0DEC { get; set; }
+    public string? W39_b0DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 允许对当前下位机软件更新")]
+    [Display(Name = " >> 比例阀P1加电状态")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W52_b7DEC { get; set; }
+    public string? W40_b7DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 阳极电流滤波使能")]
+    [Display(Name = " >> 电磁阀SV1加电状态")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W52_b6DEC { get; set; }
+    public string? W40_b6DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 低压传感器压力滤波使能")]
+    [Display(Name = " >> 电磁阀SV2加电状态")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W52_b5DEC { get; set; }
+    public string? W40_b5DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 扩张状态滤波发散")]
+    [Display(Name = " >> 电磁阀SV3加电状态")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W52_b4DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 阳极电流控制使能标志")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W52_b3DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 引入积分控制项")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W52_b2DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 允许比例阀控制输出")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W52_b1DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 比例阀允许滤波开关")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W52_b0DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 电磁阀1使能 / 屏蔽")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W53_b7DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 电磁阀2使能 / 屏蔽")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W53_b6DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 电磁阀3使能 / 屏蔽")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W53_b5DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 电磁阀1驱动主份 / 备份")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W53_b4DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 电磁阀2驱动主份 / 备份")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W53_b3DEC { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = " >> 电磁阀3驱动主份 / 备份")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W53_b2DEC { get; set; }
+    public string? W40_b4DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 保留")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W53_b1DEC { get; set; }
+    public string? W40_b3DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 保留")]
+    [Display(Name = " >> 高压自锁阀2开 / 关")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W53_b0DEC { get; set; }
+    public string? W40_b2DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 保留")]
+    [Display(Name = " >> 高压自锁阀1开 / 关")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W54DEC { get; set; }
+    public string? W40_b1DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 固件版本")]
+    [Display(Name = " >> 高压自锁阀自主开关")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W55_b7b3DEC { get; set; }
+    public string? W40_b0DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = " >> 流量控制模式（3种）")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? W41_b76DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = " >> 控制策略类型（3种）")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? W41_b54DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = " >> 励磁电源IO状态量")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? W41_b32DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 看门狗使能 / 屏蔽")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W55_b2DEC { get; set; }
+    public string? W41_b1DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> CAN通信校验和错误")]
+    [Display(Name = " >> 阳极电流自主闭环开关")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W55_b1DEC { get; set; }
+    public string? W41_b0DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> CAN通讯数据类型错误")]
+    [Display(Name = " >> 电磁阀1使能 / 屏蔽")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W55_b0DEC { get; set; }
+    public string? W42_b7DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = " >> 电磁阀2使能 / 屏蔽")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? W42_b6DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = " >> 电磁阀3使能 / 屏蔽")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? W42_b5DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = " >> 电磁阀1驱动主份 / 备份")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? W42_b4DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = " >> 电磁阀2驱动主份 / 备份")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? W42_b3DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = " >> 电磁阀3驱动主份 / 备份")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? W42_b2DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 保留")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W56_b7DEC { get; set; }
+    public string? W42_b1DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 固件更新")]
+    [Display(Name = " >> 保留")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W56_b6DEC { get; set; }
+    public string? W42_b0DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> FALSH写入地址")]
+    [Display(Name = " >> 励磁电源电流有效性标志")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W56_b5DEC { get; set; }
+    public string? W43_b7DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> flash读写状态")]
+    [Display(Name = " >> 点火电源电压有效性标志")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W56_b4DEC { get; set; }
+    public string? W43_b6DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> CAN接收帧超时")]
+    [Display(Name = " >> 阳极电流滤波使能")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W56_b3DEC { get; set; }
+    public string? W43_b5DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 长时间未接收到数据")]
+    [Display(Name = " >> 阳极电源有效性标志")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W56_b2DEC { get; set; }
+    public string? W43_b4DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 启动指令是否发送")]
+    [Display(Name = " >> 阴极加热电源有效性标志")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W56_b1DEC { get; set; }
+    public string? W43_b3DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> boot当前状态")]
+    [Display(Name = " >> 比例阀控制稳态标志")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W56_b0DEC { get; set; }
+    public string? W43_b2DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "异或和校验")]
+    [Display(Name = " >> 电源允许故障诊断标志")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? W43_b1DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = " >> 电源可用性标志")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? W43_b0DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "比例阀回采控制电流")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? W44W45DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "比例阀 / 稳压器控制误差")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? W46W47DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "励磁电压")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? W48W49DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "励磁电流")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? W50W51DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "低压压传采样值")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? W52W53DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "比例阀增量控制电流")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? W54W55DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "推力器启动时间")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? W56W57DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "阴极加热时间")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? W58DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = " >> 比例阀固定开环控制标志")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? W59_b7DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = " >> 微分开关")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? W59_b6DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = " >> 引入积分控制项")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? W59_b5DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = " >> 扩张状态滤波发散")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? W59_b4DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = " >> 当前的点火方式")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? W59_b3210DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "指令错误原因")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? W60DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "校验和")]
     [AutoGenerateColumn(Sortable = true)]
     public string? SUMDEC { get; set; }
-
-
 
 
 
