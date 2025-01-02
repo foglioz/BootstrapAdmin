@@ -85,4 +85,9 @@ public class Can3v3Entity : ICan3vEntity
     /// 
     /// </summary>
     public string? APID { get; set; }
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    public string? ABCHANNEL { get; set; }
 }

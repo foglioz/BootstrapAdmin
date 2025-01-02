@@ -324,7 +324,7 @@ public partial class Can3v1
 
     private List<Can3v1Entity> GetFilterItems(bool bookmark)
     {
-        var items = _items.Where(i => i.XYBH == _selectedCandaItem.Value && ((i.ZLDH != null && i.ZLDH.Contains(searchText, StringComparison.OrdinalIgnoreCase)) || (i.ZLMC != null && i.ZLMC.Contains(searchText, StringComparison.OrdinalIgnoreCase))));
+        var items = _items.Where(i => i.XYBH == _selectedCandaItem.Value && ((i.ZLDH != null && i.ZLDH.Contains(searchText, StringComparison.OrdinalIgnoreCase)) || (i.ZLMC != null && i.ZLMC.Contains(searchText, StringComparison.OrdinalIgnoreCase)) && (i.ABCHANNEL != null && i.ABCHANNEL.Contains(searchText, StringComparison.OrdinalIgnoreCase))));
 
         if (bookmark)
         {
@@ -332,6 +332,22 @@ public partial class Can3v1
         }
         return items.ToList();
     }
+
+    private List<Can3v1Entity> GetFilterItemsA(bool bookmark)
+    {
+        var items = _items.Where(i => i.XYBH == _selectedCandaItem.Value && ((i.ZLDH != null && i.ZLDH.Contains(searchText, StringComparison.OrdinalIgnoreCase)) || (i.ZLMC != null && i.ZLMC.Contains(searchText, StringComparison.OrdinalIgnoreCase)) && (i.ABCHANNEL != null && i.ABCHANNEL.Contains(searchText, StringComparison.OrdinalIgnoreCase))));
+
+        if (bookmark)
+        {
+            items = items.Where(i => i.ABCHANNEL == "A");
+        }
+        else
+        {
+            items = items.Where(i => i.ABCHANNEL == "B");
+        }
+        return items.ToList();
+    }
+
 
     private async Task<bool> CheckConnected()
     {
@@ -509,7 +525,7 @@ public partial class Can3v1
         else if (zlcd == "88")
         {
             var ljcs = Convert.ToString(_currentItem.ZLLJCS, 16).PadLeft(2, '0');
-            var message = _currentItem.ZLCD + " " + _currentItem.CANID  + " " + _currentItem.ZLDM;
+            var message = _currentItem.ZLCD + " " + _currentItem.CANID + " " + _currentItem.ZLDM + " " + zlsj;
 
             if (!string.IsNullOrEmpty(_currentItem.ZLSJ))
             {
@@ -526,7 +542,7 @@ public partial class Can3v1
                 message = $"{message} {string.Join(" ", padding)}";
             }
 
-           
+
             _value = message;
 
         }
@@ -1263,10 +1279,7 @@ public partial class Can3v1
         return Task.FromResult(ret);
     }
 
-    private Task ExportExcelAsync()
-    {
-        return Task.CompletedTask;
-    }
+
 
 
     private async Task ExportExcelAsync(ITableExportContext<Can3v1Entity> context)
@@ -1313,7 +1326,7 @@ public partial class Can3v1
             };
             await ToastService.Show(option);
 
-            var ret = await ExcelExport.ExportAsync(data, TableCan3v1.Columns, $"CANZLPZ-{DateTime.Now:yyyyMMddHHmmss}.xlsx");
+            var ret = await ExcelExport.ExportExcelAsync(data, TableCan3v1.Columns, $"CANZLPZ-{DateTime.Now:yyyyMMddHHmmss}.xlsx");
 
             option = new ToastOption
             {
@@ -1331,30 +1344,6 @@ public partial class Can3v1
 
 
 
-
-
-    private async Task ExportCsvAsync()
-    {
-        if (Data != null)
-        {
-            using var stream = new MemoryStream();
-            //await stream.WriteAsync(Encoding.GetEncoding("GB2312").GetBytes("序号 ,HZX工单号,真芯工单号,真芯单别,金蝶工单状态,真芯产品编码,真芯产品名称,HZX过站名称,HZX过站顺序,真芯采购单号,真芯工单数量,真芯采购数量,金蝶良品数,金蝶不良品数,金蝶良品率,金蝶不良品率,HZX实际投产数,HZX实际工单良品数,HZX实际工单良品率,HZX实际投产数ID,HZX实际投良品ID\r\n"));
-            foreach (var item in Data)
-
-
-            {
-                //await stream.WriteAsync(Encoding.GetEncoding("GB2312").GetBytes($" {item.ID},{item.HZXOrderNO},{item.SUB11},{item.SUB3},{item.FSTATUS},{item.ItemCode},{item.ItemName},{item.Station},{item.SXH},{item.CGDH1},{item.JHGDSL},{item.CGSL},{item.JDHGS},{item.JDBHGS},{item.JDHGRKLPL},{item.JDBHGRKLPL},{item.TCS},{item.GDLPS},{item.HZXHGL},{item.YGDIDTCS},{item.YGDIDLPS}\r\n"));
-            }
-            stream.Position = 0;
-            await DownloadService.DownloadFromStreamAsync($"CANZLPZ-{DateTime.Now:yyyyMMddHHmmss}.csv", stream);
-            await ToastService.Information("文件下载", "下载成功");
-            stream.Close();
-        }
-        else
-        {
-            await ToastService.Information("文件下载", "请先查询数据");
-        }
-    }
     private string FileName => $"CANZLPZ-{DateTime.Now:yyyyMMddHHmmss}.xlsx";
 }
 

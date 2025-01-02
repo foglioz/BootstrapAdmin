@@ -57,7 +57,7 @@
                         <div class="mb-2">
                             <BootstrapInputGroup>
                                 <BootstrapInput @bind-Value="@searchText"></BootstrapInput>
-                                <Button Text=@Localizer["ExeTipText9"] Color="Color.Success" OnClick="OnReset"></Button>
+                                <Button Text=@Localizer["ExeTipText9"] Color="Color.Success" OnClick="OnReset"></Button>                                
                                 <Button Text=@Localizer["ExeTipText10"] OnClick="OnSearch"></Button>
                             </BootstrapInputGroup>
                         </div>
@@ -66,11 +66,51 @@
                             <div class="@GetItemClassString(item)" @onclick="() => ActiveEntity(item)">
                                 <span class="can-item-title">@item.ZLDH</span>
                                 <span class="can-item-zl">@item.ZLMC</span>
+                                <span class="can-item-ab">@item.ABCHANNEL</span>
                                 <i class="@GetMarkClassString(item.SFSC)" @onclick:stopPropagation="true" @onclick="() => OnToggleMark(item)"></i>
                                 <Light Color="GetStatus(item)" IsFlat="true"></Light>
                             </div>
                         }
                     </TabItem>
+                    <TabItem Text=@Localizer["ExeTipText8v1"]>
+                        <div class="mb-2">
+                            <BootstrapInputGroup>
+                                <BootstrapInput @bind-Value="@searchText"></BootstrapInput>
+                                <Button Text=@Localizer["ExeTipText9"] Color="Color.Success" OnClick="OnReset"></Button>
+                                <Button Text=@Localizer["ExeTipText10"] OnClick="OnSearch"></Button>
+                            </BootstrapInputGroup>
+                        </div>
+                        @foreach (var item in GetFilterItemsA(true))
+                        {
+                            <div class="@GetItemClassString(item)" @onclick="() => ActiveEntity(item)">
+                                <span class="can-item-title">@item.ZLDH</span>
+                                <span class="can-item-zl">@item.ZLMC</span>
+                                <span class="can-item-ab">@item.ABCHANNEL</span>
+                                <i class="@GetMarkClassString(item.SFSC)" @onclick:stopPropagation="true" @onclick="() => OnToggleMark(item)"></i>
+                                <Light Color="GetStatus(item)" IsFlat="true"></Light>
+                            </div>
+                        }
+                    </TabItem>
+                    <TabItem Text=@Localizer["ExeTipText8v2"]>
+                        <div class="mb-2">
+                            <BootstrapInputGroup>
+                                <BootstrapInput @bind-Value="@searchText"></BootstrapInput>
+                                <Button Text=@Localizer["ExeTipText9"] Color="Color.Success" OnClick="OnReset"></Button>
+                                <Button Text=@Localizer["ExeTipText10"] OnClick="OnSearch"></Button>
+                            </BootstrapInputGroup>
+                        </div>
+                        @foreach (var item in GetFilterItemsA(false))
+                        {
+                            <div class="@GetItemClassString(item)" @onclick="() => ActiveEntity(item)">
+                                <span class="can-item-title">@item.ZLDH</span>
+                                <span class="can-item-zl">@item.ZLMC</span>
+                                <span class="can-item-ab">@item.ABCHANNEL</span>
+                                <i class="@GetMarkClassString(item.SFSC)" @onclick:stopPropagation="true" @onclick="() => OnToggleMark(item)"></i>
+                                <Light Color="GetStatus(item)" IsFlat="true"></Light>
+                            </div>
+                        }
+                    </TabItem>
+
                     <TabItem Text=@Localizer["ExeTipText11"]>
                         @foreach (var item in GetFilterItems(true))
                         {

@@ -191,6 +191,13 @@ public class Can3v1Entity : ICan3vEntity
     [Display(Name = "指令组包")]
     [AutoGenerateColumn(Sortable = true)]
     public string? ZLZB { get; set; }
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "指令AB通道")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? ABCHANNEL { get; set; }
 }
 
 /// <summary>
@@ -248,5 +255,9 @@ public interface ICan3vEntity
     /// 获得/设置 Name
     /// </summary>
     string? APID { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    string? ABCHANNEL { get; set; }
 
 }

@@ -4,12 +4,11 @@
 }
 
 .main-left {
-    width: 512px;
+    width: 520px;
 }
 
-    .main-left ::deep .card-body {
-        height: calc(100vh - 202px);
-        overflow: auto;
+    .main-left ::deep .tabs {
+        height: 1100px;
     }
 
 .main-right {
@@ -57,6 +56,12 @@
     .can-item .can-item-zl {
         white-space: nowrap;
         flex: 1;
+    }
+
+    .can-item .can-item-ab {
+        white-space: nowrap;
+        margin-right: .14rem;
+        flex: 4;
     }
 
     .can-item ::deep .light {
