@@ -150,7 +150,7 @@ public partial class Rs4227v1
         _currentItem = _items.FirstOrDefault();
         _zlc = _currentItem?.ZLC;
         //_rs422daItems.AddRange(Rs422da1Service.GetAll().Select(i => new SelectedItem(i.XYBH.ToString(), $"{i.XYMC}（{i.XYBH}-{i.DABH}）")));
-        var items = Rs422da1Service.GetAllYX(new Sql(" SELECT *  FROM Rs422da  where XYYXX=1")).Select(i => new SelectedItem(i.XYBH.ToString(), $"{i.XYMC}（{i.XYBH}-{i.DABH}）"));
+        var items = Rs422da1Service.GetAllYX(new Sql(" SELECT *  FROM Rs422da  where XYYXX=1")).Select(i => new SelectedItem(i.XYBH.ToString(), $"{i.XYMC}（{i.XYBH}-{i.DABH}-{i.XYMS}）"));
 
         if (items.Any())
         {
@@ -192,7 +192,7 @@ public partial class Rs4227v1
 
     private async Task OnClickStartButton(Rs422lanpz1Entity item) //连接串口
     {
-        await Rs422Service.ConnectAsync(item);
+        await Rs422Service.ConnectAsync(item, _selectedRs422daItem.Value);
         _rs422Running = true;
     }
 
@@ -381,6 +381,7 @@ public partial class Rs4227v1
             //指令数据+校验和
             var dataString = $"{message} {k[..2]} {k[2..]}";
             message = $"{dataString}";
+            _value = message;
 
         }
         else if (xybh == "2")
@@ -403,6 +404,26 @@ public partial class Rs4227v1
             List<string> sumstring = MessageHelper.SplitHexString(stringsum, 2);
             //指令数据+校验和          
             _value = message + " " + sumstring[0].ToUpper();
+        }
+        else if (xybh == "3")
+
+        {
+
+
+            message = _currentItem.BTBBSW + " " + _currentItem.BTGDZ + " " + ljcs + " " + _currentItem.BTZLCD + " " + zlsj;
+            //获取指令数据
+            var messagejs = _currentItem.BTGDZ + " " + ljcs + " " + _currentItem.BTZLCD + " " + zlsj;
+            //计算校验和累加
+            var total = messagejs.Split(' ').Skip(0).Sum(i => Convert.ToInt32(i, 16));
+            //计算校验和值取反
+            int result = ~total;
+            //计算校验和保留后4位                
+            string crc = result.ToString("X2").PadLeft(4, '0');
+            string k = crc.Substring(crc.Length - 4, 4);
+            //指令数据+校验和
+            var dataString = $"{message} {k[..2]} {k[2..]}";
+            message = $"{dataString}";
+            _value = message;
         }
 
 

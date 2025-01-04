@@ -25,7 +25,7 @@ public interface IRs422Service
     /// <summary>
     /// 
     /// </summary>
-    Task ConnectAsync(Rs422lanpz1Entity item);
+    Task ConnectAsync(Rs422lanpz1Entity item, string xybh);
 
     /// <summary>
     /// 

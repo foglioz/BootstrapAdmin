@@ -201,6 +201,12 @@ public partial class PIDComponent : IDisposable
         return Task.FromResult(ret);
     }
 
+    private Task<bool> OnDeleteAsync(IEnumerable<Ckbd1Entity> items)
+    {
+        var ret = Ckbd1Service.DeleteAsync(items);
+        return Task.FromResult(ret);
+    }
+
     private Task<QueryData<Pidcjlog1Entity>> OnQueryDetailAsync(QueryPageOptions options)
     {
         var items = Pidcjlog1Service.GetTop();
@@ -261,7 +267,7 @@ public partial class PIDComponent : IDisposable
             };
             await ToastService.Show(option);
 
-            var ret = await ExcelExport.ExportAsync(data, _tableCkbd1.Columns, $"PIDDYCGQ1-{DateTime.Now:yyyyMMddHHmmss}.xlsx");
+            var ret = await ExcelExport.ExportExcelAsync(data, _tableCkbd1.Columns, $"PIDDYCGQ1-{DateTime.Now:yyyyMMddHHmmss}.xlsx");
 
             option = new ToastOption
             {

@@ -130,7 +130,7 @@ public partial class Pidkz1
             };
             await ToastService.Show(option);
 
-            var ret = await ExcelExport.ExportAsync(data, TablePidkz1.Columns, $"PIDDYCGQ1-{DateTime.Now:yyyyMMddHHmmss}.xlsx");
+            var ret = await ExcelExport.ExportExcelAsync(data, TablePidkz1.Columns, $"PIDDYCGQ1-{DateTime.Now:yyyyMMddHHmmss}.xlsx");
 
             option = new ToastOption
             {

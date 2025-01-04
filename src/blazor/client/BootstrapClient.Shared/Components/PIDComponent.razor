@@ -87,7 +87,7 @@
         <Table TItem="BootstrapClient.DataAccess.Models.Ckbd1Entity" IsStriped="true" IsBordered="true" class="mb-3"
                AutoGenerateColumns="true"
                ShowToolbar="true" ShowExtendButtons="true" AutoRefreshInterval="2000" IsAutoRefresh="@_autoRefreshProgress"
-               OnSaveAsync="OnSaveAsync" OnQueryAsync="@OnQueryAsync" @ref="_tableCkbd1">
+               OnSaveAsync="OnSaveAsync" OnQueryAsync="@OnQueryAsync" OnDeleteAsync="OnDeleteAsync"  @ref="_tableCkbd1">
             <TableExtensionToolbarTemplate>
                 <a href="../tools/template.xlsx" class="btn btn-secondary" target="_blank"><i class="fa fa-file"></i><span>模板下载</span></a>
                 <ButtonUpload TValue="string" BrowserButtonText="参数导入" ShowUploadFileList="false" BrowserButtonClass="btn-secondary" OnChange="OnClickImportButton" />

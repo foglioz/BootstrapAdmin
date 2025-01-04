@@ -347,8 +347,12 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IRs4222, Rs4222Service>();
         services.AddSingleton<IRs4221v1, Rs4221v1Service>();
         services.AddSingleton<IRs4221v2, Rs4221v2Service>();
+        services.AddSingleton<IRs4221v3, Rs4221v3Service>();
+
         services.AddSingleton<IRs4222v1, Rs4222v1Service>();
         services.AddSingleton<IRs4222v2, Rs4222v2Service>();
+        services.AddSingleton<IRs4222v3, Rs4222v3Service>();
+
         services.AddSingleton<IRs4223v2, Rs4223v2Service>();
         services.AddSingleton<IRs4224v1, Rs4224v1Service>();
         services.AddSingleton<IRs4224v2, Rs4224v2Service>();
@@ -368,6 +372,8 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IRs4227v2, Rs4227v2Service>();
         services.AddSingleton<IRs422gddzcszrbt1v1, Rs422gddzcszrbt1v1Service>();
         services.AddSingleton<IRs422log1v1, Rs422log1v1Service>();
+        services.AddSingleton<IRs422log1v3, Rs422log1v3Service>();
+
         services.AddSingleton<IRs422log2v1, Rs422log2v1Service>();
         services.AddSingleton<IRs422log4v1, Rs422log4v1Service>();
 

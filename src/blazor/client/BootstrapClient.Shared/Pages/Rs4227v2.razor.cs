@@ -179,16 +179,27 @@ public partial class Rs4227v2
         //    _rs422daItems.AddRange(items);
         //    //_selectedRs422daItem = items.First();
         //}
-        _rs422daItems.AddRange(Rs422da1Service.GetAll().Select(i => new SelectedItem(i.XYBH.ToString(), $"{i.XYMC}（{i.XYBH}-{i.DABH}）")));
+        //_rs422daItems.AddRange(Rs422da1Service.GetAll().Select(i => new SelectedItem(i.XYBH.ToString(), $"{i.XYMC}（{i.XYBH}-{i.DABH}-{i.XYMS}）")));
 
-        if (_rs422daItems.Any())
+
+        //if (_rs422daItems.Any())
+        //{
+        //    var v = _rs422daItems.First().Value;
+        //    if (int.TryParse(v, out var d))
+        //    {
+        //        _selectedRs422daItem = d;
+        //    }
+        //}
+
+        var items = Rs422da1Service.GetAllYX(new Sql(" SELECT *  FROM Rs422da  where XYYXX=1")).Select(i => new SelectedItem(i.XYBH.ToString(), $"{i.XYMC}（{i.XYBH}-{i.DABH}-{i.XYMS}）"));
+
+        if (items.Any())
         {
-            var v = _rs422daItems.First().Value;
-            if (int.TryParse(v, out var d))
-            {
-                _selectedRs422daItem = d;
-            }
+            _rs422daItems.AddRange(items);
+            //_selectedRs422daItem = items.First();
         }
+
+
         var groups = Rs422lanpz1Service.GetAll().Select(i => new SelectedItem(i.RS422PFZ.ToString(), $"{i.RS422IP}")).DistinctBy(i => i.Value);
 
         if (groups.Any())
@@ -222,7 +233,7 @@ public partial class Rs4227v2
 
     private async Task OnClickStartButton(Rs422lanpz1Entity item) //连接串口
     {
-        await Rs422Service.ConnectAsync(item);
+        await Rs422Service.ConnectAsync(item, _selectedRs422daItem.ToString());
         _rs422Running = true;
     }
 
@@ -569,7 +580,7 @@ public partial class Rs4227v2
                 List<string> sumstring = MessageHelper.SplitHexString(stringsum, 2);
 
                 var data3 = data1 + sumstring[0].ToUpper() + sumstring[1].ToUpper();
-                
+
 
                 var segs = MessageHelper.SplitHexString(data3, 2);// 按照16个字符切割
 
@@ -578,8 +589,8 @@ public partial class Rs4227v2
                 _currentItem.ZLZB = _value;
             }
         }
-       
-       else  if (_selectedRs422daItem == 1 && _currentItem.ID == 2)
+
+        else if (_selectedRs422daItem == 1 && _currentItem.ID == 2)
         {
 
             var data = Rs422gddzcszr2v1Service.GetAll(new Sql("select * from [dbo].[RS422GDDZCSZR2V1]"));//

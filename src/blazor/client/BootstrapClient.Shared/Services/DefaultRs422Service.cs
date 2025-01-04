@@ -28,13 +28,18 @@ class DefaultRs422Service : IRs422Service, IDisposable
     public long Count => _messageQueue.Count;
 
     private readonly IRs4221v1 _rs4221v1Service;
+    private readonly IRs4221v2 _rs4221v2Service;
+    private readonly IRs4221v3 _rs4221v3Service;
     private readonly IRs4222v1 _rs4222v1Service;
+    private readonly IRs4222v2 _rs4222v2Service;
+    private readonly IRs4222v3 _rs4222v3Service;
     private readonly IRs4224v1 _rs4224v1Service;
     //private readonly IRs4222v1 _Rs4222v1Service;
     //private readonly IRs4228v1 _Rs4228v1Service;
     //private readonly IRs4229v1 _Rs4229v1Service;
     //private readonly IRs42210v1 _Rs42210v1Service;
     private readonly IRs422log1v1 _rs422log1v1Service;
+    private readonly IRs422log1v3 _rs422log1v3Service;
     private readonly IRs422log2v1 _rs422log2v1Service;
     private readonly IRs422log4v1 _rs422log4v1Service;
     //private readonly IRs422log2 _Rs422log2Service;
@@ -48,7 +53,11 @@ class DefaultRs422Service : IRs422Service, IDisposable
     private readonly List<Rs422gzzmspz1Entity> _zmItems = [];
 
     private List<Rs4221v1Entity> Rs4221v1Items = [];
+    private List<Rs4221v2Entity> Rs4221v2Items = [];
+    private List<Rs4221v3Entity> Rs4221v3Items = [];
     private List<Rs4222v1Entity> Rs4222v1Items = [];
+    private List<Rs4222v2Entity> Rs4222v2Items = [];
+    private List<Rs4222v3Entity> Rs4222v3Items = [];
     private List<Rs4224v1Entity> Rs4224v1Items = [];
     //private List<Rs4222v1Entity> Rs4222v1Items = [];
     //private List<Rs4228v1Entity> Rs4228v1Items = [];
@@ -57,15 +66,21 @@ class DefaultRs422Service : IRs422Service, IDisposable
 
     private readonly ILogger<DefaultRs422Service> _logger;
 
-    public DefaultRs422Service(IRs42211v1 log, IRs422gzpz1 gzService, IRs422ecdhpz1 ecService, IRs422gzzmspz1 zmService, IRs4221v1 rs4221v1Service, IRs4222v1 rs4222v1Service, IRs4224v1 rs4224v1Service, IRs422log1v1 rs422log1v1Service, IRs422log2v1 rs422log2v1Service, IRs422log4v1 rs422log4v1Service, ILogger<DefaultRs422Service> logger)
+    public DefaultRs422Service(IRs42211v1 log, IRs422gzpz1 gzService, IRs422ecdhpz1 ecService, IRs422gzzmspz1 zmService, IRs4221v1 rs4221v1Service, IRs4221v2 rs4221v2Service, IRs4221v3 rs4221v3Service, IRs4222v1 rs4222v1Service, IRs4222v2 rs4222v2Service, IRs4222v3 rs4222v3Service, IRs4224v1 rs4224v1Service, IRs422log1v1 rs422log1v1Service, IRs422log1v3 rs422log1v3Service, IRs422log2v1 rs422log2v1Service, IRs422log4v1 rs422log4v1Service, ILogger<DefaultRs422Service> logger)
     {
         _logger = logger;
         _log1 = log;
         _rs4221v1Service = rs4221v1Service;
+        _rs4221v2Service = rs4221v2Service;
+        _rs4221v3Service = rs4221v3Service;
         _rs4222v1Service = rs4222v1Service;
+        _rs4222v2Service = rs4222v2Service;
+        _rs4222v3Service = rs4222v3Service;
+
         _rs4224v1Service = rs4224v1Service;
 
         _rs422log1v1Service = rs422log1v1Service;
+        _rs422log1v3Service = rs422log1v3Service;
         _rs422log2v1Service = rs422log2v1Service;
         _rs422log4v1Service = rs422log4v1Service;
 
@@ -75,7 +90,11 @@ class DefaultRs422Service : IRs422Service, IDisposable
 
 
         Rs4221v1Items = _rs4221v1Service.GetAll(new PetaPoco.Sql("select * from RS422APIDQ"));//Rs4221v1 常规遥测1(快帧) C0
+        Rs4221v2Items = _rs4221v2Service.GetAll(new PetaPoco.Sql("select * from RS422APIDQ2"));//Rs4221v2 常规遥测1(快帧) C0
+        Rs4221v3Items = _rs4221v3Service.GetAll(new PetaPoco.Sql("select * from RS422APIDQ3"));//Rs4221v3 常规遥测1(快帧) C0
         Rs4222v1Items = _rs4222v1Service.GetAll(new PetaPoco.Sql("select * from RS422APIDS"));//Rs4222v1 常规遥测2(慢帧) C1
+        Rs4222v2Items = _rs4222v2Service.GetAll(new PetaPoco.Sql("select * from RS422APIDS2V2"));//Rs4222v1 常规遥测2(慢帧) C1
+        Rs4222v3Items = _rs4222v3Service.GetAll(new PetaPoco.Sql("select * from RS422APIDS3"));//Rs4222v1 常规遥测2(慢帧) C1
         Rs4224v1Items = _rs4224v1Service.GetAll(new PetaPoco.Sql("select * from RS422APIDX1V1"));//Rs4224v1 查询包1 C3
 
 
@@ -110,9 +129,14 @@ class DefaultRs422Service : IRs422Service, IDisposable
         }
         return client;
     }
+    //协议初始值
+    private string _xybh = "";
 
-    public async Task ConnectAsync(Rs422lanpz1Entity item)
+
+
+    public async Task ConnectAsync(Rs422lanpz1Entity item, string xybh)
     {
+        _xybh = xybh;
         var (Client, Item) = _clients.GetOrAdd($"{item.RS422IP}:{item.RS422PORT}", key => (new DefaultTcpClientService(_logger), item));
         if (!Client.IsConnected)
         {
@@ -217,8 +241,30 @@ class DefaultRs422Service : IRs422Service, IDisposable
 
     private bool _receiveing = false;
 
+    /// <summary>
+    /// 获得/设置 超时计数器数值
+    /// </summary>
+    public long TimeoutCount { get; private set; }
+
+    /// <summary>
+    /// 超时计数器归零方法
+    /// </summary>
+    public void ResetTimeout()
+    {
+        _resetTimeout = true;
+        TimeoutCount = 0;
+    }
+
+    private bool _resetTimeout = false;
+
     private async Task SendItemAsync(IRs4227vEntity item, ITcpClientService client, Rs422lanpz1Entity entry)
     {
+        if (_resetTimeout)
+        {
+            _resetTimeout = false;
+            TimeoutCount = 0;
+            client.ResetTimeout();
+        }
         if (client.IsConnected && !string.IsNullOrEmpty(item.ZLZB))
         {
             var zlzb1 = item.ZLZB;
@@ -237,10 +283,13 @@ class DefaultRs422Service : IRs422Service, IDisposable
 
             if (item.FHCD > 0)
             {
-                var receiveData = await client.Receive(d =>
-                {
-                    return d.Length < item.FHCD ? -1 : item.FHCD;
-                }, CancellationToken.None);
+                var receiveData = client.ReadExactly(item.FHCD);
+                TimeoutCount = client.TimeoutCount;
+
+                //var receiveData = await client.Receive(d =>
+                //{
+                //    return d.Length < item.FHCD ? -1 : item.FHCD;
+                //}, CancellationToken.None);
 
                 //解包
 
@@ -270,6 +319,9 @@ class DefaultRs422Service : IRs422Service, IDisposable
 
     private void UnpackageMessage(string message)
     {
+        //根据选择协议执行 20241010
+        var fsid = _xybh;
+
         // 先解析数据包，再解包
         // 转换 2 进制
         var data = new StringBuilder();
@@ -288,115 +340,697 @@ class DefaultRs422Service : IRs422Service, IDisposable
         var binDataString = data.ToString();
         //获取实时显示C0 
         var rs4221v1Item = Rs4221v1Items.Last();
+        //获取实时显示C0 
+        //var rs4221v2Item = Rs4221v2Items.Last();
+
+
         //获取实时显示C1 
         var rs4222v1Item = Rs4222v1Items.Last();
+        //获取实时显示C1 
+        //var rs4222v2Item = Rs4222v2Items.Last();
+
+
         //获取实时显示C3 
         var rs4224v1Item = Rs4224v1Items.Last();
-        //var apidysz = "";
-        //if (id == "C0")//区分 单帧还是 多帧
-        //{
-        //    apidysz = binDataString.Substring(0, 10); //用来区分数据包返回值属于APID 单帧
-        //}
-        //var apid16 = Convert.ToString(Convert.ToInt32(apidysz, 2), 16);//转换16进制
 
-        if (id == "0525")//C0 工作APIID 常规遥测1 C0
+
+
+        if (fsid == "1")
+        {
+            if (id == "0525")//C0 工作APIID 常规遥测1 C0
+            {
+
+                //获取协议ID1
+                var xyid1c0 = rs4221v1Item.XYID;
+
+
+
+                if (xyid1c0 == "1")
+                {
+                    if (binDataString.Length < (rs4221v1Item.bitsLength + rs4221v1Item.bitsStart))
+                    {
+                        return;
+                    }
+
+                    foreach (var item in Rs4221v1Items)
+                    {
+                        var a1 = binDataString.Substring(item.bitsStart, item.bitsLength);
+                        string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
+                        item.YSZ16 = ysz16;
+                        var a2 = "";//判断符号位
+                        var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, a2);
+                        if (item.GCZ != gcz)
+                        {
+                            item.GCZ = gcz;
+                            item.GCZ2 = 1;
+                            item.Time = DateTime.Now;
+                        }
+                        else
+                        {
+                            item.GCZ2 = 0;
+                        }
+                    }
+                    // 批量更新数据库
+                    _rs4221v1Service.Update(Rs4221v1Items);
+                    //存储历史LOG记录
+
+                    Rs422log1v1Entity log = new();
+                    log.APID_00C0 = Rs4221v1Items[1].GCZ;
+                    log.TB001 = Rs4221v1Items[1].GCZ;
+                    log.TB002 = Rs4221v1Items[2].GCZ;
+                    log.TB003 = Rs4221v1Items[3].GCZ;
+                    log.TB004 = Rs4221v1Items[4].GCZ;
+                    log.TB005 = Rs4221v1Items[5].GCZ;
+                    log.TB006 = Rs4221v1Items[6].GCZ;
+                    log.TB007 = Rs4221v1Items[7].GCZ;
+                    log.TB008 = Rs4221v1Items[8].GCZ;
+                    log.TMT001 = Rs4221v1Items[9].GCZ;
+                    log.TMT002 = Rs4221v1Items[10].GCZ;
+                    log.TMT003 = Rs4221v1Items[11].GCZ;
+                    log.TMT004 = Rs4221v1Items[12].GCZ;
+                    log.TMT005 = Rs4221v1Items[13].GCZ;
+                    log.TMT006 = Rs4221v1Items[14].GCZ;
+                    log.TMT007 = Rs4221v1Items[15].GCZ;
+                    log.TMT008 = Rs4221v1Items[16].GCZ;
+                    log.TMT009 = Rs4221v1Items[17].GCZ;
+                    log.TMT010 = Rs4221v1Items[18].GCZ;
+                    log.TMT011 = Rs4221v1Items[19].GCZ;
+                    log.TMT012 = Rs4221v1Items[20].GCZ;
+                    log.TMT013 = Rs4221v1Items[21].GCZ;
+                    log.TMT014 = Rs4221v1Items[22].GCZ;
+                    log.TMT015 = Rs4221v1Items[23].GCZ;
+                    log.TMT016 = Rs4221v1Items[24].GCZ;
+                    log.TMT017 = Rs4221v1Items[25].GCZ;
+                    log.TMT018 = Rs4221v1Items[26].GCZ;
+                    log.TMT019 = Rs4221v1Items[27].GCZ;
+                    log.TMT020 = Rs4221v1Items[28].GCZ;
+                    log.TMT021 = Rs4221v1Items[29].GCZ;
+                    log.TMT022 = Rs4221v1Items[30].GCZ;
+                    log.TMT023 = Rs4221v1Items[31].GCZ;
+                    log.TMT024 = Rs4221v1Items[32].GCZ;
+                    log.TMT025 = Rs4221v1Items[33].GCZ;
+                    log.TMT026 = Rs4221v1Items[34].GCZ;
+                    log.TMT027 = Rs4221v1Items[35].GCZ;
+                    log.TMT028 = Rs4221v1Items[36].GCZ;
+                    log.TMT029 = Rs4221v1Items[37].GCZ;
+                    log.TMT030 = Rs4221v1Items[38].GCZ;
+                    log.TMT031 = Rs4221v1Items[39].GCZ;
+                    log.TMT032 = Rs4221v1Items[40].GCZ;
+                    log.TMT033 = Rs4221v1Items[41].GCZ;
+                    log.TMT034 = Rs4221v1Items[42].GCZ;
+                    log.TMT035 = Rs4221v1Items[43].GCZ;
+                    log.TMT036 = Rs4221v1Items[44].GCZ;
+                    log.TMT037 = Rs4221v1Items[45].GCZ;
+                    log.TMT038 = Rs4221v1Items[46].GCZ;
+                    log.TMT039 = Rs4221v1Items[47].GCZ;
+                    log.TMT040 = Rs4221v1Items[48].GCZ;
+                    log.TMT041 = Rs4221v1Items[49].GCZ;
+                    log.TMT042 = Rs4221v1Items[50].GCZ;
+                    log.TMT043 = Rs4221v1Items[51].GCZ;
+                    log.TMT044 = Rs4221v1Items[52].GCZ;
+                    log.TMT045 = Rs4221v1Items[53].GCZ;
+                    log.TMT046 = Rs4221v1Items[54].GCZ;
+                    log.TMT047 = Rs4221v1Items[55].GCZ;
+                    log.TMT048 = Rs4221v1Items[56].GCZ;
+
+                    log.Time = DateTime.Now;
+                    _rs422log1v1Service.SaveAsync(log);
+                }
+
+
+
+
+
+
+            }
+            else if (id == "0526")
+            {
+                //获取协议ID1
+                var xyid1c0 = rs4222v1Item.XYID;
+                if (xyid1c0 == "1")
+                {
+                    if (binDataString.Length < (rs4222v1Item.bitsLength + rs4222v1Item.bitsStart))
+                    {
+                        return;
+                    }
+
+                    foreach (var item in Rs4222v1Items)
+                    {
+                        var a1 = binDataString.Substring(item.bitsStart, item.bitsLength);
+                        string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
+                        item.YSZ16 = ysz16;
+                        var a2 = "";//判断符号位
+                        var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, a2);
+                        if (item.GCZ != gcz)
+                        {
+                            item.GCZ = gcz;
+                            item.GCZ2 = 1;
+                            item.Time = DateTime.Now;
+                        }
+                        else
+                        {
+                            item.GCZ2 = 0;
+                        }
+
+                    }
+                    // 批量更新数据库
+                    _rs4222v1Service.Update(Rs4222v1Items);
+                    //存储历史LOG记录
+
+                    Rs422log2v1Entity log = new();
+
+                    log.APID_00C1 = Rs4222v1Items[1].GCZ;
+                    log.TB001 = Rs4222v1Items[1].GCZ;
+                    log.TB002 = Rs4222v1Items[2].GCZ;
+                    log.TB003 = Rs4222v1Items[3].GCZ;
+                    log.TB004 = Rs4222v1Items[4].GCZ;
+                    log.TB005 = Rs4222v1Items[5].GCZ;
+                    log.TB006 = Rs4222v1Items[6].GCZ;
+                    log.TB007 = Rs4222v1Items[7].GCZ;
+                    log.TB008 = Rs4222v1Items[8].GCZ;
+                    log.TMT101 = Rs4222v1Items[9].GCZ;
+                    log.TMT102 = Rs4222v1Items[10].GCZ;
+                    log.TMT103 = Rs4222v1Items[11].GCZ;
+                    log.TMT104 = Rs4222v1Items[12].GCZ;
+                    log.TMT105 = Rs4222v1Items[13].GCZ;
+                    log.TMT106 = Rs4222v1Items[14].GCZ;
+                    log.TMT107 = Rs4222v1Items[15].GCZ;
+                    log.TMT108 = Rs4222v1Items[16].GCZ;
+                    log.TMT109 = Rs4222v1Items[17].GCZ;
+                    log.TMT110 = Rs4222v1Items[18].GCZ;
+                    log.TMT111 = Rs4222v1Items[19].GCZ;
+                    log.TMT112 = Rs4222v1Items[20].GCZ;
+                    log.TMT113 = Rs4222v1Items[21].GCZ;
+                    log.TMT114 = Rs4222v1Items[22].GCZ;
+                    log.TMT115 = Rs4222v1Items[23].GCZ;
+                    log.TMT116 = Rs4222v1Items[24].GCZ;
+                    log.TMT117 = Rs4222v1Items[25].GCZ;
+                    log.TMT118 = Rs4222v1Items[26].GCZ;
+                    log.TMT119 = Rs4222v1Items[27].GCZ;
+                    log.TMT120 = Rs4222v1Items[28].GCZ;
+                    log.TMT121 = Rs4222v1Items[29].GCZ;
+                    log.TMT122 = Rs4222v1Items[30].GCZ;
+                    log.TMT123 = Rs4222v1Items[31].GCZ;
+                    log.TMT124 = Rs4222v1Items[32].GCZ;
+                    log.TMT125 = Rs4222v1Items[33].GCZ;
+                    log.TMT126 = Rs4222v1Items[34].GCZ;
+                    log.TMT127 = Rs4222v1Items[35].GCZ;
+                    log.TMT128 = Rs4222v1Items[36].GCZ;
+                    log.TMT129 = Rs4222v1Items[37].GCZ;
+                    log.TMT130 = Rs4222v1Items[38].GCZ;
+                    log.TMT131 = Rs4222v1Items[39].GCZ;
+                    log.TMT132 = Rs4222v1Items[40].GCZ;
+                    log.TMT133 = Rs4222v1Items[41].GCZ;
+                    log.TMT134 = Rs4222v1Items[42].GCZ;
+                    log.TMT135 = Rs4222v1Items[43].GCZ;
+                    log.TMT136 = Rs4222v1Items[44].GCZ;
+                    log.TMT137 = Rs4222v1Items[45].GCZ;
+                    log.TMT138 = Rs4222v1Items[46].GCZ;
+                    log.TMT139 = Rs4222v1Items[47].GCZ;
+                    log.TMT140 = Rs4222v1Items[48].GCZ;
+                    log.TMT141 = Rs4222v1Items[49].GCZ;
+                    log.TMT142 = Rs4222v1Items[50].GCZ;
+                    log.TMT143 = Rs4222v1Items[51].GCZ;
+                    log.TMT144 = Rs4222v1Items[52].GCZ;
+                    log.TMT145 = Rs4222v1Items[53].GCZ;
+                    log.TMT146 = Rs4222v1Items[54].GCZ;
+                    log.TMT147 = Rs4222v1Items[55].GCZ;
+                    log.TMT148 = Rs4222v1Items[56].GCZ;
+                    log.TMT149 = Rs4222v1Items[57].GCZ;
+                    log.TMT150 = Rs4222v1Items[58].GCZ;
+                    log.TMT151 = Rs4222v1Items[59].GCZ;
+                    log.TMT152 = Rs4222v1Items[60].GCZ;
+                    log.TMT153 = Rs4222v1Items[61].GCZ;
+                    log.TMT154 = Rs4222v1Items[62].GCZ;
+                    log.TMT155 = Rs4222v1Items[63].GCZ;
+                    log.TMT156 = Rs4222v1Items[64].GCZ;
+                    log.TMT157 = Rs4222v1Items[65].GCZ;
+                    log.TMT158 = Rs4222v1Items[66].GCZ;
+                    log.TMT159 = Rs4222v1Items[67].GCZ;
+                    log.TMT160 = Rs4222v1Items[68].GCZ;
+                    log.TMT161 = Rs4222v1Items[69].GCZ;
+                    log.TMT162 = Rs4222v1Items[70].GCZ;
+                    log.TMT163 = Rs4222v1Items[71].GCZ;
+                    log.TMT164 = Rs4222v1Items[72].GCZ;
+                    log.TMT165 = Rs4222v1Items[73].GCZ;
+                    log.TMT166 = Rs4222v1Items[74].GCZ;
+                    log.TMT167 = Rs4222v1Items[75].GCZ;
+                    log.TMT168 = Rs4222v1Items[76].GCZ;
+                    log.TMT169 = Rs4222v1Items[77].GCZ;
+                    log.TMT170 = Rs4222v1Items[78].GCZ;
+                    log.TMT171 = Rs4222v1Items[79].GCZ;
+                    log.TMT172 = Rs4222v1Items[80].GCZ;
+                    log.TMT173 = Rs4222v1Items[81].GCZ;
+                    log.TMT174 = Rs4222v1Items[82].GCZ;
+                    log.TMT175 = Rs4222v1Items[83].GCZ;
+                    log.TMT176 = Rs4222v1Items[84].GCZ;
+                    log.TMT177 = Rs4222v1Items[85].GCZ;
+                    log.TMT178 = Rs4222v1Items[86].GCZ;
+                    log.TMT179 = Rs4222v1Items[87].GCZ;
+                    log.TMT180 = Rs4222v1Items[88].GCZ;
+
+
+
+
+                    log.Time = DateTime.Now;
+                    _rs422log2v1Service.SaveAsync(log);
+
+                }
+            }
+            else if (id == "0521")
+            {
+                //获取协议ID1
+                var xyid1c0 = rs4224v1Item.XYID;
+                if (xyid1c0 == "1")
+                {
+                    if (binDataString.Length < (rs4224v1Item.bitsLength + rs4224v1Item.bitsStart))//3280 32 3296
+                    {
+                        return;
+                    }
+
+                    foreach (var item in Rs4224v1Items)
+                    {
+                        var a1 = binDataString.Substring(item.bitsStart, item.bitsLength);
+                        string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
+                        item.YSZ16 = ysz16;
+                        var a2 = "";//判断符号位
+                        var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, a2);
+                        if (item.GCZ != gcz)
+                        {
+                            item.GCZ = gcz;
+                            item.GCZ2 = 1;
+                            item.Time = DateTime.Now;
+                        }
+                        else
+                        {
+                            item.GCZ2 = 0;
+                        }
+
+                    }
+                    // 批量更新数据库
+                    _rs4224v1Service.Update(Rs4224v1Items);
+                    //存储历史LOG记录
+                    Rs422log4v1Entity log = new();
+
+                    log.APID_00C3 = Rs4224v1Items[1].GCZ;
+                    log.TB001 = Rs4224v1Items[1].GCZ;
+                    log.TB002 = Rs4224v1Items[2].GCZ;
+                    log.TB003 = Rs4224v1Items[3].GCZ;
+                    log.TB004 = Rs4224v1Items[4].GCZ;
+                    log.TB005 = Rs4224v1Items[5].GCZ;
+                    log.TB006 = Rs4224v1Items[6].GCZ;
+                    log.TB007 = Rs4224v1Items[7].GCZ;
+                    log.TB008 = Rs4224v1Items[8].GCZ;
+                    log.TCT501 = Rs4224v1Items[9].GCZ;
+                    log.TCT502 = Rs4224v1Items[10].GCZ;
+                    log.TCT503 = Rs4224v1Items[11].GCZ;
+                    log.TCT504 = Rs4224v1Items[12].GCZ;
+                    log.TCT505 = Rs4224v1Items[13].GCZ;
+                    log.TCT506 = Rs4224v1Items[14].GCZ;
+                    log.TCT507 = Rs4224v1Items[15].GCZ;
+                    log.TCT508 = Rs4224v1Items[16].GCZ;
+                    log.TCT509 = Rs4224v1Items[17].GCZ;
+                    log.TCT510 = Rs4224v1Items[18].GCZ;
+                    log.TCT511 = Rs4224v1Items[19].GCZ;
+                    log.TCT512 = Rs4224v1Items[20].GCZ;
+                    log.TCT513 = Rs4224v1Items[21].GCZ;
+                    log.TCT514 = Rs4224v1Items[22].GCZ;
+                    log.TCT515 = Rs4224v1Items[23].GCZ;
+                    log.TCT516 = Rs4224v1Items[24].GCZ;
+                    log.TCT517 = Rs4224v1Items[25].GCZ;
+                    log.TCT518 = Rs4224v1Items[26].GCZ;
+                    log.TCT519 = Rs4224v1Items[27].GCZ;
+                    log.TCT520 = Rs4224v1Items[28].GCZ;
+                    log.TCT521 = Rs4224v1Items[29].GCZ;
+                    log.TCT522 = Rs4224v1Items[30].GCZ;
+                    log.TCT523 = Rs4224v1Items[31].GCZ;
+                    log.TCT524 = Rs4224v1Items[32].GCZ;
+                    log.TCT525 = Rs4224v1Items[33].GCZ;
+                    log.TCT526 = Rs4224v1Items[34].GCZ;
+                    log.TCT527 = Rs4224v1Items[35].GCZ;
+                    log.TCT528 = Rs4224v1Items[36].GCZ;
+                    log.TCT529 = Rs4224v1Items[37].GCZ;
+                    log.TCT530 = Rs4224v1Items[38].GCZ;
+                    log.TCT531 = Rs4224v1Items[39].GCZ;
+                    log.TCT532 = Rs4224v1Items[40].GCZ;
+                    log.TCT533 = Rs4224v1Items[41].GCZ;
+                    log.TCT534 = Rs4224v1Items[42].GCZ;
+                    log.TCT535 = Rs4224v1Items[43].GCZ;
+                    log.TCT536 = Rs4224v1Items[44].GCZ;
+                    log.TCT537 = Rs4224v1Items[45].GCZ;
+                    log.TCT538 = Rs4224v1Items[46].GCZ;
+                    log.TCT539 = Rs4224v1Items[47].GCZ;
+                    log.TCT540 = Rs4224v1Items[48].GCZ;
+                    log.TCT541 = Rs4224v1Items[49].GCZ;
+                    log.TCT542 = Rs4224v1Items[50].GCZ;
+                    log.TCT543 = Rs4224v1Items[51].GCZ;
+                    log.TCT544 = Rs4224v1Items[52].GCZ;
+                    log.TCT545 = Rs4224v1Items[53].GCZ;
+                    log.TCT546 = Rs4224v1Items[54].GCZ;
+                    log.TCT547 = Rs4224v1Items[55].GCZ;
+                    log.TCT548 = Rs4224v1Items[56].GCZ;
+                    log.TCT549 = Rs4224v1Items[57].GCZ;
+                    log.TCT550 = Rs4224v1Items[58].GCZ;
+                    log.TCT551 = Rs4224v1Items[59].GCZ;
+                    log.TCT552 = Rs4224v1Items[60].GCZ;
+                    log.TCT553 = Rs4224v1Items[61].GCZ;
+                    log.TCT554 = Rs4224v1Items[62].GCZ;
+                    log.TCT555 = Rs4224v1Items[63].GCZ;
+                    log.TCT556 = Rs4224v1Items[64].GCZ;
+                    log.TCT557 = Rs4224v1Items[65].GCZ;
+                    log.TCT558 = Rs4224v1Items[66].GCZ;
+                    log.TCT559 = Rs4224v1Items[67].GCZ;
+                    log.TCT560 = Rs4224v1Items[68].GCZ;
+                    log.TCT561 = Rs4224v1Items[69].GCZ;
+                    log.TCT562 = Rs4224v1Items[70].GCZ;
+                    log.TCT563 = Rs4224v1Items[71].GCZ;
+                    log.TCT564 = Rs4224v1Items[72].GCZ;
+                    log.TCT565 = Rs4224v1Items[73].GCZ;
+                    log.TCT566 = Rs4224v1Items[74].GCZ;
+                    log.TCT567 = Rs4224v1Items[75].GCZ;
+                    log.TCT568 = Rs4224v1Items[76].GCZ;
+                    log.TCT569 = Rs4224v1Items[77].GCZ;
+                    log.TCT570 = Rs4224v1Items[78].GCZ;
+                    log.TCT571 = Rs4224v1Items[79].GCZ;
+                    log.TCT572 = Rs4224v1Items[80].GCZ;
+                    log.TCT573 = Rs4224v1Items[81].GCZ;
+                    log.TCT574 = Rs4224v1Items[82].GCZ;
+                    log.TCT575 = Rs4224v1Items[83].GCZ;
+                    log.TCT576 = Rs4224v1Items[84].GCZ;
+                    log.TCT577 = Rs4224v1Items[85].GCZ;
+                    log.TCT578 = Rs4224v1Items[86].GCZ;
+                    log.TCT579 = Rs4224v1Items[87].GCZ;
+                    log.TCT580 = Rs4224v1Items[88].GCZ;
+                    log.TCT581 = Rs4224v1Items[89].GCZ;
+                    log.TCT582 = Rs4224v1Items[90].GCZ;
+                    log.TCT583 = Rs4224v1Items[91].GCZ;
+                    log.TCT584 = Rs4224v1Items[92].GCZ;
+                    log.TCT585 = Rs4224v1Items[93].GCZ;
+                    log.TCT586 = Rs4224v1Items[94].GCZ;
+                    log.TCT587 = Rs4224v1Items[95].GCZ;
+                    log.TCT588 = Rs4224v1Items[96].GCZ;
+                    log.TCT589 = Rs4224v1Items[97].GCZ;
+                    log.TCT590 = Rs4224v1Items[98].GCZ;
+                    log.TCT591 = Rs4224v1Items[99].GCZ;
+                    log.TCT592 = Rs4224v1Items[100].GCZ;
+                    log.TCT593 = Rs4224v1Items[101].GCZ;
+                    log.TCT594 = Rs4224v1Items[102].GCZ;
+                    log.TCT595 = Rs4224v1Items[103].GCZ;
+                    log.TCT596 = Rs4224v1Items[104].GCZ;
+                    log.TCT597 = Rs4224v1Items[105].GCZ;
+                    log.TCT598 = Rs4224v1Items[106].GCZ;
+                    log.TCT599 = Rs4224v1Items[107].GCZ;
+                    log.TCT5100 = Rs4224v1Items[108].GCZ;
+                    log.TCT5101 = Rs4224v1Items[109].GCZ;
+                    log.TCT5102 = Rs4224v1Items[110].GCZ;
+                    log.TCT5103 = Rs4224v1Items[111].GCZ;
+                    log.TCT5104 = Rs4224v1Items[112].GCZ;
+                    log.TCT5105 = Rs4224v1Items[113].GCZ;
+                    log.TCT5106 = Rs4224v1Items[114].GCZ;
+                    log.TCT5107 = Rs4224v1Items[115].GCZ;
+                    log.TCT5108 = Rs4224v1Items[116].GCZ;
+
+
+
+                    log.Time = DateTime.Now;
+                    _rs422log4v1Service.SaveAsync(log);
+
+                }
+            }
+        }
+        else if (fsid == "2")
         {
 
-            //获取协议ID1
-            var xyid1c0 = rs4221v1Item.XYID;
-
-
-
-            if (xyid1c0 == "1")
+        }
+        else if (fsid == "3")
+        {
+            if (id == "0525")//C0 工作APIID 常规遥测1 C0
             {
-                if (binDataString.Length < (rs4221v1Item.bitsLength + rs4221v1Item.bitsStart))
+                //获取实时显示C0 
+                var rs4221v3Item = Rs4221v3Items.Last();
+                if (binDataString.Length < (rs4221v3Item.bitsLength + rs4221v3Item.bitsStart))
                 {
                     return;
                 }
 
-                foreach (var item in Rs4221v1Items)
+                foreach (var item in Rs4221v3Items)
                 {
                     var a1 = binDataString.Substring(item.bitsStart, item.bitsLength);
+                    var a2 = "";//判断符号位
                     string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
                     item.YSZ16 = ysz16;
 
-                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info);
-                    if (item.GCZ != gcz)
+
+                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, a2);
+                    if (item.SFGZ == true)//是否时关注
                     {
-                        item.GCZ = gcz;
-                        item.GCZ2 = 1;
-                        item.Time = DateTime.Now;
+                        if (item.GZZ != gcz)//根据锁定值来判断
+                        {
+                            item.GCZ = gcz;
+                            item.GCZ2 = 2;
+                        }
+                        else
+                        {
+                            item.GCZ2 = 0;
+                        }
                     }
                     else
                     {
-                        item.GCZ2 = 0;
+                        if (item.GCZ != gcz)//根据上一次值来判断
+                        {
+                            item.GCZ = gcz;
+                            item.GCZ2 = 1;
+                        }
+                        else
+                        {
+                            item.GCZ2 = 0;
+                        }
                     }
+
+                    string cllx = $"{item.CLLX}";
+                    var ysz10 = Convert.ToInt32(a1, 2);
+                    string ysz10dec = "";
+                    if (cllx == "28" || cllx == "27" || cllx == "24" || cllx == "30")
+                    {
+                        ysz10dec = ysz10.ToString();
+                    }
+                    else if (cllx == "21" || cllx == "31" || cllx == "29" || cllx == "211")
+                    {
+                        ysz10dec = $"{gcz}";
+
+                    }
+                    else
+                    {
+                        ysz10dec = ysz10.ToString();
+                    }
+
+                    item.YSZ10 = $"{ysz10dec}";
+
+                    item.Time = DateTime.Now;
                 }
                 // 批量更新数据库
-                _rs4221v1Service.Update(Rs4221v1Items);
+                _rs4221v3Service.Update(Rs4221v3Items);
                 //存储历史LOG记录
 
-                Rs422log1v1Entity log = new();
-                log.APID_00C0 = Rs4221v1Items[1].GCZ;
-                log.TB001 = Rs4221v1Items[1].GCZ;
-                log.TB002 = Rs4221v1Items[2].GCZ;
-                log.TB003 = Rs4221v1Items[3].GCZ;
-                log.TB004 = Rs4221v1Items[4].GCZ;
-                log.TB005 = Rs4221v1Items[5].GCZ;
-                log.TB006 = Rs4221v1Items[6].GCZ;
-                log.TB007 = Rs4221v1Items[7].GCZ;
-                log.TB008 = Rs4221v1Items[8].GCZ;
-                log.TMT001 = Rs4221v1Items[9].GCZ;
-                log.TMT002 = Rs4221v1Items[10].GCZ;
-                log.TMT003 = Rs4221v1Items[11].GCZ;
-                log.TMT004 = Rs4221v1Items[12].GCZ;
-                log.TMT005 = Rs4221v1Items[13].GCZ;
-                log.TMT006 = Rs4221v1Items[14].GCZ;
-                log.TMT007 = Rs4221v1Items[15].GCZ;
-                log.TMT008 = Rs4221v1Items[16].GCZ;
-                log.TMT009 = Rs4221v1Items[17].GCZ;
-                log.TMT010 = Rs4221v1Items[18].GCZ;
-                log.TMT011 = Rs4221v1Items[19].GCZ;
-                log.TMT012 = Rs4221v1Items[20].GCZ;
-                log.TMT013 = Rs4221v1Items[21].GCZ;
-                log.TMT014 = Rs4221v1Items[22].GCZ;
-                log.TMT015 = Rs4221v1Items[23].GCZ;
-                log.TMT016 = Rs4221v1Items[24].GCZ;
-                log.TMT017 = Rs4221v1Items[25].GCZ;
-                log.TMT018 = Rs4221v1Items[26].GCZ;
-                log.TMT019 = Rs4221v1Items[27].GCZ;
-                log.TMT020 = Rs4221v1Items[28].GCZ;
-                log.TMT021 = Rs4221v1Items[29].GCZ;
-                log.TMT022 = Rs4221v1Items[30].GCZ;
-                log.TMT023 = Rs4221v1Items[31].GCZ;
-                log.TMT024 = Rs4221v1Items[32].GCZ;
-                log.TMT025 = Rs4221v1Items[33].GCZ;
-                log.TMT026 = Rs4221v1Items[34].GCZ;
-                log.TMT027 = Rs4221v1Items[35].GCZ;
-                log.TMT028 = Rs4221v1Items[36].GCZ;
-                log.TMT029 = Rs4221v1Items[37].GCZ;
-                log.TMT030 = Rs4221v1Items[38].GCZ;
-                log.TMT031 = Rs4221v1Items[39].GCZ;
-                log.TMT032 = Rs4221v1Items[40].GCZ;
-                log.TMT033 = Rs4221v1Items[41].GCZ;
-                log.TMT034 = Rs4221v1Items[42].GCZ;
-                log.TMT035 = Rs4221v1Items[43].GCZ;
-                log.TMT036 = Rs4221v1Items[44].GCZ;
-                log.TMT037 = Rs4221v1Items[45].GCZ;
-                log.TMT038 = Rs4221v1Items[46].GCZ;
-                log.TMT039 = Rs4221v1Items[47].GCZ;
-                log.TMT040 = Rs4221v1Items[48].GCZ;
-                log.TMT041 = Rs4221v1Items[49].GCZ;
-                log.TMT042 = Rs4221v1Items[50].GCZ;
-                log.TMT043 = Rs4221v1Items[51].GCZ;
-                log.TMT044 = Rs4221v1Items[52].GCZ;
-                log.TMT045 = Rs4221v1Items[53].GCZ;
-                log.TMT046 = Rs4221v1Items[54].GCZ;
-                log.TMT047 = Rs4221v1Items[55].GCZ;
-                log.TMT048 = Rs4221v1Items[56].GCZ;
+                Rs422log1v3Entity log = new();
+                log.APID_00C0 = Rs4221v3Items[0].GCZ;
+                log.TB001 = Rs4221v3Items[1].GCZ;
+                log.TB002 = Rs4221v3Items[2].GCZ;
+                log.TB003 = Rs4221v3Items[3].GCZ;
+                log.TB004 = Rs4221v3Items[4].GCZ;
+                log.TB005 = Rs4221v3Items[5].GCZ;
+                log.TB006 = Rs4221v3Items[6].GCZ;
+                log.TB007 = Rs4221v3Items[7].GCZ;
+                log.TB008 = Rs4221v3Items[8].GCZ;
+                log.TMT001 = Rs4221v3Items[9].GCZ;
+                log.TMT002 = Rs4221v3Items[10].GCZ;
+                log.TMT003 = Rs4221v3Items[11].GCZ;
+                log.TMT004 = Rs4221v3Items[12].GCZ;
+                log.TMT005 = Rs4221v3Items[13].GCZ;
+                log.TMT006 = Rs4221v3Items[14].GCZ;
+                log.TMT007 = Rs4221v3Items[15].GCZ;
+                log.TMT008 = Rs4221v3Items[16].GCZ;
+                log.TMT009 = Rs4221v3Items[17].GCZ;
+                log.TMT010 = Rs4221v3Items[18].GCZ;
+                log.TMT011 = Rs4221v3Items[19].GCZ;
+                log.TMT012 = Rs4221v3Items[20].GCZ;
+                log.TMT013 = Rs4221v3Items[21].GCZ;
+                log.TMT014 = Rs4221v3Items[22].GCZ;
+                log.TMT015 = Rs4221v3Items[23].GCZ;
+                log.TMT016 = Rs4221v3Items[24].GCZ;
+                log.TMT017 = Rs4221v3Items[25].GCZ;
+                log.TMT018 = Rs4221v3Items[26].GCZ;
+                log.TMT019 = Rs4221v3Items[27].GCZ;
+                log.TMT020 = Rs4221v3Items[28].GCZ;
+                log.TMT021 = Rs4221v3Items[29].GCZ;
+                log.TMT022 = Rs4221v3Items[30].GCZ;
+                log.TMT023 = Rs4221v3Items[31].GCZ;
+                log.TMT024 = Rs4221v3Items[32].GCZ;
+                log.TMT025 = Rs4221v3Items[33].GCZ;
+                log.TMT026 = Rs4221v3Items[34].GCZ;
+                log.TMT027 = Rs4221v3Items[35].GCZ;
+                log.TMT028 = Rs4221v3Items[36].GCZ;
+                log.TMT029 = Rs4221v3Items[37].GCZ;
+                log.TMT030 = Rs4221v3Items[38].GCZ;
+                log.TMT031 = Rs4221v3Items[39].GCZ;
+                log.TMT032 = Rs4221v3Items[40].GCZ;
+                log.TMT033 = Rs4221v3Items[41].GCZ;
+                log.TMT034 = Rs4221v3Items[42].GCZ;
+                log.TMT035 = Rs4221v3Items[43].GCZ;
+                log.TMT036 = Rs4221v3Items[44].GCZ;
+                log.TMT037 = Rs4221v3Items[45].GCZ;
+                log.TMT038 = Rs4221v3Items[46].GCZ;
+                log.TMT039 = Rs4221v3Items[47].GCZ;
+                log.TMT040 = Rs4221v3Items[48].GCZ;
+                log.TMT041 = Rs4221v3Items[49].GCZ;
+                log.TMT042 = Rs4221v3Items[50].GCZ;
+                log.TMT043 = Rs4221v3Items[51].GCZ;
+                log.TMT044 = Rs4221v3Items[52].GCZ;
+                log.TMT045 = Rs4221v3Items[53].GCZ;
+                log.TMT046 = Rs4221v3Items[54].GCZ;
+                log.TMT047 = Rs4221v3Items[55].GCZ;
+                log.TMT048 = Rs4221v3Items[56].GCZ;
+                log.APID_00C0DEC = Rs4221v3Items[0].YSZ10;
+                log.TB001DEC = Rs4221v3Items[1].YSZ10;
+                log.TB002DEC = Rs4221v3Items[2].YSZ10;
+                log.TB003DEC = Rs4221v3Items[3].YSZ10;
+                log.TB004DEC = Rs4221v3Items[4].YSZ10;
+                log.TB005DEC = Rs4221v3Items[5].YSZ10;
+                log.TB006DEC = Rs4221v3Items[6].YSZ10;
+                log.TB007DEC = Rs4221v3Items[7].YSZ10;
+                log.TB008DEC = Rs4221v3Items[8].YSZ10;
+                log.TMT001DEC = Rs4221v3Items[9].YSZ10;
+                log.TMT002DEC = Rs4221v3Items[10].YSZ10;
+                log.TMT003DEC = Rs4221v3Items[11].YSZ10;
+                log.TMT004DEC = Rs4221v3Items[12].YSZ10;
+                log.TMT005DEC = Rs4221v3Items[13].YSZ10;
+                log.TMT006DEC = Rs4221v3Items[14].YSZ10;
+                log.TMT007DEC = Rs4221v3Items[15].YSZ10;
+                log.TMT008DEC = Rs4221v3Items[16].YSZ10;
+                log.TMT009DEC = Rs4221v3Items[17].YSZ10;
+                log.TMT010DEC = Rs4221v3Items[18].YSZ10;
+                log.TMT011DEC = Rs4221v3Items[19].YSZ10;
+                log.TMT012DEC = Rs4221v3Items[20].YSZ10;
+                log.TMT013DEC = Rs4221v3Items[21].YSZ10;
+                log.TMT014DEC = Rs4221v3Items[22].YSZ10;
+                log.TMT015DEC = Rs4221v3Items[23].YSZ10;
+                log.TMT016DEC = Rs4221v3Items[24].YSZ10;
+                log.TMT017DEC = Rs4221v3Items[25].YSZ10;
+                log.TMT018DEC = Rs4221v3Items[26].YSZ10;
+                log.TMT019DEC = Rs4221v3Items[27].YSZ10;
+                log.TMT020DEC = Rs4221v3Items[28].YSZ10;
+                log.TMT021DEC = Rs4221v3Items[29].YSZ10;
+                log.TMT022DEC = Rs4221v3Items[30].YSZ10;
+                log.TMT023DEC = Rs4221v3Items[31].YSZ10;
+                log.TMT024DEC = Rs4221v3Items[32].YSZ10;
+                log.TMT025DEC = Rs4221v3Items[33].YSZ10;
+                log.TMT026DEC = Rs4221v3Items[34].YSZ10;
+                log.TMT027DEC = Rs4221v3Items[35].YSZ10;
+                log.TMT028DEC = Rs4221v3Items[36].YSZ10;
+                log.TMT029DEC = Rs4221v3Items[37].YSZ10;
+                log.TMT030DEC = Rs4221v3Items[38].YSZ10;
+                log.TMT031DEC = Rs4221v3Items[39].YSZ10;
+                log.TMT032DEC = Rs4221v3Items[40].YSZ10;
+                log.TMT033DEC = Rs4221v3Items[41].YSZ10;
+                log.TMT034DEC = Rs4221v3Items[42].YSZ10;
+                log.TMT035DEC = Rs4221v3Items[43].YSZ10;
+                log.TMT036DEC = Rs4221v3Items[44].YSZ10;
+                log.TMT037DEC = Rs4221v3Items[45].YSZ10;
+                log.TMT038DEC = Rs4221v3Items[46].YSZ10;
+                log.TMT039DEC = Rs4221v3Items[47].YSZ10;
+                log.TMT040DEC = Rs4221v3Items[48].YSZ10;
+                log.TMT041DEC = Rs4221v3Items[49].YSZ10;
+                log.TMT042DEC = Rs4221v3Items[50].YSZ10;
+                log.TMT043DEC = Rs4221v3Items[51].YSZ10;
+                log.TMT044DEC = Rs4221v3Items[52].YSZ10;
+                log.TMT045DEC = Rs4221v3Items[53].YSZ10;
+                log.TMT046DEC = Rs4221v3Items[54].YSZ10;
+                log.TMT047DEC = Rs4221v3Items[55].YSZ10;
+                log.TMT048DEC = Rs4221v3Items[56].YSZ10;
+
 
                 log.Time = DateTime.Now;
-                _rs422log1v1Service.SaveAsync(log);
+                _rs422log1v3Service.SaveAsync(log);
+            }
+
+            else if (id == "0526")
+            {
+                //获取实时显示C1 
+                var rs4222v3Item = Rs4222v3Items.Last();
+
+                if (binDataString.Length < (rs4222v3Item.bitsLength + rs4222v3Item.bitsStart))
+                {
+                    return;
+                }
+
+                foreach (var item in Rs4222v3Items)
+                {
+                    var a1 = binDataString.Substring(item.bitsStart, item.bitsLength);
+                    var a2 = "";//判断符号位
+                    string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
+                    item.YSZ16 = ysz16;
+
+
+                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, a2);
+                    if (item.SFGZ == true)//是否时关注
+                    {
+                        if (item.GZZ != gcz)//根据锁定值来判断
+                        {
+                            item.GCZ = gcz;
+                            item.GCZ2 = 2;
+                        }
+                        else
+                        {
+                            item.GCZ2 = 0;
+                        }
+                    }
+                    else
+                    {
+                        if (item.GCZ != gcz)//根据上一次值来判断
+                        {
+                            item.GCZ = gcz;
+                            item.GCZ2 = 1;
+                        }
+                        else
+                        {
+                            item.GCZ2 = 0;
+                        }
+                    }
+
+                    string cllx = $"{item.CLLX}";
+                    var ysz10 = Convert.ToInt32(a1, 2);
+                    string ysz10dec = "";
+                    if (cllx == "28" || cllx == "27" || cllx == "24" || cllx == "30")
+                    {
+                        ysz10dec = ysz10.ToString();
+                    }
+                    else if (cllx == "21" || cllx == "31" || cllx == "29" || cllx == "211")
+                    {
+                        ysz10dec = $"{gcz}";
+
+                    }
+                    else
+                    {
+                        ysz10dec = ysz10.ToString();
+                    }
+
+                    item.YSZ10 = $"{ysz10dec}";
+
+                    item.Time = DateTime.Now;
+
+                }
+                // 批量更新数据库
+                _rs4222v3Service.Update(Rs4222v3Items);
+                //存储历史LOG记录
+
+                //Rs422log2v1Entity log = new();
+
+
+
+
+                //log.Time = DateTime.Now;
+                //_rs422log2v1Service.SaveAsync(log);
+
             }
 
 
@@ -406,305 +1040,10 @@ class DefaultRs422Service : IRs422Service, IDisposable
 
         }
 
-
-        else if (id == "0526")
-        {
-            //获取协议ID1
-            var xyid1c0 = rs4222v1Item.XYID;
-            if (xyid1c0 == "1")
-            {
-                if (binDataString.Length < (rs4222v1Item.bitsLength + rs4222v1Item.bitsStart))
-                {
-                    return;
-                }
-
-                foreach (var item in Rs4222v1Items)
-                {
-                    var a1 = binDataString.Substring(item.bitsStart, item.bitsLength);
-                    string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
-                    item.YSZ16 = ysz16;
-
-                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info);
-                    if (item.GCZ != gcz)
-                    {
-                        item.GCZ = gcz;
-                        item.GCZ2 = 1;
-                        item.Time = DateTime.Now;
-                    }
-                    else
-                    {
-                        item.GCZ2 = 0;
-                    }
-
-                }
-                // 批量更新数据库
-                _rs4222v1Service.Update(Rs4222v1Items);
-                //存储历史LOG记录
-
-                Rs422log2v1Entity log = new();
-
-                log.APID_00C1 = Rs4222v1Items[1].GCZ;
-                log.TB001 = Rs4222v1Items[1].GCZ;
-                log.TB002 = Rs4222v1Items[2].GCZ;
-                log.TB003 = Rs4222v1Items[3].GCZ;
-                log.TB004 = Rs4222v1Items[4].GCZ;
-                log.TB005 = Rs4222v1Items[5].GCZ;
-                log.TB006 = Rs4222v1Items[6].GCZ;
-                log.TB007 = Rs4222v1Items[7].GCZ;
-                log.TB008 = Rs4222v1Items[8].GCZ;
-                log.TMT101 = Rs4222v1Items[9].GCZ;
-                log.TMT102 = Rs4222v1Items[10].GCZ;
-                log.TMT103 = Rs4222v1Items[11].GCZ;
-                log.TMT104 = Rs4222v1Items[12].GCZ;
-                log.TMT105 = Rs4222v1Items[13].GCZ;
-                log.TMT106 = Rs4222v1Items[14].GCZ;
-                log.TMT107 = Rs4222v1Items[15].GCZ;
-                log.TMT108 = Rs4222v1Items[16].GCZ;
-                log.TMT109 = Rs4222v1Items[17].GCZ;
-                log.TMT110 = Rs4222v1Items[18].GCZ;
-                log.TMT111 = Rs4222v1Items[19].GCZ;
-                log.TMT112 = Rs4222v1Items[20].GCZ;
-                log.TMT113 = Rs4222v1Items[21].GCZ;
-                log.TMT114 = Rs4222v1Items[22].GCZ;
-                log.TMT115 = Rs4222v1Items[23].GCZ;
-                log.TMT116 = Rs4222v1Items[24].GCZ;
-                log.TMT117 = Rs4222v1Items[25].GCZ;
-                log.TMT118 = Rs4222v1Items[26].GCZ;
-                log.TMT119 = Rs4222v1Items[27].GCZ;
-                log.TMT120 = Rs4222v1Items[28].GCZ;
-                log.TMT121 = Rs4222v1Items[29].GCZ;
-                log.TMT122 = Rs4222v1Items[30].GCZ;
-                log.TMT123 = Rs4222v1Items[31].GCZ;
-                log.TMT124 = Rs4222v1Items[32].GCZ;
-                log.TMT125 = Rs4222v1Items[33].GCZ;
-                log.TMT126 = Rs4222v1Items[34].GCZ;
-                log.TMT127 = Rs4222v1Items[35].GCZ;
-                log.TMT128 = Rs4222v1Items[36].GCZ;
-                log.TMT129 = Rs4222v1Items[37].GCZ;
-                log.TMT130 = Rs4222v1Items[38].GCZ;
-                log.TMT131 = Rs4222v1Items[39].GCZ;
-                log.TMT132 = Rs4222v1Items[40].GCZ;
-                log.TMT133 = Rs4222v1Items[41].GCZ;
-                log.TMT134 = Rs4222v1Items[42].GCZ;
-                log.TMT135 = Rs4222v1Items[43].GCZ;
-                log.TMT136 = Rs4222v1Items[44].GCZ;
-                log.TMT137 = Rs4222v1Items[45].GCZ;
-                log.TMT138 = Rs4222v1Items[46].GCZ;
-                log.TMT139 = Rs4222v1Items[47].GCZ;
-                log.TMT140 = Rs4222v1Items[48].GCZ;
-                log.TMT141 = Rs4222v1Items[49].GCZ;
-                log.TMT142 = Rs4222v1Items[50].GCZ;
-                log.TMT143 = Rs4222v1Items[51].GCZ;
-                log.TMT144 = Rs4222v1Items[52].GCZ;
-                log.TMT145 = Rs4222v1Items[53].GCZ;
-                log.TMT146 = Rs4222v1Items[54].GCZ;
-                log.TMT147 = Rs4222v1Items[55].GCZ;
-                log.TMT148 = Rs4222v1Items[56].GCZ;
-                log.TMT149 = Rs4222v1Items[57].GCZ;
-                log.TMT150 = Rs4222v1Items[58].GCZ;
-                log.TMT151 = Rs4222v1Items[59].GCZ;
-                log.TMT152 = Rs4222v1Items[60].GCZ;
-                log.TMT153 = Rs4222v1Items[61].GCZ;
-                log.TMT154 = Rs4222v1Items[62].GCZ;
-                log.TMT155 = Rs4222v1Items[63].GCZ;
-                log.TMT156 = Rs4222v1Items[64].GCZ;
-                log.TMT157 = Rs4222v1Items[65].GCZ;
-                log.TMT158 = Rs4222v1Items[66].GCZ;
-                log.TMT159 = Rs4222v1Items[67].GCZ;
-                log.TMT160 = Rs4222v1Items[68].GCZ;
-                log.TMT161 = Rs4222v1Items[69].GCZ;
-                log.TMT162 = Rs4222v1Items[70].GCZ;
-                log.TMT163 = Rs4222v1Items[71].GCZ;
-                log.TMT164 = Rs4222v1Items[72].GCZ;
-                log.TMT165 = Rs4222v1Items[73].GCZ;
-                log.TMT166 = Rs4222v1Items[74].GCZ;
-                log.TMT167 = Rs4222v1Items[75].GCZ;
-                log.TMT168 = Rs4222v1Items[76].GCZ;
-                log.TMT169 = Rs4222v1Items[77].GCZ;
-                log.TMT170 = Rs4222v1Items[78].GCZ;
-                log.TMT171 = Rs4222v1Items[79].GCZ;
-                log.TMT172 = Rs4222v1Items[80].GCZ;
-                log.TMT173 = Rs4222v1Items[81].GCZ;
-                log.TMT174 = Rs4222v1Items[82].GCZ;
-                log.TMT175 = Rs4222v1Items[83].GCZ;
-                log.TMT176 = Rs4222v1Items[84].GCZ;
-                log.TMT177 = Rs4222v1Items[85].GCZ;
-                log.TMT178 = Rs4222v1Items[86].GCZ;
-                log.TMT179 = Rs4222v1Items[87].GCZ;
-                log.TMT180 = Rs4222v1Items[88].GCZ;
-
-
-
-
-                log.Time = DateTime.Now;
-                _rs422log2v1Service.SaveAsync(log);
-
-            }
-        }
-        else if (id == "0521")
-        {
-            //获取协议ID1
-            var xyid1c0 = rs4224v1Item.XYID;
-            if (xyid1c0 == "1")
-            {
-                if (binDataString.Length < (rs4224v1Item.bitsLength + rs4224v1Item.bitsStart))//3280 32 3296
-                {
-                    return;
-                }
-
-                foreach (var item in Rs4224v1Items)
-                {
-                    var a1 = binDataString.Substring(item.bitsStart, item.bitsLength);
-                    string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
-                    item.YSZ16 = ysz16;
-
-                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info);
-                    if (item.GCZ != gcz)
-                    {
-                        item.GCZ = gcz;
-                        item.GCZ2 = 1;
-                        item.Time = DateTime.Now;
-                    }
-                    else
-                    {
-                        item.GCZ2 = 0;
-                    }
-
-                }
-                // 批量更新数据库
-                _rs4224v1Service.Update(Rs4224v1Items);
-                //存储历史LOG记录
-                Rs422log4v1Entity log = new();
-
-                log.APID_00C3 = Rs4224v1Items[1].GCZ;
-                log.TB001 = Rs4224v1Items[1].GCZ;
-                log.TB002 = Rs4224v1Items[2].GCZ;
-                log.TB003 = Rs4224v1Items[3].GCZ;
-                log.TB004 = Rs4224v1Items[4].GCZ;
-                log.TB005 = Rs4224v1Items[5].GCZ;
-                log.TB006 = Rs4224v1Items[6].GCZ;
-                log.TB007 = Rs4224v1Items[7].GCZ;
-                log.TB008 = Rs4224v1Items[8].GCZ;
-                log.TCT501 = Rs4224v1Items[9].GCZ;
-                log.TCT502 = Rs4224v1Items[10].GCZ;
-                log.TCT503 = Rs4224v1Items[11].GCZ;
-                log.TCT504 = Rs4224v1Items[12].GCZ;
-                log.TCT505 = Rs4224v1Items[13].GCZ;
-                log.TCT506 = Rs4224v1Items[14].GCZ;
-                log.TCT507 = Rs4224v1Items[15].GCZ;
-                log.TCT508 = Rs4224v1Items[16].GCZ;
-                log.TCT509 = Rs4224v1Items[17].GCZ;
-                log.TCT510 = Rs4224v1Items[18].GCZ;
-                log.TCT511 = Rs4224v1Items[19].GCZ;
-                log.TCT512 = Rs4224v1Items[20].GCZ;
-                log.TCT513 = Rs4224v1Items[21].GCZ;
-                log.TCT514 = Rs4224v1Items[22].GCZ;
-                log.TCT515 = Rs4224v1Items[23].GCZ;
-                log.TCT516 = Rs4224v1Items[24].GCZ;
-                log.TCT517 = Rs4224v1Items[25].GCZ;
-                log.TCT518 = Rs4224v1Items[26].GCZ;
-                log.TCT519 = Rs4224v1Items[27].GCZ;
-                log.TCT520 = Rs4224v1Items[28].GCZ;
-                log.TCT521 = Rs4224v1Items[29].GCZ;
-                log.TCT522 = Rs4224v1Items[30].GCZ;
-                log.TCT523 = Rs4224v1Items[31].GCZ;
-                log.TCT524 = Rs4224v1Items[32].GCZ;
-                log.TCT525 = Rs4224v1Items[33].GCZ;
-                log.TCT526 = Rs4224v1Items[34].GCZ;
-                log.TCT527 = Rs4224v1Items[35].GCZ;
-                log.TCT528 = Rs4224v1Items[36].GCZ;
-                log.TCT529 = Rs4224v1Items[37].GCZ;
-                log.TCT530 = Rs4224v1Items[38].GCZ;
-                log.TCT531 = Rs4224v1Items[39].GCZ;
-                log.TCT532 = Rs4224v1Items[40].GCZ;
-                log.TCT533 = Rs4224v1Items[41].GCZ;
-                log.TCT534 = Rs4224v1Items[42].GCZ;
-                log.TCT535 = Rs4224v1Items[43].GCZ;
-                log.TCT536 = Rs4224v1Items[44].GCZ;
-                log.TCT537 = Rs4224v1Items[45].GCZ;
-                log.TCT538 = Rs4224v1Items[46].GCZ;
-                log.TCT539 = Rs4224v1Items[47].GCZ;
-                log.TCT540 = Rs4224v1Items[48].GCZ;
-                log.TCT541 = Rs4224v1Items[49].GCZ;
-                log.TCT542 = Rs4224v1Items[50].GCZ;
-                log.TCT543 = Rs4224v1Items[51].GCZ;
-                log.TCT544 = Rs4224v1Items[52].GCZ;
-                log.TCT545 = Rs4224v1Items[53].GCZ;
-                log.TCT546 = Rs4224v1Items[54].GCZ;
-                log.TCT547 = Rs4224v1Items[55].GCZ;
-                log.TCT548 = Rs4224v1Items[56].GCZ;
-                log.TCT549 = Rs4224v1Items[57].GCZ;
-                log.TCT550 = Rs4224v1Items[58].GCZ;
-                log.TCT551 = Rs4224v1Items[59].GCZ;
-                log.TCT552 = Rs4224v1Items[60].GCZ;
-                log.TCT553 = Rs4224v1Items[61].GCZ;
-                log.TCT554 = Rs4224v1Items[62].GCZ;
-                log.TCT555 = Rs4224v1Items[63].GCZ;
-                log.TCT556 = Rs4224v1Items[64].GCZ;
-                log.TCT557 = Rs4224v1Items[65].GCZ;
-                log.TCT558 = Rs4224v1Items[66].GCZ;
-                log.TCT559 = Rs4224v1Items[67].GCZ;
-                log.TCT560 = Rs4224v1Items[68].GCZ;
-                log.TCT561 = Rs4224v1Items[69].GCZ;
-                log.TCT562 = Rs4224v1Items[70].GCZ;
-                log.TCT563 = Rs4224v1Items[71].GCZ;
-                log.TCT564 = Rs4224v1Items[72].GCZ;
-                log.TCT565 = Rs4224v1Items[73].GCZ;
-                log.TCT566 = Rs4224v1Items[74].GCZ;
-                log.TCT567 = Rs4224v1Items[75].GCZ;
-                log.TCT568 = Rs4224v1Items[76].GCZ;
-                log.TCT569 = Rs4224v1Items[77].GCZ;
-                log.TCT570 = Rs4224v1Items[78].GCZ;
-                log.TCT571 = Rs4224v1Items[79].GCZ;
-                log.TCT572 = Rs4224v1Items[80].GCZ;
-                log.TCT573 = Rs4224v1Items[81].GCZ;
-                log.TCT574 = Rs4224v1Items[82].GCZ;
-                log.TCT575 = Rs4224v1Items[83].GCZ;
-                log.TCT576 = Rs4224v1Items[84].GCZ;
-                log.TCT577 = Rs4224v1Items[85].GCZ;
-                log.TCT578 = Rs4224v1Items[86].GCZ;
-                log.TCT579 = Rs4224v1Items[87].GCZ;
-                log.TCT580 = Rs4224v1Items[88].GCZ;
-                log.TCT581 = Rs4224v1Items[89].GCZ;
-                log.TCT582 = Rs4224v1Items[90].GCZ;
-                log.TCT583 = Rs4224v1Items[91].GCZ;
-                log.TCT584 = Rs4224v1Items[92].GCZ;
-                log.TCT585 = Rs4224v1Items[93].GCZ;
-                log.TCT586 = Rs4224v1Items[94].GCZ;
-                log.TCT587 = Rs4224v1Items[95].GCZ;
-                log.TCT588 = Rs4224v1Items[96].GCZ;
-                log.TCT589 = Rs4224v1Items[97].GCZ;
-                log.TCT590 = Rs4224v1Items[98].GCZ;
-                log.TCT591 = Rs4224v1Items[99].GCZ;
-                log.TCT592 = Rs4224v1Items[100].GCZ;
-                log.TCT593 = Rs4224v1Items[101].GCZ;
-                log.TCT594 = Rs4224v1Items[102].GCZ;
-                log.TCT595 = Rs4224v1Items[103].GCZ;
-                log.TCT596 = Rs4224v1Items[104].GCZ;
-                log.TCT597 = Rs4224v1Items[105].GCZ;
-                log.TCT598 = Rs4224v1Items[106].GCZ;
-                log.TCT599 = Rs4224v1Items[107].GCZ;
-                log.TCT5100 = Rs4224v1Items[108].GCZ;
-                log.TCT5101 = Rs4224v1Items[109].GCZ;
-                log.TCT5102 = Rs4224v1Items[110].GCZ;
-                log.TCT5103 = Rs4224v1Items[111].GCZ;
-                log.TCT5104 = Rs4224v1Items[112].GCZ;
-                log.TCT5105 = Rs4224v1Items[113].GCZ;
-                log.TCT5106 = Rs4224v1Items[114].GCZ;
-                log.TCT5107 = Rs4224v1Items[115].GCZ;
-                log.TCT5108 = Rs4224v1Items[116].GCZ;
-
-
-
-                log.Time = DateTime.Now;
-                _rs422log4v1Service.SaveAsync(log);
-
-            }
-        }
 
     }
 
-    private string CalcGCZ(int cllx, string a1, string clbf, string state_info)
+    private string CalcGCZ(int cllx, string a1, string clbf, string state_info, string a2)
     {
         var gcz = "";
         var ysz16 = Convert.ToInt32(a1, 2).ToString("X");

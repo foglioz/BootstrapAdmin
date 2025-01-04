@@ -2,7 +2,7 @@
 
 <AdminTable TItem="DataAccess.Models.Navigation"
             IsTree="true" OnTreeExpand="OnTreeExpand" TreeNodeConverter="TreeNodeConverter" ModelEqualityComparer="ModelEqualityComparer"
-            ExtendButtonColumnWidth="200" CustomerSearchModel="SearchModel" OnQueryAsync="OnQueryAsync" OnAfterModifyAsync="OnAfterModifyAsync">
+            ExtendButtonColumnWidth="200" CustomerSearchModel="SearchModel" OnQueryAsync="OnQueryAsync" OnAfterModifyAsync="OnAfterModifyAsync" >
     <TableToolbarTemplate>
         <TableToolbarButton TItem="DataAccess.Models.Navigation" Color="Color.Info" Icon="fa-solid fa-users-gear" Text="分配角色"
                             IsEnableWhenSelectedOneRow="true" IsShow="@AuthorizeButton("assignRole")" 

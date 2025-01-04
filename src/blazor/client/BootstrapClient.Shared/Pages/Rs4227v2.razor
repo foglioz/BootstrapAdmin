@@ -2,7 +2,11 @@
 @using BootstrapClient.Web.Shared.Components
 @page "/Rs4227v2"
 @inject IStringLocalizer<Rs4227v2> Localizer
-
+<Card HeaderText="通讯协议" class="mb-3">
+    <BodyTemplate>
+        <Select Items="@_rs422daItems" @bind-Value="_selectedRs422daItem" ShowLabel="true" DisplayText="通讯协议切换:"></Select>
+    </BodyTemplate>
+</Card>
 <Card HeaderText="通讯分组" class="mb-3">
     <BodyTemplate>
         <Select Items="@_rs422packItems" Value="_selectedRs422packItem" OnSelectedItemChanged="OnGroupSelectedItemChanged" ShowLabel="true" DisplayText="通讯通道切换:"></Select>
