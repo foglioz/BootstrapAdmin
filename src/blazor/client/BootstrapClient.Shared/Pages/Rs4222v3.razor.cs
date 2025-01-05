@@ -250,8 +250,8 @@ public partial class Rs4222v3
 
                             var topdata = fhzall[0..18];
                             var len = fhzall[18..24];
-                            var data = fhzall[24..189];
-                            var jyh = fhzall[189..];
+                            var data = fhzall[24..228];
+                            var jyh = fhzall[228..];
                             ////根据分组继续拆分
 
                             message += $"<div class=\"msg-send\">包主导头：{topdata}  </div>  <div class=\"msg-send\"> 包数据位长度：{len}</div>   <div class=\"msg-send\">  数据位：{data} </div>   <div class=\"msg-send\"> 包校验和：{jyh} </div>";

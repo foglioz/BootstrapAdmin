@@ -570,28 +570,6 @@ public partial class Rs4227v1
 
 
 
-    private async Task ExportCsvAsync()
-    {
-        if (Data != null)
-        {
-            using var stream = new MemoryStream();
-            //await stream.WriteAsync(Encoding.GetEncoding("GB2312").GetBytes("序号 ,HZX工单号,真芯工单号,真芯单别,金蝶工单状态,真芯产品编码,真芯产品名称,HZX过站名称,HZX过站顺序,真芯采购单号,真芯工单数量,真芯采购数量,金蝶良品数,金蝶不良品数,金蝶良品率,金蝶不良品率,HZX实际投产数,HZX实际工单良品数,HZX实际工单良品率,HZX实际投产数ID,HZX实际投良品ID\r\n"));
-            foreach (var item in Data)
-
-
-            {
-                //await stream.WriteAsync(Encoding.GetEncoding("GB2312").GetBytes($" {item.ID},{item.HZXOrderNO},{item.SUB11},{item.SUB3},{item.FSTATUS},{item.ItemCode},{item.ItemName},{item.Station},{item.SXH},{item.CGDH1},{item.JHGDSL},{item.CGSL},{item.JDHGS},{item.JDBHGS},{item.JDHGRKLPL},{item.JDBHGRKLPL},{item.TCS},{item.GDLPS},{item.HZXHGL},{item.YGDIDTCS},{item.YGDIDLPS}\r\n"));
-            }
-            stream.Position = 0;
-            await DownloadService.DownloadFromStreamAsync($"RS422ZLPZ-{DateTime.Now:yyyyMMddHHmmss}.csv", stream);
-            await ToastService.Information("文件下载", "下载成功");
-            stream.Close();
-        }
-        else
-        {
-            await ToastService.Information("文件下载", "请先查询数据");
-        }
-    }
     private string FileName => $"RS422ZLPZ-{DateTime.Now:yyyyMMddHHmmss}.xlsx";
 }
 

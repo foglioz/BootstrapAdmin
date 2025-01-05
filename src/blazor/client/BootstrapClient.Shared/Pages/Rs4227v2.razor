@@ -50,6 +50,26 @@
         </BodyTemplate>
     </Card>
 }
+else if (_selectedRs422daItem == 3)
+{
+    <Card HeaderText="固定地址参数包头信息" class="mb-3">
+        <BodyTemplate>
+
+            <Table TItem="BootstrapClient.DataAccess.Models.Rs422gddzcszrbt1v3Entity" IsPagination="false" IsStriped="true" IsBordered="true"
+                   CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" PageItemsSource="new int [] { 10 }"
+                   ShowSearch="false" ShowAdvancedSearch="false" IsFixedHeader="false" ShowColumnList="false" class="table-mesh" ShowExtendButtons="false" IsMultipleSelect="false"
+                   ShowToolbar="false" ShowAddButton="false" ShowEditButton="false" ShowDeleteButton="false" OnQueryAsync="@OnQueryAsyncbt1v3" ShowExportButton="true" @ref="TableRs422gddzcszrbt1v3">
+                <CustomerSearchTemplate>
+                    @if (context is Rs422gddzcszrbt1v3SearchModel searchModel)
+                    {
+                        <Rs422gddzcszrbt1v3Search @bind-Value="@searchModel"></Rs422gddzcszrbt1v3Search>
+                    }
+                </CustomerSearchTemplate>
+
+            </Table>
+        </BodyTemplate>
+    </Card>
+}
 
 <div class="main">
     <div class="main-left">
