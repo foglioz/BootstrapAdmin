@@ -7914,15 +7914,10 @@ class DefaultCanService : ICanService, IDisposable
 
             if (state_info?.Contains(';') ?? false)
             {
-                var segs = state_info.Split(';').Where(i => i.Contains(':')).Select(i => i.Split(':').FirstOrDefault()).ToList();
-                if (segs.Count > ysz10)
-                {
-                    gcz = segs[ysz10];
-                }
-                else
-                {
-                    gcz = "无匹配项";
-                }
+                // 关:[0,0];开:[3,3]
+                var segs = state_info.Split(';').Where(i => i.Contains(':')).ToList();
+                var val = segs.FirstOrDefault(i => i.Contains($"[{ysz10},{ysz10}]"));
+                gcz = val?.Split(':').First() ?? $"无匹配项值:{ysz10}";
             }
             else
             {

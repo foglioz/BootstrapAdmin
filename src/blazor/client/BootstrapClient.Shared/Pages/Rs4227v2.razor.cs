@@ -60,6 +60,11 @@ public partial class Rs4227v2
 
     [NotNull]
     private Table<Rs422gddzcszr2v1Entity>? TableCangddzcszr2v1 { get; set; }
+    [NotNull]
+    private Table<Rs422gddzcszr1v3Entity>? TableCangddzcszr1v3 { get; set; }
+
+    [NotNull]
+    private Table<Rs422gddzcszr2v3Entity>? TableCangddzcszr2v3 { get; set; }
     [Inject]
     [NotNull]
     private IRs422gddzcszr1v1? Rs422gddzcszr1v1Service { get; set; }
@@ -67,6 +72,16 @@ public partial class Rs4227v2
     [Inject]
     [NotNull]
     private IRs422gddzcszr2v1? Rs422gddzcszr2v1Service { get; set; }
+
+    [Inject]
+    [NotNull]
+    private IRs422gddzcszr1v3? Rs422gddzcszr1v3Service { get; set; }
+
+    [Inject]
+    [NotNull]
+    private IRs422gddzcszr2v3? Rs422gddzcszr2v3Service { get; set; }
+
+
 
     [NotNull]
     private Table<Rs422gddzcszrbt1v1Entity>? TableRs422gddzcszrbt1v1 { get; set; }
@@ -397,6 +412,54 @@ public partial class Rs4227v2
         var ret = Rs422gddzcszr1v1Service.SaveAsync(itema);
         return Task.FromResult(ret);
     }
+    private Task<QueryData<Rs422gddzcszr1v3Entity>> OnQueryAsync1v3(QueryPageOptions options)
+    {
+        // 拼接数据库查询条件
+        var sql = new Sql("SELECT * from Rs422GDDZCSZR1V3");
+        foreach (var searchs in options.CustomerSearches)
+        {
+            var f = searchs.GetFilterConditions();
+            if (f.FilterAction == FilterAction.GreaterThanOrEqual)
+            {
+                sql.Where($"{f.FieldKey} >= @0", f.FieldValue);
+            }
+            else if (f.FilterAction == FilterAction.LessThanOrEqual)
+            {
+                sql.Where($"{f.FieldKey} <= @0", f.FieldValue);
+            }
+            else if (f.FilterAction == FilterAction.Contains)
+            {
+                sql.Where($"{f.FieldKey} like @0", $"%{f.FieldValue}%");
+            }
+            else
+            {
+                sql.Where($"{f.FieldKey} = @0", f.FieldValue);
+            }
+        }
+        if (!string.IsNullOrEmpty(options.SortName))
+        {
+            sql.OrderBy($"{options.SortName} {options.SortOrder}");
+        }
+        var items = Rs422gddzcszr1v3Service.GetItemsByPageIndex(options.PageIndex, options.PageItems, sql);
+
+        //// 保存数据用于下载
+        //Data = items.Items;
+
+        var ret = new QueryData<Rs422gddzcszr1v3Entity>()
+        {
+            Items = items.Items,
+            TotalCount = int.Parse(items.TotalItems.ToString()),
+            IsAdvanceSearch = options.CustomerSearches.Any()
+        };
+        return Task.FromResult(ret);
+    }
+
+    private Task<bool> OnSaveAsync1v3(Rs422gddzcszr1v3Entity itema, ItemChangedType itemChangedType)
+    {
+        var ret = Rs422gddzcszr1v3Service.SaveAsync(itema);
+        return Task.FromResult(ret);
+    }
+
 
     private Task<QueryData<Rs422gddzcszr2v1Entity>> OnQueryAsync2v1(QueryPageOptions options)
     {
@@ -445,6 +508,55 @@ public partial class Rs4227v2
         var ret = Rs422gddzcszr2v1Service.SaveAsync(itema);
         return Task.FromResult(ret);
     }
+
+    private Task<QueryData<Rs422gddzcszr2v3Entity>> OnQueryAsync2v3(QueryPageOptions options)
+    {
+        // 拼接数据库查询条件
+        var sql = new Sql("SELECT * from Rs422GDDZCSZR2V3");
+        foreach (var searchs in options.CustomerSearches)
+        {
+            var f = searchs.GetFilterConditions();
+            if (f.FilterAction == FilterAction.GreaterThanOrEqual)
+            {
+                sql.Where($"{f.FieldKey} >= @0", f.FieldValue);
+            }
+            else if (f.FilterAction == FilterAction.LessThanOrEqual)
+            {
+                sql.Where($"{f.FieldKey} <= @0", f.FieldValue);
+            }
+            else if (f.FilterAction == FilterAction.Contains)
+            {
+                sql.Where($"{f.FieldKey} like @0", $"%{f.FieldValue}%");
+            }
+            else
+            {
+                sql.Where($"{f.FieldKey} = @0", f.FieldValue);
+            }
+        }
+        if (!string.IsNullOrEmpty(options.SortName))
+        {
+            sql.OrderBy($"{options.SortName} {options.SortOrder}");
+        }
+        var items = Rs422gddzcszr2v3Service.GetItemsByPageIndex(options.PageIndex, options.PageItems, sql);
+
+        //// 保存数据用于下载
+        //Data = items.Items;
+
+        var ret = new QueryData<Rs422gddzcszr2v3Entity>()
+        {
+            Items = items.Items,
+            TotalCount = int.Parse(items.TotalItems.ToString()),
+            IsAdvanceSearch = options.CustomerSearches.Any()
+        };
+        return Task.FromResult(ret);
+    }
+
+    private Task<bool> OnSaveAsync2v3(Rs422gddzcszr2v3Entity itema, ItemChangedType itemChangedType)
+    {
+        var ret = Rs422gddzcszr2v3Service.SaveAsync(itema);
+        return Task.FromResult(ret);
+    }
+
     //private Color GetStatus(Rs4227v2Entity item)
     //{
     //    return Rs422Service.IsLoopSend(item) ? Color.Success : Color.Danger;
@@ -662,6 +774,133 @@ public partial class Rs4227v2
 
 
             var header = Rs422gddzcszrbt1v1Service.GetAll(new Sql("select * from RS422GDDZCSZRBT1")).FirstOrDefault(i => i.XYID == _selectedRs422daItem && i.XXID == _currentItem.ID);
+
+            var cd = (data.Count * 4 + 2 - 1).ToString("X2").PadLeft(4, '0');
+            List<string> segs1 = MessageHelper.SplitHexString($"{cd}", 2);//计算指令循环次数
+            cd = string.Join("", segs1);
+            var ljcs = Convert.ToString(header.LJJS).PadLeft(3, '0');
+            List<string> segs3 = MessageHelper.SplitHexString($"{header.JSBS}{ljcs}", 2);//计算指令循环次数
+            ljcs = string.Join("", segs3);
+
+
+
+            if (header != null)
+            {
+                var data1 = $"{header.ID1}{header.ID2}{header.ID3}{header.ID4}{ljcs}{cd}{header.ZL1}{header.ZL2}{builder}";
+                var data2 = $"{header.ID3}{header.ID4}{ljcs}{cd}{header.ZL1}{header.ZL2}{builder}";
+                List<string> stringarry3 = MessageHelper.SplitHexString(data2.Replace(" ", ""), 2);
+
+                int sum1 = 0;
+                foreach (string arrayElement in stringarry3)
+                {
+                    sum1 += Convert.ToInt16(arrayElement, 16);
+                }
+
+                sum1 = ~sum1;
+                sum1 &= 0xFFFF;
+                string stringsum = Convert.ToString(sum1, 16).ToUpper().PadLeft(4, '0');
+                List<string> sumstring = MessageHelper.SplitHexString(stringsum, 2);
+
+                var data3 = data1 + sumstring[0].ToUpper() + sumstring[1].ToUpper();
+
+
+                var segs = MessageHelper.SplitHexString(data3, 2);// 按照16个字符切割
+
+
+                _value = string.Join(" ", segs);
+                _currentItem.ZLZB = _value;
+            }
+        }
+
+        else if (_selectedRs422daItem == 3 && _currentItem.ID == 5)
+        {
+
+            var data = Rs422gddzcszr1v3Service.GetAll(new Sql("select * from [dbo].[RS422GDDZCSZR1V3]"));//
+
+
+            var builder = new StringBuilder();
+            foreach (var d in data)
+            {
+                byte[] b1;
+                if (d.ZLFL == 0)
+                {
+                    b1 = BitConverter.GetBytes(Convert.ToSingle(d.ZLCS)).Reverse().ToArray();//高字节在前
+                }
+                else
+                {
+                    b1 = BitConverter.GetBytes(Convert.ToInt32(d.ZLCS)).Reverse().ToArray();
+                }
+                for (int j = 0; j < b1.Length; j++)
+                {
+                    builder.Append(string.Format("{0:X2}", b1[j]));
+                }
+            }
+
+
+            var header = Rs422gddzcszrbt1v3Service.GetAll(new Sql("select * from RS422GDDZCSZRBT3")).FirstOrDefault(i => i.XYID == _selectedRs422daItem && i.XXID == _currentItem.ID);
+
+            var cd = (data.Count * 4 + 2 - 1).ToString("X2").PadLeft(4, '0');
+            List<string> segs1 = MessageHelper.SplitHexString($"{cd}", 2);//计算指令循环次数
+            cd = string.Join("", segs1);
+            var ljcs = Convert.ToString(header.LJJS).PadLeft(3, '0');
+            List<string> segs3 = MessageHelper.SplitHexString($"{header.JSBS}{ljcs}", 2);//计算指令循环次数
+            ljcs = string.Join("", segs3);
+
+
+
+            if (header != null)
+            {
+                var data1 = $"{header.ID1}{header.ID2}{header.ID3}{header.ID4}{ljcs}{cd}{header.ZL1}{header.ZL2}{builder}";
+                var data2 = $"{header.ID3}{header.ID4}{ljcs}{cd}{header.ZL1}{header.ZL2}{builder}";
+                List<string> stringarry3 = MessageHelper.SplitHexString(data2.Replace(" ", ""), 2);
+
+                int sum1 = 0;
+                foreach (string arrayElement in stringarry3)
+                {
+                    sum1 += Convert.ToInt16(arrayElement, 16);
+                }
+
+                sum1 = ~sum1;
+                sum1 &= 0xFFFF;
+                string stringsum = Convert.ToString(sum1, 16).ToUpper().PadLeft(4, '0');
+                List<string> sumstring = MessageHelper.SplitHexString(stringsum, 2);
+
+                var data3 = data1 + sumstring[0].ToUpper() + sumstring[1].ToUpper();
+
+
+                var segs = MessageHelper.SplitHexString(data3, 2);// 按照16个字符切割
+
+
+                _value = string.Join(" ", segs);
+                _currentItem.ZLZB = _value;
+            }
+        }
+        else if (_selectedRs422daItem == 3 && _currentItem.ID == 6)
+        {
+
+            var data = Rs422gddzcszr2v3Service.GetAll(new Sql("select * from [dbo].[RS422GDDZCSZR2V3]"));//
+
+
+            var builder = new StringBuilder();
+            foreach (var d in data)
+            {
+                byte[] b1;
+                if (d.ZLFL == 0)
+                {
+                    b1 = BitConverter.GetBytes(Convert.ToSingle(d.ZLCS)).Reverse().ToArray();//高字节在前
+                }
+                else
+                {
+                    b1 = BitConverter.GetBytes(Convert.ToInt32(d.ZLCS)).Reverse().ToArray();
+                }
+                for (int j = 0; j < b1.Length; j++)
+                {
+                    builder.Append(string.Format("{0:X2}", b1[j]));
+                }
+            }
+
+
+            var header = Rs422gddzcszrbt1v3Service.GetAll(new Sql("select * from RS422GDDZCSZRBT3")).FirstOrDefault(i => i.XYID == _selectedRs422daItem && i.XXID == _currentItem.ID);
 
             var cd = (data.Count * 4 + 2 - 1).ToString("X2").PadLeft(4, '0');
             List<string> segs1 = MessageHelper.SplitHexString($"{cd}", 2);//计算指令循环次数

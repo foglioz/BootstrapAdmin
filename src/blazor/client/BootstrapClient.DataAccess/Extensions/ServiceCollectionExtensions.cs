@@ -369,7 +369,9 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IRs422gjsjpz, Rs422gjsjpzService>();//固件升级配置表
         services.AddSingleton<IRs422gddzcszrcd1, Rs422gddzcszrcd1Service>();
         services.AddSingleton<IRs422gddzcszr1v1, Rs422gddzcszr1v1Service>();
+        services.AddSingleton<IRs422gddzcszr1v3, Rs422gddzcszr1v3Service>();
         services.AddSingleton<IRs422gddzcszr2v1, Rs422gddzcszr2v1Service>();
+        services.AddSingleton<IRs422gddzcszr2v3, Rs422gddzcszr2v3Service>();
         services.AddSingleton<IRs4227v2, Rs4227v2Service>();
         services.AddSingleton<IRs422gddzcszrbt1v1, Rs422gddzcszrbt1v1Service>();
         services.AddSingleton<IRs422gddzcszrbt1v3, Rs422gddzcszrbt1v3Service>();
