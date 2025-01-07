@@ -524,26 +524,33 @@ public partial class Can3v1
 
         else if (zlcd == "88")
         {
-            var ljcs = Convert.ToString(_currentItem.ZLLJCS, 16).PadLeft(2, '0');
-            var message = _currentItem.ZLCD + " " + _currentItem.CANID + " " + _currentItem.ZLDM + " " + zlsj;
-
-            if (!string.IsNullOrEmpty(_currentItem.ZLSJ))
+            if (xybh == "8")
             {
-                message = $"{message}";
-            }
 
-            if (int.TryParse(_currentItem.ZLCD, out var length) && length < 8)
-            {
-                var padding = new List<string>();
-                for (int i = 0; i < 8 - length; i++)
+                var ljcs = Convert.ToString(_currentItem.ZLLJCS, 16).PadLeft(2, '0');
+                var message = _currentItem.ZLCD + " " + _currentItem.CANID + " " + _currentItem.ZLDM + " " + zlsj;
+
+                if (!string.IsNullOrEmpty(_currentItem.ZLSJ))
                 {
-                    padding.Add("00");
+                    message = $"{message}";
                 }
-                message = $"{message} {string.Join(" ", padding)}";
+
+                if (int.TryParse(_currentItem.ZLCD, out var length) && length < 8)
+                {
+                    var padding = new List<string>();
+                    for (int i = 0; i < 8 - length; i++)
+                    {
+                        padding.Add("00");
+                    }
+                    message = $"{message} {string.Join(" ", padding)}";
+                }
+                _value = message;
+
             }
 
 
-            _value = message;
+
+
 
         }
 
