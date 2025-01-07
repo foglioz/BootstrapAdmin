@@ -2,27 +2,15 @@
 // Licensed under the LGPL License, Version 3.0. See License.txt in the project root for license information.
 // Website: https://admin.blazor.zone
 
-using BootstrapBlazor.Components;
 using BootstrapClient.DataAccess.Models;
 using BootstrapClient.Web.Core;
-using BootstrapClient.Web.Shared.Extensions;
-using BootstrapClient.Web.Shared.Services;
-using BootstrapClient.Web.Shared.Utils;
-using Microsoft.AspNetCore;
+using BootstrapClient.Web.Shared.Components;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.Extensions.Configuration;
 using MiniExcelLibs;
 using PetaPoco;
-using System.Data.SqlClient;
 using System.Data;
-using System.IO;
-using System.Reflection.PortableExecutable;
-using System.Text;
-using System.Threading;
-using System.Xml.Linq;
-using static System.Runtime.InteropServices.JavaScript.JSType;
-using Microsoft.JSInterop;
-using BootstrapClient.Web.Shared.Components;
-using Microsoft.Extensions.Configuration;
+using System.Data.SqlClient;
 
 namespace BootstrapClient.Web.Shared.Pages;
 /// <summary>
@@ -275,18 +263,12 @@ public partial class Can1v8
                                 message += $"<div class=\"msg-send\">第 {fb + 1} 帧  数据长度：{len}  CANID：{id}  数据位：{data}</div>";
                             }
 
-
-
-
-
                             //控制台显示
                             _logMessages = [ new ConsoleMessageItem()
-                        {
-                            Message = message,
-                            IsHtml = true
-                        }];
-
-
+                            {
+                                Message = message,
+                                IsHtml = true
+                            }];
 
                             StateHasChanged();
                         }

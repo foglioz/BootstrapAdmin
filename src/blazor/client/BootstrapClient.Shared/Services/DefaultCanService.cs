@@ -296,57 +296,6 @@ class DefaultCanService : ICanService, IDisposable
 
         _gzItems.AddRange(gzService.GetAll(new PetaPoco.Sql("select * from CANGZPZ")).Where(i => i.YXX));
 
-        Can1v1Items = _can1v1Service.GetAll(new PetaPoco.Sql("select * from CANAPIDQ"));//Can1v1 常规遥测1(快帧) C0
-        Can1v2Items = _can1v2Service.GetAll(new PetaPoco.Sql("select * from CANAPIDQ2"));//Can1v2 常规遥测1(快帧) C0
-        Can1v3Items = _can1v3Service.GetAll(new PetaPoco.Sql("select * from CANAPIDQ3"));//Can1v2 常规遥测1(快帧) C0
-        Can1v4Items = _can1v4Service.GetAll(new PetaPoco.Sql("select * from CANAPIDQ4"));//Can1v4 常规遥测1(快帧) C0
-        Can1v5Items = _can1v5Service.GetAll(new PetaPoco.Sql("select * from CANAPIDQ5"));//Can1v5 常规遥测1(快帧) C0
-        Can1v6Items = _can1v6Service.GetAll(new PetaPoco.Sql("select * from CANAPIDQ6"));//Can1v6 常规遥测1(快帧) C0
-        Can1v7Items = _can1v7Service.GetAll(new PetaPoco.Sql("select * from CANAPIDQ7"));//Can1v7 常规遥测1(快帧) 01
-        Can1v8Items = _can1v8Service.GetAll(new PetaPoco.Sql("select * from CANAPIDQ8"));//Can1v8 常规遥测1(快帧) C0
-        Can1v9Items = _can1v9Service.GetAll(new PetaPoco.Sql("select * from CANAPIDQ9"));//Can1v9 常规遥测1(快帧) C0
-        Can6v1Items = _can6v1Service.GetAll(new PetaPoco.Sql("select * from CANAPIDS"));//Can6v1 常规遥测2(慢帧) C4
-        Can6v3Items = _can6v3Service.GetAll(new PetaPoco.Sql("select * from CANAPIDS3"));//Can6v5 常规遥测2(慢帧) C4
-        Can6v5Items = _can6v5Service.GetAll(new PetaPoco.Sql("select * from CANAPIDS5"));//Can6v5 常规遥测2(慢帧) C4
-        Can6v7Items = _can6v7Service.GetAll(new PetaPoco.Sql("select * from CANAPIDS7"));//Can6v7 常规遥测2(慢帧) 02
-        Can6v9Items = _can6v9Service.GetAll(new PetaPoco.Sql("select * from CANAPIDS9"));//Can6v5 常规遥测2(慢帧) C4
-        Can7v1Items = _can7v1Service.GetAll(new PetaPoco.Sql("select * from CANAPIDPQ"));//Can7v1 解析遥测包 C7
-        Can7v2Items = _can7v2Service.GetAll(new PetaPoco.Sql("select * from CANAPIDPQ2"));//Can7v1 解析遥测包 C7
-        Can7v5Items = _can7v5Service.GetAll(new PetaPoco.Sql("select * from CANAPIDPQ5"));//Can7v5 解析遥测包 C7
-        Can7v9Items = _can7v9Service.GetAll(new PetaPoco.Sql("select * from CANAPIDPQ9"));//Can7v5 解析遥测包 C7
-
-        Can2v1Items = _can2v1Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX1"));//Can2v1 遥测查询包1 C3
-        Can2v2Items = _can2v2Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX1V2"));//Can2v4 遥测查询包1 C3
-        Can2v3Items = _can2v3Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX1V3"));//Can2v3 遥测查询包1 C3
-        Can2v4Items = _can2v4Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX1V4"));//Can2v4 遥测查询包1 C3
-        Can2v5Items = _can2v5Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX1V5"));//Can2v5 遥测查询包1 C3
-        Can2v6Items = _can2v6Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX1V6"));//Can2v5 遥测查询包1 C3
-        Can2v7Items = _can2v7Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX1V7"));//Can2v5 遥测查询包1 C3
-        Can2v8Items = _can2v8Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX1V8"));//Can2v5 遥测查询包1 C3
-        Can2v9Items = _can2v9Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX1V9"));//Can2v5 遥测查询包1 C3
-        Can8v1Items = _can8v1Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX2"));//Can8v1 遥测查询包2 C8
-        Can8v2Items = _can8v2Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX2V2"));//Can8v1 遥测查询包2 C8
-        Can8v3Items = _can8v3Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX2V3"));//Can8v3 遥测查询包2 C8
-        Can8v5Items = _can8v5Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX2V5"));//Can8v5 遥测查询包2 C8
-        Can8v6Items = _can8v6Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX2V6"));//Can8v5 遥测查询包2 C8
-        Can8v7Items = _can8v7Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX2V7"));//Can8v5 遥测查询包2 C8
-        Can8v8Items = _can8v8Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX2V8"));//Can8v5 遥测查询包2 C8
-        Can8v9Items = _can8v9Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX2V9"));//Can8v5 遥测查询包2 C8
-        Can9v1Items = _can9v1Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX3"));//Can9v1 遥测查询包3 C9
-        Can9v2Items = _can9v2Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX3V2"));//Can9v1 遥测查询包3 C9
-        Can9v5Items = _can9v5Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX3V5"));//Can9v5 遥测查询包3 C9
-        Can10v1Items = _can10v1Service.GetAll(new PetaPoco.Sql("select * from CANZE"));//Can10v1 巡检包 C1
-        Can10v9Items = _can10v9Service.GetAll(new PetaPoco.Sql("select * from CANZE9"));//Can10v9 巡检包 C1
-
-        Can12v1Items = _can12v1Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX4"));//Can12v1 标定包 CA
-        Can12v2Items = _can12v2Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX4V2"));//Can12v2 标定包 CA
-        Can12v5Items = _can12v5Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX4V5"));//Can12v5 标定包 CA
-        Can12v6Items = _can12v6Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX4V6"));//Can12v6 标定包 CA
-        Can12v7Items = _can12v7Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX4V7"));//Can12v6 标定包 CA
-        Can12v8Items = _can12v8Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX4V8"));//Can12v8 标定包 CA
-        Can12v9Items = _can12v9Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX4V9"));//Can12v9 标定包 CA
-        Can13v9Items = _can13v9Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX5V9"));//Can13v9 标定包 CC
-
         CanyjdhsjlogItems = _canyjdhsjlogService.GetAll(new PetaPoco.Sql("select * from CANYJDHLOG"));//存储阳极点火时间LOG
 
         _gzService = gz2Service;
@@ -698,100 +647,12 @@ class DefaultCanService : ICanService, IDisposable
     private void UnpackageMessage(string message, string zldhysz)
     {
 
-        //获取实时显示C0 
-        var can1v1Item = Can1v1Items.Last();
-        //获取实时显示C0 
-        var can1v2Item = Can1v2Items.Last();
-        //获取实时显示C0 
-        var can1v3Item = Can1v3Items.Last();
-        //获取实时显示C0 
-        var can1v4Item = Can1v4Items.Last();
-        //获取实时显示C0 
-        var can1v5Item = Can1v5Items.Last();
-        //获取实时显示C0 
-        var can1v6Item = Can1v6Items.Last();
-        //获取实时显示C0 
-        var can1v7Item = Can1v7Items.Last();
-        //获取实时显示C0 
-        var can1v8Item = Can1v8Items.Last();
-        //获取实时显示C0 
-        var can1v9Item = Can1v9Items.Last();
-        //获取实时显示C3 
-        var can2v1Item = Can2v1Items.Last();
-        //获取实时显示C3 
-        var can2v2Item = Can2v2Items.Last();
-        //获取实时显示C3 
-        var can2v3Item = Can2v3Items.Last();
-        //获取实时显示C3 
-        var can2v4Item = Can2v4Items.Last();
-        //获取实时显示C3 
-        var can2v5Item = Can2v5Items.Last();
-        //获取实时显示C3 
-        var can2v6Item = Can2v6Items.Last();
-        //获取实时显示C3 
-        var can2v7Item = Can2v7Items.Last();
-        //获取实时显示C3 
-        var can2v8Item = Can2v8Items.Last();
-        //获取实时显示C3 
-        var can2v9Item = Can2v9Items.Last();
-        //获取实时显示C4 
-        var can6v1Item = Can6v1Items.Last();
-        //获取实时显示C4 
-        var can6v3Item = Can6v3Items.Last();
-        //获取实时显示C4 
-        var can6v5Item = Can6v5Items.Last();
-        //获取实时显示02 
-        var can6v7Item = Can6v7Items.Last();
-        //获取实时显示C4 
-        var can6v9Item = Can6v9Items.Last();
-        //获取实时显示C7
-        var can7v1Item = Can7v1Items.Last();
-        //获取实时显示C7
-        var can7v2Item = Can7v2Items.Last();
-        //获取实时显示C7
-        var can7v5Item = Can7v5Items.Last();
-        //获取实时显示C7
-        var can7v9Item = Can7v9Items.Last();
 
-        //获取实时显示C8
-        var can8v1Item = Can8v1Items.Last();
-        //获取实时显示C8
-        var can8v2Item = Can8v2Items.Last();
-        //获取实时显示C8
-        var can8v3Item = Can8v3Items.Last();
-        //获取实时显示C8
-        var can8v5Item = Can8v5Items.Last();
-        //获取实时显示C8
-        var can8v6Item = Can8v6Items.Last();
-        //获取实时显示C8
-        var can8v7Item = Can8v7Items.Last();
-        //获取实时显示C8
-        var can8v8Item = Can8v8Items.Last();
-        //获取实时显示C8
-        var can8v9Item = Can8v9Items.Last();
-        //获取实时显示C9
-        var can9v2Item = Can9v2Items.Last();
-        //获取实时显示C9
-        var can9v5Item = Can9v5Items.Last();
-        //获取实时显示C1
-        var can10v9Item = Can10v9Items.Last();
 
-        //获取实时显示CA
-        var can12v1Item = Can12v1Items.Last();
-        //获取实时显示CA
-        var can12v2Item = Can12v2Items.Last();
-        //获取实时显示CA
-        var can12v5Item = Can12v5Items.Last();
-        //获取实时显示CA
-        var can12v6Item = Can12v6Items.Last();
-        //获取实时显示CA
-        var can12v7Item = Can12v7Items.Last();
-        //获取实时显示CA
-        var can12v8Item = Can12v8Items.Last();
-        //获取实时显示CA
-        var can12v9Item = Can12v9Items.Last();
-        //获取实时显示CC
-        var can13v9Item = Can13v9Items.Last();
+
+
+
+
 
 
         //获取帧ID1 ~ ID0   单帧 00
@@ -858,6 +719,10 @@ class DefaultCanService : ICanService, IDisposable
 
             if (zldhysz == "APID_00FE")//查询包1
             {
+                Can2v8Items = _can2v8Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX1V8"));
+                //获取实时显示C3 
+                var can2v8Item = Can2v8Items.Last();
+
                 if (binDataString.Length < (can2v8Item.bitsLength + can2v8Item.bitsStart))
                 {
                     return;
@@ -979,6 +844,11 @@ class DefaultCanService : ICanService, IDisposable
             }
             else if (zldhysz == "APID_00FD")//标定参数
             {
+                Can12v8Items = _can12v8Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX4V8"));//Can12v8 标定包 CA
+
+                //获取实时显示CA
+                var can12v8Item = Can12v8Items.Last();
+
                 if (binDataString.Length < (can12v8Item.bitsLength + can12v8Item.bitsStart))
                 {
                     return;
@@ -1073,6 +943,11 @@ class DefaultCanService : ICanService, IDisposable
             }
             else if (zldhysz == "APID_00F0")//标定参数
             {
+                Can8v8Items = _can8v8Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX2V8"));//Can8v5 遥测查询包2 C8
+                //获取实时显示CA
+                var can8v8Item = Can8v8Items.Last();
+
+
                 if (binDataString.Length < (can8v8Item.bitsLength + can8v8Item.bitsStart))
                 {
                     return;
@@ -1185,8 +1060,12 @@ class DefaultCanService : ICanService, IDisposable
                 log.Time = DateTime.Now;
                 _canlog5v8Service.SaveAsync(log);
             }
-            else if (zldhysz == "APID_00FF")//遥测查询FF
+            else if (zldhysz == "APID_00FF")//遥测FF
             {
+                Can1v8Items = _can1v8Service.GetAll(new PetaPoco.Sql("select * from CANAPIDQ8"));//Can1v8 常规遥测1(快帧) C0
+                //获取实时显示C0 
+                var can1v8Item = Can1v8Items.Last();
+
                 if (binDataString.Length < (can1v8Item.bitsLength + can1v8Item.bitsStart))
                 {
                     return;
@@ -1480,14 +1359,20 @@ class DefaultCanService : ICanService, IDisposable
         else if (fsid == "9")//C1 工作APIID 巡检包 C1
         {
 
-            //获取协议ID
-            var xyid1c1 = can1v9Item.XYID;
+            //Can9v1Items = _can9v1Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX3"));//Can9v1 遥测查询包3 C9
             apidysz = me2.Substring(16, 2); //用来区分数据包返回值属于APID 单帧
 
             if (apidysz == "C0" || apidysz == "C3" || apidysz == "C4" || apidysz == "C7" || apidysz == "C8" || apidysz == "C9" || apidysz == "CA" || apidysz == "CC")
             {
                 if (apidysz == "C0")
                 {
+
+                    Can1v9Items = _can1v9Service.GetAll(new PetaPoco.Sql("select * from CANAPIDQ9"));//Can1v9 常规遥测1(快帧) C0
+                                                                                                     //获取实时显示C0 
+                    var can1v9Item = Can1v9Items.Last();
+
+
+
                     if (binDataString.Length < (can1v9Item.bitsLength + can1v9Item.bitsStart))
                     {
                         return;
@@ -1758,6 +1643,10 @@ class DefaultCanService : ICanService, IDisposable
                 }
                 else if (apidysz == "C3")
                 {
+                    Can2v9Items = _can2v9Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX1V9"));//Can2v5 遥测查询包1 C3
+                                                                                                       //获取实时显示C3 
+                    var can2v9Item = Can2v9Items.Last();
+
                     if (binDataString.Length < (can2v9Item.bitsLength + can2v9Item.bitsStart))
                     {
                         return;
@@ -1856,6 +1745,10 @@ class DefaultCanService : ICanService, IDisposable
                 }
                 else if (apidysz == "C4")
                 {
+                    Can6v9Items = _can6v9Service.GetAll(new PetaPoco.Sql("select * from CANAPIDS9"));//Can6v5 常规遥测2(慢帧) C4
+                                                                                                     //获取实时显示C4 
+                    var can6v9Item = Can6v9Items.Last();
+
                     if (binDataString.Length < (can6v9Item.bitsLength + can6v9Item.bitsStart))
                     {
                         return;
@@ -2116,6 +2009,10 @@ class DefaultCanService : ICanService, IDisposable
                 }
                 else if (apidysz == "C7")
                 {
+                    Can7v9Items = _can7v9Service.GetAll(new PetaPoco.Sql("select * from CANAPIDPQ9"));//Can7v5 解析遥测包 C7
+                                                                                                      //获取实时显示C7
+                    var can7v9Item = Can7v9Items.Last();
+
                     if (binDataString.Length < (can7v9Item.bitsLength + can7v9Item.bitsStart))
                     {
                         return;
@@ -2246,6 +2143,10 @@ class DefaultCanService : ICanService, IDisposable
                 }
                 else if (apidysz == "C8")
                 {
+                    Can8v9Items = _can8v9Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX2V9"));//Can8v5 遥测查询包2 C8
+                                                                                                       //获取实时显示C8
+                    var can8v9Item = Can8v9Items.Last();
+
                     if (binDataString.Length < (can8v9Item.bitsLength + can8v9Item.bitsStart))
                     {
                         return;
@@ -2407,6 +2308,10 @@ class DefaultCanService : ICanService, IDisposable
                 }
                 else if (apidysz == "CA")
                 {
+                    Can12v9Items = _can12v9Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX4V9"));//Can12v9 标定包 CA
+                                                                                                         //获取实时显示CA
+                    var can12v9Item = Can12v9Items.Last();
+
                     if (binDataString.Length < (can12v9Item.bitsLength + can12v9Item.bitsStart))
                     {
                         return;
@@ -2565,6 +2470,10 @@ class DefaultCanService : ICanService, IDisposable
                 }
                 else if (apidysz == "CC")
                 {
+                    Can13v9Items = _can13v9Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX5V9"));//Can13v9 标定包 CC
+                                                                                                         //获取实时显示CC
+                    var can13v9Item = Can13v9Items.Last();
+
                     if (binDataString.Length < (can13v9Item.bitsLength + can13v9Item.bitsStart))
                     {
                         return;
@@ -2677,6 +2586,10 @@ class DefaultCanService : ICanService, IDisposable
             }
             else//C1 巡检包
             {
+                Can10v9Items = _can10v9Service.GetAll(new PetaPoco.Sql("select * from CANZE9"));//Can10v9 巡检包 C1
+                                                                                                //获取实时显示C1
+                var can10v9Item = Can10v9Items.Last();
+
                 if (binDataString.Length < (can10v9Item.bitsLength + can10v9Item.bitsStart))
                 {
                     return;
@@ -2763,14 +2676,19 @@ class DefaultCanService : ICanService, IDisposable
         else if (fsid == "7")//C1 工作APIID 巡检包 C1
         {
 
-            //获取协议ID
-            var xyid1c1 = can1v7Item.XYID;
+
             apidysz = me2.Substring(16, 2); //用来区分数据包返回值属于APID 单帧
 
             if (apidysz == "01" || apidysz == "02" || apidysz == "03" || apidysz == "04" || apidysz == "05")
             {
                 if (apidysz == "01")
                 {
+
+                    Can1v7Items = _can1v7Service.GetAll(new PetaPoco.Sql("select * from CANAPIDQ7"));//Can1v7 常规遥测1(快帧) 01
+                                                                                                     //获取实时显示C0 
+                    var can1v7Item = Can1v7Items.Last();
+
+
                     if (binDataString.Length < (can1v7Item.bitsLength + can1v7Item.bitsStart))
                     {
                         return;
@@ -3007,6 +2925,10 @@ class DefaultCanService : ICanService, IDisposable
                 }
                 else if (apidysz == "02")
                 {
+                    Can6v7Items = _can6v7Service.GetAll(new PetaPoco.Sql("select * from CANAPIDS7"));//Can6v7 常规遥测2(慢帧) 02
+                                                                                                     //获取实时显示02 
+                    var can6v7Item = Can6v7Items.Last();
+
                     if (binDataString.Length < (can6v7Item.bitsLength + can6v7Item.bitsStart))
                     {
                         return;
@@ -3237,6 +3159,12 @@ class DefaultCanService : ICanService, IDisposable
                 }
                 else if (apidysz == "03")
                 {
+                    Can2v7Items = _can2v7Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX1V7"));//Can2v5 遥测查询包1 C3
+                                                                                                       //获取实时显示C3 
+                    var can2v7Item = Can2v7Items.Last();
+
+
+
                     if (binDataString.Length < (can2v7Item.bitsLength + can2v7Item.bitsStart))
                     {
                         return;
@@ -3312,6 +3240,10 @@ class DefaultCanService : ICanService, IDisposable
                 }
                 else if (apidysz == "04")
                 {
+
+                    Can8v7Items = _can8v7Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX2V7"));//Can8v5 遥测查询包2 C8
+                                                                                                       //获取实时显示C8
+                    var can8v7Item = Can8v7Items.Last();
                     if (binDataString.Length < (can8v7Item.bitsLength + can8v7Item.bitsStart))
                     {
                         return;
@@ -3460,6 +3392,11 @@ class DefaultCanService : ICanService, IDisposable
 
                 else if (apidysz == "05")
                 {
+                    Can12v7Items = _can12v7Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX4V7"));//Can12v6 标定包 CA
+                                                                                                         //获取实时显示CA
+                    var can12v7Item = Can12v7Items.Last();
+
+
                     if (binDataString.Length < (can12v7Item.bitsLength + can12v7Item.bitsStart))
                     {
                         return;
@@ -3562,6 +3499,11 @@ class DefaultCanService : ICanService, IDisposable
             }
             else//C1 巡检包
             {
+
+                Can10v9Items = _can10v9Service.GetAll(new PetaPoco.Sql("select * from CANZE9"));//Can10v9 巡检包 C1
+                                                                                                //获取实时显示C1
+                var can10v9Item = Can10v9Items.Last();
+
                 if (binDataString.Length < (can10v9Item.bitsLength + can10v9Item.bitsStart))
                 {
                     return;
@@ -3652,6 +3594,10 @@ class DefaultCanService : ICanService, IDisposable
 
             if (fsid == "1" && id == "0000030B")
             {
+                Can1v1Items = _can1v1Service.GetAll(new PetaPoco.Sql("select * from CANAPIDQ"));//Can1v1 常规遥测1(快帧) C0
+                                                                                                //获取实时显示C0 
+                var can1v1Item = Can1v1Items.Last();
+
                 if (binDataString.Length < (can1v1Item.bitsLength + can1v1Item.bitsStart))
                 {
                     return;
@@ -3922,6 +3868,10 @@ class DefaultCanService : ICanService, IDisposable
 
             else if (fsid == "2" && id == "00000783" || id == "00000787")
             {
+                Can1v2Items = _can1v2Service.GetAll(new PetaPoco.Sql("select * from CANAPIDQ2"));//Can1v2 常规遥测1(快帧) C0
+                                                                                                 //获取实时显示C0 
+                var can1v2Item = Can1v2Items.Last();
+
                 if (binDataString.Length < (can1v2Item.bitsLength + can1v2Item.bitsStart))
                 {
                     return;
@@ -4141,6 +4091,12 @@ class DefaultCanService : ICanService, IDisposable
             }
             else if (fsid == "3" && id == "0000030B")
             {
+                Can1v3Items = _can1v3Service.GetAll(new PetaPoco.Sql("select * from CANAPIDQ3"));//Can1v2 常规遥测1(快帧) C0
+
+                //获取实时显示C0 
+                var can1v3Item = Can1v3Items.Last();
+
+
                 if (binDataString.Length < (can1v3Item.bitsLength + can1v3Item.bitsStart))
                 {
                     return;
@@ -4274,6 +4230,12 @@ class DefaultCanService : ICanService, IDisposable
             }
             else if (fsid == "4" && id == "03FF7260")
             {
+                Can1v4Items = _can1v4Service.GetAll(new PetaPoco.Sql("select * from CANAPIDQ4"));//Can1v4 常规遥测1(快帧) C0
+
+                //获取实时显示C0 
+                var can1v4Item = Can1v4Items.Last();
+
+
                 if (binDataString.Length < (can1v4Item.bitsLength + can1v4Item.bitsStart))
                 {
                     return;
@@ -4474,6 +4436,11 @@ class DefaultCanService : ICanService, IDisposable
             }
             else if (fsid == "5" && id == "0000030B")
             {
+                Can1v5Items = _can1v5Service.GetAll(new PetaPoco.Sql("select * from CANAPIDQ5"));//Can1v5 常规遥测1(快帧) C0
+
+                //获取实时显示C0 
+                var can1v5Item = Can1v5Items.Last();
+
                 if (binDataString.Length < (can1v5Item.bitsLength + can1v5Item.bitsStart))
                 {
                     return;
@@ -4695,6 +4662,9 @@ class DefaultCanService : ICanService, IDisposable
             }
             else if (fsid == "6" && id == "0000078B" || id == "0000078F")
             {
+                Can1v6Items = _can1v6Service.GetAll(new PetaPoco.Sql("select * from CANAPIDQ6"));//Can1v6 常规遥测1(快帧) C0
+                                                                                                 //获取实时显示C0 
+                var can1v6Item = Can1v6Items.Last();
                 if (binDataString.Length < (can1v6Item.bitsLength + can1v6Item.bitsStart))
                 {
                     return;
@@ -4904,13 +4874,14 @@ class DefaultCanService : ICanService, IDisposable
 
         else if (apid16 == "c1")//C1 工作APIID 巡检包 C1
         {
-            //获取实时显示C0 
-            var can10v1Item = Can10v1Items.Last();
-            //获取协议ID
-            var xyid1c1 = can10v1Item.XYID;
 
             if (fsid == "1" && id == "00000310")
             {
+
+                Can10v1Items = _can10v1Service.GetAll(new PetaPoco.Sql("select * from CANZE"));//Can10v1 巡检包 C1
+                //获取实时显示C0 
+                var can10v1Item = Can10v1Items.Last();
+
                 if (binDataString.Length < (can10v1Item.bitsLength + can10v1Item.bitsStart))
                 {
                     return;
@@ -4973,58 +4944,7 @@ class DefaultCanService : ICanService, IDisposable
                 _canlog7Service.SaveAsync(log);
 
             }
-            //if (binDataString.Length < (can10v1Item.bitsLength + can10v1Item.bitsStart))
-            //{
-            //    return;
-            //}
 
-
-            //foreach (var item in Can10v1Items)
-            //{
-            //    var a1 = binDataString.Substring(item.bitsStart, item.bitsLength);
-            //    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info);
-            //    if (item.SFGZ)
-            //    {
-            //        if (item.GZZ != gcz)
-            //        {
-            //            item.GCZ = gcz;
-            //            item.GCZ2 = 1;
-            //        }
-            //        else
-            //        {
-            //            item.GCZ2 = 0;
-            //        }
-            //    }
-            //    else
-            //    {
-            //        if (item.GCZ != gcz)
-            //        {
-            //            item.GCZ = gcz;
-            //            item.GCZ2 = 1;
-            //        }
-            //        else
-            //        {
-            //            item.GCZ2 = 0;
-            //        }
-            //    }
-            //    item.Time = DateTime.Now;
-            //}
-            //// 批量更新数据库
-            //_can10v1Service.Update(Can10v1Items);
-            ////存储历史LOG记录
-
-            //Canlog7Entity log = new();
-
-            //log.LEN_00C1 = Can10v1Items[0].GCZ;
-            //log.TMT801 = Can10v1Items[1].GCZ;
-            //log.TMT802 = Can10v1Items[2].GCZ;
-            //log.TMT803 = Can10v1Items[3].GCZ;
-            //log.TMT804 = Can10v1Items[4].GCZ;
-            //log.TMT805 = Can10v1Items[5].GCZ;
-            //log.TMT806 = Can10v1Items[6].GCZ;
-
-            //log.Time = DateTime.Now;
-            //_canlog7Service.SaveAsync(log);
         }
 
         else if (apid16 == "c3" || apid16 == "eb902222")//C3 工作APIID 查询包 C3
@@ -5033,6 +4953,11 @@ class DefaultCanService : ICanService, IDisposable
 
             if (fsid == "1" && id == "0000030F")
             {
+                Can2v1Items = _can2v1Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX1"));//Can2v1 遥测查询包1 C3
+                                                                                                 //获取实时显示C3 
+                var can2v1Item = Can2v1Items.Last();
+
+
                 if (binDataString.Length < (can2v1Item.bitsLength + can2v1Item.bitsStart))
                 {
                     return;
@@ -5110,6 +5035,11 @@ class DefaultCanService : ICanService, IDisposable
             else if (fsid == "2" && id == "00000783" || id == "00000787")
 
             {
+                Can2v2Items = _can2v2Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX1V2"));//Can2v4 遥测查询包1 C3
+                                                                                                   //获取实时显示C3 
+                var can2v2Item = Can2v2Items.Last();
+
+
                 if (binDataString.Length < (can2v2Item.bitsLength + can2v2Item.bitsStart))
                 {
                     return;
@@ -5170,6 +5100,11 @@ class DefaultCanService : ICanService, IDisposable
             else if (fsid == "3" && id == "0000030F")
 
             {
+                Can2v3Items = _can2v3Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX1V3"));//Can2v3 遥测查询包1 C3
+                                                                                                   //获取实时显示C3 
+                var can2v3Item = Can2v3Items.Last();
+
+
                 if (binDataString.Length < (can2v3Item.bitsLength + can2v3Item.bitsStart))
                 {
                     return;
@@ -5243,6 +5178,11 @@ class DefaultCanService : ICanService, IDisposable
             else if (fsid == "4" && id == "03FF7260")
 
             {
+                Can2v4Items = _can2v4Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX1V4"));//Can2v4 遥测查询包1 C3
+                                                                                                   //获取实时显示C3 
+                var can2v4Item = Can2v4Items.Last();
+
+
                 if (binDataString.Length < (can2v4Item.bitsLength + can2v4Item.bitsStart))
                 {
                     return;
@@ -5381,6 +5321,11 @@ class DefaultCanService : ICanService, IDisposable
             else if (fsid == "5" && id == "0000030F")
 
             {
+                Can2v5Items = _can2v5Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX1V5"));//Can2v5 遥测查询包1 C3
+                                                                                                   //获取实时显示C3 
+                var can2v5Item = Can2v5Items.Last();
+
+
                 if (binDataString.Length < (can2v5Item.bitsLength + can2v5Item.bitsStart))
                 {
                     return;
@@ -5453,6 +5398,9 @@ class DefaultCanService : ICanService, IDisposable
             else if (fsid == "6" && id == "0000078B" || id == "0000078F")
 
             {
+                Can2v6Items = _can2v6Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX1V6"));//Can2v5 遥测查询包1 C3
+                                                                                                   //获取实时显示C3 
+                var can2v6Item = Can2v6Items.Last();
                 if (binDataString.Length < (can2v6Item.bitsLength + can2v6Item.bitsStart))
                 {
                     return;
@@ -5534,6 +5482,11 @@ class DefaultCanService : ICanService, IDisposable
 
             if (fsid == "1" && id == "0000030B")
             {
+                Can6v1Items = _can6v1Service.GetAll(new PetaPoco.Sql("select * from CANAPIDS"));//Can6v1 常规遥测2(慢帧) C4       
+                                                                                                //获取实时显示C4 
+                var can6v1Item = Can6v1Items.Last();
+
+
                 if (binDataString.Length < (can6v1Item.bitsLength + can6v1Item.bitsStart))
                 {
                     return;
@@ -5790,6 +5743,11 @@ class DefaultCanService : ICanService, IDisposable
             }
             else if (fsid == "3" && id == "0000030B")
             {
+                Can6v3Items = _can6v3Service.GetAll(new PetaPoco.Sql("select * from CANAPIDS3"));//Can6v5 常规遥测2(慢帧) C4       
+                                                                                                 //获取实时显示C4 
+                var can6v3Item = Can6v3Items.Last();
+
+
                 if (binDataString.Length < (can6v3Item.bitsLength + can6v3Item.bitsStart))
                 {
                     return;
@@ -5917,6 +5875,9 @@ class DefaultCanService : ICanService, IDisposable
             }
             else if (fsid == "5" && id == "0000030B")
             {
+                Can6v5Items = _can6v5Service.GetAll(new PetaPoco.Sql("select * from CANAPIDS5"));//Can6v5 常规遥测2(慢帧) C4
+                                                                                                 //获取实时显示C4 
+                var can6v5Item = Can6v5Items.Last();
                 if (binDataString.Length < (can6v5Item.bitsLength + can6v5Item.bitsStart))
                 {
                     return;
@@ -6137,15 +6098,18 @@ class DefaultCanService : ICanService, IDisposable
         }
         else if (apid16 == "c7")//C7 工作APIID 解析包 C7
         {
-            //获取协议ID1
-            var xyid1c0 = can7v1Item.XYID;
-            //获取协议ID1
-            var xyid2c0 = can7v2Item.XYID;
-            //获取协议ID1
-            var xyid5c0 = can7v5Item.XYID;
+
 
             if (fsid == "1" && id == "00000317")
             {
+                Can7v1Items = _can7v1Service.GetAll(new PetaPoco.Sql("select * from CANAPIDPQ"));//Can7v1 解析遥测包 C7
+
+                //获取实时显示C7
+                var can7v1Item = Can7v1Items.Last();
+
+
+
+
                 if (binDataString.Length < (can7v1Item.bitsLength + can7v1Item.bitsStart))
                 {
                     return;
@@ -6235,6 +6199,11 @@ class DefaultCanService : ICanService, IDisposable
             }
             else if (fsid == "2" && id == "00000783")
             {
+                Can7v2Items = _can7v2Service.GetAll(new PetaPoco.Sql("select * from CANAPIDPQ2"));//Can7v1 解析遥测包 C7
+                                                                                                  //获取实时显示C7
+                var can7v2Item = Can7v2Items.Last();
+
+
                 if (binDataString.Length < (can7v2Item.bitsLength + can7v2Item.bitsStart))
                 {
                     return;
@@ -6326,6 +6295,9 @@ class DefaultCanService : ICanService, IDisposable
             }
             else if (fsid == "5" && id == "00000317")
             {
+                Can7v5Items = _can7v5Service.GetAll(new PetaPoco.Sql("select * from CANAPIDPQ5"));//Can7v5 解析遥测包 C7
+                                                                                                  //获取实时显示C7
+                var can7v5Item = Can7v5Items.Last();
                 if (binDataString.Length < (can7v5Item.bitsLength + can7v5Item.bitsStart))
                 {
                     return;
@@ -6434,6 +6406,12 @@ class DefaultCanService : ICanService, IDisposable
 
             if (fsid == "1" && id == "0000030F")
             {
+                Can8v1Items = _can8v1Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX2"));//Can8v1 遥测查询包2 C8
+                                                                                                 //获取实时显示C8
+                var can8v1Item = Can8v1Items.Last();
+
+
+
                 if (binDataString.Length < (can8v1Item.bitsLength + can8v1Item.bitsStart))
                 {
                     return;
@@ -6590,6 +6568,10 @@ class DefaultCanService : ICanService, IDisposable
             }
             else if (fsid == "2" && id == "00000783" || id == "00000787")
             {
+                Can8v2Items = _can8v2Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX2V2"));//Can8v1 遥测查询包2 C8
+                                                                                                   //获取实时显示C8
+                var can8v2Item = Can8v2Items.Last();
+
                 if (binDataString.Length < (can8v2Item.bitsLength + can8v2Item.bitsStart))
                 {
                     return;
@@ -6735,6 +6717,11 @@ class DefaultCanService : ICanService, IDisposable
             }
             else if (fsid == "3" && id == "0000030F")
             {
+                Can8v3Items = _can8v3Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX2V3"));//Can8v3 遥测查询包2 C8
+                                                                                                   //获取实时显示C8
+                var can8v3Item = Can8v3Items.Last();
+
+
                 if (binDataString.Length < (can8v3Item.bitsLength + can8v3Item.bitsStart))
                 {
                     return;
@@ -6888,6 +6875,14 @@ class DefaultCanService : ICanService, IDisposable
             }
             else if (fsid == "5" && id == "0000030F")
             {
+
+
+
+
+                Can8v5Items = _can8v5Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX2V5"));//Can8v5 遥测查询包2 C8
+                                                                                                   //获取实时显示C8
+                var can8v5Item = Can8v5Items.Last();
+
                 if (binDataString.Length < (can8v5Item.bitsLength + can8v5Item.bitsStart))
                 {
                     return;
@@ -7041,6 +7036,9 @@ class DefaultCanService : ICanService, IDisposable
             }
             else if (fsid == "6" && id == "0000078B" || id == "0000078F")
             {
+                Can8v6Items = _can8v6Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX2V6"));//Can8v5 遥测查询包2 C8
+                                                                                                   //获取实时显示C8
+                var can8v6Item = Can8v6Items.Last();
                 if (binDataString.Length < (can8v6Item.bitsLength + can8v6Item.bitsStart))
                 {
                     return;
@@ -7200,15 +7198,18 @@ class DefaultCanService : ICanService, IDisposable
         }
         else if (apid16 == "c9")//C9 工作APIID 遥测查询包3 C9
         {
-            //获取协议ID1
 
-            //获取协议ID1
-            var xyid2c0 = can9v2Item.XYID;
-            //获取协议ID1
-            var xyid5c0 = can9v5Item.XYID;
 
             if (fsid == "2" && id == "00000783" || id == "00000787")
             {
+
+                Can9v2Items = _can9v2Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX3V2"));//Can9v1 遥测查询包3 C9
+                                                                                                   //获取实时显示C9
+                var can9v2Item = Can9v2Items.Last();
+
+
+
+
                 if (binDataString.Length < (can9v2Item.bitsLength + can9v2Item.bitsStart))
                 {
                     return;
@@ -7246,6 +7247,9 @@ class DefaultCanService : ICanService, IDisposable
             }
             else if (fsid == "5" && id == "0000030F")
             {
+                Can9v5Items = _can9v5Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX3V5"));//Can9v5 遥测查询包3 C9
+                                                                                                   //获取实时显示C9
+                var can9v5Item = Can9v5Items.Last();
                 if (binDataString.Length < (can9v5Item.bitsLength + can9v5Item.bitsStart))
                 {
                     return;
@@ -7333,16 +7337,15 @@ class DefaultCanService : ICanService, IDisposable
         }
         else if (apid16 == "ca" || apid16 == "c5")//CA 工作APIID 遥测查询包3 C9
         {
-            //获取协议ID1
-            var xyid1c0 = can12v1Item.XYID;
 
-            //获取协议ID1
-            var xyid2c0 = can12v2Item.XYID;
-            //获取协议ID1
-            var xyid5c0 = can12v5Item.XYID;
 
             if (fsid == "2" && id == "00000783" || id == "00000787")
             {
+                Can12v2Items = _can12v2Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX4V2"));//Can12v2 标定包 CA
+                                                                                                     //获取实时显示CA
+                var can12v2Item = Can12v2Items.Last();
+
+
                 if (binDataString.Length < (can12v2Item.bitsLength + can12v2Item.bitsStart))
                 {
                     return;
@@ -7469,6 +7472,15 @@ class DefaultCanService : ICanService, IDisposable
             }
             else if (fsid == "1" && id == "0000030F")
             {
+
+
+
+                Can12v1Items = _can12v1Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX4"));//Can12v1 标定包 CA
+                                                                                                   //获取实时显示CA
+                var can12v1Item = Can12v1Items.Last();
+
+
+
                 if (binDataString.Length < (can12v1Item.bitsLength + can12v1Item.bitsStart))
                 {
                     return;
@@ -7596,6 +7608,11 @@ class DefaultCanService : ICanService, IDisposable
             }
             else if (fsid == "5" && id == "0000030F")
             {
+                Can12v5Items = _can12v5Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX4V5"));//Can12v5 标定包 CA
+                                                                                                     //获取实时显示CA
+                var can12v5Item = Can12v5Items.Last();
+
+
                 if (binDataString.Length < (can12v5Item.bitsLength + can12v5Item.bitsStart))//832 16 1024
                 {
                     return;
@@ -7686,6 +7703,9 @@ class DefaultCanService : ICanService, IDisposable
             }
             else if (fsid == "6" && id == "0000078B" || id == "0000078F")
             {
+                Can12v6Items = _can12v6Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX4V6"));//Can12v6 标定包 CA
+                                                                                                     //获取实时显示CA
+                var can12v6Item = Can12v6Items.Last();
                 if (binDataString.Length < (can12v6Item.bitsLength + can12v6Item.bitsStart))//832 16 1024
                 {
                     return;
