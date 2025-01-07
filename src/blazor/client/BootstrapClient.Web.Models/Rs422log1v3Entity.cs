@@ -653,7 +653,7 @@ public class Rs422log1v3Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "流量控制超差异常退出    ")]
+    [Display(Name = "流量控制超差异常退出")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT038DEC { get; set; }
     /// <summary>

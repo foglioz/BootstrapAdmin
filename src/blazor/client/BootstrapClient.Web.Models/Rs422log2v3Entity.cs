@@ -569,13 +569,13 @@ public class Rs422log2v3Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "阳极稳态电压加载节拍数")]
+    [Display(Name = "暂态点火励磁电流校正系数")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT181 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "暂态点火励磁电流校正系数")]
+    [Display(Name = "阳极稳态电压加载节拍数")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT182 { get; set; }
     /// <summary>
@@ -1148,13 +1148,13 @@ public class Rs422log2v3Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "阳极稳态电压加载节拍数")]
+    [Display(Name = "暂态点火励磁电流校正系数")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT181DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "暂态点火励磁电流校正系数")]
+    [Display(Name = "阳极稳态电压加载节拍数")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT182DEC { get; set; }
     /// <summary>

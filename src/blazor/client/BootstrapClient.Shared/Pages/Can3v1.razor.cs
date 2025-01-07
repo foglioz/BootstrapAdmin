@@ -529,7 +529,7 @@ public partial class Can3v1
 
             if (!string.IsNullOrEmpty(_currentItem.ZLSJ))
             {
-                message = $"{message} {_currentItem.ZLSJ}";
+                message = $"{message}";
             }
 
             if (int.TryParse(_currentItem.ZLCD, out var length) && length < 8)
