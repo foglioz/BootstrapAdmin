@@ -346,32 +346,43 @@ public partial class Can3v1
         .AddClass("fa-regular", !bookMark)
         .Build();
 
-    private List<Can3v1Entity> GetFilterItems(bool bookmark)
+    private List<Can3v1Entity> GetFilterItems()
     {
-        var items = _items.Where(i => i.XYBH == _selectedCandaItem.Value && ((i.ZLDH != null && i.ZLDH.Contains(searchText, StringComparison.OrdinalIgnoreCase)) || (i.ZLMC != null && i.ZLMC.Contains(searchText, StringComparison.OrdinalIgnoreCase)) && (i.ABCHANNEL != null && i.ABCHANNEL.Contains(searchText, StringComparison.OrdinalIgnoreCase))));
-
-        if (bookmark)
+        var items = _items.Where(i => i.XYBH == _selectedCandaItem.Value);
+        if (!string.IsNullOrEmpty(searchText))
         {
-            items = items.Where(i => i.SFSC);
+            items = items.Where(i => (i.ZLDH?.Contains(searchText, StringComparison.OrdinalIgnoreCase) ?? false) || (i.ZLMC?.Contains(searchText, StringComparison.OrdinalIgnoreCase) ?? false) || (i.ABCHANNEL?.Contains(searchText, StringComparison.OrdinalIgnoreCase) ?? false));
         }
         return items.ToList();
     }
 
-    private List<Can3v1Entity> GetFilterItemsA(bool bookmark)
+    private List<Can3v1Entity> GetFilterItemsC()
     {
-        var items = _items.Where(i => i.XYBH == _selectedCandaItem.Value && ((i.ZLDH != null && i.ZLDH.Contains(searchText8v1, StringComparison.OrdinalIgnoreCase)) || (i.ZLMC != null && i.ZLMC.Contains(searchText8v1, StringComparison.OrdinalIgnoreCase)) && (i.ABCHANNEL != null && i.ABCHANNEL.Contains(searchText8v1, StringComparison.OrdinalIgnoreCase))));
+        var items = _items.Where(i => i.XYBH == _selectedCandaItem.Value && i.SFSC);
+        return items.ToList();
+    }
 
-        if (bookmark)
+    private List<Can3v1Entity> GetFilterItemsA()
+    {
+        var items = _items.Where(i => i.XYBH == _selectedCandaItem.Value && i.ABCHANNEL == "A");
+
+        if (!string.IsNullOrEmpty(searchText8v1))
         {
-            items = items.Where(i => i.ABCHANNEL == "A");
-        }
-        else
-        {
-            items = items.Where(i => i.ABCHANNEL == "B");
+            items = items.Where(i => (i.ZLDH?.Contains(searchText8v1, StringComparison.OrdinalIgnoreCase) ?? false) || (i.ZLMC?.Contains(searchText8v1, StringComparison.OrdinalIgnoreCase) ?? false));
         }
         return items.ToList();
     }
 
+    private List<Can3v1Entity> GetFilterItemsB()
+    {
+        var items = _items.Where(i => i.XYBH == _selectedCandaItem.Value && i.ABCHANNEL == "B");
+
+        if (!string.IsNullOrEmpty(searchText8v2))
+        {
+            items = items.Where(i => (i.ZLDH?.Contains(searchText8v2, StringComparison.OrdinalIgnoreCase) ?? false) || (i.ZLMC?.Contains(searchText8v2, StringComparison.OrdinalIgnoreCase) ?? false));
+        }
+        return items.ToList();
+    }
 
     private async Task<bool> CheckConnected()
     {

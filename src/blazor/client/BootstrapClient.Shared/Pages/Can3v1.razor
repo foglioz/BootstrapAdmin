@@ -61,7 +61,7 @@
                                 <Button Text=@Localizer["ExeTipText10"] OnClick="OnSearch"></Button>
                             </BootstrapInputGroup>
                         </div>
-                        @foreach (var item in GetFilterItems(false))
+                        @foreach (var item in GetFilterItems())
                         {
                             <div class="@GetItemClassString(item)" @onclick="() => ActiveEntity(item)">
                                 <span class="can-item-title">@item.ZLDH</span>
@@ -80,7 +80,7 @@
                                 <Button Text=@Localizer["ExeTipText10"] OnClick="OnSearch8v1"></Button>
                             </BootstrapInputGroup>
                         </div>
-                        @foreach (var item in GetFilterItemsA(true))
+                        @foreach (var item in GetFilterItemsA())
                         {
                             <div class="@GetItemClassString(item)" @onclick="() => ActiveEntity(item)">
                                 <span class="can-item-title">@item.ZLDH</span>
@@ -99,7 +99,7 @@
                                 <Button Text=@Localizer["ExeTipText10"] OnClick="OnSearch8v2"></Button>
                             </BootstrapInputGroup>
                         </div>
-                        @foreach (var item in GetFilterItemsA(false))
+                        @foreach (var item in GetFilterItemsB())
                         {
                             <div class="@GetItemClassString(item)" @onclick="() => ActiveEntity(item)">
                                 <span class="can-item-title">@item.ZLDH</span>
@@ -112,7 +112,7 @@
                     </TabItem>
 
                     <TabItem Text=@Localizer["ExeTipText11"]>
-                        @foreach (var item in GetFilterItems(true))
+                        @foreach (var item in GetFilterItemsC())
                         {
                             <div class="@GetItemClassString(item)" @onclick="() => ActiveEntity(item)">
                                 <span class="can-item-title">@item.ZLDH</span>
