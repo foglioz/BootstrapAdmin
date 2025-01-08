@@ -7807,6 +7807,7 @@ class DefaultCanService : ICanService, IDisposable
         var gcz = "";
         var ysz16 = Convert.ToInt32(a1, 2).ToString("X");
         var ysz10 = Convert.ToInt32(a1, 2);
+        var xyid= _xybh;
 
         int fhw = 0;
         if (a2 == "")
@@ -7906,11 +7907,31 @@ class DefaultCanService : ICanService, IDisposable
         }
         else if (cllx == 27)//处理类型10进制 电推进工作模式字
         {
-            var item = _gzItems.Find(i => i.GZDH == ysz10);
-            if (item != null)//根据GZDH 参数 对应名称
+            if (xyid == "5")
             {
-                gcz = item.GZMC;//工字模式名称
+
+                var item = _gzItems.Find(i => i.GZDH == ysz10   &&   i.XYBH =="5");
+
+
+                if (item != null)//根据GZDH 参数 对应名称
+                {
+                    gcz = item.GZMC;//工字模式名称
+                }
+
             }
+            else
+            {
+
+                var item = _gzItems.Find(i => i.GZDH == ysz10 && i.XYBH == "1");
+
+
+                if (item != null)//根据GZDH 参数 对应名称
+                {
+                    gcz = item.GZMC;//工字模式名称
+                }
+
+            }
+            
         }
         //else if (cllx == 271)//处理类型16进制 电推进工作模式字
         //{

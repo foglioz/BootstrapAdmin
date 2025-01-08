@@ -40,11 +40,16 @@ public class Cangzpz1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "包序列计数")]
+    [Display(Name = "有效性")]
     [AutoGenerateColumn(Sortable = true)]
     public bool YXX { get; set; }
 
-
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "协议特征码")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? XYBH { get; set; }
 
 
 

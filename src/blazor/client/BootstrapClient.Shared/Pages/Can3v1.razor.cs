@@ -305,6 +305,8 @@ public partial class Can3v1
     }
 
     private string searchText = "";
+    private string searchText8v1 = "";
+    private string searchText8v2 = "";
 
     private void OnReset()
     {
@@ -316,6 +318,28 @@ public partial class Can3v1
     {
         StateHasChanged();
     }
+    private void OnReset8v1()
+    {
+        searchText8v1 = "";
+        StateHasChanged();
+    }
+
+    private void OnSearch8v1()
+    {
+        StateHasChanged();
+    }
+
+    private void OnReset8v2()
+    {
+        searchText8v2 = "";
+        StateHasChanged();
+    }
+
+    private void OnSearch8v2()
+    {
+        StateHasChanged();
+    }
+
 
     private static string? GetMarkClassString(bool bookMark) => CssBuilder.Default("fa-star")
         .AddClass("fa-solid text-warning", bookMark)
@@ -335,7 +359,7 @@ public partial class Can3v1
 
     private List<Can3v1Entity> GetFilterItemsA(bool bookmark)
     {
-        var items = _items.Where(i => i.XYBH == _selectedCandaItem.Value && ((i.ZLDH != null && i.ZLDH.Contains(searchText, StringComparison.OrdinalIgnoreCase)) || (i.ZLMC != null && i.ZLMC.Contains(searchText, StringComparison.OrdinalIgnoreCase)) && (i.ABCHANNEL != null && i.ABCHANNEL.Contains(searchText, StringComparison.OrdinalIgnoreCase))));
+        var items = _items.Where(i => i.XYBH == _selectedCandaItem.Value && ((i.ZLDH != null && i.ZLDH.Contains(searchText8v1, StringComparison.OrdinalIgnoreCase)) || (i.ZLMC != null && i.ZLMC.Contains(searchText8v1, StringComparison.OrdinalIgnoreCase)) && (i.ABCHANNEL != null && i.ABCHANNEL.Contains(searchText8v1, StringComparison.OrdinalIgnoreCase))));
 
         if (bookmark)
         {
