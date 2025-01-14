@@ -1,0 +1,18 @@
+﻿@using BootstrapClient.Web.Core
+@using BootstrapClient.Web.Shared.Components
+@page "/Rs422log1v2"
+
+<Table TItem="BootstrapClient.DataAccess.Models.Rs422log1v2Entity" IsPagination="true" IsStriped="true" IsBordered="true"
+       CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" PageItemsSource="new int [] { 10, 20, 40, 80,1000,20000,30000,40000}"
+       ShowSearch="true" ShowAdvancedSearch="true" IsFixedHeader="false" ShowColumnList="true" class="table-mesh" ShowExtendButtons="true" IsMultipleSelect="true"
+       ShowToolbar="true" ShowAddButton="true" ShowEditButton="true" ShowDeleteButton="true" OnSaveAsync="OnSaveAsync" OnQueryAsync="@OnQueryAsync" ShowExportButton="true" @ref="TableRs422log1v2">
+    <CustomerSearchTemplate>
+        @if (context is Rs422log1v2SearchModel searchModel)
+        {
+            <Rs422log1v2Search @bind-Value="@searchModel"></Rs422log1v2Search>
+        }
+    </CustomerSearchTemplate>
+    <ExportButtonDropdownTemplate>
+        <DownloadDropdown Context="context" ExportExcelAsync="ExportExcelAsync" DownloadFileName="@FileName" />
+    </ExportButtonDropdownTemplate>
+</Table>

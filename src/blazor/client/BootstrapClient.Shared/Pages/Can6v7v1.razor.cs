@@ -175,7 +175,7 @@ public partial class Can6v7v1 : IDisposable
         {
             ds.Data.Add(new ChartDataset()
             {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
 
                 Data = data.Select(i => (object)i.D1DEC),
                 PointRadius = 1,
@@ -187,7 +187,7 @@ public partial class Can6v7v1 : IDisposable
         {
             ds.Data.Add(new ChartDataset()
             {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
 
                 Data = data.Select(i => (object)i.D2DEC),
                 PointRadius = 1,
@@ -199,7 +199,7 @@ public partial class Can6v7v1 : IDisposable
         {
             ds.Data.Add(new ChartDataset()
             {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
 
                 Data = data.Select(i => (object)i.D3DEC),
                 PointRadius = 1,
@@ -211,7 +211,7 @@ public partial class Can6v7v1 : IDisposable
         {
             ds.Data.Add(new ChartDataset()
             {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
 
                 Data = data.Select(i => (object)i.D4_1DEC),
                 PointRadius = 1,
@@ -223,7 +223,7 @@ public partial class Can6v7v1 : IDisposable
         {
             ds.Data.Add(new ChartDataset()
             {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
 
                 Data = data.Select(i => (object)i.D4_2DEC),
                 PointRadius = 1,
@@ -235,7 +235,7 @@ public partial class Can6v7v1 : IDisposable
         {
             ds.Data.Add(new ChartDataset()
             {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
 
                 Data = data.Select(i => (object)i.D4_3DEC),
                 PointRadius = 1,
@@ -247,7 +247,7 @@ public partial class Can6v7v1 : IDisposable
         {
             ds.Data.Add(new ChartDataset()
             {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
 
                 Data = data.Select(i => (object)i.D4_4DEC),
                 PointRadius = 1,
@@ -259,7 +259,7 @@ public partial class Can6v7v1 : IDisposable
         {
             ds.Data.Add(new ChartDataset()
             {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
 
                 Data = data.Select(i => (object)i.D4_5DEC),
                 PointRadius = 1,
@@ -271,7 +271,7 @@ public partial class Can6v7v1 : IDisposable
         {
             ds.Data.Add(new ChartDataset()
             {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
 
                 Data = data.Select(i => (object)i.D4_6DEC),
                 PointRadius = 1,
@@ -283,7 +283,7 @@ public partial class Can6v7v1 : IDisposable
         {
             ds.Data.Add(new ChartDataset()
             {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
 
                 Data = data.Select(i => (object)i.D4_7DEC),
                 PointRadius = 1,
@@ -295,7 +295,7 @@ public partial class Can6v7v1 : IDisposable
         {
             ds.Data.Add(new ChartDataset()
             {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
 
                 Data = data.Select(i => (object)i.D4_8DEC),
                 PointRadius = 1,
@@ -303,37 +303,289 @@ public partial class Can6v7v1 : IDisposable
                 ShowPointStyle = false
             });
         }
-        else if (lname == "D4_9DEC")
+        else if (lname == "D4_9_b7DEC")
         {
             ds.Data.Add(new ChartDataset()
             {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
 
-                Data = data.Select(i => (object)i.D4_9DEC),
+                Data = data.Select(i => (object)i.D4_9_b7DEC),
                 PointRadius = 1,
                 BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
-        else if (lname == "D4_10DEC")
+        else if (lname == "D4_9_b6DEC")
         {
             ds.Data.Add(new ChartDataset()
             {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
 
-                Data = data.Select(i => (object)i.D4_10DEC),
+                Data = data.Select(i => (object)i.D4_9_b6DEC),
                 PointRadius = 1,
                 BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
-        else if (lname == "D4_11DEC")
+        else if (lname == "D4_9_b5DEC")
         {
             ds.Data.Add(new ChartDataset()
             {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
 
-                Data = data.Select(i => (object)i.D4_11DEC),
+                Data = data.Select(i => (object)i.D4_9_b5DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "D4_9_b4DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.D4_9_b4DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "D4_9_b3DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.D4_9_b3DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "D4_9_b2DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.D4_9_b2DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "D4_9_b1DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.D4_9_b1DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "D4_9_b0DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.D4_9_b0DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "D4_10_b7DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.D4_10_b7DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "D4_10_b6DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.D4_10_b6DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "D4_10_b5DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.D4_10_b5DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "D4_10_b4DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.D4_10_b4DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "D4_10_b3DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.D4_10_b3DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "D4_10_b2DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.D4_10_b2DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "D4_10_b1DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.D4_10_b1DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "D4_10_b0DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.D4_10_b0DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "D4_11_b7DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.D4_11_b7DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "D4_11_b6DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.D4_11_b6DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "D4_11_b5DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.D4_11_b5DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "D4_11_b4DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.D4_11_b4DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "D4_11_b3DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.D4_11_b3DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "D4_11_b2DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.D4_11_b2DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "D4_11_b1DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.D4_11_b1DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "D4_11_b0DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.D4_11_b0DEC),
                 PointRadius = 1,
                 BorderWidth = 1,
                 ShowPointStyle = false
@@ -343,7 +595,7 @@ public partial class Can6v7v1 : IDisposable
         {
             ds.Data.Add(new ChartDataset()
             {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
 
                 Data = data.Select(i => (object)i.D4_12DEC),
                 PointRadius = 1,
@@ -351,37 +603,265 @@ public partial class Can6v7v1 : IDisposable
                 ShowPointStyle = false
             });
         }
-        else if (lname == "D4_13DEC")
+        else if (lname == "D4_13_b7DEC")
         {
             ds.Data.Add(new ChartDataset()
             {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
 
-                Data = data.Select(i => (object)i.D4_13DEC),
+                Data = data.Select(i => (object)i.D4_13_b7DEC),
                 PointRadius = 1,
                 BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
-        else if (lname == "D4_14DEC")
+        else if (lname == "D4_13_b6DEC")
         {
             ds.Data.Add(new ChartDataset()
             {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
 
-                Data = data.Select(i => (object)i.D4_14DEC),
+                Data = data.Select(i => (object)i.D4_13_b6DEC),
                 PointRadius = 1,
                 BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
-        else if (lname == "D4_15DEC")
+        else if (lname == "D4_13_b5DEC")
         {
             ds.Data.Add(new ChartDataset()
             {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
 
-                Data = data.Select(i => (object)i.D4_15DEC),
+                Data = data.Select(i => (object)i.D4_13_b5DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "D4_13_b4DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.D4_13_b4DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "D4_13_b3DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.D4_13_b3DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "D4_13_b2DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.D4_13_b2DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "D4_13_b1DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.D4_13_b1DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "D4_13_b0DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.D4_13_b0DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "D4_14_b7DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.D4_14_b7DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "D4_14_b6DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.D4_14_b6DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "D4_14_b5DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.D4_14_b5DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "D4_14_b4DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.D4_14_b4DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "D4_14_b3DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.D4_14_b3DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "D4_14_b2b1b0DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.D4_14_b2b1b0DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "D4_15_b7DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.D4_15_b7DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "D4_15_b6DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.D4_15_b6DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "D4_15_b5DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.D4_15_b5DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "D4_15_b4DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.D4_15_b4DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "D4_15_b3DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.D4_15_b3DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "D4_15_b2DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.D4_15_b2DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "D4_15_b1DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.D4_15_b1DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "D4_15_b0DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.D4_15_b0DEC),
                 PointRadius = 1,
                 BorderWidth = 1,
                 ShowPointStyle = false
@@ -391,7 +871,7 @@ public partial class Can6v7v1 : IDisposable
         {
             ds.Data.Add(new ChartDataset()
             {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
 
                 Data = data.Select(i => (object)i.D4_16DEC),
                 PointRadius = 1,
@@ -403,7 +883,7 @@ public partial class Can6v7v1 : IDisposable
         {
             ds.Data.Add(new ChartDataset()
             {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
 
                 Data = data.Select(i => (object)i.D4_17DEC),
                 PointRadius = 1,
@@ -415,7 +895,7 @@ public partial class Can6v7v1 : IDisposable
         {
             ds.Data.Add(new ChartDataset()
             {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
 
                 Data = data.Select(i => (object)i.D4_18DEC),
                 PointRadius = 1,
@@ -427,7 +907,7 @@ public partial class Can6v7v1 : IDisposable
         {
             ds.Data.Add(new ChartDataset()
             {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
 
                 Data = data.Select(i => (object)i.D4_19DEC),
                 PointRadius = 1,
@@ -439,7 +919,7 @@ public partial class Can6v7v1 : IDisposable
         {
             ds.Data.Add(new ChartDataset()
             {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
 
                 Data = data.Select(i => (object)i.D4_20DEC),
                 PointRadius = 1,
@@ -451,7 +931,7 @@ public partial class Can6v7v1 : IDisposable
         {
             ds.Data.Add(new ChartDataset()
             {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
 
                 Data = data.Select(i => (object)i.D4_21DEC),
                 PointRadius = 1,
@@ -463,7 +943,7 @@ public partial class Can6v7v1 : IDisposable
         {
             ds.Data.Add(new ChartDataset()
             {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
 
                 Data = data.Select(i => (object)i.D4_22DEC),
                 PointRadius = 1,
@@ -475,7 +955,7 @@ public partial class Can6v7v1 : IDisposable
         {
             ds.Data.Add(new ChartDataset()
             {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
 
                 Data = data.Select(i => (object)i.D4_23DEC),
                 PointRadius = 1,
@@ -487,7 +967,7 @@ public partial class Can6v7v1 : IDisposable
         {
             ds.Data.Add(new ChartDataset()
             {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
 
                 Data = data.Select(i => (object)i.D4_24DEC),
                 PointRadius = 1,
@@ -499,7 +979,7 @@ public partial class Can6v7v1 : IDisposable
         {
             ds.Data.Add(new ChartDataset()
             {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
 
                 Data = data.Select(i => (object)i.D4_25DEC),
                 PointRadius = 1,
@@ -511,7 +991,7 @@ public partial class Can6v7v1 : IDisposable
         {
             ds.Data.Add(new ChartDataset()
             {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
 
                 Data = data.Select(i => (object)i.D4_26DEC),
                 PointRadius = 1,
@@ -523,7 +1003,7 @@ public partial class Can6v7v1 : IDisposable
         {
             ds.Data.Add(new ChartDataset()
             {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
 
                 Data = data.Select(i => (object)i.D4_27DEC),
                 PointRadius = 1,
@@ -535,537 +1015,9 @@ public partial class Can6v7v1 : IDisposable
         {
             ds.Data.Add(new ChartDataset()
             {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
 
                 Data = data.Select(i => (object)i.D4_28DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "D4_29DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.D4_29DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "D4_30DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.D4_30DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "D4_31DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.D4_31DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "D4_32DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.D4_32DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "D4_33DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.D4_33DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "D4_34DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.D4_34DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "D4_35DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.D4_35DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "D4_36DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.D4_36DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "D4_37DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.D4_37DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "D4_38DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.D4_38DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "D4_39DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.D4_39DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "D4_40DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.D4_40DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "D4_41DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.D4_41DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "D4_42DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.D4_42DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "D4_43DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.D4_43DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "D4_44DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.D4_44DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "D4_45DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.D4_45DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "D4_46DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.D4_46DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "D4_47DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.D4_47DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "D4_48DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.D4_48DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "D4_49DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.D4_49DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "D4_50DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.D4_50DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "D4_51DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.D4_51DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "D4_52DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.D4_52DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "D4_53DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.D4_53DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "D4_54DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.D4_54DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "D4_55DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.D4_55DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "D4_56DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.D4_56DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "D4_57DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.D4_57DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "D4_58DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.D4_58DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "D4_59DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.D4_59DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "D4_60DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.D4_60DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "D4_61DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.D4_61DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "D4_62DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.D4_62DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "D4_63DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.D4_63DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "D4_64DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.D4_64DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "D4_65DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.D4_65DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "D4_66DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.D4_66DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "D4_67DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.D4_67DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "D4_68DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.D4_68DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "D4_69DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.D4_69DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "D4_70DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.D4_70DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "D4_71DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.D4_71DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "D4_72DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.D4_72DEC),
                 PointRadius = 1,
                 BorderWidth = 1,
                 ShowPointStyle = false
@@ -1075,7 +1027,7 @@ public partial class Can6v7v1 : IDisposable
         {
             ds.Data.Add(new ChartDataset()
             {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
 
                 Data = data.Select(i => (object)i.D5DEC),
                 PointRadius = 1,

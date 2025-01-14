@@ -560,6 +560,15 @@ class DefaultCanService : ICanService, IDisposable
 
 
                     }
+                    else if (fsid == "6")
+                    {
+                        apidysz = me2.Substring(16, 2); //用来区分数据包返回值属于APID 单帧
+
+                        zldh = $"APID_00{me2.Substring(16, 2)}";
+
+
+
+                    }
 
                     else
                     {
@@ -646,14 +655,6 @@ class DefaultCanService : ICanService, IDisposable
 
     private void UnpackageMessage(string message, string zldhysz)
     {
-
-
-
-
-
-
-
-
 
         //获取帧ID1 ~ ID0   单帧 00
 
@@ -2785,61 +2786,69 @@ class DefaultCanService : ICanService, IDisposable
                     log.D4_17 = Can1v7Items[20].GCZ;
                     log.D4_18 = Can1v7Items[21].GCZ;
                     log.D4_19 = Can1v7Items[22].GCZ;
-                    log.D4_20 = Can1v7Items[23].GCZ;
-                    log.D4_21 = Can1v7Items[24].GCZ;
-                    log.D4_22 = Can1v7Items[25].GCZ;
-                    log.D4_23 = Can1v7Items[26].GCZ;
-                    log.D4_24 = Can1v7Items[27].GCZ;
-                    log.D4_25 = Can1v7Items[28].GCZ;
-                    log.D4_26 = Can1v7Items[29].GCZ;
-                    log.D4_27 = Can1v7Items[30].GCZ;
-                    log.D4_28 = Can1v7Items[31].GCZ;
-                    log.D4_29 = Can1v7Items[32].GCZ;
-                    log.D4_30 = Can1v7Items[33].GCZ;
-                    log.D4_31 = Can1v7Items[34].GCZ;
-                    log.D4_32 = Can1v7Items[35].GCZ;
-                    log.D4_33 = Can1v7Items[36].GCZ;
-                    log.D4_34 = Can1v7Items[37].GCZ;
-                    log.D4_35 = Can1v7Items[38].GCZ;
-                    log.D4_36 = Can1v7Items[39].GCZ;
-                    log.D4_37 = Can1v7Items[40].GCZ;
-                    log.D4_38 = Can1v7Items[41].GCZ;
-                    log.D4_39 = Can1v7Items[42].GCZ;
-                    log.D4_40 = Can1v7Items[43].GCZ;
-                    log.D4_41 = Can1v7Items[44].GCZ;
-                    log.D4_42 = Can1v7Items[45].GCZ;
-                    log.D4_43 = Can1v7Items[46].GCZ;
-                    log.D4_44 = Can1v7Items[47].GCZ;
-                    log.D4_45 = Can1v7Items[48].GCZ;
-                    log.D4_46 = Can1v7Items[49].GCZ;
-                    log.D4_47 = Can1v7Items[50].GCZ;
-                    log.D4_48 = Can1v7Items[51].GCZ;
-                    log.D4_49 = Can1v7Items[52].GCZ;
-                    log.D4_50 = Can1v7Items[53].GCZ;
-                    log.D4_51 = Can1v7Items[54].GCZ;
-                    log.D4_52 = Can1v7Items[55].GCZ;
-                    log.D4_53 = Can1v7Items[56].GCZ;
-                    log.D4_54 = Can1v7Items[57].GCZ;
-                    log.D4_55 = Can1v7Items[58].GCZ;
-                    log.D4_56 = Can1v7Items[59].GCZ;
-                    log.D4_57 = Can1v7Items[60].GCZ;
-                    log.D4_58 = Can1v7Items[61].GCZ;
-                    log.D4_59 = Can1v7Items[62].GCZ;
-                    log.D4_60 = Can1v7Items[63].GCZ;
-                    log.D4_61 = Can1v7Items[64].GCZ;
-                    log.D4_62 = Can1v7Items[65].GCZ;
-                    log.D4_63 = Can1v7Items[66].GCZ;
-                    log.D4_64 = Can1v7Items[67].GCZ;
-                    log.D4_65 = Can1v7Items[68].GCZ;
-                    log.D4_66 = Can1v7Items[69].GCZ;
-                    log.D4_67 = Can1v7Items[70].GCZ;
-                    log.D4_68 = Can1v7Items[71].GCZ;
-                    log.D4_69 = Can1v7Items[72].GCZ;
-                    log.D4_70 = Can1v7Items[73].GCZ;
-                    log.D4_71 = Can1v7Items[74].GCZ;
-                    log.D4_72 = Can1v7Items[75].GCZ;
-                    log.D4_73 = Can1v7Items[76].GCZ;
-                    log.D5 = Can1v7Items[77].GCZ;
+                    log.D4_20_b7 = Can1v7Items[23].GCZ;
+                    log.D4_20_b6 = Can1v7Items[24].GCZ;
+                    log.D4_20_b5 = Can1v7Items[25].GCZ;
+                    log.D4_20_b4 = Can1v7Items[26].GCZ;
+                    log.D4_20_b3 = Can1v7Items[27].GCZ;
+                    log.D4_20_b2 = Can1v7Items[28].GCZ;
+                    log.D4_20_b1 = Can1v7Items[29].GCZ;
+                    log.D4_20_b0 = Can1v7Items[30].GCZ;
+                    log.D4_21_b7 = Can1v7Items[31].GCZ;
+                    log.D4_21_b6 = Can1v7Items[32].GCZ;
+                    log.D4_21_b5 = Can1v7Items[33].GCZ;
+                    log.D4_21_b4 = Can1v7Items[34].GCZ;
+                    log.D4_21_b3 = Can1v7Items[35].GCZ;
+                    log.D4_21_b2 = Can1v7Items[36].GCZ;
+                    log.D4_21_b1 = Can1v7Items[37].GCZ;
+                    log.D4_21_b0 = Can1v7Items[38].GCZ;
+                    log.D4_22 = Can1v7Items[39].GCZ;
+                    log.D4_23_b7 = Can1v7Items[40].GCZ;
+                    log.D4_23_b6 = Can1v7Items[41].GCZ;
+                    log.D4_23_b5 = Can1v7Items[42].GCZ;
+                    log.D4_23_b4 = Can1v7Items[43].GCZ;
+                    log.D4_23_b3 = Can1v7Items[44].GCZ;
+                    log.D4_23_b2 = Can1v7Items[45].GCZ;
+                    log.D4_23_b1 = Can1v7Items[46].GCZ;
+                    log.D4_23_b0 = Can1v7Items[47].GCZ;
+                    log.D4_24_b7 = Can1v7Items[48].GCZ;
+                    log.D4_24_b6 = Can1v7Items[49].GCZ;
+                    log.D4_24_b5 = Can1v7Items[50].GCZ;
+                    log.D4_24_b4 = Can1v7Items[51].GCZ;
+                    log.D4_24_b3 = Can1v7Items[52].GCZ;
+                    log.D4_24_b2 = Can1v7Items[53].GCZ;
+                    log.D4_24_b1 = Can1v7Items[54].GCZ;
+                    log.D4_24_b0 = Can1v7Items[55].GCZ;
+                    log.D4_25_b7 = Can1v7Items[56].GCZ;
+                    log.D4_25_b6 = Can1v7Items[57].GCZ;
+                    log.D4_25_b5 = Can1v7Items[58].GCZ;
+                    log.D4_25_b4 = Can1v7Items[59].GCZ;
+                    log.D4_25_b3 = Can1v7Items[60].GCZ;
+                    log.D4_25_b2 = Can1v7Items[61].GCZ;
+                    log.D4_25_b1 = Can1v7Items[62].GCZ;
+                    log.D4_25_b0 = Can1v7Items[63].GCZ;
+                    log.D4_26_b7 = Can1v7Items[64].GCZ;
+                    log.D4_26_b6 = Can1v7Items[65].GCZ;
+                    log.D4_26_b5 = Can1v7Items[66].GCZ;
+                    log.D4_26_b4 = Can1v7Items[67].GCZ;
+                    log.D4_26_b3b2 = Can1v7Items[68].GCZ;
+                    log.D4_26_b2b1 = Can1v7Items[69].GCZ;
+                    log.D4_27_b7 = Can1v7Items[70].GCZ;
+                    log.D4_27_b6 = Can1v7Items[71].GCZ;
+                    log.D4_27_b5 = Can1v7Items[72].GCZ;
+                    log.D4_27_b4 = Can1v7Items[73].GCZ;
+                    log.D4_27_b3 = Can1v7Items[74].GCZ;
+                    log.D4_27_b2 = Can1v7Items[75].GCZ;
+                    log.D4_27_b1 = Can1v7Items[76].GCZ;
+                    log.D4_27_b0 = Can1v7Items[77].GCZ;
+                    log.D4_28_b7 = Can1v7Items[78].GCZ;
+                    log.D4_28_b6 = Can1v7Items[79].GCZ;
+                    log.D4_28_b5 = Can1v7Items[80].GCZ;
+                    log.D4_28_b4b3 = Can1v7Items[81].GCZ;
+                    log.D4_28_b2b1b0 = Can1v7Items[82].GCZ;
+                    log.D4_29 = Can1v7Items[83].GCZ;
+                    log.D4_30 = Can1v7Items[84].GCZ;
+                    log.D5 = Can1v7Items[85].GCZ;
                     log.APID_0001DEC = Can1v7Items[0].YSZ10;
                     log.D1DEC = Can1v7Items[1].YSZ10;
                     log.D2DEC = Can1v7Items[2].YSZ10;
@@ -2863,61 +2872,70 @@ class DefaultCanService : ICanService, IDisposable
                     log.D4_17DEC = Can1v7Items[20].YSZ10;
                     log.D4_18DEC = Can1v7Items[21].YSZ10;
                     log.D4_19DEC = Can1v7Items[22].YSZ10;
-                    log.D4_20DEC = Can1v7Items[23].YSZ10;
-                    log.D4_21DEC = Can1v7Items[24].YSZ10;
-                    log.D4_22DEC = Can1v7Items[25].YSZ10;
-                    log.D4_23DEC = Can1v7Items[26].YSZ10;
-                    log.D4_24DEC = Can1v7Items[27].YSZ10;
-                    log.D4_25DEC = Can1v7Items[28].YSZ10;
-                    log.D4_26DEC = Can1v7Items[29].YSZ10;
-                    log.D4_27DEC = Can1v7Items[30].YSZ10;
-                    log.D4_28DEC = Can1v7Items[31].YSZ10;
-                    log.D4_29DEC = Can1v7Items[32].YSZ10;
-                    log.D4_30DEC = Can1v7Items[33].YSZ10;
-                    log.D4_31DEC = Can1v7Items[34].YSZ10;
-                    log.D4_32DEC = Can1v7Items[35].YSZ10;
-                    log.D4_33DEC = Can1v7Items[36].YSZ10;
-                    log.D4_34DEC = Can1v7Items[37].YSZ10;
-                    log.D4_35DEC = Can1v7Items[38].YSZ10;
-                    log.D4_36DEC = Can1v7Items[39].YSZ10;
-                    log.D4_37DEC = Can1v7Items[40].YSZ10;
-                    log.D4_38DEC = Can1v7Items[41].YSZ10;
-                    log.D4_39DEC = Can1v7Items[42].YSZ10;
-                    log.D4_40DEC = Can1v7Items[43].YSZ10;
-                    log.D4_41DEC = Can1v7Items[44].YSZ10;
-                    log.D4_42DEC = Can1v7Items[45].YSZ10;
-                    log.D4_43DEC = Can1v7Items[46].YSZ10;
-                    log.D4_44DEC = Can1v7Items[47].YSZ10;
-                    log.D4_45DEC = Can1v7Items[48].YSZ10;
-                    log.D4_46DEC = Can1v7Items[49].YSZ10;
-                    log.D4_47DEC = Can1v7Items[50].YSZ10;
-                    log.D4_48DEC = Can1v7Items[51].YSZ10;
-                    log.D4_49DEC = Can1v7Items[52].YSZ10;
-                    log.D4_50DEC = Can1v7Items[53].YSZ10;
-                    log.D4_51DEC = Can1v7Items[54].YSZ10;
-                    log.D4_52DEC = Can1v7Items[55].YSZ10;
-                    log.D4_53DEC = Can1v7Items[56].YSZ10;
-                    log.D4_54DEC = Can1v7Items[57].YSZ10;
-                    log.D4_55DEC = Can1v7Items[58].YSZ10;
-                    log.D4_56DEC = Can1v7Items[59].YSZ10;
-                    log.D4_57DEC = Can1v7Items[60].YSZ10;
-                    log.D4_58DEC = Can1v7Items[61].YSZ10;
-                    log.D4_59DEC = Can1v7Items[62].YSZ10;
-                    log.D4_60DEC = Can1v7Items[63].YSZ10;
-                    log.D4_61DEC = Can1v7Items[64].YSZ10;
-                    log.D4_62DEC = Can1v7Items[65].YSZ10;
-                    log.D4_63DEC = Can1v7Items[66].YSZ10;
-                    log.D4_64DEC = Can1v7Items[67].YSZ10;
-                    log.D4_65DEC = Can1v7Items[68].YSZ10;
-                    log.D4_66DEC = Can1v7Items[69].YSZ10;
-                    log.D4_67DEC = Can1v7Items[70].YSZ10;
-                    log.D4_68DEC = Can1v7Items[71].YSZ10;
-                    log.D4_69DEC = Can1v7Items[72].YSZ10;
-                    log.D4_70DEC = Can1v7Items[73].YSZ10;
-                    log.D4_71DEC = Can1v7Items[74].YSZ10;
-                    log.D4_72DEC = Can1v7Items[75].YSZ10;
-                    log.D4_73DEC = Can1v7Items[76].YSZ10;
-                    log.D5DEC = Can1v7Items[77].YSZ10;
+                    log.D4_20_b7DEC = Can1v7Items[23].YSZ10;
+                    log.D4_20_b6DEC = Can1v7Items[24].YSZ10;
+                    log.D4_20_b5DEC = Can1v7Items[25].YSZ10;
+                    log.D4_20_b4DEC = Can1v7Items[26].YSZ10;
+                    log.D4_20_b3DEC = Can1v7Items[27].YSZ10;
+                    log.D4_20_b2DEC = Can1v7Items[28].YSZ10;
+                    log.D4_20_b1DEC = Can1v7Items[29].YSZ10;
+                    log.D4_20_b0DEC = Can1v7Items[30].YSZ10;
+                    log.D4_21_b7DEC = Can1v7Items[31].YSZ10;
+                    log.D4_21_b6DEC = Can1v7Items[32].YSZ10;
+                    log.D4_21_b5DEC = Can1v7Items[33].YSZ10;
+                    log.D4_21_b4DEC = Can1v7Items[34].YSZ10;
+                    log.D4_21_b3DEC = Can1v7Items[35].YSZ10;
+                    log.D4_21_b2DEC = Can1v7Items[36].YSZ10;
+                    log.D4_21_b1DEC = Can1v7Items[37].YSZ10;
+                    log.D4_21_b0DEC = Can1v7Items[38].YSZ10;
+                    log.D4_22DEC = Can1v7Items[39].YSZ10;
+                    log.D4_23_b7DEC = Can1v7Items[40].YSZ10;
+                    log.D4_23_b6DEC = Can1v7Items[41].YSZ10;
+                    log.D4_23_b5DEC = Can1v7Items[42].YSZ10;
+                    log.D4_23_b4DEC = Can1v7Items[43].YSZ10;
+                    log.D4_23_b3DEC = Can1v7Items[44].YSZ10;
+                    log.D4_23_b2DEC = Can1v7Items[45].YSZ10;
+                    log.D4_23_b1DEC = Can1v7Items[46].YSZ10;
+                    log.D4_23_b0DEC = Can1v7Items[47].YSZ10;
+                    log.D4_24_b7DEC = Can1v7Items[48].YSZ10;
+                    log.D4_24_b6DEC = Can1v7Items[49].YSZ10;
+                    log.D4_24_b5DEC = Can1v7Items[50].YSZ10;
+                    log.D4_24_b4DEC = Can1v7Items[51].YSZ10;
+                    log.D4_24_b3DEC = Can1v7Items[52].YSZ10;
+                    log.D4_24_b2DEC = Can1v7Items[53].YSZ10;
+                    log.D4_24_b1DEC = Can1v7Items[54].YSZ10;
+                    log.D4_24_b0DEC = Can1v7Items[55].YSZ10;
+                    log.D4_25_b7DEC = Can1v7Items[56].YSZ10;
+                    log.D4_25_b6DEC = Can1v7Items[57].YSZ10;
+                    log.D4_25_b5DEC = Can1v7Items[58].YSZ10;
+                    log.D4_25_b4DEC = Can1v7Items[59].YSZ10;
+                    log.D4_25_b3DEC = Can1v7Items[60].YSZ10;
+                    log.D4_25_b2DEC = Can1v7Items[61].YSZ10;
+                    log.D4_25_b1DEC = Can1v7Items[62].YSZ10;
+                    log.D4_25_b0DEC = Can1v7Items[63].YSZ10;
+                    log.D4_26_b7DEC = Can1v7Items[64].YSZ10;
+                    log.D4_26_b6DEC = Can1v7Items[65].YSZ10;
+                    log.D4_26_b5DEC = Can1v7Items[66].YSZ10;
+                    log.D4_26_b4DEC = Can1v7Items[67].YSZ10;
+                    log.D4_26_b3b2DEC = Can1v7Items[68].YSZ10;
+                    log.D4_26_b2b1DEC = Can1v7Items[69].YSZ10;
+                    log.D4_27_b7DEC = Can1v7Items[70].YSZ10;
+                    log.D4_27_b6DEC = Can1v7Items[71].YSZ10;
+                    log.D4_27_b5DEC = Can1v7Items[72].YSZ10;
+                    log.D4_27_b4DEC = Can1v7Items[73].YSZ10;
+                    log.D4_27_b3DEC = Can1v7Items[74].YSZ10;
+                    log.D4_27_b2DEC = Can1v7Items[75].YSZ10;
+                    log.D4_27_b1DEC = Can1v7Items[76].YSZ10;
+                    log.D4_27_b0DEC = Can1v7Items[77].YSZ10;
+                    log.D4_28_b7DEC = Can1v7Items[78].YSZ10;
+                    log.D4_28_b6DEC = Can1v7Items[79].YSZ10;
+                    log.D4_28_b5DEC = Can1v7Items[80].YSZ10;
+                    log.D4_28_b4b3DEC = Can1v7Items[81].YSZ10;
+                    log.D4_28_b2b1b0DEC = Can1v7Items[82].YSZ10;
+                    log.D4_29DEC = Can1v7Items[83].YSZ10;
+                    log.D4_30DEC = Can1v7Items[84].YSZ10;
+                    log.D5DEC = Can1v7Items[85].YSZ10;
+
 
 
                     log.Time = DateTime.Now;
@@ -3009,71 +3027,67 @@ class DefaultCanService : ICanService, IDisposable
                     log.D4_6 = Can6v7Items[9].GCZ;
                     log.D4_7 = Can6v7Items[10].GCZ;
                     log.D4_8 = Can6v7Items[11].GCZ;
-                    log.D4_9 = Can6v7Items[12].GCZ;
-                    log.D4_10 = Can6v7Items[13].GCZ;
-                    log.D4_11 = Can6v7Items[14].GCZ;
-                    log.D4_12 = Can6v7Items[15].GCZ;
-                    log.D4_13 = Can6v7Items[16].GCZ;
-                    log.D4_14 = Can6v7Items[17].GCZ;
-                    log.D4_15 = Can6v7Items[18].GCZ;
-                    log.D4_16 = Can6v7Items[19].GCZ;
-                    log.D4_17 = Can6v7Items[20].GCZ;
-                    log.D4_18 = Can6v7Items[21].GCZ;
-                    log.D4_19 = Can6v7Items[22].GCZ;
-                    log.D4_20 = Can6v7Items[23].GCZ;
-                    log.D4_21 = Can6v7Items[24].GCZ;
-                    log.D4_22 = Can6v7Items[25].GCZ;
-                    log.D4_23 = Can6v7Items[26].GCZ;
-                    log.D4_24 = Can6v7Items[27].GCZ;
-                    log.D4_25 = Can6v7Items[28].GCZ;
-                    log.D4_26 = Can6v7Items[29].GCZ;
-                    log.D4_27 = Can6v7Items[30].GCZ;
-                    log.D4_28 = Can6v7Items[31].GCZ;
-                    log.D4_29 = Can6v7Items[32].GCZ;
-                    log.D4_30 = Can6v7Items[33].GCZ;
-                    log.D4_31 = Can6v7Items[34].GCZ;
-                    log.D4_32 = Can6v7Items[35].GCZ;
-                    log.D4_33 = Can6v7Items[36].GCZ;
-                    log.D4_34 = Can6v7Items[37].GCZ;
-                    log.D4_35 = Can6v7Items[38].GCZ;
-                    log.D4_36 = Can6v7Items[39].GCZ;
-                    log.D4_37 = Can6v7Items[40].GCZ;
-                    log.D4_38 = Can6v7Items[41].GCZ;
-                    log.D4_39 = Can6v7Items[42].GCZ;
-                    log.D4_40 = Can6v7Items[43].GCZ;
-                    log.D4_41 = Can6v7Items[44].GCZ;
-                    log.D4_42 = Can6v7Items[45].GCZ;
-                    log.D4_43 = Can6v7Items[46].GCZ;
-                    log.D4_44 = Can6v7Items[47].GCZ;
-                    log.D4_45 = Can6v7Items[48].GCZ;
-                    log.D4_46 = Can6v7Items[49].GCZ;
-                    log.D4_47 = Can6v7Items[50].GCZ;
-                    log.D4_48 = Can6v7Items[51].GCZ;
-                    log.D4_49 = Can6v7Items[52].GCZ;
-                    log.D4_50 = Can6v7Items[53].GCZ;
-                    log.D4_51 = Can6v7Items[54].GCZ;
-                    log.D4_52 = Can6v7Items[55].GCZ;
-                    log.D4_53 = Can6v7Items[56].GCZ;
-                    log.D4_54 = Can6v7Items[57].GCZ;
-                    log.D4_55 = Can6v7Items[58].GCZ;
-                    log.D4_56 = Can6v7Items[59].GCZ;
-                    log.D4_57 = Can6v7Items[60].GCZ;
-                    log.D4_58 = Can6v7Items[61].GCZ;
-                    log.D4_59 = Can6v7Items[62].GCZ;
-                    log.D4_60 = Can6v7Items[63].GCZ;
-                    log.D4_61 = Can6v7Items[64].GCZ;
-                    log.D4_62 = Can6v7Items[65].GCZ;
-                    log.D4_63 = Can6v7Items[66].GCZ;
-                    log.D4_64 = Can6v7Items[67].GCZ;
-                    log.D4_65 = Can6v7Items[68].GCZ;
-                    log.D4_66 = Can6v7Items[69].GCZ;
-                    log.D4_67 = Can6v7Items[70].GCZ;
-                    log.D4_68 = Can6v7Items[71].GCZ;
-                    log.D4_69 = Can6v7Items[72].GCZ;
-                    log.D4_70 = Can6v7Items[73].GCZ;
-                    log.D4_71 = Can6v7Items[74].GCZ;
-                    log.D4_72 = Can6v7Items[75].GCZ;
-                    log.D5 = Can6v7Items[76].GCZ;
+                    log.D4_9_b7 = Can6v7Items[12].GCZ;
+                    log.D4_9_b6 = Can6v7Items[13].GCZ;
+                    log.D4_9_b5 = Can6v7Items[14].GCZ;
+                    log.D4_9_b4 = Can6v7Items[15].GCZ;
+                    log.D4_9_b3 = Can6v7Items[16].GCZ;
+                    log.D4_9_b2 = Can6v7Items[17].GCZ;
+                    log.D4_9_b1 = Can6v7Items[18].GCZ;
+                    log.D4_9_b0 = Can6v7Items[19].GCZ;
+                    log.D4_10_b7 = Can6v7Items[20].GCZ;
+                    log.D4_10_b6 = Can6v7Items[21].GCZ;
+                    log.D4_10_b5 = Can6v7Items[22].GCZ;
+                    log.D4_10_b4 = Can6v7Items[23].GCZ;
+                    log.D4_10_b3 = Can6v7Items[24].GCZ;
+                    log.D4_10_b2 = Can6v7Items[25].GCZ;
+                    log.D4_10_b1 = Can6v7Items[26].GCZ;
+                    log.D4_10_b0 = Can6v7Items[27].GCZ;
+                    log.D4_11_b7 = Can6v7Items[28].GCZ;
+                    log.D4_11_b6 = Can6v7Items[29].GCZ;
+                    log.D4_11_b5 = Can6v7Items[30].GCZ;
+                    log.D4_11_b4 = Can6v7Items[31].GCZ;
+                    log.D4_11_b3 = Can6v7Items[32].GCZ;
+                    log.D4_11_b2 = Can6v7Items[33].GCZ;
+                    log.D4_11_b1 = Can6v7Items[34].GCZ;
+                    log.D4_11_b0 = Can6v7Items[35].GCZ;
+                    log.D4_12 = Can6v7Items[36].GCZ;
+                    log.D4_13_b7 = Can6v7Items[37].GCZ;
+                    log.D4_13_b6 = Can6v7Items[38].GCZ;
+                    log.D4_13_b5 = Can6v7Items[39].GCZ;
+                    log.D4_13_b4 = Can6v7Items[40].GCZ;
+                    log.D4_13_b3 = Can6v7Items[41].GCZ;
+                    log.D4_13_b2 = Can6v7Items[42].GCZ;
+                    log.D4_13_b1 = Can6v7Items[43].GCZ;
+                    log.D4_13_b0 = Can6v7Items[44].GCZ;
+                    log.D4_14_b7 = Can6v7Items[45].GCZ;
+                    log.D4_14_b6 = Can6v7Items[46].GCZ;
+                    log.D4_14_b5 = Can6v7Items[47].GCZ;
+                    log.D4_14_b4 = Can6v7Items[48].GCZ;
+                    log.D4_14_b3 = Can6v7Items[49].GCZ;
+                    log.D4_14_b2b1b0 = Can6v7Items[50].GCZ;
+                    log.D4_15_b7 = Can6v7Items[51].GCZ;
+                    log.D4_15_b6 = Can6v7Items[52].GCZ;
+                    log.D4_15_b5 = Can6v7Items[53].GCZ;
+                    log.D4_15_b4 = Can6v7Items[54].GCZ;
+                    log.D4_15_b3 = Can6v7Items[55].GCZ;
+                    log.D4_15_b2 = Can6v7Items[56].GCZ;
+                    log.D4_15_b1 = Can6v7Items[57].GCZ;
+                    log.D4_15_b0 = Can6v7Items[58].GCZ;
+                    log.D4_16 = Can6v7Items[59].GCZ;
+                    log.D4_17 = Can6v7Items[60].GCZ;
+                    log.D4_18 = Can6v7Items[61].GCZ;
+                    log.D4_19 = Can6v7Items[62].GCZ;
+                    log.D4_20 = Can6v7Items[63].GCZ;
+                    log.D4_21 = Can6v7Items[64].GCZ;
+                    log.D4_22 = Can6v7Items[65].GCZ;
+                    log.D4_23 = Can6v7Items[66].GCZ;
+                    log.D4_24 = Can6v7Items[67].GCZ;
+                    log.D4_25 = Can6v7Items[68].GCZ;
+                    log.D4_26 = Can6v7Items[69].GCZ;
+                    log.D4_27 = Can6v7Items[70].GCZ;
+                    log.D4_28 = Can6v7Items[71].GCZ;
+                    log.D5 = Can6v7Items[72].GCZ;
                     log.APID_0002DEC = Can6v7Items[0].YSZ10;
                     log.D1DEC = Can6v7Items[1].YSZ10;
                     log.D2DEC = Can6v7Items[2].YSZ10;
@@ -3086,71 +3100,67 @@ class DefaultCanService : ICanService, IDisposable
                     log.D4_6DEC = Can6v7Items[9].YSZ10;
                     log.D4_7DEC = Can6v7Items[10].YSZ10;
                     log.D4_8DEC = Can6v7Items[11].YSZ10;
-                    log.D4_9DEC = Can6v7Items[12].YSZ10;
-                    log.D4_10DEC = Can6v7Items[13].YSZ10;
-                    log.D4_11DEC = Can6v7Items[14].YSZ10;
-                    log.D4_12DEC = Can6v7Items[15].YSZ10;
-                    log.D4_13DEC = Can6v7Items[16].YSZ10;
-                    log.D4_14DEC = Can6v7Items[17].YSZ10;
-                    log.D4_15DEC = Can6v7Items[18].YSZ10;
-                    log.D4_16DEC = Can6v7Items[19].YSZ10;
-                    log.D4_17DEC = Can6v7Items[20].YSZ10;
-                    log.D4_18DEC = Can6v7Items[21].YSZ10;
-                    log.D4_19DEC = Can6v7Items[22].YSZ10;
-                    log.D4_20DEC = Can6v7Items[23].YSZ10;
-                    log.D4_21DEC = Can6v7Items[24].YSZ10;
-                    log.D4_22DEC = Can6v7Items[25].YSZ10;
-                    log.D4_23DEC = Can6v7Items[26].YSZ10;
-                    log.D4_24DEC = Can6v7Items[27].YSZ10;
-                    log.D4_25DEC = Can6v7Items[28].YSZ10;
-                    log.D4_26DEC = Can6v7Items[29].YSZ10;
-                    log.D4_27DEC = Can6v7Items[30].YSZ10;
-                    log.D4_28DEC = Can6v7Items[31].YSZ10;
-                    log.D4_29DEC = Can6v7Items[32].YSZ10;
-                    log.D4_30DEC = Can6v7Items[33].YSZ10;
-                    log.D4_31DEC = Can6v7Items[34].YSZ10;
-                    log.D4_32DEC = Can6v7Items[35].YSZ10;
-                    log.D4_33DEC = Can6v7Items[36].YSZ10;
-                    log.D4_34DEC = Can6v7Items[37].YSZ10;
-                    log.D4_35DEC = Can6v7Items[38].YSZ10;
-                    log.D4_36DEC = Can6v7Items[39].YSZ10;
-                    log.D4_37DEC = Can6v7Items[40].YSZ10;
-                    log.D4_38DEC = Can6v7Items[41].YSZ10;
-                    log.D4_39DEC = Can6v7Items[42].YSZ10;
-                    log.D4_40DEC = Can6v7Items[43].YSZ10;
-                    log.D4_41DEC = Can6v7Items[44].YSZ10;
-                    log.D4_42DEC = Can6v7Items[45].YSZ10;
-                    log.D4_43DEC = Can6v7Items[46].YSZ10;
-                    log.D4_44DEC = Can6v7Items[47].YSZ10;
-                    log.D4_45DEC = Can6v7Items[48].YSZ10;
-                    log.D4_46DEC = Can6v7Items[49].YSZ10;
-                    log.D4_47DEC = Can6v7Items[50].YSZ10;
-                    log.D4_48DEC = Can6v7Items[51].YSZ10;
-                    log.D4_49DEC = Can6v7Items[52].YSZ10;
-                    log.D4_50DEC = Can6v7Items[53].YSZ10;
-                    log.D4_51DEC = Can6v7Items[54].YSZ10;
-                    log.D4_52DEC = Can6v7Items[55].YSZ10;
-                    log.D4_53DEC = Can6v7Items[56].YSZ10;
-                    log.D4_54DEC = Can6v7Items[57].YSZ10;
-                    log.D4_55DEC = Can6v7Items[58].YSZ10;
-                    log.D4_56DEC = Can6v7Items[59].YSZ10;
-                    log.D4_57DEC = Can6v7Items[60].YSZ10;
-                    log.D4_58DEC = Can6v7Items[61].YSZ10;
-                    log.D4_59DEC = Can6v7Items[62].YSZ10;
-                    log.D4_60DEC = Can6v7Items[63].YSZ10;
-                    log.D4_61DEC = Can6v7Items[64].YSZ10;
-                    log.D4_62DEC = Can6v7Items[65].YSZ10;
-                    log.D4_63DEC = Can6v7Items[66].YSZ10;
-                    log.D4_64DEC = Can6v7Items[67].YSZ10;
-                    log.D4_65DEC = Can6v7Items[68].YSZ10;
-                    log.D4_66DEC = Can6v7Items[69].YSZ10;
-                    log.D4_67DEC = Can6v7Items[70].YSZ10;
-                    log.D4_68DEC = Can6v7Items[71].YSZ10;
-                    log.D4_69DEC = Can6v7Items[72].YSZ10;
-                    log.D4_70DEC = Can6v7Items[73].YSZ10;
-                    log.D4_71DEC = Can6v7Items[74].YSZ10;
-                    log.D4_72DEC = Can6v7Items[75].YSZ10;
-                    log.D5DEC = Can6v7Items[76].YSZ10;
+                    log.D4_9_b7DEC = Can6v7Items[12].YSZ10;
+                    log.D4_9_b6DEC = Can6v7Items[13].YSZ10;
+                    log.D4_9_b5DEC = Can6v7Items[14].YSZ10;
+                    log.D4_9_b4DEC = Can6v7Items[15].YSZ10;
+                    log.D4_9_b3DEC = Can6v7Items[16].YSZ10;
+                    log.D4_9_b2DEC = Can6v7Items[17].YSZ10;
+                    log.D4_9_b1DEC = Can6v7Items[18].YSZ10;
+                    log.D4_9_b0DEC = Can6v7Items[19].YSZ10;
+                    log.D4_10_b7DEC = Can6v7Items[20].YSZ10;
+                    log.D4_10_b6DEC = Can6v7Items[21].YSZ10;
+                    log.D4_10_b5DEC = Can6v7Items[22].YSZ10;
+                    log.D4_10_b4DEC = Can6v7Items[23].YSZ10;
+                    log.D4_10_b3DEC = Can6v7Items[24].YSZ10;
+                    log.D4_10_b2DEC = Can6v7Items[25].YSZ10;
+                    log.D4_10_b1DEC = Can6v7Items[26].YSZ10;
+                    log.D4_10_b0DEC = Can6v7Items[27].YSZ10;
+                    log.D4_11_b7DEC = Can6v7Items[28].YSZ10;
+                    log.D4_11_b6DEC = Can6v7Items[29].YSZ10;
+                    log.D4_11_b5DEC = Can6v7Items[30].YSZ10;
+                    log.D4_11_b4DEC = Can6v7Items[31].YSZ10;
+                    log.D4_11_b3DEC = Can6v7Items[32].YSZ10;
+                    log.D4_11_b2DEC = Can6v7Items[33].YSZ10;
+                    log.D4_11_b1DEC = Can6v7Items[34].YSZ10;
+                    log.D4_11_b0DEC = Can6v7Items[35].YSZ10;
+                    log.D4_12DEC = Can6v7Items[36].YSZ10;
+                    log.D4_13_b7DEC = Can6v7Items[37].YSZ10;
+                    log.D4_13_b6DEC = Can6v7Items[38].YSZ10;
+                    log.D4_13_b5DEC = Can6v7Items[39].YSZ10;
+                    log.D4_13_b4DEC = Can6v7Items[40].YSZ10;
+                    log.D4_13_b3DEC = Can6v7Items[41].YSZ10;
+                    log.D4_13_b2DEC = Can6v7Items[42].YSZ10;
+                    log.D4_13_b1DEC = Can6v7Items[43].YSZ10;
+                    log.D4_13_b0DEC = Can6v7Items[44].YSZ10;
+                    log.D4_14_b7DEC = Can6v7Items[45].YSZ10;
+                    log.D4_14_b6DEC = Can6v7Items[46].YSZ10;
+                    log.D4_14_b5DEC = Can6v7Items[47].YSZ10;
+                    log.D4_14_b4DEC = Can6v7Items[48].YSZ10;
+                    log.D4_14_b3DEC = Can6v7Items[49].YSZ10;
+                    log.D4_14_b2b1b0DEC = Can6v7Items[50].YSZ10;
+                    log.D4_15_b7DEC = Can6v7Items[51].YSZ10;
+                    log.D4_15_b6DEC = Can6v7Items[52].YSZ10;
+                    log.D4_15_b5DEC = Can6v7Items[53].YSZ10;
+                    log.D4_15_b4DEC = Can6v7Items[54].YSZ10;
+                    log.D4_15_b3DEC = Can6v7Items[55].YSZ10;
+                    log.D4_15_b2DEC = Can6v7Items[56].YSZ10;
+                    log.D4_15_b1DEC = Can6v7Items[57].YSZ10;
+                    log.D4_15_b0DEC = Can6v7Items[58].YSZ10;
+                    log.D4_16DEC = Can6v7Items[59].YSZ10;
+                    log.D4_17DEC = Can6v7Items[60].YSZ10;
+                    log.D4_18DEC = Can6v7Items[61].YSZ10;
+                    log.D4_19DEC = Can6v7Items[62].YSZ10;
+                    log.D4_20DEC = Can6v7Items[63].YSZ10;
+                    log.D4_21DEC = Can6v7Items[64].YSZ10;
+                    log.D4_22DEC = Can6v7Items[65].YSZ10;
+                    log.D4_23DEC = Can6v7Items[66].YSZ10;
+                    log.D4_24DEC = Can6v7Items[67].YSZ10;
+                    log.D4_25DEC = Can6v7Items[68].YSZ10;
+                    log.D4_26DEC = Can6v7Items[69].YSZ10;
+                    log.D4_27DEC = Can6v7Items[70].YSZ10;
+                    log.D4_28DEC = Can6v7Items[71].YSZ10;
+                    log.D5DEC = Can6v7Items[72].YSZ10;
 
 
 
@@ -3229,10 +3239,8 @@ class DefaultCanService : ICanService, IDisposable
                     log.D4_12 = Can2v7Items[15].GCZ;
                     log.D4_13 = Can2v7Items[16].GCZ;
                     log.D4_14 = Can2v7Items[17].GCZ;
-                    log.D4_15 = Can2v7Items[18].GCZ;
-                    log.D4_16 = Can2v7Items[19].GCZ;
-                    log.D4_17 = Can2v7Items[20].GCZ;
-                    log.D5 = Can2v7Items[21].GCZ;
+                    log.D5 = Can2v7Items[18].GCZ;
+
 
 
                     log.Time = DateTime.Now;
@@ -3381,8 +3389,8 @@ class DefaultCanService : ICanService, IDisposable
                     log.D4_64 = Can8v7Items[67].GCZ;
                     log.D4_65 = Can8v7Items[68].GCZ;
                     log.D4_66 = Can8v7Items[69].GCZ;
-                    log.D4_67 = Can8v7Items[70].GCZ;
-                    log.D4_68 = Can8v7Items[71].GCZ;
+                    log.D5 = Can8v7Items[70].GCZ;
+
 
 
 
@@ -3488,7 +3496,12 @@ class DefaultCanService : ICanService, IDisposable
                     log.D4_35 = Can12v7Items[38].GCZ;
                     log.D4_36 = Can12v7Items[39].GCZ;
                     log.D4_37 = Can12v7Items[40].GCZ;
-                    log.D5 = Can12v7Items[41].GCZ;
+                    log.D4_38 = Can12v7Items[41].GCZ;
+                    log.D4_39 = Can12v7Items[42].GCZ;
+                    log.D4_40 = Can12v7Items[43].GCZ;
+                    log.D4_41 = Can12v7Items[44].GCZ;
+                    log.D5 = Can12v7Items[45].GCZ;
+
 
 
 
@@ -7807,7 +7820,7 @@ class DefaultCanService : ICanService, IDisposable
         var gcz = "";
         var ysz16 = Convert.ToInt32(a1, 2).ToString("X");
         var ysz10 = Convert.ToInt32(a1, 2);
-        var xyid= _xybh;
+        var xyid = _xybh;
 
         int fhw = 0;
         if (a2 == "")
@@ -7910,7 +7923,7 @@ class DefaultCanService : ICanService, IDisposable
             if (xyid == "5")
             {
 
-                var item = _gzItems.Find(i => i.GZDH == ysz10   &&   i.XYBH =="5");
+                var item = _gzItems.Find(i => i.GZDH == ysz10 && i.XYBH == "5");
 
 
                 if (item != null)//根据GZDH 参数 对应名称
@@ -7931,7 +7944,7 @@ class DefaultCanService : ICanService, IDisposable
                 }
 
             }
-            
+
         }
         //else if (cllx == 271)//处理类型16进制 电推进工作模式字
         //{

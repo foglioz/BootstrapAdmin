@@ -59,7 +59,7 @@ public partial class Rs4224v2
 
     [Inject]
     [NotNull]
-    private ICan11v1? Can11v1Service { get; set; }
+    private IRs42211v1? Rs42211v1Service { get; set; }
     [Inject]
     [NotNull]
     private IWebHostEnvironment? WebHost { get; set; }
@@ -243,36 +243,30 @@ public partial class Rs4224v2
                 try
                 {
 
+
                     if (_currentItem != null)
                     {
-                        var item = Can11v1Service.GetItemsByZldh(_currentItem.CSDH, _currentItem.XYID);
+                        var item = Rs42211v1Service.GetItemsByZldh(_currentItem.CSDH, _currentItem.XYID);
                         if (item != null)
                         {
                             var fhzall = item.FHZ;//带空格
-                            var fhzall3 = item.FHZ!.Replace(" ", "");
-                            var message = $"<div class=\"msg-send\"><span class=\"text-success\">{item.TIME}</span> </div><div class=\"msg-send\"><span class=\"text-success\">CAN接口： {item.CANJK} </span> </div><div class=\"msg-send\"><span>指令名称： {item.ZLMC} </span>   <span>指令代号： {item.ZLDH}</span></div><div class=\"msg-send\"><span>返回数据： {fhzall} </span>   </div><div class=\"msg-send\"><span>按照CAN通讯解包帧： </span>   </div>";
+                            var fhzall3 = item.FHZ!.Replace(" ", "");//去掉空格
+                            var message = $"<div class=\"msg-send\"><span class=\"text-success\">{item.TIME}</span> </div><div class=\"msg-send\"><span class=\"text-success\">RS422接口： {item.RS422JK} </span> </div><div class=\"msg-send\"><span>指令名称： {item.ZLMC} </span>   <span>指令代号： {item.ZLDH}</span></div><div class=\"msg-send\"><span>返回数据： {fhzall} </span>   </div><div class=\"msg-send\"><span class=\"text-success\">按照RS422通讯解包帧： </span>   </div>";
                             var fhz2 = fhzall3.Substring(0, 2); ;
 
                             var fhzbin = "";
 
-                            var dataString = Convert.ToString(Convert.ToInt16(fhzall3.Substring(0, 2)), 2);//测试取数据2进制
-                            var dataString1 = Convert.ToInt32(dataString, 2);//测试2进制转换16进制
+                            //按照Rs422 分组
 
-                            //按照can帧 分组
-                            for (int i = 0; i < fhzall3.Length; i += 26)
-                            {
-                                var segs = fhzall3.Substring(i, 26);
-                                var len = segs[0..2];
-                                var id = segs[2..10];
-                                var data = segs[10..];
-                                //根据分组继续拆分
+                            var topdata = fhzall[0..11];
+                            var len = fhzall[11..17];
+                            var appid = fhzall[18..23];
+                            var data = fhzall[23..630];
+                            var jyh = fhzall[630..];
+                            ////根据分组继续拆分
 
-                                //data 提取所有数据位组合
-                                fhzbin += data;
+                            message += $"<div class=\"msg-send\">包主导头：{topdata}  </div>  <div class=\"msg-send\"> 包数据位长度：{len}</div> <div class=\"msg-send\"> 数据包标识：{appid}</div>   <div class=\"msg-send\">  数据位：{data} </div>   <div class=\"msg-send\"> 包校验和：{jyh} </div>";
 
-                                var fb = i / 26;//获取帧的序列个数
-                                message += $"<div class=\"msg-send\">第 {fb + 1} 帧  数据长度：{len}  CANID：{id}  数据位：{data}</div>";
-                            }
 
 
 

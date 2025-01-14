@@ -658,6 +658,42 @@ public partial class Can3v1
                 _value = message;
 
             }
+            else if (xybh == "7")
+            {
+                if (!zlsj.Contains(' ') && int.TryParse(zlsj, out var d))
+                {
+                    zlsj = d.ToString("X2");
+                }
+                zlsj = string.Join(' ', MessageHelper.SplitHexString(zlsj.Replace(" ", "").PadLeft(4, '0'), 2));
+
+
+                var message = "84" + " 00 " + _currentItem.CANID + " 00 " + _currentItem.APID + " " + _currentItem.ZLDM + " " + zlsj;
+
+
+                if (int.TryParse(_currentItem.ZLCD, out var length) && length < 8)
+                {
+                    var padding = new List<string>();
+                    for (int i = 0; i < 8 - length; i++)
+                    {
+                        padding.Add("00");
+                    }
+                    message = $"{message} {string.Join(" ", padding)}";
+                }
+
+                List<string> stringarry2 = MessageHelper.SplitHexString(message.Replace(" ", ""), 4);
+
+                int sum = 0;
+                foreach (string arrayElement in stringarry2)
+                {
+                    sum += Convert.ToInt32(arrayElement, 16);
+                }
+                sum = ~sum;
+                sum &= 0xFFFF;
+                string stringsum = Convert.ToString(sum, 16).ToUpper().PadLeft(4, '0');
+                List<string> sumstring = MessageHelper.SplitHexString(stringsum, 2);
+                //_value = message + " " + sumstring[0].ToUpper() + " " + sumstring[1].ToUpper();
+                _value = message;
+            }
         }
         else if (zlcd == "05")
         {
@@ -819,7 +855,42 @@ public partial class Can3v1
                     List<string> sumstring = MessageHelper.SplitHexString(stringsum, 2);
                     _value = message + " " + sumstring[0].ToUpper() + " " + sumstring[1].ToUpper() + " 00 00";
                 }
+                else if (xybh == "7")
+                {
+                    if (!zlsj.Contains(' ') && int.TryParse(zlsj, out var d))
+                    {
+                        zlsj = d.ToString("X2");
+                    }
+                    zlsj = string.Join(' ', MessageHelper.SplitHexString(zlsj.Replace(" ", "").PadLeft(4, '0'), 2));
 
+
+                    var message = "86" + " 00 " + _currentItem.CANID + " 00 " + _currentItem.APID + " " + _currentItem.ZLDM + " " + zlsj;
+
+
+                    if (int.TryParse(_currentItem.ZLCD, out var length) && length < 8)
+                    {
+                        var padding = new List<string>();
+                        for (int i = 0; i < 8 - length; i++)
+                        {
+                            padding.Add("00");
+                        }
+                        message = $"{message} {string.Join(" ", padding)}";
+                    }
+
+                    List<string> stringarry2 = MessageHelper.SplitHexString(message.Replace(" ", ""), 4);
+
+                    int sum = 0;
+                    foreach (string arrayElement in stringarry2)
+                    {
+                        sum += Convert.ToInt32(arrayElement, 16);
+                    }
+                    sum = ~sum;
+                    sum &= 0xFFFF;
+                    string stringsum = Convert.ToString(sum, 16).ToUpper().PadLeft(4, '0');
+                    List<string> sumstring = MessageHelper.SplitHexString(stringsum, 2);
+                    //_value = message + " " + sumstring[0].ToUpper() + " " + sumstring[1].ToUpper();
+                    _value = message;
+                }
 
 
 
@@ -847,6 +918,7 @@ public partial class Can3v1
 
 
             }
+
             else
             {
                 var ljcs = Convert.ToString(_currentItem.ZLLJCS, 16).PadLeft(3, '0');
@@ -866,6 +938,7 @@ public partial class Can3v1
                 List<string> sumstring = MessageHelper.SplitHexString(stringsum, 2);
                 _value = message + " " + sumstring[0].ToUpper() + " " + sumstring[1].ToUpper();
             }
+
         }
         else if (zlcd == "07")
         {

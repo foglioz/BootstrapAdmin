@@ -562,13 +562,13 @@ public class Canlog2v9v1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "保留")]
+    [Display(Name = "CANA 中断计数器")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT129 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "保留")]
+    [Display(Name = "CANB 中断计数器")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT130 { get; set; }
 
@@ -1129,13 +1129,13 @@ public class Canlog2v9v1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "保留")]
+    [Display(Name = "CANA 中断计数器")]
     [AutoGenerateColumn(Sortable = true)]
     public decimal? TMT129DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "保留")]
+    [Display(Name = "CANB 中断计数器")]
     [AutoGenerateColumn(Sortable = true)]
     public decimal? TMT130DEC { get; set; }
 
