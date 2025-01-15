@@ -388,9 +388,9 @@ public partial class Rs4227v1
 
         {
 
-            message = _currentItem.BTBBSW + " " + _currentItem.BTZLCD + " " + _currentItem.ZLC;
+            message = _currentItem.BTBBSW + " " + _currentItem.BTZLCD + " " + zlsj;
             ////获取指令数据
-            var messagejs = _currentItem.BTZLCD + " " + _currentItem.ZLC;
+            var messagejs = _currentItem.BTZLCD + " " + zlsj;
             //计算校验和累加字节
             List<string> stringarry2 = MessageHelper.SplitHexString(messagejs.Replace(" ", ""), 2);
             int sum = 0;

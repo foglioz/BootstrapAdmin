@@ -50,6 +50,27 @@
         </BodyTemplate>
     </Card>
 }
+else if (_selectedRs422daItem == 2)
+{
+    <Card HeaderText="固定地址参数包头信息" class="mb-3">
+        <BodyTemplate>
+
+            <Table TItem="BootstrapClient.DataAccess.Models.Rs422gddzcszrbt1v2Entity" IsPagination="false" IsStriped="true" IsBordered="true"
+                   CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" PageItemsSource="new int [] { 10 }"
+                   ShowSearch="false" ShowAdvancedSearch="false" IsFixedHeader="false" ShowColumnList="false" class="table-mesh" ShowExtendButtons="false" IsMultipleSelect="false"
+                   ShowToolbar="false" ShowAddButton="false" ShowEditButton="false" ShowDeleteButton="false" OnQueryAsync="@OnQueryAsyncbt1v2" ShowExportButton="true" @ref="TableRs422gddzcszrbt1v2">
+                <CustomerSearchTemplate>
+                    @if (context is Rs422gddzcszrbt1v2SearchModel searchModel)
+                    {
+                        <Rs422gddzcszrbt1v2Search @bind-Value="@searchModel"></Rs422gddzcszrbt1v2Search>
+                    }
+                </CustomerSearchTemplate>
+
+            </Table>
+        </BodyTemplate>
+    </Card>
+}
+
 else if (_selectedRs422daItem == 3)
 {
     <Card HeaderText="固定地址参数包头信息" class="mb-3">
@@ -176,6 +197,23 @@ else if (_selectedRs422daItem == 3)
                     </Table>
 
                 }
+                else if (_currentItem?.ID == 6 && _selectedRs422daItem == 3)
+                {
+                    <Table TItem="BootstrapClient.DataAccess.Models.Rs422gddzcszr2v3Entity" IsPagination="false" IsStriped="true" IsBordered="true"
+                           CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" PageItemsSource="new int [] { 300}"
+                           ShowSearch="true" ShowAdvancedSearch="true" IsFixedHeader="false" ShowColumnList="true" class="table-mesh" ShowExtendButtons="true" IsMultipleSelect="true"
+                           ShowToolbar="true" ShowAddButton="true" ShowEditButton="true" ShowDeleteButton="true" OnSaveAsync="OnSaveAsync2v3" OnQueryAsync="@OnQueryAsync2v3" ShowExportButton="true" @ref="TableCangddzcszr2v3">
+                        <CustomerSearchTemplate>
+                            @if (context is Rs422gddzcszr2v3SearchModel searchModel)
+                            {
+                                <Rs422gddzcszr2v3Search @bind-Value="@searchModel"></Rs422gddzcszr2v3Search>
+                            }
+                        </CustomerSearchTemplate>
+
+                    </Table>
+
+                }
+
                
                
  <br />

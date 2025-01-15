@@ -97,6 +97,8 @@ class BootstrapAdminConventionMapper : ConventionMapper
             "Dhlllan2Entity" => "DHLLLAN2",
             "Dhlcpz2Entity" => "DHLC2",
             "Dhlcpz3Entity" => "DHLC3",
+            "Dhlcpz4Entity" => "DHLC4",
+
             "Dhlllog2Entity" => "DHLLLOG2",
             "Dhkzkg3Entity" => "DHKG3",
             "Dhzkjlan3Entity" => "DHZKJLAN3",
@@ -354,11 +356,23 @@ class BootstrapAdminConventionMapper : ConventionMapper
 
             "Rs422gddzcszrcd1Entity" => "RS422GDDZCSZRCD",
             "Rs422gddzcszr1v1Entity" => "RS422GDDZCSZR1V1",
+            "Rs422gddzcszr1v2Entity" => "RS422GDDZCSZR1V2",
             "Rs422gddzcszr1v3Entity" => "RS422GDDZCSZR1V3",
             "Rs422gddzcszr2v1Entity" => "RS422GDDZCSZR2V1",
+            "Rs422gddzcszr2v2Entity" => "RS422GDDZCSZR2V2",
             "Rs422gddzcszr2v3Entity" => "RS422GDDZCSZR2V3",
+            "Rs422gddzcszr3v2Entity" => "RS422GDDZCSZR3V2",
+            "Rs422gddzcszr4v2Entity" => "RS422GDDZCSZR4V2",
+            "Rs422gddzcszr5v2Entity" => "RS422GDDZCSZR5V2",
+            "Rs422gddzcszr6v2Entity" => "RS422GDDZCSZR6V2",
+            "Rs422gddzcszr7v2Entity" => "RS422GDDZCSZR7V2",
+            "Rs422gddzcszr8v2Entity" => "RS422GDDZCSZR8V2",
+            "Rs422gddzcszr9v2Entity" => "RS422GDDZCSZR9V2",
+
+
             "Rs4227v2Entity" => "RS422GDDZCSZRCD",
             "Rs422gddzcszrbt1v1Entity" => "RS422GDDZCSZRBT1",
+            "Rs422gddzcszrbt1v2Entity" => "RS422GDDZCSZRBT2",
             "Rs422gddzcszrbt1v3Entity" => "RS422GDDZCSZRBT3",
             "Rs422log1v1Entity" => "RS422APIDQ1V1LOG",
             "Rs422log1v2Entity" => "RS422APIDQ2V2LOG",
@@ -368,7 +382,12 @@ class BootstrapAdminConventionMapper : ConventionMapper
             "Rs422log2v3Entity" => "RS422APIDS3LOG",
 
             "Rs422log4v1Entity" => "RS422APIDX1V1LOG",
+            "Rs422log4v2Entity" => "RS422APIDX1V2LOG",
             "Rs422log4v3Entity" => "RS422APIDX1V3LOG",
+
+            "Rs422log5v2Entity" => "RS422APIDX2V2LOG",
+
+            "Rs422log6v2Entity" => "RS422APIDX3V2LOG",
 
 
             _ => $"{pocoType.Name}s"

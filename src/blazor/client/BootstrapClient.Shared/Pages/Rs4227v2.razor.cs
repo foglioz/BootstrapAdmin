@@ -85,6 +85,10 @@ public partial class Rs4227v2
 
     [NotNull]
     private Table<Rs422gddzcszrbt1v1Entity>? TableRs422gddzcszrbt1v1 { get; set; }
+
+    [NotNull]
+    private Table<Rs422gddzcszrbt1v2Entity>? TableRs422gddzcszrbt1v2 { get; set; }
+
     [NotNull]
     private Table<Rs422gddzcszrbt1v3Entity>? TableRs422gddzcszrbt1v3 { get; set; }
 
@@ -92,6 +96,10 @@ public partial class Rs4227v2
     [Inject]
     [NotNull]
     private IRs422gddzcszrbt1v1? Rs422gddzcszrbt1v1Service { get; set; }
+    [Inject]
+    [NotNull]
+    private IRs422gddzcszrbt1v2? Rs422gddzcszrbt1v2Service { get; set; }
+
     [Inject]
     [NotNull]
     private IRs422gddzcszrbt1v3? Rs422gddzcszrbt1v3Service { get; set; }
@@ -311,6 +319,47 @@ public partial class Rs4227v2
         //Data = items.Items;
 
         var ret = new QueryData<Rs422gddzcszrbt1v1Entity>()
+        {
+            Items = items.Items,
+            TotalCount = int.Parse(items.TotalItems.ToString()),
+            IsAdvanceSearch = options.CustomerSearches.Any()
+        };
+        return Task.FromResult(ret);
+    }
+    private Task<QueryData<Rs422gddzcszrbt1v2Entity>> OnQueryAsyncbt1v2(QueryPageOptions options)
+    {
+        // 拼接数据库查询条件
+        var sql = new Sql("SELECT * from Rs422gddzcszrbt2");
+        foreach (var searchs in options.CustomerSearches)
+        {
+            var f = searchs.GetFilterConditions();
+            if (f.FilterAction == FilterAction.GreaterThanOrEqual)
+            {
+                sql.Where($"{f.FieldKey} >= @0", f.FieldValue);
+            }
+            else if (f.FilterAction == FilterAction.LessThanOrEqual)
+            {
+                sql.Where($"{f.FieldKey} <= @0", f.FieldValue);
+            }
+            else if (f.FilterAction == FilterAction.Contains)
+            {
+                sql.Where($"{f.FieldKey} like @0", $"%{f.FieldValue}%");
+            }
+            else
+            {
+                sql.Where($"{f.FieldKey} = @0", f.FieldValue);
+            }
+        }
+        if (!string.IsNullOrEmpty(options.SortName))
+        {
+            sql.OrderBy($"{options.SortName} {options.SortOrder}");
+        }
+        var items = Rs422gddzcszrbt1v2Service.GetItemsByPageIndex(options.PageIndex, options.PageItems, sql);
+
+        // 保存数据用于下载
+        //Data = items.Items;
+
+        var ret = new QueryData<Rs422gddzcszrbt1v2Entity>()
         {
             Items = items.Items,
             TotalCount = int.Parse(items.TotalItems.ToString()),
