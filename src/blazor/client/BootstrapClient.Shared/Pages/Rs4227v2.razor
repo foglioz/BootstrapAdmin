@@ -341,6 +341,22 @@ else if (_selectedRs422daItem == 3)
                     </Table>
 
                 }
+                else if (_currentItem?.ID == 14 && _selectedRs422daItem == 2)
+                {
+                    <Table TItem="BootstrapClient.DataAccess.Models.Rs422gddzcszr10v2Entity" IsPagination="false" IsStriped="true" IsBordered="true"
+                           CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" PageItemsSource="new int [] { 300}"
+                           ShowSearch="true" ShowAdvancedSearch="true" IsFixedHeader="false" ShowColumnList="true" class="table-mesh" ShowExtendButtons="true" IsMultipleSelect="true"
+                           ShowToolbar="true" ShowAddButton="true" ShowEditButton="true" ShowDeleteButton="true" OnSaveAsync="OnSaveAsync10v2" OnQueryAsync="@OnQueryAsync10v2" ShowExportButton="true" @ref="TableCangddzcszr10v2">
+                        <CustomerSearchTemplate>
+                            @if (context is Rs422gddzcszr10v2SearchModel searchModel)
+                            {
+                                <Rs422gddzcszr10v2Search @bind-Value="@searchModel"></Rs422gddzcszr10v2Search>
+                            }
+                        </CustomerSearchTemplate>
+
+                    </Table>
+
+                }
 
                
                
@@ -369,7 +385,16 @@ else if (_selectedRs422daItem == 3)
                             }
                         </div>
                         <div class="col-12">
-                            <div>@Localizer["ExeTipText38"]@Rs422Service.Count@Localizer["ExeTipText39"] </div>
+                            <div>
+                                @Localizer["ExeTipText38"]@Rs422Service.Count@Localizer["ExeTipText39"]
+                                <Button Text=@Localizer["ExeTipText40"] class="ms-3" Color="Color.Danger" OnClick="OnClickClean"></Button>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div>
+                                <span>@Localizer["ExeTipText41"]@Rs422Service.TimeoutCount@Localizer["ExeTipText42"]</span>
+                                <Button Text=@Localizer["ExeTipText43"] class="ms-3" Color="Color.Danger" OnClick="OnResetTimeout"></Button>
+                            </div>
                         </div>
                         <div class="col-12">
                             <Console Items="_logMessages" ShowAutoScroll="true">

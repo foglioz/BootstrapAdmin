@@ -502,6 +502,7 @@ class DefaultCanService : ICanService, IDisposable
 
             if (item.FHCD > 0)
             {
+                await Task.Delay(50);
                 var receiveData = client.ReadExactly(item.FHCD);
                 var zldh = "";
                 var zldhysz = item.ZLDH;

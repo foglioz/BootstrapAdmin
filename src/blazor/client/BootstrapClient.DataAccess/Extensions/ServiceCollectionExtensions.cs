@@ -92,7 +92,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IDhdypz1, Dhdypz1Service>();//点火电源配置
         services.AddSingleton<IDhdypz2, Dhdypz2Service>();//点火电源配置
         services.AddSingleton<IDhdypz3, Dhdypz3Service>();//点火电源配置
-     
+
         services.AddSingleton<IDhkzkgsb3, Dhkzkgsb3Service>();//点火控制继电器
         services.AddSingleton<IDhlc1, Dhlc1Service>();//点火电源流程
         services.AddSingleton<IDhlc2, Dhlc2Service>();//点火电源流程
@@ -384,6 +384,8 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IRs422gddzcszr7v2, Rs422gddzcszr7v2Service>();
         services.AddSingleton<IRs422gddzcszr8v2, Rs422gddzcszr8v2Service>();
         services.AddSingleton<IRs422gddzcszr9v2, Rs422gddzcszr9v2Service>();
+        services.AddSingleton<IRs422gddzcszr10v2, Rs422gddzcszr10v2Service>();
+
 
         services.AddSingleton<IRs4227v2, Rs4227v2Service>();
         services.AddSingleton<IRs422gddzcszrbt1v1, Rs422gddzcszrbt1v1Service>();
@@ -404,6 +406,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IRs422log5v2, Rs422log5v2Service>();
 
         services.AddSingleton<IRs422log6v2, Rs422log6v2Service>();
+        services.AddSingleton<IRs422log7v2, Rs422log7v2Service>();
 
 
         // 增加示例数据服务

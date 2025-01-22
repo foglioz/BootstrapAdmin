@@ -41,7 +41,10 @@ public interface IRs422Service
     /// 
     /// </summary>
     void Send(IRs4227vEntity item);
-
+    /// <summary>
+    /// 
+    /// </summary>
+    void Clear();
     /// <summary>
     /// 
     /// </summary>
@@ -62,4 +65,13 @@ public interface IRs422Service
     /// 
     /// </summary>
     long Count { get; }
+    /// <summary>
+    /// 获得/设置 超时计数器数值
+    /// </summary>
+    long TimeoutCount { get; }
+
+    /// <summary>
+    /// 超时计数器归零方法
+    /// </summary>
+    void ResetTimeout();
 }

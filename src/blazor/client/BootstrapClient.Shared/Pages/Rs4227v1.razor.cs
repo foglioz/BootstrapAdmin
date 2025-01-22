@@ -311,6 +311,9 @@ public partial class Rs4227v1
     {
         Rs422Service.StopLoopSend(item);
     }
+    private void OnClickClean() => Rs422Service.Clear();
+
+    private void OnResetTimeout() => Rs422Service.ResetTimeout();
 
     private string _showValue = "";
 

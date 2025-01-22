@@ -368,6 +368,7 @@ class BootstrapAdminConventionMapper : ConventionMapper
             "Rs422gddzcszr7v2Entity" => "RS422GDDZCSZR7V2",
             "Rs422gddzcszr8v2Entity" => "RS422GDDZCSZR8V2",
             "Rs422gddzcszr9v2Entity" => "RS422GDDZCSZR9V2",
+            "Rs422gddzcszr10v2Entity" => "RS422GDDZCSZR10V2",
 
 
             "Rs4227v2Entity" => "RS422GDDZCSZRCD",
@@ -388,6 +389,8 @@ class BootstrapAdminConventionMapper : ConventionMapper
             "Rs422log5v2Entity" => "RS422APIDX2V2LOG",
 
             "Rs422log6v2Entity" => "RS422APIDX3V2LOG",
+
+            "Rs422log7v2Entity" => "RS422APIDX4V2LOG",
 
 
             _ => $"{pocoType.Name}s"

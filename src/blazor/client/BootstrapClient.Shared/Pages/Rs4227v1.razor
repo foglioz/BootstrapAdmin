@@ -123,17 +123,25 @@
                             <BootstrapInput Value="@_currentItem.Delay" readonly ShowLabel="true" DisplayText="轮询间隔"></BootstrapInput>
                         </div>
                         <div class="col-12 col-sm-6">
-                            <Button Text="指令组包" Color="Color.Success" Icon="fa-fw fa-solid fa-floppy-disk" OnClick="OnClickCompound"></Button>
-                            <Button Text="单次发送" class="ms-3" OnClick="() => OnClickSend(_currentItem)"></Button>
+                            <Button Text=@Localizer["ExeTipText34"] Color="Color.Success" Icon="fa-fw fa-solid fa-floppy-disk" OnClick="OnClickCompound"></Button>
+                            <Button Text=@Localizer["ExeTipText35"] class="ms-3" OnClick="() => OnClickSend(_currentItem)"></Button>
                             @if (_currentItem.ZLLX > 0)
                             {
-                                <Button Text="轮询发送" class="ms-3" OnClick="() => OnClickLoopSend(_currentItem)"></Button>
-                                <Button Text="轮询停止" Color="Color.Danger" class="ms-3" OnClick="() => OnClickStopLoopSend(_currentItem)"></Button>
+                                <Button Text=@Localizer["ExeTipText36"] class="ms-3" OnClick="() => OnClickLoopSend(_currentItem)"></Button>
+                                <Button Text=@Localizer["ExeTipText37"] Color="Color.Danger" class="ms-3" OnClick="() => OnClickStopLoopSend(_currentItem)"></Button>
                             }
                         </div>
                         <div class="col-12">
-                            <div>@Localizer["ExeTipText38"]@Rs422Service.Count@Localizer["ExeTipText39"] </div>
+                            <div>@Localizer["ExeTipText38"]@Rs422Service.Count@Localizer["ExeTipText39"] 
+                            <Button Text=@Localizer["ExeTipText40"] class="ms-3" Color="Color.Danger" OnClick="OnClickClean"></Button>
+                            </div>
                         </div>
+                    <div class="col-12">
+                        <div>
+                                <span>@Localizer["ExeTipText41"]@Rs422Service.TimeoutCount@Localizer["ExeTipText42"]</span>
+                            <Button Text=@Localizer["ExeTipText43"] class="ms-3" Color="Color.Danger" OnClick="OnResetTimeout"></Button>
+                        </div>
+                    </div>
                         <div class="col-12">
                             <Console Items="_logMessages" ShowAutoScroll="true">
                                 <ItemTemplate>
