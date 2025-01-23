@@ -483,6 +483,459 @@ public class Canlog1v3Entity
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT070 { get; set; }
 
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "应用过程标识")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? APID_00C0DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "复合帧数据总长度")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? FRA_LEN_00C0DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "包序列标志")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? SID_00C0DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "包序列计数")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? CNT_00C0DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "包长度")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? LEN_00C0DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "电推进工作模式字")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT001DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "电推进工作子模式字")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT002DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "阳极电源输出电压")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT003DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "阳极电源输出电流")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT004DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "触持输出电压")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT005DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "阴极点火电源电压")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT006DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "阴极加热电流")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT007DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "阳极励磁电流")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT008DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "本次阳极点火时长")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT009DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "低压传感器压力采样值")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT010DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "推力器点火累计时长（整秒）")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT011DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "阳极电源输出电流滤波值")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT012DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">> 流量控制异常超时退出")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT013DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">> 阳极点火时间超时异常退出")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT014DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">> 阴极点火时间超时异常退出")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT015DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">> 阴极加热电流异常退出")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT016DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">> 阴极点火电压异常退出")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT017DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">> PPCU电源断电退出")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT018DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">> 阳极电压异常退出")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT019DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">> 指令 / 时间退出")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT020DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">> 阳极过流保护退出")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT021DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">> 阳极电流限流长时间维持退出")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT022DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">> 流量控制超差异常退出")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT023DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">> 自锁阀未开退出")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT024DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">> 励磁电流异常退出")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT025DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">> 阳极低功率退出")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT026DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">> 阳极高功率退出")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT027DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">> 工作子模式字异常退出")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT028DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">> 励磁电源电流有效性标志")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT029DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">> 点火电源电压有效性标志")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT030DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">> 保留")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT031DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">> 阳极电源有效性标志")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT032DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">> 阴极加热电源电流有效性标志")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT033DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">> 控制稳态标志")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT034DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">> 电源允许故障诊断标志")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT035DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">> 电源可用性标志")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT036DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "比例阀控制误差 / 双级减压控制误差")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT037DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "比例阀回采控制电流")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT038DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "稳态下压力标定流量误差值")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT039DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">> 低压传感器数据有效标志")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT040DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">> 低压传感器数据异常跳动")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT041DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">> 低压传感器数值异常故障")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT042DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">> 低压传感器常值故障")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT043DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">> 低压传感器数值与阳极电流映射不一致")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT044DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">> 比例阀加电状态")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT045DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">> 电磁阀1加电状态")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT046DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">> 电磁阀2加电状态")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT047DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">> 电磁阀3加电状态")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT048DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">> 自锁阀1开关")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT049DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">> 自锁阀2开关")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT050DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">> 阴极点火 / 触持电源加电状态")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT051DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">> 励磁电源加电状态")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT052DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">> 阳极电源加电状态")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT053DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">> 阴极加热电源加电状态")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT054DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">> 贮供流量单元使能 / 屏蔽")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT055DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">> 比例阀使能 / 屏蔽")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT056DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">> 比例阀有效性标志")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT057DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">> 低压传感器使能 / 屏蔽")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT058DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">> 推力器固定启动时间超时与否")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT059DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">> 流量控制模式（3种）")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT060DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">> 控制策略类型（3种)")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT061DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">> 二次点火使能")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT062DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">> 压传与阳极电流失配")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT063DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">> 流量控制模式切换使能")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT064DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">> 进入二次点火故障类型")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT065DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = ">> 二次点火次数")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT066DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "推力器点火累计开机次数")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT067DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "二次点火剩余时间")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT068DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "当前模式下立即令应答计数")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT069DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "校验和")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT070DEC { get; set; }
+
+
+
 
 
 }

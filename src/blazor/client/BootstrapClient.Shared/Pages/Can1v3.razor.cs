@@ -2,6 +2,7 @@
 // Licensed under the LGPL License, Version 3.0. See License.txt in the project root for license information.
 // Website: https://admin.blazor.zone
 
+using BootstrapBlazor.Components;
 using BootstrapClient.DataAccess.Models;
 using BootstrapClient.Web.Core;
 using BootstrapClient.Web.Shared.Components;
@@ -55,6 +56,8 @@ public partial class Can1v3
     [Inject]
     [NotNull]
     private IWebHostEnvironment? WebHost { get; set; }
+    [Inject, NotNull]
+    private WinBoxService? WinBoxService { get; set; }
 
     [Inject]
     [NotNull]
@@ -82,12 +85,14 @@ public partial class Can1v3
 
     private async Task ShowDetail(Can1v3Entity row)
     {
-        if (_utilityModule == null)
+        await WinBoxService.Show<Can1v3v1>($"曲线查看器{row.ID} 参数代号：{row.CSDH} 参数名称：{row.CSMC} 转换关系：{row.state_info}", new Dictionary<string, object?>()
         {
-            _utilityModule = await JSRuntime.LoadUtility();
-        }
-
-        await _utilityModule.OpenUrl("./Can1v3");
+            { "Entity", row }
+        },
+        new WinBoxOption()
+        {
+            Top = "50px"
+        });
     }
 
     private Task<bool> OnSaveAsync(Can1v3Entity itema, ItemChangedType itemChangedType)

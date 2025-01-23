@@ -5,6 +5,7 @@
 using BootstrapClient.DataAccess.Models;
 using BootstrapClient.Web.Core;
 using BootstrapClient.Web.Shared.Components;
+using BootstrapClient.Web.Shared.Services;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.Configuration;
 using Microsoft.JSInterop;
@@ -38,6 +39,9 @@ public partial class Can1v9
     [Inject]
     [NotNull]
     private Microsoft.Extensions.Configuration.IConfiguration? Configuration { get; set; }
+
+
+
 
     [NotNull]
     private ITableSearchModel CustomerSearchModel { get; set; } = new Can1v9SearchModel();

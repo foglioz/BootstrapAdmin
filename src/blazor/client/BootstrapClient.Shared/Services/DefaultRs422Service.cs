@@ -317,12 +317,22 @@ class DefaultRs422Service : IRs422Service, IDisposable
 
             if (item.FHCD > 0)
             {
-                await Task.Delay(400);
+                var fsid = _xybh;
+
+                if (fsid == "2")
+                {
+                    await Task.Delay(200); //对有返回的数据增加等待
+                }
+                else
+                {
+                    await Task.Delay(50);
+                }
+
                 var receiveData = client.ReadExactly(item.FHCD);
                 var zldh = "";
                 TimeoutCount = client.TimeoutCount;
                 var apidysz = "";
-                var fsid = _xybh;
+
                 //var receiveData = await client.Receive(d =>
                 //{
                 //    return d.Length < item.FHCD ? -1 : item.FHCD;

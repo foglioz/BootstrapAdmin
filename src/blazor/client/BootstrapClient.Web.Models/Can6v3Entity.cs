@@ -16,6 +16,9 @@ namespace BootstrapClient.DataAccess.Models;
 
 public class Can6v3Entity
 {
+
+
+
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
@@ -55,6 +58,15 @@ public class Can6v3Entity
     [Display(Name = "原始值16进制")]
     [AutoGenerateColumn(Sortable = true)]
     public string? YSZ16 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "10进制数据量")]
+    [AutoGenerateColumn(Sortable = true, Visible = false)]
+    public string? YSZ10 { get; set; }
+
+
+
 
     /// <summary>
     /// 获得/设置 Name
@@ -63,9 +75,6 @@ public class Can6v3Entity
     [AutoGenerateColumn(Sortable = true)]
     [NotNull]
     public string? state_info { get; set; }
-
-
-
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
@@ -85,6 +94,7 @@ public class Can6v3Entity
     [Display(Name = "锁定时间")]
     [AutoGenerateColumn(Sortable = true)]
     public DateTime SDTime { get; set; }
+
     /// <summary>
     /// 获得/设置 Name
     /// </summary>

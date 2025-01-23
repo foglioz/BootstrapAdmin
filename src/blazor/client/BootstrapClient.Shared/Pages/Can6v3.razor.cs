@@ -64,6 +64,10 @@ public partial class Can6v3
     [NotNull]
     private IWebHostEnvironment? WebHost { get; set; }
 
+    [Inject, NotNull]
+    private WinBoxService? WinBoxService { get; set; }
+
+
     [Inject]
     [NotNull]
     private IJSRuntime? JSRuntime { get; set; }
@@ -90,12 +94,14 @@ public partial class Can6v3
 
     private async Task ShowDetail(Can6v3Entity row)
     {
-        if (_utilityModule == null)
+        await WinBoxService.Show<Can6v3v1>($"曲线查看器{row.ID} 参数代号：{row.CSDH} 参数名称：{row.CSMC} 转换关系：{row.state_info}", new Dictionary<string, object?>()
         {
-            _utilityModule = await JSRuntime.LoadUtility();
-        }
-
-        await _utilityModule.OpenUrl("./Can6v3v1");
+            { "Entity", row }
+        },
+        new WinBoxOption()
+        {
+            Top = "50px"
+        });
     }
 
     private Task<bool> OnSaveAsync(Can6v3Entity itema, ItemChangedType itemChangedType)
