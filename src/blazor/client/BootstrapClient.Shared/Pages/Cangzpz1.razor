@@ -1,7 +1,7 @@
 ﻿@using BootstrapClient.Web.Core
 @using BootstrapClient.Web.Shared.Components
 @page "/Cangzpz1"
-
+@inject IStringLocalizer<Cangzpz1> Localizer
 <Table TItem="BootstrapClient.DataAccess.Models.Cangzpz1Entity" IsPagination="true" IsStriped="true" IsBordered="true"
        CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" PageItemsSource="new int [] { 10, 20, 40, 80,1000,20000,30000,40000}"
        ShowSearch="true" ShowAdvancedSearch="true" IsFixedHeader="false" ShowColumnList="true" class="table-mesh" ShowExtendButtons="true" IsMultipleSelect="true"
@@ -12,6 +12,24 @@
             <Cangzpz1Search @bind-Value="@searchModel"></Cangzpz1Search>
         }
     </CustomerSearchTemplate>
+    <TableColumns>
+
+
+       
+        <TableColumn @bind-Field="@context.ID" Visible="true" Text=@Localizer["TatelText1"]>
+        </TableColumn>
+        <TableColumn @bind-Field="@context.GZDH" Text=@Localizer["TatelText2"]>
+        </TableColumn>
+        <TableColumn @bind-Field="@context.GZMC" Text=@Localizer["TatelText3"]>
+        </TableColumn>
+        <TableColumn @bind-Field="@context.YXX" Text=@Localizer["TatelText4"]>
+        </TableColumn>
+        <TableColumn @bind-Field="@context.XYBH" Text=@Localizer["TatelText5"]>
+        </TableColumn>
+        
+
+    </TableColumns>
+
     <ExportButtonDropdownTemplate>
         <DownloadDropdown Context="context" ExportExcelAsync="ExportExcelAsync" DownloadFileName="@FileName" />
     </ExportButtonDropdownTemplate>

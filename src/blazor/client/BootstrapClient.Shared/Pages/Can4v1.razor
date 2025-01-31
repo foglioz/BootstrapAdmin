@@ -1,7 +1,7 @@
 ﻿@using BootstrapClient.Web.Core
 @using BootstrapClient.Web.Shared.Components
 @page "/Can4v1"
-
+@inject IStringLocalizer<Can4v1> Localizer
 
 
 <Table TItem="BootstrapClient.DataAccess.Models.Can4v1Entity" IsPagination="true"  IsStriped="true" IsBordered="true" AutoRefreshInterval="2000" IsAutoRefresh="true"
@@ -14,7 +14,19 @@
             <Can4v1Search @bind-Value="@searchModel"></Can4v1Search>
         }
     </CustomerSearchTemplate>
+    <TableColumns>
 
+
+
+        <TableColumn @bind-Field="@context.ID" Visible="true" Text=@Localizer["TatelText1"]>
+        </TableColumn>
+        <TableColumn @bind-Field="@context.ZLDH" Visible="true" Text=@Localizer["TatelText2"]>
+        </TableColumn>
+     
+
+
+
+    </TableColumns>
 
 
     <ExportButtonDropdownTemplate>

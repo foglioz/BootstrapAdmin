@@ -516,6 +516,7 @@ public partial class Can3v2
     private string? _value;
 
     private void OnClickClean() => CanService.Clear();
+    private void OnResetTimeout() => CanService.ResetTimeout();
 
     private List<SelectedItem> _candaItems = [];
 

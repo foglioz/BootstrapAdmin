@@ -3,19 +3,19 @@
 @page "/Can3v2"
 @inject IStringLocalizer<Can3v2> Localizer
 
-<Card HeaderText="通讯协议" class="mb-3">
+<Card HeaderText=@Localizer["ExeTipText"] class="mb-3">
     <BodyTemplate>
-        <Select Items="@_candaItems" @bind-Value="_selectedCandaItem" ShowLabel="true" DisplayText="通讯协议切换:"></Select>
+        <Select Items="@_candaItems" @bind-Value="_selectedCandaItem" ShowLabel="true" DisplayText=@Localizer["ExeTipText1"]></Select>
     </BodyTemplate>
 </Card>
-<Card HeaderText="通讯分组" class="mb-3">
+<Card HeaderText=@Localizer["ExeTipText2"] class="mb-3">
     <BodyTemplate>
-        <Select Items="@_canpackItems" Value="_selectedCanpackItem" OnSelectedItemChanged="OnGroupSelectedItemChanged" ShowLabel="true" DisplayText="通讯通道切换:"></Select>
+        <Select Items="@_canpackItems" Value="_selectedCanpackItem" OnSelectedItemChanged="OnGroupSelectedItemChanged" ShowLabel="true" DisplayText=@Localizer["ExeTipText3"]></Select>
     </BodyTemplate>
 </Card>
 
 
-<Card HeaderText="通讯连接" class="mb-3">
+<Card HeaderText=@Localizer["ExeTipText4"] class="mb-3">
     <BodyTemplate>
         <div class="row g-3 form-inline row-online">
             @foreach (var item in _canLanConfigs.Where(i => i.CANIP == _selectedCanpackItem.Text))
@@ -24,8 +24,8 @@
                     <label class="form-label">@item.CANPFZ @item.CANMC (@item.CANIP:@item.CANPORT)</label>
                     <Light Color="GetColor(item)"></Light>
                     <div class="text-end flex-fill">
-                        <Button Size="Size.ExtraSmall" Icon="fa-solid fa-play" Text="连接" class="btn-star" Color="Color.Success" OnClick="() => OnClickStartButton(item)"></Button>
-                        <Button Size="Size.ExtraSmall" Icon="fa-solid fa-stop" Text="断开" class="btn-stop ms-1" Color="Color.Danger" OnClick="() => OnClickStopButton(item)"></Button>
+                        <Button Size="Size.ExtraSmall" Icon="fa-solid fa-play" Text=@Localizer["ExeTipText5"] class="btn-star" Color="Color.Success" OnClick="() => OnClickStartButton(item)"></Button>
+                        <Button Size="Size.ExtraSmall" Icon="fa-solid fa-stop" Text=@Localizer["ExeTipText6"] class="btn-stop ms-1" Color="Color.Danger" OnClick="() => OnClickStopButton(item)"></Button>
                     </div>
                 </div>
             }
@@ -1264,8 +1264,8 @@ else if (_selectedCandaItem == 9)
                         </div>
 
                         <div class="col-12 col-sm-6">
-                            <Button Text="指令组包" Color="Color.Success" Icon="fa-fw fa-solid fa-floppy-disk" OnClick="OnClickCompound"></Button>
-                            <Button Text="单次发送" class="ms-3" OnClick="() => OnClickSend(_currentItem)"></Button>
+                            <Button Text=@Localizer["ExeTipText34"] Color="Color.Success" Icon="fa-fw fa-solid fa-floppy-disk" OnClick="OnClickCompound"></Button>
+                            <Button Text=@Localizer["ExeTipText35"] class="ms-3" OnClick="() => OnClickSend(_currentItem)"></Button>
 
                         </div>
                         <div class="col-12">
@@ -1273,6 +1273,12 @@ else if (_selectedCandaItem == 9)
                                 <span>@Localizer["ExeTipText38"]@CanService.Count@Localizer["ExeTipText39"]</span>
 
                                 <Button Text=@Localizer["ExeTipText40"] class="ms-3" Color="Color.Danger" OnClick="OnClickClean"></Button>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div>
+                                <span>@Localizer["ExeTipText41"]@CanService.TimeoutCount@Localizer["ExeTipText42"]</span>
+                                <Button Text=@Localizer["ExeTipText43"] class="ms-3" Color="Color.Danger" OnClick="OnResetTimeout"></Button>
                             </div>
                         </div>
                         <div class="col-12">

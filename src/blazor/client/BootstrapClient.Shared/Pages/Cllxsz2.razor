@@ -1,7 +1,7 @@
 ﻿@using BootstrapClient.Web.Core
 @using BootstrapClient.Web.Shared.Components
 @page "/Cllxsz2"
-
+@inject IStringLocalizer<Cllxsz2> Localizer
 <Table TItem="BootstrapClient.DataAccess.Models.Cllxsz2Entity" IsPagination="true" IsStriped="true" IsBordered="true"
        CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" PageItemsSource="new int [] { 10, 20, 40, 80,1000,20000,30000,40000}"
        ShowSearch="true" ShowAdvancedSearch="true" IsFixedHeader="false" ShowColumnList="true" class="table-mesh" ShowExtendButtons="true" IsMultipleSelect="true"
@@ -12,6 +12,26 @@
             <Cllxsz2Search @bind-Value="@searchModel"></Cllxsz2Search>
         }
     </CustomerSearchTemplate>
+    <TableColumns>
+        
+
+        <TableColumn @bind-Field="@context.ID" Visible="true" Text=@Localizer["TatelText1"]>
+        </TableColumn>
+        <TableColumn @bind-Field="@context.BM" Visible="true" Text=@Localizer["TatelText2"]>
+        </TableColumn>
+        <TableColumn @bind-Field="@context.MS" Visible="true" Text=@Localizer["TatelText3"]>
+        </TableColumn>
+        <TableColumn @bind-Field="@context.JSGS" Visible="true" Text=@Localizer["TatelText4"]>
+        </TableColumn>
+        <TableColumn @bind-Field="@context.LX" Visible="true" Text=@Localizer["TatelText5"]>
+        </TableColumn>
+        <TableColumn @bind-Field="@context.DXD" Visible="true" Text=@Localizer["TatelText6"]>
+        </TableColumn>
+        <TableColumn @bind-Field="@context.BZ" Visible="true" Text=@Localizer["TatelText7"]>
+        </TableColumn>
+  
+    </TableColumns>
+
     <ExportButtonDropdownTemplate>
         <DownloadDropdown Context="context" ExportExcelAsync="ExportExcelAsync" DownloadFileName="@FileName" />
     </ExportButtonDropdownTemplate>

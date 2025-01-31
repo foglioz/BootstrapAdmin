@@ -11,7 +11,7 @@
         <Divider Text=@Localizer["ExeTipText5"] />
 		<div style="height: 100px;">
 			<div class="file-upload">
-				<ButtonUpload TValue="string" IsMultiple="true" OnChange="@SaveToFile" OnDelete="@(fileName => Task.FromResult(true))" class="me-3"></ButtonUpload>
+                <ButtonUpload Text=@Localizer["ExeTipText6"] TValue="string" IsMultiple="true" OnChange="@SaveToFile" OnDelete="@(fileName => Task.FromResult(true))" class="me-3"></ButtonUpload>
 
 
                 <Checkbox @bind-Value="File1Clear" DisplayText=@Localizer["ExeTipText6"] ShowLabel="true"> </Checkbox>

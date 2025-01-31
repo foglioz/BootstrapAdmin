@@ -150,6 +150,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<ICan6v9, Can6v9Service>();//CAN遥测慢摇
         services.AddSingleton<ICan7v1, Can7v1Service>();
         services.AddSingleton<ICan7v2, Can7v2Service>();
+        services.AddSingleton<ICan7v3, Can7v3Service>();
         services.AddSingleton<ICan7v5, Can7v5Service>();//CAN遥测解析
         services.AddSingleton<ICan7v9, Can7v9Service>();//CAN遥测解析
         services.AddSingleton<ICan8v1, Can8v1Service>();//CAN遥测查询2
@@ -212,6 +213,7 @@ public static class ServiceCollectionExtensions
 
         services.AddSingleton<ICanlog3, Canlog3Service>();
         services.AddSingleton<ICanlog3v2, Canlog3v2Service>();
+        services.AddSingleton<ICanlog3v3, Canlog3v3Service>();
         services.AddSingleton<ICanlog3v5, Canlog3v5Service>();
         services.AddSingleton<ICanlog3v9, Canlog3v9Service>();
 

@@ -1,7 +1,7 @@
 ﻿@using BootstrapClient.Web.Core
 @using BootstrapClient.Web.Shared.Components
 @page "/Canda1"
-
+@inject IStringLocalizer<Canda1> Localizer
 <Table TItem="BootstrapClient.DataAccess.Models.Canda1Entity" IsPagination="true" IsStriped="true" IsBordered="true"
        CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" PageItemsSource="new int [] { 10, 20, 40, 80,1000,20000,30000,40000}"
        ShowSearch="true" ShowAdvancedSearch="true" IsFixedHeader="false" ShowColumnList="true" class="table-mesh" ShowExtendButtons="true" IsMultipleSelect="true"
@@ -13,7 +13,9 @@
         }
     </CustomerSearchTemplate>
     <TableColumns>
-        <TableColumn @bind-Field="@context.TXXY">
+        
+
+        <TableColumn @bind-Field="@context.TXXY" Text=@Localizer["TatelText9"]>
             <Template Context="v">
                 @if (IsValid(v.Value))
                 {
@@ -23,6 +25,23 @@
                 <ButtonUpload TValue="string" DisplayText="上传" ShowUploadFileList="false" Size="Size.ExtraSmall" OnChange="@(f => OnUploadFile(f, v.Row))"></ButtonUpload>
             </Template>
         </TableColumn>
+        <TableColumn @bind-Field="@context.ID" Visible="true" Text=@Localizer["TatelText1"]>
+        </TableColumn>
+        <TableColumn @bind-Field="@context.DABH"  Text=@Localizer["TatelText2"]>
+        </TableColumn>
+        <TableColumn @bind-Field="@context.XMBH"  Text=@Localizer["TatelText3"]>
+        </TableColumn>
+        <TableColumn @bind-Field="@context.XYBH" Text=@Localizer["TatelText4"]>
+        </TableColumn>
+        <TableColumn @bind-Field="@context.XYMC" Text=@Localizer["TatelText5"]>
+        </TableColumn>
+        <TableColumn @bind-Field="@context.XYMS" Text=@Localizer["TatelText6"]>
+        </TableColumn>
+        <TableColumn @bind-Field="@context.TIME" Text=@Localizer["TatelText7"]>
+        </TableColumn>
+        <TableColumn @bind-Field="@context.XYYXX" Text=@Localizer["TatelText8"]>
+        </TableColumn>
+       
     </TableColumns>
     <ExportButtonDropdownTemplate>
         <DownloadDropdown Context="context" ExportExcelAsync="ExportExcelAsync" DownloadFileName="@FileName" />
