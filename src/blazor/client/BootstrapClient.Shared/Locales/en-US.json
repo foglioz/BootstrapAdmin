@@ -409,9 +409,10 @@
     },
     "BootstrapClient.Web.Shared.Pages.Cangzpz1": {
         "TatelText1": "ID Number",
-        "TatelText2": "Electric Propulsion Work Mode Word Code",
-        "TatelText3": "Electric Propulsion Work Mode Word",
-        "TatelText4": "Package Sequence Count"
+        "TatelText2": "Electric Propulsion Working Mode Code",
+        "TatelText3": "Electric Propulsion Working Mode",
+        "TatelText4": "Validity",
+        "TatelText5": "Protocol Feature Code"
     },
     "BootstrapClient.Web.Shared.Pages.Can5v1": {
         "TatelText1": "ID Number",
@@ -1811,5 +1812,70 @@
         "TatelText20": "Start Bit",
         "TatelText21": "Data Length",
         "TatelText22": "Change Status"
+    },
+    "BootstrapClient.Web.Shared.Pages.Can3v3": {
+        "ExeTipText": "Firmware Upgrade",
+        "ExeTipText1": "Step 1",
+        "ExeTipText2": "Step 2",
+        "ExeTipText3": "Step 3",
+        "ExeTipText4": "Step 4",
+        "ExeTipText5": "Step 5",
+        "ExeTipText6": "Step 6",
+        "ExeTipText7": "Safety Notice",
+        "ExeTipText8": "Communication Protocol Selection",
+        "ExeTipText9": "Read Device Status",
+        "ExeTipText10": "Load BIN File",
+        "ExeTipText11": "Erase FLASH",
+        "ExeTipText12": "Update Firmware",
+        "ExeTipText13": "Firmware Execution",
+        "ExeTipText14": "Precaution: 1",
+        "ExeTipText15": "Precaution: 2",
+        "ExeTipText16": "Precaution: 3",
+        "ExeTipText17": "Precaution: 4",
+        "ExeTipText18": "Precaution: 5",
+        "ExeTipText19": "Preparation Phase",
+        "ExeTipText20": "Preparation Phase",
+        "ExeTipText21": "Process Phase",
+        "ExeTipText22": "Process Phase",
+        "ExeTipText23": "Completion",
+        "ExeTipText24": "Before proceeding, please read the operation process and specifications in detail;",
+        "ExeTipText25": "Prepare the *.bin file before the upgrade;",
+        "ExeTipText26": "The upgrade process can be interrupted but cannot be rolled back. Please confirm the correctness before execution;",
+        "ExeTipText27": "You can exit before Step 4 without making any changes to the device;",
+        "ExeTipText28": "Do not arbitrarily disconnect the communication connection during the upgrade process",
+        "ExeTipText29": "Close the page after seeing 'Completed'."
+    },
+    "BootstrapClient.Web.Shared.Pages.Can11v2": {
+        "TatelText1": "ID Number",
+        "TatelText2": "Original Command ID",
+        "TatelText3": "CAN Communication Interface",
+        "TatelText4": "Command Code",
+        "TatelText5": "Command Name",
+        "TatelText6": "Sent Data",
+        "TatelText7": "Returned Data",
+        "TatelText8": "Communication Protocol ID",
+        "TatelText9": "Time"
+    },
+    "BootstrapClient.Web.Shared.Pages.Canyjdhsjlog": {
+        "TatelText1": "ID Number",
+        "TatelText2": "Communication Protocol ID",
+        "TatelText3": "Parameter Code",
+        "TatelText4": "Parameter Name",
+        "TatelText5": "Target Time",
+        "TatelText6": "Latest Time",
+        "TatelText7": "Time"
+    },
+    "BootstrapClient.Web.Shared.Pages.Can11v1": {
+        "TatelText1": "ID Number",
+        "TatelText2": "Original Command ID",
+        "TatelText3": "CAN Communication Interface",
+        "TatelText4": "Command Code",
+        "TatelText5": "Command Name",
+        "TatelText6": "Sent Data",
+        "TatelText7": "Returned Data",
+        "TatelText8": "Communication Protocol ID",
+        "TatelText9": "Time",
+        "TatelText10": "User ID",
+        "TatelText11": "Returned Data Length"
     }
 }

@@ -408,10 +408,11 @@
         "TatelText7": "توضیحات"
     },
     "BootstrapClient.Web.Shared.Pages.Cangzpz1": {
-        "TatelText1": "شماره‌ی ID",
-        "TatelText2": "کد کلمه‌ی حالت کار محرک الکتریکی",
-        "TatelText3": "کلمه‌ی حالت کار محرک الکتریکی",
-        "TatelText4": "شمارش سریال بسته"
+        "TatelText1": "شماره شناسایی",
+        "TatelText2": "کد حالت کارکردی ترمز الکتریکی",
+        "TatelText3": "حالت کارکردی ترمز الکتریکی",
+        "TatelText4": "اعتبار",
+        "TatelText5": "کد ویژگی پروتکل"
     },
     "BootstrapClient.Web.Shared.Pages.Can5v1": {
         "TatelText1": "شماره‌ی ID",
@@ -1811,5 +1812,70 @@
         "TatelText20": "شروع بیت",
         "TatelText21": "طول داده",
         "TatelText22": "وضعیت تغییر"
+    },
+    "BootstrapClient.Web.Shared.Pages.Can3v3": {
+        "ExeTipText": "به روز رسانی فirmware",
+        "ExeTipText1": "اولین قدم",
+        "ExeTipText2": "دومین قدم",
+        "ExeTipText3": "سومین قدم",
+        "ExeTipText4": "چهارمین قدم",
+        "ExeTipText5": "پنجمین قدم",
+        "ExeTipText6": "ششمین قدم",
+        "ExeTipText7": "اطلاعات ایمنی",
+        "ExeTipText8": "انتخاب پروتکل ارتباطی",
+        "ExeTipText9": "خواندن وضعیت دستگاه",
+        "ExeTipText10": "بارگیری فایل BIN",
+        "ExeTipText11": "حذف FLASH",
+        "ExeTipText12": "تبدیل کردن فرم‌وار",
+        "ExeTipText13": "عمليات شرکت",
+        "ExeTipText14": "توجه: ۱",
+        "ExeTipText15": "توجه: ۲",
+        "ExeTipText16": "توجه: ۳",
+        "ExeTipText17": "توجه: ۴",
+        "ExeTipText18": "توجه: ۵",
+        "ExeTipText19": "مرحله آماده سازی",
+        "ExeTipText20": "مرحله آماده سازی",
+        "ExeTipText21": "مرحله فرآیند",
+        "ExeTipText22": "مرحله فرآیند",
+        "ExeTipText23": "پایان و تکمیل",
+        "ExeTipText24": "قبل از اجرای عملیات، لطفاً روی جریان کار و نорм ها بخوانید؛",
+        "ExeTipText25": "قبل از به روز رسانی، فایل *.bin را آماده کنید؛",
+        "ExeTipText26": "فرآیند به روز رسانی قابل ایجاد اختلال است اما قابل برگشت نیست، لطفاً بعد از تأیید اجرایی کنید؛",
+        "ExeTipText27": "تا قدم چهارم میتوانید خارج شوید، که تغییری در دستگاه ایجاد نخواهد کرد؛",
+        "ExeTipText28": "در فرآیند به روز رسانی، لطفاً ارتباط ارتباطی را قطع نکنید",
+        "ExeTipText29": "باید "
+    },
+    "BootstrapClient.Web.Shared.Pages.Can11v2": {
+        "TatelText1": "شماره ID",
+        "TatelText2": "شناسه دستور اصلی",
+        "TatelText3": "رابط ارتباطی CAN",
+        "TatelText4": "کد دستور",
+        "TatelText5": "نام دستور",
+        "TatelText6": "داده ارسالی",
+        "TatelText7": "داده بازگشتی",
+        "TatelText8": "شناسه پروتکل ارتباطی",
+        "TatelText9": "زمان"
+    },
+    "BootstrapClient.Web.Shared.Pages.Canyjdhsjlog": {
+        "TatelText1": "شماره ID",
+        "TatelText2": "شناسه پروتکل ارتباطی",
+        "TatelText3": "کد پارامتر",
+        "TatelText4": "نام پارامتر",
+        "TatelText5": "زمان هدف",
+        "TatelText6": "زمان جدیدترین",
+        "TatelText7": "زمان"
+    },
+    "BootstrapClient.Web.Shared.Pages.Can11v1": {
+        "TatelText1": "شماره ID",
+        "TatelText2": "شناسه دستور اصلی",
+        "TatelText3": "رابط ارتباطی CAN",
+        "TatelText4": "کد دستور",
+        "TatelText5": "نام دستور",
+        "TatelText6": "داده ارسالی",
+        "TatelText7": "داده بازگشتی",
+        "TatelText8": "شناسه پروتکل ارتباطی",
+        "TatelText9": "زمان",
+        "TatelText10": "شناسه کاربر",
+        "TatelText11": "طول داده بازگشتی"
     }
 }

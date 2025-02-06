@@ -411,7 +411,8 @@
         "TatelText1": "ID序号",
         "TatelText2": "电推进工作模式字代号",
         "TatelText3": "电推进工作模式字",
-        "TatelText4": "包序列计数"
+        "TatelText4": "有效性",
+        "TatelText5": "协议特征码"
     },
     "BootstrapClient.Web.Shared.Pages.Can5v1": {
         "TatelText1": "ID序号",
@@ -1811,5 +1812,70 @@
         "TatelText20": "开始位",
         "TatelText21": "数据长度",
         "TatelText22": "变化状态"
-    }
+    },
+    "BootstrapClient.Web.Shared.Pages.Can3v3": {
+        "ExeTipText": "升级固件",
+        "ExeTipText1": "第一步",
+        "ExeTipText2": "第二步",
+        "ExeTipText3": "第三步",
+        "ExeTipText4": "第四步",
+        "ExeTipText5": "第五步",
+        "ExeTipText6": "第六步",
+        "ExeTipText7": "安全告知",
+        "ExeTipText8": "通讯协议选择",
+        "ExeTipText9": "读取设备状态",
+        "ExeTipText10": "加载BIN文件",
+        "ExeTipText11": "擦除FLASH",
+        "ExeTipText12": "更新固件",
+        "ExeTipText13": "固件执行",
+        "ExeTipText14": "注意事项：1",
+        "ExeTipText15": "注意事项：2",
+        "ExeTipText16": "注意事项：3",
+        "ExeTipText17": "注意事项：4",
+        "ExeTipText18": "注意事项：5",
+        "ExeTipText19": "准备阶段",
+        "ExeTipText20": "准备阶段",
+        "ExeTipText21": "过程阶段",
+        "ExeTipText22": "过程阶段",
+        "ExeTipText23": "结束完成",
+        "ExeTipText24": "操作之前请您详细阅读操作流程与规范；",
+        "ExeTipText25": "升级前请准备好 *.bin 文件；",
+        "ExeTipText26": "升级过程可以中断但无法回滚，请确认无误后执行；",
+        "ExeTipText27": "到第四步之前可以退出，不会对设备进行更改；",
+        "ExeTipText28": "升级过程中，请不要随意切断通讯连接",
+        "ExeTipText29": "需要看见“完成”后，关闭页面。"
+    },
+    "BootstrapClient.Web.Shared.Pages.Can11v2": {
+        "TatelText1": "ID序号",
+        "TatelText2": "原指令ID",
+        "TatelText3": "CAN通信接口",
+        "TatelText4": "指令代号",
+        "TatelText5": "指令名称",
+        "TatelText6": "发送数据",
+        "TatelText7": "返回数据",
+        "TatelText8": "通讯协议ID",
+        "TatelText9": "时间"
+    },
+    "BootstrapClient.Web.Shared.Pages.Canyjdhsjlog": {
+        "TatelText1": "ID序号",
+        "TatelText2": "通讯协议ID",
+        "TatelText3": "参数代号",
+        "TatelText4": "参数名称",
+        "TatelText5": "目标时间",
+        "TatelText6": "最新时间",
+        "TatelText7": "时间"
+    },
+    "BootstrapClient.Web.Shared.Pages.Can11v1": {
+        "TatelText1": "ID序号",
+        "TatelText2": "原指令ID",
+        "TatelText3": "CAN通信接口",
+        "TatelText4": "指令代号",
+        "TatelText5": "指令名称",
+        "TatelText6": "发送数据",
+        "TatelText7": "返回数据",
+        "TatelText8": "通讯协议ID",
+        "TatelText9": "时间",
+        "TatelText10": "用户ID",
+        "TatelText11": "返回数据长度"
+    }  
 }
