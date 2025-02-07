@@ -321,7 +321,7 @@ class DefaultRs422Service : IRs422Service, IDisposable
 
                 if (fsid == "2")
                 {
-                    await Task.Delay(200); //对有返回的数据增加等待
+                    await Task.Delay(150); //对有返回的数据增加等待
                 }
                 else
                 {
@@ -3122,6 +3122,7 @@ class DefaultRs422Service : IRs422Service, IDisposable
         var gcz = "";
         var ysz16 = Convert.ToInt32(a1, 2).ToString("X");
         var ysz10 = Convert.ToInt32(a1, 2);
+        var xyid = _xybh;
         if (cllx == 20)//处理类型 10进制
         {
 
@@ -3171,11 +3172,36 @@ class DefaultRs422Service : IRs422Service, IDisposable
         }
         else if (cllx == 27)//处理类型10进制 电推进工作模式字
         {
-            var item = _gzItems.Find(i => i.GZDH == ysz16);
-            if (item != null)//根据GZDH 参数 对应名称
+            if (xyid == "2")
             {
-                gcz = item.GZMC;//工字模式名称
+
+                var item = _gzItems.Find(i => i.GZDH == ysz16 && i.XYBH == "2");
+
+
+                if (item != null)//根据GZDH 参数 对应名称
+                {
+                    gcz = item.GZMC;//工字模式名称
+                }
+
             }
+            else
+            {
+
+                var item = _gzItems.Find(i => i.GZDH == ysz16 && i.XYBH == "1");
+
+
+                if (item != null)//根据GZDH 参数 对应名称
+                {
+                    gcz = item.GZMC;//工字模式名称
+                }
+
+            }
+
+            //var item = _gzItems.Find(i => i.GZDH == ysz16);
+            //if (item != null)//根据GZDH 参数 对应名称
+            //{
+            //    gcz = item.GZMC;//工字模式名称
+            //}
         }
         else if (cllx == 271)//处理类型16进制 二次点火故障类型
         {

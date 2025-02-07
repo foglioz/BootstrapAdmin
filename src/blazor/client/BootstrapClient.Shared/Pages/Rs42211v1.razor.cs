@@ -146,7 +146,7 @@ public partial class Rs42211v1
             };
             await ToastService.Show(option);
 
-            var ret = await ExcelExport.ExportAsync(data, TableRs42211v1.Columns, $"RS422LOG-{DateTime.Now:yyyyMMddHHmmss}.xlsx");
+            var ret = await ExcelExport.ExportExcelAsync(data, TableRs42211v1.Columns, $"RS422LOG-{DateTime.Now:yyyyMMddHHmmss}.xlsx");
 
             option = new ToastOption
             {

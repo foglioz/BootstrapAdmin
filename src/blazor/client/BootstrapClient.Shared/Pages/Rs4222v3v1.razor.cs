@@ -181,7 +181,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TB001DEC),
                 PointRadius = 1,
-                BorderWidth = 2,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -193,7 +193,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TB002DEC),
                 PointRadius = 1,
-                BorderWidth = 3,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -205,7 +205,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TB003DEC),
                 PointRadius = 1,
-                BorderWidth = 4,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -217,7 +217,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TB004DEC),
                 PointRadius = 1,
-                BorderWidth = 5,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -229,7 +229,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TB005DEC),
                 PointRadius = 1,
-                BorderWidth = 6,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -241,7 +241,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TB006DEC),
                 PointRadius = 1,
-                BorderWidth = 7,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -253,7 +253,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TB007DEC),
                 PointRadius = 1,
-                BorderWidth = 8,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -265,7 +265,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TB008DEC),
                 PointRadius = 1,
-                BorderWidth = 9,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -277,7 +277,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT101DEC),
                 PointRadius = 1,
-                BorderWidth = 10,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -289,7 +289,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT102DEC),
                 PointRadius = 1,
-                BorderWidth = 11,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -301,7 +301,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT103DEC),
                 PointRadius = 1,
-                BorderWidth = 12,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -313,7 +313,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT104DEC),
                 PointRadius = 1,
-                BorderWidth = 13,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -325,7 +325,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT105DEC),
                 PointRadius = 1,
-                BorderWidth = 14,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -337,7 +337,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT106DEC),
                 PointRadius = 1,
-                BorderWidth = 15,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -349,7 +349,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT107DEC),
                 PointRadius = 1,
-                BorderWidth = 16,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -361,7 +361,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT108DEC),
                 PointRadius = 1,
-                BorderWidth = 17,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -373,7 +373,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT109DEC),
                 PointRadius = 1,
-                BorderWidth = 18,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -385,7 +385,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT110DEC),
                 PointRadius = 1,
-                BorderWidth = 19,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -397,7 +397,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT111DEC),
                 PointRadius = 1,
-                BorderWidth = 20,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -409,7 +409,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT112DEC),
                 PointRadius = 1,
-                BorderWidth = 21,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -421,7 +421,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT113DEC),
                 PointRadius = 1,
-                BorderWidth = 22,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -433,7 +433,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT114DEC),
                 PointRadius = 1,
-                BorderWidth = 23,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -445,7 +445,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT115DEC),
                 PointRadius = 1,
-                BorderWidth = 24,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -457,7 +457,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT116DEC),
                 PointRadius = 1,
-                BorderWidth = 25,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -469,7 +469,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT117DEC),
                 PointRadius = 1,
-                BorderWidth = 26,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -481,7 +481,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT118DEC),
                 PointRadius = 1,
-                BorderWidth = 27,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -493,7 +493,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT119DEC),
                 PointRadius = 1,
-                BorderWidth = 28,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -505,7 +505,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT120DEC),
                 PointRadius = 1,
-                BorderWidth = 29,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -517,7 +517,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT121DEC),
                 PointRadius = 1,
-                BorderWidth = 30,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -529,7 +529,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT122DEC),
                 PointRadius = 1,
-                BorderWidth = 31,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -541,7 +541,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT123DEC),
                 PointRadius = 1,
-                BorderWidth = 32,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -553,7 +553,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT124DEC),
                 PointRadius = 1,
-                BorderWidth = 33,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -565,7 +565,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT125DEC),
                 PointRadius = 1,
-                BorderWidth = 34,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -577,7 +577,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT126DEC),
                 PointRadius = 1,
-                BorderWidth = 35,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -589,7 +589,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT127DEC),
                 PointRadius = 1,
-                BorderWidth = 36,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -601,7 +601,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT128DEC),
                 PointRadius = 1,
-                BorderWidth = 37,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -613,7 +613,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT129DEC),
                 PointRadius = 1,
-                BorderWidth = 38,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -625,7 +625,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT130DEC),
                 PointRadius = 1,
-                BorderWidth = 39,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -637,7 +637,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT131DEC),
                 PointRadius = 1,
-                BorderWidth = 40,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -649,7 +649,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT132DEC),
                 PointRadius = 1,
-                BorderWidth = 41,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -661,7 +661,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT133DEC),
                 PointRadius = 1,
-                BorderWidth = 42,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -673,7 +673,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT134DEC),
                 PointRadius = 1,
-                BorderWidth = 43,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -685,7 +685,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT135DEC),
                 PointRadius = 1,
-                BorderWidth = 44,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -697,7 +697,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT136DEC),
                 PointRadius = 1,
-                BorderWidth = 45,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -709,7 +709,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT137DEC),
                 PointRadius = 1,
-                BorderWidth = 46,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -721,7 +721,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT138DEC),
                 PointRadius = 1,
-                BorderWidth = 47,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -733,7 +733,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT139DEC),
                 PointRadius = 1,
-                BorderWidth = 48,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -745,7 +745,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT140DEC),
                 PointRadius = 1,
-                BorderWidth = 49,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -757,7 +757,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT141DEC),
                 PointRadius = 1,
-                BorderWidth = 50,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -769,7 +769,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT142DEC),
                 PointRadius = 1,
-                BorderWidth = 51,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -781,7 +781,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT143DEC),
                 PointRadius = 1,
-                BorderWidth = 52,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -793,7 +793,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT144DEC),
                 PointRadius = 1,
-                BorderWidth = 53,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -805,7 +805,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT145DEC),
                 PointRadius = 1,
-                BorderWidth = 54,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -817,7 +817,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT146DEC),
                 PointRadius = 1,
-                BorderWidth = 55,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -829,7 +829,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT147DEC),
                 PointRadius = 1,
-                BorderWidth = 56,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -841,7 +841,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT148DEC),
                 PointRadius = 1,
-                BorderWidth = 57,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -853,7 +853,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT149DEC),
                 PointRadius = 1,
-                BorderWidth = 58,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -865,7 +865,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT150DEC),
                 PointRadius = 1,
-                BorderWidth = 59,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -877,7 +877,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT151DEC),
                 PointRadius = 1,
-                BorderWidth = 60,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -889,7 +889,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT152DEC),
                 PointRadius = 1,
-                BorderWidth = 61,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -901,7 +901,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT153DEC),
                 PointRadius = 1,
-                BorderWidth = 62,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -913,7 +913,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT154DEC),
                 PointRadius = 1,
-                BorderWidth = 63,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -925,7 +925,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT155DEC),
                 PointRadius = 1,
-                BorderWidth = 64,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -937,7 +937,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT156DEC),
                 PointRadius = 1,
-                BorderWidth = 65,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -949,7 +949,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT157DEC),
                 PointRadius = 1,
-                BorderWidth = 66,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -961,7 +961,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT158DEC),
                 PointRadius = 1,
-                BorderWidth = 67,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -973,7 +973,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT159DEC),
                 PointRadius = 1,
-                BorderWidth = 68,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -985,7 +985,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT160DEC),
                 PointRadius = 1,
-                BorderWidth = 69,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -997,7 +997,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT161DEC),
                 PointRadius = 1,
-                BorderWidth = 70,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -1009,7 +1009,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT162DEC),
                 PointRadius = 1,
-                BorderWidth = 71,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -1021,7 +1021,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT163DEC),
                 PointRadius = 1,
-                BorderWidth = 72,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -1033,7 +1033,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT164DEC),
                 PointRadius = 1,
-                BorderWidth = 73,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -1045,7 +1045,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT165DEC),
                 PointRadius = 1,
-                BorderWidth = 74,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -1057,7 +1057,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT166DEC),
                 PointRadius = 1,
-                BorderWidth = 75,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -1069,7 +1069,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT167DEC),
                 PointRadius = 1,
-                BorderWidth = 76,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -1081,7 +1081,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT168DEC),
                 PointRadius = 1,
-                BorderWidth = 77,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -1093,7 +1093,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT169DEC),
                 PointRadius = 1,
-                BorderWidth = 78,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -1105,7 +1105,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT170DEC),
                 PointRadius = 1,
-                BorderWidth = 79,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -1117,7 +1117,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT171DEC),
                 PointRadius = 1,
-                BorderWidth = 80,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -1129,7 +1129,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT172DEC),
                 PointRadius = 1,
-                BorderWidth = 81,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -1141,7 +1141,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT173DEC),
                 PointRadius = 1,
-                BorderWidth = 82,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -1153,7 +1153,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT174DEC),
                 PointRadius = 1,
-                BorderWidth = 83,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -1165,7 +1165,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT175DEC),
                 PointRadius = 1,
-                BorderWidth = 84,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -1177,7 +1177,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT176DEC),
                 PointRadius = 1,
-                BorderWidth = 85,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -1189,7 +1189,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT177DEC),
                 PointRadius = 1,
-                BorderWidth = 86,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -1201,7 +1201,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT178DEC),
                 PointRadius = 1,
-                BorderWidth = 87,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -1213,7 +1213,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT179DEC),
                 PointRadius = 1,
-                BorderWidth = 88,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -1225,7 +1225,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT180DEC),
                 PointRadius = 1,
-                BorderWidth = 89,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -1237,7 +1237,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT181DEC),
                 PointRadius = 1,
-                BorderWidth = 90,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -1249,7 +1249,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT182DEC),
                 PointRadius = 1,
-                BorderWidth = 91,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -1261,7 +1261,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT183DEC),
                 PointRadius = 1,
-                BorderWidth = 92,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -1273,7 +1273,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT184DEC),
                 PointRadius = 1,
-                BorderWidth = 93,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -1285,7 +1285,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT185DEC),
                 PointRadius = 1,
-                BorderWidth = 94,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
@@ -1297,7 +1297,7 @@ public partial class Rs4222v3v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT186DEC),
                 PointRadius = 1,
-                BorderWidth = 95,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }

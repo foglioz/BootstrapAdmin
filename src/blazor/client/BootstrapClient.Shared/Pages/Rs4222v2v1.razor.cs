@@ -482,7 +482,7 @@ public partial class Rs4222v2v1 : IDisposable
 
                 Data = data.Select(i => (object)i.TMT123DEC),
                 PointRadius = 1,
-                BorderWidth = 27,
+                BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
