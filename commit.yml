@@ -2,13 +2,22 @@
 branches: {
   }
 fileChange:
-  /.github:
-    newFile: !uuid '4ec770145b3e5705a507714d7574128fb29c5acd'
-    oldFile: !uuid 'f3f8d769641ffe76b7e67de99a40d94ea194ae20'
-  /.github/FUNDING.yml:
-    newFile: !uuid 'd5fcec3efd862ade05339f45e5a1b6e523bd19ce'
-    oldFile: !uuid '39a85dfba3f8ea72c94f9ebeff970269e6750374'
-gitCommitId: !uuid '192069082ea0981d03c8ef8ceaf06d87aae626fb'
+  /src:
+    newFile: !uuid '683ebb49b3f61d24445028bb1a67755552fd3d86'
+    oldFile: !uuid '17562cd8668c8ab5398729d081d0b8d82b6f3d73'
+  /src/blazor:
+    newFile: !uuid '5c8c348d91f0509baa269876ad38502295807416'
+    oldFile: !uuid '41f9f0cff385c4700ce89dfc57b0584583a08420'
+  /src/blazor/client:
+    newFile: !uuid '55bd6983c619f656e256489f6ff60c36181a2e5c'
+    oldFile: !uuid '6dec5c34ac12f7948760f75b71c1a75f06dd5256'
+  /src/blazor/client/BootstrapClient.DataAccess:
+    newFile: !uuid 'eea9127cbf746a4107556ba6fd7a8dd9ff4ccf02'
+    oldFile: !uuid 'ca4ad1feb18ad56791ea14c107d67facbe5d54c7'
+  /src/blazor/client/BootstrapClient.DataAccess/BootstrapClient.DataAccess.PetaPoco.csproj:
+    newFile: !uuid '4c7efc84159d7169ceefc1923b243a27b101f078'
+    oldFile: !uuid '29f804e5b4c9424c238db92cd17ec5718d348bf2'
+gitCommitId: !uuid 'c604319ee483cbacd09f20b1cf9934bc68302b48'
 renames: {
   }
-revisionId: 3055
+revisionId: 3056
