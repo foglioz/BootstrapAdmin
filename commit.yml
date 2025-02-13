@@ -3,30 +3,27 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid 'adb6dc665b1b342171f621c4753c43467b0b1374'
-    oldFile: !uuid '597dc9a48e8bd1100b90c90c93af017125aea247'
+    newFile: !uuid 'f00b7d50fb4bf7c12feab2d571de7ea56f8e16ad'
+    oldFile: !uuid 'adb6dc665b1b342171f621c4753c43467b0b1374'
   /src/blazor:
-    newFile: !uuid '7c4915aa986aecc9604734ab529dcded53608ba2'
-    oldFile: !uuid 'eede30f36520235971869219250860140d5f2ed7'
+    newFile: !uuid 'b599a959ffecf4b74eef428e2efa2f22dffcd319'
+    oldFile: !uuid '7c4915aa986aecc9604734ab529dcded53608ba2'
   /src/blazor/client:
-    newFile: !uuid 'ebe3d8c35704c029824b8dbba3f94d9f3721aaf3'
-    oldFile: !uuid '55bd6983c619f656e256489f6ff60c36181a2e5c'
+    newFile: !uuid '2294ca3d08492cac087fca53d1465f30beba5a3d'
+    oldFile: !uuid 'ebe3d8c35704c029824b8dbba3f94d9f3721aaf3'
   /src/blazor/client/BootstrapClient.Shared:
-    newFile: !uuid '5d0b25dbecbc4f1bc61e646bb2ad90cc1a18ace6'
-    oldFile: !uuid 'edcd75dd06343ba756531788464a351ccd328019'
+    newFile: !uuid 'd03e2441cb2e87b15f636a7816d132463e47fe0d'
+    oldFile: !uuid '5d0b25dbecbc4f1bc61e646bb2ad90cc1a18ace6'
   /src/blazor/client/BootstrapClient.Shared/wwwroot:
-    newFile: !uuid 'd4a7568e847a46ea5fb2cdd544fcacd7de72cb45'
-    oldFile: !uuid '4892c43c0e6a41934eced9c8cacf0f865bebb14a'
-  /src/blazor/client/BootstrapClient.Shared/wwwroot/images:
-    newFile: !uuid 'c65ef19856b09bc23c1120bda2b18792cc067075'
-    oldFile: !uuid 'b67f799eec48b3aa22e4f7d5ced024df3568334a'
-  /src/blazor/client/BootstrapClient.Shared/wwwroot/images/brand.png:
-    newFile: null
-    oldFile: !uuid '05a4ed7ff621451c62c2c09a17d6ce0fee48c911'
-  /src/blazor/client/BootstrapClient.Shared/wwwroot/images/logo.png:
-    newFile: !uuid '9c6715af9e0f3da913d716ec52539d8098e0f4dd'
-    oldFile: null
-gitCommitId: !uuid '54fbb47d0ea8bd78ea2a0d451c31fb1989e4b73c'
+    newFile: !uuid '5856c03f530411ad128bef4cceb5fed1ec0c5d65'
+    oldFile: !uuid 'd4a7568e847a46ea5fb2cdd544fcacd7de72cb45'
+  /src/blazor/client/BootstrapClient.Shared/wwwroot/css:
+    newFile: !uuid '7ddcee3629b9bba7dc1e79f597646b9c3b70c951'
+    oldFile: !uuid '6e438554996bddec5908d4e52c5dd25c7145ceb4'
+  /src/blazor/client/BootstrapClient.Shared/wwwroot/css/site.css:
+    newFile: !uuid '1b693befe0d4d50a4fc6091cd749458042d10629'
+    oldFile: !uuid '2a30fe3b34cdfa78d0e94659d5ad1cfe1b59747c'
+gitCommitId: !uuid '5329a269b23c1dc53c01277c60ed8e111e8ac417'
 renames: {
   }
-revisionId: 3058
+revisionId: 3059
