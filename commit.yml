@@ -3,24 +3,30 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid '597dc9a48e8bd1100b90c90c93af017125aea247'
-    oldFile: !uuid '683ebb49b3f61d24445028bb1a67755552fd3d86'
+    newFile: !uuid 'adb6dc665b1b342171f621c4753c43467b0b1374'
+    oldFile: !uuid '597dc9a48e8bd1100b90c90c93af017125aea247'
   /src/blazor:
-    newFile: !uuid 'eede30f36520235971869219250860140d5f2ed7'
-    oldFile: !uuid '5c8c348d91f0509baa269876ad38502295807416'
-  /src/blazor/admin:
-    newFile: !uuid '6b12de3605b326dceadef5e11d3ba703353f2712'
-    oldFile: !uuid '18fa6166ae853fef59f0d842a3889945683e75b4'
-  /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco:
-    newFile: !uuid 'aa6fd58f9f4bd669f75585a08f21ef8f6304d099'
-    oldFile: !uuid '8898a56d7d159b4b2d98aced781d67dc634423b7'
-  /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco/Services:
-    newFile: !uuid '44578c7e8afa3576112649381de695ef98e967b8'
-    oldFile: !uuid '60b90fd689966091ff3f78b0a8698ee1cf525d32'
-  /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco/Services/UserService.cs:
-    newFile: !uuid '4c0edcc173d93bedb411135bebf7f3236cbf796a'
-    oldFile: !uuid '396298434e7b36ceef8b19c29fff4f3851d9d2a7'
-gitCommitId: !uuid 'f5cd70e24a58dce75ae7bdef2c9f5a34fc8f5f36'
+    newFile: !uuid '7c4915aa986aecc9604734ab529dcded53608ba2'
+    oldFile: !uuid 'eede30f36520235971869219250860140d5f2ed7'
+  /src/blazor/client:
+    newFile: !uuid 'ebe3d8c35704c029824b8dbba3f94d9f3721aaf3'
+    oldFile: !uuid '55bd6983c619f656e256489f6ff60c36181a2e5c'
+  /src/blazor/client/BootstrapClient.Shared:
+    newFile: !uuid '5d0b25dbecbc4f1bc61e646bb2ad90cc1a18ace6'
+    oldFile: !uuid 'edcd75dd06343ba756531788464a351ccd328019'
+  /src/blazor/client/BootstrapClient.Shared/wwwroot:
+    newFile: !uuid 'd4a7568e847a46ea5fb2cdd544fcacd7de72cb45'
+    oldFile: !uuid '4892c43c0e6a41934eced9c8cacf0f865bebb14a'
+  /src/blazor/client/BootstrapClient.Shared/wwwroot/images:
+    newFile: !uuid 'c65ef19856b09bc23c1120bda2b18792cc067075'
+    oldFile: !uuid 'b67f799eec48b3aa22e4f7d5ced024df3568334a'
+  /src/blazor/client/BootstrapClient.Shared/wwwroot/images/brand.png:
+    newFile: null
+    oldFile: !uuid '05a4ed7ff621451c62c2c09a17d6ce0fee48c911'
+  /src/blazor/client/BootstrapClient.Shared/wwwroot/images/logo.png:
+    newFile: !uuid '9c6715af9e0f3da913d716ec52539d8098e0f4dd'
+    oldFile: null
+gitCommitId: !uuid '54fbb47d0ea8bd78ea2a0d451c31fb1989e4b73c'
 renames: {
   }
-revisionId: 3057
+revisionId: 3058
