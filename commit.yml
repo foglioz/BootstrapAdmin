@@ -3,27 +3,24 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid '14257dbbd54ecf1310d8728c50d9c2d401b1138d'
-    oldFile: !uuid '30da4f9b59b342994a29f04c21f4a919159b8830'
+    newFile: !uuid '55af48d5da3d4ee96ba518a54cf62f9ea81d34d0'
+    oldFile: !uuid '14257dbbd54ecf1310d8728c50d9c2d401b1138d'
   /src/blazor:
-    newFile: !uuid 'b6034a3d391499d2a7d4902b60bbcffab2e67154'
-    oldFile: !uuid '45a8fd88e2b575cb9cc1523fe9105d775c68175e'
+    newFile: !uuid '108be2085258b4c082173a9185efb11ccc1c4b68'
+    oldFile: !uuid 'b6034a3d391499d2a7d4902b60bbcffab2e67154'
   /src/blazor/admin:
-    newFile: !uuid 'fb7483e498e4d9d34af62d283edd263aee3b976d'
-    oldFile: !uuid '364a830dc8f2258b4ac944fcc8915944eb0ae873'
-  /src/blazor/admin/BootstrapAdmin.Web:
-    newFile: !uuid '9f89afc6a00d87cf34f5ae1af82bae426c522608'
-    oldFile: !uuid '2e810db7a2b4d1d288a89dc60144bbeb83341bd9'
-  /src/blazor/admin/BootstrapAdmin.Web/wwwroot:
-    newFile: !uuid 'c6522973dae8ff700419502679247f1d3425dbe8'
-    oldFile: !uuid '1676b472084ab593a214136f7ad6a8fad471af1e'
-  /src/blazor/admin/BootstrapAdmin.Web/wwwroot/css:
-    newFile: !uuid '44e8c3a6d934757d53d12efddbb349315623e68f'
-    oldFile: !uuid '12df698d45b5e828c071e3dbe9ccfe99ea1ca860'
-  /src/blazor/admin/BootstrapAdmin.Web/wwwroot/css/site.css:
-    newFile: !uuid 'd485c26a11388c6b9462d5ed199fb00425adbeb1'
-    oldFile: !uuid 'a06975571d68fab6f73cc1fe3b4eddc1595124b3'
-gitCommitId: !uuid 'a84445f0e1bf7309c50d27026cdf667f32d97575'
+    newFile: !uuid 'b39176cda49ea5fe669737b08b6b1569b73d75af'
+    oldFile: !uuid 'fb7483e498e4d9d34af62d283edd263aee3b976d'
+  /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco:
+    newFile: !uuid 'e21f626982bb7ee976c848f8bf2b64c5b72bdc04'
+    oldFile: !uuid '31612ffcc6bf8d2bbfecf7c46e6e32cb6cd42b1f'
+  /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco/Services:
+    newFile: !uuid 'ede3746be05c5ec36256023d157f216c8081d25e'
+    oldFile: !uuid '44578c7e8afa3576112649381de695ef98e967b8'
+  /src/blazor/admin/BootstrapAdmin.DataAccess.PetaPoco/Services/UserService.cs:
+    newFile: !uuid '3887348e27cd0e25eb9c73e78cb0914274b61199'
+    oldFile: !uuid '4c0edcc173d93bedb411135bebf7f3236cbf796a'
+gitCommitId: !uuid '329f55903cbbd761a5caa2f07561339f280b9e54'
 renames: {
   }
-revisionId: 3066
+revisionId: 3067
