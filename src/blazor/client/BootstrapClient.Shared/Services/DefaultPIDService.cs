@@ -379,7 +379,7 @@ class DefaultPIDService(
 
         SampleTcpClientService.SetSampleInterval(SetCycleValue);
 
-        _initializedCurrent = 0.03;//初始默认值电流
+        _initializedCurrent = 0.04;//初始默认值电流
         Ckbd1Service.Truncate1();//初始化曲线历史数据
 
         // 开始计算
@@ -500,9 +500,9 @@ class DefaultPIDService(
             PIDOption = xzcs,//传感器名字
             PIDOptionCurrentValue = $"{pidcv}",
             BDMBYL = item.TarKpa,
-            KP= item.PIDKP,
-            KI= item.PIDKI,
-            KD= item.PIDKD,
+            KP = item.PIDKP,
+            KI = item.PIDKI,
+            KD = item.PIDKD,
             GYKP = sampleValue.Pressure,
             DYKP1 = $"{udpDeviceValue.LowPressure1}",
             DYKP2 = udpDeviceValue.LowPressure2,

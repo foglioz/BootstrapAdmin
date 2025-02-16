@@ -9,6 +9,7 @@ using BootstrapClient.Web.Shared.Services;
 using Microsoft.AspNetCore;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Options;
 
 namespace BootstrapClient.Web.Shared.Shared;
@@ -84,6 +85,9 @@ public sealed partial class MainLayout
     [NotNull]
     private IOptionsMonitor<BootstrapAdminAuthenticationOptions>? Options { get; set; }
 
+    [Inject, NotNull]
+    private IStringLocalizer<MainLayout>? Localizer { get; set; }
+
     /// <summary>
     /// <inheritdoc/>
     /// </summary>
@@ -132,7 +136,7 @@ public sealed partial class MainLayout
 
                 Title = DictsService.GetWebTitle(Context.AppId);
                 Footer = DictsService.GetWebFooter(Context.AppId);
-                MenuItems = NavigationsService.GetMenus(userName).Where(i => i.Application == Context.AppId).ToMenus();
+                MenuItems = NavigationsService.GetMenus(userName).Where(i => i.Application == Context.AppId).ToMenus(Localizer);
             }
         }
     }

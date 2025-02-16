@@ -292,6 +292,19 @@ public partial class Can6v5v1 : IDisposable
                 ShowPointStyle = false
             });
         }
+        else if (lname == "TMT107_0DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.TMT107_0DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+
         else if (lname == "TMT107DEC")
         {
             ds.Data.Add(new ChartDataset()

@@ -93,4 +93,9 @@ public class Rs4227v2Entity : IRs4227vEntity
     /// </summary>
     public int Delay { get; set; }
 
+    /// <summary>
+    /// 
+    /// </summary>
+    [NotNull]
+    public string? FHSJ { get; set; }
 }

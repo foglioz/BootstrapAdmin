@@ -114,7 +114,12 @@ public class Rs422gddzcszrbt1v2Entity
     public int? XYID { get; set; }
 
 
-
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "指令返回时间")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? FHSJ { get; set; }
 
 
 

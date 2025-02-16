@@ -5,6 +5,7 @@
 using BootstrapClient.DataAccess.Models;
 using BootstrapBlazor.Components;
 using Microsoft.AspNetCore.Components.Routing;
+using Microsoft.Extensions.Localization;
 
 namespace BootstrapClient.Web.Shared.Extensions;
 
@@ -17,12 +18,13 @@ public static class MenuExtensions
     /// 
     /// </summary>
     /// <param name="menu"></param>
+    /// <param name="localizer"></param>
     /// <returns></returns>
-    public static MenuItem Parse(this Navigation menu)
+    public static MenuItem Parse(this Navigation menu, IStringLocalizer localizer)
     {
         return new()
         {
-            Text = menu.Name,
+            Text = localizer[menu.Name],
             Url = menu.Url.Replace("~", ""),
             Icon = menu.Icon,
             Match = NavLinkMatch.All,
@@ -36,33 +38,34 @@ public static class MenuExtensions
     /// 获取前台菜单
     /// </summary>
     /// <returns></returns>
-    public static IEnumerable<MenuItem> ToMenus(this IEnumerable<Navigation> navigations)
+    public static IEnumerable<MenuItem> ToMenus(this IEnumerable<Navigation> navigations, IStringLocalizer localizer)
     {
         var menus = navigations.Where(m => m.IsResource == 0);
-        return CascadeMenus(menus);
+        return CascadeMenus(menus, localizer);
     }
 
     /// <summary>
     /// 获得带层次关系的菜单集合
     /// </summary>
     /// <param name="navigations">未层次化菜单集合</param>
+    /// <param name="localizer"></param>
     /// <returns>带层次化的菜单集合</returns>
-    public static IEnumerable<MenuItem> CascadeMenus(IEnumerable<Navigation> navigations)
+    public static IEnumerable<MenuItem> CascadeMenus(IEnumerable<Navigation> navigations, IStringLocalizer localizer)
     {
         var root = navigations.Where(m => m.ParentId == "0")
                         .OrderBy(m => m.Category).ThenBy(m => m.Application).ThenBy(m => m.Order)
-                        .Select(m => m.Parse())
+                        .Select(m => m.Parse(localizer))
                         .ToList();
-        CascadeMenus(navigations, root);
+        CascadeMenus(navigations, root, localizer);
         return root;
     }
 
-    private static void CascadeMenus(IEnumerable<Navigation> navigations, List<MenuItem> level)
+    private static void CascadeMenus(IEnumerable<Navigation> navigations, List<MenuItem> level, IStringLocalizer localizer)
     {
         level.ForEach(m =>
         {
-            m.Items = navigations.Where(sub => sub.ParentId == m.Id).OrderBy(sub => sub.Order).Select(sub => sub.Parse()).ToList();
-            CascadeMenus(navigations, m.Items.ToList());
+            m.Items = navigations.Where(sub => sub.ParentId == m.Id).OrderBy(sub => sub.Order).Select(sub => sub.Parse(localizer)).ToList();
+            CascadeMenus(navigations, m.Items.ToList(), localizer);
         });
     }
 }

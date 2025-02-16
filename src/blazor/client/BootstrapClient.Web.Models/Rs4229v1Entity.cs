@@ -192,9 +192,16 @@ public class Rs4229v1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "指令返回")]
+    [Display(Name = "指令返回长度")]
     [AutoGenerateColumn(Sortable = true)]
     public string? FHCD { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "指令返回时间")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? FHSJ { get; set; }
+
     /// <summary>
     /// 获得/设置 Name
     /// </summary>

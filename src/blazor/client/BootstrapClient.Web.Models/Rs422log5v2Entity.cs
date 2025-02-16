@@ -654,19 +654,27 @@ public class Rs422log5v2Entity
     /// </summary>
     [Display(Name = "目标流量阶梯步长")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT5100 { get; set; }
+    public string? TMT600 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "励磁校正系数")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT5101 { get; set; }
+    public string? TMT601 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "阴极加热电压故障阈值")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT5102 { get; set; }
+    public string? TMT602 { get; set; }
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "阴极点火电压")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT603 { get; set; }
+
     /// <summary>
     /// 获得/设置 Name
     /// </summary>

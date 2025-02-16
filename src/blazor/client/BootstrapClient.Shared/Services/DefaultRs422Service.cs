@@ -159,11 +159,16 @@ class DefaultRs422Service : IRs422Service, IDisposable
     //协议初始值
     private string _xybh = "";
 
+    //协议初始值
+    private string _fhsj = "0";
 
 
-    public async Task ConnectAsync(Rs422lanpz1Entity item, string xybh)
+
+    public async Task ConnectAsync(Rs422lanpz1Entity item, string xybh, string fhsj)
     {
         _xybh = xybh;
+        _fhsj = fhsj;
+
         var (Client, Item) = _clients.GetOrAdd($"{item.RS422IP}:{item.RS422PORT}", key => (new DefaultTcpClientService(_logger), item));
         if (!Client.IsConnected)
         {
@@ -318,25 +323,13 @@ class DefaultRs422Service : IRs422Service, IDisposable
             if (item.FHCD > 0)
             {
                 var fsid = _xybh;
-
-                if (fsid == "2")
-                {
-                    await Task.Delay(150); //对有返回的数据增加等待
-                }
-                else
-                {
-                    await Task.Delay(50);
-                }
-
+                int fhsj = int.Parse(_fhsj);
+                await Task.Delay(fhsj); //对有返回的数据增加等待                
                 var receiveData = client.ReadExactly(item.FHCD);
                 var zldh = "";
                 TimeoutCount = client.TimeoutCount;
                 var apidysz = "";
 
-                //var receiveData = await client.Receive(d =>
-                //{
-                //    return d.Length < item.FHCD ? -1 : item.FHCD;
-                //}, CancellationToken.None);
 
                 //解包
 
@@ -1668,10 +1661,11 @@ class DefaultRs422Service : IRs422Service, IDisposable
                 log.TMT597 = Rs4224v2Items[100].GCZ;
                 log.TMT598 = Rs4224v2Items[101].GCZ;
                 log.TMT599 = Rs4224v2Items[102].GCZ;
-                log.TMT5100 = Rs4224v2Items[103].GCZ;
-                log.TMT5101 = Rs4224v2Items[104].GCZ;
-                log.TMT5102 = Rs4224v2Items[105].GCZ;
-                log.TMT0000 = Rs4224v2Items[106].GCZ;
+                log.TMT600 = Rs4224v2Items[103].GCZ;
+                log.TMT601 = Rs4224v2Items[104].GCZ;
+                log.TMT602 = Rs4224v2Items[105].GCZ;
+                log.TMT603 = Rs4224v2Items[106].GCZ;
+                log.TMT0000 = Rs4224v2Items[107].GCZ;
 
 
 

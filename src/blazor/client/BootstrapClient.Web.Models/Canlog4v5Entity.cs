@@ -88,7 +88,7 @@ public class Canlog4v5Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "电磁阀开关次数")]
+    [Display(Name = "压传常值故障诊断时间限")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT305 { get; set; }
     /// <summary>
@@ -100,13 +100,13 @@ public class Canlog4v5Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "电磁阀1bangbang关闭时间")]
+    [Display(Name = "比例阀开环控制电流增量值")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT307 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "自锁阀开启时间")]
+    [Display(Name = "阴极加热电流系数")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT308 { get; set; }
     /// <summary>
@@ -118,7 +118,7 @@ public class Canlog4v5Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "电磁阀1bangbang开启时间")]
+    [Display(Name = "压力传感器最大测量范围")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT310 { get; set; }
     /// <summary>
@@ -130,19 +130,19 @@ public class Canlog4v5Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "自锁阀关闭时间ms")]
+    [Display(Name = "保留")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT312 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "保留")]
+    [Display(Name = "比例阀输出电流上限阈值")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT313 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "是否允许自锁阀参与bangbang控制")]
+    [Display(Name = "心跳信号周期时间（整秒）")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT314 { get; set; }
     /// <summary>

@@ -93,4 +93,10 @@ public class Rs422Updata1Entity : IRs4227vEntity
     /// 
     /// </summary>
     public bool RS422MODE { get; set; }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    [NotNull]
+    public string? FHSJ { get; set; }
 }

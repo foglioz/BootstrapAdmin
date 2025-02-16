@@ -91,13 +91,13 @@ public class Canlog5v9Entity
     /// </summary>
     [Display(Name = "主备阴极累计工作时间切换阈值")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT399 { get; set; }
+    public string? TMT530 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "下游管路除气预处理时间")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT398 { get; set; }
+    public string? TMT531 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
@@ -511,19 +511,19 @@ public class Canlog5v9Entity
     /// </summary>
     [Display(Name = "目标流量阶梯步长")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT397 { get; set; }
+    public string? TMT532 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "励磁校正系数")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT396 { get; set; }
+    public string? TMT533 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "阴极加热电压故障阈值")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT395 { get; set; }
+    public string? TMT534 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>

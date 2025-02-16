@@ -25,12 +25,13 @@ public class Canlog1v7v1SearchModel : ITableSearchModel
     public string? ID { get; set; }
 
 
+
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "时间戳")]
     [AutoGenerateColumn(Sortable = true)]
-    public DateTime TIME { get; set; }
+    public DateTimeRangeValue Time { get; set; }
 
     /// <summary>
     /// 获得/设置 Name
@@ -58,11 +59,19 @@ public class Canlog1v7v1SearchModel : ITableSearchModel
     {
         var ret = new List<IFilterAction>();
 
-        if (!string.IsNullOrEmpty(APID_0001))
+        if (!string.IsNullOrEmpty(ID))
         {
-            ret.Add(new SearchFilterAction(nameof(Canlog1v7v1Entity.APID_0001), APID_0001));
+            ret.Add(new SearchFilterAction(nameof(Canlog1v7v1Entity.ID), ID));
+        }
+        if (Time.Start > DateTime.MinValue)
+        {
+            ret.Add(new SearchFilterAction(nameof(Canlog1v7v1Entity.Time), Time.Start, FilterAction.GreaterThanOrEqual));
         }
 
+        if (Time.End > DateTime.MinValue)
+        {
+            ret.Add(new SearchFilterAction(nameof(Canlog1v7v1Entity.Time), Time.End, FilterAction.LessThanOrEqual));
+        }
 
 
 
@@ -76,8 +85,13 @@ public class Canlog1v7v1SearchModel : ITableSearchModel
     public void Reset()
     {
 
-        APID_0001 = null;
+        ID = null;
 
+        Time = new DateTimeRangeValue
+        {
+            Start = DateTime.Now.AddDays(-1),
+            End = DateTime.Now
+        };
 
 
     }

@@ -321,7 +321,7 @@ public class Canlog1v5v1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 保留")]
+    [Display(Name = " 黑盒使能/屏蔽")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT044 { get; set; }
     /// <summary>
@@ -766,7 +766,7 @@ public class Canlog1v5v1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 保留")]
+    [Display(Name = "黑盒使能/屏蔽")]
     [AutoGenerateColumn(Sortable = true)]
     public decimal TMT044DEC { get; set; }
     /// <summary>

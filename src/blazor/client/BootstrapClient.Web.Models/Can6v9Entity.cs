@@ -23,9 +23,16 @@ public class Can6v9Entity
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "参数代号")]
-    [AutoGenerateColumn(Sortable = true)]
+    [AutoGenerateColumn(Sortable = true, Visible = false)]
     [NotNull]
     public string? CSDH { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "参数代号")]
+    [AutoGenerateColumn(Sortable = true)]
+    [NotNull]
+    public string? CSDH2 { get; set; }
 
 
     /// <summary>

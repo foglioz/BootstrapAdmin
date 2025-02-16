@@ -203,6 +203,12 @@ public class Rs4227v1Entity : IRs4227vEntity
     /// <summary>
     /// 
     /// </summary>
+    [NotNull]
+    public string? FHSJ { get; set; }
+
+    /// <summary>
+    /// 
+    /// </summary>
     public int LXJG { get; set; }
     /// <summary>
     /// 
@@ -229,6 +235,12 @@ public interface IRs4227vEntity
     /// 获得/设置 Name
     /// </summary>
     int FHCD { get; set; }
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [NotNull]
+    string? FHSJ { get; set; }
 
     /// <summary>
     /// 获得/设置 Name

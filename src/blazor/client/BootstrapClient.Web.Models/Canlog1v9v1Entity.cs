@@ -283,13 +283,13 @@ public class Canlog1v9v1Entity
     /// </summary>
     [Display(Name = "比例阀P1回采控制电流")]
     [AutoGenerateColumn(Sortable = true)]
-    public decimal? TMT018 { get; set; }
+    public decimal? TMT019 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "触持电压")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT019 { get; set; }
+    public decimal? TMT018 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
@@ -865,13 +865,13 @@ public class Canlog1v9v1Entity
     /// </summary>
     [Display(Name = "比例阀P1回采控制电流")]
     [AutoGenerateColumn(Sortable = true)]
-    public decimal TMT018DEC { get; set; }
+    public decimal TMT019DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "触持电压")]
     [AutoGenerateColumn(Sortable = true)]
-    public decimal TMT019DEC { get; set; }
+    public decimal TMT018DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>

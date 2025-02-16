@@ -192,7 +192,7 @@ public partial class Rs4227v1
 
     private async Task OnClickStartButton(Rs422lanpz1Entity item) //连接串口
     {
-        await Rs422Service.ConnectAsync(item, _selectedRs422daItem.Value);
+        await Rs422Service.ConnectAsync(item, _selectedRs422daItem.Value, _currentItem?.FHSJ ?? "0");
         _rs422Running = true;
     }
 

@@ -100,7 +100,14 @@ public class Canlog2v5v1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "外部复位计数器及app运行标志")]
+    [Display(Name = "外部复位引脚复位计数")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT107_0 { get; set; }
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "app运行标志")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT107 { get; set; }
     /// <summary>
@@ -472,7 +479,7 @@ public class Canlog2v5v1Entity
 
 
 
-    
+
 
 
     /// <summary>
@@ -538,7 +545,14 @@ public class Canlog2v5v1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "三取二内存读取异常计数器")]
+    [Display(Name = "外部复位引脚复位计数")]
+    [AutoGenerateColumn(Sortable = true)]
+    public decimal TMT107_0DEC { get; set; }
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "app运行标志")]
     [AutoGenerateColumn(Sortable = true)]
     public decimal TMT107DEC { get; set; }
     /// <summary>

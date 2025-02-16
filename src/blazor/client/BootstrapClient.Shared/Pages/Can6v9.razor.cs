@@ -161,6 +161,7 @@ public partial class Can6v9
         dt.Columns.Add(new DataColumn("unit", typeof(string)));
         dt.Columns.Add(new DataColumn("alarm_setting", typeof(string)));
         dt.Columns.Add(new DataColumn("description", typeof(string)));
+        dt.Columns.Add(new DataColumn("CSDH2", typeof(string)));
         dt.Columns.Add(new DataColumn("FileName", typeof(string)));
 
         var url1 = fileName.Replace(WebHost.WebRootPath, "").Replace("\\", "/");
@@ -168,7 +169,7 @@ public partial class Can6v9
 
         for (var index = 0; index < rows.Count; index += 1)
         {
-            dt.Rows.Add(rows[index].A, rows[index].B, rows[index].C, rows[index].D, rows[index].E, rows[index].F, rows[index].G, rows[index].H, rows[index].I, rows[index].J, rows[index].K, url1);
+            dt.Rows.Add(rows[index].A, rows[index].B, rows[index].C, rows[index].D, rows[index].E, rows[index].F, rows[index].G, rows[index].H, rows[index].I, rows[index].J, rows[index].K, rows[index].L, url1);
         }
         dt.AcceptChanges();
 
