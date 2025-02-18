@@ -191,19 +191,19 @@ public class Canlog1v7Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "电磁阀SV1加电状态")]
+    [Display(Name = "电磁阀1加电状态")]
     [AutoGenerateColumn(Sortable = true)]
     public string? D4_20_b4 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "电磁阀SV2加电状态")]
+    [Display(Name = "电磁阀2加电状态")]
     [AutoGenerateColumn(Sortable = true)]
     public string? D4_20_b3 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "电磁阀SV3加电状态")]
+    [Display(Name = "电磁阀3加电状态")]
     [AutoGenerateColumn(Sortable = true)]
     public string? D4_20_b2 { get; set; }
     /// <summary>
@@ -245,7 +245,7 @@ public class Canlog1v7Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "触持电压加电状态")]
+    [Display(Name = "触持电源加电状态")]
     [AutoGenerateColumn(Sortable = true)]
     public string? D4_21_b3 { get; set; }
     /// <summary>
@@ -263,7 +263,7 @@ public class Canlog1v7Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "保留")]
+    [Display(Name = "阳极电源复位状态 ")]
     [AutoGenerateColumn(Sortable = true)]
     public string? D4_21_b0 { get; set; }
     /// <summary>
@@ -383,7 +383,7 @@ public class Canlog1v7Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "贮供流量单元使能 / 屏蔽状态")]
+    [Display(Name = "保留")]
     [AutoGenerateColumn(Sortable = true)]
     public string? D4_25_b5 { get; set; }
     /// <summary>
@@ -497,7 +497,7 @@ public class Canlog1v7Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "保留")]
+    [Display(Name = "贮供流量单元使能/屏蔽状态")]
     [AutoGenerateColumn(Sortable = true)]
     public string? D4_27_b0 { get; set; }
     /// <summary>
@@ -709,19 +709,19 @@ public class Canlog1v7Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "电磁阀SV1加电状态")]
+    [Display(Name = "电磁阀1加电状态")]
     [AutoGenerateColumn(Sortable = true)]
     public string? D4_20_b4DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "电磁阀SV2加电状态")]
+    [Display(Name = "电磁阀2加电状态")]
     [AutoGenerateColumn(Sortable = true)]
     public string? D4_20_b3DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "电磁阀SV3加电状态")]
+    [Display(Name = "电磁阀3加电状态")]
     [AutoGenerateColumn(Sortable = true)]
     public string? D4_20_b2DEC { get; set; }
     /// <summary>
@@ -763,7 +763,7 @@ public class Canlog1v7Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "触持电压加电状态")]
+    [Display(Name = "触持电源加电状态")]
     [AutoGenerateColumn(Sortable = true)]
     public string? D4_21_b3DEC { get; set; }
     /// <summary>
@@ -781,7 +781,7 @@ public class Canlog1v7Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "保留")]
+    [Display(Name = "阳极电源复位状态 ")]
     [AutoGenerateColumn(Sortable = true)]
     public string? D4_21_b0DEC { get; set; }
     /// <summary>
@@ -901,7 +901,7 @@ public class Canlog1v7Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "贮供流量单元使能 / 屏蔽状态")]
+    [Display(Name = "保留")]
     [AutoGenerateColumn(Sortable = true)]
     public string? D4_25_b5DEC { get; set; }
     /// <summary>
@@ -1015,7 +1015,7 @@ public class Canlog1v7Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "保留")]
+    [Display(Name = "贮供流量单元使能/屏蔽状态")]
     [AutoGenerateColumn(Sortable = true)]
     public string? D4_27_b0DEC { get; set; }
     /// <summary>

@@ -124,7 +124,7 @@ public class Canlog2v7v1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "低压传感器连续4s数据采集异常")]
+    [Display(Name = "低压传感器连续4sec数据采集异常")]
     [AutoGenerateColumn(Sortable = true)]
     public string? D4_9_b4 { get; set; }
     /// <summary>
@@ -382,13 +382,13 @@ public class Canlog2v7v1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "保留")]
+    [Display(Name = "允许操作boot参数")]
     [AutoGenerateColumn(Sortable = true)]
     public string? D4_15_b0 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "保留")]
+    [Display(Name = "APP程序启动区的设置值")]
     [AutoGenerateColumn(Sortable = true)]
     public string? D4_16 { get; set; }
     /// <summary>
@@ -562,7 +562,7 @@ public class Canlog2v7v1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "低压传感器连续4s数据采集异常")]
+    [Display(Name = "低压传感器连续4sec数据采集异常")]
     [AutoGenerateColumn(Sortable = true)]
     public decimal? D4_9_b4DEC { get; set; }
     /// <summary>
@@ -820,13 +820,13 @@ public class Canlog2v7v1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "保留")]
+    [Display(Name = "允许操作boot参数")]
     [AutoGenerateColumn(Sortable = true)]
     public decimal? D4_15_b0DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "保留")]
+    [Display(Name = "APP程序启动区的设置值")]
     [AutoGenerateColumn(Sortable = true)]
     public decimal? D4_16DEC { get; set; }
     /// <summary>

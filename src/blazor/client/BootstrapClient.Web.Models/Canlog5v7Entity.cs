@@ -131,7 +131,7 @@ public class Canlog5v7Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "阴极点火 / 触持电压加电时间")]
+    [Display(Name = "阴极点火/触持电源加电时间")]
     [AutoGenerateColumn(Sortable = true)]
     public string? D4_13 { get; set; }
     /// <summary>
@@ -155,7 +155,7 @@ public class Canlog5v7Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "点火完毕阴极除气时间（整秒）")]
+    [Display(Name = "点火完毕阴极除气整秒计时器")]
     [AutoGenerateColumn(Sortable = true)]
     public string? D4_17 { get; set; }
     /// <summary>
@@ -275,13 +275,13 @@ public class Canlog5v7Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "电流维持误差门限系数")]
+    [Display(Name = "电流维持误差门限")]
     [AutoGenerateColumn(Sortable = true)]
     public string? D4_37 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "电压维持误差门限系数")]
+    [Display(Name = "电压维持误差门限")]
     [AutoGenerateColumn(Sortable = true)]
     public string? D4_38 { get; set; }
     /// <summary>

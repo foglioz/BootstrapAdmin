@@ -105,25 +105,25 @@ public class Canlog2v7Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "正常点火 / 二次点火            ")]
+    [Display(Name = "正常点火 / 二次点火")]
     [AutoGenerateColumn(Sortable = true)]
     public string? D4_9_b7 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "断电复位                    ")]
+    [Display(Name = "断电复位")]
     [AutoGenerateColumn(Sortable = true)]
     public string? D4_9_b6 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "总线指令复位                ")]
+    [Display(Name = "总线指令复位")]
     [AutoGenerateColumn(Sortable = true)]
     public string? D4_9_b5 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "低压传感器连续4s数据采集异常")]
+    [Display(Name = "低压传感器连续4sec数据采集异常")]
     [AutoGenerateColumn(Sortable = true)]
     public string? D4_9_b4 { get; set; }
     /// <summary>
@@ -153,7 +153,7 @@ public class Canlog2v7Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "低压传感器诊断使能标志  ")]
+    [Display(Name = "低压传感器诊断使能标志")]
     [AutoGenerateColumn(Sortable = true)]
     public string? D4_10_b7 { get; set; }
     /// <summary>
@@ -165,7 +165,7 @@ public class Canlog2v7Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "比例阀固定开环控制使能标志  ")]
+    [Display(Name = "比例阀固定开环控制使能标志")]
     [AutoGenerateColumn(Sortable = true)]
     public string? D4_10_b5 { get; set; }
     /// <summary>
@@ -177,7 +177,7 @@ public class Canlog2v7Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "固定地址注入成功标志  ")]
+    [Display(Name = "固定地址注入成功标志")]
     [AutoGenerateColumn(Sortable = true)]
     public string? D4_10_b3 { get; set; }
     /// <summary>
@@ -381,13 +381,13 @@ public class Canlog2v7Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "保留")]
+    [Display(Name = "允许操作boot参数")]
     [AutoGenerateColumn(Sortable = true)]
     public string? D4_15_b0 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "保留")]
+    [Display(Name = "APP程序启动区的设置值")]
     [AutoGenerateColumn(Sortable = true)]
     public string? D4_16 { get; set; }
     /// <summary>
@@ -561,7 +561,7 @@ public class Canlog2v7Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "低压传感器连续4s数据采集异常")]
+    [Display(Name = "低压传感器连续4sec数据采集异常")]
     [AutoGenerateColumn(Sortable = true)]
     public string? D4_9_b4DEC { get; set; }
     /// <summary>
@@ -819,13 +819,13 @@ public class Canlog2v7Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "保留")]
+    [Display(Name = "允许操作boot参数")]
     [AutoGenerateColumn(Sortable = true)]
     public string? D4_15_b0DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "保留")]
+    [Display(Name = "APP程序启动区的设置值")]
     [AutoGenerateColumn(Sortable = true)]
     public string? D4_16DEC { get; set; }
     /// <summary>
