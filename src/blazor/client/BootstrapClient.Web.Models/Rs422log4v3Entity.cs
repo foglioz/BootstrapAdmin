@@ -129,43 +129,43 @@ public class Rs422log4v3Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "阴极激活1阶段加热时间(阴极0.8A加热时间)")]
+    [Display(Name = "阴极0.8A加热时间")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TCT508 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "阴极激活2阶段加热时间(阴极1.5A加热时间)")]
+    [Display(Name = "阴极1.5A加热时间")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TCT509 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "阴极激活3阶段加热时间(阴极2.0A加热时间)")]
+    [Display(Name = "阴极2.0A加热时间")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TCT510 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "阴极激活4阶段加热时间(阴极2.5A加热时间)")]
+    [Display(Name = "阴极2.5A加热时间")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TCT511 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "阴极激活5阶段加热时间(阴极2.9A加热时间)")]
+    [Display(Name = "阴极2.9A加热时间")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TCT512 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "阴极激活6阶段加热时间(阴极3.2A加热时间)")]
+    [Display(Name = "阴极3.2A加热时间")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TCT513 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "阴极点火加电时间")]
+    [Display(Name = "阴极3.5A加热时间")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TCT514 { get; set; }
     /// <summary>
@@ -537,43 +537,43 @@ public class Rs422log4v3Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "阴极激活1阶段加热电流(阴极加热电流0.8A)")]
+    [Display(Name = "阴极加热电流0.8A")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TCT576 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "阴极激活2阶段加热电流(阴极加热电流1.5A)")]
+    [Display(Name = "阴极加热电流1.5A")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TCT577 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "阴极激活3阶段加热电流(阴极加热电流2.0A)")]
+    [Display(Name = "阴极加热电流2.0A")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TCT578 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "阴极激活4阶段加热电流(阴极加热电流2.5A)")]
+    [Display(Name = "阴极加热电流2.5A")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TCT579 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "阴极激活5阶段加热电流(阴极加热电流2.9A)")]
+    [Display(Name = "阴极加热电流2.9A")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TCT580 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "阴极激活6阶段加热电流(阴极加热电流3.2A)")]
+    [Display(Name = "阴极加热电流3.2A")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TCT581 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "阴极点火加热电流(阴极加热电流3.5A)")]
+    [Display(Name = "阴极加热电流3.5A")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TCT582 { get; set; }
     /// <summary>

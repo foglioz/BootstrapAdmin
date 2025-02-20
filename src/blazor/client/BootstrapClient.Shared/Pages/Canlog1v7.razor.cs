@@ -139,7 +139,7 @@ public partial class Canlog1v7
             };
             await ToastService.Show(option);
 
-            var ret = await ExcelExport.ExportAsync(data, TableCanlog1v7.Columns, $"CANAPIDQ7LOG-{DateTime.Now:yyyyMMddHHmmss}.xlsx");
+            var ret = await ExcelExport.ExportExcelAsync(data, TableCanlog1v7.Columns, $"CANAPIDQ7LOG-{DateTime.Now:yyyyMMddHHmmss}.xlsx");
 
             option = new ToastOption
             {

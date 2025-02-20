@@ -3191,23 +3191,54 @@ class DefaultRs422Service : IRs422Service, IDisposable
 
             }
 
-            //var item = _gzItems.Find(i => i.GZDH == ysz16);
-            //if (item != null)//根据GZDH 参数 对应名称
-            //{
-            //    gcz = item.GZMC;//工字模式名称
-            //}
+           
         }
         else if (cllx == 271)//处理类型16进制 二次点火故障类型
         {
-            var item = _ecItems.Find(i => i.GZDH == ysz16);
-            if (item != null)//根据GZDH 参数 对应名称
+
+            if (xyid == "2")
             {
-                gcz = item.GZMC;//工字模式名称
+
+                var item = _zmItems.Find(i => i.GZDH == ysz16 && i.XYBH == "2");
+
+
+                if (item != null)//根据GZDH 参数 对应名称
+                {
+                    gcz = item.GZMC;//工字模式名称
+                }
+
             }
+            else if (xyid == "3")
+            {
+
+                var item = _zmItems.Find(i => i.GZDH == ysz16 && i.XYBH == "3");
+
+
+                if (item != null)//根据GZDH 参数 对应名称
+                {
+                    gcz = item.GZMC;//工字模式名称
+                }
+
+            }
+
+            else
+            {
+
+                var item = _zmItems.Find(i => i.GZDH == ysz16 && i.XYBH == "1");
+
+
+                if (item != null)//根据GZDH 参数 对应名称
+                {
+                    gcz = item.GZMC;//工字模式名称
+                }
+
+            }
+
+
         }
         else if (cllx == 272)//处理类型16进制 
         {
-            var item = _zmItems.Find(i => i.GZDH == ysz16);
+            var item = _ecItems.Find(i => i.GZDH == ysz16);
             if (item != null)//根据GZDH 参数 对应名称
             {
                 gcz = item.GZMC;//工字模式名称

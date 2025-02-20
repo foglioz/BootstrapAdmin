@@ -274,25 +274,25 @@ public class Rs422log1v3Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "阳极异常1（过流保护退出）")]
+    [Display(Name = "阳极异常1")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT032 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "阳极异常2（点火超时退出）")]
+    [Display(Name = "阳极异常2")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT033 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "压力异常1（数值异常）")]
+    [Display(Name = "压力异常1")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT034 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "压力异常2（常值故障）")]
+    [Display(Name = "压力异常2")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT035 { get; set; }
     /// <summary>

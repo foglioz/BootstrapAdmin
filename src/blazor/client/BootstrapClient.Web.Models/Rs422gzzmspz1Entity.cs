@@ -44,7 +44,12 @@ public class Rs422gzzmspz1Entity
     [Display(Name = "有效性")]
     [AutoGenerateColumn(Sortable = true)]
     public bool YXX { get; set; }
-
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "协议特征码")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? XYBH { get; set; }
 
 
 
