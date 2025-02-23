@@ -587,7 +587,7 @@ public class Rs422log2v3Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "保留")]
+    [Display(Name = "软件版本号")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT184 { get; set; }
     /// <summary>
@@ -599,9 +599,15 @@ public class Rs422log2v3Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "校验和")]
+    [Display(Name = "保留")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT186 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "校验和")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT187 { get; set; }
 
 
 
@@ -1166,7 +1172,7 @@ public class Rs422log2v3Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "保留")]
+    [Display(Name = "软件版本号")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT184DEC { get; set; }
     /// <summary>
@@ -1178,9 +1184,15 @@ public class Rs422log2v3Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "校验和")]
+    [Display(Name = "保留")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT186DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "校验和")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT187DEC { get; set; }
 
 
 

@@ -338,21 +338,37 @@ class DefaultRs422Service : IRs422Service, IDisposable
                     var message = MessageHelper.ConvertToHexString(receiveData.ToArray());
                     //把接收到的数据保存到数据库中
                     var me2 = message.Replace(" ", "");
-                    var id = message[4..8];
+
+                    var id = "0";
+                    if (fsid == "3")
+                    {
+                        id = message[6..11];
+
+                    }
+                    else
+                    {
+
+                        id = message[4..8];
+                    }
+
+
+
+
+
 
                     if (fsid == "3")
                     {
-                        if (id == "0525")
+                        if (id == "05 25")
                         {
 
                             zldh = $"APID_00C0";
                         }
-                        else if (id == "0526")
+                        else if (id == "05 26")
                         {
                             zldh = $"APID_00C1";
 
                         }
-                        else if (id == "0521")
+                        else if (id == "05 21")
                         {
                             zldh = $"APID_00C8";
 
@@ -2807,6 +2823,7 @@ class DefaultRs422Service : IRs422Service, IDisposable
                 log.TMT184 = Rs4222v3Items[92].GCZ;
                 log.TMT185 = Rs4222v3Items[93].GCZ;
                 log.TMT186 = Rs4222v3Items[94].GCZ;
+                log.TMT186 = Rs4222v3Items[95].GCZ;
 
 
                 log.APID_00C1DEC = Rs4222v3Items[0].YSZ10;
@@ -2904,6 +2921,7 @@ class DefaultRs422Service : IRs422Service, IDisposable
                 log.TMT184DEC = Rs4222v3Items[92].YSZ10;
                 log.TMT185DEC = Rs4222v3Items[93].YSZ10;
                 log.TMT186DEC = Rs4222v3Items[94].YSZ10;
+                log.TMT187DEC = Rs4222v3Items[95].YSZ10;
 
                 log.Time = DateTime.Now;
                 _rs422log2v3Service.SaveAsync(log);
@@ -3117,6 +3135,9 @@ class DefaultRs422Service : IRs422Service, IDisposable
         var ysz16 = Convert.ToInt32(a1, 2).ToString("X");
         var ysz10 = Convert.ToInt32(a1, 2);
         var xyid = _xybh;
+
+
+
         if (cllx == 20)//处理类型 10进制
         {
 
@@ -3191,7 +3212,7 @@ class DefaultRs422Service : IRs422Service, IDisposable
 
             }
 
-           
+
         }
         else if (cllx == 271)//处理类型16进制 二次点火故障类型
         {
@@ -3279,14 +3300,31 @@ class DefaultRs422Service : IRs422Service, IDisposable
 
 
         }
-        else if (cllx == 30)//处理类型 10进制  判断类型
+        else if (cllx == 30)//处理类型 10进制  判断类型 软件版本
         {
+
+
             var r = Convert.ToInt32(a1, 2);
             var a = ((r >> 12) & 0x000F) + 2020; var b = (r >> 8) & 0x000F; var c = (r >> 3) & 0x001F; var d = r & 0x0007;
 
             gcz = a + "  - " + b + "  - " + c + "  - " + d;
 
+
+
+
         }
+        else if (cllx == 300)//处理类型 10进制  判断类型 软件版本 二院
+        {
+
+            var r = Convert.ToInt32(a1, 2);
+            var a = ((r >> 12) & 0x000F) + 2020; var b = (r >> 8) & 0x000F; var c = (r >> 3) & 0x001F; var d = r & 0x0007;
+
+            gcz = a + "  - " + b + "  - " + c + "  - " + d;
+
+
+
+        }
+
         else if (cllx == 31)//处理类型 10进制  判断类型
         {
             float clbfk0 = 0f;
