@@ -3,36 +3,51 @@ branches: {
   }
 fileChange:
   /src:
-    newFile: !uuid '432c269f3284ae1a7b44df21c09d24196a3785d2'
-    oldFile: !uuid '8df15e73e5b321034d432760591628c76a543ac1'
+    newFile: !uuid 'b6e88e9819ca41cedf5d7f1b35c31070bb20b263'
+    oldFile: !uuid '432c269f3284ae1a7b44df21c09d24196a3785d2'
   /src/blazor:
-    newFile: !uuid '3d05d09263796c9df2c4a2b027121c3693dbc1ed'
-    oldFile: !uuid '22501952508c251088a95b74378d1ae9eaffcee1'
-  /src/blazor/admin:
-    newFile: !uuid '7154a2f006bb04863f86a4214b2e676cfe614bd2'
-    oldFile: !uuid 'ee9fafcae5b2fdf9bb017f1db83a5aa1ea987842'
-  /src/blazor/admin/BootstrapAdmin.Web:
-    newFile: !uuid '9a69f1b1302bd053a193871c35b2a1323497cbd5'
-    oldFile: !uuid 'ab43531e12d3313b0307a47b95cf0d43278773ee'
-  /src/blazor/admin/BootstrapAdmin.Web/Extensions:
-    newFile: !uuid '445b0e67a64b419c6442fac18816cb6fb716749b'
-    oldFile: !uuid 'b1cadbd3e8b31199c3c9b7c38cf7003ca947d8f0'
-  /src/blazor/admin/BootstrapAdmin.Web/Extensions/ServiceCollectionExtensions.cs:
-    newFile: !uuid '439220fd42b78af5ea794ed32ea10c31f64f98d8'
-    oldFile: !uuid 'baa9a37b2e35051f36e07718a5b409a34bddc521'
+    newFile: !uuid '1d97dea50de2529b52e3d628ddcbc76d4bec1840'
+    oldFile: !uuid '3d05d09263796c9df2c4a2b027121c3693dbc1ed'
   /src/blazor/client:
-    newFile: !uuid 'c8555a690533fb11e64ba71b6c34e514f4b66e5b'
-    oldFile: !uuid '9465dba5904abec0578f85dd9089ca235bf4693f'
+    newFile: !uuid '67a757e805c286ba0dea1e7f7a78b05fdae731e8'
+    oldFile: !uuid 'c8555a690533fb11e64ba71b6c34e514f4b66e5b'
   /src/blazor/client/BootstrapClient.Web:
-    newFile: !uuid '4a7412d8a6a8194ebb44175abdfc01d02056f290'
-    oldFile: !uuid '50fd3f3ee43694e2140be4e3d8f22f9f2f047845'
+    newFile: !uuid '5de10e32aed29b534bf4a40f34ffb2e23bca5b52'
+    oldFile: !uuid '4a7412d8a6a8194ebb44175abdfc01d02056f290'
+  /src/blazor/client/BootstrapClient.Web/Components:
+    newFile: !uuid '1fa1d38abd4de33070cbeb4cce463c8faef18cd8'
+    oldFile: !uuid '79f772a1123d7c5ae085d13c9709b5b05c617cf0'
+  /src/blazor/client/BootstrapClient.Web/Components/Pages:
+    newFile: !uuid '168d7370e493cdeb8317ea2c0385baf3173c0c06'
+    oldFile: !uuid '962fd5cdede1f0d5fa3698380f703389f862c39a'
+  /src/blazor/client/BootstrapClient.Web/Components/Pages/Account:
+    newFile: !uuid '7ffc554582deb51ae97f91358850bca82e7691d1'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.Web/Components/Pages/Account/Login.cs:
+    newFile: !uuid '4e5cb7e32bf2f7e8b094403d25b7a05b215696a0'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.Web/Components/Pages/_Imports.razor:
+    newFile: !uuid '6de5d19149309c80efc72df40df3c4f80f33bb4e'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.Web/Components/Shared:
+    newFile: !uuid '21d2e02c0a8acd8465c81cd17bcc03269ded3f0d'
+    oldFile: !uuid 'e971a29f8bdd9c52da1e714175c29f1c1be40876'
+  /src/blazor/client/BootstrapClient.Web/Components/Shared/LoginLayout.razor:
+    newFile: !uuid '53a4e95a22a28a730ec737d17c60e8a0216d62b4'
+    oldFile: null
+  /src/blazor/client/BootstrapClient.Web/Components/Shared/MainLayout.razor:
+    newFile: !uuid 'b09b1bf801331aa329a16781eabfa8f99d83b394'
+    oldFile: !uuid '893d6e920f6e9877e1fc7e34dab986b1bcb03358'
+  /src/blazor/client/BootstrapClient.Web/Components/Shared/MainLayout.razor.cs:
+    newFile: !uuid '46d3664219a5c32e604c1e19abb7e55a07b50f80'
+    oldFile: !uuid '225729df63eaa8222003b3ea676d547f1708946e'
   /src/blazor/client/BootstrapClient.Web/Extensions:
-    newFile: !uuid '056249de7d3b3b3cd1593bd126bd2877f32cebf4'
-    oldFile: !uuid '52778128425c021929949f3299a66ffc447a1c3c'
-  /src/blazor/client/BootstrapClient.Web/Extensions/ServiceCollectionExtensions.cs:
-    newFile: !uuid '149f0ea1e856396fbc89ecc99bf9748514ec3a73'
-    oldFile: !uuid 'db84e45af67e77b7f4b7e5f549888dfd3a137050'
-gitCommitId: !uuid 'd9f9104a19871f914801e098fde46b33ef15dfb6'
+    newFile: !uuid 'c61cce94f5dba7bf09dc1e1fe0b74ca1c6b78e1b'
+    oldFile: !uuid '056249de7d3b3b3cd1593bd126bd2877f32cebf4'
+  /src/blazor/client/BootstrapClient.Web/Extensions/BootstrapAppContextExtensions.cs:
+    newFile: !uuid '375a1be3faf8bf194175419b5e55f8c0d7c2b7bb'
+    oldFile: null
+gitCommitId: !uuid '4ffade64a7a4b1c676bcf561082ebadba48d7451'
 renames: {
   }
-revisionId: 3071
+revisionId: 3072
