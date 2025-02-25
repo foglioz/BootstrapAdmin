@@ -73,7 +73,7 @@ public partial class Can1v3
 
     private Color GetColor(Can1v3Entity row) => row.SFGZ ? Color.Secondary : Color.Primary;
 
-    private string GetText(Can1v3Entity row) => row.SFGZ ? "忽略" : "关注";
+    private string GetText(Can1v3Entity row) => row.SFGZ ? Localizer["忽略"] : Localizer["关注"];
 
     private Task UpdateView(Can1v3Entity row)
     {
@@ -85,7 +85,10 @@ public partial class Can1v3
 
     private async Task ShowDetail(Can1v3Entity row)
     {
-        await WinBoxService.Show<Can1v3v1>($"曲线查看器{row.ID} 参数代号：{row.CSDH} 参数名称：{row.CSMC} 转换关系：{row.state_info}", new Dictionary<string, object?>()
+        // $"曲线查看器{row.ID} 参数代号：{row.CSDH} 参数名称：{row.CSMC} 转换关系：{row.state_info}"
+        //await WinBoxService.Show<Can1v3v1>($"曲线查看器{row.ID} 参数代号：{row.CSDH} 参数名称：{row.CSMC} 转换关系：{row.state_info}", new Dictionary<string, object?>()
+
+        await WinBoxService.Show<Can1v3v1>(Localizer["ShowDetailInfo1", row.ID, row.CSDH, row.CSMC!, row.state_info], new Dictionary<string, object?>()
         {
             { "Entity", row }
         },
@@ -123,13 +126,13 @@ public partial class Can1v3
 
         if (ret)
         {
-            await ToastService.Success("上传文件", "文件保存成功");
-            await ToastService.Success("导入文件", "开始导入文件 ...");
+            await ToastService.Success(Localizer["上传文件"], Localizer["文件保存成功"]);
+            await ToastService.Success(Localizer["导入文件"], Localizer["开始导入文件 ..."]);
             await ImportFile(fileName);
         }
         else
         {
-            await ToastService.Error("上传文件", "文件保存失败");
+            await ToastService.Error(Localizer["上传文件"], Localizer["文件保存失败"]);
         }
     }
 
@@ -179,7 +182,7 @@ public partial class Can1v3
     {
         Can1v3Service.UpdateResetGcz();
 
-        await ToastService.Information("重置设置", $"工程值重置完成 原始值重置完成");
+        await ToastService.Information(Localizer["重置设置"], Localizer["工程值重置完成 原始值重置完成"]);
         return;
     }
 
@@ -189,14 +192,14 @@ public partial class Can1v3
     {
         Can1v3Service.UpdateResetGzzAll();
 
-        await ToastService.Information("已经取消全部关注", $"参数值重置完成");
+        await ToastService.Information(Localizer["已经取消全部关注"], Localizer["参数值重置完成"]);
         return;
     }
     private async Task GzzAll(IEnumerable<Can1v3Entity> items)
     {
         Can1v3Service.UpdateGzzAll();
 
-        await ToastService.Information("已经关注全部数据", $"参数值锁定完成");
+        await ToastService.Information(Localizer["已经关注全部数据"], Localizer["参数值锁定完成"]);
         return;
     }
 
@@ -204,7 +207,7 @@ public partial class Can1v3
     {
         await ToastService.Show(new ToastOption()
         {
-            Title = "异常报警",
+            Title = Localizer["异常报警"],
             //IsAutoHide = false,
             Category = ToastCategory.Error,
             PreventDuplicates = true,
@@ -258,7 +261,9 @@ public partial class Can1v3
                         {
                             var fhzall = item.FHZ;//带空格
                             var fhzall3 = item.FHZ!.Replace(" ", "");
-                            var message = $"<div class=\"msg-send\"><span class=\"text-success\">{item.TIME}</span> </div><div class=\"msg-send\"><span class=\"text-success\">CAN接口： {item.CANJK} </span> </div><div class=\"msg-send\"><span>指令名称： {item.ZLMC} </span>   <span>指令代号： {item.ZLDH}</span></div><div class=\"msg-send\"><span>返回数据： {fhzall} </span>   </div><div class=\"msg-send\"><span>按照CAN通讯解包帧： </span>   </div>";
+                            // var message = $"<div class=\"msg-send\"><span class=\"text-success\">{item.TIME}</span> </div><div class=\"msg-send\"><span class=\"text-success\">CAN接口： {item.CANJK} </span> </div><div class=\"msg-send\"><span>指令名称： {item.ZLMC} </span>   <span>指令代号： {item.ZLDH}</span></div><div class=\"msg-send\"><span>返回数据： {fhzall} </span>   </div><div class=\"msg-send\"><span>按照CAN通讯解包帧： </span>   </div>";
+                            var message = "Default";
+                            message = Localizer["ShowDetailInfo2", item.TIME, item.CANJK!, item.ZLMC!, item.ZLDH!, fhzall!];
                             var fhz2 = fhzall3.Substring(0, 2); ;
 
                             var fhzbin = "";
@@ -279,7 +284,8 @@ public partial class Can1v3
                                 fhzbin += data;
 
                                 var fb = i / 26;//获取帧的序列个数
-                                message += $"<div class=\"msg-send\">第 {fb + 1} 帧  数据长度：{len}  CANID：{id}  数据位：{data}</div>";
+                                //message += $"<div class=\"msg-send\">第 {fb + 1} 帧  数据长度：{len}  CANID：{id}  数据位：{data}</div>";
+                                message += Localizer["ShowDetailInfo3", fb + 1, len, id, data];
                             }
 
 
@@ -405,12 +411,12 @@ public partial class Can1v3
         var data = Can1v3Service.GetAll(sql);
         if (data != null)
         {
-            var exportTitle = "导出 Excel 操作";
+            var exportTitle = Localizer["导出 Excel 操作"];
             var option = new ToastOption
             {
                 Title = exportTitle,
                 Category = ToastCategory.Information,
-                Content = "正在导出 Excel 请稍等"
+                Content = Localizer["正在导出 Excel 请稍等"]
             };
             await ToastService.Show(option);
 
@@ -420,13 +426,13 @@ public partial class Can1v3
             {
                 Title = exportTitle,
                 Category = ret ? ToastCategory.Success : ToastCategory.Error,
-                Content = ret ? "文件下载成功" : "文件下载失败"
+                Content = ret ? Localizer["文件下载成功"] : Localizer["文件下载失败"]
             };
             await ToastService.Show(option);
         }
         else
         {
-            await ToastService.Information("文件下载", "请先查询数据");
+            await ToastService.Information(Localizer["文件下载"], Localizer["请先查询数据"]);
         }
     }
 

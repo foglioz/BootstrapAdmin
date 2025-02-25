@@ -15,24 +15,12 @@ using System.Text;
 
 namespace BootstrapClient.DataAccess.PetaPoco.Services;
 
-internal class DBManagerService : IDBManager
+internal class DBManagerService(IConfiguration configuration,
+    DatabaseConfigurationContext context,
+    ILogger<DBManagerService> logger,
+    IWebHostEnvironment host) : IDBManager
 {
-    
-    private IConfiguration Configuration { get; set; }
-
-    private ILogger<DBManagerService> Logger { get; set; }
-
-    private IWebHostEnvironment WebHost { get; set; }
-
-    private bool IsDevelopment;
-
-    public DBManagerService(IConfiguration configuration, ILogger<DBManagerService> logger, IWebHostEnvironment host)
-    {
-        Configuration = configuration;
-        Logger = logger;
-        WebHost = host;
-        IsDevelopment = configuration.GetValue<string>("ASPNETCORE_ENVIRONMENT") == "Development";
-    }
+    private bool IsDevelopment = configuration.GetValue<string>("ASPNETCORE_ENVIRONMENT") == "Development";
 
     /// <summary>
     /// 创建 IDatabase 实例方法
@@ -42,7 +30,7 @@ internal class DBManagerService : IDBManager
     /// <returns></returns>
     public IDatabase Create(string connectionName = "ba", bool keepAlive = false)
     {
-        var conn = Configuration.GetConnectionString(connectionName) ?? throw new ArgumentNullException(nameof(connectionName));
+        var conn = configuration.GetConnectionString(connectionName) ?? throw new ArgumentNullException(nameof(connectionName));
 
         var option = DatabaseConfiguration.Build();
         option.UsingDefaultMapper<BootstrapAdminConventionMapper>();
@@ -62,9 +50,9 @@ internal class DBManagerService : IDBManager
                 [nameof(db.LastCommand)] = db.LastCommand,
                 [nameof(db.LastArgs)] = string.Join(",", db.LastArgs)
             });
-            Logger.LogError(new EventId(1001, "GlobalException"), e.Exception, message);
+            logger.LogError(new EventId(1001, "GlobalException"), e.Exception, message);
         };
-        if (WebHost.IsDevelopment())
+        if (host.IsDevelopment())
         {
             db.CommandExecuted += (sender, args) =>
             {
@@ -73,8 +61,8 @@ internal class DBManagerService : IDBManager
                 {
                     parameters.AppendFormat("{0}: {1}  ", p.ParameterName, p.Value);
                 }
-                Logger.LogInformation(args.Command.CommandText);
-                Logger.LogInformation(parameters.ToString());
+                logger.LogInformation(args.Command.CommandText);
+                logger.LogInformation(parameters.ToString());
             };
         };
         return db;
@@ -86,7 +74,7 @@ internal class DBManagerService : IDBManager
     /// <returns></returns>
     public IDatabase CreateClient()
     {
-        var conn = Configuration.GetConnectionString("zxrh") ?? throw new ArgumentNullException();
+        var conn = configuration.GetConnectionString(context.Name) ?? throw new ArgumentNullException();
 
         var option = DatabaseConfiguration.Build();
         option.UsingDefaultMapper<BootstrapAdminConventionMapper>();
@@ -106,7 +94,7 @@ internal class DBManagerService : IDBManager
                 [nameof(db.LastCommand)] = db.LastCommand,
                 [nameof(db.LastArgs)] = string.Join(",", db.LastArgs)
             });
-            Logger.LogError(new EventId(1001, "GlobalException"), e.Exception, message);
+            logger.LogError(new EventId(1001, "GlobalException"), e.Exception, message);
         };
         if (IsDevelopment)
         {
@@ -117,11 +105,22 @@ internal class DBManagerService : IDBManager
                 {
                     parameters.AppendFormat("{0}: {1}  ", p.ParameterName, p.Value);
                 }
-                Logger.LogInformation(args.Command.CommandText);
-                Logger.LogInformation(parameters.ToString());
+                logger.LogInformation(args.Command.CommandText);
+                logger.LogInformation(parameters.ToString());
             };
         };
         return db;
     }
 
+}
+
+/// <summary>
+/// 数据库连接字符串上下文类
+/// </summary>
+public class DatabaseConfigurationContext
+{
+    /// <summary>
+    /// 获得/设置 数据库连接字符串名称 默认 null 未设置
+    /// </summary>
+    public string Name { get; set; } = "zxrh";
 }

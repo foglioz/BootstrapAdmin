@@ -2,7 +2,9 @@
 // Licensed under the LGPL License, Version 3.0. See License.txt in the project root for license information.
 // Website: https://admin.blazor.zone
 
+using BootstrapClient.DataAccess.PetaPoco.Services;
 using Microsoft.Extensions.Options;
+using PetaPoco;
 using System.Globalization;
 
 namespace BootstrapClient.Web.Shared.Shared;
@@ -19,6 +21,9 @@ public partial class CultureChooser
     [Inject]
     [NotNull]
     private NavigationManager? NavigationManager { get; set; }
+
+    [Inject]
+    private DatabaseConfigurationContext Context { get; set; }
 
     private string? ClassString => CssBuilder.Default("culture-selector")
         .AddClassFromAttributes(AdditionalAttributes)
@@ -38,6 +43,8 @@ public partial class CultureChooser
             var uri = new Uri(NavigationManager.Uri).GetComponents(UriComponents.PathAndQuery, UriFormat.SafeUnescaped);
             var query = $"?culture={Uri.EscapeDataString(culture)}&redirectUri={Uri.EscapeDataString(uri)}";
 
+            Context.Name = GetDatabaseName(culture);
+
             // use a path that matches your culture redirect controller from the previous steps
             NavigationManager.NavigateTo("/Culture/SetCulture" + query, forceLoad: true);
         }
@@ -47,5 +54,19 @@ public partial class CultureChooser
     private string GetDisplayName(CultureInfo culture)
     {
         return culture.NativeName;
+    }
+
+    private static string GetDatabaseName(string culture)
+    {
+        var ret = "zxrh";
+        if (culture == "en-US")
+        {
+            ret = "zxrhen";
+        }
+        else if (culture == "fa-IR")
+        {
+            ret = "zxrhfa";
+        }
+        return ret;
     }
 }

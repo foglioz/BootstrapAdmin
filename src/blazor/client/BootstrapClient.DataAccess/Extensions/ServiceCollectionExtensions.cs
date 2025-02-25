@@ -22,6 +22,7 @@ public static class ServiceCollectionExtensions
     {
         // 增加多数据库支持服务
         services.TryAddSingleton<IDBManager, DBManagerService>();
+        services.AddSingleton<DatabaseConfigurationContext>();
 
         // 增加业务服务
         services.AddSingleton<IDict, DictService>();

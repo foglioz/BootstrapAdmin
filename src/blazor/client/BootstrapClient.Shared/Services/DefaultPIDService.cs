@@ -38,7 +38,9 @@ class DefaultPIDService(
     public string? CurrentSetValue { get; set; }
 
     public string? VoltageSetValue { get; set; }
-
+    /// <summary>
+    /// SetCycleValue  设置控制周期200ms
+    /// </summary>
     public int SetCycleValue { get; set; } = 200;
 
     public bool IsRunning => _isRunning;
@@ -391,7 +393,7 @@ class DefaultPIDService(
                 Ckbd1Service.SaveAsync(item);
             }
 
-            await Calc(item, bddaEntity, xzcs, updItem, CancellationToken.None);
+            await Calc(item, bddaEntity, xzcs, updItem, CancellationToken.None);//计算
 
             if (item.EndTime == null)
             {

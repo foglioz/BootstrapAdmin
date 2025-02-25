@@ -356,3 +356,43 @@ td:has(.cell-danger) {
 .winbox {
     --bb-winbox-bg: #409eff !important;
 }
+
+.layout-sidebar {
+    --bb-layout-sidebar-body-hover-bg: rgba(175, 184, 193, 0.2);
+    --bb-layout-sidebar-body-drag-hover-bg: rgb(9, 105, 218);
+    width: 1px;
+    position: absolute;
+    top: 0;
+    right: -1px;
+    bottom: 0;
+    background-color: var(--bs-border-color);
+    display: none;
+}
+
+    .layout-sidebar .layout-sidebar-body {
+        position: absolute;
+        inset: 0px -2px;
+        cursor: col-resize;
+        background-color: transparent;
+        border-radius: 4px;
+    }
+
+        .layout-sidebar .layout-sidebar-body:hover {
+            background-color: var(--bb-layout-sidebar-body-hover-bg);
+        }
+
+        .layout-sidebar .layout-sidebar-body.drag,
+        .layout-sidebar .layout-sidebar-body.drag:hover {
+            transition: width 0 linear;
+            background-color: var(--bb-layout-sidebar-body-drag-hover-bg);
+        }
+
+.layout .layout-side:has(.drag) {
+    transition: width 0s linear;
+}
+
+@media(min-width: 768px) {
+    .layout-sidebar {
+        display: block;
+    }
+}
