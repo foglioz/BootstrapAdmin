@@ -151,8 +151,8 @@ public partial class Can1v3v1 : IDisposable
 
         var data = Log.GetAll(sql);
 
-        ds.Options.Title = $"常规遥测包1（快帧）曲线图";
-        ds.Options.X.Title = "采集时间区间";
+        ds.Options.Title = Localizer["常规遥测包1（快帧）曲线图"];
+        ds.Options.X.Title = Localizer["采集时间区间"];
         ds.Options.Y.Title = $"{Entity.CSDH}";
         ds.Options.ShowXScales = true;
         ds.Options.ShowYScales = true;

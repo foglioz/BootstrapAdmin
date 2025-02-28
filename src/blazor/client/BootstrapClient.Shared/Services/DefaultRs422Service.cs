@@ -3116,6 +3116,7 @@ class DefaultRs422Service : IRs422Service, IDisposable
                 log.TCT603 = Rs4224v3Items[111].GCZ;
                 log.TCT604 = Rs4224v3Items[112].GCZ;
                 log.TCT605 = Rs4224v3Items[113].GCZ;
+                log.TCT606 = Rs4224v3Items[114].GCZ;
 
 
 

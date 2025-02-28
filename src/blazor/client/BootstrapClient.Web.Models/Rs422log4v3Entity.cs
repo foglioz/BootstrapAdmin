@@ -705,15 +705,22 @@ public class Rs422log4v3Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "剩余点火时长门限")]
+    [Display(Name = "比例阀上限阈值设置")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TCT604 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "校验和")]
+    [Display(Name = "保留")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TCT605 { get; set; }
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "校验和")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TCT606 { get; set; }
 
 
 

@@ -207,7 +207,10 @@ class DefaultPIDService(
         {
             if (value >= 0 && value < 0.081)
             {
+
                 await _client.SendAsync(MessageHelper.GetBytes($":SOUR1:CURR {presetValueCurrent}\r"));
+
+
             }
         }
     }
@@ -433,15 +436,24 @@ class DefaultPIDService(
 
             var sampleValue = SampleTcpClientService.GetValue();//获取压传值通过服务
             var udpDeviceValue = _udpClientService.GetData(deviceItem);
-            float mbyldy = (item.TarKpa + udpDeviceValue.LowPressureVoltage1cs2) / udpDeviceValue.LowPressureVoltage1cs1 / 1000f;//计算目标压力的压传 电压值
+            //float mbyldy = (item.TarKpa + udpDeviceValue.LowPressureVoltage1cs2) / udpDeviceValue.LowPressureVoltage1cs1 / 1000f;//计算目标压力的压传 电压值
+            float mbyldy = (item.TarKpa + udpDeviceValue.LowPressureVoltage1cs2) / udpDeviceValue.LowPressureVoltage1cs1 / 1000f;//计算目标压力的压传 电压值V
 
 
-            var currentValue = PIDAlgorithmService.Calculate(mbyldy, float.Parse(udpDeviceValue.LowPressureVoltage1), item.PIDKP, item.PIDKI, item.PIDKD, item.StaTime) / 1000f;
-            _initializedCurrent += currentValue;
+            var currentValue = PIDAlgorithmService.Calculate(mbyldy, float.Parse(udpDeviceValue.LowPressureVoltage1), item.PIDKP, item.PIDKI, item.PIDKD, item.StaTime) / 1000f;//
+            _initializedCurrent += currentValue;//累加计算 电流 A
             // 把计算后的电流值发送给设备
             if (_initializedCurrent < 0.081f)
             {
-                await SetCurrent($"{_initializedCurrent:F4}");
+                if (_initializedCurrent < 0.001)
+                {
+                    await SetCurrent($"{0.001}");
+                }
+                else
+                {
+
+                    await SetCurrent($"{_initializedCurrent:F4}");
+                }
                 //await Task.Delay(_deviceIOInterval, cancellationToken);
 
                 await ReadCurrentValuesAll(cancellationToken);
@@ -506,11 +518,11 @@ class DefaultPIDService(
             KI = item.PIDKI,
             KD = item.PIDKD,
             GYKP = sampleValue.Pressure,
-            DYKP1 = $"{udpDeviceValue.LowPressure1}",
-            DYKP2 = udpDeviceValue.LowPressure2,
+            DYKP1 = $"{float.Parse(udpDeviceValue.LowPressure1) * 1f}",
+            DYKP2 = $"{float.Parse(udpDeviceValue.LowPressure2) * 1f}",
             GYMV = udpDeviceValue.HighPressureVoltage1,
-            DYMV1 = udpDeviceValue.LowPressureVoltage1,
-            DYMV2 = udpDeviceValue.LowPressureVoltage2,
+            DYMV1 = $"{float.Parse(udpDeviceValue.LowPressureVoltage1) * 1000f}",
+            DYMV2 = $"{float.Parse(udpDeviceValue.LowPressureVoltage2) * 1000f}",
             LLJ1 = sampleValue.Flow111,
             LLJ1LL = sampleValue.Flow1,
             LLJ1AIR = sampleValue.Flow112,
@@ -567,8 +579,8 @@ class DefaultPIDService(
             DYKP1 = udpDeviceValue.LowPressure1,
             DYKP2 = udpDeviceValue.LowPressure2,
             GYMV = udpDeviceValue.HighPressureVoltage1,
-            DYMV1 = udpDeviceValue.LowPressureVoltage1,
-            DYMV2 = udpDeviceValue.LowPressureVoltage2,
+            DYMV1 = $"{float.Parse(udpDeviceValue.LowPressureVoltage1) * 1000f}",
+            DYMV2 = $"{float.Parse(udpDeviceValue.LowPressureVoltage2) * 1000f}",
             LLJ1 = sampleValue.Flow111,
             LLJ1LL = sampleValue.Flow1,
             LLJ1AIR = sampleValue.Flow112,

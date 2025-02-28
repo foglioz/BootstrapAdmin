@@ -12,13 +12,13 @@ class DefaultPIDAlgorithm : IPIDAlgorithmService
     {
         var pid = new PIDData
         {
-            SetSpeed = setSpeed,
-            ActualSpeed = actualSpeed,
+            SetSpeed = setSpeed,//目标电压值
+            ActualSpeed = actualSpeed,//低压压传1的实际电压值
             Kp = kp,
             Ki = ki,
             Kd = kd,
         };
-        pid.Err = pid.SetSpeed - pid.ActualSpeed;
+        pid.Err = pid.SetSpeed - pid.ActualSpeed;//计算差距值
         int index;
         if (pid.ActualSpeed > pid.Umax)
         {
@@ -96,5 +96,6 @@ class PIDData()
 
     public float Umax { get; set; } = 80;
 
+    //public float Umin { get; set; } = -200;
     public float Umin { get; set; } = -200;
 }

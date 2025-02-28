@@ -75,6 +75,7 @@
     "TatelText20": "开始位",
     "TatelText21": "数据长度",
     "TatelText22": "变化状态",
+    "TatelText23": "10进制数据量",
     "关注": "关注",
     "忽略": "忽略",
     "ShowDetailInfo1": "曲线查看器{0} 参数代号：{1} 参数名称：{2} 转换关系：{3}",
@@ -259,7 +260,8 @@
     "TatelText19": "处理方法",
     "TatelText20": "开始位",
     "TatelText21": "数据长度",
-    "TatelText22": "变化状态"
+    "TatelText22": "变化状态",
+    "TatelText23": "10进制数据量"
   },
   "BootstrapClient.Web.Shared.Pages.Can8v3": {
     "ExeTipText": "锁定全部关注",
@@ -2147,5 +2149,22 @@
     "测试控制": "测试控制"
 
 
+  },
+  "BootstrapClient.Web.Shared.Pages.Can1v3Search": {
+    "TatelText1": "参数代号",
+    "TatelText4": "参数配置",
+    "TatelText6": "参数名称",
+    "TatelText8": "序列号"
+
+  },
+  "BootstrapClient.Web.Shared.Pages.Can1v3v1": {
+    "ExeTipText": "开始时间",
+    "ExeTipText1": "结束时间",
+    "ExeTipText2": "模式切换:",
+    "ExeTipText3": "搜索",
+    "常规遥测包1（快帧）曲线图": "常规遥测包1（快帧）曲线图",
+    "采集时间区间": "采集时间区间"
+
   }
+
 }
