@@ -40,10 +40,11 @@ namespace Microsoft.Extensions.DependencyInjection
             services.AddSingleton<IPIDService, DefaultPIDService>();
 
             // 注册 PID 算法
-            services.AddSingleton<IPIDAlgorithmService, DefaultPIDAlgorithm>();
+            services.AddSingleton<IPIDAlgorithmService, DefaultPIDAlgorithm2>();
 
             // 注册 点火服务
             services.AddSingleton<IIgnitionService, DefaultIgnitionService>();
+
             // 注册 点火服务2
             services.AddSingleton<IIgnition2Service, DefaultIgnition2Service>();
             services.AddSingleton<IIgnition3Service, DefaultIgnition3Service>();

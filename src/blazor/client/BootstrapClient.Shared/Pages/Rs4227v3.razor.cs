@@ -230,7 +230,7 @@ public partial class Rs4227v3
     private int _maxMessageCount = 50;
 
 
-
+    private List<ConsoleMessageItem> Messages { get; } = new();
 
 
 
@@ -335,7 +335,48 @@ public partial class Rs4227v3
         StateHasChanged();
         return Task.CompletedTask;
     }
+    [NotNull]
+    private Step? Step { get; set; }
+    private Task OnClickNext()
+    {
+        Step.Next();
+        return Task.CompletedTask;
+    }
+    private Task OnClickPrev()
+    {
+        Step.Prev();
+        return Task.CompletedTask;
+    }
 
+
+    private List<byte> _data = new();
+    /// <summary>
+    /// 保存bin文件
+    /// </summary>
+    /// <param name="file"></param>
+    /// <returns></returns>
+    private async Task SaveToFile(UploadFile file)
+    {
+        if (file.File != null)
+        {
+            _data.Clear();
+            using var buffer = new MemoryStream();
+            using var stream = file.File.OpenReadStream();
+            await stream.CopyToAsync(buffer);
+            _data.AddRange(buffer.ToArray());
+            stream.Close();
+        }
+    }
+    private static byte[] ToByteArray(String HexString)
+    {
+        int NumberChars = HexString.Length;
+        byte[] bytes = new byte[NumberChars / 2];
+        for (int i = 0; i < NumberChars; i += 2)
+        {
+            bytes[i / 2] = Convert.ToByte(HexString.Substring(i, 2), 16);
+        }
+        return bytes;
+    }
 
     private Task OnGroupSelectedItemChanged(SelectedItem item)
     {

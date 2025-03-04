@@ -2,6 +2,85 @@
 @using BootstrapClient.Web.Shared.Components
 @page "/Rs4227v3"
 @inject IStringLocalizer<Rs4227v3> Localizer
+
+    <div class="fs-console">
+    <Console Items="Messages"></Console>
+</div>
+<br />
+
+<Step @ref="Step">
+    <ChildContent>
+        <StepItem Text="升级固件" Title="安全告知">
+            <br />
+            <div class="row g-3">
+                <div class="col-12 col-sm-6 col-lg-4 col-xl-2">
+                    <Card Color="Color.Primary" IsCenter="true">
+                        <HeaderTemplate>
+                            注意事项：1
+                        </HeaderTemplate>
+                        <BodyTemplate>
+                            <h5>准备阶段</h5>
+                            <p class="card-text">操作之前请您详细阅读操作流程与规范；</p>
+                        </BodyTemplate>
+                    </Card>
+                </div>
+
+                <div class="col-12 col-sm-6 col-lg-4 col-xl-2">
+                    <Card Color="Color.Success" IsCenter="true">
+                        <HeaderTemplate>
+                            注意事项：2
+                        </HeaderTemplate>
+                        <BodyTemplate>
+                            <h5>准备阶段</h5>
+                            <p class="card-text">升级前请准备好 *.bin 文件；</p>
+                        </BodyTemplate>
+                    </Card>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-4 col-xl-2">
+                    <Card Color="Color.Warning" IsCenter="true">
+                        <HeaderTemplate>
+                            注意事项：3
+                        </HeaderTemplate>
+                        <BodyTemplate>
+                            <h5>过程阶段</h5>
+                            <p class="card-text">升级过程可以中断但无法回滚，请确认无误后执行；</p>
+                            <p class="card-text">到第四步之前可以退出，不会对设备进行更改；</p>
+                        </BodyTemplate>
+                    </Card>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-4 col-xl-2">
+                    <Card Color="Color.Danger" IsCenter="true">
+                        <HeaderTemplate>
+                            注意事项：4
+                        </HeaderTemplate>
+                        <BodyTemplate>
+                            <h5>过程阶段</h5>
+                            <p class="card-text">升级过程中，请不要随意切断通讯连接</p>
+                        </BodyTemplate>
+                    </Card>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-4 col-xl-2">
+                    <Card Color="Color.Info" IsCenter="true">
+                        <HeaderTemplate>
+                            注意事项：5
+                        </HeaderTemplate>
+                        <BodyTemplate>
+                            <h5>结束完成</h5>
+                            <p class="card-text">需要看见“完成”后，关闭页面。</p>
+                        </BodyTemplate>
+                    </Card>
+                </div>
+            </div>
+
+            <br />
+            <Button Text="同意" OnClickWithoutRender="OnClickNext"></Button>
+            
+        </StepItem>
+        <StepItem Text="第一步" Title="通讯协议选择">
+            <br />
+
+           
+
 <Card HeaderText="通讯协议" class="mb-3">
     <BodyTemplate>
         <Select Items="@_rs422daItems" @bind-Value="_selectedRs422daItem" ShowLabel="true" DisplayText="通讯协议切换:"></Select>
@@ -31,10 +110,77 @@
 </Card>
 
 
-<Table TItem="BootstrapClient.DataAccess.Models.Rs4227v3Entity" IsStriped="false" IsBordered="true" AutoRefreshInterval="2000" IsAutoRefresh="true"
-       CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" IsExtendButtonsInRowHeader="true" PageItemsSource="new int [] {200 }"
-       ShowSearch="true" ShowAdvancedSearch="true" IsFixedHeader="true" ShowColumnList="true" class="d-none" ShowExtendButtons="true" IsMultipleSelect="true"
-       ShowToolbar="true" ShowAddButton="true" ShowEditButton="true" ShowDeleteButton="true" ShowExportButton="true" @ref="TableRs4227v3">
+           
+            <Button Text="上一步" OnClickWithoutRender="OnClickPrev"></Button>
+           
+            <Button Text="下一步" OnClickWithoutRender="OnClickNext"></Button>
+        </StepItem>
+         
+        
+        <StepItem Text="第二步" Title="加载BIN文件">
+            <br />
+            <Divider Text="请选择要上传的 *.BIN 文件" />
+            <div style="height: 100px;">
+                <div class="file-upload">
+                    <ButtonUpload TValue="string" IsMultiple="true" OnChange="@SaveToFile" OnDelete="@(fileName => Task.FromResult(true))" class="me-3"></ButtonUpload>
+                </div>
+            </div>
+            <br />
+            <div class="col-12 col-sm-6">
+                   <BootstrapInput Value="@_currentItem.SIDN" readonly ShowLabel="true" DisplayText="指令代码"></BootstrapInput>
+            </div>
+            <div class="col-12 col-sm-6">
+                   <BootstrapInput Value="@_currentItem.SIDN" readonly ShowLabel="true" DisplayText="指令代码"></BootstrapInput>
+            </div>
+                <div class="col-12">
+                            <Textarea Value="@_showValue" readonly ShowLabel="true" DisplayText="组包指令码" rows="3"></Textarea>
+                        </div>
+                <div class="col-12 col-sm-6">
+                            <Button Text=@Localizer["ExeTipText34"] Color="Color.Success" Icon="fa-fw fa-solid fa-floppy-disk" OnClick="OnClickCompound"></Button>
+                            <Button Text=@Localizer["ExeTipText35"] class="ms-3" OnClick="() => OnClickSend(_currentItem)"></Button>
+                           
+                        </div>
+            <Button Text="上一步" OnClickWithoutRender="OnClickPrev"></Button>
+          
+            <Button Text="下一步" OnClickWithoutRender="OnClickNext"></Button>
+        </StepItem>
+         
+        
 
 
-</Table>
+       <StepItem Text="第三步" Title="更新固件">
+            <br />
+            <GroupBox Title="更新固件">
+                <div class="row g-3 form-inline">
+                    <div class="col-12 col-sm-3">
+                        <Display Value="true" DisplayText="固件存储区域：" ShowLabel="true" />
+                    </div>
+                    <div class="col-12 col-sm-3">
+                        <Display Value="true" DisplayText="固件更新中：" ShowLabel="true" />
+                    </div>
+
+                </div>
+            </GroupBox>
+            <br />
+            
+            <Button Text="下一步" OnClickWithoutRender="OnClickNext"></Button>
+        </StepItem>
+        <StepItem Text="第四步" Title="固件执行">
+            <br />
+            <br />
+            
+            <Button Text="下一步" OnClickWithoutRender="OnClickNext"></Button>
+        </StepItem>
+       
+    </ChildContent>
+
+    <FinishedTemplate>
+        <br />
+        <div style="height: 100px; margin-top: 1rem;">完成</div>
+    </FinishedTemplate>
+</Step>
+
+
+
+
+
