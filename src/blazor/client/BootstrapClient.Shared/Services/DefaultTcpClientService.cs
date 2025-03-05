@@ -89,6 +89,8 @@ class DefaultTcpClientService(ILogger logger) : ITcpClientService
             throw new InvalidOperationException("Tcp 链接未建立，请先调用 ConnectAsync 方法");
         }
 
+        // 设置超时时间 2000 毫秒
+        _client.ReceiveTimeout = 2000;
 
         // 接数据
         var stream = _client.GetStream();
@@ -137,7 +139,7 @@ class DefaultTcpClientService(ILogger logger) : ITcpClientService
                     break;
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 //logger.LogError($"{DateTime.Now} 粘包 {_client.Client.LocalEndPoint} - {_client.Client.RemoteEndPoint}");
                 break;

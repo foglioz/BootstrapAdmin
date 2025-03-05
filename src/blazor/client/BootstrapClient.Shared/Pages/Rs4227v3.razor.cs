@@ -2,12 +2,16 @@
 // Licensed under the LGPL License, Version 3.0. See License.txt in the project root for license information.
 // Website: https://admin.blazor.zone
 
+using BootstrapBlazor.Components;
 using BootstrapClient.DataAccess.Models;
 using BootstrapClient.Web.Core;
 using BootstrapClient.Web.Shared.Services;
 using BootstrapClient.Web.Shared.Utils;
+using Microsoft.Extensions.Logging;
 using PetaPoco;
+using System;
 using System.Collections.Concurrent;
+using System.Diagnostics.Metrics;
 using System.Text;
 
 namespace BootstrapClient.Web.Shared.Pages;
@@ -54,6 +58,9 @@ public partial class Rs4227v3
     [NotNull]
     private IRs422da1? Rs422da1Service { get; set; }
 
+    [Inject]
+    [NotNull]
+    private ITcpClientFactory? TcpClientFactory { get; set; }
 
     [NotNull]
     private Table<Rs422gddzcszr1v1Entity>? TableCangddzcszr1v1 { get; set; }
@@ -349,7 +356,7 @@ public partial class Rs4227v3
     }
 
 
-    private List<byte> _data = new();
+    private List<byte> _binData = new();
     /// <summary>
     /// 保存bin文件
     /// </summary>
@@ -359,11 +366,11 @@ public partial class Rs4227v3
     {
         if (file.File != null)
         {
-            _data.Clear();
+            _binData.Clear();
             using var buffer = new MemoryStream();
             using var stream = file.File.OpenReadStream();
             await stream.CopyToAsync(buffer);
-            _data.AddRange(buffer.ToArray());
+            _binData.AddRange(buffer.ToArray());
             stream.Close();
         }
     }
@@ -388,352 +395,431 @@ public partial class Rs4227v3
 
 
     private bool _rs422Running;
+    private ITcpClientService? _client = null;
 
     private async Task OnClickStartButton(Rs422lanpz1Entity item) //连接串口
     {
-        await Rs422Service.ConnectAsync(item, _selectedRs422daItem.ToString(), _currentItem?.FHSJ ?? "0");
-        _rs422Running = true;
+        _client = await TcpClientFactory.GetService(item.RS422IP, item.RS422PORT);
+        _rs422Running = _client.IsConnected;
     }
 
-    private void OnClickStopButton(Rs422lanpz1Entity item)
+    private Task OnClickStopButton(Rs422lanpz1Entity item)
     {
-        Rs422Service.Disconnect(item);
-        _rs422Running = false;
+        if (_client != null)
+        {
+            _client.Close();
+            _rs422Running = _client.IsConnected;
+            _client = null;
+        }
+        return Task.CompletedTask;
+    }
+
+    private string _result = "";
+
+    private async Task OnCheck()
+    {
+        if (_client != null)
+        {
+            //TODO: 发送检查指令
+            var data = "EB 90 05 20 C0 00 00 02 00 AA 51 FE 1D";
+            var buffer = MessageHelper.ConvertFromHexString(data);
+            await _client.SendAsync(buffer);
+            var result = await _client.Receive(d =>
+            {
+                return d.Length == 78 ? 78 : -1;
+            });
+            if (result.Count() == 0)
+            {
+                // 新设备直接刷固件
+            }
+            else
+            {
+                var binString = MessageHelper.ConvertToBinString(result.ToArray());
+                if (binString.Length > 439)
+                {
+                    var flag = binString.Substring(438, 1);
+                    if (flag == "1")
+                    {
+                        // 如果标志位是 1 表示可以更新
+                        _result = "可以更新固件，请选择 bin 文件";
+                    }
+                    else
+                    {
+                        _result = "不可更新固件";
+                    }
+                }
+            }
+        }
+    }
+
+    private async Task OnUpdate()
+    {
+        if (_client != null)
+        {
+            var data = "EB 90 05 20 C0 00 00 03 03 DA AA AA FC E6";
+            var buffer = MessageHelper.ConvertFromHexString(data);
+            await _client.SendAsync(buffer);
+
+            await OnCheck();
+        }
+    }
+
+    private List<ConsoleMessageItem> _bundleItems = [];
+    private List<ConsoleMessageItem> _queryItems = [];
+
+    private double _progressValue = 0.0d;
+
+    private async Task OnBundle()
+    {
+        _binData.Clear();
+
+        using var buffer = new MemoryStream();
+        using var stream = File.OpenRead("D:\\src\\BootstrapAdmin\\src\\blazor\\client\\BootstrapClient.Web\\wwwroot\\xy400W06App.bin");
+        await stream.CopyToAsync(buffer);
+        _binData.AddRange(buffer.ToArray());
+        stream.Close();
+
+        // 计算分片个数
+        var count = Math.Ceiling(_binData.Count / 512.0);
+        var flagjs = Convert.ToString((int)count, 16).PadLeft(3, '0');
+        List<string> segs = MessageHelper.SplitHexString($"C{flagjs}", 2);
+        var bincount = _binData.Count;
+        var flagbin = Convert.ToString((int)bincount, 16).PadLeft(8, '0');
+        List<string> segs2 = MessageHelper.SplitHexString($"{flagbin}", 2);
+
+        var bincountl = _binData.Count - (Math.Floor(_binData.Count / 512.0) * 512.0);
+
+        var flagbin1 = Convert.ToString((int)bincountl, 16).PadLeft(8, '0');
+        List<string> segs3 = MessageHelper.SplitHexString($"{flagbin1}", 2);
+
+
+
+        var flagbt = "EB 90 ";
+        var flagbs = "05 2F C0 09 00 0E ";
+        var flag1 = "01 55 05 FF FF";
+        var flag2 = string.Join(" ", segs);
+        var flag3 = string.Join(" ", segs2);
+        var flag4 = string.Join(" ", segs3);
+
+        var message = flagbs + flag1 + " " + flag2 + " " + flag3 + " " + flag4;
+
+        List<string> stringarry2 = MessageHelper.SplitHexString(message.Replace(" ", ""), 2);
+
+        int sum = 0;
+        foreach (string arrayElement in stringarry2)
+        {
+            sum += Convert.ToInt32(arrayElement, 16);
+        }
+        sum = ~sum;
+        sum &= 0xFFFF;
+        string stringsum = Convert.ToString(sum, 16).ToUpper().PadLeft(4, '0');
+        List<string> sumstring = MessageHelper.SplitHexString(stringsum, 2);
+
+        var data = flagbt + message + " " + sumstring[0].ToUpper() + " " + sumstring[1].ToUpper();
+
+
+        if (_client != null)
+        {
+            await _client.SendAsync(MessageHelper.ConvertFromHexString(data));
+            var result = await _client.Receive(i =>
+            {
+                return i.Length == 13 ? 13 : -1;
+            });
+
+            if (result.ElementAt(10) == 0)
+            {
+                // 开始传输
+                for (var i = 0; i < count;)
+                {
+                    var v = await ExceuteUpdate(i);
+                    if (v)
+                    {
+                        i++;
+                    }
+                    _progressValue = Math.Round(i * 100 / count, 0);
+                    StateHasChanged();
+                    await Task.Delay(200);
+                }
+            }
+            else
+            {
+                // 不能传输
+            }
+        }
+
+
+        //重构状态查询
+        var cgflagbt = "EB 90 ";
+        var cgflagbs = "05 20 C0 00 00 01 01 C5";
+        var cgmessage = cgflagbs;
+        List<string> cgstringarry = MessageHelper.SplitHexString(cgmessage.Replace(" ", ""), 2);
+        int cgsum = 0;
+        foreach (string arrayElement in cgstringarry)
+        {
+            cgsum += Convert.ToInt32(arrayElement, 16);
+        }
+        cgsum = ~cgsum;
+        cgsum &= 0xFFFF;
+        string cgstringsum = Convert.ToString(cgsum, 16).ToUpper().PadLeft(4, '0');
+        List<string> cgsumstring = MessageHelper.SplitHexString(cgstringsum, 2);
+        var cgdata = cgflagbt + cgmessage + " " + cgsumstring[0].ToUpper() + " " + cgsumstring[1].ToUpper();
+
+        if (_client != null)
+        {
+            await _client.SendAsync(MessageHelper.ConvertFromHexString(cgdata));
+            var result = await _client.Receive(i =>
+            {
+                return i.Length == 13 ? 13 : -1;
+            });
+            //根据返回数据 需要取两位来判断
+            var resultString = MessageHelper.ConvertToString(result.ToArray());
+            var resultMessage = "";
+            if (resultString.Substring(10, 2) == "00")
+            {
+                // 正常
+                resultMessage = "正常";
+
+            }
+            else if (resultString.Substring(10, 2) == "11")
+            {
+                //重构中
+                resultMessage = "重构中";
+            }
+            else if (resultString.Substring(10, 2) == "FF")
+            {
+                // 异常
+                resultMessage = "异常";
+            }
+            _bundleItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} {resultString} {resultMessage}" });
+            StateHasChanged();
+        }
+    }
+
+    private string _queryResult = "";
+
+    private async Task OnQuery()
+    {
+        if (_client != null)
+        {
+
+
+
+
+
+            await _client.SendAsync(MessageHelper.ConvertFromHexString("EB 90 05 20 C0 00 00 01 01 AA FE 6E"));
+            var result = await _client.Receive(i =>
+            {
+                return i.Length == 13 ? 13 : -1;
+            });
+
+            var resultString = MessageHelper.ConvertToString(result.ToArray());
+            if (resultString.Substring(10, 2) == "00")
+            {
+                // 正常
+                _queryResult = "正常";
+
+            }
+            else if (resultString.Substring(10, 2) == "FF")
+            {
+                // 异常
+                _queryResult = "异常";
+            }
+            StateHasChanged();
+        }
+    }
+
+    private async Task OnUpdateEnable()
+    {
+        if (_client != null)
+        {
+            await _client.SendAsync(MessageHelper.ConvertFromHexString("EB 90 05 20 C0 03 00 03 03 DA AA AA FC E3"));
+            //var result = await _client.Receive(i =>
+            //{
+            //    return i.Length == 13 ? 13 : -1;
+            //});
+
+            //var resultString = MessageHelper.ConvertToString(result.ToArray());
+            //if (resultString.Substring(10, 2) == "00")
+            //{
+            //    // 正常
+            //    _queryResult = "正常";
+
+            //}
+            //else if (resultString.Substring(10, 2) == "FF")
+            //{
+            //    // 异常
+            //    _queryResult = "异常";
+            //}
+            //StateHasChanged();
+        }
+    }
+
+    private async Task OnBoot()
+    {
+        if (_client != null)
+        {
+            await _client.SendAsync(MessageHelper.ConvertFromHexString("EB 90 05 20 C0 02 00 02 00 30 FF FD E7"));
+            //var result = await _client.Receive(i =>
+            //{
+            //    return i.Length == 13 ? 13 : -1;
+            //});
+
+            //var resultString = MessageHelper.ConvertToString(result.ToArray());
+            //if (resultString.Substring(10, 2) == "00")
+            //{
+            //    // 正常
+            //    _queryResult = "正常";
+
+            //}
+            //else if (resultString.Substring(10, 2) == "FF")
+            //{
+            //    // 异常
+            //    _queryResult = "异常";
+            //}
+            //StateHasChanged();
+        }
+    }
+
+    private async Task OnReset1()
+    {
+        if (_client != null)
+        {
+            await _client.SendAsync(MessageHelper.ConvertFromHexString("EB 90 05 20 C0 02 00 02 00 30 FF FD E7"));
+            //var result = await _client.Receive(i =>
+            //{
+            //    return i.Length == 13 ? 13 : -1;
+            //});
+
+            //var resultString = MessageHelper.ConvertToString(result.ToArray());
+            //if (resultString.Substring(10, 2) == "00")
+            //{
+            //    // 正常
+            //    _queryResult = "正常";
+
+            //}
+            //else if (resultString.Substring(10, 2) == "FF")
+            //{
+            //    // 异常
+            //    _queryResult = "异常";
+            //}
+            //StateHasChanged();
+        }
+    }
+    private async Task OnQuery1()
+    {
+        if (_client != null)
+        {
+            await _client.SendAsync(MessageHelper.ConvertFromHexString("EB 90 05 20 C0 00 00 01 00 5A FE BF"));
+            var result = await _client.Receive(i =>
+            {
+                return i.Length == 46 ? 46 : -1;
+            });
+            var resultString = MessageHelper.ConvertToString(result.ToArray());
+            _queryItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} {resultString}" });
+            StateHasChanged();
+        }
+    }
+    private async Task OnQuery2()
+    {
+        if (_client != null)
+        {
+            await _client.SendAsync(MessageHelper.ConvertFromHexString("EB 90 05 20 C0 00 00 02 00 AA 51 FE 1D"));
+            var result = await _client.Receive(i =>
+            {
+                return i.Length == 78 ? 78 : -1;
+            });
+            var resultString = MessageHelper.ConvertToString(result.ToArray());
+            _queryItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} {resultString}" });
+            StateHasChanged();
+        }
+    }
+    private async Task OnQuery3()
+    {
+        if (_client != null)
+        {
+            await _client.SendAsync(MessageHelper.ConvertFromHexString("EB 90 05 20 C0 00 00 02 03 10 01 FF 04"));
+            var result = await _client.Receive(i =>
+            {
+                return i.Length == 404 ? 404 : -1;
+            });
+            var resultString = MessageHelper.ConvertToString(result.ToArray());
+            _queryItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} {resultString}" });
+            StateHasChanged();
+        }
+    }
+    private async Task<bool> ExceuteUpdate(int index)
+    {
+        var ret = false;
+        if (_client != null)
+        {
+            // 计算分片长度
+            double count = Math.Ceiling(_binData.Count / 512.0);
+            double countfh = index + 1;
+            double countcd = 0;
+            if (countfh == count)
+            {
+                countcd = _binData.Count - (Math.Floor(_binData.Count / 512.0) * 512.0) + 1;
+            }
+            else
+            {
+                countcd = 512 + 1;
+            }
+
+            var flagjs = Convert.ToString((int)countcd, 16).PadLeft(4, '0');
+            List<string> segs = MessageHelper.SplitHexString($"{flagjs}", 2);
+            var flag1 = string.Join(" ", segs);
+
+            var flagxljs = Convert.ToString((int)index + 1, 16).PadLeft(4, '0');
+            List<string> segs1 = MessageHelper.SplitHexString($"{flagxljs}", 2);
+            var flag2 = string.Join(" ", segs1);
+            var flagdata = MessageHelper.ConvertToHexString(_binData.Skip(index * 512).Take(512).ToArray());
+            var flag3 = string.Join(" ", flagdata);
+
+            var flagbt = "EB 90 ";
+            var flagbs = "05 2F 11 08 ";
+            var message = flagbs + flag1 + " " + flag2 + " " + flag3;
+
+            List<string> stringarry2 = MessageHelper.SplitHexString(message.Replace(" ", ""), 2);
+
+            int sum = 0;
+            foreach (string arrayElement in stringarry2)
+            {
+                sum += Convert.ToInt32(arrayElement, 16);
+            }
+            sum = ~sum;
+            sum &= 0xFFFF;
+            string stringsum = Convert.ToString(sum, 16).ToUpper().PadLeft(4, '0');
+            List<string> sumstring = MessageHelper.SplitHexString(stringsum, 2);
+
+            var data = flagbt + message + " " + sumstring[0].ToUpper() + " " + sumstring[1].ToUpper();
+
+            _bundleItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 升级数据包第{countfh} 包    该数据包长度：{countcd}  数据源码：{data}" });
+            await _client.SendAsync(MessageHelper.ConvertFromHexString(data));
+            var result = await _client.Receive(i =>
+            {
+                return i.Length == 13 ? 13 : -1;
+            });
+
+            if (result.ElementAt(10) == 0)
+            {
+                // 更新成功
+                ret = true;
+            }
+        }
+        return ret;
     }
 
     private Color GetColor(Rs422lanpz1Entity item)
     {
         var color = Color.None;
-        var client = Rs422Service.GetClient(item);
-        if (client != null)
+        if (_client != null)
         {
-            color = client.IsConnected ? Color.Success : Color.None;
+            color = _client.IsConnected ? Color.Success : Color.None;
         }
         return color;
     }
 
 
-
-    private Task<QueryData<Rs422gddzcszrbt1v1Entity>> OnQueryAsyncbt1v1(QueryPageOptions options)
-    {
-        // 拼接数据库查询条件
-        var sql = new Sql("SELECT * from Rs422gddzcszrbt1");
-        foreach (var searchs in options.CustomerSearches)
-        {
-            var f = searchs.GetFilterConditions();
-            if (f.FilterAction == FilterAction.GreaterThanOrEqual)
-            {
-                sql.Where($"{f.FieldKey} >= @0", f.FieldValue);
-            }
-            else if (f.FilterAction == FilterAction.LessThanOrEqual)
-            {
-                sql.Where($"{f.FieldKey} <= @0", f.FieldValue);
-            }
-            else if (f.FilterAction == FilterAction.Contains)
-            {
-                sql.Where($"{f.FieldKey} like @0", $"%{f.FieldValue}%");
-            }
-            else
-            {
-                sql.Where($"{f.FieldKey} = @0", f.FieldValue);
-            }
-        }
-        if (!string.IsNullOrEmpty(options.SortName))
-        {
-            sql.OrderBy($"{options.SortName} {options.SortOrder}");
-        }
-        var items = Rs422gddzcszrbt1v1Service.GetItemsByPageIndex(options.PageIndex, options.PageItems, sql);
-
-        // 保存数据用于下载
-        //Data = items.Items;
-
-        var ret = new QueryData<Rs422gddzcszrbt1v1Entity>()
-        {
-            Items = items.Items,
-            TotalCount = int.Parse(items.TotalItems.ToString()),
-            IsAdvanceSearch = options.CustomerSearches.Any()
-        };
-        return Task.FromResult(ret);
-    }
-    private Task<QueryData<Rs422gddzcszrbt1v2Entity>> OnQueryAsyncbt1v2(QueryPageOptions options)
-    {
-        // 拼接数据库查询条件
-        var sql = new Sql("SELECT * from Rs422gddzcszrbt2");
-        foreach (var searchs in options.CustomerSearches)
-        {
-            var f = searchs.GetFilterConditions();
-            if (f.FilterAction == FilterAction.GreaterThanOrEqual)
-            {
-                sql.Where($"{f.FieldKey} >= @0", f.FieldValue);
-            }
-            else if (f.FilterAction == FilterAction.LessThanOrEqual)
-            {
-                sql.Where($"{f.FieldKey} <= @0", f.FieldValue);
-            }
-            else if (f.FilterAction == FilterAction.Contains)
-            {
-                sql.Where($"{f.FieldKey} like @0", $"%{f.FieldValue}%");
-            }
-            else
-            {
-                sql.Where($"{f.FieldKey} = @0", f.FieldValue);
-            }
-        }
-        if (!string.IsNullOrEmpty(options.SortName))
-        {
-            sql.OrderBy($"{options.SortName} {options.SortOrder}");
-        }
-        var items = Rs422gddzcszrbt1v2Service.GetItemsByPageIndex(options.PageIndex, options.PageItems, sql);
-
-        // 保存数据用于下载
-        //Data = items.Items;
-
-        var ret = new QueryData<Rs422gddzcszrbt1v2Entity>()
-        {
-            Items = items.Items,
-            TotalCount = int.Parse(items.TotalItems.ToString()),
-            IsAdvanceSearch = options.CustomerSearches.Any()
-        };
-        return Task.FromResult(ret);
-    }
-
-    private Task<QueryData<Rs422gddzcszrbt1v3Entity>> OnQueryAsyncbt1v3(QueryPageOptions options)
-    {
-        // 拼接数据库查询条件
-        var sql = new Sql("SELECT * from Rs422gddzcszrbt3");
-        foreach (var searchs in options.CustomerSearches)
-        {
-            var f = searchs.GetFilterConditions();
-            if (f.FilterAction == FilterAction.GreaterThanOrEqual)
-            {
-                sql.Where($"{f.FieldKey} >= @0", f.FieldValue);
-            }
-            else if (f.FilterAction == FilterAction.LessThanOrEqual)
-            {
-                sql.Where($"{f.FieldKey} <= @0", f.FieldValue);
-            }
-            else if (f.FilterAction == FilterAction.Contains)
-            {
-                sql.Where($"{f.FieldKey} like @0", $"%{f.FieldValue}%");
-            }
-            else
-            {
-                sql.Where($"{f.FieldKey} = @0", f.FieldValue);
-            }
-        }
-        if (!string.IsNullOrEmpty(options.SortName))
-        {
-            sql.OrderBy($"{options.SortName} {options.SortOrder}");
-        }
-        var items = Rs422gddzcszrbt1v3Service.GetItemsByPageIndex(options.PageIndex, options.PageItems, sql);
-
-        // 保存数据用于下载
-        //Data = items.Items;
-
-        var ret = new QueryData<Rs422gddzcszrbt1v3Entity>()
-        {
-            Items = items.Items,
-            TotalCount = int.Parse(items.TotalItems.ToString()),
-            IsAdvanceSearch = options.CustomerSearches.Any()
-        };
-        return Task.FromResult(ret);
-    }
-
-
-
-
-
-    private Task<QueryData<Rs422gddzcszr1v1Entity>> OnQueryAsync1v1(QueryPageOptions options)
-    {
-        // 拼接数据库查询条件
-        var sql = new Sql("SELECT * from Rs422GDDZCSZR1V1");
-        foreach (var searchs in options.CustomerSearches)
-        {
-            var f = searchs.GetFilterConditions();
-            if (f.FilterAction == FilterAction.GreaterThanOrEqual)
-            {
-                sql.Where($"{f.FieldKey} >= @0", f.FieldValue);
-            }
-            else if (f.FilterAction == FilterAction.LessThanOrEqual)
-            {
-                sql.Where($"{f.FieldKey} <= @0", f.FieldValue);
-            }
-            else if (f.FilterAction == FilterAction.Contains)
-            {
-                sql.Where($"{f.FieldKey} like @0", $"%{f.FieldValue}%");
-            }
-            else
-            {
-                sql.Where($"{f.FieldKey} = @0", f.FieldValue);
-            }
-        }
-        if (!string.IsNullOrEmpty(options.SortName))
-        {
-            sql.OrderBy($"{options.SortName} {options.SortOrder}");
-        }
-        var items = Rs422gddzcszr1v1Service.GetItemsByPageIndex(options.PageIndex, options.PageItems, sql);
-
-        //// 保存数据用于下载
-        //Data = items.Items;
-
-        var ret = new QueryData<Rs422gddzcszr1v1Entity>()
-        {
-            Items = items.Items,
-            TotalCount = int.Parse(items.TotalItems.ToString()),
-            IsAdvanceSearch = options.CustomerSearches.Any()
-        };
-        return Task.FromResult(ret);
-    }
-
-    private Task<bool> OnSaveAsync1v1(Rs422gddzcszr1v1Entity itema, ItemChangedType itemChangedType)
-    {
-        var ret = Rs422gddzcszr1v1Service.SaveAsync(itema);
-        return Task.FromResult(ret);
-    }
-    private Task<QueryData<Rs422gddzcszr1v3Entity>> OnQueryAsync1v3(QueryPageOptions options)
-    {
-        // 拼接数据库查询条件
-        var sql = new Sql("SELECT * from Rs422GDDZCSZR1V3");
-        foreach (var searchs in options.CustomerSearches)
-        {
-            var f = searchs.GetFilterConditions();
-            if (f.FilterAction == FilterAction.GreaterThanOrEqual)
-            {
-                sql.Where($"{f.FieldKey} >= @0", f.FieldValue);
-            }
-            else if (f.FilterAction == FilterAction.LessThanOrEqual)
-            {
-                sql.Where($"{f.FieldKey} <= @0", f.FieldValue);
-            }
-            else if (f.FilterAction == FilterAction.Contains)
-            {
-                sql.Where($"{f.FieldKey} like @0", $"%{f.FieldValue}%");
-            }
-            else
-            {
-                sql.Where($"{f.FieldKey} = @0", f.FieldValue);
-            }
-        }
-        if (!string.IsNullOrEmpty(options.SortName))
-        {
-            sql.OrderBy($"{options.SortName} {options.SortOrder}");
-        }
-        var items = Rs422gddzcszr1v3Service.GetItemsByPageIndex(options.PageIndex, options.PageItems, sql);
-
-        //// 保存数据用于下载
-        //Data = items.Items;
-
-        var ret = new QueryData<Rs422gddzcszr1v3Entity>()
-        {
-            Items = items.Items,
-            TotalCount = int.Parse(items.TotalItems.ToString()),
-            IsAdvanceSearch = options.CustomerSearches.Any()
-        };
-        return Task.FromResult(ret);
-    }
-
-    private Task<bool> OnSaveAsync1v3(Rs422gddzcszr1v3Entity itema, ItemChangedType itemChangedType)
-    {
-        var ret = Rs422gddzcszr1v3Service.SaveAsync(itema);
-        return Task.FromResult(ret);
-    }
-
-
-    private Task<QueryData<Rs422gddzcszr2v1Entity>> OnQueryAsync2v1(QueryPageOptions options)
-    {
-        // 拼接数据库查询条件
-        var sql = new Sql("SELECT * from Rs422GDDZCSZR2V1");
-        foreach (var searchs in options.CustomerSearches)
-        {
-            var f = searchs.GetFilterConditions();
-            if (f.FilterAction == FilterAction.GreaterThanOrEqual)
-            {
-                sql.Where($"{f.FieldKey} >= @0", f.FieldValue);
-            }
-            else if (f.FilterAction == FilterAction.LessThanOrEqual)
-            {
-                sql.Where($"{f.FieldKey} <= @0", f.FieldValue);
-            }
-            else if (f.FilterAction == FilterAction.Contains)
-            {
-                sql.Where($"{f.FieldKey} like @0", $"%{f.FieldValue}%");
-            }
-            else
-            {
-                sql.Where($"{f.FieldKey} = @0", f.FieldValue);
-            }
-        }
-        if (!string.IsNullOrEmpty(options.SortName))
-        {
-            sql.OrderBy($"{options.SortName} {options.SortOrder}");
-        }
-        var items = Rs422gddzcszr2v1Service.GetItemsByPageIndex(options.PageIndex, options.PageItems, sql);
-
-        //// 保存数据用于下载
-        //Data = items.Items;
-
-        var ret = new QueryData<Rs422gddzcszr2v1Entity>()
-        {
-            Items = items.Items,
-            TotalCount = int.Parse(items.TotalItems.ToString()),
-            IsAdvanceSearch = options.CustomerSearches.Any()
-        };
-        return Task.FromResult(ret);
-    }
-
-    private Task<bool> OnSaveAsync2v1(Rs422gddzcszr2v1Entity itema, ItemChangedType itemChangedType)
-    {
-        var ret = Rs422gddzcszr2v1Service.SaveAsync(itema);
-        return Task.FromResult(ret);
-    }
-
-    private Task<QueryData<Rs422gddzcszr2v3Entity>> OnQueryAsync2v3(QueryPageOptions options)
-    {
-        // 拼接数据库查询条件
-        var sql = new Sql("SELECT * from Rs422GDDZCSZR2V3");
-        foreach (var searchs in options.CustomerSearches)
-        {
-            var f = searchs.GetFilterConditions();
-            if (f.FilterAction == FilterAction.GreaterThanOrEqual)
-            {
-                sql.Where($"{f.FieldKey} >= @0", f.FieldValue);
-            }
-            else if (f.FilterAction == FilterAction.LessThanOrEqual)
-            {
-                sql.Where($"{f.FieldKey} <= @0", f.FieldValue);
-            }
-            else if (f.FilterAction == FilterAction.Contains)
-            {
-                sql.Where($"{f.FieldKey} like @0", $"%{f.FieldValue}%");
-            }
-            else
-            {
-                sql.Where($"{f.FieldKey} = @0", f.FieldValue);
-            }
-        }
-        if (!string.IsNullOrEmpty(options.SortName))
-        {
-            sql.OrderBy($"{options.SortName} {options.SortOrder}");
-        }
-        var items = Rs422gddzcszr2v3Service.GetItemsByPageIndex(options.PageIndex, options.PageItems, sql);
-
-        //// 保存数据用于下载
-        //Data = items.Items;
-
-        var ret = new QueryData<Rs422gddzcszr2v3Entity>()
-        {
-            Items = items.Items,
-            TotalCount = int.Parse(items.TotalItems.ToString()),
-            IsAdvanceSearch = options.CustomerSearches.Any()
-        };
-        return Task.FromResult(ret);
-    }
-
-    private Task<bool> OnSaveAsync2v3(Rs422gddzcszr2v3Entity itema, ItemChangedType itemChangedType)
-    {
-        var ret = Rs422gddzcszr2v3Service.SaveAsync(itema);
-        return Task.FromResult(ret);
-    }
 
 
 

@@ -126,7 +126,11 @@
                 </div>
             </div>
             <br />
-            <div class="col-12 col-sm-6">
+            <Button Text="检查是否可以更新" OnClick="OnCheck"></Button>
+            <Button Text="允许软件更新使能" OnClick="OnUpdate"></Button>
+            <Button Text="跳转 Boot" OnClick="OnBoot"></Button>
+            <label>@_result</label>
+            @* <div class="col-12 col-sm-6">
                    <BootstrapInput Value="@_currentItem.SIDN" readonly ShowLabel="true" DisplayText="指令代码"></BootstrapInput>
             </div>
             <div class="col-12 col-sm-6">
@@ -139,7 +143,7 @@
                             <Button Text=@Localizer["ExeTipText34"] Color="Color.Success" Icon="fa-fw fa-solid fa-floppy-disk" OnClick="OnClickCompound"></Button>
                             <Button Text=@Localizer["ExeTipText35"] class="ms-3" OnClick="() => OnClickSend(_currentItem)"></Button>
                            
-                        </div>
+                        </div> *@
             <Button Text="上一步" OnClickWithoutRender="OnClickPrev"></Button>
           
             <Button Text="下一步" OnClickWithoutRender="OnClickNext"></Button>
@@ -151,27 +155,40 @@
        <StepItem Text="第三步" Title="更新固件">
             <br />
             <GroupBox Title="更新固件">
-                <div class="row g-3 form-inline">
-                    <div class="col-12 col-sm-3">
-                        <Display Value="true" DisplayText="固件存储区域：" ShowLabel="true" />
-                    </div>
-                    <div class="col-12 col-sm-3">
-                        <Display Value="true" DisplayText="固件更新中：" ShowLabel="true" />
-                    </div>
-
+                <Button Text="升级" OnClick="OnBundle"></Button>
+                <div>
+                    <Progress Value="@_progressValue" IsShowValue="true" Height="32" Color="Color.Success"></Progress>
                 </div>
+                <Console Items="_bundleItems" ShowAutoScroll="true" style="height: 234px;"></Console>
             </GroupBox>
             <br />
             
+            <Button Text="上一步" OnClickWithoutRender="OnClickPrev"></Button>
+
             <Button Text="下一步" OnClickWithoutRender="OnClickNext"></Button>
         </StepItem>
         <StepItem Text="第四步" Title="固件执行">
-            <br />
-            <br />
-            
+            <Button Text="跳转 App" OnClick="OnQuery"></Button>
+            <Button Text="更新使能" OnClick="OnUpdateEnable"></Button>
+            <Button Text="跳转 Boot" OnClick="OnBoot"></Button>
+            <div>@_queryResult</div>
+
+            <Button Text="上一步" OnClickWithoutRender="OnClickPrev"></Button>
+
             <Button Text="下一步" OnClickWithoutRender="OnClickNext"></Button>
         </StepItem>
-       
+        <StepItem Text="第五步" Title="验证">
+            <Button Text="重构屏蔽" OnClick="OnReset1"></Button>
+            <Button Text="快遥测" OnClick="OnQuery1"></Button>
+            <Button Text="慢遥测" OnClick="OnQuery2"></Button>
+            <Button Text="查询测" OnClick="OnQuery3"></Button>
+            <Console Items="_queryItems" ShowAutoScroll="true" style="height: 234px;"></Console>
+
+            <Button Text="上一步" OnClickWithoutRender="OnClickPrev"></Button>
+
+            <Button Text="下一步" OnClickWithoutRender="OnClickNext"></Button>
+        </StepItem>
+
     </ChildContent>
 
     <FinishedTemplate>
