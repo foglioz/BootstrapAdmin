@@ -2,19 +2,9 @@
 @using BootstrapClient.Web.Shared.Components
 @page "/Can3v3"
 
-
-
-
-
-<div class="fs-console">
-    <Console Items="Messages"></Console>
-</div>
-<br />
-
 <Step @ref="Step">
     <ChildContent>
         <StepItem Text="升级固件" Title="安全告知">
-            <br />
             <div class="row g-3">
                 <div class="col-12 col-sm-6 col-lg-4 col-xl-2">
                     <Card Color="Color.Primary" IsCenter="true">
@@ -74,10 +64,9 @@
                     </Card>
                 </div>
             </div>
-
-            <br />
-            <Button Text="同意" OnClickWithoutRender="OnClickNext"></Button>
-            
+            <div class="mt-3">
+                <Button Text="同意" OnClickWithoutRender="OnClickNext"></Button>
+            </div>
         </StepItem>
         <StepItem Text="第一步" Title="通讯协议选择">
             <br />
@@ -112,93 +101,157 @@
                 </BodyTemplate>
             </Card>
             <Button Text="上一步" OnClickWithoutRender="OnClickPrev"></Button>
-           
-            <Button Text="下一步" OnClickWithoutRender="OnClickNext"></Button>
+            <Button Text="下一步" OnClickWithoutRender="OnClickNext" IsDisabled="CheckStep1()"></Button>
         </StepItem>
         
         <StepItem Text="第二步" Title="读取设备状态">
-
-            <br />
-            <GroupBox Title="您的连接信息">
-                <div class="row g-3 form-inline">
-                    <div class="col-12 col-sm-4">
-                        <Display Value="12" DisplayText="BOOT版本：" ShowLabel="true" />
+            <Button Text="常规遥测2" OnClick="OnYaoCe"></Button>
+            <Button Text="允许进行软件上注" OnClick="OnYunxu"></Button>
+            <Button Text="进入软件上注模式" OnClick="OnJinru"></Button>
+            <Button Text="遥测请求 CE 指令" OnClick="OnQuery6"></Button>
+            <Button Text="跳转APP区" OnClick="OnReset1"></Button>
+            <GroupBox Title="状态信息">
+                <div class="row form-inline  g-3">
+                    <div class="col-12 col-sm-6">
+                        <label class="code-label">常规遥测2信号：</label>
+                        <div>正常</div>
                     </div>
-                    <div class="col-12 col-sm-4">
-                        <Display Value="13" DisplayText="BOOT版本：" ShowLabel="true" />
+                    <div class="col-12 col-sm-6">
+                        <label class="code-label">遥测请求信号：</label>
+                        <div>正常</div>
                     </div>
-                    <div class="col-12 col-sm-4">
-                        <Display Value="13" DisplayText="工作模式：" ShowLabel="true" />
+                    <div class="col-12 col-sm-6">
+                        <label class="code-label">>>允许软件更新：</label>
+                        <div>不允许</div>
                     </div>
-
+                    <div class="col-12 col-sm-6">
+                        <label class="code-label">>>软件版本号：</label>
+                        <div>2025 - 3 - 5 - 2</div>
+                    </div>
+                    <div class="col-12 col-sm-6">
+                        <label class="code-label">>>FALSH读写状态：</label>
+                        <div>使能</div>
+                    </div>
+                    <div class="col-12 col-sm-6">
+                        <label class="code-label">>>FALSH写入地址：</label>
+                        <div>正常</div>
+                    </div>
+                    <div class="col-12 col-sm-6">
+                        <label class="code-label">>>启动指令是否发送：</label>
+                        <div>使能</div>
+                    </div>
+                    <div class="col-12 col-sm-6">
+                        <label class="code-label">>>启动更新：</label>
+                        <div>正常</div>
+                    </div>
+                    <div class="col-12 col-sm-6">
+                        <label class="code-label">>>固件版本：</label>
+                        <div>0</div>
+                    </div>
+                    <div class="col-12 col-sm-6">
+                        <label class="code-label">>>固件接收包计数：</label>
+                        <div>0</div>
+                    </div>
+                    <div class="col-12 col-sm-6">
+                        <label class="code-label">>>当前包序列计数：</label>
+                        <div>0</div>
+                    </div>
                 </div>
             </GroupBox>
-            <br />
-            <Button Text="上一步" OnClickWithoutRender="OnClickPrev"></Button>
-            
-            <Button Text="下一步" OnClickWithoutRender="OnClickNext"></Button>
+
+            <Console Items="_queryItems" ShowAutoScroll="true" style="height: 334px; mt-3"></Console>
+            <div class="mt-3">
+                <Button Text="上一步" OnClickWithoutRender="OnClickPrev"></Button>
+                <Button Text="下一步" OnClickWithoutRender="OnClickNext"></Button>
+            </div>
         </StepItem>
         <StepItem Text="第三步" Title="加载BIN文件">
-            <br />
-            <Divider Text="请选择要上传的 *.BIN 文件" />
-            <div style="height: 100px;">
+            <GroupBox Title="请选择要上传的 *.BIN 文件" class="mt-3">
                 <div class="file-upload">
                     <ButtonUpload TValue="string" IsMultiple="true" OnChange="@SaveToFile" OnDelete="@(fileName => Task.FromResult(true))" class="me-3"></ButtonUpload>
                 </div>
-            </div>
-            <br />
-            <Button Text="上一步" OnClickWithoutRender="OnClickPrev"></Button>
-          
-            <Button Text="下一步" OnClickWithoutRender="OnClickNext"></Button>
-        </StepItem>
-        <StepItem Text="第四步" Title="擦除FLASH">
-            <br />
-            <GroupBox Title="您的设备FLASH状态">
-                <div class="row g-3 form-inline">
-                    <div class="col-12 col-sm-4">
-                        <Display Value="true" DisplayText="写入地址：" ShowLabel="true" />
-                    </div>
-                    <div class="col-12 col-sm-4">
-                        <Display Value="true" DisplayText="读写状态：" ShowLabel="true" />
-                    </div>
-                    <div class="col-12 col-sm-4">
-                        <Display Value="true" DisplayText="擦除状态：" ShowLabel="true" />
-                    </div>
-                </div>
             </GroupBox>
-            <br />
-           
-            <Button Color="Color.Danger" Text="擦除" OnClickWithoutRender="OnFlashAsync"></Button>
-            <Button Text="下一步" OnClickWithoutRender="OnClickNext"></Button>
-        </StepItem>
-        <StepItem Text="第五步" Title="更新固件">
-            <br />
-            <GroupBox Title="更新固件">
-                <div class="row g-3 form-inline">
-                    <div class="col-12 col-sm-3">
-                        <Display Value="true" DisplayText="固件存储区域：" ShowLabel="true" />
+            <GroupBox Title="状态信息">
+                <div class="row form-inline  g-3">
+                    <div class="col-12 col-sm-6">
+                        <label class="code-label">BIN文件加载正常：</label>
+                        <div>正常\未加载</div>
                     </div>
-                    <div class="col-12 col-sm-3">
-                        <Display Value="true" DisplayText="固件更新中：" ShowLabel="true" />
+                    <div class="col-12 col-sm-6">
+                        <label class="code-label">BIN文件加载拆分总包数：</label>
+                        <div>297 个</div>
+                    </div>
+                    <div class="col-12 col-sm-6">
+                        <label class="code-label">遥测请求信号：</label>
+                        <div>正常</div>
                     </div>
 
+                    <div class="col-12 col-sm-6">
+                        <label class="code-label">>>允许软件更新：</label>
+                        <div>不允许</div>
+                    </div>
+                    <div class="col-12 col-sm-6">
+                        <label class="code-label">>>软件版本号：</label>
+                        <div>2025 - 3 - 5 - 2</div>
+                    </div>
+                    <div class="col-12 col-sm-6">
+                        <label class="code-label">>>FALSH读写状态：</label>
+                        <div>使能</div>
+                    </div>
+                    <div class="col-12 col-sm-6">
+                        <label class="code-label">>>FALSH写入地址：</label>
+                        <div>正常</div>
+                    </div>
+                    <div class="col-12 col-sm-6">
+                        <label class="code-label">>>启动指令是否发送：</label>
+                        <div>使能</div>
+                    </div>
+                    <div class="col-12 col-sm-6">
+                        <label class="code-label">>>启动更新：</label>
+                        <div>正常</div>
+                    </div>
+                    <div class="col-12 col-sm-6">
+                        <label class="code-label">>>固件版本：</label>
+                        <div>0</div>
+                    </div>
+                    <div class="col-12 col-sm-6">
+                        <label class="code-label">>>固件接收包计数：</label>
+                        <div>0</div>
+                    </div>
+                    <div class="col-12 col-sm-6">
+                        <label class="code-label">>>当前包序列计数：</label>
+                        <div>0</div>
+                    </div>
                 </div>
             </GroupBox>
-            <br />
-            
-            <Button Text="下一步" OnClickWithoutRender="OnClickNext"></Button>
+            <div>
+                <Button Text="启动更新" OnClick="OnUpdateOne"></Button>
+                <Button Text="固件上注" OnClick="OnUpdate"></Button>
+                <Button Text="遥测请求CE" OnClick="OnQuery6"></Button>
+                <Button Text="中止" Color="Color.Danger" OnClick="OnBreak"></Button>
+            </div>
+            <Console Items="_queryItems" ShowAutoScroll="true" style="height: 360px; mt-3"></Console>
+            <div class="mt-3">
+                <Button Text="上一步" OnClickWithoutRender="OnClickPrev"></Button>
+                <Button Text="下一步" OnClickWithoutRender="OnClickNext"></Button>
+            </div>
         </StepItem>
-        <StepItem Text="第六步" Title="固件执行">
-            <br />
-            <br />
-            
+        <StepItem Text="第四步" Title="验证">
+            <GroupBox Title="验证">
+                <div class="mt-3">
+                    <Button Text="跳转APP区" OnClick="OnReset1"></Button>
+                    <Button Text="常规遥测1" OnClick="OnQuery1"></Button>
+                    <Button Text="常规遥测2" OnClick="OnQuery2"></Button>
+                    <Button Text="查询遥测1" OnClick="OnQuery3"></Button>
+                    <Button Text="查询遥测2" OnClick="OnQuery4"></Button>
+                    <Button Text="解析包" OnClick="OnQuery5"></Button>
+                    <Button Text="遥测请求CE" OnClick="OnQuery6"></Button>
+                </div>
+                <Console Items="_queryItems" ShowAutoScroll="true" style="height: 334px; mt-3"></Console>
+            </GroupBox>
+            <Button Text="上一步" OnClickWithoutRender="OnClickPrev"></Button>
+           
             <Button Text="下一步" OnClickWithoutRender="OnClickNext"></Button>
         </StepItem>
     </ChildContent>
-
-    <FinishedTemplate>
-        <br />
-        <div style="height: 100px; margin-top: 1rem;">完成</div>
-    </FinishedTemplate>
 </Step>
-

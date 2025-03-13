@@ -80,3 +80,7 @@
 .row-online.form-inline ::deep .form-label + * {
     flex: 0;
 }
+
+::deep .step-body {
+    margin-top: 1rem;
+}

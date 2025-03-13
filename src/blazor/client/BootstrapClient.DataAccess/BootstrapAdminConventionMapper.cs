@@ -173,7 +173,10 @@ class BootstrapAdminConventionMapper : ConventionMapper
             "Can12v7Entity" => "CANAPIDX4V7",
             "Can12v8Entity" => "CANAPIDX4V8",
             "Can12v9Entity" => "CANAPIDX4V9",
+
             "Can13v9Entity" => "CANAPIDX5V9",
+
+            "Can14v3Entity" => "CANAPIDX6V3",
 
             "Canlog1Entity" => "CANAPIDQLOG",
             "Canlog1v1Entity" => "CANAPIDQLOG",

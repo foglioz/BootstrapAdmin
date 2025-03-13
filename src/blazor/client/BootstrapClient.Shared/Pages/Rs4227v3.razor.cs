@@ -356,7 +356,7 @@ public partial class Rs4227v3
     }
 
 
-    private List<byte> _binData = new();
+    private List<byte> _binData = [];
     /// <summary>
     /// 保存bin文件
     /// </summary>
@@ -397,6 +397,14 @@ public partial class Rs4227v3
     private bool _rs422Running;
     private ITcpClientService? _client = null;
 
+    private bool CanStep2 => _client is { IsConnected: true };
+
+    private bool CanStep3 => _binData.Count > 0 && _gotoRoot;
+
+    private bool CanStep4 => _updateDone;
+
+    private bool _gotoRoot = false;
+
     private async Task OnClickStartButton(Rs422lanpz1Entity item) //连接串口
     {
         _client = await TcpClientFactory.GetService(item.RS422IP, item.RS422PORT);
@@ -415,6 +423,7 @@ public partial class Rs4227v3
     }
 
     private string _result = "";
+    private bool _canUpdate = false;
 
     private async Task OnCheck()
     {
@@ -442,6 +451,7 @@ public partial class Rs4227v3
                     {
                         // 如果标志位是 1 表示可以更新
                         _result = "可以更新固件，请选择 bin 文件";
+                        _canUpdate = true;
                     }
                     else
                     {
@@ -469,16 +479,14 @@ public partial class Rs4227v3
 
     private double _progressValue = 0.0d;
 
+    private bool _showProgress = false;
+
+    private bool _updateDone = false;
+
+    private string _updateErrorMessage = "";
+
     private async Task OnBundle()
     {
-        _binData.Clear();
-
-        using var buffer = new MemoryStream();
-        using var stream = File.OpenRead("D:\\src\\BootstrapAdmin\\src\\blazor\\client\\BootstrapClient.Web\\wwwroot\\xy400W06App.bin");
-        await stream.CopyToAsync(buffer);
-        _binData.AddRange(buffer.ToArray());
-        stream.Close();
-
         // 计算分片个数
         var count = Math.Ceiling(_binData.Count / 512.0);
         var flagjs = Convert.ToString((int)count, 16).PadLeft(3, '0');
@@ -491,8 +499,6 @@ public partial class Rs4227v3
 
         var flagbin1 = Convert.ToString((int)bincountl, 16).PadLeft(8, '0');
         List<string> segs3 = MessageHelper.SplitHexString($"{flagbin1}", 2);
-
-
 
         var flagbt = "EB 90 ";
         var flagbs = "05 2F C0 09 00 0E ";
@@ -517,7 +523,7 @@ public partial class Rs4227v3
 
         var data = flagbt + message + " " + sumstring[0].ToUpper() + " " + sumstring[1].ToUpper();
 
-
+        _updateErrorMessage = "";
         if (_client != null)
         {
             await _client.SendAsync(MessageHelper.ConvertFromHexString(data));
@@ -526,6 +532,13 @@ public partial class Rs4227v3
                 return i.Length == 13 ? 13 : -1;
             });
 
+            if (result.Count() != 13)
+            {
+                _updateErrorMessage = $"返回值不正确，长度应该 13 实际 {result.Count()}";
+                return;
+            }
+
+            _showProgress = true;
             if (result.ElementAt(10) == 0)
             {
                 // 开始传输
@@ -578,6 +591,7 @@ public partial class Rs4227v3
             {
                 // 正常
                 resultMessage = "正常";
+                _updateDone = true;
 
             }
             else if (resultString.Substring(10, 2) == "11")
@@ -596,16 +610,14 @@ public partial class Rs4227v3
     }
 
     private string _queryResult = "";
+    private bool _checkQuery = false;
+
+    private bool CanStep5 => _checkQuery;
 
     private async Task OnQuery()
     {
         if (_client != null)
         {
-
-
-
-
-
             await _client.SendAsync(MessageHelper.ConvertFromHexString("EB 90 05 20 C0 00 00 01 01 AA FE 6E"));
             var result = await _client.Receive(i =>
             {
@@ -617,7 +629,7 @@ public partial class Rs4227v3
             {
                 // 正常
                 _queryResult = "正常";
-
+                _checkQuery = true;
             }
             else if (resultString.Substring(10, 2) == "FF")
             {
@@ -659,6 +671,7 @@ public partial class Rs4227v3
         if (_client != null)
         {
             await _client.SendAsync(MessageHelper.ConvertFromHexString("EB 90 05 20 C0 02 00 02 00 30 FF FD E7"));
+            _gotoRoot = true;
             //var result = await _client.Receive(i =>
             //{
             //    return i.Length == 13 ? 13 : -1;
