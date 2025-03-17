@@ -3511,7 +3511,8 @@ class DefaultCanService : ICanService, IDisposable
                     log.D4_39 = Can12v7Items[42].GCZ;
                     log.D4_40 = Can12v7Items[43].GCZ;
                     log.D4_41 = Can12v7Items[44].GCZ;
-                    log.D5 = Can12v7Items[45].GCZ;
+                    log.D4_42 = Can12v7Items[45].GCZ;
+                    log.D5 = Can12v7Items[46].GCZ;
 
 
 

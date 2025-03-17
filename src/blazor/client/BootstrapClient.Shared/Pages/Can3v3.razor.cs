@@ -2,6 +2,7 @@
 // Licensed under the LGPL License, Version 3.0. See License.txt in the project root for license information.
 // Website: https://admin.blazor.zone
 
+using BootstrapBlazor.Components;
 using BootstrapClient.DataAccess.Models;
 using BootstrapClient.Web.Core;
 using BootstrapClient.Web.Shared.Services;
@@ -234,10 +235,224 @@ public partial class Can3v3
         return Task.CompletedTask;
     }
 
+    private bool CheckStep2() => false;
+
+    private bool CheckStep3() => false;
+
 
     private List<byte> _data = [];
 
     private bool CheckStep1() => _client == null;
+
+    private Color Getycaoce2zt1Color()
+    {
+        if (yaoce2zt1 == "正常")
+        {
+            return Color.Success;
+        }
+        else if (yaoce2zt1 == "无数据")
+        {
+            return Color.Danger;
+        }
+        return Color.Secondary;
+    }
+
+    private Color Getycaoce2zt1sendColor()
+    {
+        if (yaoce2zt1send == "正常")
+        {
+            return Color.Success;
+        }
+        else if (yaoce2zt1send == "无数据")
+        {
+            return Color.Danger;
+        }
+        return Color.Secondary;
+    }
+
+
+    private Color GetUpdateColor()
+    {
+        if (rjgxzt == "允许")
+        {
+            return Color.Success;
+        }
+        else if (rjgxzt == "不允许")
+        {
+            return Color.Danger;
+        }
+        return Color.Secondary;
+    }
+
+    private Color GetFlashStateColor()
+    {
+        if (flashzt == "使能")
+        {
+            return Color.Success;
+        }
+        else if (flashzt == "无/屏蔽")
+        {
+            return Color.Danger;
+        }
+        return Color.Secondary;
+    }
+
+    private Color GetFlashWriteColor()
+    {
+        if (flashxrzt == "正常")
+        {
+            return Color.Success;
+        }
+        else if (flashxrzt == "故障")
+        {
+            return Color.Danger;
+        }
+        return Color.Secondary;
+    }
+    private Color GetStarSendColor()
+    {
+        if (sffsqd == "进入更新")
+        {
+            return Color.Success;
+        }
+        else if (sffsqd == "未发启动更新")
+        {
+            return Color.Danger;
+        }
+        return Color.Secondary;
+    }
+
+    private Color GetStarUpdateColor()
+    {
+        if (sfqdgx == "是")
+        {
+            return Color.Success;
+        }
+        else if (sfqdgx == "否")
+        {
+            return Color.Danger;
+        }
+        return Color.Secondary;
+    }
+
+    private Color GetCanChColor()
+    {
+        if (canchzt == "正常")
+        {
+            return Color.Success;
+        }
+        else if (canchzt == "故障")
+        {
+            return Color.Danger;
+        }
+        return Color.Secondary;
+    }
+
+    private Color GetCanDateColor()
+    {
+        if (candatelxzt == "正常")
+        {
+            return Color.Success;
+        }
+        else if (candatelxzt == "故障")
+        {
+            return Color.Danger;
+        }
+        return Color.Secondary;
+    }
+    private Color GetBootztColor()
+    {
+        if (bootzt == "正在更新中")
+        {
+            return Color.Success;
+        }
+        else if (bootzt == "空闲中")
+        {
+            return Color.Danger;
+        }
+        return Color.Secondary;
+    }
+
+    private Color GetUpdateztColor()
+    {
+        if (updatezt == "更新完成")
+        {
+            return Color.Success;
+        }
+        else if (updatezt == "更新中")
+        {
+            return Color.Danger;
+        }
+        return Color.Secondary;
+    }
+
+    private Color Getonquery1ztColor() //验证遥测1
+    {
+        if (onquery1zt == "正常")
+        {
+            return Color.Success;
+        }
+        else if (onquery1zt == "待验证")
+        {
+            return Color.Danger;
+        }
+        return Color.Secondary;
+    }
+
+    private Color Getonquery2ztColor() //验证遥测1
+    {
+        if (onquery2zt == "正常")
+        {
+            return Color.Success;
+        }
+        else if (onquery2zt == "待验证")
+        {
+            return Color.Danger;
+        }
+        return Color.Secondary;
+    }
+
+
+    private Color Getonquery3ztColor() //验证遥测1
+    {
+        if (onquery3zt == "正常")
+        {
+            return Color.Success;
+        }
+        else if (onquery3zt == "待验证")
+        {
+            return Color.Danger;
+        }
+        return Color.Secondary;
+    }
+
+
+    private Color Getonquery4ztColor() //验证遥测1
+    {
+        if (onquery4zt == "正常")
+        {
+            return Color.Success;
+        }
+        else if (onquery4zt == "待验证")
+        {
+            return Color.Danger;
+        }
+        return Color.Secondary;
+    }
+
+
+    private Color Getonquery5ztColor() //验证遥测1
+    {
+        if (onquery5zt == "正常")
+        {
+            return Color.Success;
+        }
+        else if (onquery5zt == "待验证")
+        {
+            return Color.Danger;
+        }
+        return Color.Secondary;
+    }
 
     /// <summary>
     /// 保存bin文件
@@ -254,6 +469,7 @@ public partial class Can3v3
             await stream.CopyToAsync(buffer);
             _data.AddRange(buffer.ToArray());
             stream.Close();
+            StateHasChanged();
         }
     }
 
@@ -262,50 +478,95 @@ public partial class Can3v3
     {
         _braek = false;
         dqjsjs = 0;
+        _showProgress = true;
+        await Task.Yield();
+
         var bincountl = (int)Math.Ceiling(_data.Count / 256d);
-        for (var index = 0; index < bincountl; index++)
+        for (var index = 1; index < bincountl + 1; index++)
         {
             if (_braek)
             {
                 break;
             }
 
-            var flagdata = MessageHelper.ConvertToHexString(_data.Skip(index * 256).Take(256).ToArray());
-            var flag3 = string.Join(" ", flagdata);
+            await OnQuery6();//查询第一次CE
+            await Task.Delay(200);
+            await OnQuery6();//查询第二次CE
+            await Task.Delay(200);
 
-            int bcd = (flagdata.Length + 1) / 3 + 18;//总长度//每包总长度
+            //if (gjjsjs - 1 != index)
+            //{
+            //    // 如果不等于
+            //    // 重发
+            //    await Task.Delay(400);
+            if (gjjsjs != index)
+            {
+                index = index - 1;
+
+            }
+            else
+            {
+                index = gjjsjs;
+            }
+
+
+
+
+            //}
+
+            int qsw = 0;
+            if (index == 1)
+            {
+                qsw = 0;
+
+            }
+            else
+            {
+                qsw = index - 1;
+
+            }
+
+            var flagdata = MessageHelper.ConvertToHexString(_data.Skip(qsw * 256).Take(256).ToArray());
+            var flag3 = string.Join("", flagdata);
+            var flag3kg = flag3.Replace(" ", "");
+
+
+            int bcd = (flag3kg.Length) / 2 + 18;//总长度//每包总长度
             string bcdl = Convert.ToString(bcd, 16).ToUpper().PadLeft(4, '0');
             List<string> bcd2 = MessageHelper.SplitHexString(bcdl, 2);
             var messagebcdl = bcd2[0].ToUpper() + bcd2[1].ToUpper();
 
             //包计数
-            var flagjs = Convert.ToString(index + 1, 16).ToUpper().PadLeft(3, '0');
+            var flagjs = Convert.ToString(index, 16).ToUpper().PadLeft(3, '0');
             List<string> segs = MessageHelper.SplitHexString($"C{flagjs}", 2);
             var flagjs1 = segs[0].ToUpper() + segs[1].ToUpper();
 
 
-            string indexxlh = Convert.ToString(index + 1, 16).ToUpper().PadLeft(4, '0');//包序号
+            string indexxlh = Convert.ToString(index, 16).ToUpper().PadLeft(4, '0');//包序号
             List<string> indexxlh2 = MessageHelper.SplitHexString(indexxlh, 2);
             var messageindexxlh = indexxlh2[0].ToUpper() + indexxlh2[1].ToUpper();
 
 
-            int zlcd1 = (flagdata.Length + 1) / 3 + 6;//指令长度
+            int zlcd1 = (flag3kg.Length) / 2 + 6;//指令长度
             string zlcdl = Convert.ToString(zlcd1, 16).ToUpper().PadLeft(4, '0');
             List<string> zlcdl2 = MessageHelper.SplitHexString(zlcdl, 2);
             var messagezlcdl = zlcdl2[0].ToUpper() + zlcdl2[1].ToUpper();
 
 
-            int pydzjs = index * (flagdata.Length + 1) / 3;//偏移地址
+            int pydzjs = qsw * 256;//偏移地址
             string pydzjsl = Convert.ToString(pydzjs, 16).ToUpper().PadLeft(8, '0');
             List<string> pydzjsl2 = MessageHelper.SplitHexString(pydzjsl, 2);
             var messagepydzl = pydzjsl2[0].ToUpper() + pydzjsl2[1].ToUpper() + pydzjsl2[2].ToUpper() + pydzjsl2[3].ToUpper();
 
-
+            int bincd1 = (flag3kg.Length) / 2 + 11;//总长度//包总长度
+            string bincd12 = Convert.ToString(bincd1, 16).ToUpper().PadLeft(4, '0');
+            List<string> bincd122 = MessageHelper.SplitHexString(bincd12, 2);
+            var messagebcdl2 = bincd122[0].ToUpper() + bincd122[1].ToUpper();
 
             var datacd = messagebcdl;//总长度//每包总长度
             var appbs = "10 C8";//标识
             var binjs = flagjs1;//包计数
-            var bincd = "01 0B";//包长度
+            var bincd = messagebcdl2;//包长度
             var zlbs = "00 A1";//指令
             var zlcd = messagezlcdl;//指令长度
             var pydz = messagepydzl;//偏移地址
@@ -355,8 +616,14 @@ public partial class Can3v3
 
                 _queryItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 升级包 总共{bincountl}包 第{index + 1}包 第{i + 1}帧 发送指令：{buffer}" });
             }
-            //await Task.Delay(700);
-            await OnQuery6();//查询一次CE
+
+
+
+
+
+            await Task.Delay(300);
+
+            await OnQuery6();//查询第三次CE
 
             //if (index > 0 && dqjsjs != index)
             //{
@@ -364,17 +631,23 @@ public partial class Can3v3
             //    // 重发
             //    index--;
             //}
+            _queryItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 升级包序列数比对值 总共{bincountl}包 已经传输第{index}包 CE传输收到第{gjjsjs}包  CE返回序列数：{dqjsjs} " });
+            //if (dqjsjs + 1 != gjjsjs)
+            //{
+            //    // 如果不等于
+            //    // 重发
+            //    break;
+            //}
 
-            if (dqjsjs != index)
-            {
-                // 如果不等于
-                // 重发
-                index = dqjsjs;
-            }
-            _queryItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 升级包序列数比对值 总共{bincountl}包 已经传输第{index}包  CE返回序列数：{dqjsjs} " });
+            _progressValue = Math.Round(index * 100d / bincountl, 0);
+
+            //await Task.Delay(200);
             StateHasChanged();
         }
     }
+
+    private bool _showProgress = false;
+    private double _progressValue = 0d;
 
     private async Task OnUpdateOne()
     {
@@ -426,29 +699,21 @@ public partial class Can3v3
 
             buffer = string.Join(" ", sumstring2);
 
-
-            await _client.SendAsync(MessageHelper.ConvertFromHexString(buffer));//发送
-
-            _queryItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 启动更新 总共1包 第1包 第{i + 1}帧 发送指令：{buffer}" });
-
             if (_client != null)
             {
+                await _client.SendAsync(MessageHelper.ConvertFromHexString(buffer));//发送
 
-
-                // await _client.SendAsync(buffer)
-                // await CE
-                // 
+                _queryItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 启动更新 总共1包 第1包 第{i + 1}帧 发送指令：{buffer}" });
+                StateHasChanged();
             }
-
-
-            StateHasChanged();
-
+            await Task.Delay(200);
+            await OnQuery6();//查询第一次CE
 
 
         }
     }
 
-
+    private bool CheckBin() => _data.Count == 0;
 
 
 
@@ -457,17 +722,12 @@ public partial class Can3v3
         if (_client != null)
         {
 
-            var sendmess1 = "08 00 00 03 1D 00 10 10 C8 00 00 00 09";
+            var sendmess1 = "08 00 00 03 1D 00 10 10 C8 00 00 00 09 08 00 00 03 1E 00 A2 00 04 AA AA AA AA 02 00 00 03 1F 99 34 00 00 00 00 00 00";
+
             await _client.SendAsync(MessageHelper.ConvertFromHexString(sendmess1));
+
             _queryItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 跳转APP区 发送指令1：{sendmess1}" });
 
-            var sendmess2 = "08 00 00 03 1E 00 A2 00 04 AA AA AA AA";
-            await _client.SendAsync(MessageHelper.ConvertFromHexString(sendmess2));
-            _queryItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 跳转APP区 发送指令2：{sendmess2}" });
-
-            var sendmess3 = "02 00 00 03 1F 99 34 00 00 00 00 00 00";
-            await _client.SendAsync(MessageHelper.ConvertFromHexString(sendmess3));
-            _queryItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 跳转APP区 发送指令3：{sendmess3}" });
             StateHasChanged();
 
 
@@ -479,20 +739,20 @@ public partial class Can3v3
         if (_client != null)
         {
 
-            var sendmess1 = "08 00 00 03 1D 00 0C 10 C3 00 00 00 05";
+            var sendmess1 = "08 00 00 03 1D 00 0C 10 C3 00 00 00 05 06 00 00 03 1F 00 88 AA AA 44 05 00 00";
+
             await _client.SendAsync(MessageHelper.ConvertFromHexString(sendmess1));
-            var sendmess2 = "06 00 00 03 1F 00 88 AA AA 44 05 00 00";
-            await _client.SendAsync(MessageHelper.ConvertFromHexString(sendmess2));
+
             _queryItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 允许进行软件上注 发送指令1：{sendmess1}" });
-            _queryItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 允许进行软件上注 发送指令2：{sendmess2}" });
-            await Task.Delay(500);
+
+            await Task.Delay(200);
 
             var index = 0;
             while (index < 3)
             {
                 await OnYaoCe();
                 index++;
-                await Task.Delay(500);
+                await Task.Delay(200);
             }
             StateHasChanged();
 
@@ -504,13 +764,9 @@ public partial class Can3v3
         if (_client != null)
         {
 
-            var sendmess1 = "08 00 00 03 1D 00 0C 10 C3 00 00 00 05";
+            var sendmess1 = "08 00 00 03 1D 00 0C 10 C3 00 00 00 05 06 00 00 03 1F 00 87 AA AA 44 06 00 00";
             await _client.SendAsync(MessageHelper.ConvertFromHexString(sendmess1));
-
-            var sendmess2 = "06 00 00 03 1F 00 87 AA AA 44 06 00 00";
-            await _client.SendAsync(MessageHelper.ConvertFromHexString(sendmess2));
             _queryItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 进入软件上注模式 发送指令1：{sendmess1}" });
-            _queryItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 进入软件上注模式 发送指令2：{sendmess2}" });
             await Task.Delay(500);
 
             var index = 0;
@@ -518,11 +774,12 @@ public partial class Can3v3
             {
                 await OnQuery6();
                 index++;
-                await Task.Delay(500);
+                await Task.Delay(200);
             }
         }
     }
 
+    private string onquery1zt = "待验证";//常规遥测1信号状态
 
     private async Task OnQuery1()//常规遥测1
     {
@@ -537,9 +794,40 @@ public partial class Can3v3
             });
             var resultString = MessageHelper.ConvertToString(result.ToArray());
             _queryItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 常规遥测1 接收指令：{resultString}" });
-            StateHasChanged();
+            var fhzall3 = resultString.Replace(" ", "");
+            var fhzbin = "";
+            var message2 = "";
+            if (fhzall3.Length > 0)
+            {
+                onquery1zt = "正常";
+            }
+            else
+            {
+                onquery1zt = "待验证";
+            }
+            //按照can帧 分组
+            for (int i = 0; i < fhzall3.Length; i += 26)
+            {
+                var segs = fhzall3.Substring(i, 26);
+                var len = segs[0..2];
+                var id1 = segs[2..10];
+                var data2 = segs[10..];
+                //根据分组继续拆分
+
+                //data 提取所有数据位组合
+                fhzbin += data2;
+
+                var fb = i / 26;//获取帧的序列个数
+                message2 = $"第 {fb + 1} 帧  数据长度：{len}  CANID：{id1}  数据位：{data2} ";
+                _queryItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 常规遥测1 按照CAN协议分组 {message2}" });
+
+
+
+                StateHasChanged();
+            }
         }
     }
+    private string onquery2zt = "待验证";//常规遥测1信号状态
 
     private async Task OnQuery2()//常规遥测2
     {
@@ -554,15 +842,45 @@ public partial class Can3v3
             });
             var resultString = MessageHelper.ConvertToString(result.ToArray());
             _queryItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 常规遥测2 接收指令：{resultString}" });
+            var fhzall3 = resultString.Replace(" ", "");
+            var fhzbin = "";
+            var message2 = "";
+            if (fhzall3.Length > 0)
+            {
+                onquery2zt = "正常";
+            }
+            else
+            {
+                onquery2zt = "待验证";
+            }
+            //按照can帧 分组
+            for (int i = 0; i < fhzall3.Length; i += 26)
+            {
+                var segs = fhzall3.Substring(i, 26);
+                var len = segs[0..2];
+                var id1 = segs[2..10];
+                var data2 = segs[10..];
+                //根据分组继续拆分
+
+                //data 提取所有数据位组合
+                fhzbin += data2;
+
+                var fb = i / 26;//获取帧的序列个数
+                message2 = $"第 {fb + 1} 帧  数据长度：{len}  CANID：{id1}  数据位：{data2} ";
+                _queryItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 常规遥测2 按照CAN协议分组 {message2}" });
+
+            }
+
             StateHasChanged();
         }
     }
+    private string onquery3zt = "待验证";//常规遥测1信号状态
 
     private async Task OnQuery3()//查询1
     {
         if (_client != null)
         {
-            var sendmess = "02 00 00 03 04 00 C38 00 00 00 00 00 00";
+            var sendmess = "02 00 00 03 04 00 C3 00 00 00 00 00 00";
             await _client.SendAsync(MessageHelper.ConvertFromHexString(sendmess));
             _queryItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 查询遥测1 发送指令：{sendmess}" });
             var result = await _client.Receive(i =>
@@ -571,9 +889,39 @@ public partial class Can3v3
             });
             var resultString = MessageHelper.ConvertToString(result.ToArray());
             _queryItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 查询遥测1 接收指令：{resultString}" });
+            var fhzall3 = resultString.Replace(" ", "");
+            var fhzbin = "";
+            var message2 = "";
+            if (fhzall3.Length > 0)
+            {
+                onquery3zt = "正常";
+            }
+            else
+            {
+                onquery3zt = "待验证";
+            }
+            //按照can帧 分组
+            for (int i = 0; i < fhzall3.Length; i += 26)
+            {
+                var segs = fhzall3.Substring(i, 26);
+                var len = segs[0..2];
+                var id1 = segs[2..10];
+                var data2 = segs[10..];
+                //根据分组继续拆分
+
+                //data 提取所有数据位组合
+                fhzbin += data2;
+
+                var fb = i / 26;//获取帧的序列个数
+                message2 = $"第 {fb + 1} 帧  数据长度：{len}  CANID：{id1}  数据位：{data2} ";
+                _queryItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 查询遥测1 按照CAN协议分组 {message2}" });
+
+            }
+
             StateHasChanged();
         }
     }
+    private string onquery4zt = "待验证";//常规遥测1信号状态
     private async Task OnQuery4()//查询2
     {
         if (_client != null)
@@ -587,10 +935,39 @@ public partial class Can3v3
             });
             var resultString = MessageHelper.ConvertToString(result.ToArray());
             _queryItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 查询遥测2 接收指令：{resultString}" });
+            var fhzall3 = resultString.Replace(" ", "");
+            var fhzbin = "";
+            var message2 = "";
+            if (fhzall3.Length > 0)
+            {
+                onquery4zt = "正常";
+            }
+            else
+            {
+                onquery4zt = "待验证";
+            }
+            //按照can帧 分组
+            for (int i = 0; i < fhzall3.Length; i += 26)
+            {
+                var segs = fhzall3.Substring(i, 26);
+                var len = segs[0..2];
+                var id1 = segs[2..10];
+                var data2 = segs[10..];
+                //根据分组继续拆分
+
+                //data 提取所有数据位组合
+                fhzbin += data2;
+
+                var fb = i / 26;//获取帧的序列个数
+                message2 = $"第 {fb + 1} 帧  数据长度：{len}  CANID：{id1}  数据位：{data2} ";
+                _queryItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 查询遥测2 按照CAN协议分组 {message2}" });
+
+            }
+
             StateHasChanged();
         }
     }
-
+    private string onquery5zt = "待验证";//常规遥测1信号状态
     private async Task OnQuery5()//解析1
     {
         if (_client != null)
@@ -604,6 +981,34 @@ public partial class Can3v3
             });
             var resultString = MessageHelper.ConvertToString(result.ToArray());
             _queryItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 解析遥测 接收指令：{resultString}" });
+            var fhzall3 = resultString.Replace(" ", "");
+            var fhzbin = "";
+            var message2 = "";
+            if (fhzall3.Length > 0)
+            {
+                onquery5zt = "正常";
+            }
+            else
+            {
+                onquery5zt = "待验证";
+            }
+            //按照can帧 分组
+            for (int i = 0; i < fhzall3.Length; i += 26)
+            {
+                var segs = fhzall3.Substring(i, 26);
+                var len = segs[0..2];
+                var id1 = segs[2..10];
+                var data2 = segs[10..];
+                //根据分组继续拆分
+
+                //data 提取所有数据位组合
+                fhzbin += data2;
+
+                var fb = i / 26;//获取帧的序列个数
+                message2 = $"第 {fb + 1} 帧  数据长度：{len}  CANID：{id1}  数据位：{data2} ";
+                _queryItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 解析遥测 按照CAN协议分组 {message2}" });
+
+            }
             StateHasChanged();
         }
     }
@@ -613,6 +1018,20 @@ public partial class Can3v3
     {
         _braek = true;
     }
+
+    private string flashzt = "";
+    private string flashxrzt = "";
+
+    private string gjbbh = "";
+    private int gjjsjs = 0;//固件接收包计数
+    private string sffsqd = "";//启动指令是否发送
+    private string sfqdgx = "";//启动更新
+
+    private string canchzt = "";//CAN通信校验和错误
+    private string candatelxzt = "";//CAN通讯数据类型错误
+    private string bootzt = "";//boot当前状态
+    private string updatezt = "";//固件更新
+
 
     private async Task OnQuery6()//请求1
     {
@@ -650,12 +1069,7 @@ public partial class Can3v3
 
             var binDataString = data1.ToString();
 
-            var gjbbh = " ";
-            var flashzt = " ";
-            var flashxrzt = " ";
-            var gjjsjs = " ";//固件接收包计数
-            var sffsqd = " ";//启动指令是否发送
-            var sfqdgx = " ";//启动更新
+
 
             if (binDataString.Length > 88)
             {
@@ -708,9 +1122,8 @@ public partial class Can3v3
             if (binDataString.Length > 104)
             {
                 var flag = binDataString.Substring(104, 16);
-                var ysz10 = Convert.ToInt32(flag, 2);
-                flag = ysz10.ToString();
-                gjjsjs = flag;
+
+                gjjsjs = Convert.ToInt32(flag, 2);
             }
             if (binDataString.Length > 104)
             {
@@ -747,6 +1160,63 @@ public partial class Can3v3
                 }
             }
 
+            if (binDataString.Length > 76) //CAN通信校验和错误
+            {
+                var flag = binDataString.Substring(76, 1);
+                var ysz10 = Convert.ToInt32(flag, 2);
+                flag = ysz10.ToString();
+                if (flag == "1")
+                {
+                    canchzt = "故障";
+                }
+                else
+                {
+                    canchzt = "正常";
+                }
+            }
+
+            if (binDataString.Length > 78) //CAN通讯数据类型错误
+            {
+                var flag = binDataString.Substring(78, 1);
+                var ysz10 = Convert.ToInt32(flag, 2);
+                flag = ysz10.ToString();
+                if (flag == "1")
+                {
+                    candatelxzt = "故障";
+                }
+                else
+                {
+                    candatelxzt = "正常";
+                }
+            }
+            if (binDataString.Length > 87) //boot当前状态
+            {
+                var flag = binDataString.Substring(87, 1);
+                var ysz10 = Convert.ToInt32(flag, 2);
+                flag = ysz10.ToString();
+                if (flag == "1")
+                {
+                    bootzt = "正在更新中";
+                }
+                else
+                {
+                    bootzt = "空闲中";
+                }
+            }
+            if (binDataString.Length > 94) //固件更新
+            {
+                var flag = binDataString.Substring(94, 1);
+                var ysz10 = Convert.ToInt32(flag, 2);
+                flag = ysz10.ToString();
+                if (flag == "1")
+                {
+                    updatezt = "更新中";
+                }
+                else
+                {
+                    updatezt = "更新完成";
+                }
+            }
 
             _queryItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 遥测请求CE 接收指令：{message}" });
             var fhzall3 = message.Replace(" ", "");
@@ -769,6 +1239,8 @@ public partial class Can3v3
                 _queryItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 常规遥测2 按照CAN协议分组 {message2}" });
 
             }
+            _queryItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 遥测请求CE 接收指令：CAN通信校验和错误：{canchzt}" });
+            _queryItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 遥测请求CE 接收指令：CAN通讯数据类型错误：{candatelxzt}" });
 
             _queryItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 遥测请求CE 接收指令：FALSH读写状态：{flashzt}" });
             _queryItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 遥测请求CE 接收指令：FALSH写入地址：{flashxrzt}" });
@@ -777,6 +1249,8 @@ public partial class Can3v3
             _queryItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 遥测请求CE 接收指令：固件版本：{gjbbh}" });
             _queryItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 遥测请求CE 接收指令：固件接收包计数：{gjjsjs}" });
             _queryItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 遥测请求CE 接收指令：当前包序列计数：{dqjsjs}" });
+            _queryItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 遥测请求CE 接收指令：Boot当前状态：{bootzt}" });
+            _queryItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 遥测请求CE 接收指令：固件更新：{updatezt}" });
 
         }
     }
@@ -786,6 +1260,13 @@ public partial class Can3v3
 
 
     private int CheckLength(byte[] data, int length) => data.Length == length ? length : -1;
+
+    private string rjgxzt = "";
+
+    private string rjbbh = "";
+
+    private string yaoce2zt1 = "无数据";
+    private string yaoce2zt1send = "无数据";
 
     private async Task OnYaoCe()
     {
@@ -798,11 +1279,9 @@ public partial class Can3v3
 
             await _client.SendAsync(buffer);
             _queryItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 常规遥测2 发送指令：{data}" });
-
+            yaoce2zt1send = "正常";
             var result = await _client.Receive(d => CheckLength(d, 91));
             var binString = MessageHelper.ConvertToBinString(result.ToArray());
-            var rjgxzt = " ";
-            var rjbbh = " ";
             await Task.Delay(100);
 
 
@@ -876,10 +1355,11 @@ public partial class Can3v3
                 var fb = i / 26;//获取帧的序列个数
                 message2 = $"第 {fb + 1} 帧  数据长度：{len}  CANID：{id1}  数据位：{data2} ";
                 _queryItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 常规遥测2 按照CAN协议分组 {message2}" });
+                yaoce2zt1 = "正常";
 
             }
 
-           
+
             _queryItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 常规遥测2 接收指令：>>允许软件更新：{rjgxzt}" });
             _queryItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 常规遥测2 接收指令：>>软件版本号：{rjbbh}" });
         }

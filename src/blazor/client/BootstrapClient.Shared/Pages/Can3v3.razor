@@ -5,7 +5,7 @@
 <Step @ref="Step">
     <ChildContent>
         <StepItem Text="升级固件" Title="安全告知">
-            <div class="row g-3">
+            <div class="row mt-3 g-3">
                 <div class="col-12 col-sm-6 col-lg-4 col-xl-2">
                     <Card Color="Color.Primary" IsCenter="true">
                         <HeaderTemplate>
@@ -69,21 +69,17 @@
             </div>
         </StepItem>
         <StepItem Text="第一步" Title="通讯协议选择">
-            <br />
-
-            <Card HeaderText="通讯协议" class="mb-3">
+            <Card HeaderText="通讯协议" class="mt-3">
                 <BodyTemplate>
                     <Select Items="@_candaItems" @bind-Value="_selectedCandaItem" ShowLabel="true" DisplayText="通讯协议切换:"></Select>
                 </BodyTemplate>
             </Card>
-            <Card HeaderText="通讯分组" class="mb-3">
+            <Card HeaderText="通讯分组" class="mt-3">
                 <BodyTemplate>
                     <Select Items="@_canpackItems" Value="_selectedCanpackItem" OnSelectedItemChanged="OnGroupSelectedItemChanged" ShowLabel="true" DisplayText="通讯通道切换:"></Select>
                 </BodyTemplate>
             </Card>
-
-
-            <Card HeaderText="通讯连接" class="mb-3">
+            <Card HeaderText="通讯连接" class="mt-3">
                 <BodyTemplate>
                     <div class="row g-3 form-inline row-online">
                         @foreach (var item in _canLanConfigs.Where(i => i.CANIP == _selectedCanpackItem.Text))
@@ -100,69 +96,85 @@
                     </div>
                 </BodyTemplate>
             </Card>
-            <Button Text="上一步" OnClickWithoutRender="OnClickPrev"></Button>
-            <Button Text="下一步" OnClickWithoutRender="OnClickNext" IsDisabled="CheckStep1()"></Button>
+            <div class="mt-3">
+                <Button Text="上一步" OnClickWithoutRender="OnClickPrev"></Button>
+                <Button Text="下一步" OnClickWithoutRender="OnClickNext" IsDisabled="CheckStep1()"></Button>
+            </div>
         </StepItem>
-        
         <StepItem Text="第二步" Title="读取设备状态">
-            <Button Text="常规遥测2" OnClick="OnYaoCe"></Button>
-            <Button Text="允许进行软件上注" OnClick="OnYunxu"></Button>
-            <Button Text="进入软件上注模式" OnClick="OnJinru"></Button>
-            <Button Text="遥测请求 CE 指令" OnClick="OnQuery6"></Button>
-            <Button Text="跳转APP区" OnClick="OnReset1"></Button>
-            <GroupBox Title="状态信息">
+            <div class="mt-3">
+                <Button Text="常规遥测2" OnClick="OnYaoCe"></Button>
+                <Button Text="允许进行软件上注" OnClick="OnYunxu"></Button>
+                <Button Text="进入软件上注模式" OnClick="OnJinru"></Button>
+                <Button Text="遥测请求 CE 指令" OnClick="OnQuery6"></Button>
+                <Button Text="跳转APP区" OnClick="OnReset1"></Button>
+            </div>
+            <GroupBox Title="状态信息" class="mt-3">
                 <div class="row form-inline  g-3">
                     <div class="col-12 col-sm-6">
                         <label class="code-label">常规遥测2信号：</label>
-                        <div>正常</div>
+                        <div>
+                            @yaoce2zt1   <Light Color="Getycaoce2zt1Color()"></Light>
+                        </div>
                     </div>
                     <div class="col-12 col-sm-6">
                         <label class="code-label">遥测请求信号：</label>
-                        <div>正常</div>
+                        <div>
+                            @yaoce2zt1send   <Light Color="Getycaoce2zt1sendColor()"></Light>
+                        </div>
                     </div>
                     <div class="col-12 col-sm-6">
                         <label class="code-label">>>允许软件更新：</label>
-                        <div>不允许</div>
+                        <div>
+                            @rjgxzt   <Light Color="GetUpdateColor()"></Light>
+                        </div>
                     </div>
                     <div class="col-12 col-sm-6">
                         <label class="code-label">>>软件版本号：</label>
-                        <div>2025 - 3 - 5 - 2</div>
+                        <div>@rjbbh</div>
                     </div>
                     <div class="col-12 col-sm-6">
                         <label class="code-label">>>FALSH读写状态：</label>
-                        <div>使能</div>
+                        <div>
+                            <Light Color="GetFlashStateColor()"></Light>
+                        </div>
                     </div>
                     <div class="col-12 col-sm-6">
                         <label class="code-label">>>FALSH写入地址：</label>
-                        <div>正常</div>
+                        <div>
+                            <Light Color="GetFlashWriteColor()"></Light>
+                        </div>
                     </div>
                     <div class="col-12 col-sm-6">
                         <label class="code-label">>>启动指令是否发送：</label>
-                        <div>使能</div>
+                        <div>
+                            <Light Color="GetStarSendColor()"></Light>
+                        </div>
                     </div>
                     <div class="col-12 col-sm-6">
                         <label class="code-label">>>启动更新：</label>
-                        <div>正常</div>
+                        <div>
+                            <Light Color="GetStarUpdateColor()"></Light>
+                        </div>
                     </div>
                     <div class="col-12 col-sm-6">
                         <label class="code-label">>>固件版本：</label>
-                        <div>0</div>
+                        <div>@gjbbh</div>
                     </div>
                     <div class="col-12 col-sm-6">
                         <label class="code-label">>>固件接收包计数：</label>
-                        <div>0</div>
+                        <div>@gjjsjs</div>
                     </div>
                     <div class="col-12 col-sm-6">
                         <label class="code-label">>>当前包序列计数：</label>
-                        <div>0</div>
+                        <div>@dqjsjs</div>
                     </div>
                 </div>
             </GroupBox>
-
-            <Console Items="_queryItems" ShowAutoScroll="true" style="height: 334px; mt-3"></Console>
+            <Console Items="_queryItems" ShowAutoScroll="true" class="mt-3" style="height: 334px;"></Console>
             <div class="mt-3">
                 <Button Text="上一步" OnClickWithoutRender="OnClickPrev"></Button>
-                <Button Text="下一步" OnClickWithoutRender="OnClickNext"></Button>
+                <Button Text="下一步" OnClickWithoutRender="OnClickNext" IsDisabled="CheckStep2()"></Button>
             </div>
         </StepItem>
         <StepItem Text="第三步" Title="加载BIN文件">
@@ -171,87 +183,147 @@
                     <ButtonUpload TValue="string" IsMultiple="true" OnChange="@SaveToFile" OnDelete="@(fileName => Task.FromResult(true))" class="me-3"></ButtonUpload>
                 </div>
             </GroupBox>
-            <GroupBox Title="状态信息">
+            <GroupBox Title="状态信息" class="mt-3">
                 <div class="row form-inline  g-3">
+
                     <div class="col-12 col-sm-6">
-                        <label class="code-label">BIN文件加载正常：</label>
-                        <div>正常\未加载</div>
-                    </div>
-                    <div class="col-12 col-sm-6">
-                        <label class="code-label">BIN文件加载拆分总包数：</label>
-                        <div>297 个</div>
-                    </div>
-                    <div class="col-12 col-sm-6">
-                        <label class="code-label">遥测请求信号：</label>
-                        <div>正常</div>
+                        <label class="code-label">常规遥测2信号：</label>
+                        <div>
+                            @yaoce2zt1   <Light Color="Getycaoce2zt1Color()"></Light>
+                        </div>
                     </div>
 
                     <div class="col-12 col-sm-6">
                         <label class="code-label">>>允许软件更新：</label>
-                        <div>不允许</div>
+                        <div>
+                            <Light Color="GetUpdateColor()"></Light>
+                        </div>
                     </div>
                     <div class="col-12 col-sm-6">
                         <label class="code-label">>>软件版本号：</label>
-                        <div>2025 - 3 - 5 - 2</div>
+                        <div>@rjbbh</div>
                     </div>
                     <div class="col-12 col-sm-6">
+                        <label class="code-label">>>CAN通信校验和错误：</label>
+                        <div>
+                            <Light Color="GetCanChColor()"></Light>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6">
+                        <label class="code-label">>>CAN通讯数据类型错误：</label>
+                        <div>
+                            <Light Color="GetCanDateColor()"></Light>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6">
                         <label class="code-label">>>FALSH读写状态：</label>
-                        <div>使能</div>
+                        <div>
+                            <Light Color="GetFlashStateColor()"></Light>
+                        </div>
                     </div>
                     <div class="col-12 col-sm-6">
                         <label class="code-label">>>FALSH写入地址：</label>
-                        <div>正常</div>
+                        <div>
+                            <Light Color="GetFlashWriteColor()"></Light>
+                        </div>
                     </div>
                     <div class="col-12 col-sm-6">
                         <label class="code-label">>>启动指令是否发送：</label>
-                        <div>使能</div>
+                        <div>
+                            <Light Color="GetStarSendColor()"></Light>
+                        </div>
                     </div>
                     <div class="col-12 col-sm-6">
                         <label class="code-label">>>启动更新：</label>
-                        <div>正常</div>
+                        <div>
+                            <Light Color="GetStarUpdateColor()"></Light>
+                        </div>
                     </div>
                     <div class="col-12 col-sm-6">
                         <label class="code-label">>>固件版本：</label>
-                        <div>0</div>
+                        <div>@gjbbh</div>
                     </div>
                     <div class="col-12 col-sm-6">
                         <label class="code-label">>>固件接收包计数：</label>
-                        <div>0</div>
+                        <div>@gjjsjs</div>
                     </div>
                     <div class="col-12 col-sm-6">
                         <label class="code-label">>>当前包序列计数：</label>
-                        <div>0</div>
+                        <div>@dqjsjs</div>
+                    </div>
+                    <div class="col-12 col-sm-6">
+                        <label class="code-label">>>boot当前状态：</label>
+                        <div>
+                            @bootzt <Light Color="GetBootztColor()"></Light>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6">
+                        <label class="code-label">>>固件更新：</label>
+                        <div>
+                            @updatezt <Light Color="GetUpdateztColor()"></Light>
+                        </div>
                     </div>
                 </div>
             </GroupBox>
-            <div>
-                <Button Text="启动更新" OnClick="OnUpdateOne"></Button>
-                <Button Text="固件上注" OnClick="OnUpdate"></Button>
-                <Button Text="遥测请求CE" OnClick="OnQuery6"></Button>
-                <Button Text="中止" Color="Color.Danger" OnClick="OnBreak"></Button>
+            <div class="mt-3">
+                <Button Text="启动更新" OnClick="OnUpdateOne" IsDisabled="CheckBin()"></Button>
+                <Button Text="固件上注" OnClick="OnUpdate" IsDisabled="CheckBin()"></Button>
+                <Button Text="遥测请求CE" OnClick="OnQuery6" IsDisabled="CheckBin()"></Button>
+                <Button Text="中止" Color="Color.Danger" OnClick="OnBreak" IsDisabled="CheckBin()"></Button>
             </div>
-            <Console Items="_queryItems" ShowAutoScroll="true" style="height: 360px; mt-3"></Console>
+            @if (_showProgress)
+            {
+                <Progress Value="@_progressValue" IsShowValue="true" Height="32" Color="Color.Success" class="mt-3"></Progress>
+            }
+            <Console Items="_queryItems" ShowAutoScroll="true" class="mt-3" style="height: 360px;"></Console>
             <div class="mt-3">
                 <Button Text="上一步" OnClickWithoutRender="OnClickPrev"></Button>
-                <Button Text="下一步" OnClickWithoutRender="OnClickNext"></Button>
+                <Button Text="下一步" OnClickWithoutRender="OnClickNext" IsDisabled="CheckStep3()"></Button>
             </div>
         </StepItem>
         <StepItem Text="第四步" Title="验证">
-            <GroupBox Title="验证">
-                <div class="mt-3">
+            <GroupBox Title="验证" class="mt-3">
+                <div>
                     <Button Text="跳转APP区" OnClick="OnReset1"></Button>
                     <Button Text="常规遥测1" OnClick="OnQuery1"></Button>
                     <Button Text="常规遥测2" OnClick="OnQuery2"></Button>
                     <Button Text="查询遥测1" OnClick="OnQuery3"></Button>
                     <Button Text="查询遥测2" OnClick="OnQuery4"></Button>
-                    <Button Text="解析包" OnClick="OnQuery5"></Button>
+                    <Button Text="解析遥测" OnClick="OnQuery5"></Button>
                     <Button Text="遥测请求CE" OnClick="OnQuery6"></Button>
                 </div>
-                <Console Items="_queryItems" ShowAutoScroll="true" style="height: 334px; mt-3"></Console>
             </GroupBox>
-            <Button Text="上一步" OnClickWithoutRender="OnClickPrev"></Button>
-           
-            <Button Text="下一步" OnClickWithoutRender="OnClickNext"></Button>
+            <GroupBox Title="状态信息" class="mt-3">
+                <div class="row form-inline  g-3">
+                    <div class="col-12 col-sm-3">
+                        <label class="code-label">常规遥测1信号：</label>
+                        <div>@onquery1zt<Light Color="Getonquery1ztColor()"></Light></div>
+                    </div>
+                    <div class="col-12 col-sm-3">
+                        <label class="code-label">常规遥测2信号：</label>
+                       <div>@onquery2zt<Light Color="Getonquery2ztColor()"></Light></div>
+                    </div>
+                    <div class="col-12 col-sm-3">
+                        <label class="code-label">查询遥测1信号：</label>
+                        <div>@onquery3zt<Light Color="Getonquery3ztColor()"></Light></div>
+                    </div>
+                    <div class="col-12 col-sm-3">
+                        <label class="code-label">查询遥测2信号：</label>
+                       <div>@onquery4zt<Light Color="Getonquery4ztColor()"></Light></div>
+                    </div>
+                    <div class="col-12 col-sm-3">
+                        <label class="code-label">解析遥测信号：</label>
+                        <div>@onquery5zt<Light Color="Getonquery5ztColor()"></Light></div>
+                    </div>
+                    
+                </div>
+            </GroupBox>
+            <Console Items="_queryItems" ShowAutoScroll="true" class="mt-3" style="height: 334px;"></Console>
+            <div class="mt-3">
+                <Button Text="上一步" OnClickWithoutRender="OnClickPrev"></Button>
+                <Button Text="下一步" OnClickWithoutRender="OnClickNext"></Button>
+            </div>
         </StepItem>
     </ChildContent>
 </Step>

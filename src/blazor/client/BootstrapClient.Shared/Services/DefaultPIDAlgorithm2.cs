@@ -9,7 +9,7 @@ namespace BootstrapClient.Web.Shared.Services;
 class DefaultPIDAlgorithm2 : IPIDAlgorithmService
 {
     private double integral = 0;
-    private double integralMax = 100; // 积分项最大值，用于防止积分饱和
+    private double integralMax = 100; // 积分项最大值，用于防止积分饱和 
     private double integralMin = -100; // 积分项最小值，用于防止积分饱和
     private double previousError = 0;
     private double outputMin = 0; // 输出电流最小值 (mA)

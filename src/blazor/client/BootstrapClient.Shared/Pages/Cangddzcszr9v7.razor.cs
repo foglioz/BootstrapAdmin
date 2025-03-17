@@ -216,7 +216,7 @@ public partial class Cangddzcszr9v7
             };
             await ToastService.Show(option);
 
-            var ret = await ExcelExport.ExportAsync(data, TableCangddzcszr9v7.Columns, $"Cangddzcszr9v7-{DateTime.Now:yyyyMMddHHmmss}.xlsx");
+            var ret = await ExcelExport.ExportExcelAsync(data, TableCangddzcszr9v7.Columns, $"Cangddzcszr9v7-{DateTime.Now:yyyyMMddHHmmss}.xlsx");
 
             option = new ToastOption
             {
