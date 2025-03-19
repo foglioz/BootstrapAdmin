@@ -100,7 +100,7 @@ public class Canlog4v7Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "保留")]
+    [Display(Name = "比例阀输出控制电流阈值")]
     [AutoGenerateColumn(Sortable = true)]
     public string? D4_8 { get; set; }
     /// <summary>

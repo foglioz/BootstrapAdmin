@@ -342,16 +342,25 @@ class BootstrapAdminConventionMapper : ConventionMapper
             "Rs4221v1Entity" => "RS422APIDQ",
             "Rs4221v2Entity" => "RS422APIDQ2",
             "Rs4221v3Entity" => "RS422APIDQ3",
+            "Rs4221v4Entity" => "RS422APIDQ4",
+
             "Rs4222v1Entity" => "RS422APIDS",
             "Rs4222v2Entity" => "RS422APIDS2V2",
             "Rs4222v3Entity" => "RS422APIDS3",
+            "Rs4222v4Entity" => "RS422APIDS4",
+
             "Rs4223v2Entity" => "RS422APIDX1V2",
+            "Rs4223v4Entity" => "RS422APIDX1V4",
+
             "Rs4224v1Entity" => "RS422APIDX1V1",
             "Rs4224v2Entity" => "RS422APIDX2V2",
             "Rs4224v3Entity" => "RS422APIDX1V3",
+            "Rs4224v4Entity" => "RS422APIDX2V4",
 
             "Rs4225v2Entity" => "RS422APIDX3V2",
+            "Rs4225v4Entity" => "RS422APIDX3V4",
             "Rs4226v2Entity" => "RS422APIDX4V2",
+            "Rs4226v4Entity" => "RS422APIDX4V4",
 
             "Rs4227v1Entity" => "RS422ZLPZ",
             "Rs4227v2Entity" => "RS422GDDZCSZRCD",
@@ -378,11 +387,21 @@ class BootstrapAdminConventionMapper : ConventionMapper
             "Rs422gddzcszr9v2Entity" => "RS422GDDZCSZR9V2",
             "Rs422gddzcszr10v2Entity" => "RS422GDDZCSZR10V2",
 
-
+            "Rs422gddzcszr1v4Entity" => "RS422GDDZCSZR1V4",
+            "Rs422gddzcszr2v4Entity" => "RS422GDDZCSZR2V4",
+            "Rs422gddzcszr3v4Entity" => "RS422GDDZCSZR3V4",
+            "Rs422gddzcszr4v4Entity" => "RS422GDDZCSZR4V4",
+            "Rs422gddzcszr5v4Entity" => "RS422GDDZCSZR5V4",
+            "Rs422gddzcszr6v4Entity" => "RS422GDDZCSZR6V4",
+            "Rs422gddzcszr7v4Entity" => "RS422GDDZCSZR7V4",
+            "Rs422gddzcszr8v4Entity" => "RS422GDDZCSZR8V4",
+            "Rs422gddzcszr9v4Entity" => "RS422GDDZCSZR9V4",
 
             "Rs422gddzcszrbt1v1Entity" => "RS422GDDZCSZRBT1",
             "Rs422gddzcszrbt1v2Entity" => "RS422GDDZCSZRBT2",
             "Rs422gddzcszrbt1v3Entity" => "RS422GDDZCSZRBT3",
+            "Rs422gddzcszrbt1v4Entity" => "RS422GDDZCSZRBT4",
+
             "Rs422log1v1Entity" => "RS422APIDQ1V1LOG",
             "Rs422log1v2Entity" => "RS422APIDQ2V2LOG",
             "Rs422log1v2v1Entity" => "RS422APIDQ2V2LOG",
@@ -392,13 +411,20 @@ class BootstrapAdminConventionMapper : ConventionMapper
             "Rs422log2v2v1Entity" => "RS422APIDS2V2LOG",
             "Rs422log2v3Entity" => "RS422APIDS3LOG",
 
+            "Rs422log3v4Entity" => "RS422APIDX1V4LOG",
+
+
             "Rs422log4v1Entity" => "RS422APIDX1V1LOG",
             "Rs422log4v2Entity" => "RS422APIDX1V2LOG",
             "Rs422log4v3Entity" => "RS422APIDX1V3LOG",
+            "Rs422log4v4Entity" => "RS422APIDX2V4LOG",
 
             "Rs422log5v2Entity" => "RS422APIDX2V2LOG",
+            "Rs422log5v4Entity" => "RS422APIDX3V4LOG",
+
 
             "Rs422log6v2Entity" => "RS422APIDX3V2LOG",
+            "Rs422log6v4Entity" => "RS422APIDX4V4LOG",
 
             "Rs422log7v2Entity" => "RS422APIDX4V2LOG",
 

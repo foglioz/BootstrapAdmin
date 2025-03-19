@@ -428,6 +428,26 @@ public partial class Rs4227v1
             message = $"{dataString}";
             _value = message;
         }
+        else if (xybh == "4")
+
+        {
+
+
+            message = _currentItem.BTBBSW + " " + _currentItem.BTGDZ + " " + ljcs + " " + _currentItem.BTZLCD + " " + zlsj;
+            //获取指令数据
+            var messagejs = _currentItem.BTGDZ + " " + ljcs + " " + _currentItem.BTZLCD + " " + zlsj;
+            //计算校验和累加
+            var total = messagejs.Split(' ').Skip(0).Sum(i => Convert.ToInt32(i, 16));
+            //计算校验和值取反
+            int result = ~total;
+            //计算校验和保留后4位                
+            string crc = result.ToString("X2").PadLeft(4, '0');
+            string k = crc.Substring(crc.Length - 4, 4);
+            //指令数据+校验和
+            var dataString = $"{message} {k[..2]} {k[2..]}";
+            message = $"{dataString}";
+            _value = message;
+        }
 
 
 
