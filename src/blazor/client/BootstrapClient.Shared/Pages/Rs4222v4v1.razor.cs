@@ -18,13 +18,13 @@ public partial class Rs4222v4v1 : IDisposable
     private CancellationTokenSource? _cancellationTokenSource;
 
     [Inject, NotNull]
-    private IRs422log2v3? Log { get; set; }
+    private IRs422log2v4? Log { get; set; }
 
     /// <summary>
     /// 
     /// </summary>
     [Parameter, NotNull]
-    public Rs4222v3Entity? Entity { get; set; }
+    public Rs4222v4Entity? Entity { get; set; }
     private List<SelectedItem> Items { get; } = new List<SelectedItem>
     {
         new("query", "历史查询模式"),
@@ -147,25 +147,25 @@ public partial class Rs4222v4v1 : IDisposable
     private Task<ChartDataSource> OnInit1()
     {
         var ds = new ChartDataSource();
-        var sql = new Sql("select * from RS422APIDS3LOG where [time] between @0 and @1 order by [time]", StartTime.ToString("yyyy-MM-dd HH:mm:ss"), EndTime.ToString("yyyy-MM-dd HH:mm:ss"));
+        var sql = new Sql("select * from RS422APIDS4LOG where [time] between @0 and @1 order by [time]", StartTime.ToString("yyyy-MM-dd HH:mm:ss"), EndTime.ToString("yyyy-MM-dd HH:mm:ss"));
 
         var data = Log.GetAll(sql);
 
-        ds.Options.Title = $"常规遥测包1（快帧）曲线图";
+        ds.Options.Title = $"常规遥测包2（慢帧）曲线图";
         ds.Options.X.Title = "采集时间区间";
         ds.Options.Y.Title = $"{Entity.CSDH}";
         ds.Options.ShowXScales = true;
         ds.Options.ShowYScales = true;
         ds.Labels = data.Select(i => i.Time.ToString("yyyy-MM-dd HH:mm:ss"));
         var lname = $"{Entity.CSDH}DEC";
-        if (lname == "APID_00C1DEC")
+        if (lname == "APID_00C4DEC")
         {
 
             ds.Data.Add(new ChartDataset()
             {
                 Label = $"{Entity.CSDH}&{Entity.CSMC}",
 
-                Data = data.Select(i => (object)i.APID_00C1DEC),
+                Data = data.Select(i => (object)i.APID_00C4DEC),
                 PointRadius = 1,
                 BorderWidth = 1,
                 ShowPointStyle = false
@@ -177,7 +177,7 @@ public partial class Rs4222v4v1 : IDisposable
         {
             ds.Data.Add(new ChartDataset()
             {
-                Label = $"{Entity.CSDH} &{Entity.CSMC}",
+                Label = $"{Entity.CSDH}&{Entity.CSMC}",
 
                 Data = data.Select(i => (object)i.TB001DEC),
                 PointRadius = 1,
@@ -329,6 +329,18 @@ public partial class Rs4222v4v1 : IDisposable
                 ShowPointStyle = false
             });
         }
+        else if (lname == "TMT132DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.TMT132DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
         else if (lname == "TMT106DEC")
         {
             ds.Data.Add(new ChartDataset()
@@ -353,37 +365,289 @@ public partial class Rs4222v4v1 : IDisposable
                 ShowPointStyle = false
             });
         }
-        else if (lname == "TMT108DEC")
+        else if (lname == "TMT108_b7DEC")
         {
             ds.Data.Add(new ChartDataset()
             {
                 Label = $"{Entity.CSDH}&{Entity.CSMC}",
 
-                Data = data.Select(i => (object)i.TMT108DEC),
+                Data = data.Select(i => (object)i.TMT108_b7DEC),
                 PointRadius = 1,
                 BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
-        else if (lname == "TMT109DEC")
+        else if (lname == "TMT108_b6DEC")
         {
             ds.Data.Add(new ChartDataset()
             {
                 Label = $"{Entity.CSDH}&{Entity.CSMC}",
 
-                Data = data.Select(i => (object)i.TMT109DEC),
+                Data = data.Select(i => (object)i.TMT108_b6DEC),
                 PointRadius = 1,
                 BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
-        else if (lname == "TMT110DEC")
+        else if (lname == "TMT108_b5DEC")
         {
             ds.Data.Add(new ChartDataset()
             {
                 Label = $"{Entity.CSDH}&{Entity.CSMC}",
 
-                Data = data.Select(i => (object)i.TMT110DEC),
+                Data = data.Select(i => (object)i.TMT108_b5DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "TMT108_b4DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.TMT108_b4DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "TMT108_b3DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.TMT108_b3DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "TMT108_b2DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.TMT108_b2DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "TMT108_b1DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.TMT108_b1DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "TMT108_b0DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.TMT108_b0DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "TMT109_b7DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.TMT109_b7DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "TMT109_b6DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.TMT109_b6DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "TMT109_b5DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.TMT109_b5DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "TMT109_b4DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.TMT109_b4DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "TMT109_b3DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.TMT109_b3DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "TMT109_b2DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.TMT109_b2DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "TMT109_b1DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.TMT109_b1DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "TMT109_b0DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.TMT109_b0DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "TMT110_b7DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.TMT110_b7DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "TMT110_b6DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.TMT110_b6DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "TMT110_b5DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.TMT110_b5DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "TMT110_b4DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.TMT110_b4DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "TMT110_b3DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.TMT110_b3DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "TMT110_b2DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.TMT110_b2DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "TMT110_b1DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.TMT110_b1DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "TMT110_b0DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.TMT110_b0DEC),
                 PointRadius = 1,
                 BorderWidth = 1,
                 ShowPointStyle = false
@@ -401,13 +665,97 @@ public partial class Rs4222v4v1 : IDisposable
                 ShowPointStyle = false
             });
         }
-        else if (lname == "TMT112DEC")
+        else if (lname == "TMT112_b7DEC")
         {
             ds.Data.Add(new ChartDataset()
             {
                 Label = $"{Entity.CSDH}&{Entity.CSMC}",
 
-                Data = data.Select(i => (object)i.TMT112DEC),
+                Data = data.Select(i => (object)i.TMT112_b7DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "TMT112_b6DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.TMT112_b6DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "TMT112_b5DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.TMT112_b5DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "TMT112_b4DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.TMT112_b4DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "TMT112_b3DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.TMT112_b3DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "TMT112_b2DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.TMT112_b2DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "TMT112_b1DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.TMT112_b1DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "TMT112_b0DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.TMT112_b0DEC),
                 PointRadius = 1,
                 BorderWidth = 1,
                 ShowPointStyle = false
@@ -437,13 +785,97 @@ public partial class Rs4222v4v1 : IDisposable
                 ShowPointStyle = false
             });
         }
-        else if (lname == "TMT115DEC")
+        else if (lname == "TMT115_b7DEC")
         {
             ds.Data.Add(new ChartDataset()
             {
                 Label = $"{Entity.CSDH}&{Entity.CSMC}",
 
-                Data = data.Select(i => (object)i.TMT115DEC),
+                Data = data.Select(i => (object)i.TMT115_b7DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "TMT115_b6DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.TMT115_b6DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "TMT115_b5DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.TMT115_b5DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "TMT115_b4DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.TMT115_b4DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "TMT115_b3DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.TMT115_b3DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "TMT115_b2DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.TMT115_b2DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "TMT115_b1DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.TMT115_b1DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "TMT115_b0DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.TMT115_b0DEC),
                 PointRadius = 1,
                 BorderWidth = 1,
                 ShowPointStyle = false
@@ -461,25 +893,169 @@ public partial class Rs4222v4v1 : IDisposable
                 ShowPointStyle = false
             });
         }
-        else if (lname == "TMT117DEC")
+        else if (lname == "TMT117_b7b6b5DEC")
         {
             ds.Data.Add(new ChartDataset()
             {
                 Label = $"{Entity.CSDH}&{Entity.CSMC}",
 
-                Data = data.Select(i => (object)i.TMT117DEC),
+                Data = data.Select(i => (object)i.TMT117_b7b6b5DEC),
                 PointRadius = 1,
                 BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
-        else if (lname == "TMT118DEC")
+        else if (lname == "TMT117_b4DEC")
         {
             ds.Data.Add(new ChartDataset()
             {
                 Label = $"{Entity.CSDH}&{Entity.CSMC}",
 
-                Data = data.Select(i => (object)i.TMT118DEC),
+                Data = data.Select(i => (object)i.TMT117_b4DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "TMT117_b3DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.TMT117_b3DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "TMT117_b2DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.TMT117_b2DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "TMT117_b1DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.TMT117_b1DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "TMT117_b0DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.TMT117_b0DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "TMT118_b7DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.TMT118_b7DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "TMT118_b6DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.TMT118_b6DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "TMT118_b5DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.TMT118_b5DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "TMT118_b4DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.TMT118_b4DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "TMT118_b3DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.TMT118_b3DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "TMT118_b2DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.TMT118_b2DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "TMT118_b1DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.TMT118_b1DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "TMT118_b0DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.TMT118_b0DEC),
                 PointRadius = 1,
                 BorderWidth = 1,
                 ShowPointStyle = false
@@ -569,739 +1145,18 @@ public partial class Rs4222v4v1 : IDisposable
                 ShowPointStyle = false
             });
         }
-        else if (lname == "TMT126DEC")
+        else if (lname == "TMT10000DEC")
         {
             ds.Data.Add(new ChartDataset()
             {
                 Label = $"{Entity.CSDH}&{Entity.CSMC}",
 
-                Data = data.Select(i => (object)i.TMT126DEC),
+                Data = data.Select(i => (object)i.TMT10000DEC),
                 PointRadius = 1,
                 BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
-        else if (lname == "TMT127DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.TMT127DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "TMT128DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.TMT128DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "TMT129DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.TMT129DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "TMT130DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.TMT130DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "TMT131DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.TMT131DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "TMT132DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.TMT132DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "TMT133DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.TMT133DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "TMT134DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.TMT134DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "TMT135DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.TMT135DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "TMT136DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.TMT136DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "TMT137DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.TMT137DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "TMT138DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.TMT138DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "TMT139DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.TMT139DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "TMT140DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.TMT140DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "TMT141DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.TMT141DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "TMT142DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.TMT142DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "TMT143DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.TMT143DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "TMT144DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.TMT144DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "TMT145DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.TMT145DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "TMT146DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.TMT146DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "TMT147DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.TMT147DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "TMT148DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.TMT148DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "TMT149DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.TMT149DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "TMT150DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.TMT150DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "TMT151DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.TMT151DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "TMT152DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.TMT152DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "TMT153DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.TMT153DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "TMT154DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.TMT154DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "TMT155DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.TMT155DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "TMT156DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.TMT156DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "TMT157DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.TMT157DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "TMT158DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.TMT158DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "TMT159DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.TMT159DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "TMT160DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.TMT160DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "TMT161DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.TMT161DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "TMT162DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.TMT162DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "TMT163DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.TMT163DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "TMT164DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.TMT164DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "TMT165DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.TMT165DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "TMT166DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.TMT166DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "TMT167DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.TMT167DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "TMT168DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.TMT168DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "TMT169DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.TMT169DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "TMT170DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.TMT170DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "TMT171DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.TMT171DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "TMT172DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.TMT172DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "TMT173DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.TMT173DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "TMT174DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.TMT174DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "TMT175DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.TMT175DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "TMT176DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.TMT176DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "TMT177DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.TMT177DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "TMT178DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.TMT178DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "TMT179DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.TMT179DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "TMT180DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.TMT180DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "TMT181DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.TMT181DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "TMT182DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.TMT182DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "TMT183DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.TMT183DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "TMT184DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.TMT184DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "TMT185DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.TMT185DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-        else if (lname == "TMT186DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
-
-                Data = data.Select(i => (object)i.TMT186DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
-
 
 
 

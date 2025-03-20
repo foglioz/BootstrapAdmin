@@ -427,12 +427,14 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IRs422log1v2, Rs422log1v2Service>();
         services.AddSingleton<IRs422log1v2v1, Rs422log1v2v1Service>();
         services.AddSingleton<IRs422log1v3, Rs422log1v3Service>();
+        services.AddSingleton<IRs422log1v4, Rs422log1v4Service>();
 
         services.AddSingleton<IRs422log2v1, Rs422log2v1Service>();
         services.AddSingleton<IRs422log2v2, Rs422log2v2Service>();
         services.AddSingleton<IRs422log2v2v1, Rs422log2v2v1Service>();
 
         services.AddSingleton<IRs422log2v3, Rs422log2v3Service>();
+        services.AddSingleton<IRs422log2v4, Rs422log2v4Service>();
 
         services.AddSingleton<IRs422log3v4, Rs422log3v4Service>();
 
