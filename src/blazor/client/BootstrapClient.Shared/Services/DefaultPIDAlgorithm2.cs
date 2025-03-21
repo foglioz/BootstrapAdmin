@@ -1,46 +1,76 @@
-﻿// Copyright (c) Argo Zhang (argo@163.com). All rights reserved.
-// Licensed under the LGPL License, Version 3.0. See License.txt in the project root for license information.
-// Website: https://admin.blazor.zone
-
+﻿
 using System.Security.Cryptography;
 
 namespace BootstrapClient.Web.Shared.Services;
 
 class DefaultPIDAlgorithm2 : IPIDAlgorithmService
 {
-    private double integral = 0;
-    private double integralMax = 100; // 积分项最大值，用于防止积分饱和 
-    private double integralMin = -100; // 积分项最小值，用于防止积分饱和
-    private double previousError = 0;
-    private double outputMin = 0; // 输出电流最小值 (mA)
-    private double outputMax = 100; // 输出电流最大值 (mA)
-
-    public double Calculate(float setSpeed, float actualSpeed, float kp, float ki, float kd, int StaTime)
+    public double Calculate(float setVoltage, float actualCurrent, float kp, float tiMs, float tdMs, int deltaTimeMs)
     {
-        double error = setSpeed - actualSpeed;
+        // 时间单位转换（毫秒→秒）
+        float deltaTimeSec = deltaTimeMs / 1000f;
+        float tiSec = tiMs / 1000f;
+        float tdSec = tdMs / 1000f;
 
-        // 计算积分项，并防止积分饱和
-        integral += error * ki;
-        if (integral > integralMax)
-            integral = integralMax;
-        else if (integral < integralMin)
-            integral = integralMin;
+        // 系数计算
+        float ki = (tiSec > 0) ? kp * deltaTimeSec / tiSec : 0;
+        float kd = (tdSec > 0) ? kp * tdSec / deltaTimeSec : 0;
 
-        // 计算微分项
-        double derivative = (error - previousError) * kd;
+        var pid = new PIDData
+        {
+            SetValue = setVoltage,
+            ActualValue = actualCurrent,
+            Kp = kp * 0.8f,          // 降低比例系数（原值×0.6）
+            Ki = ki * 0.4f,          // 降低积分系数（原值×0.4）
+            Kd = kd * 2.0f,          // 增强微分系数（原值×2.0）
+            DeltaTime = deltaTimeSec
+        };
 
-        // 计算输出
-        double output = kp * error + integral + derivative;
+        // 误差计算
+        pid.Err = pid.SetValue - pid.ActualValue;
 
-        // 饱和处理
-        if (output > outputMax)
-            output = outputMax;
-        else if (output < outputMin)
-            output = outputMin;
+        // 抗积分饱和逻辑
+        if (Math.Abs(pid.Err) < 50)   // 缩小死区范围（200→50）
+        {
+            pid.Integral += pid.Err * deltaTimeSec;
+            pid.Integral = Math.Clamp(pid.Integral, -300, 300); // 收紧积分限幅（±1000→±300）
+        }
 
-        // 更新上一次误差
-        previousError = error;
+        // 微分项计算（带滤波）
+        float derivative = (pid.Err - pid.Err_Last) / deltaTimeSec;
+        pid.Derivative = 0.3f * pid.Derivative + 0.7f * derivative; // 加强滤波效果（0.6→0.3）
 
-        return output;
+        // PID输出（电压信号）
+        pid.Voltage = pid.Kp * pid.Err
+                    + pid.Ki * pid.Integral
+                    + pid.Kd * pid.Derivative;
+
+        // 电压转电流（示例：1V=50mA）
+        const float voltageToCurrentRatio = 50;
+        pid.OutputCurrent = pid.Voltage * voltageToCurrentRatio;
+
+        // 输出限幅（4-20mA标准）
+        pid.OutputCurrent = Math.Clamp(pid.OutputCurrent, 4, 50);
+
+        // 更新状态
+        pid.Err_Last = pid.Err;
+
+        return pid.OutputCurrent;
     }
+}
+
+class PIDData
+{
+    public float SetValue { get; set; }
+    public float ActualValue { get; set; }
+    public float Err { get; set; }
+    public float Err_Last { get; set; }
+    public float Kp { get; set; }
+    public float Ki { get; set; }
+    public float Kd { get; set; }
+    public float Integral { get; set; }
+    public float Derivative { get; set; }
+    public float Voltage { get; set; }
+    public float OutputCurrent { get; set; }
+    public float DeltaTime { get; set; }
 }

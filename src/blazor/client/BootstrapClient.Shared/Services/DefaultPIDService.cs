@@ -41,7 +41,7 @@ class DefaultPIDService(
     /// <summary>
     /// SetCycleValue  设置控制周期200ms
     /// </summary>
-    public int SetCycleValue { get; set; } = 200;
+    public int SetCycleValue { get; set; } = 50;
 
     public bool IsRunning => _isRunning;
 
@@ -257,7 +257,7 @@ class DefaultPIDService(
     /// <param name="calibrationId"></param>
     /// <param name="sensorName"></param>
     /// <returns></returns>
-    /// PID自动控制
+    /// PID自动控制 
     public async Task Log(int calibrationId, string sensorName)
     {
         var items = Ckbd1Service.GetAll();
@@ -384,7 +384,8 @@ class DefaultPIDService(
 
         SampleTcpClientService.SetSampleInterval(SetCycleValue);
 
-        _initializedCurrent = 0.04;//初始默认值电流
+        _initializedCurrent = 0.035f;//初始默认值电流
+
         Ckbd1Service.Truncate1();//初始化曲线历史数据
 
         // 开始计算
@@ -437,14 +438,18 @@ class DefaultPIDService(
             var sampleValue = SampleTcpClientService.GetValue();//获取压传值通过服务
             var udpDeviceValue = _udpClientService.GetData(deviceItem);
             //float mbyldy = (item.TarKpa + udpDeviceValue.LowPressureVoltage1cs2) / udpDeviceValue.LowPressureVoltage1cs1 / 1000f;//计算目标压力的压传 电压值
-            float mbyldy = (item.TarKpa + udpDeviceValue.LowPressureVoltage1cs2) / udpDeviceValue.LowPressureVoltage1cs1 / 1000f;//计算目标压力的压传 电压值V
+            float mbyldy = (item.TarKpa + 11.1f + udpDeviceValue.LowPressureVoltage1cs2) / udpDeviceValue.LowPressureVoltage1cs1 / 1000f;//计算目标压力的压传 电压值V
 
 
             //var currentValue = PIDAlgorithmService.Calculate(mbyldy, float.Parse(udpDeviceValue.LowPressureVoltage1), item.PIDKP, item.PIDKI, item.PIDKD, item.StaTime) / 1000f;//之前的PID 20250303
             //var currentValue = PIDAlgorithmService.Calculate(mbyldy, float.Parse(udpDeviceValue.LowPressureVoltage1), item.PIDKP, item.PIDKI, item.PIDKD, item.StaTime) / 1000f;//
-            var currentValue = PIDAlgorithmService.Calculate(mbyldy, float.Parse(udpDeviceValue.LowPressureVoltage1), item.PIDKP, item.PIDKI, item.PIDKD, item.StaTime) / 1000f;
+            var currentValue = PIDAlgorithmService.Calculate(mbyldy, float.Parse(udpDeviceValue.LowPressureVoltage1), item.PIDKP, item.PIDKI, item.PIDKD, SetCycleValue) / 1000f;
 
-            _initializedCurrent += currentValue;//累加计算 电流 A
+            //_initializedCurrent += currentValue;//累加计算 电流 A
+
+            _initializedCurrent = currentValue;//累加计算 电流 A
+
+
             // 把计算后的电流值发送给设备
             if (_initializedCurrent < 0.081f)
             {
