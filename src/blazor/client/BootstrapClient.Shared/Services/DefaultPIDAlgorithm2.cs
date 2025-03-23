@@ -49,7 +49,7 @@ class DefaultPIDAlgorithm2 : IPIDAlgorithmService
         const float voltageToCurrentRatio = 50;
         pid.OutputCurrent = pid.Voltage * voltageToCurrentRatio;
 
-        // 输出限幅（4-20mA标准）
+        // 输出限幅（4-50mA标准）
         pid.OutputCurrent = Math.Clamp(pid.OutputCurrent, 4, 50);
 
         // 更新状态

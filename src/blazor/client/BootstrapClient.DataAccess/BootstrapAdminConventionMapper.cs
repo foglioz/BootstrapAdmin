@@ -50,6 +50,7 @@ class BootstrapAdminConventionMapper : ConventionMapper
             "Bdkzkgsb2Entity" => "BDKGDY",
             "Bdda1Entity" => "BDDA",
             "Bdcgq1Entity" => "BDCGQ",
+            "BdmsEntity" => "PIDMS",
 
 
             "Cssc1v1Entity" => "APIDQ_Script",
@@ -365,6 +366,7 @@ class BootstrapAdminConventionMapper : ConventionMapper
             "Rs4227v1Entity" => "RS422ZLPZ",
             "Rs4227v2Entity" => "RS422GDDZCSZRCD",
             "Rs4227v3Entity" => "RS422GDDZCSZRCD",
+            "Rs4227v4Entity" => "RS422GDDZCSZRCD",
 
             "Rs4229v1Entity" => "RS422ZLPZ",
             "Rs42211v1Entity" => "RS422LOG",

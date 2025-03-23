@@ -53,6 +53,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IBdkzkgsb2, Bdkzkgsb2Service>();
         services.AddSingleton<IBdda1, Bdda1Service>();
         services.AddSingleton<IBdcgq1, Bdcgq1Service>();
+        services.AddSingleton<IBdms, BdmsService>();
 
 
         services.AddSingleton<IBdyllog1, Bdyllog1Service>();
@@ -382,6 +383,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IRs4227v1, Rs4227v1Service>();
         services.AddSingleton<IRs4227v2, Rs4227v2Service>();
         services.AddSingleton<IRs4227v3, Rs4227v3Service>();
+        services.AddSingleton<IRs4227v4, Rs4227v4Service>();
 
 
         services.AddSingleton<IRs4229v1, Rs4229v1Service>();

@@ -16,6 +16,7 @@ class DefaultPIDService(
     IBdtxszlan2 Bdtxszlan2,
     ICkbd1 Ckbd1Service,
     IBdda1 Bdda1Service,
+    IBdms MsService,
     IPidcjlog1 logService,
     IPiddyyclog1 logService1,
     IBdlllog1 Bdlllog1Service,
@@ -256,9 +257,10 @@ class DefaultPIDService(
     /// </summary>
     /// <param name="calibrationId"></param>
     /// <param name="sensorName"></param>
+    /// <param name="msId"></param>
     /// <returns></returns>
     /// PID自动控制 
-    public async Task Log(int calibrationId, string sensorName)
+    public async Task Log(int calibrationId, string sensorName, int msId)
     {
         var items = Ckbd1Service.GetAll();
         if (items.Count == 0)
@@ -280,6 +282,14 @@ class DefaultPIDService(
         }
 
         IsLogging = true;
+
+        // 获得标定模式数据
+        var bdmsEntity = MsService.GetAll().Find(i => i.ID == msId);
+
+        float msylbcz = bdmsEntity.TarPreComKpa;
+
+        string msmc = bdmsEntity.MSMC;
+
 
         // 数据库标定次数 +1
         bddaEntity.SYYCCS += 1;
@@ -304,7 +314,7 @@ class DefaultPIDService(
                 var udpDeviceValue = _udpClientService.GetData(updItem);
                 // 获取回采电流值
                 await ReadCurrentValuesCur(_logCancellationTokenSource.Token);
-                Log2(bddaEntity, xzcs, sampleValue, udpDeviceValue, CurrentValue);//获取比例阀电流值
+                Log2(bddaEntity, xzcs, sampleValue, udpDeviceValue, CurrentValue, msmc);//获取比例阀电流值
                 await Task.Delay(SetCycleValue, _logCancellationTokenSource.Token);
             }
             catch (OperationCanceledException) { }
@@ -329,7 +339,7 @@ class DefaultPIDService(
     }
 
 
-    public async Task Run(int calibrationId, string sensorName)
+    public async Task Run(int calibrationId, string sensorName, int msId)
     {
         var items = Ckbd1Service.GetAll();
         if (items.Count == 0)
@@ -353,6 +363,13 @@ class DefaultPIDService(
         _locker.Reset();
 
         _isRunning = true;
+
+        // 获得标定模式数据
+        var bdmsEntity = MsService.GetAll().Find(i => i.ID == msId);
+
+        float msylbcz = bdmsEntity.TarPreComKpa;
+
+        string msmc = bdmsEntity.MSMC;
 
         // 数据库标定次数 +1
         bddaEntity.SYYCCS += 1;
@@ -397,7 +414,7 @@ class DefaultPIDService(
                 Ckbd1Service.SaveAsync(item);
             }
 
-            await Calc(item, bddaEntity, xzcs, updItem, CancellationToken.None);//计算
+            await Calc(item, bddaEntity, xzcs, updItem, CancellationToken.None, msylbcz, msmc);//计算
 
             if (item.EndTime == null)
             {
@@ -418,7 +435,7 @@ class DefaultPIDService(
         _locker.Set();
     }
 
-    private async Task Calc(Ckbd1Entity item, Bdda1Entity bddaEntity, string xzcs, Bdtxszlan2Entity deviceItem, CancellationToken cancellationToken)
+    private async Task Calc(Ckbd1Entity item, Bdda1Entity bddaEntity, string xzcs, Bdtxszlan2Entity deviceItem, CancellationToken cancellationToken, float msylbcz, string msmc)
     {
         var begin = DateTime.Now;
         int fwz = item.StaError;//8% 默认值
@@ -438,16 +455,16 @@ class DefaultPIDService(
             var sampleValue = SampleTcpClientService.GetValue();//获取压传值通过服务
             var udpDeviceValue = _udpClientService.GetData(deviceItem);
             //float mbyldy = (item.TarKpa + udpDeviceValue.LowPressureVoltage1cs2) / udpDeviceValue.LowPressureVoltage1cs1 / 1000f;//计算目标压力的压传 电压值
-            float mbyldy = (item.TarKpa + 11.1f + udpDeviceValue.LowPressureVoltage1cs2) / udpDeviceValue.LowPressureVoltage1cs1 / 1000f;//计算目标压力的压传 电压值V
+            float mbyldy = (item.TarKpa + msylbcz + udpDeviceValue.LowPressureVoltage1cs2) / udpDeviceValue.LowPressureVoltage1cs1 / 1000f;//计算目标压力的压传 电压值V
 
 
             //var currentValue = PIDAlgorithmService.Calculate(mbyldy, float.Parse(udpDeviceValue.LowPressureVoltage1), item.PIDKP, item.PIDKI, item.PIDKD, item.StaTime) / 1000f;//之前的PID 20250303
             //var currentValue = PIDAlgorithmService.Calculate(mbyldy, float.Parse(udpDeviceValue.LowPressureVoltage1), item.PIDKP, item.PIDKI, item.PIDKD, item.StaTime) / 1000f;//
-            var currentValue = PIDAlgorithmService.Calculate(mbyldy, float.Parse(udpDeviceValue.LowPressureVoltage1), item.PIDKP, item.PIDKI, item.PIDKD, SetCycleValue) / 1000f;
+            var currentValue = PIDAlgorithmService.Calculate(item.TarKpa + msylbcz, float.Parse(udpDeviceValue.LowPressure1), item.PIDKP, item.PIDKI, item.PIDKD, SetCycleValue) / 1000f;
 
             //_initializedCurrent += currentValue;//累加计算 电流 A
 
-            _initializedCurrent = currentValue;//累加计算 电流 A
+            _initializedCurrent = currentValue;//不累加计算 电流 A
 
 
             // 把计算后的电流值发送给设备
@@ -491,7 +508,7 @@ class DefaultPIDService(
                     item.StableTime = null;
                 }
 
-                Log1(item, bddaEntity, xzcs, sampleValue, pidcv, udpDeviceValue);
+                Log1(item, bddaEntity, xzcs, sampleValue, pidcv, udpDeviceValue, msmc);
             }
 
             if (!_isRunning)
@@ -509,14 +526,16 @@ class DefaultPIDService(
     /// <param name="sampleValue"></param>
     /// <param name="pidcv"></param>
     /// <param name="udpDeviceValue"></param>
+    ///<param name="msmc"></param>
     /// 自动PID存储
-    private void Log1(Ckbd1Entity item, Bdda1Entity bddaEntity, string xzcs, SampleItem sampleValue, float pidcv, UdpDeviceItem udpDeviceValue)
+    private void Log1(Ckbd1Entity item, Bdda1Entity bddaEntity, string xzcs, SampleItem sampleValue, float pidcv, UdpDeviceItem udpDeviceValue, string msmc)
     {
         // 保存主日志
         logService.Save(new Pidcjlog1Entity()
         {
             YID = bddaEntity.ID,
             Statistics1 = bddaEntity.SYYCCS,//已检测次数
+            MSMC = msmc,//标定名称
             CPDH = bddaEntity.CPDH,
             CPBM = bddaEntity.CPBM,
             PIDOption = xzcs,//传感器名字
@@ -571,14 +590,16 @@ class DefaultPIDService(
     /// <param name="sampleValue"></param>
     /// <param name="udpDeviceValue"></param>
     /// <param name="currentValue"></param>
+    /// <param name="msmc"></param>
     /// 手动存储
-    private void Log2(Bdda1Entity bddaEntity, string xzcs, SampleItem sampleValue, UdpDeviceItem udpDeviceValue, string currentValue)
+    private void Log2(Bdda1Entity bddaEntity, string xzcs, SampleItem sampleValue, UdpDeviceItem udpDeviceValue, string currentValue, string msmc)
     {
         // 保存主日志
         logService.Save(new Pidcjlog1Entity()
         {
             YID = bddaEntity.ID,
             Statistics1 = bddaEntity.SYYCCS,//已检测次数
+            MSMC = msmc,//标定名称
             CPDH = bddaEntity.CPDH,
             CPBM = bddaEntity.CPBM,
             PIDOption = xzcs,//传感器名字

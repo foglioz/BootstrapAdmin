@@ -29,6 +29,9 @@ public partial class PIDComponent : IDisposable
     [Inject]
     [NotNull]
     private IBdcgq1? Bdcgq1Service { get; set; }
+    [Inject]
+    [NotNull]
+    private IBdms? BdmsService { get; set; }
 
     [Inject]
     [NotNull]
@@ -67,6 +70,7 @@ public partial class PIDComponent : IDisposable
     private List<SelectedItem> _bddaItems = [];
 
     private List<SelectedItem> _bdcgqItems = [];
+    private List<SelectedItem> _bdmsItems = [];
 
     private Table<Ckbd1Entity> _tableCkbd1 = default!;
 
@@ -79,6 +83,13 @@ public partial class PIDComponent : IDisposable
     [NotNull]
     private string? SelectedCgq { get; set; }
 
+
+
+    private int SelectedMsItem { get; set; }
+
+
+
+
     /// <summary>
     /// <inheritdoc/>
     /// </summary>
@@ -88,6 +99,7 @@ public partial class PIDComponent : IDisposable
 
         _bddaItems.AddRange(Bdda1Service.GetAll().Select(i => new SelectedItem(i.ID.ToString(), $"{i.CPMC}（{i.CPBM}-{i.DABH}）")));
         _bdcgqItems.AddRange(Bdcgq1Service.GetAll().Select(i => new SelectedItem(i.CGQMC.ToString(), $"{i.CGQMC}")));
+        _bdmsItems.AddRange(BdmsService.GetAll().Select(i => new SelectedItem(i.ID.ToString(), $"{i.MSMC}-{i.TarPreComKpa}")));
     }
 
     /// <summary>
@@ -156,7 +168,7 @@ public partial class PIDComponent : IDisposable
     private async Task OnClickSAVEStartButton()
     {
         await ToastService.Information("采集参数记录保存", "已经开始运行");
-        await PIDService.Log(SelectedBdItem, SelectedCgq);
+        await PIDService.Log(SelectedBdItem, SelectedCgq, SelectedMsItem);
     }
 
     private async Task OnClickSAVEStopButton()
@@ -172,7 +184,7 @@ public partial class PIDComponent : IDisposable
     {
         await ToastService.Information("PID控制", "已经开始运行");
         _autoRefreshProgress = true;
-        _ = Task.Run(() => PIDService.Run(SelectedBdItem, SelectedCgq));
+        _ = Task.Run(() => PIDService.Run(SelectedBdItem, SelectedCgq, SelectedMsItem));
     }
 
     private async Task OnClickPIDStopButton()

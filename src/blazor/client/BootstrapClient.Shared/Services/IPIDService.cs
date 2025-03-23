@@ -86,7 +86,7 @@ public interface IPIDService : IDisposable
     /// 进行 PID 计算
     /// </summary>
     /// <returns></returns>
-    Task Run(int calibrationId, string sensorName);
+    Task Run(int calibrationId, string sensorName, int msId);
 
     /// <summary>
     /// 是否正在计日志
@@ -98,8 +98,9 @@ public interface IPIDService : IDisposable
     /// </summary>
     /// <param name="calibrationId"></param>
     /// <param name="sensorName"></param>
+    ///  /// <param name="msId"></param>
     /// <returns></returns>
-    Task Log(int calibrationId, string sensorName);
+    Task Log(int calibrationId, string sensorName, int msId);
 
     /// <summary>
     /// 结束计日志

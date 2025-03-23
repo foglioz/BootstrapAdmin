@@ -63,6 +63,12 @@
             <div class="col-12 col-sm-6">
                 <BootstrapInputNumber @bind-Value="@PIDService.SetCycleValue" ShowLabel="true" DisplayText="控制周期(ms):" inputmode="tel"></BootstrapInputNumber>
             </div>
+            <div class="col-12 col-sm-6">
+                <Select Items="@_bdmsItems" @bind-Value="SelectedMsItem" ShowLabel="true" DisplayText="标定模式:"></Select>
+            </div>
+            <div class="col-12 col-sm-6">
+                
+            </div>
             <div class="col-12 col-sm-6 justify-content-sm-end">
                 @if (PIDService.IsLogging || !PIDService.IsRunning)
                 {
