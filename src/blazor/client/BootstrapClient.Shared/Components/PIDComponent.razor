@@ -108,10 +108,18 @@
                         </div>
                     </Template>
                 </TableColumn>
+                <TableColumn @bind-Field="context.StartTime" FormatString="yyyy-MM-dd HH:mm:ss.fff">
+                </TableColumn>
+                <TableColumn @bind-Field="context.EndTime" FormatString="yyyy-MM-dd HH:mm:ss.fff">
+                </TableColumn>
             </TableColumns>
         </Table>
 
-        <Table TItem="BootstrapClient.DataAccess.Models.Pidcjlog1Entity" IsStriped="true" IsBordered="true" AutoGenerateColumns="true" IsAutoRefresh="true" AutoRefreshInterval="2000" OnQueryAsync="@OnQueryDetailAsync">
+
+        <Table TItem="BootstrapClient.DataAccess.Models.Pidcjlog1Entity" ShowAddButton="false" ShowEditButton="false" ShowDeleteButton="false" IsStriped="true" IsBordered="true" AutoGenerateColumns="true" IsAutoRefresh="true" ShowToolbar="true"  ShowColumnList="true" class="table-mesh" AutoRefreshInterval="2000" OnQueryAsync="@OnQueryDetailAsync">
+            <TableToolbarTemplate>
+                <TableToolbarButton Color="Color.Success" Icon="fa-fw fa-solid fa-chart-line" Text="动态曲线图" OnClickWithoutRender="OnShowChart"></TableToolbarButton>
+            </TableToolbarTemplate>
         </Table>
     </BodyTemplate>
 </Card>

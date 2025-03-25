@@ -54,7 +54,12 @@ internal class Bdlllog2Service : IBdlllog2
         db.Save(item);
         return true;
     }
-
+    public bool DeleteAll()
+    {
+        using var db = DBManager.CreateClient();
+        db.Execute("TRUNCATE TABLE BDLLLOG2");
+        return true;
+    }
     public bool DeleteAsync(IEnumerable<Bdlllog2Entity> items)
     {
         using var db = DBManager.CreateClient();

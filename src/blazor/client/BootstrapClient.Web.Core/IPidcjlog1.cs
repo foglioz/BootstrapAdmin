@@ -47,6 +47,13 @@ public interface IPidcjlog1
     List<Pidcjlog1Entity> GetAll(Sql sql);
 
     /// <summary>
+    /// 
+    /// </summary>
+    /// <returns></returns>
+    bool DeleteAll();
+
+
+    /// <summary>
     /// 获得 数据库前 10 个
     /// </summary>
     /// <returns></returns>

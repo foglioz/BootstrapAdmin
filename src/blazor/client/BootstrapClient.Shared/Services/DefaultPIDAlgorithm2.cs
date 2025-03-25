@@ -46,6 +46,8 @@ class DefaultPIDAlgorithm2 : IPIDAlgorithmService
                     + pid.Kd * pid.Derivative;
 
         // 电压转电流（示例：1V=50mA）
+
+
         const float voltageToCurrentRatio = 50;
         pid.OutputCurrent = pid.Voltage * voltageToCurrentRatio;
 
@@ -74,3 +76,142 @@ class PIDData
     public float OutputCurrent { get; set; }
     public float DeltaTime { get; set; }
 }
+
+
+///20250324 上午
+
+//class DefaultPIDAlgorithm2 : IPIDAlgorithmService
+//{
+//    private DateTime _lastUpdateTime = DateTime.Now;
+//    private float _currentResistance = 300f;  // 初始电阻值
+
+//    public double Calculate(float setVoltage, float actualCurrent, float kp, float tiMs, float tdMs, int deltaTimeMs)
+//    {
+//        // 1. 动态更新电阻值（模拟温度影响）
+//        UpdateResistance();
+
+//        // 2. 时间单位转换
+//        float deltaTimeSec = deltaTimeMs / 1000f;
+//        float tiSec = tiMs / 1000f;
+//        float tdSec = tdMs / 1000f;
+
+//        // 3. 自适应PID系数计算
+//        var pid = new PIDData
+//        {
+//            SetValue = setVoltage,
+//            ActualValue = actualCurrent,
+//            Kp = kp * (290f / _currentResistance), // 电阻补偿系数
+//            Ki = (tiSec > 0) ? (kp * 0.8f) * deltaTimeSec / tiSec : 0,
+//            Kd = (tdSec > 0) ? (kp * 1.2f) * tdSec / deltaTimeSec : 0,
+//            DeltaTime = deltaTimeSec,
+//            Resistance = _currentResistance
+//        };
+//        //var pid = new PIDData
+//        //        {
+//        //            SetValue = setVoltage,
+//        //            ActualValue = actualCurrent,
+//        //            Kp = kp * 0.8f,          // 降低比例系数（原值×0.6）
+//        //            Ki = ki * 0.4f,          // 降低积分系数（原值×0.4）
+//        //            Kd = kd * 2.0f,          // 增强微分系数（原值×2.0）
+//        //            DeltaTime = deltaTimeSec
+//        //        };
+
+//        // 4. 误差计算（带死区滤波）
+//        pid.Err = ApplyDeadband(pid.SetValue - pid.ActualValue, 0.5f);
+
+//        // 5. 智能积分控制
+//        UpdateIntegral(ref pid);
+
+//        // 6. 改进型微分计算
+//        pid.Derivative = 0.7f * pid.Derivative +
+//                        0.3f * (pid.Err - pid.Err_Last) / deltaTimeSec;
+
+//        // 7. 动态电压补偿
+//        float baseVoltage = pid.ActualValue * _currentResistance / 1000f;
+//        pid.Voltage = baseVoltage + pid.Kp * pid.Err +
+//                     pid.Ki * pid.Integral +
+//                     pid.Kd * pid.Derivative;
+
+//        // 8. 多级输出控制
+//        pid.OutputCurrent = DynamicCurrentControl(pid);
+
+//        // 状态更新
+//        pid.Err_Last = pid.Err;
+//        _lastUpdateTime = DateTime.Now;
+
+//        return pid.OutputCurrent;
+//    }
+
+//    // 动态电阻更新（每分钟+16.67Ω）
+//    private void UpdateResistance()
+//    {
+//        var timeSpan = DateTime.Now - _lastUpdateTime;
+//        if (timeSpan.TotalMinutes >= 1 && _currentResistance < 380)
+//        {
+//            _currentResistance = Math.Min(380, _currentResistance + 8f);
+//        }
+//    }
+
+//    // 智能积分管理
+//    private void UpdateIntegral(ref PIDData pid)
+//    {
+//        if (Math.Abs(pid.Err) < 5) // 进入稳定区
+//        {
+//            pid.Integral *= 0.95f;  // 主动衰减积分
+//            if (Math.Abs(pid.Integral) > 50)
+//            {
+//                pid.Integral *= 0.8f; // 强衰减模式
+//            }
+//        }
+//        else
+//        {
+//            pid.Integral += pid.Err * pid.DeltaTime;
+//        }
+
+//        pid.Integral = Math.Clamp(pid.Integral, -100, 100);
+//    }
+
+//    // 动态电流输出策略
+//    private float DynamicCurrentControl(PIDData pid)
+//    {
+//        const float maxCurrent = 55f;
+//        const float minCurrent = 4f;
+
+//        // 动态增益调整
+//        float errorRatio = Math.Abs(pid.Err) / pid.SetValue;
+//        float adaptiveGain = errorRatio > 0.1 ? 1.2f : 0.8f;
+
+//        float current = pid.Voltage * 1000f / pid.Resistance; // 欧姆定律
+
+//        // 噪声抑制
+//        if (Math.Abs(current - pid.OutputCurrent) < 0.5)
+//        {
+//            current = pid.OutputCurrent; // 维持稳定
+//        }
+
+//        return Math.Clamp(current * adaptiveGain, minCurrent, maxCurrent);
+//    }
+
+//    // 死区处理
+//    private float ApplyDeadband(float value, float threshold)
+//    {
+//        return Math.Abs(value) < threshold ? 0 : value;
+//    }
+//}
+
+//class PIDData
+//{
+//    public float SetValue { get; set; }     // 目标电压值（V）
+//    public float ActualValue { get; set; }  // 反馈电流值（mA）
+//    public float Err { get; set; }
+//    public float Err_Last { get; set; }
+//    public float Kp { get; set; }
+//    public float Ki { get; set; }
+//    public float Kd { get; set; }
+//    public float Integral { get; set; }
+//    public float Derivative { get; set; }
+//    public float Voltage { get; set; }
+//    public float OutputCurrent { get; set; }
+//    public float DeltaTime { get; set; }
+//    public float Resistance { get; set; }   // 当前电阻值
+//}

@@ -12,6 +12,9 @@
             <Bdlllog1Search @bind-Value="@searchModel"></Bdlllog1Search>
         }
     </CustomerSearchTemplate>
+    <TableToolbarTemplate>
+        <TableToolbarPopConfirmButton TItem="BootstrapClient.DataAccess.Models.Bdlllog1Entity" Color="Color.Warning" Icon="fa-fw fa-solid fa-floppy-disk" Text="删除所有数据" OnConfirmCallback="@OnDeleteAsyncAll" />
+    </TableToolbarTemplate>
     <ExportButtonDropdownTemplate>
         <DownloadDropdown Context="context" ExportExcelAsync="ExportExcelAsync" DownloadFileName="@FileName" />
     </ExportButtonDropdownTemplate>

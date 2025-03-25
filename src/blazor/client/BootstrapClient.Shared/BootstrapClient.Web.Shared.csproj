@@ -49,6 +49,9 @@
     <Content Update="Pages\Rs4221v4.razor">
       <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
     </Content>
+    <Content Update="Pages\Pidcjlog1v1.razor">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+    </Content>
     <Content Update="Pages\Rs4227v4.razor">
       <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
     </Content>

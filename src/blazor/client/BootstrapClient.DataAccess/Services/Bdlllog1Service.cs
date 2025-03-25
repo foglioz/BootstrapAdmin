@@ -47,7 +47,12 @@ internal class Bdlllog1Service : IBdlllog1
         using var db = DBManager.CreateClient();
         return db.Fetch<Bdlllog1Entity>(sql);
     }
-
+    public bool DeleteAll()
+    {
+        using var db = DBManager.CreateClient();
+        db.Execute("TRUNCATE TABLE BDLLLOG1");
+        return true;
+    }
     public bool SaveAsync(Bdlllog1Entity item)
     {
         using var db = DBManager.CreateClient();

@@ -1,0 +1,10 @@
+﻿@using BootstrapClient.Web.Core
+@using BootstrapClient.Web.Shared.Components
+<div class="row form-inline g-1">
+
+    <div class="col-6"><DateTimePicker @bind-Value="StartTime" ViewMode="DatePickerViewMode.DateTime" ShowLabel="true" DisplayText="开始时间"></DateTimePicker></div>
+    <div class="col-6"><DateTimePicker @bind-Value="EndTime" ViewMode="DatePickerViewMode.DateTime" ShowLabel="true" DisplayText="结束时间"></DateTimePicker></div>
+    <div class="col-12 col-sm-6"><Select Items="Items" @bind-Value="CurrentMode" DisplayText="模式切换:"></Select></div>
+    <div class="col-6 justify-content-end"><Button OnClickWithoutRender="OnClick" Text="搜索"></Button></div>
+</div>
+<Chart OnInitAsync="@OnInit1" IsAnimation="false" @ref="_chart1" />

@@ -38,6 +38,13 @@ public interface IBdlllog1
     bool SaveAsync(Bdlllog1Entity item);
 
     /// <summary>
+    /// 
+    /// </summary>
+    /// <returns></returns>
+    bool DeleteAll();
+
+
+    /// <summary>
     /// 获得 全部数据
     /// </summary>
     /// <param name="sql"></param>

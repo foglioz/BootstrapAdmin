@@ -2,8 +2,10 @@
 // Licensed under the LGPL License, Version 3.0. See License.txt in the project root for license information.
 // Website: https://admin.blazor.zone
 
+using BootstrapBlazor.Components;
 using BootstrapClient.DataAccess.Models;
 using BootstrapClient.Web.Core;
+using BootstrapClient.Web.Shared.Pages;
 using BootstrapClient.Web.Shared.Services;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.Configuration;
@@ -55,6 +57,12 @@ public partial class PIDComponent : IDisposable
     [Inject]
     [NotNull]
     private IWebHostEnvironment? WebHost { get; set; }
+
+
+    [Inject, NotNull]
+    private WinBoxService? WinBoxService { get; set; }
+
+
 
     private Task OnClickPIDConnectButton() => PIDService.ConnectAsync("192.168.117.55", 20005);
 
@@ -156,9 +164,28 @@ public partial class PIDComponent : IDisposable
         if (item.StableTime.HasValue && PIDService.IsRunning)
         {
             var ts = (item.EndTime ?? DateTime.Now) - item.StableTime.Value;
-            ret = $"{ts.Minutes} 分 {ts.Seconds} 秒";
+            ret = $"{ts.Minutes} 分 {ts.Seconds} 秒 {ts.Milliseconds} 毫秒";
         }
         return ret;
+    }
+
+
+    private async Task OnShowChart()
+    {
+        var row = Pidcjlog1Service.GetTop().FirstOrDefault();
+        if (row != null)
+        {
+            var title = $"曲线查看器：标定模式：{row.MSMC} 第:{row.Statistics1} 次试验  试验使用流量计1：{row.LLJ1AIR} 气体  试验使用流量计2：{row.LLJ2AIR} 气体";
+            await WinBoxService.Show<Pidcjlog1v1>(title, new Dictionary<string, object?>()
+            {
+                { "Entity", row }
+            },
+            new WinBoxOption()
+            {
+                Top = "50px",
+                Bottom = "50px"
+            });
+        }
     }
 
     /// <summary>
@@ -228,6 +255,10 @@ public partial class PIDComponent : IDisposable
         };
         return Task.FromResult(ret);
     }
+
+
+
+
 
     private bool File1Clear { get; set; }
 

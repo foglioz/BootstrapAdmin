@@ -41,15 +41,15 @@ public class Ckbd1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "Kp")]
-    [AutoGenerateColumn(Sortable = true, Width = 40)]
+    [Display(Name = "  PID-Kp比例  ")]
+    [AutoGenerateColumn(Sortable = true)]
     [NotNull]
     public float PIDKP { get; set; }
 
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "Ki")]
+    [Display(Name = " PID-Ki积分  ")]
     [AutoGenerateColumn(Sortable = true)]
     [NotNull]
     public float PIDKI { get; set; }
@@ -57,7 +57,7 @@ public class Ckbd1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "Kd")]
+    [Display(Name = " PID-Kd微分  ")]
     [AutoGenerateColumn(Sortable = true)]
     [NotNull]
     public float PIDKD { get; set; }
@@ -74,7 +74,7 @@ public class Ckbd1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "稳定误差（8%）")]
+    [Display(Name = "稳定误差（4%-8%）")]
     [AutoGenerateColumn(Sortable = true)]
     [NotNull]
     public int StaError { get; set; }

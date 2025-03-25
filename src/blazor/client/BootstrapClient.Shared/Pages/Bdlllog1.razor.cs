@@ -89,7 +89,11 @@ public partial class Bdlllog1
     //{
     //    return Task.CompletedTask;
     //}
-
+    private Task OnDeleteAsyncAll(IEnumerable<Bdlllog1Entity> items)
+    {
+        Bdlllog1Service.DeleteAll();
+        return Task.CompletedTask;
+    }
 
     private async Task ExportExcelAsync(ITableExportContext<Bdlllog1Entity> context)
     {

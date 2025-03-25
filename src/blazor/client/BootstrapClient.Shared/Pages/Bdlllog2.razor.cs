@@ -85,11 +85,15 @@ public partial class Bdlllog2
         return Task.FromResult(ret);
     }
 
-    private Task ExportExcelAsync()
+    //private Task ExportExcelAsync()
+    //{
+    //    return Task.CompletedTask;
+    //}
+    private Task OnDeleteAsyncAll(IEnumerable<Bdlllog2Entity> items)
     {
+        Bdlllog2Service.DeleteAll();
         return Task.CompletedTask;
     }
-
 
     private async Task ExportExcelAsync(ITableExportContext<Bdlllog2Entity> context)
     {

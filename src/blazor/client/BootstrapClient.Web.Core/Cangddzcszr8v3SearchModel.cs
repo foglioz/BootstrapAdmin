@@ -39,7 +39,7 @@ public class Cangddzcszr8v3SearchModel : ITableSearchModel
     public string? ZLMC { get; set; }
 
     /// <summary>
-    /// 获得/设置 Name
+    /// 获得/设置 Name  
     /// </summary>
     [Display(Name = "指令参数")]
     [AutoGenerateColumn(Sortable = true)]
@@ -71,14 +71,14 @@ public class Cangddzcszr8v3SearchModel : ITableSearchModel
     {
         var ret = new List<IFilterAction>();
 
-        
+
 
         if (!string.IsNullOrEmpty(ID))
         {
             ret.Add(new SearchFilterAction(nameof(Cangddzcszr8v3Entity.ID), ID));
         }
-       
-      
+
+
         return ret;
     }
 
@@ -89,8 +89,8 @@ public class Cangddzcszr8v3SearchModel : ITableSearchModel
     public void Reset()
     {
         ID = null;
-       
-       
+
+
 
     }
 }

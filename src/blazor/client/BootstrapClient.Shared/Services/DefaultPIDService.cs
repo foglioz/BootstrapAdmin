@@ -530,6 +530,12 @@ class DefaultPIDService(
     /// 自动PID存储
     private void Log1(Ckbd1Entity item, Bdda1Entity bddaEntity, string xzcs, SampleItem sampleValue, float pidcv, UdpDeviceItem udpDeviceValue, string msmc)
     {
+
+        _ = float.TryParse(udpDeviceValue.LowPressure1, out var cz);
+        int fwz = item.StaError;//8% 默认值
+        float wdmin = item.TarKpa - (item.TarKpa * fwz / 100) / 2;//计算稳定最小值
+        float wdmax = item.TarKpa + (item.TarKpa * fwz / 100) / 2;//计算稳定最大值
+
         // 保存主日志
         logService.Save(new Pidcjlog1Entity()
         {
@@ -541,6 +547,9 @@ class DefaultPIDService(
             PIDOption = xzcs,//传感器名字
             PIDOptionCurrentValue = $"{pidcv}",
             BDMBYL = item.TarKpa,
+            BDMBYLWC = $"{item.StaError}",
+            BDMBYLMAX = $"{wdmax}",
+            BDMBYLMIN = $"{wdmin}",
             KP = item.PIDKP,
             KI = item.PIDKI,
             KD = item.PIDKD,
@@ -560,10 +569,7 @@ class DefaultPIDService(
             CJTIME = DateTime.Now
         });
 
-        _ = float.TryParse(udpDeviceValue.LowPressure1, out var cz);
-        int fwz = item.StaError;//8% 默认值
-        float wdmin = item.TarKpa - (item.TarKpa * fwz / 100) / 2;//计算稳定最小值
-        float wdmax = item.TarKpa + (item.TarKpa * fwz / 100) / 2;//计算稳定最大值
+
         // 保存低压压传1曲线
         logService1.Save(new Piddyyclog1Entity()
         {

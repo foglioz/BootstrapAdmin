@@ -15,7 +15,7 @@ internal class Pidcjlog1Service : IPidcjlog1
     /// <summary>
     /// 
     /// </summary>
-    
+
     private IDBManager DBManager { get; }
 
     /// <summary>
@@ -52,6 +52,13 @@ internal class Pidcjlog1Service : IPidcjlog1
     {
         using var db = DBManager.CreateClient();
         return db.Fetch<Pidcjlog1Entity>("select top 10 * from PIDCJLOG order by id desc");
+    }
+
+    public bool DeleteAll()
+    {
+        using var db = DBManager.CreateClient();
+        db.Execute("TRUNCATE TABLE PIDCJLOG");
+        return true;
     }
 
 

@@ -89,7 +89,11 @@ public partial class Pidcjlog1
     //{
     //    return Task.CompletedTask;
     //}
-
+    private Task OnDeleteAsyncAll(IEnumerable<Pidcjlog1Entity> items)
+    {
+        Pidcjlog1Service.DeleteAll();
+        return Task.CompletedTask;
+    }
 
     private async Task ExportExcelAsync(ITableExportContext<Pidcjlog1Entity> context)
     {

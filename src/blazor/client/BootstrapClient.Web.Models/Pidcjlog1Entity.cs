@@ -44,6 +44,29 @@ public class Pidcjlog1Entity
     [Display(Name = "标定模式")]
 
     public string? MSMC { get; set; }
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "标定误差范围（4%-8%）")]
+    [NotNull]
+    public string BDMBYLWC { get; set; }
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "标定误差范围（上限）")]
+    [NotNull]
+    public string BDMBYLMAX { get; set; }
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "标定误差范围（下限）")]
+    [NotNull]
+    public string BDMBYLMIN { get; set; }
+
+
     /// <summary>
     /// 获得/设置 Name
     /// </summary>

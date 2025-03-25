@@ -46,7 +46,7 @@ public interface ICanlog1v7v1
     /// <summary>
     /// 
     /// </summary>
-    /// <param name="count"></param>
+    /// <param name="count"></param>  
     /// <param name="items1v7"></param>
     /// <returns></returns>
     bool TryTake(int count, out List<Canlog1v7v1Entity> items1v7);
