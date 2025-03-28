@@ -608,6 +608,9 @@ class DefaultPIDService(
             MSMC = msmc,//标定名称
             CPDH = bddaEntity.CPDH,
             CPBM = bddaEntity.CPBM,
+            BDMBYLWC = $"0",
+            BDMBYLMAX = $"0",
+            BDMBYLMIN = $"0",
             PIDOption = xzcs,//传感器名字
             PIDOptionCurrentValue = currentValue,
             GYKP = sampleValue.Pressure,
