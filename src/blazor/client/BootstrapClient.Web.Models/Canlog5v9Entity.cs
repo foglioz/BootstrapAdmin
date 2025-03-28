@@ -91,13 +91,13 @@ public class Canlog5v9Entity
     /// </summary>
     [Display(Name = "主备阴极累计工作时间切换阈值")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT530 { get; set; }
+    public string? TMT399 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "下游管路除气预处理时间")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT531 { get; set; }
+    public string? TMT398 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
@@ -283,49 +283,49 @@ public class Canlog5v9Entity
     /// </summary>
     [Display(Name = "备份流量 - 电压标定斜率b（低压传感器1）")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT565 { get; set; }
+    public string? TMT561 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "备份流量 - 电压标定截距a （低压传感器1）")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT566 { get; set; }
+    public string? TMT562 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "备份流量 - 电压标定斜率b（低压传感器2）")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT567 { get; set; }
+    public string? TMT563 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "备份流量 - 电压标定截距a （低压传感器2）")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT568 { get; set; }
+    public string? TMT564 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "流量 - 开环控制电流标定斜率b(比例阀)")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT561 { get; set; }
+    public string? TMT565 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "流量 - 开环控制电流标定截距a(比例阀)")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT562 { get; set; }
+    public string? TMT566 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "阳极电流 - 流量标定斜率b")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT563 { get; set; }
+    public string? TMT567 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "阳极电流 - 流量标定截距a")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT564 { get; set; }
+    public string? TMT568 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
@@ -511,27 +511,25 @@ public class Canlog5v9Entity
     /// </summary>
     [Display(Name = "目标流量阶梯步长")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT532 { get; set; }
+    public string? TMT397 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "励磁校正系数")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT533 { get; set; }
+    public string? TMT396 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "阴极加热电压故障阈值")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT534 { get; set; }
+    public string? TMT395 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "校验和")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT604 { get; set; }
-
-
 
 
 

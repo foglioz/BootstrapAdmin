@@ -83,7 +83,7 @@ public class Canlog3v9Entity
     /// </summary>
     [Display(Name = "触持输出电压")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT018 { get; set; }
+    public string? TMT019 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
@@ -95,7 +95,7 @@ public class Canlog3v9Entity
     /// </summary>
     [Display(Name = "高压传感器压力滤波值")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? TMT110 { get; set; }
+    public string? TMT109 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
@@ -348,6 +348,80 @@ public class Canlog3v9Entity
     [Display(Name = " >> 高压自锁阀1开 / 关")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT021_b0 { get; set; }
+
+
+
+  /// <summary>
+ /// 获得/设置 Name
+ /// </summary>
+ [Display(Name = "贮供流量单元使能 / 屏蔽")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT023_b7 { get; set; }
+/// <summary>
+ /// 获得/设置 Name
+ /// </summary>
+ [Display(Name = "母线过流保护退出")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT023_b6 { get; set; }
+/// <summary>
+ /// 获得/设置 Name
+ /// </summary>
+ [Display(Name = "比例阀P1使能 / 屏蔽")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT023_b5 { get; set; }
+/// <summary>
+ /// 获得/设置 Name
+ /// </summary>
+ [Display(Name = "保留")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT023_b4 { get; set; }
+/// <summary>
+ /// 获得/设置 Name
+ /// </summary>
+ [Display(Name = "比例阀有效性标志")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT023_b3 { get; set; }
+/// <summary>
+ /// 获得/设置 Name
+ /// </summary>
+ [Display(Name = "低压传感器LP1使能 / 屏蔽")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT023_b2 { get; set; }
+/// <summary>
+ /// 获得/设置 Name
+ /// </summary>
+ [Display(Name = "低压传感器LP2使能 / 屏蔽")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT023_b1 { get; set; }
+/// <summary>
+ /// 获得/设置 Name
+ /// </summary>
+ [Display(Name = "推力器固定启动时间超时与否")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT023_b0 { get; set; }
+/// <summary>
+ /// 获得/设置 Name
+ /// </summary>
+ [Display(Name = "保留")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT024 { get; set; }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     /// <summary>
     /// 获得/设置 Name
     /// </summary>

@@ -443,7 +443,7 @@ public class Canlog1v9Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "保留")]
+    [Display(Name = "母线过流保护推出")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT023_b6 { get; set; }
     /// <summary>
@@ -1025,7 +1025,7 @@ public class Canlog1v9Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "保留")]
+    [Display(Name = "母线过流保护推出")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT023_b6DEC { get; set; }
     /// <summary>
