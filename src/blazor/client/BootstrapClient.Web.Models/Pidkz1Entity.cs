@@ -22,8 +22,13 @@ public class Pidkz1Entity
     [Display(Name = "ID序号")]
     [AutoGenerateColumn(Sortable = true)]
     public int ID { get; set; }
-       
 
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "档案ID")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string DAID { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>

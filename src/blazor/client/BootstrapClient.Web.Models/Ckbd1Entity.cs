@@ -31,13 +31,12 @@ public class Ckbd1Entity
     [AutoGenerateColumn(Sortable = true)]
     [NotNull]
     public float TarKpa { get; set; }
-    ///// <summary>
-    ///// 获得/设置 Name
-    ///// </summary>
-    //[Display(Name = "目标压力补偿值（Kpa）")]
-    //[AutoGenerateColumn(Sortable = true)]
-    //[NotNull]
-    //public float TarPreComKpa { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "档案ID")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string DAID { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>

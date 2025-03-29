@@ -1,11 +1,12 @@
 ﻿@using BootstrapClient.Web.Core
 @using BootstrapClient.Web.Shared.Components
 <div class="row form-inline g-1">
-    <div class="col-sm-6 col-md-4"><BootstrapInput @bind-Value="Entity.CPDH" ShowLabel="true"  />    </div>
-    <div class="col-sm-6 col-md-4"><BootstrapInput @bind-Value="Entity.CPBM" ShowLabel="true" />    </div>
-    <div class="col-sm-6 col-md-4"><BootstrapInput @bind-Value="Entity.MSMC" ShowLabel="true" />    </div>   
-    <div class="col-6"><DateTimePicker @bind-Value="StartTime" ViewMode="DatePickerViewMode.DateTime" ShowLabel="true" DisplayText="开始时间"></DateTimePicker></div>
-    <div class="col-6"><DateTimePicker @bind-Value="EndTime" ViewMode="DatePickerViewMode.DateTime" ShowLabel="true" DisplayText="结束时间"></DateTimePicker></div>
-    <div class="col-12 col-sm-6"><Select Items="Items" @bind-Value="CurrentMode" DisplayText="模式切换:"></Select></div><div class="col-6 justify-content-end"><Button OnClickWithoutRender="OnClick" Text="搜索"></Button></div>
+    <div class="col-sm-6 col-md-4"><Select Items="@_bddaItems" @bind-Value="SelectedBdItem" ShowLabel="true" DisplayText="产品选择:"></Select>    </div>
+    <div class="col-sm-6 col-md-4">    </div>
+    <div class="col-sm-6 col-md-4"><Select Items="@_bdmsItems" @bind-Value="SelectedMsItem" ShowLabel="true" DisplayText="标定模式:"></Select>    </div>
+    <div class="col-sm-6 col-md-4"><DateTimePicker @bind-Value="StartTime" ViewMode="DatePickerViewMode.DateTime" ShowLabel="true" DisplayText="开始时间"></DateTimePicker></div>
+    <div class="col-sm-6 col-md-4"><DateTimePicker @bind-Value="EndTime" ViewMode="DatePickerViewMode.DateTime" ShowLabel="true" DisplayText="结束时间"></DateTimePicker></div>
+    <div class="col-sm-6 col-md-4"><Button OnClickWithoutRender="OnClick" Text="搜索"></Button></div>
+    <div class="col-sm-12 col-md-4"><Select Items="Items" @bind-Value="CurrentMode" DisplayText="模式切换:" ShowLabel="true"></Select></div>
 </div>
 <Chart OnInitAsync="@OnInit1" IsAnimation="false" @ref="_chart1" />

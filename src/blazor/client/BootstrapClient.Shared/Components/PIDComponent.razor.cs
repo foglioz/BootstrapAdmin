@@ -86,7 +86,7 @@ public partial class PIDComponent : IDisposable
 
     private CancellationTokenSource _cancellationTokenSource = new();
 
-    private int SelectedBdItem { get; set; }
+    private int SelectedBdItem = 0;
 
     [NotNull]
     private string? SelectedCgq { get; set; }
@@ -139,6 +139,15 @@ public partial class PIDComponent : IDisposable
     /// </summary>
     /// <returns></returns>
     private Task OnSetCurrent() => PIDService.SetCurrent(_presetValueCurrent);
+
+    private async Task OnSelectedItemChanged(SelectedItem entity)
+    {
+        if (int.TryParse(entity.Value, out var i))
+        {
+            SelectedBdItem = i;
+            await _tableCkbd1.QueryAsync();
+        }
+    }
 
     /// <summary>
     /// 设置电压
@@ -231,7 +240,10 @@ public partial class PIDComponent : IDisposable
     private Task<QueryData<Ckbd1Entity>> OnQueryAsync(QueryPageOptions options)
     {
         var items = Ckbd1Service.GetAll();
-
+        if (SelectedBdItem != 0)
+        {
+            items = items.Where(i => i.DAID == SelectedBdItem.ToString()).ToList();
+        }
         var ret = new QueryData<Ckbd1Entity>()
         {
             Items = items,

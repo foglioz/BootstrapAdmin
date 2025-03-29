@@ -4,6 +4,14 @@
         <Button Size="Size.ExtraSmall" Icon="fa-solid fa-stop" Text="停止采集" class="btn-stop ms-1" Color="Color.Danger" OnClick="OnClickStopButton" IsDisabled="!IsRunning"></Button>
     </HeaderTemplate>
     <BodyTemplate>
+        <div class="row g-3 form-inline text-end mb-2">
+            <div class="col-12 col-sm-6">
+                <Select Items="@_bddaItems" Value="_danganId" OnSelectedItemChanged="OnSelectedItemChanged" ShowLabel="true" DisplayText="标定档案:"></Select>
+            </div>
+           
+        </div>
+
+
         <GroupBox Title="压传" class="mt-3">
             <div>
                 <img src="/_content/BootstrapClient.Web.Shared/images/ycz1.jpg" height="300" />
@@ -21,5 +29,6 @@
             <input type="text" readonly value="@_deviceItem.LowPressure2" class="input-flow10" />
             <label>低压压传2——压力(Kpa)</label>
         </GroupBox>
+
     </BodyTemplate>
 </Card>

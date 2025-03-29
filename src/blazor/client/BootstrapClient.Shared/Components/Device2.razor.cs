@@ -29,7 +29,33 @@ public partial class Device2 : IDisposable
 
     private UdpDeviceItem _deviceItem = new();
 
+    private List<SelectedItem> _bddaItems = [];
+    [Inject]
+    [NotNull]
+    private IBdda1? Bdda1Service { get; set; }
+
+
     private bool IsRunning => client?.IsRunning ?? false;
+
+    private string _danganId = "";
+
+    private Task OnSelectedItemChanged(SelectedItem entity)
+    {
+        _danganId = entity.Value;
+        var da = Bdda1Service.GetAll().Find(i => i.ID.ToString() == _danganId);
+        if (da != null && item != null)
+        {
+            item.CS1 = da.CS1;
+            item.CS2 = da.CS2;
+            item.CS3 = da.CS3;
+            item.CS4 = da.CS4;
+            item.CS5 = da.CS5;
+            item.CS6 = da.CS6;
+            item.DYBC = da.DYBC;
+        }
+        return Task.CompletedTask;
+    }
+
 
     /// <summary>
     /// <inheritdoc/>
@@ -45,6 +71,7 @@ public partial class Device2 : IDisposable
         {
             client = UdpClientFactory.GetService(item.IPADD, item.PORT);
         }
+        _bddaItems.AddRange(Bdda1Service.GetAll().Select(i => new SelectedItem(i.ID.ToString(), $"{i.CPMC}（{i.CPBM}-{i.DABH}）")));
     }
 
     /// <summary>

@@ -20,6 +20,20 @@ public partial class Pidcjlog1v1 : IDisposable
     [Inject, NotNull]
     private IPidcjlog1? Log { get; set; }
 
+    [Inject]
+    [NotNull]
+    private IBdda1? Bdda1Service { get; set; }
+    [Inject]
+    [NotNull]
+    private IBdms? BdmsService { get; set; }
+
+
+    private List<SelectedItem> _bddaItems = [];
+    private List<SelectedItem> _bdmsItems = [];
+
+    private string SelectedBdItem = "";
+    private string SelectedMsItem = "";
+
     /// <summary>
     /// 
     /// </summary>
@@ -41,6 +55,17 @@ public partial class Pidcjlog1v1 : IDisposable
     private DateTime StartTime { get; set; } = DateTime.Now;
 
     private DateTime EndTime { get; set; } = DateTime.Now;
+
+    /// <summary>
+    /// <inheritdoc/>
+    /// </summary>
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+
+        _bddaItems.AddRange(Bdda1Service.GetAll().Select(i => new SelectedItem($"{i.CPDH}|{i.CPBM}", $"{i.CPDH}-{i.CPBM}")));
+        _bdmsItems.AddRange(BdmsService.GetAll().Select(i => new SelectedItem($"{i.MSMC}|{i.MSMC}", $"{i.MSMC}")));
+    }
 
     /// <summary>
     /// <inheritdoc/>
@@ -140,6 +165,7 @@ public partial class Pidcjlog1v1 : IDisposable
             });
         }
     }
+
     private async Task OnClick()
     {
         await _chart1.Update(ChartAction.Reload);
@@ -147,8 +173,52 @@ public partial class Pidcjlog1v1 : IDisposable
 
     private Task<ChartDataSource> OnInit1()
     {
+        var cpdh = "";
+        var cpbm = "";
+
+
+        if (!string.IsNullOrEmpty(SelectedBdItem))
+        {
+            var segs = SelectedBdItem.Split('|');
+            if (segs.Length == 2)
+            {
+                cpdh = segs[0];
+                cpbm = segs[1];
+            }
+        }
+        var msmc = "";
+
+        if (!string.IsNullOrEmpty(SelectedMsItem))
+        {
+            var segs = SelectedMsItem.Split('|');
+            if (segs.Length == 2)
+            {
+                msmc = segs[0];
+                msmc = segs[1];
+            }
+        }
+
+
+
+
         var ds = new ChartDataSource();
-        var sql = new Sql("select * from PIDCJLOG where [CJTIME] between @0 and @1 order by [CJTIME]", StartTime.ToString("yyyy-MM-dd HH:mm:ss"), EndTime.ToString("yyyy-MM-dd HH:mm:ss"));
+        var sql = new Sql("select * from PIDCJLOG");
+        sql.Where("[CJTIME] between @0 and @1", StartTime.ToString("yyyy-MM-dd HH:mm:ss"), EndTime.ToString("yyyy-MM-dd HH:mm:ss"));
+        if (!string.IsNullOrEmpty(cpdh))
+        {
+            sql.Where("cpdh = @0", cpdh);
+        }
+        if (!string.IsNullOrEmpty(cpbm))
+        {
+            sql.Where("cpbm = @0", cpbm);
+        }
+        if (!string.IsNullOrEmpty(msmc))
+        {
+            sql.Where("msmc = @0", msmc);
+        }
+
+
+        sql.OrderBy("[CJTIME]");
 
         var data = Log.GetAll(sql);
 

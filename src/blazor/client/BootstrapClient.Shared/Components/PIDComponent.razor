@@ -55,7 +55,7 @@
 
         <div class="row g-3 form-inline text-end mb-2">
             <div class="col-12 col-sm-6">
-                <Select Items="@_bddaItems" @bind-Value="SelectedBdItem" ShowLabel="true" DisplayText="标定档案:"></Select>
+                <Select Items="@_bddaItems" Value="SelectedBdItem" OnSelectedItemChanged="OnSelectedItemChanged" ShowLabel="true" DisplayText="标定档案:"></Select>
             </div>
             <div class="col-12 col-sm-6">
                 <Select Items="@_bdcgqItems" @bind-Value="SelectedCgq" ShowLabel="true" DisplayText="传感器:"></Select>
