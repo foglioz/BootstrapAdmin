@@ -2,6 +2,7 @@
 // Licensed under the LGPL License, Version 3.0. See License.txt in the project root for license information.
 // Website: https://admin.blazor.zone
 
+using BootstrapBlazor.Components;
 using BootstrapClient.DataAccess.Models;
 using BootstrapClient.Web.Core;
 using BootstrapClient.Web.Shared.Utils;
@@ -342,6 +343,10 @@ class DefaultPIDService(
     public async Task Run(int calibrationId, string sensorName, int msId)
     {
         var items = Ckbd1Service.GetAll();
+        if (calibrationId != 0)
+        {
+            items = items.Where(i => i.DAID == calibrationId.ToString()).ToList();
+        }
         if (items.Count == 0)
         {
             return;
