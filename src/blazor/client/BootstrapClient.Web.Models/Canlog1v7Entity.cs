@@ -383,7 +383,7 @@ public class Canlog1v7Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "保留")]
+    [Display(Name = "允许更新当前程序区标志")]
     [AutoGenerateColumn(Sortable = true)]
     public string? D4_25_b5 { get; set; }
     /// <summary>
@@ -901,7 +901,7 @@ public class Canlog1v7Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "保留")]
+    [Display(Name = "允许更新当前程序区标志")]
     [AutoGenerateColumn(Sortable = true)]
     public string? D4_25_b5DEC { get; set; }
     /// <summary>
