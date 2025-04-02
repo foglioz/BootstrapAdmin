@@ -4,6 +4,7 @@
 
 using BootstrapClient.DataAccess.Models;
 using BootstrapClient.Web.Core;
+using BootstrapClient.Web.Shared.Messages;
 using PetaPoco;
 
 namespace BootstrapClient.Web.Shared.Pages;
@@ -37,9 +38,59 @@ public partial class Can1v1v1 : IDisposable
 
     private string CurrentMode { get; set; } = "loop";
 
-    private DateTime StartTime { get; set; } = DateTime.Now;
+    private DateTime StartTime { get; set; } = DateTime.Today;
 
     private DateTime EndTime { get; set; } = DateTime.Now;
+
+    /// <summary>
+    /// <inheritdoc/>
+    /// </summary>
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+
+        DispatchService.Subscribe(UpdateStartTime);
+    }
+
+    private async Task UpdateStartTime(DispatchEntry<SyncTimeEntity> entity)
+    {
+        if (entity.Name == "SyncChartStartTime" && entity.Entry != null)
+        {
+            StartTime = entity.Entry.Time;
+            await InvokeAsync(StateHasChanged);
+        }
+    }
+
+    [Inject, NotNull]
+    private IDispatchService<SyncTimeEntity>? DispatchService { get; set; }
+
+    private Task OnResetTime()
+    {
+        StartTime = DateTime.Now;
+        DispatchService.Dispatch(new DispatchEntry<SyncTimeEntity>()
+        {
+            Entry = new SyncTimeEntity()
+            {
+                Time = StartTime
+            },
+            Name = "SyncChartStartTime"
+        });
+        return Task.CompletedTask;
+    }
+    private Task OnSyncTime()
+    {
+
+        DispatchService.Dispatch(new DispatchEntry<SyncTimeEntity>()
+        {
+            Entry = new SyncTimeEntity()
+            {
+                Time = StartTime
+            },
+            Name = "SyncChartStartTime"
+        });
+        return Task.CompletedTask;
+    }
+
 
     /// <summary>
     /// <inheritdoc/>
@@ -139,6 +190,9 @@ public partial class Can1v1v1 : IDisposable
             });
         }
     }
+
+
+
     private async Task OnClick()
     {
         await _chart1.Update(ChartAction.Reload);
@@ -1314,6 +1368,8 @@ public partial class Can1v1v1 : IDisposable
     {
         if (disposing)
         {
+            DispatchService.UnSubscribe(UpdateStartTime);
+
             if (_cancellationTokenSource != null)
             {
                 _cancellationTokenSource.Cancel();

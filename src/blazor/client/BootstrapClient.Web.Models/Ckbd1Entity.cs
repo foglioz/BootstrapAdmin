@@ -48,7 +48,7 @@ public class Ckbd1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " PID-Ki积分  ")]
+    [Display(Name = " PID-Ti积分  ")]
     [AutoGenerateColumn(Sortable = true)]
     [NotNull]
     public float PIDKI { get; set; }
@@ -56,7 +56,7 @@ public class Ckbd1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " PID-Kd微分  ")]
+    [Display(Name = " PID-Td微分  ")]
     [AutoGenerateColumn(Sortable = true)]
     [NotNull]
     public float PIDKD { get; set; }

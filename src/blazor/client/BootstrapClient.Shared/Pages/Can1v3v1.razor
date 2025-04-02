@@ -5,7 +5,16 @@
 <div class="row form-inline g-1">
     <div class="col-6"><DateTimePicker @bind-Value="StartTime" ViewMode="DatePickerViewMode.DateTime" ShowLabel="true" DisplayText=@Localizer["ExeTipText"]></DateTimePicker></div>
     <div class="col-6"><DateTimePicker @bind-Value="EndTime" ViewMode="DatePickerViewMode.DateTime" ShowLabel="true" DisplayText=@Localizer["ExeTipText1"]></DateTimePicker></div>
-    <div class="col-12 col-sm-6"><Select Items="Items" @bind-Value="CurrentMode" DisplayText=@Localizer["ExeTipText2"]></Select></div>
-    <div class="col-6 justify-content-end"><Button OnClickWithoutRender="OnClick" Text=@Localizer["ExeTipText3"]></Button></div>
+    <div class="col-12 col-sm-6"><Select Items="Items" @bind-Value="CurrentMode" DisplayText=@Localizer["ExeTipText2"] ShowLabel="true"></Select></div>
+    
+    
+    <div class="col-6 justify-content-end">
+        <Button OnClickWithoutRender="OnSyncTime" Text="同步时间" class="me-2"></Button>
+        <Button OnClickWithoutRender="OnResetTime" Text="重置时间" class="me-2"></Button>
+        <Button OnClickWithoutRender="OnClick" Text=@Localizer["ExeTipText3"]></Button>
+    </div>
+    
+    
+   
 </div>
 <Chart OnInitAsync="@OnInit1" IsAnimation="false" @ref="_chart1" />

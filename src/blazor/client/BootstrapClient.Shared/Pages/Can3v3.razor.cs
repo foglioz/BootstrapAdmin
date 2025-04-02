@@ -197,10 +197,11 @@ public partial class Can3v3
 
     private bool _canRunning;
     private ITcpClientService? _client = null;
-
+    private string? _clientIP;
 
     private async Task OnClickStartButton(Canlanpz1Entity item) //连接串口
     {
+        _clientIP = $"{item.CANIP}:{item.CANPORT}";
         _client = await TcpClientFactory.GetService(item.CANIP, item.CANPORT);
         _canRunning = _client.IsConnected;
     }
@@ -212,13 +213,19 @@ public partial class Can3v3
             _client.Close();
             _canRunning = _client.IsConnected;
             _client = null;
+            _clientIP = null;
         }
         return Task.CompletedTask;
     }
 
     private Color GetColor(Canlanpz1Entity item)
     {
-        return _canRunning ? Color.Success : Color.None;
+        var ret = Color.None;
+        if (_client != null && _clientIP == $"{item.CANIP}:{item.CANPORT}")
+        {
+            ret = Color.Success;
+        }
+        return ret;
     }
 
     [NotNull]

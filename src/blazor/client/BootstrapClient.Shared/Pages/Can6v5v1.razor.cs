@@ -7,6 +7,7 @@ using BootstrapClient.Web.Core;
 using PetaPoco;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 using System.Reflection.Emit;
+using BootstrapClient.Web.Shared.Messages;
 
 namespace BootstrapClient.Web.Shared.Pages;
 
@@ -42,6 +43,54 @@ public partial class Can6v5v1 : IDisposable
     private DateTime StartTime { get; set; } = DateTime.Now;
 
     private DateTime EndTime { get; set; } = DateTime.Now;
+
+    /// <summary>
+    /// <inheritdoc/>
+    /// </summary>
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+
+        DispatchService.Subscribe(UpdateStartTime);
+    }
+    private async Task UpdateStartTime(DispatchEntry<SyncTimeEntity> entity)
+    {
+        if (entity.Name == "SyncChartStartTime" && entity.Entry != null)
+        {
+            StartTime = entity.Entry.Time;
+            await InvokeAsync(StateHasChanged);
+        }
+    }
+
+    [Inject, NotNull]
+    private IDispatchService<SyncTimeEntity>? DispatchService { get; set; }
+
+    private Task OnResetTime()
+    {
+        StartTime = DateTime.Now;
+        DispatchService.Dispatch(new DispatchEntry<SyncTimeEntity>()
+        {
+            Entry = new SyncTimeEntity()
+            {
+                Time = StartTime
+            },
+            Name = "SyncChartStartTime"
+        });
+        return Task.CompletedTask;
+    }
+    private Task OnSyncTime()
+    {
+
+        DispatchService.Dispatch(new DispatchEntry<SyncTimeEntity>()
+        {
+            Entry = new SyncTimeEntity()
+            {
+                Time = StartTime
+            },
+            Name = "SyncChartStartTime"
+        });
+        return Task.CompletedTask;
+    }
 
     /// <summary>
     /// <inheritdoc/>

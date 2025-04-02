@@ -262,15 +262,15 @@ class DefaultPIDAlgorithm2 : IPIDAlgorithmService
                       Kd * derivative;
 
         if (setKpa <= 44)
-        { _Xl = 45f; }
+        { _Xl = 50f; }
         else if (setKpa == 46)
-        { _Xl = 47f; }
+        { _Xl = 55f; }
         else if (setKpa == 48)
-        { _Xl = 49f; }
+        { _Xl = 60f; }
         else if (setKpa == 50)
-        { _Xl = 52f; }
+        { _Xl = 65f; }
         else if (setKpa > 50)
-        { _Xl = 63f; }
+        { _Xl = 75f; }
         // 输出限幅
         output = Math.Clamp(output, 4f, _Xl);
 

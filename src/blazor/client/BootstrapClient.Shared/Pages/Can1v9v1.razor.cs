@@ -4,6 +4,7 @@
 
 using BootstrapClient.DataAccess.Models;
 using BootstrapClient.Web.Core;
+using BootstrapClient.Web.Shared.Messages;
 using PetaPoco;
 
 namespace BootstrapClient.Web.Shared.Pages;
@@ -160,7 +161,7 @@ public partial class Can1v9v1 : IDisposable
         var lname = $"{Entity.CSDH}DEC";
         if (lname == "APID_00C0DEC")
         {
-            
+
             ds.Data.Add(new ChartDataset()
             {
                 Label = $"TMT007 阴极加热电流",
@@ -1363,10 +1364,61 @@ public partial class Can1v9v1 : IDisposable
         return Task.FromResult(ds);
     }
 
+    /// <summary>
+    /// <inheritdoc/>
+    /// </summary>
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+
+        DispatchService.Subscribe(UpdateStartTime);
+    }
+
+    private async Task UpdateStartTime(DispatchEntry<SyncTimeEntity> entity)
+    {
+        if (entity.Name == "SyncChartStartTime" && entity.Entry != null)
+        {
+            StartTime = entity.Entry.Time;
+            await InvokeAsync(StateHasChanged);
+        }
+    }
+
+    [Inject, NotNull]
+    private IDispatchService<SyncTimeEntity>? DispatchService { get; set; }
+
+    private Task OnResetTime()
+    {
+        StartTime = DateTime.Now;
+        DispatchService.Dispatch(new DispatchEntry<SyncTimeEntity>()
+        {
+            Entry = new SyncTimeEntity()
+            {
+                Time = StartTime
+            },
+            Name = "SyncChartStartTime"
+        });
+        return Task.CompletedTask;
+    }
+
+    private Task OnSyncTime()
+    {
+        DispatchService.Dispatch(new DispatchEntry<SyncTimeEntity>()
+        {
+            Entry = new SyncTimeEntity()
+            {
+                Time = StartTime
+            },
+            Name = "SyncChartStartTime"
+        });
+        return Task.CompletedTask;
+    }
+
     private void Dispose(bool disposing)
     {
         if (disposing)
         {
+            DispatchService.UnSubscribe(UpdateStartTime);
+
             if (_cancellationTokenSource != null)
             {
                 _cancellationTokenSource.Cancel();

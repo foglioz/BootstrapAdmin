@@ -23,6 +23,12 @@ public class Pidcjlog1Entity
     [Display(Name = "ID序号")]
 
     public int ID { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "采集时间")]
+
+    public DateTime CJTIME { get; set; }
 
     /// <summary>
     /// 获得/设置 Name
@@ -83,19 +89,19 @@ public class Pidcjlog1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "PID-P比例")]
+    [Display(Name = "PID-KP比例")]
 
     public float? KP { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "PID-I积分")]
+    [Display(Name = "PID-TI积分")]
 
     public float? KI { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "PID-D微分")]
+    [Display(Name = "PID-TD微分")]
 
     public float? KD { get; set; }
 
@@ -218,12 +224,6 @@ public class Pidcjlog1Entity
     // 
     //public DateTime TIME { get; set; }
 
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "采集时间")]
-
-    public DateTime CJTIME { get; set; }
 
 
 
