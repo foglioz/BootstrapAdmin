@@ -20,7 +20,7 @@
                               ConfirmIcon="fa-solid fa-triangle-exclamation text-danger"
                               ConfirmButtonColor="Color.Primary"
                               Icon="fa fa-gear" IsDisabled="!PIDService.IsConnected"
-                              Text="电流设置" OnConfirm="OnSetCurrent">
+                              Text="电流设置" OnConfirm="OnSetCurrentM">
                 <BodyTemplate>
                     <BootstrapInput @bind-Value="@_presetValueCurrent"></BootstrapInput>
                 </BodyTemplate>
@@ -55,7 +55,7 @@
 
         <div class="row g-3 form-inline text-end mb-2">
             <div class="col-12 col-sm-6">
-                <Select Items="@_bddaItems" Value="SelectedBdItem" OnSelectedItemChanged="OnSelectedItemChanged" ShowLabel="true" DisplayText="标定档案:"></Select>
+                <Select Items="@_bddaItems" Value="SelectedBdItem" OnSelectedItemChanged="OnSelectedItemChanged" ShowLabel="true" DisplayText="产品信息:"></Select>
             </div>
             <div class="col-12 col-sm-6">
                 <Select Items="@_bdcgqItems" @bind-Value="SelectedCgq" ShowLabel="true" DisplayText="传感器:"></Select>
@@ -111,6 +111,11 @@
                 <TableColumn @bind-Field="context.StartTime" FormatString="yyyy-MM-dd HH:mm:ss.fff">
                 </TableColumn>
                 <TableColumn @bind-Field="context.EndTime" FormatString="yyyy-MM-dd HH:mm:ss.fff">
+                </TableColumn>
+                <TableColumn @bind-Field="context.DAID" Items="@_bddaItems" ComponentType="typeof(Select<string>)">
+                    <Template Context="v">
+                        @_bddaItems.Find(i => i.Value == v.Value)?.Text
+                    </Template>
                 </TableColumn>
             </TableColumns>
         </Table>

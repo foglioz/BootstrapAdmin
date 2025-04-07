@@ -39,14 +39,14 @@ public class Ckbd1SearchModel : ITableSearchModel
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "Ki")]
+    [Display(Name = "Ti")]
     [AutoGenerateColumn(Sortable = true)]
     public string? PIDKI { get; set; }
 
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "Kd")]
+    [Display(Name = "Td")]
     [AutoGenerateColumn(Sortable = true)]
     public string? PIDKD { get; set; }
 

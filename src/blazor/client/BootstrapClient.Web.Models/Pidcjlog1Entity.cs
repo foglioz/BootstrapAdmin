@@ -111,9 +111,9 @@ public class Pidcjlog1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "档案ID")]
+    [Display(Name = "产品信息ID")]
 
-    public int YID { get; set; }
+    public string YID { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>

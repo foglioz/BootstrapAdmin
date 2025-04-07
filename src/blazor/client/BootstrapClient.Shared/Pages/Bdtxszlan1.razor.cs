@@ -42,7 +42,11 @@ public partial class Bdtxszlan1
         return Task.FromResult(ret);
     }
 
-
+    private Task<bool> OnDeleteAsync(IEnumerable<Bdtxszlan1Entity> items)
+    {
+        var ret = Bdtxszlan1Service.DeleteAsync(items);
+        return Task.FromResult(ret);
+    }
     private Task<QueryData<Bdtxszlan1Entity>> OnQueryAsync(QueryPageOptions options)
     {
         // 拼接数据库查询条件

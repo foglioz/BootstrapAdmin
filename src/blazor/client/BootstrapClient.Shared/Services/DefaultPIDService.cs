@@ -126,6 +126,17 @@ class DefaultPIDService(
         CurrentValue = await Read(cancellationToken);
     }
 
+    private async Task ReadCurrentValuesCur2(CancellationToken cancellationToken)
+    {
+        // 读取实时值电流
+        await Task.Delay(150);
+        await _client.SendAsync(MessageHelper.GetBytes(":MEAS1:CURR?\r"));
+
+        await Task.Delay(50);
+        CurrentValue = await Read(cancellationToken);
+    }
+
+
     private async Task ReadCurrentValuesVol(CancellationToken cancellationToken)
     {
         // 读取实时值电压
@@ -136,9 +147,24 @@ class DefaultPIDService(
     private async Task ReadSetValuesCur(CancellationToken cancellationToken)
     {
         // 读取设置值电流:SOUR1:VOLT?
+
         await _client.SendAsync(MessageHelper.GetBytes(":SOUR1:CURR?\r"));
+
         CurrentSetValue = await Read(cancellationToken);
+
     }
+
+    private async Task ReadSetValuesCur2(CancellationToken cancellationToken)
+    {
+        // 读取设置值电流:SOUR1:VOLT?
+        await Task.Delay(100);
+        await _client.SendAsync(MessageHelper.GetBytes(":SOUR1:CURR?\r"));
+        await Task.Delay(100);
+        CurrentSetValue = await Read(cancellationToken);
+
+    }
+
+
 
     private async Task ReadSetValuesVol(CancellationToken cancellationToken)
     {
@@ -178,6 +204,10 @@ class DefaultPIDService(
 
         await SetVol($"24.000");//初始化设置电压
 
+        //读取设置电流
+        await ReadSetValuesCur(CancellationToken.None);
+
+        //await Task.Delay(200);
         // 实时电流值
         await ReadCurrentValuesCur(CancellationToken.None);
 
@@ -214,8 +244,46 @@ class DefaultPIDService(
 
 
             }
+
+
+            //读取设置电流
+            await ReadSetValuesCur(CancellationToken.None);
+
+            // 实时电流值
+            await ReadCurrentValuesCur(CancellationToken.None);
+
+            // 实时电压
+            await ReadCurrentValuesVol(CancellationToken.None);
         }
     }
+
+
+    public async Task SetCurrentM(string presetValueCurrent)
+    {
+        if (float.TryParse(presetValueCurrent, out var value))
+        {
+            if (value >= 0 && value < 0.081)
+            {
+
+                await _client.SendAsync(MessageHelper.GetBytes($":SOUR1:CURR {presetValueCurrent}\r"));
+
+
+            }
+
+
+            //读取设置电流
+            await ReadSetValuesCur(CancellationToken.None);
+
+            // 实时电流值
+            await ReadCurrentValuesCur2(CancellationToken.None);
+
+            // 实时电压
+            await ReadCurrentValuesVol(CancellationToken.None);
+        }
+    }
+
+
+
 
     public async Task SetVol(string presetValueVoltage)
     {
@@ -225,6 +293,11 @@ class DefaultPIDService(
             {
                 await _client.SendAsync(MessageHelper.GetBytes($":SOUR1:VOLT {presetValueVoltage}\r"));
             }
+            // 实时电流值
+            await ReadCurrentValuesCur(CancellationToken.None);
+
+            // 实时电压
+            await ReadCurrentValuesVol(CancellationToken.None);
         }
     }
 
@@ -261,7 +334,7 @@ class DefaultPIDService(
     /// <param name="msId"></param>
     /// <returns></returns>
     /// PID自动控制 
-    public async Task Log(int calibrationId, string sensorName, int msId)
+    public async Task Log(string calibrationId, string sensorName, int msId)
     {
         var items = Ckbd1Service.GetAll();
         if (items.Count == 0)
@@ -270,7 +343,7 @@ class DefaultPIDService(
         }
 
         // 获得标定档案数据
-        var bddaEntity = Bdda1Service.GetAll().Find(i => i.ID == calibrationId);
+        var bddaEntity = Bdda1Service.GetAll().Find(i => $"{i.CPDH}-{i.CPBM}" == calibrationId);
 
         if (bddaEntity == null)
         {
@@ -340,10 +413,10 @@ class DefaultPIDService(
     }
 
 
-    public async Task Run(int calibrationId, string sensorName, int msId)
+    public async Task Run(string calibrationId, string sensorName, int msId)
     {
         var items = Ckbd1Service.GetAll();
-        if (calibrationId != 0)
+        if (!string.IsNullOrEmpty(calibrationId))
         {
             items = items.Where(i => i.DAID == calibrationId.ToString()).ToList();
         }
@@ -353,7 +426,7 @@ class DefaultPIDService(
         }
 
         // 获得标定档案数据
-        var bddaEntity = Bdda1Service.GetAll().Find(i => i.ID == calibrationId);
+        var bddaEntity = Bdda1Service.GetAll().Find(i => $"{i.CPDH}-{i.CPBM}" == calibrationId);
 
         if (bddaEntity == null)
         {
@@ -465,7 +538,7 @@ class DefaultPIDService(
 
             //var currentValue = PIDAlgorithmService.Calculate(mbyldy, float.Parse(udpDeviceValue.LowPressureVoltage1), item.PIDKP, item.PIDKI, item.PIDKD, item.StaTime) / 1000f;//之前的PID 20250303
             //var currentValue = PIDAlgorithmService.Calculate(mbyldy, float.Parse(udpDeviceValue.LowPressureVoltage1), item.PIDKP, item.PIDKI, item.PIDKD, item.StaTime) / 1000f;//
-            var currentValue = PIDAlgorithmService.Calculate(item.TarKpa + msylbcz, float.Parse(udpDeviceValue.LowPressure1), item.PIDKP, item.PIDKI, item.PIDKD, SetCycleValue) / 1000f;
+            var currentValue = PIDAlgorithmService.Calculate(item.TarKpa + msylbcz, float.Parse(udpDeviceValue.LowPressure1), item.PIDKP, item.PIDKI * 100000f, item.PIDKD * 100000f, SetCycleValue) / 1000f;
 
             //_initializedCurrent += currentValue;//累加计算 电流 A
 
@@ -541,10 +614,10 @@ class DefaultPIDService(
         float wdmin = item.TarKpa - (item.TarKpa * fwz / 100) / 2;//计算稳定最小值
         float wdmax = item.TarKpa + (item.TarKpa * fwz / 100) / 2;//计算稳定最大值
 
-        // 保存主日志
+        // 保存主日志 PID 计算
         logService.Save(new Pidcjlog1Entity()
         {
-            YID = bddaEntity.ID,
+            YID = $"{bddaEntity.CPDH}-{bddaEntity.CPBM}",
             Statistics1 = bddaEntity.SYYCCS,//已检测次数
             MSMC = msmc,//标定名称
             CPDH = bddaEntity.CPDH,
@@ -605,10 +678,10 @@ class DefaultPIDService(
     /// 手动存储
     private void Log2(Bdda1Entity bddaEntity, string xzcs, SampleItem sampleValue, UdpDeviceItem udpDeviceValue, string currentValue, string msmc)
     {
-        // 保存主日志
+        // 保存主日志 记录数据
         logService.Save(new Pidcjlog1Entity()
         {
-            YID = bddaEntity.ID,
+            YID = $"{bddaEntity.CPDH}-{bddaEntity.CPBM}",
             Statistics1 = bddaEntity.SYYCCS,//已检测次数
             MSMC = msmc,//标定名称
             CPDH = bddaEntity.CPDH,

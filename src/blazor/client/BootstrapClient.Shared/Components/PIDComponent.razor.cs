@@ -86,17 +86,12 @@ public partial class PIDComponent : IDisposable
 
     private CancellationTokenSource _cancellationTokenSource = new();
 
-    private int SelectedBdItem = 0;
+    private string SelectedBdItem = "";
 
     [NotNull]
     private string? SelectedCgq { get; set; }
 
-
-
     private int SelectedMsItem { get; set; }
-
-
-
 
     /// <summary>
     /// <inheritdoc/>
@@ -105,7 +100,7 @@ public partial class PIDComponent : IDisposable
     {
         base.OnInitialized();
 
-        _bddaItems.AddRange(Bdda1Service.GetAll().Select(i => new SelectedItem(i.ID.ToString(), $"{i.CPMC}（{i.CPBM}-{i.DABH}）")));
+        _bddaItems.AddRange(Bdda1Service.GetAll().Select(i => new SelectedItem($"{i.CPDH}-{i.CPBM}", $"{i.CPMC}（{i.CPDH}-{i.CPBM}）")));
         _bdcgqItems.AddRange(Bdcgq1Service.GetAll().Select(i => new SelectedItem(i.CGQMC.ToString(), $"{i.CGQMC}")));
         _bdmsItems.AddRange(BdmsService.GetAll().Select(i => new SelectedItem(i.ID.ToString(), $"{i.MSMC}-{i.TarPreComKpa}")));
     }
@@ -140,13 +135,17 @@ public partial class PIDComponent : IDisposable
     /// <returns></returns>
     private Task OnSetCurrent() => PIDService.SetCurrent(_presetValueCurrent);
 
+
+    /// <summary>
+    /// 设置电流 手动设
+    /// </summary>
+    /// <returns></returns>
+    private Task OnSetCurrentM() => PIDService.SetCurrentM(_presetValueCurrent);
+
     private async Task OnSelectedItemChanged(SelectedItem entity)
     {
-        if (int.TryParse(entity.Value, out var i))
-        {
-            SelectedBdItem = i;
-            await _tableCkbd1.QueryAsync();
-        }
+        SelectedBdItem = entity.Value;
+        await _tableCkbd1.QueryAsync();
     }
 
     /// <summary>
@@ -240,9 +239,9 @@ public partial class PIDComponent : IDisposable
     private Task<QueryData<Ckbd1Entity>> OnQueryAsync(QueryPageOptions options)
     {
         var items = Ckbd1Service.GetAll();
-        if (SelectedBdItem != 0)
+        if (!string.IsNullOrEmpty(SelectedBdItem))
         {
-            items = items.Where(i => i.DAID == SelectedBdItem.ToString()).ToList();
+            items = items.Where(i => i.DAID == SelectedBdItem).ToList();
         }
         var ret = new QueryData<Ckbd1Entity>()
         {

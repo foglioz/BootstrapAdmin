@@ -34,8 +34,8 @@ public class Ckbd1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "档案ID")]
-    [AutoGenerateColumn(Sortable = true)]
+    [Display(Name = "产品信息ID")]
+    [AutoGenerateColumn(Sortable = true, Cols = 6)]
     public string DAID { get; set; }
     /// <summary>
     /// 获得/设置 Name

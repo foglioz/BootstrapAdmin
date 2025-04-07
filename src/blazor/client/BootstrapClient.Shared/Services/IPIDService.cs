@@ -75,6 +75,14 @@ public interface IPIDService : IDisposable
     /// <param name="presetValueCurrent"></param>
     Task SetCurrent(string presetValueCurrent);
 
+
+    /// <summary>
+    /// 设置电流值 手动设置
+    /// </summary>
+    /// <param name="presetValueCurrent"></param>
+    Task SetCurrentM(string presetValueCurrent);
+
+
     /// <summary>
     /// 
     /// </summary>
@@ -86,7 +94,7 @@ public interface IPIDService : IDisposable
     /// 进行 PID 计算
     /// </summary>
     /// <returns></returns>
-    Task Run(int calibrationId, string sensorName, int msId);
+    Task Run(string calibrationId, string sensorName, int msId);
 
     /// <summary>
     /// 是否正在计日志
@@ -100,7 +108,7 @@ public interface IPIDService : IDisposable
     /// <param name="sensorName"></param>
     ///  /// <param name="msId"></param>
     /// <returns></returns>
-    Task Log(int calibrationId, string sensorName, int msId);
+    Task Log(string calibrationId, string sensorName, int msId);
 
     /// <summary>
     /// 结束计日志

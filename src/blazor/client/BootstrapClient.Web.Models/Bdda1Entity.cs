@@ -157,7 +157,7 @@ public class Bdda1Entity
     [AutoGenerateColumn(Sortable = true)]
     [NotNull]
     public string? CS6 { get; set; }
-  
+
 
 
 

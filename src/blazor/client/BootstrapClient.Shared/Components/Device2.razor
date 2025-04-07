@@ -4,11 +4,13 @@
         <Button Size="Size.ExtraSmall" Icon="fa-solid fa-stop" Text="停止采集" class="btn-stop ms-1" Color="Color.Danger" OnClick="OnClickStopButton" IsDisabled="!IsRunning"></Button>
     </HeaderTemplate>
     <BodyTemplate>
-        <div class="row g-3 form-inline text-end mb-2">
+        <div class="row g-3 form-inline mb-2">
             <div class="col-12 col-sm-6">
-                <Select Items="@_bddaItems" Value="_danganId" OnSelectedItemChanged="OnSelectedItemChanged" ShowLabel="true" DisplayText="标定档案:"></Select>
+                <Select Items="@_bddaItems" Value="_danganId" OnSelectedItemChanged="OnSelectedItemChanged" ShowLabel="true" DisplayText="产品信息:"></Select>
             </div>
-           
+            <div class="col-12 col-sm-6">
+                <Display Value="@_deviceInfo" ShowLabel="true" DisplayText="连接设备信息:"></Display>
+            </div>
         </div>
 
 

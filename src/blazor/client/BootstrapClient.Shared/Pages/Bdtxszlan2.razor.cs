@@ -41,7 +41,11 @@ public partial class Bdtxszlan2
         var ret = Bdtxszlan2Service.SaveAsync(itema);
         return Task.FromResult(ret);
     }
-
+    private Task<bool> OnDeleteAsync(IEnumerable<Bdtxszlan2Entity> items)
+    {
+        var ret = Bdtxszlan2Service.DeleteAsync(items);
+        return Task.FromResult(ret);
+    }
 
     private Task<QueryData<Bdtxszlan2Entity>> OnQueryAsync(QueryPageOptions options)
     {
