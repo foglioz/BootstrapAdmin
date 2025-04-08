@@ -100,7 +100,7 @@ public partial class PIDComponent : IDisposable
     {
         base.OnInitialized();
 
-        _bddaItems.AddRange(Bdda1Service.GetAll().Select(i => new SelectedItem($"{i.CPDH}-{i.CPBM}", $"{i.CPMC}（{i.CPDH}-{i.CPBM}）")));
+        _bddaItems.AddRange(Bdda1Service.GetAll().Where(i => i.SYYXX).Select(i => new SelectedItem($"{i.CPDH}-{i.CPBM}", $"{i.CPMC}（{i.CPDH}-{i.CPBM}）")));
         _bdcgqItems.AddRange(Bdcgq1Service.GetAll().Select(i => new SelectedItem(i.CGQMC.ToString(), $"{i.CGQMC}")));
         _bdmsItems.AddRange(BdmsService.GetAll().Select(i => new SelectedItem(i.ID.ToString(), $"{i.MSMC}-{i.TarPreComKpa}")));
     }
@@ -135,6 +135,11 @@ public partial class PIDComponent : IDisposable
     /// <returns></returns>
     private Task OnSetCurrent() => PIDService.SetCurrent(_presetValueCurrent);
 
+    /// <summary>
+    /// 
+    /// </summary>
+    [Parameter]
+    public Func<string, Task>? OnChanged { get; set; }
 
     /// <summary>
     /// 设置电流 手动设
@@ -146,6 +151,22 @@ public partial class PIDComponent : IDisposable
     {
         SelectedBdItem = entity.Value;
         await _tableCkbd1.QueryAsync();
+
+        if (OnChanged != null)
+        {
+            await OnChanged(SelectedBdItem);
+        }
+    }
+
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="val"></param>
+    public void UpdateDA(string val)
+    {
+        SelectedBdItem = val;
+        StateHasChanged();
     }
 
     /// <summary>

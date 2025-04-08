@@ -2,12 +2,30 @@
 
 <Device></Device>
 
-<Device2></Device2>
+<Device2 @ref="device2" OnChanged="OnChanged"></Device2>
 
 <ValveList></ValveList>
 
-<PIDComponent></PIDComponent>
+<PIDComponent @ref="pid" OnChanged="OnChanged2"></PIDComponent>
 
 <PIDChart></PIDChart>
 
 <PIDChart2></PIDChart2>
+
+@code {
+    private Device2? device2;
+
+    private PIDComponent? pid;
+
+    private Task OnChanged(string val)
+    {
+        pid?.UpdateDA(val);
+        return Task.CompletedTask;
+    }
+
+    private Task OnChanged2(string val)
+    {
+        device2?.UpdateDA(val);
+        return Task.CompletedTask;
+    }
+}

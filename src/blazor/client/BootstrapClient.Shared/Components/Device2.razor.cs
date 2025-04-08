@@ -39,7 +39,13 @@ public partial class Device2 : IDisposable
 
     private string _danganId = "";
 
-    private Task OnSelectedItemChanged(SelectedItem entity)
+    /// <summary>
+    /// 
+    /// </summary>
+    [Parameter]
+    public Func<string, Task>? OnChanged { get; set; }
+
+    private async Task OnSelectedItemChanged(SelectedItem entity)
     {
         _danganId = entity.Value;
         //var da = Bdda1Service.GetAll().Find(i => i.ID.ToString() == _danganId);
@@ -54,9 +60,22 @@ public partial class Device2 : IDisposable
             item.CS6 = da.CS6;
             item.DYBC = da.DYBC;
         }
-        return Task.CompletedTask;
+
+        if (OnChanged != null)
+        {
+            await OnChanged(entity.Value);
+        }
     }
 
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="val"></param>
+    public void UpdateDA(string val)
+    {
+        _danganId = val;
+        StateHasChanged();
+    }
 
 
     private string _deviceInfo = "";
@@ -73,12 +92,15 @@ public partial class Device2 : IDisposable
 
         if (item != null)
         {
-            _deviceInfo = $"{item.DEVICENAME}({item.IPADD}:{item.PORT})";
+            _deviceInfo = $"{item.DEVICENAME}-{item.ID}({item.IPADD}:{item.PORT})";
 
             client = UdpClientFactory.GetService(item.IPADD, item.PORT);
         }
         //_bddaItems.AddRange(Bdda1Service.GetAll().Select(i => new SelectedItem(i.ID.ToString(), $"{i.CPMC}（{i.CPBM}-{i.DABH}）")));
-        _bddaItems.AddRange(Bdda1Service.GetAll().Select(i => new SelectedItem($"{i.CPDH}-{i.CPBM}", $"{i.CPMC}（{i.CPDH}-{i.CPBM}）")));
+
+        //var _itemsda = Bdda1Service.GetAll();  //i.SYYXX 
+
+        _bddaItems.AddRange(Bdda1Service.GetAll().Where(i => i.SYYXX).Select(i => new SelectedItem($"{i.CPDH}-{i.CPBM}", $"{i.CPMC}（{i.CPDH}-{i.CPBM}HK{i.CS1}）")));
     }
 
     /// <summary>
