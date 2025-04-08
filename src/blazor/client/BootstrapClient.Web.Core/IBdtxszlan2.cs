@@ -32,9 +32,16 @@ public interface IBdtxszlan2
     bool SaveAsync(Bdtxszlan2Entity item);
 
     /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="entity"></param>
+    /// <returns></returns>
+    bool Save(Bdtxszlan2Entity entity);
+
+    /// <summary>
     /// 获得 全部数据
     /// </summary>
-  
+
     /// <returns></returns>
     List<Bdtxszlan2Entity> GetAll();
 

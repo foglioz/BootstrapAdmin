@@ -24,6 +24,49 @@ public class Bdtxszlan3Entity
     public string? ID { get; set; }
 
 
+
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "通讯设备名称")]
+    [AutoGenerateColumn(Sortable = true)]
+    [NotNull]
+    public string? DEVICENAME { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "IP地址")]
+    [AutoGenerateColumn(Sortable = true)]
+    [NotNull]
+    public string? IPADD { get; set; }
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "通讯端口号")]
+    [AutoGenerateColumn(Sortable = true)]
+    public int PORT { get; set; }
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "通讯设备型号")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? MODEL { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "通讯设备类型")]
+    [AutoGenerateColumn(Sortable = true)]
+    public int SBLX { get; set; }
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "有效性(只能开启一个)")]
+    [AutoGenerateColumn(Sortable = true)]
+    public bool YXX { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>

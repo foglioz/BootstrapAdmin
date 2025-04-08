@@ -27,6 +27,7 @@ class SamplesTcpClientService(ILogger<SamplesTcpClientService> logger) : ISample
 
     private readonly ConcurrentDictionary<string, ITcpClientService> _clientCache = new();
 
+
     public void Start(List<Bdtxszlan1Entity> entities)
     {
         if (IsRunning)

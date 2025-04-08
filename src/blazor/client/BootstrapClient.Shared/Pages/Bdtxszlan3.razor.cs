@@ -42,6 +42,15 @@ public partial class Bdtxszlan3
         return Task.FromResult(ret);
     }
 
+    private Task OnUpdateValue(Bdtxszlan3Entity row, bool v)
+    {
+        row.YXX = v;
+        Bdtxszlan3Service.Save(row);
+        return Task.CompletedTask;
+    }
+
+
+
 
     private Task<QueryData<Bdtxszlan3Entity>> OnQueryAsync(QueryPageOptions options)
     {

@@ -176,6 +176,13 @@ public partial class Bdda1
         return Task.CompletedTask;
     }
 
+    private Task OnUpdateValue(Bdda1Entity row, bool v)
+    {
+        row.SYYXX = v;
+        Bdda1Service.Save(row);
+        return Task.CompletedTask;
+    }
+
     [Inject]
     [NotNull]
     private NavigationManager? NavigationManager { get; set; }

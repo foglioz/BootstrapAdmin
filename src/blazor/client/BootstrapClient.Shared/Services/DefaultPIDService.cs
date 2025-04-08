@@ -413,6 +413,7 @@ class DefaultPIDService(
     }
 
 
+
     public async Task Run(string calibrationId, string sensorName, int msId)
     {
         var items = Ckbd1Service.GetAll();
@@ -474,7 +475,8 @@ class DefaultPIDService(
         }
 
         var updItems = Bdtxszlan2.GetAll();
-        var updItem = updItems.First();
+
+        var updItem = updItems.FirstOrDefault(i => i.YXX);
         _udpClientService = UdpClientFactory.GetService(updItem.IPADD, updItem.PORT);
 
         SampleTcpClientService.SetSampleInterval(SetCycleValue);
@@ -531,14 +533,18 @@ class DefaultPIDService(
             }
 
             var sampleValue = SampleTcpClientService.GetValue();//获取压传值通过服务
-            var udpDeviceValue = _udpClientService.GetData(deviceItem);
+
+            var udpDeviceValue = _udpClientService.GetData(deviceItem);//获取压传值通过服务  老的方式是这里获得，这里只有一行数据， 新的要去
+
+
+
             //float mbyldy = (item.TarKpa + udpDeviceValue.LowPressureVoltage1cs2) / udpDeviceValue.LowPressureVoltage1cs1 / 1000f;//计算目标压力的压传 电压值
             float mbyldy = (item.TarKpa + msylbcz + udpDeviceValue.LowPressureVoltage1cs2) / udpDeviceValue.LowPressureVoltage1cs1 / 1000f;//计算目标压力的压传 电压值V
 
 
             //var currentValue = PIDAlgorithmService.Calculate(mbyldy, float.Parse(udpDeviceValue.LowPressureVoltage1), item.PIDKP, item.PIDKI, item.PIDKD, item.StaTime) / 1000f;//之前的PID 20250303
             //var currentValue = PIDAlgorithmService.Calculate(mbyldy, float.Parse(udpDeviceValue.LowPressureVoltage1), item.PIDKP, item.PIDKI, item.PIDKD, item.StaTime) / 1000f;//
-            var currentValue = PIDAlgorithmService.Calculate(item.TarKpa + msylbcz, float.Parse(udpDeviceValue.LowPressure1), item.PIDKP, item.PIDKI * 100000f, item.PIDKD * 100000f, SetCycleValue) / 1000f;
+            var currentValue = PIDAlgorithmService.Calculate(item.TarKpa + msylbcz, float.Parse(udpDeviceValue.LowPressure1), item.PIDKP, item.PIDKI * 100000f, item.PIDKD * 100000f, SetCycleValue) / 1000f;// (udpDeviceValue.LowPressure1) 获取低压1压传值Kpa 
 
             //_initializedCurrent += currentValue;//累加计算 电流 A
 

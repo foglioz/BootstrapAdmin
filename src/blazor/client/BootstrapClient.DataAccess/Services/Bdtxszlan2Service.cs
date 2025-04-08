@@ -54,6 +54,20 @@ internal class Bdtxszlan2Service : IBdtxszlan2
         db.Save(item);
         return true;
     }
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="entity"></param>
+    /// <returns></returns>
+
+    public bool Save(Bdtxszlan2Entity entity)
+    {
+        using var db = DBManager.CreateClient();
+        db.Save(entity);
+        return true;
+    }
+
+
 
     public bool DeleteAsync(IEnumerable<Bdtxszlan2Entity> items)
     {

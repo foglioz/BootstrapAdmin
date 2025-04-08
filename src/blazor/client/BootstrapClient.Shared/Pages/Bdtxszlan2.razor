@@ -12,6 +12,14 @@
             <Bdtxszlan2Search @bind-Value="@searchModel"></Bdtxszlan2Search>
         }
     </CustomerSearchTemplate>
+    <TableColumns>
+        
+        <TableColumn @bind-Field="context.YXX">
+            <Template Context="v">
+                <Switch Value="v.Value" OnValueChanged="val => OnUpdateValue(v.Row, val)"></Switch>
+            </Template>
+        </TableColumn>
+    </TableColumns>
     <ExportButtonDropdownTemplate>
         <DownloadDropdown Context="context" ExportExcelAsync="ExportExcelAsync" DownloadFileName="@FileName" />
     </ExportButtonDropdownTemplate>

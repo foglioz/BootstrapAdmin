@@ -47,6 +47,15 @@ public partial class Bdtxszlan2
         return Task.FromResult(ret);
     }
 
+    private Task OnUpdateValue(Bdtxszlan2Entity row, bool v)
+    {
+        row.YXX = v;
+        Bdtxszlan2Service.Save(row);
+        return Task.CompletedTask;
+    }
+
+
+
     private Task<QueryData<Bdtxszlan2Entity>> OnQueryAsync(QueryPageOptions options)
     {
         // 拼接数据库查询条件

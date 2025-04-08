@@ -6,6 +6,7 @@ using BootstrapClient.DataAccess.Models;
 using BootstrapClient.Web.Core;
 using BootstrapClient.Web.Shared.Services;
 using PetaPoco;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace BootstrapClient.Web.Shared.Components;
 
@@ -100,7 +101,7 @@ public partial class Device2 : IDisposable
 
         //var _itemsda = Bdda1Service.GetAll();  //i.SYYXX 
 
-        _bddaItems.AddRange(Bdda1Service.GetAll().Where(i => i.SYYXX).Select(i => new SelectedItem($"{i.CPDH}-{i.CPBM}", $"{i.CPMC}（{i.CPDH}-{i.CPBM}HK{i.CS1}）")));
+        _bddaItems.AddRange(Bdda1Service.GetAll().Where(i => i.SYYXX).Select(i => new SelectedItem($"{i.CPDH}-{i.CPBM}", $"{i.CPMC}（{i.CPDH}-{i.CPBM}HK1: {Math.Round(decimal.Parse(i.CS1), 3)}HB1: {Math.Round(decimal.Parse(i.CS2), 3)}LK1: {Math.Round(decimal.Parse(i.CS3), 3)}LB1: {Math.Round(decimal.Parse(i.CS4), 3)}LK2: {Math.Round(decimal.Parse(i.CS5), 3)}LB2: {Math.Round(decimal.Parse(i.CS6), 3)}）")));
     }
 
     /// <summary>

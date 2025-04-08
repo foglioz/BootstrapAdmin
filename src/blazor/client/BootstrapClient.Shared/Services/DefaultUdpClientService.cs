@@ -207,23 +207,23 @@ class DefaultUdpClientService : IUdpClientService
 /// </summary>
 public class UdpDeviceItem
 {
-    /// <summary>
-    /// 高压压力值
-    /// </summary>
-    public string HighPressure1 { get; set; } = "0";
+
 
     /// <summary>
     /// 高压电压值
     /// </summary>
     public string HighPressureVoltage1 { get; set; } = "0";
-
     /// <summary>
-    /// 低压压力值1
+    /// 高压压力值 Mpa
+    /// </summary>
+    public string HighPressure1 { get; set; } = "0";
+    /// <summary>
+    /// 低压压力值1 Kpa
     /// </summary>
     public string LowPressure1 { get; set; } = "0";
 
     /// <summary>
-    /// 低压压力值2
+    /// 低压压力值2 Kpa
     /// </summary>
     public string LowPressure2 { get; set; } = "0";
 
