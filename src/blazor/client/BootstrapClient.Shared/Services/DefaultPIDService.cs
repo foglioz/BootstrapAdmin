@@ -384,6 +384,12 @@ class DefaultPIDService(
 
         SampleTcpClientService.SetSampleInterval(SetCycleValue);
 
+
+
+
+
+
+
         _logCancellationTokenSource ??= new();
         while (_logCancellationTokenSource is { IsCancellationRequested: false })
         {
@@ -391,9 +397,80 @@ class DefaultPIDService(
             {
                 var sampleValue = SampleTcpClientService.GetValue();//获取压传值通过服务
                 var udpDeviceValue = _udpClientService.GetData(updItem);
+
+
+
+
+                //计算压传压力
+
+
+                //高压压传1
+                float gcln = float.Parse(udpDeviceValue.HighPressureVoltage1);//采集电压值
+                float gcln1 = 0;
+                float canshu1 = float.Parse(bddaEntity.CS1);//数据库里面的参数1
+                float canshu2 = float.Parse(bddaEntity.CS2);//数据库里面的参数2
+                float dybcnew = float.Parse(bddaEntity.DYBC);//修补电源误差校准
+
+                float gyyl = 0;
+                if (gcln == 0)
+                {
+                    gcln1 = 0;
+                }
+                else
+                {
+                    gcln1 = (float)gcln + dybcnew;
+                    gyyl = (float)canshu1 * gcln1 - canshu2;
+                }
+                float HighPressure1 = gyyl;
+
+                //低压压传1
+
+                float gclnL1 = float.Parse(udpDeviceValue.LowPressureVoltage1);//采集电压值
+                float gcln1L1 = 0;
+                float canshu1L1 = float.Parse(bddaEntity.CS3);//数据库里面的参数3
+                float canshu2L1 = float.Parse(bddaEntity.CS4);//数据库里面的参数4
+                float dybcnewL1 = float.Parse(bddaEntity.DYBC);//修补电源误差校准
+
+                float gyylL1 = 0;
+                if (gclnL1 == 0)
+                {
+                    gclnL1 = 0;
+                }
+                else
+                {
+                    gclnL1 = (float)gclnL1 + dybcnewL1;
+                    gyylL1 = (canshu1L1 * gclnL1) * 1000f - canshu2L1;
+                }
+                float LowPressure1 = gyylL1;
+
+
+                //低压压传2
+
+                float gclnL2 = float.Parse(udpDeviceValue.LowPressureVoltage2);//采集电压值
+                float gcln1L2 = 0;
+                float canshu1L2 = float.Parse(bddaEntity.CS5);//数据库里面的参数3
+                float canshu2L2 = float.Parse(bddaEntity.CS6);//数据库里面的参数4
+                float dybcnewL2 = float.Parse(bddaEntity.DYBC);//修补电源误差校准
+
+                float gyylL2 = 0;
+                if (gclnL2 == 0)
+                {
+                    gclnL2 = 0;
+                }
+                else
+                {
+                    gclnL2 = (float)gclnL2 + dybcnewL2;
+                    gyylL2 = (canshu1L2 * gclnL2) * 1000f - canshu2L2;
+                }
+                float LowPressure2 = gyylL2;
+
+
+
+
+
                 // 获取回采电流值
                 await ReadCurrentValuesCur(_logCancellationTokenSource.Token);
-                Log2(bddaEntity, xzcs, sampleValue, udpDeviceValue, CurrentValue, msmc);//获取比例阀电流值
+                Log2(bddaEntity, xzcs, sampleValue, udpDeviceValue, CurrentValue, msmc, HighPressure1, LowPressure1, LowPressure2);//获取比例阀电流值
                 await Task.Delay(SetCycleValue, _logCancellationTokenSource.Token);
             }
             catch (OperationCanceledException) { }
@@ -419,7 +496,7 @@ class DefaultPIDService(
 
 
 
-    public async Task Run(string calibrationId, string sensorName, int msId)
+    public async Task Run(string calibrationId, string sensorName, int msId, Action callback)
     {
         var items = Ckbd1Service.GetAll();
         if (!string.IsNullOrEmpty(calibrationId))
@@ -521,7 +598,10 @@ class DefaultPIDService(
         }
 
         _isRunning = false;
-        _locker.Set();
+
+        await Stop();
+
+        callback();
     }
 
     private async Task Calc(Ckbd1Entity item, Bdda1Entity bddaEntity, string xzcs, Bdtxszlan2Entity deviceItem, CancellationToken cancellationToken, float msylbcz, string msmc)
@@ -545,13 +625,80 @@ class DefaultPIDService(
 
             var udpDeviceValue = _udpClientService.GetData(deviceItem);//获取压传值通过服务  老的方式是这里获得
 
+
+            //计算压传压力
+
+
+            //高压压传1
+            float gcln = float.Parse(udpDeviceValue.HighPressureVoltage1);//采集电压值
+            float gcln1 = 0;
+            float canshu1 = float.Parse(bddaEntity.CS1);//数据库里面的参数1
+            float canshu2 = float.Parse(bddaEntity.CS2);//数据库里面的参数2
+            float dybcnew = float.Parse(bddaEntity.DYBC);//修补电源误差校准
+
+            float gyyl = 0;
+            if (gcln == 0)
+            {
+                gcln1 = 0;
+            }
+            else
+            {
+                gcln1 = (float)gcln + dybcnew;
+                gyyl = (float)canshu1 * gcln1 - canshu2;
+            }
+            float HighPressure1 = gyyl;
+
+            //低压压传1
+
+            float gclnL1 = float.Parse(udpDeviceValue.LowPressureVoltage1);//采集电压值
+            float gcln1L1 = 0;
+            float canshu1L1 = float.Parse(bddaEntity.CS3);//数据库里面的参数3
+            float canshu2L1 = float.Parse(bddaEntity.CS4);//数据库里面的参数4
+            float dybcnewL1 = float.Parse(bddaEntity.DYBC);//修补电源误差校准
+
+            float gyylL1 = 0;
+            if (gclnL1 == 0)
+            {
+                gclnL1 = 0;
+            }
+            else
+            {
+                gclnL1 = (float)gclnL1 + dybcnewL1;
+                gyylL1 = (canshu1L1 * gclnL1) * 1000f - canshu2L1;
+            }
+            float LowPressure1 = gyylL1;
+
+
+            //低压压传2
+
+            float gclnL2 = float.Parse(udpDeviceValue.LowPressureVoltage2);//采集电压值
+            float gcln1L2 = 0;
+            float canshu1L2 = float.Parse(bddaEntity.CS5);//数据库里面的参数3
+            float canshu2L2 = float.Parse(bddaEntity.CS6);//数据库里面的参数4
+            float dybcnewL2 = float.Parse(bddaEntity.DYBC);//修补电源误差校准
+
+            float gyylL2 = 0;
+            if (gclnL2 == 0)
+            {
+                gclnL2 = 0;
+            }
+            else
+            {
+                gclnL2 = (float)gclnL2 + dybcnewL2;
+                gyylL2 = (canshu1L2 * gclnL2) * 1000f - canshu2L2;
+            }
+            float LowPressure2 = gyylL2;
+
+
+
+
             //float mbyldy = (item.TarKpa + udpDeviceValue.LowPressureVoltage1cs2) / udpDeviceValue.LowPressureVoltage1cs1 / 1000f;//计算目标压力的压传 电压值
             float mbyldy = (item.TarKpa + msylbcz + udpDeviceValue.LowPressureVoltage1cs2) / udpDeviceValue.LowPressureVoltage1cs1 / 1000f;//计算目标压力的压传 电压值V
 
 
             //var currentValue = PIDAlgorithmService.Calculate(mbyldy, float.Parse(udpDeviceValue.LowPressureVoltage1), item.PIDKP, item.PIDKI, item.PIDKD, item.StaTime) / 1000f;//之前的PID 20250303
             //var currentValue = PIDAlgorithmService.Calculate(mbyldy, float.Parse(udpDeviceValue.LowPressureVoltage1), item.PIDKP, item.PIDKI, item.PIDKD, item.StaTime) / 1000f;//
-            var currentValue = PIDAlgorithmService.Calculate(item.TarKpa + msylbcz, float.Parse(udpDeviceValue.LowPressure1), item.PIDKP, item.PIDKI * 100000f, item.PIDKD * 100000f, SetCycleValue) / 1000f;// (udpDeviceValue.LowPressure1) 获取低压1压传值Kpa 
+            var currentValue = PIDAlgorithmService.Calculate(item.TarKpa + msylbcz, LowPressure1, item.PIDKP, item.PIDKI * 100000f, item.PIDKD * 100000f, SetCycleValue) / 1000f;// (udpDeviceValue.LowPressure1) 获取低压1压传值Kpa 
 
             //_initializedCurrent += currentValue;//累加计算 电流 A
 
@@ -585,7 +732,9 @@ class DefaultPIDService(
                 // 插入数据库
                 float pidcv = float.Parse(CurrentValue) * 1000f;
 
-                if (float.TryParse(udpDeviceValue.LowPressure1, out var v) && v > wdmin && v < wdmax)
+                string dyyl1 = $"{LowPressure1}";
+
+                if (float.TryParse(dyyl1, out var v) && v > wdmin && v < wdmax) //判断是否稳态
                 {
                     if (item.StableTime == null)
                     {
@@ -599,7 +748,7 @@ class DefaultPIDService(
                     item.StableTime = null;
                 }
 
-                Log1(item, bddaEntity, xzcs, sampleValue, pidcv, udpDeviceValue, msmc);
+                Log1(item, bddaEntity, xzcs, sampleValue, pidcv, udpDeviceValue, msmc, HighPressure1, LowPressure1, LowPressure2);
             }
 
             if (!_isRunning)
@@ -618,8 +767,11 @@ class DefaultPIDService(
     /// <param name="pidcv"></param>
     /// <param name="udpDeviceValue"></param>
     ///<param name="msmc"></param>
+    ///<param name="HighPressure1"></param>
+    ///<param name="LowPressure1"></param>
+    ///<param name="LowPressure2"></param>
     /// 自动PID存储
-    private void Log1(Ckbd1Entity item, Bdda1Entity bddaEntity, string xzcs, SampleItem sampleValue, float pidcv, UdpDeviceItem udpDeviceValue, string msmc)
+    private void Log1(Ckbd1Entity item, Bdda1Entity bddaEntity, string xzcs, SampleItem sampleValue, float pidcv, UdpDeviceItem udpDeviceValue, string msmc, float HighPressure1, float LowPressure1, float LowPressure2)
     {
 
         _ = float.TryParse(udpDeviceValue.LowPressure1, out var cz);
@@ -644,9 +796,9 @@ class DefaultPIDService(
             KP = item.PIDKP,
             KI = item.PIDKI,
             KD = item.PIDKD,
-            GYKP = $"{float.Parse(udpDeviceValue.HighPressure1) * 1f}",
-            DYKP1 = $"{float.Parse(udpDeviceValue.LowPressure1) * 1f}",
-            DYKP2 = $"{float.Parse(udpDeviceValue.LowPressure2) * 1f}",
+            GYKP = $"{HighPressure1}",
+            DYKP1 = $"{LowPressure1}",
+            DYKP2 = $"{LowPressure2}",
             GYMV = udpDeviceValue.HighPressureVoltage1,
             DYMV1 = $"{float.Parse(udpDeviceValue.LowPressureVoltage1) * 1000f}",
             DYMV2 = $"{float.Parse(udpDeviceValue.LowPressureVoltage2) * 1000f}",
@@ -665,7 +817,7 @@ class DefaultPIDService(
         logService1.Save(new Piddyyclog1Entity()
         {
             DYYCMBZ1 = item.TarKpa,//根据最新 目标压力 输出
-            DYYCHCZ1 = cz,
+            DYYCHCZ1 = LowPressure1,
             Statistics1 = bddaEntity.SYYCCS,
             WDMIN = wdmin,
             WDMAX = wdmax,
@@ -688,8 +840,11 @@ class DefaultPIDService(
     /// <param name="udpDeviceValue"></param>
     /// <param name="currentValue"></param>
     /// <param name="msmc"></param>
+    ///<param name="HighPressure1"></param>
+    ///<param name="LowPressure1"></param>
+    ///<param name="LowPressure2"></param>
     /// 手动存储
-    private void Log2(Bdda1Entity bddaEntity, string xzcs, SampleItem sampleValue, UdpDeviceItem udpDeviceValue, string currentValue, string msmc)
+    private void Log2(Bdda1Entity bddaEntity, string xzcs, SampleItem sampleValue, UdpDeviceItem udpDeviceValue, string currentValue, string msmc, float HighPressure1, float LowPressure1, float LowPressure2)
     {
         // 保存主日志 记录数据
         logService.Save(new Pidcjlog1Entity()
@@ -704,9 +859,9 @@ class DefaultPIDService(
             BDMBYLMIN = $"0",
             PIDOption = xzcs,//传感器名字
             PIDOptionCurrentValue = currentValue,
-            GYKP = sampleValue.Pressure,
-            DYKP1 = udpDeviceValue.LowPressure1,
-            DYKP2 = udpDeviceValue.LowPressure2,
+            GYKP = $"{HighPressure1}",
+            DYKP1 = $"{LowPressure1}",
+            DYKP2 = $"{LowPressure2}",
             GYMV = udpDeviceValue.HighPressureVoltage1,
             DYMV1 = $"{float.Parse(udpDeviceValue.LowPressureVoltage1) * 1000f}",
             DYMV2 = $"{float.Parse(udpDeviceValue.LowPressureVoltage2) * 1000f}",

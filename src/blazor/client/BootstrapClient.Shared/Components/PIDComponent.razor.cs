@@ -240,7 +240,10 @@ public partial class PIDComponent : IDisposable
     {
         await ToastService.Information("PID控制", "已经开始运行");
         _autoRefreshProgress = true;
-        _ = Task.Run(() => PIDService.Run(SelectedBdItem, SelectedCgq, SelectedMsItem));
+        _ = Task.Run(() => PIDService.Run(SelectedBdItem, SelectedCgq, SelectedMsItem, () =>
+        {
+            InvokeAsync(StateHasChanged);
+        }));
     }
 
     private async Task OnClickPIDStopButton()

@@ -94,7 +94,7 @@ public interface IPIDService : IDisposable
     /// 进行 PID 计算
     /// </summary>
     /// <returns></returns>
-    Task Run(string calibrationId, string sensorName, int msId);
+    Task Run(string calibrationId, string sensorName, int msId, Action callback);
 
     /// <summary>
     /// 是否正在计日志
