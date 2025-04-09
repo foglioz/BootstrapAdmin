@@ -275,7 +275,7 @@ class DefaultPIDAlgorithm2 : IPIDAlgorithmService
         output = Math.Clamp(output, 4f, _Xl);
 
         // 动态变化率限制
-        if (errorPercentage <= 4f) // 误差≤4%时限制变化率
+        if (errorPercentage <= 3f) // 误差≤3%时限制变化率
         {
             float delta = output - _lastOutput;
             if (delta > 1f) output = _lastOutput + 0.1f;

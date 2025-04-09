@@ -374,7 +374,12 @@ class DefaultPIDService(
         var xzcs = sensorName;
 
         var updItems = Bdtxszlan2.GetAll();
-        var updItem = updItems.First();
+        var updItem = updItems.Find(i => i.YXX);
+        if (updItem == null)
+        {
+            return;
+        }
+
         _udpClientService = UdpClientFactory.GetService(updItem.IPADD, updItem.PORT);
 
         SampleTcpClientService.SetSampleInterval(SetCycleValue);
@@ -439,6 +444,13 @@ class DefaultPIDService(
             return;
         }
 
+        var updItems = Bdtxszlan2.GetAll();//获取所有压力采集设备
+        var updItem = updItems.Find(i => i.YXX);//获取有效的压力采集设备
+        if (updItem == null)
+        {
+            return;
+        }
+
         _locker.Reset();
 
         _isRunning = true;
@@ -474,12 +486,9 @@ class DefaultPIDService(
             await Open();
         }
 
-        var updItems = Bdtxszlan2.GetAll();
+        _udpClientService = UdpClientFactory.GetService(updItem.IPADD, updItem.PORT);//创建连接
 
-        var updItem = updItems.FirstOrDefault(i => i.YXX);
-        _udpClientService = UdpClientFactory.GetService(updItem.IPADD, updItem.PORT);
-
-        SampleTcpClientService.SetSampleInterval(SetCycleValue);
+        SampleTcpClientService.SetSampleInterval(SetCycleValue);//PID控制时间 
 
         _initializedCurrent = 0.035f;//初始默认值电流
 
@@ -534,9 +543,7 @@ class DefaultPIDService(
 
             var sampleValue = SampleTcpClientService.GetValue();//获取压传值通过服务
 
-            var udpDeviceValue = _udpClientService.GetData(deviceItem);//获取压传值通过服务  老的方式是这里获得，这里只有一行数据， 新的要去
-
-
+            var udpDeviceValue = _udpClientService.GetData(deviceItem);//获取压传值通过服务  老的方式是这里获得
 
             //float mbyldy = (item.TarKpa + udpDeviceValue.LowPressureVoltage1cs2) / udpDeviceValue.LowPressureVoltage1cs1 / 1000f;//计算目标压力的压传 电压值
             float mbyldy = (item.TarKpa + msylbcz + udpDeviceValue.LowPressureVoltage1cs2) / udpDeviceValue.LowPressureVoltage1cs1 / 1000f;//计算目标压力的压传 电压值V
@@ -637,7 +644,7 @@ class DefaultPIDService(
             KP = item.PIDKP,
             KI = item.PIDKI,
             KD = item.PIDKD,
-            GYKP = sampleValue.Pressure,
+            GYKP = $"{float.Parse(udpDeviceValue.HighPressure1) * 1f}",
             DYKP1 = $"{float.Parse(udpDeviceValue.LowPressure1) * 1f}",
             DYKP2 = $"{float.Parse(udpDeviceValue.LowPressure2) * 1f}",
             GYMV = udpDeviceValue.HighPressureVoltage1,
