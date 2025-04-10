@@ -1,19 +1,18 @@
 ﻿<div class="row g-3 form-inline">
-
-    <div class="col-sm-6 col-md-6">
-        <BootstrapInput @bind-Value="Value.ID" ShowLabel="true" />
-    </div>
-   
-    <div class="col-sm-6 col-md-6">
+    <div class="col-12 col-sm-6 col-md-4">
         <BootstrapInput @bind-Value="Value.Statistics1" ShowLabel="true" />
     </div>
-    <div class="col-sm-6 col-md-6">
-        <BootstrapInput @bind-Value="Value.YID" ShowLabel="true" />
+    <div class="col-12 col-sm-6 col-md-4">
+        <Select Items="@_bddaItems" @bind-Value="Value.YID" ShowLabel="true" DisplayText="产品选择:"></Select>
     </div>
-    <div class="col-sm-6">
+    <div class="col-12 col-sm-6 col-md-4">
+        <Select Items="@_bdmsItems" @bind-Value="Value.MSMC" ShowLabel="true" DisplayText="标定模式:"></Select>
+    </div>
+    <div class="col-12 col-sm-6 col-md-4"></div>
+    <div class="col-12 col-sm-6 col-md-4">
         <DateTimePicker @bind-Value="Value.CJTIME.Start" ShowLabel="true" DisplayText="开始时间" ViewMode="DatePickerViewMode.DateTime" />
     </div>
-    <div class="col-sm-6">
+    <div class="col-12 col-sm-6 col-md-4">
         <DateTimePicker @bind-Value="Value.CJTIME.End" ShowLabel="true" DisplayText="结束时间" ViewMode="DatePickerViewMode.DateTime" />
     </div>
 </div>

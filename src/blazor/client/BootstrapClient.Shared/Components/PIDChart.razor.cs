@@ -46,7 +46,7 @@ public partial class PIDChart : IDisposable
             {
                 while (_cancellationTokenSource is { IsCancellationRequested: false })
                 {
-                    if (PIDService.IsRunning)
+                    if (PIDService.IsRunning || PIDService.IsLogging)
                     {
                         await _chart1.Update(ChartAction.Reload);
 

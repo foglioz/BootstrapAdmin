@@ -26,6 +26,13 @@ public class Pidcjlog1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
+    [Display(Name = "已检测次数")]
+
+    public int Statistics1 { get; set; }
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
     [Display(Name = "采集时间")]
 
     public DateTime CJTIME { get; set; }
@@ -33,9 +40,32 @@ public class Pidcjlog1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "已检测次数")]
+    [Display(Name = "压传低压1（mV）")]
 
-    public int Statistics1 { get; set; }
+    public string? DYMV1 { get; set; }
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "压传低压2（mV）")]
+
+    public string? DYMV2 { get; set; }
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "1SCCM流量计流量(SCCM)（mg/s）")]
+
+    public string? LLJ1LL { get; set; }
+
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "比例阀回采电流（mA）")]
+
+    public string? PIDOptionCurrentValue { get; set; }
+
 
 
     /// <summary>
@@ -76,12 +106,6 @@ public class Pidcjlog1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "比例阀回采电流（mA）")]
-
-    public string? PIDOptionCurrentValue { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
     [Display(Name = "产品标定目标压力(Kpa)")]
 
     public float? BDMBYL { get; set; }
@@ -104,7 +128,6 @@ public class Pidcjlog1Entity
     [Display(Name = "PID-TD微分")]
 
     public float? KD { get; set; }
-
 
 
 
@@ -158,19 +181,7 @@ public class Pidcjlog1Entity
     public string? GYMV { get; set; }
 
 
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "压传低压1（mV）")]
-
-    public string? DYMV1 { get; set; }
-
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "压传低压2（mV）")]
-
-    public string? DYMV2 { get; set; }
+   
 
     /// <summary>
     /// 获得/设置 Name
@@ -179,12 +190,7 @@ public class Pidcjlog1Entity
 
     public string? LLJ1 { get; set; }
 
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "流量计1流量（mg/s）")]
-
-    public string? LLJ1LL { get; set; }
+   
     /// <summary>
     /// 获得/设置 Name
     /// </summary>

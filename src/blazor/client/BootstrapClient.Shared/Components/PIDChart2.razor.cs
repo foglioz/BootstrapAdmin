@@ -17,7 +17,7 @@ public partial class PIDChart2 : IDisposable
     [NotNull]
     private IBdlllog1? Bdlllog1Service { get; set; }
 
-   
+
 
     [Inject, NotNull]
     private IPIDService? PIDService { get; set; }
@@ -40,7 +40,7 @@ public partial class PIDChart2 : IDisposable
             {
                 while (_cancellationTokenSource is { IsCancellationRequested: false })
                 {
-                    if (PIDService.IsRunning)
+                    if (PIDService.IsRunning || PIDService.IsLogging)
                     {
                         await _chart1.Update(ChartAction.Reload);
 
@@ -69,13 +69,13 @@ public partial class PIDChart2 : IDisposable
         ds.Options.ShowYScales = true;
         ds.Labels = data.Select(i => i.TIME.ToString("mm:ss"));
         ds.Options.Colors = new Dictionary<string, string>
-        {          
-            
+        {
+
             { "red1", "rgb(217, 33, 78)" }
-            
+
         };
 
-        
+
         ds.Data.Add(new ChartDataset()
         {
             Label = "实时采集流量值",
@@ -84,12 +84,12 @@ public partial class PIDChart2 : IDisposable
             BorderWidth = 1,
             ShowPointStyle = false
         });
-       
+
         return Task.FromResult(ds);
     }
 
-    
-  
+
+
 
     private void Dispose(bool disposing)
     {

@@ -336,11 +336,12 @@ class DefaultPIDService(
     /// PID自动控制 
     public async Task Log(string calibrationId, string sensorName, int msId)
     {
-        var items = Ckbd1Service.GetAll();
-        if (items.Count == 0)
-        {
-            return;
-        }
+        //var item = Ckbd1Service.GetAll().Find(i => i.DAID == calibrationId);
+        //var item = Ckbd1Service.GetAll();
+        //if (item == null)
+        //{
+        //    return;
+        //}
 
         // 获得标定档案数据
         var bddaEntity = Bdda1Service.GetAll().Find(i => $"{i.CPDH}-{i.CPBM}" == calibrationId);
@@ -373,6 +374,9 @@ class DefaultPIDService(
         // 传感器名称
         var xzcs = sensorName;
 
+        Ckbd1Service.Truncate1();//初始化曲线历史数据
+
+
         var updItems = Bdtxszlan2.GetAll();
         var updItem = updItems.Find(i => i.YXX);
         if (updItem == null)
@@ -384,12 +388,6 @@ class DefaultPIDService(
 
         SampleTcpClientService.SetSampleInterval(SetCycleValue);
 
-
-
-
-
-
-
         _logCancellationTokenSource ??= new();
         while (_logCancellationTokenSource is { IsCancellationRequested: false })
         {
@@ -399,10 +397,7 @@ class DefaultPIDService(
                 var udpDeviceValue = _udpClientService.GetData(updItem);
 
 
-
-
                 //计算压传压力
-
 
                 //高压压传1
                 float gcln = float.Parse(udpDeviceValue.HighPressureVoltage1);//采集电压值
@@ -424,7 +419,6 @@ class DefaultPIDService(
                 float HighPressure1 = gyyl;
 
                 //低压压传1
-
                 float gclnL1 = float.Parse(udpDeviceValue.LowPressureVoltage1);//采集电压值
                 float gcln1L1 = 0;
                 float canshu1L1 = float.Parse(bddaEntity.CS3);//数据库里面的参数3
@@ -442,7 +436,6 @@ class DefaultPIDService(
                     gyylL1 = (canshu1L1 * gclnL1) * 1000f - canshu2L1;
                 }
                 float LowPressure1 = gyylL1;
-
 
                 //低压压传2
 
@@ -464,13 +457,11 @@ class DefaultPIDService(
                 }
                 float LowPressure2 = gyylL2;
 
-
-
-
-
                 // 获取回采电流值
                 await ReadCurrentValuesCur(_logCancellationTokenSource.Token);
                 Log2(bddaEntity, xzcs, sampleValue, udpDeviceValue, CurrentValue, msmc, HighPressure1, LowPressure1, LowPressure2);//获取比例阀电流值
+
+
                 await Task.Delay(SetCycleValue, _logCancellationTokenSource.Token);
             }
             catch (OperationCanceledException) { }
@@ -499,6 +490,7 @@ class DefaultPIDService(
     public async Task Run(string calibrationId, string sensorName, int msId, Action callback)
     {
         var items = Ckbd1Service.GetAll();
+
         if (!string.IsNullOrEmpty(calibrationId))
         {
             items = items.Where(i => i.DAID == calibrationId.ToString()).ToList();
@@ -760,7 +752,7 @@ class DefaultPIDService(
     /// <summary>
     /// 
     /// </summary>
-    /// <param name="item"></param>
+    /// <param name="items"></param>
     /// <param name="bddaEntity"></param>
     /// <param name="xzcs"></param>
     /// <param name="sampleValue"></param>
@@ -834,6 +826,7 @@ class DefaultPIDService(
     /// <summary>
     /// 
     /// </summary>
+    /// <param name="item"></param>
     /// <param name="bddaEntity"></param>
     /// <param name="xzcs"></param>
     /// <param name="sampleValue"></param>
@@ -846,6 +839,12 @@ class DefaultPIDService(
     /// 手动存储
     private void Log2(Bdda1Entity bddaEntity, string xzcs, SampleItem sampleValue, UdpDeviceItem udpDeviceValue, string currentValue, string msmc, float HighPressure1, float LowPressure1, float LowPressure2)
     {
+
+        _ = float.TryParse(udpDeviceValue.LowPressure1, out var cz);
+        int fwz = 20;//8% 默认值
+        float wdmin = LowPressure1 - (LowPressure1 * fwz / 100) / 2;//计算稳定最小值
+        float wdmax = LowPressure1 + (LowPressure1 * fwz / 100) / 2;//计算稳定最大值
+
         // 保存主日志 记录数据
         logService.Save(new Pidcjlog1Entity()
         {
@@ -854,9 +853,10 @@ class DefaultPIDService(
             MSMC = msmc,//标定名称
             CPDH = bddaEntity.CPDH,
             CPBM = bddaEntity.CPBM,
-            BDMBYLWC = $"0",
-            BDMBYLMAX = $"0",
-            BDMBYLMIN = $"0",
+            BDMBYL = LowPressure1,
+            BDMBYLWC = $"{fwz}",
+            BDMBYLMAX = $"{wdmax}",
+            BDMBYLMIN = $"{wdmin}",
             PIDOption = xzcs,//传感器名字
             PIDOptionCurrentValue = currentValue,
             GYKP = $"{HighPressure1}",
@@ -875,6 +875,17 @@ class DefaultPIDService(
             CJTIME = DateTime.Now
         });
 
+        // 保存低压压传1曲线
+        logService1.Save(new Piddyyclog1Entity()
+        {
+            DYYCMBZ1 = LowPressure1,//根据最新 目标压力 输出
+            DYYCHCZ1 = LowPressure1,
+            Statistics1 = bddaEntity.SYYCCS,
+            WDMIN = wdmin,
+            WDMAX = wdmax,
+            TIME = DateTime.Now
+        });
+        // 保存流量1曲线
         Bdlllog1Service.Save(new Bdlllog1Entity()
         {
             LLJZ = sampleValue.Flow1,//根据最流量计 流量值

@@ -56,6 +56,15 @@ public class Pidcjlog1SearchModel : ITableSearchModel
     [Display(Name = "档案ID")]
 
     public string? YID { get; set; }
+
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "标定模式")]
+
+    public string? MSMC { get; set; }
+
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
@@ -192,19 +201,17 @@ public class Pidcjlog1SearchModel : ITableSearchModel
     {
         var ret = new List<IFilterAction>();
 
-
-        if (!string.IsNullOrEmpty(ID))
-        {
-            ret.Add(new SearchFilterAction(nameof(Pidcjlog1Entity.ID), ID));
-        }
-
         if (!string.IsNullOrEmpty(Statistics1))
         {
-            ret.Add(new SearchFilterAction(nameof(Pidcjlog1Entity.Statistics1), Statistics1));
+            ret.Add(new SearchFilterAction(nameof(Pidcjlog1Entity.Statistics1), Statistics1) { Action = FilterAction.Equal });
+        }
+        if (!string.IsNullOrEmpty(MSMC))
+        {
+            ret.Add(new SearchFilterAction(nameof(Pidcjlog1Entity.MSMC), MSMC) { Action = FilterAction.Equal });
         }
         if (!string.IsNullOrEmpty(YID))
         {
-            ret.Add(new SearchFilterAction(nameof(Pidcjlog1Entity.YID), YID));
+            ret.Add(new SearchFilterAction(nameof(Pidcjlog1Entity.YID), YID) { Action = FilterAction.Equal });
         }
         if (CJTIME.Start > DateTime.MinValue)
         {
@@ -225,16 +232,15 @@ public class Pidcjlog1SearchModel : ITableSearchModel
     /// <exception cref="NotImplementedException"></exception>
     public void Reset()
     {
-        ID = null;
-        Statistics1 = null;
-        YID = null;
+        Statistics1 = "";
+        YID = "";
+        MSMC = "";
 
         CJTIME = new DateTimeRangeValue
         {
             Start = DateTime.Now.AddDays(-1),
             End = DateTime.Now
         };
-
     }
 }
 
