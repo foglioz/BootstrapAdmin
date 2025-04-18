@@ -2,6 +2,12 @@
 // Licensed under the LGPL License, Version 3.0. See License.txt in the project root for license information.
 // Website: https://admin.blazor.zone
 
+using BootstrapBlazor.Components;
+using BootstrapClient.DataAccess.Models;
+using BootstrapClient.Web.Core;
+using PetaPoco;
+using System.Text;
+
 namespace BootstrapClient.Web.Shared.Components
 {
     /// <summary>
@@ -65,12 +71,78 @@ namespace BootstrapClient.Web.Shared.Components
             }
         }
 
+        [Inject]
+        [NotNull]
+        private IPidcjlog1? Pidcjlog1Service { get; set; }
+
+        [Inject]
+        [NotNull]
+        private ToastService? ToastService { get; set; }
+
+        [Inject]
+        [NotNull]
+        private DownloadService? DownloadService { get; set; }
+
         private async Task OnExportCsvAsync()
         {
-            var ret = await ExcelExport.ExportCsvAsync(Context.Rows, Context.GetVisibleColumns(), DownloadCsvFileName);
-            if (ret)
+            var sql = new Sql(" SELECT * from PIDCJLOG ");
+
+            var options = Context.BuildQueryPageOptions();
+            foreach (var searchs in options.CustomerSearches)
             {
-                await Toast.Success("Csv 导出", "导出当前页数据成功");
+                var f = searchs.GetFilterConditions();
+                if (f.FilterAction == FilterAction.GreaterThanOrEqual)
+                {
+                    sql.Where($"{f.FieldKey} >= @0", f.FieldValue);
+                }
+                else if (f.FilterAction == FilterAction.Contains)
+                {
+                    sql.Where($"{f.FieldKey} like @0", $"%{f.FieldValue}%");
+                }
+                else if (f.FilterAction == FilterAction.LessThanOrEqual)
+                {
+                    sql.Where($"{f.FieldKey} <= @0", f.FieldValue);
+                }
+                else
+                {
+                    sql.Where($"{f.FieldKey} = @0", f.FieldValue);
+                }
+            }
+            sql.OrderBy($"CJTIME ASC");
+            var data = Pidcjlog1Service.GetAll(sql);
+            if (data != null)
+            {
+                var exportTitle = "导出 Csv 操作";
+                var option = new ToastOption
+                {
+                    Title = exportTitle,
+                    Category = ToastCategory.Information,
+                    Content = "正在导出 Csv 请稍等"
+                };
+                await ToastService.Show(option);
+
+                using var stream = new MemoryStream();
+                await stream.WriteAsync(Encoding.GetEncoding("GB2312").GetBytes("采集时间,压传低压1（mV）,压传低压2（mV）,1SCCM流量计流量(SCCM)（mg/s）,比例阀回采电流（mA）\r\n"));
+                foreach (var item in data)
+                {
+                    await stream.WriteAsync(Encoding.GetEncoding("GB2312").GetBytes($"{item.CJTIME},{item.DYMV1},{item.DYMV2},{item.LLJ1LL},{item.PIDOptionCurrentValue}\r\n"));
+                }
+                stream.Position = 0;
+                await DownloadService.DownloadFromStreamAsync($"PIDCJLOG-{DateTime.Now:yyyyMMddHHmmss}.csv", stream);
+                await ToastService.Information("文件下载", "下载成功");
+                stream.Close();
+
+                option = new ToastOption
+                {
+                    Title = exportTitle,
+                    Category = ToastCategory.Success,
+                    Content = "文件下载成功"
+                };
+                await ToastService.Show(option);
+            }
+            else
+            {
+                await ToastService.Information("文件下载", "请先查询数据");
             }
         }
     }

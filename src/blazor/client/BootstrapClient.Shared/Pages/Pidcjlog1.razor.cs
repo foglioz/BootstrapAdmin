@@ -5,6 +5,7 @@
 using BootstrapClient.DataAccess.Models;
 using BootstrapClient.Web.Core;
 using PetaPoco;
+using System.Text;
 
 namespace BootstrapClient.Web.Shared.Pages;
 /// <summary>
@@ -149,14 +150,6 @@ public partial class Pidcjlog1
         }
     }
 
-
-
     private string FileName => $"PIDCJLOG-{DateTime.Now:yyyyMMddHHmmss}.xlsx";
 
 }
-
-
-
-
-
-
