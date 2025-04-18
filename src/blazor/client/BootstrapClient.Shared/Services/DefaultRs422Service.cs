@@ -37,12 +37,14 @@ class DefaultRs422Service : IRs422Service, IDisposable
     private readonly IRs4222v3 _rs4222v3Service;
     private readonly IRs4222v4 _rs4222v4Service;
     private readonly IRs4223v2 _rs4223v2Service;
+
     private readonly IRs4223v4 _rs4223v4Service;
     private readonly IRs4224v1 _rs4224v1Service;
     private readonly IRs4224v2 _rs4224v2Service;
     private readonly IRs4224v3 _rs4224v3Service;
     private readonly IRs4224v4 _rs4224v4Service;
     private readonly IRs4225v2 _rs4225v2Service;
+    private readonly IRs4225v3 _rs4225v3Service;
     private readonly IRs4225v4 _rs4225v4Service;
     private readonly IRs4226v2 _rs4226v2Service;
     private readonly IRs4226v4 _rs4226v4Service;
@@ -65,6 +67,7 @@ class DefaultRs422Service : IRs422Service, IDisposable
     private readonly IRs422log4v3 _rs422log4v3Service;
     private readonly IRs422log4v4 _rs422log4v4Service;
     private readonly IRs422log5v2 _rs422log5v2Service;
+    private readonly IRs422log5v3 _rs422log5v3Service;
     private readonly IRs422log5v4 _rs422log5v4Service;
     private readonly IRs422log6v2 _rs422log6v2Service;
     private readonly IRs422log6v4 _rs422log6v4Service;
@@ -89,12 +92,14 @@ class DefaultRs422Service : IRs422Service, IDisposable
     private List<Rs4222v3Entity> Rs4222v3Items = [];
     private List<Rs4222v4Entity> Rs4222v4Items = [];
     private List<Rs4223v2Entity> Rs4223v2Items = [];
+
     private List<Rs4223v4Entity> Rs4223v4Items = [];
     private List<Rs4224v1Entity> Rs4224v1Items = [];
     private List<Rs4224v2Entity> Rs4224v2Items = [];
     private List<Rs4224v3Entity> Rs4224v3Items = [];
     private List<Rs4224v4Entity> Rs4224v4Items = [];
     private List<Rs4225v2Entity> Rs4225v2Items = [];
+    private List<Rs4225v3Entity> Rs4225v3Items = [];
     private List<Rs4225v4Entity> Rs4225v4Items = [];
     private List<Rs4226v2Entity> Rs4226v2Items = [];
     private List<Rs4226v4Entity> Rs4226v4Items = [];
@@ -105,7 +110,7 @@ class DefaultRs422Service : IRs422Service, IDisposable
 
     private readonly ILogger<DefaultRs422Service> _logger;
 
-    public DefaultRs422Service(IRs42211v1 log, IRs422gzpz1 gzService, IRs422ecdhpz1 ecService, IRs422gzzmspz1 zmService, IRs4221v1 rs4221v1Service, IRs4221v2 rs4221v2Service, IRs4221v3 rs4221v3Service, IRs4221v4 rs4221v4Service, IRs4222v1 rs4222v1Service, IRs4222v2 rs4222v2Service, IRs4222v3 rs4222v3Service, IRs4222v4 rs4222v4Service, IRs4223v2 rs4223v2Service, IRs4223v4 rs4223v4Service, IRs4224v1 rs4224v1Service, IRs4224v2 rs4224v2Service, IRs4224v3 rs4224v3Service, IRs4224v4 rs4224v4Service, IRs4225v2 rs4225v2Service, IRs4225v4 rs4225v4Service, IRs4226v2 rs4226v2Service, IRs4226v4 rs4226v4Service, IRs422log1v1 rs422log1v1Service, IRs422log1v2 rs422log1v2Service, IRs422log1v3 rs422log1v3Service, IRs422log1v4 rs422log1v4Service, IRs422log2v1 rs422log2v1Service, IRs422log2v2 rs422log2v2Service, IRs422log2v3 rs422log2v3Service, IRs422log2v4 rs422log2v4Service, IRs422log3v4 rs422log3v4Service, IRs422log4v1 rs422log4v1Service, IRs422log4v2 rs422log4v2Service, IRs422log4v3 rs422log4v3Service, IRs422log4v4 rs422log4v4Service, IRs422log5v2 rs422log5v2Service, IRs422log5v4 rs422log5v4Service, IRs422log6v2 rs422log6v2Service, IRs422log6v4 rs422log6v4Service, IRs422log7v2 rs422log7v2Service, ILogger<DefaultRs422Service> logger)
+    public DefaultRs422Service(IRs42211v1 log, IRs422gzpz1 gzService, IRs422ecdhpz1 ecService, IRs422gzzmspz1 zmService, IRs4221v1 rs4221v1Service, IRs4221v2 rs4221v2Service, IRs4221v3 rs4221v3Service, IRs4221v4 rs4221v4Service, IRs4222v1 rs4222v1Service, IRs4222v2 rs4222v2Service, IRs4222v3 rs4222v3Service, IRs4222v4 rs4222v4Service, IRs4223v2 rs4223v2Service, IRs4223v4 rs4223v4Service, IRs4224v1 rs4224v1Service, IRs4224v2 rs4224v2Service, IRs4224v3 rs4224v3Service, IRs4224v4 rs4224v4Service, IRs4225v2 rs4225v2Service, IRs4225v3 rs4225v3Service, IRs4225v4 rs4225v4Service, IRs4226v2 rs4226v2Service, IRs4226v4 rs4226v4Service, IRs422log1v1 rs422log1v1Service, IRs422log1v2 rs422log1v2Service, IRs422log1v3 rs422log1v3Service, IRs422log1v4 rs422log1v4Service, IRs422log2v1 rs422log2v1Service, IRs422log2v2 rs422log2v2Service, IRs422log2v3 rs422log2v3Service, IRs422log2v4 rs422log2v4Service, IRs422log3v4 rs422log3v4Service, IRs422log4v1 rs422log4v1Service, IRs422log4v2 rs422log4v2Service, IRs422log4v3 rs422log4v3Service, IRs422log4v4 rs422log4v4Service, IRs422log5v2 rs422log5v2Service, IRs422log5v4 rs422log5v4Service, IRs422log6v2 rs422log6v2Service, IRs422log6v4 rs422log6v4Service, IRs422log7v2 rs422log7v2Service, ILogger<DefaultRs422Service> logger)
     {
         _logger = logger;
         _log1 = log;
@@ -125,6 +130,7 @@ class DefaultRs422Service : IRs422Service, IDisposable
         _rs4224v3Service = rs4224v3Service;
         _rs4224v4Service = rs4224v4Service;
         _rs4225v2Service = rs4225v2Service;
+        _rs4225v3Service = rs4225v3Service;
         _rs4225v4Service = rs4225v4Service;
         _rs4226v2Service = rs4226v2Service;
         _rs4226v4Service = rs4226v4Service;
@@ -2576,54 +2582,55 @@ class DefaultRs422Service : IRs422Service, IDisposable
                 log.TB006 = Rs4221v3Items[6].GCZ;
                 log.TB007 = Rs4221v3Items[7].GCZ;
                 log.TB008 = Rs4221v3Items[8].GCZ;
-                log.TMT001 = Rs4221v3Items[9].GCZ;
-                log.TMT002 = Rs4221v3Items[10].GCZ;
-                log.TMT003 = Rs4221v3Items[11].GCZ;
-                log.TMT004 = Rs4221v3Items[12].GCZ;
-                log.TMT005 = Rs4221v3Items[13].GCZ;
-                log.TMT006 = Rs4221v3Items[14].GCZ;
-                log.TMT007 = Rs4221v3Items[15].GCZ;
-                log.TMT008 = Rs4221v3Items[16].GCZ;
-                log.TMT009 = Rs4221v3Items[17].GCZ;
-                log.TMT010 = Rs4221v3Items[18].GCZ;
-                log.TMT011 = Rs4221v3Items[19].GCZ;
-                log.TMT012 = Rs4221v3Items[20].GCZ;
-                log.TMT013 = Rs4221v3Items[21].GCZ;
-                log.TMT014 = Rs4221v3Items[22].GCZ;
-                log.TMT015 = Rs4221v3Items[23].GCZ;
-                log.TMT016 = Rs4221v3Items[24].GCZ;
-                log.TMT017 = Rs4221v3Items[25].GCZ;
-                log.TMT018 = Rs4221v3Items[26].GCZ;
-                log.TMT019 = Rs4221v3Items[27].GCZ;
-                log.TMT020 = Rs4221v3Items[28].GCZ;
-                log.TMT021 = Rs4221v3Items[29].GCZ;
-                log.TMT022 = Rs4221v3Items[30].GCZ;
-                log.TMT023 = Rs4221v3Items[31].GCZ;
-                log.TMT024 = Rs4221v3Items[32].GCZ;
-                log.TMT025 = Rs4221v3Items[33].GCZ;
-                log.TMT026 = Rs4221v3Items[34].GCZ;
-                log.TMT027 = Rs4221v3Items[35].GCZ;
-                log.TMT028 = Rs4221v3Items[36].GCZ;
-                log.TMT029 = Rs4221v3Items[37].GCZ;
-                log.TMT030 = Rs4221v3Items[38].GCZ;
-                log.TMT031 = Rs4221v3Items[39].GCZ;
-                log.TMT032 = Rs4221v3Items[40].GCZ;
-                log.TMT033 = Rs4221v3Items[41].GCZ;
-                log.TMT034 = Rs4221v3Items[42].GCZ;
-                log.TMT035 = Rs4221v3Items[43].GCZ;
-                log.TMT036 = Rs4221v3Items[44].GCZ;
-                log.TMT037 = Rs4221v3Items[45].GCZ;
-                log.TMT038 = Rs4221v3Items[46].GCZ;
-                log.TMT039 = Rs4221v3Items[47].GCZ;
-                log.TMT040 = Rs4221v3Items[48].GCZ;
-                log.TMT041 = Rs4221v3Items[49].GCZ;
-                log.TMT042 = Rs4221v3Items[50].GCZ;
-                log.TMT043 = Rs4221v3Items[51].GCZ;
-                log.TMT044 = Rs4221v3Items[52].GCZ;
-                log.TMT045 = Rs4221v3Items[53].GCZ;
-                log.TMT046 = Rs4221v3Items[54].GCZ;
-                log.TMT047 = Rs4221v3Items[55].GCZ;
-                log.TMT048 = Rs4221v3Items[56].GCZ;
+                log.TMHEDTT1001 = Rs4221v3Items[9].GCZ;
+                log.TMHEDTT1002 = Rs4221v3Items[10].GCZ;
+                log.TMHEDTT1003 = Rs4221v3Items[11].GCZ;
+                log.TMHEDTT1004 = Rs4221v3Items[12].GCZ;
+                log.TMHEDTT1005 = Rs4221v3Items[13].GCZ;
+                log.TMHEDTT1006 = Rs4221v3Items[14].GCZ;
+                log.TMHEDTT1007 = Rs4221v3Items[15].GCZ;
+                log.TMHEDTT1008 = Rs4221v3Items[16].GCZ;
+                log.TMHEDTT1009 = Rs4221v3Items[17].GCZ;
+                log.TMHEDTT1010 = Rs4221v3Items[18].GCZ;
+                log.TMHEDTT1011 = Rs4221v3Items[19].GCZ;
+                log.TMHEDTT1012 = Rs4221v3Items[20].GCZ;
+                log.TMHEDTT1013 = Rs4221v3Items[21].GCZ;
+                log.TMHEDTT1014 = Rs4221v3Items[22].GCZ;
+                log.TMHEDTT1015 = Rs4221v3Items[23].GCZ;
+                log.TMHEDTT1016 = Rs4221v3Items[24].GCZ;
+                log.TMHEDTT1017 = Rs4221v3Items[25].GCZ;
+                log.TMHEDTT1018 = Rs4221v3Items[26].GCZ;
+                log.TMHEDTT1019 = Rs4221v3Items[27].GCZ;
+                log.TMHEDTT1020 = Rs4221v3Items[28].GCZ;
+                log.TMHEDTT1021 = Rs4221v3Items[29].GCZ;
+                log.TMHEDTT1022 = Rs4221v3Items[30].GCZ;
+                log.TMHEDTT1023 = Rs4221v3Items[31].GCZ;
+                log.TMHEDTT1024 = Rs4221v3Items[32].GCZ;
+                log.TMHEDTT1025 = Rs4221v3Items[33].GCZ;
+                log.TMHEDTT1026 = Rs4221v3Items[34].GCZ;
+                log.TMHEDTT1027 = Rs4221v3Items[35].GCZ;
+                log.TMHEDTT1028 = Rs4221v3Items[36].GCZ;
+                log.TMHEDTT1029 = Rs4221v3Items[37].GCZ;
+                log.TMHEDTT1030 = Rs4221v3Items[38].GCZ;
+                log.TMHEDTT1031 = Rs4221v3Items[39].GCZ;
+                log.TMHEDTT1032 = Rs4221v3Items[40].GCZ;
+                log.TMHEDTT1033 = Rs4221v3Items[41].GCZ;
+                log.TMHEDTT1034 = Rs4221v3Items[42].GCZ;
+                log.TMHEDTT1035 = Rs4221v3Items[43].GCZ;
+                log.TMHEDTT1036 = Rs4221v3Items[44].GCZ;
+                log.TMHEDTT1037 = Rs4221v3Items[45].GCZ;
+                log.TMHEDTT1038 = Rs4221v3Items[46].GCZ;
+                log.TMHEDTT1039 = Rs4221v3Items[47].GCZ;
+                log.TMHEDTT1040 = Rs4221v3Items[48].GCZ;
+                log.TMHEDTT1041 = Rs4221v3Items[49].GCZ;
+                log.TMHEDTT1042 = Rs4221v3Items[50].GCZ;
+                log.TMHEDTT1043 = Rs4221v3Items[51].GCZ;
+                log.TMHEDTT1044 = Rs4221v3Items[52].GCZ;
+                log.TMHEDTT1045 = Rs4221v3Items[53].GCZ;
+                log.TMHEDTT1046 = Rs4221v3Items[54].GCZ;
+                log.TMHEDTT1047 = Rs4221v3Items[55].GCZ;
+                log.TMHEDTT1048 = Rs4221v3Items[56].GCZ;
+
                 log.APID_00C0DEC = Rs4221v3Items[0].YSZ10;
                 log.TB001DEC = Rs4221v3Items[1].YSZ10;
                 log.TB002DEC = Rs4221v3Items[2].YSZ10;
@@ -2633,54 +2640,54 @@ class DefaultRs422Service : IRs422Service, IDisposable
                 log.TB006DEC = Rs4221v3Items[6].YSZ10;
                 log.TB007DEC = Rs4221v3Items[7].YSZ10;
                 log.TB008DEC = Rs4221v3Items[8].YSZ10;
-                log.TMT001DEC = Rs4221v3Items[9].YSZ10;
-                log.TMT002DEC = Rs4221v3Items[10].YSZ10;
-                log.TMT003DEC = Rs4221v3Items[11].YSZ10;
-                log.TMT004DEC = Rs4221v3Items[12].YSZ10;
-                log.TMT005DEC = Rs4221v3Items[13].YSZ10;
-                log.TMT006DEC = Rs4221v3Items[14].YSZ10;
-                log.TMT007DEC = Rs4221v3Items[15].YSZ10;
-                log.TMT008DEC = Rs4221v3Items[16].YSZ10;
-                log.TMT009DEC = Rs4221v3Items[17].YSZ10;
-                log.TMT010DEC = Rs4221v3Items[18].YSZ10;
-                log.TMT011DEC = Rs4221v3Items[19].YSZ10;
-                log.TMT012DEC = Rs4221v3Items[20].YSZ10;
-                log.TMT013DEC = Rs4221v3Items[21].YSZ10;
-                log.TMT014DEC = Rs4221v3Items[22].YSZ10;
-                log.TMT015DEC = Rs4221v3Items[23].YSZ10;
-                log.TMT016DEC = Rs4221v3Items[24].YSZ10;
-                log.TMT017DEC = Rs4221v3Items[25].YSZ10;
-                log.TMT018DEC = Rs4221v3Items[26].YSZ10;
-                log.TMT019DEC = Rs4221v3Items[27].YSZ10;
-                log.TMT020DEC = Rs4221v3Items[28].YSZ10;
-                log.TMT021DEC = Rs4221v3Items[29].YSZ10;
-                log.TMT022DEC = Rs4221v3Items[30].YSZ10;
-                log.TMT023DEC = Rs4221v3Items[31].YSZ10;
-                log.TMT024DEC = Rs4221v3Items[32].YSZ10;
-                log.TMT025DEC = Rs4221v3Items[33].YSZ10;
-                log.TMT026DEC = Rs4221v3Items[34].YSZ10;
-                log.TMT027DEC = Rs4221v3Items[35].YSZ10;
-                log.TMT028DEC = Rs4221v3Items[36].YSZ10;
-                log.TMT029DEC = Rs4221v3Items[37].YSZ10;
-                log.TMT030DEC = Rs4221v3Items[38].YSZ10;
-                log.TMT031DEC = Rs4221v3Items[39].YSZ10;
-                log.TMT032DEC = Rs4221v3Items[40].YSZ10;
-                log.TMT033DEC = Rs4221v3Items[41].YSZ10;
-                log.TMT034DEC = Rs4221v3Items[42].YSZ10;
-                log.TMT035DEC = Rs4221v3Items[43].YSZ10;
-                log.TMT036DEC = Rs4221v3Items[44].YSZ10;
-                log.TMT037DEC = Rs4221v3Items[45].YSZ10;
-                log.TMT038DEC = Rs4221v3Items[46].YSZ10;
-                log.TMT039DEC = Rs4221v3Items[47].YSZ10;
-                log.TMT040DEC = Rs4221v3Items[48].YSZ10;
-                log.TMT041DEC = Rs4221v3Items[49].YSZ10;
-                log.TMT042DEC = Rs4221v3Items[50].YSZ10;
-                log.TMT043DEC = Rs4221v3Items[51].YSZ10;
-                log.TMT044DEC = Rs4221v3Items[52].YSZ10;
-                log.TMT045DEC = Rs4221v3Items[53].YSZ10;
-                log.TMT046DEC = Rs4221v3Items[54].YSZ10;
-                log.TMT047DEC = Rs4221v3Items[55].YSZ10;
-                log.TMT048DEC = Rs4221v3Items[56].YSZ10;
+                log.TMHEDTT1001DEC = Rs4221v3Items[9].YSZ10;
+                log.TMHEDTT1002DEC = Rs4221v3Items[10].YSZ10;
+                log.TMHEDTT1003DEC = Rs4221v3Items[11].YSZ10;
+                log.TMHEDTT1004DEC = Rs4221v3Items[12].YSZ10;
+                log.TMHEDTT1005DEC = Rs4221v3Items[13].YSZ10;
+                log.TMHEDTT1006DEC = Rs4221v3Items[14].YSZ10;
+                log.TMHEDTT1007DEC = Rs4221v3Items[15].YSZ10;
+                log.TMHEDTT1008DEC = Rs4221v3Items[16].YSZ10;
+                log.TMHEDTT1009DEC = Rs4221v3Items[17].YSZ10;
+                log.TMHEDTT1010DEC = Rs4221v3Items[18].YSZ10;
+                log.TMHEDTT1011DEC = Rs4221v3Items[19].YSZ10;
+                log.TMHEDTT1012DEC = Rs4221v3Items[20].YSZ10;
+                log.TMHEDTT1013DEC = Rs4221v3Items[21].YSZ10;
+                log.TMHEDTT1014DEC = Rs4221v3Items[22].YSZ10;
+                log.TMHEDTT1015DEC = Rs4221v3Items[23].YSZ10;
+                log.TMHEDTT1016DEC = Rs4221v3Items[24].YSZ10;
+                log.TMHEDTT1017DEC = Rs4221v3Items[25].YSZ10;
+                log.TMHEDTT1018DEC = Rs4221v3Items[26].YSZ10;
+                log.TMHEDTT1019DEC = Rs4221v3Items[27].YSZ10;
+                log.TMHEDTT1020DEC = Rs4221v3Items[28].YSZ10;
+                log.TMHEDTT1021DEC = Rs4221v3Items[29].YSZ10;
+                log.TMHEDTT1022DEC = Rs4221v3Items[30].YSZ10;
+                log.TMHEDTT1023DEC = Rs4221v3Items[31].YSZ10;
+                log.TMHEDTT1024DEC = Rs4221v3Items[32].YSZ10;
+                log.TMHEDTT1025DEC = Rs4221v3Items[33].YSZ10;
+                log.TMHEDTT1026DEC = Rs4221v3Items[34].YSZ10;
+                log.TMHEDTT1027DEC = Rs4221v3Items[35].YSZ10;
+                log.TMHEDTT1028DEC = Rs4221v3Items[36].YSZ10;
+                log.TMHEDTT1029DEC = Rs4221v3Items[37].YSZ10;
+                log.TMHEDTT1030DEC = Rs4221v3Items[38].YSZ10;
+                log.TMHEDTT1031DEC = Rs4221v3Items[39].YSZ10;
+                log.TMHEDTT1032DEC = Rs4221v3Items[40].YSZ10;
+                log.TMHEDTT1033DEC = Rs4221v3Items[41].YSZ10;
+                log.TMHEDTT1034DEC = Rs4221v3Items[42].YSZ10;
+                log.TMHEDTT1035DEC = Rs4221v3Items[43].YSZ10;
+                log.TMHEDTT1036DEC = Rs4221v3Items[44].YSZ10;
+                log.TMHEDTT1037DEC = Rs4221v3Items[45].YSZ10;
+                log.TMHEDTT1038DEC = Rs4221v3Items[46].YSZ10;
+                log.TMHEDTT1039DEC = Rs4221v3Items[47].YSZ10;
+                log.TMHEDTT1040DEC = Rs4221v3Items[48].YSZ10;
+                log.TMHEDTT1041DEC = Rs4221v3Items[49].YSZ10;
+                log.TMHEDTT1042DEC = Rs4221v3Items[50].YSZ10;
+                log.TMHEDTT1043DEC = Rs4221v3Items[51].YSZ10;
+                log.TMHEDTT1044DEC = Rs4221v3Items[52].YSZ10;
+                log.TMHEDTT1045DEC = Rs4221v3Items[53].YSZ10;
+                log.TMHEDTT1046DEC = Rs4221v3Items[54].YSZ10;
+                log.TMHEDTT1047DEC = Rs4221v3Items[55].YSZ10;
+                log.TMHEDTT1048DEC = Rs4221v3Items[56].YSZ10;
 
 
                 log.Time = DateTime.Now;
@@ -2770,94 +2777,93 @@ class DefaultRs422Service : IRs422Service, IDisposable
                 log.TB006 = Rs4222v3Items[6].GCZ;
                 log.TB007 = Rs4222v3Items[7].GCZ;
                 log.TB008 = Rs4222v3Items[8].GCZ;
-                log.TMT101 = Rs4222v3Items[9].GCZ;
-                log.TMT102 = Rs4222v3Items[10].GCZ;
-                log.TMT103 = Rs4222v3Items[11].GCZ;
-                log.TMT104 = Rs4222v3Items[12].GCZ;
-                log.TMT105 = Rs4222v3Items[13].GCZ;
-                log.TMT106 = Rs4222v3Items[14].GCZ;
-                log.TMT107 = Rs4222v3Items[15].GCZ;
-                log.TMT108 = Rs4222v3Items[16].GCZ;
-                log.TMT109 = Rs4222v3Items[17].GCZ;
-                log.TMT110 = Rs4222v3Items[18].GCZ;
-                log.TMT111 = Rs4222v3Items[19].GCZ;
-                log.TMT112 = Rs4222v3Items[20].GCZ;
-                log.TMT113 = Rs4222v3Items[21].GCZ;
-                log.TMT114 = Rs4222v3Items[22].GCZ;
-                log.TMT115 = Rs4222v3Items[23].GCZ;
-                log.TMT116 = Rs4222v3Items[24].GCZ;
-                log.TMT117 = Rs4222v3Items[25].GCZ;
-                log.TMT118 = Rs4222v3Items[26].GCZ;
-                log.TMT119 = Rs4222v3Items[27].GCZ;
-                log.TMT120 = Rs4222v3Items[28].GCZ;
-                log.TMT121 = Rs4222v3Items[29].GCZ;
-                log.TMT122 = Rs4222v3Items[30].GCZ;
-                log.TMT123 = Rs4222v3Items[31].GCZ;
-                log.TMT124 = Rs4222v3Items[32].GCZ;
-                log.TMT125 = Rs4222v3Items[33].GCZ;
-                log.TMT126 = Rs4222v3Items[34].GCZ;
-                log.TMT127 = Rs4222v3Items[35].GCZ;
-                log.TMT128 = Rs4222v3Items[36].GCZ;
-                log.TMT129 = Rs4222v3Items[37].GCZ;
-                log.TMT130 = Rs4222v3Items[38].GCZ;
-                log.TMT131 = Rs4222v3Items[39].GCZ;
-                log.TMT132 = Rs4222v3Items[40].GCZ;
-                log.TMT133 = Rs4222v3Items[41].GCZ;
-                log.TMT134 = Rs4222v3Items[42].GCZ;
-                log.TMT135 = Rs4222v3Items[43].GCZ;
-                log.TMT136 = Rs4222v3Items[44].GCZ;
-                log.TMT137 = Rs4222v3Items[45].GCZ;
-                log.TMT138 = Rs4222v3Items[46].GCZ;
-                log.TMT139 = Rs4222v3Items[47].GCZ;
-                log.TMT140 = Rs4222v3Items[48].GCZ;
-                log.TMT141 = Rs4222v3Items[49].GCZ;
-                log.TMT142 = Rs4222v3Items[50].GCZ;
-                log.TMT143 = Rs4222v3Items[51].GCZ;
-                log.TMT144 = Rs4222v3Items[52].GCZ;
-                log.TMT145 = Rs4222v3Items[53].GCZ;
-                log.TMT146 = Rs4222v3Items[54].GCZ;
-                log.TMT147 = Rs4222v3Items[55].GCZ;
-                log.TMT148 = Rs4222v3Items[56].GCZ;
-                log.TMT149 = Rs4222v3Items[57].GCZ;
-                log.TMT150 = Rs4222v3Items[58].GCZ;
-                log.TMT151 = Rs4222v3Items[59].GCZ;
-                log.TMT152 = Rs4222v3Items[60].GCZ;
-                log.TMT153 = Rs4222v3Items[61].GCZ;
-                log.TMT154 = Rs4222v3Items[62].GCZ;
-                log.TMT155 = Rs4222v3Items[63].GCZ;
-                log.TMT156 = Rs4222v3Items[64].GCZ;
-                log.TMT157 = Rs4222v3Items[65].GCZ;
-                log.TMT158 = Rs4222v3Items[66].GCZ;
-                log.TMT159 = Rs4222v3Items[67].GCZ;
-                log.TMT160 = Rs4222v3Items[68].GCZ;
-                log.TMT161 = Rs4222v3Items[69].GCZ;
-                log.TMT162 = Rs4222v3Items[70].GCZ;
-                log.TMT163 = Rs4222v3Items[71].GCZ;
-                log.TMT164 = Rs4222v3Items[72].GCZ;
-                log.TMT165 = Rs4222v3Items[73].GCZ;
-                log.TMT166 = Rs4222v3Items[74].GCZ;
-                log.TMT167 = Rs4222v3Items[75].GCZ;
-                log.TMT168 = Rs4222v3Items[76].GCZ;
-                log.TMT169 = Rs4222v3Items[77].GCZ;
-                log.TMT170 = Rs4222v3Items[78].GCZ;
-                log.TMT171 = Rs4222v3Items[79].GCZ;
-                log.TMT172 = Rs4222v3Items[80].GCZ;
-                log.TMT173 = Rs4222v3Items[81].GCZ;
-                log.TMT174 = Rs4222v3Items[82].GCZ;
-                log.TMT175 = Rs4222v3Items[83].GCZ;
-                log.TMT176 = Rs4222v3Items[84].GCZ;
-                log.TMT177 = Rs4222v3Items[85].GCZ;
-                log.TMT178 = Rs4222v3Items[86].GCZ;
-                log.TMT179 = Rs4222v3Items[87].GCZ;
-                log.TMT180 = Rs4222v3Items[88].GCZ;
-                log.TMT181 = Rs4222v3Items[89].GCZ;
-                log.TMT182 = Rs4222v3Items[90].GCZ;
-                log.TMT183 = Rs4222v3Items[91].GCZ;
-                log.TMT184 = Rs4222v3Items[92].GCZ;
-                log.TMT185 = Rs4222v3Items[93].GCZ;
-                log.TMT186 = Rs4222v3Items[94].GCZ;
-                log.TMT186 = Rs4222v3Items[95].GCZ;
-
+                log.TMHEDTT2001 = Rs4222v3Items[9].GCZ;
+                log.TMHEDTT2002 = Rs4222v3Items[10].GCZ;
+                log.TMHEDTT2003 = Rs4222v3Items[11].GCZ;
+                log.TMHEDTT2004 = Rs4222v3Items[12].GCZ;
+                log.TMHEDTT2005 = Rs4222v3Items[13].GCZ;
+                log.TMHEDTT2006 = Rs4222v3Items[14].GCZ;
+                log.TMHEDTT2007 = Rs4222v3Items[15].GCZ;
+                log.TMHEDTT2008 = Rs4222v3Items[16].GCZ;
+                log.TMHEDTT2009 = Rs4222v3Items[17].GCZ;
+                log.TMHEDTT2010 = Rs4222v3Items[18].GCZ;
+                log.TMHEDTT2011 = Rs4222v3Items[19].GCZ;
+                log.TMHEDTT2012 = Rs4222v3Items[20].GCZ;
+                log.TMHEDTT2013 = Rs4222v3Items[21].GCZ;
+                log.TMHEDTT2014 = Rs4222v3Items[22].GCZ;
+                log.TMHEDTT2015 = Rs4222v3Items[23].GCZ;
+                log.TMHEDTT2016 = Rs4222v3Items[24].GCZ;
+                log.TMHEDTT2017 = Rs4222v3Items[25].GCZ;
+                log.TMHEDTT2018 = Rs4222v3Items[26].GCZ;
+                log.TMHEDTT2019 = Rs4222v3Items[27].GCZ;
+                log.TMHEDTT2020 = Rs4222v3Items[28].GCZ;
+                log.TMHEDTT2021 = Rs4222v3Items[29].GCZ;
+                log.TMHEDTT2022 = Rs4222v3Items[30].GCZ;
+                log.TMHEDTT2023 = Rs4222v3Items[31].GCZ;
+                log.TMHEDTT2024 = Rs4222v3Items[32].GCZ;
+                log.TMHEDTT2025 = Rs4222v3Items[33].GCZ;
+                log.TMHEDTT2026 = Rs4222v3Items[34].GCZ;
+                log.TMHEDTT2027 = Rs4222v3Items[35].GCZ;
+                log.TMHEDTT2028 = Rs4222v3Items[36].GCZ;
+                log.TMHEDTT2029 = Rs4222v3Items[37].GCZ;
+                log.TMHEDTT2030 = Rs4222v3Items[38].GCZ;
+                log.TMHEDTT2031 = Rs4222v3Items[39].GCZ;
+                log.TMHEDTT2032 = Rs4222v3Items[40].GCZ;
+                log.TMHEDTT2033 = Rs4222v3Items[41].GCZ;
+                log.TMHEDTT2034 = Rs4222v3Items[42].GCZ;
+                log.TMHEDTT2035 = Rs4222v3Items[43].GCZ;
+                log.TMHEDTT2036 = Rs4222v3Items[44].GCZ;
+                log.TMHEDTT2037 = Rs4222v3Items[45].GCZ;
+                log.TMHEDTT2038 = Rs4222v3Items[46].GCZ;
+                log.TMHEDTT2039 = Rs4222v3Items[47].GCZ;
+                log.TMHEDTT2040 = Rs4222v3Items[48].GCZ;
+                log.TMHEDTT2041 = Rs4222v3Items[49].GCZ;
+                log.TMHEDTT2042 = Rs4222v3Items[50].GCZ;
+                log.TMHEDTT2043 = Rs4222v3Items[51].GCZ;
+                log.TMHEDTT2044 = Rs4222v3Items[52].GCZ;
+                log.TMHEDTT2045 = Rs4222v3Items[53].GCZ;
+                log.TMHEDTT2046 = Rs4222v3Items[54].GCZ;
+                log.TMHEDTT2047 = Rs4222v3Items[55].GCZ;
+                log.TMHEDTT2048 = Rs4222v3Items[56].GCZ;
+                log.TMHEDTT2049 = Rs4222v3Items[57].GCZ;
+                log.TMHEDTT2050 = Rs4222v3Items[58].GCZ;
+                log.TMHEDTT2051 = Rs4222v3Items[59].GCZ;
+                log.TMHEDTT2052 = Rs4222v3Items[60].GCZ;
+                log.TMHEDTT2053 = Rs4222v3Items[61].GCZ;
+                log.TMHEDTT2054 = Rs4222v3Items[62].GCZ;
+                log.TMHEDTT2055 = Rs4222v3Items[63].GCZ;
+                log.TMHEDTT2056 = Rs4222v3Items[64].GCZ;
+                log.TMHEDTT2057 = Rs4222v3Items[65].GCZ;
+                log.TMHEDTT2058 = Rs4222v3Items[66].GCZ;
+                log.TMHEDTT2059 = Rs4222v3Items[67].GCZ;
+                log.TMHEDTT2060 = Rs4222v3Items[68].GCZ;
+                log.TMHEDTT2061 = Rs4222v3Items[69].GCZ;
+                log.TMHEDTT2062 = Rs4222v3Items[70].GCZ;
+                log.TMHEDTT2063 = Rs4222v3Items[71].GCZ;
+                log.TMHEDTT2064 = Rs4222v3Items[72].GCZ;
+                log.TMHEDTT2065 = Rs4222v3Items[73].GCZ;
+                log.TMHEDTT2066 = Rs4222v3Items[74].GCZ;
+                log.TMHEDTT2067 = Rs4222v3Items[75].GCZ;
+                log.TMHEDTT2068 = Rs4222v3Items[76].GCZ;
+                log.TMHEDTT2069 = Rs4222v3Items[77].GCZ;
+                log.TMHEDTT2070 = Rs4222v3Items[78].GCZ;
+                log.TMHEDTT2071 = Rs4222v3Items[79].GCZ;
+                log.TMHEDTT2072 = Rs4222v3Items[80].GCZ;
+                log.TMHEDTT2073 = Rs4222v3Items[81].GCZ;
+                log.TMHEDTT2074 = Rs4222v3Items[82].GCZ;
+                log.TMHEDTT2075 = Rs4222v3Items[83].GCZ;
+                log.TMHEDTT2076 = Rs4222v3Items[84].GCZ;
+                log.TMHEDTT2077 = Rs4222v3Items[85].GCZ;
+                log.TMHEDTT2078 = Rs4222v3Items[86].GCZ;
+                log.TMHEDTT2079 = Rs4222v3Items[87].GCZ;
+                log.TMHEDTT2080 = Rs4222v3Items[88].GCZ;
+                log.TMHEDTT2081 = Rs4222v3Items[89].GCZ;
+                log.TMHEDTT2082 = Rs4222v3Items[90].GCZ;
+                log.TMHEDTT2083 = Rs4222v3Items[91].GCZ;
+                log.TMHEDTT2084 = Rs4222v3Items[92].GCZ;
+                log.TMHEDTT2085 = Rs4222v3Items[93].GCZ;
+                log.TMHEDTT2086 = Rs4222v3Items[94].GCZ;
+                log.TMHEDTT2087 = Rs4222v3Items[95].GCZ;
 
                 log.APID_00C1DEC = Rs4222v3Items[0].YSZ10;
                 log.TB001DEC = Rs4222v3Items[1].YSZ10;
@@ -2868,93 +2874,96 @@ class DefaultRs422Service : IRs422Service, IDisposable
                 log.TB006DEC = Rs4222v3Items[6].YSZ10;
                 log.TB007DEC = Rs4222v3Items[7].YSZ10;
                 log.TB008DEC = Rs4222v3Items[8].YSZ10;
-                log.TMT101DEC = Rs4222v3Items[9].YSZ10;
-                log.TMT102DEC = Rs4222v3Items[10].YSZ10;
-                log.TMT103DEC = Rs4222v3Items[11].YSZ10;
-                log.TMT104DEC = Rs4222v3Items[12].YSZ10;
-                log.TMT105DEC = Rs4222v3Items[13].YSZ10;
-                log.TMT106DEC = Rs4222v3Items[14].YSZ10;
-                log.TMT107DEC = Rs4222v3Items[15].YSZ10;
-                log.TMT108DEC = Rs4222v3Items[16].YSZ10;
-                log.TMT109DEC = Rs4222v3Items[17].YSZ10;
-                log.TMT110DEC = Rs4222v3Items[18].YSZ10;
-                log.TMT111DEC = Rs4222v3Items[19].YSZ10;
-                log.TMT112DEC = Rs4222v3Items[20].YSZ10;
-                log.TMT113DEC = Rs4222v3Items[21].YSZ10;
-                log.TMT114DEC = Rs4222v3Items[22].YSZ10;
-                log.TMT115DEC = Rs4222v3Items[23].YSZ10;
-                log.TMT116DEC = Rs4222v3Items[24].YSZ10;
-                log.TMT117DEC = Rs4222v3Items[25].YSZ10;
-                log.TMT118DEC = Rs4222v3Items[26].YSZ10;
-                log.TMT119DEC = Rs4222v3Items[27].YSZ10;
-                log.TMT120DEC = Rs4222v3Items[28].YSZ10;
-                log.TMT121DEC = Rs4222v3Items[29].YSZ10;
-                log.TMT122DEC = Rs4222v3Items[30].YSZ10;
-                log.TMT123DEC = Rs4222v3Items[31].YSZ10;
-                log.TMT124DEC = Rs4222v3Items[32].YSZ10;
-                log.TMT125DEC = Rs4222v3Items[33].YSZ10;
-                log.TMT126DEC = Rs4222v3Items[34].YSZ10;
-                log.TMT127DEC = Rs4222v3Items[35].YSZ10;
-                log.TMT128DEC = Rs4222v3Items[36].YSZ10;
-                log.TMT129DEC = Rs4222v3Items[37].YSZ10;
-                log.TMT130DEC = Rs4222v3Items[38].YSZ10;
-                log.TMT131DEC = Rs4222v3Items[39].YSZ10;
-                log.TMT132DEC = Rs4222v3Items[40].YSZ10;
-                log.TMT133DEC = Rs4222v3Items[41].YSZ10;
-                log.TMT134DEC = Rs4222v3Items[42].YSZ10;
-                log.TMT135DEC = Rs4222v3Items[43].YSZ10;
-                log.TMT136DEC = Rs4222v3Items[44].YSZ10;
-                log.TMT137DEC = Rs4222v3Items[45].YSZ10;
-                log.TMT138DEC = Rs4222v3Items[46].YSZ10;
-                log.TMT139DEC = Rs4222v3Items[47].YSZ10;
-                log.TMT140DEC = Rs4222v3Items[48].YSZ10;
-                log.TMT141DEC = Rs4222v3Items[49].YSZ10;
-                log.TMT142DEC = Rs4222v3Items[50].YSZ10;
-                log.TMT143DEC = Rs4222v3Items[51].YSZ10;
-                log.TMT144DEC = Rs4222v3Items[52].YSZ10;
-                log.TMT145DEC = Rs4222v3Items[53].YSZ10;
-                log.TMT146DEC = Rs4222v3Items[54].YSZ10;
-                log.TMT147DEC = Rs4222v3Items[55].YSZ10;
-                log.TMT148DEC = Rs4222v3Items[56].YSZ10;
-                log.TMT149DEC = Rs4222v3Items[57].YSZ10;
-                log.TMT150DEC = Rs4222v3Items[58].YSZ10;
-                log.TMT151DEC = Rs4222v3Items[59].YSZ10;
-                log.TMT152DEC = Rs4222v3Items[60].YSZ10;
-                log.TMT153DEC = Rs4222v3Items[61].YSZ10;
-                log.TMT154DEC = Rs4222v3Items[62].YSZ10;
-                log.TMT155DEC = Rs4222v3Items[63].YSZ10;
-                log.TMT156DEC = Rs4222v3Items[64].YSZ10;
-                log.TMT157DEC = Rs4222v3Items[65].YSZ10;
-                log.TMT158DEC = Rs4222v3Items[66].YSZ10;
-                log.TMT159DEC = Rs4222v3Items[67].YSZ10;
-                log.TMT160DEC = Rs4222v3Items[68].YSZ10;
-                log.TMT161DEC = Rs4222v3Items[69].YSZ10;
-                log.TMT162DEC = Rs4222v3Items[70].YSZ10;
-                log.TMT163DEC = Rs4222v3Items[71].YSZ10;
-                log.TMT164DEC = Rs4222v3Items[72].YSZ10;
-                log.TMT165DEC = Rs4222v3Items[73].YSZ10;
-                log.TMT166DEC = Rs4222v3Items[74].YSZ10;
-                log.TMT167DEC = Rs4222v3Items[75].YSZ10;
-                log.TMT168DEC = Rs4222v3Items[76].YSZ10;
-                log.TMT169DEC = Rs4222v3Items[77].YSZ10;
-                log.TMT170DEC = Rs4222v3Items[78].YSZ10;
-                log.TMT171DEC = Rs4222v3Items[79].YSZ10;
-                log.TMT172DEC = Rs4222v3Items[80].YSZ10;
-                log.TMT173DEC = Rs4222v3Items[81].YSZ10;
-                log.TMT174DEC = Rs4222v3Items[82].YSZ10;
-                log.TMT175DEC = Rs4222v3Items[83].YSZ10;
-                log.TMT176DEC = Rs4222v3Items[84].YSZ10;
-                log.TMT177DEC = Rs4222v3Items[85].YSZ10;
-                log.TMT178DEC = Rs4222v3Items[86].YSZ10;
-                log.TMT179DEC = Rs4222v3Items[87].YSZ10;
-                log.TMT180DEC = Rs4222v3Items[88].YSZ10;
-                log.TMT181DEC = Rs4222v3Items[89].YSZ10;
-                log.TMT182DEC = Rs4222v3Items[90].YSZ10;
-                log.TMT183DEC = Rs4222v3Items[91].YSZ10;
-                log.TMT184DEC = Rs4222v3Items[92].YSZ10;
-                log.TMT185DEC = Rs4222v3Items[93].YSZ10;
-                log.TMT186DEC = Rs4222v3Items[94].YSZ10;
-                log.TMT187DEC = Rs4222v3Items[95].YSZ10;
+                log.TMHEDTT2001DEC = Rs4222v3Items[9].YSZ10;
+                log.TMHEDTT2002DEC = Rs4222v3Items[10].YSZ10;
+                log.TMHEDTT2003DEC = Rs4222v3Items[11].YSZ10;
+                log.TMHEDTT2004DEC = Rs4222v3Items[12].YSZ10;
+                log.TMHEDTT2005DEC = Rs4222v3Items[13].YSZ10;
+                log.TMHEDTT2006DEC = Rs4222v3Items[14].YSZ10;
+                log.TMHEDTT2007DEC = Rs4222v3Items[15].YSZ10;
+                log.TMHEDTT2008DEC = Rs4222v3Items[16].YSZ10;
+                log.TMHEDTT2009DEC = Rs4222v3Items[17].YSZ10;
+                log.TMHEDTT2010DEC = Rs4222v3Items[18].YSZ10;
+                log.TMHEDTT2011DEC = Rs4222v3Items[19].YSZ10;
+                log.TMHEDTT2012DEC = Rs4222v3Items[20].YSZ10;
+                log.TMHEDTT2013DEC = Rs4222v3Items[21].YSZ10;
+                log.TMHEDTT2014DEC = Rs4222v3Items[22].YSZ10;
+                log.TMHEDTT2015DEC = Rs4222v3Items[23].YSZ10;
+                log.TMHEDTT2016DEC = Rs4222v3Items[24].YSZ10;
+                log.TMHEDTT2017DEC = Rs4222v3Items[25].YSZ10;
+                log.TMHEDTT2018DEC = Rs4222v3Items[26].YSZ10;
+                log.TMHEDTT2019DEC = Rs4222v3Items[27].YSZ10;
+                log.TMHEDTT2020DEC = Rs4222v3Items[28].YSZ10;
+                log.TMHEDTT2021DEC = Rs4222v3Items[29].YSZ10;
+                log.TMHEDTT2022DEC = Rs4222v3Items[30].YSZ10;
+                log.TMHEDTT2023DEC = Rs4222v3Items[31].YSZ10;
+                log.TMHEDTT2024DEC = Rs4222v3Items[32].YSZ10;
+                log.TMHEDTT2025DEC = Rs4222v3Items[33].YSZ10;
+                log.TMHEDTT2026DEC = Rs4222v3Items[34].YSZ10;
+                log.TMHEDTT2027DEC = Rs4222v3Items[35].YSZ10;
+                log.TMHEDTT2028DEC = Rs4222v3Items[36].YSZ10;
+                log.TMHEDTT2029DEC = Rs4222v3Items[37].YSZ10;
+                log.TMHEDTT2030DEC = Rs4222v3Items[38].YSZ10;
+                log.TMHEDTT2031DEC = Rs4222v3Items[39].YSZ10;
+                log.TMHEDTT2032DEC = Rs4222v3Items[40].YSZ10;
+                log.TMHEDTT2033DEC = Rs4222v3Items[41].YSZ10;
+                log.TMHEDTT2034DEC = Rs4222v3Items[42].YSZ10;
+                log.TMHEDTT2035DEC = Rs4222v3Items[43].YSZ10;
+                log.TMHEDTT2036DEC = Rs4222v3Items[44].YSZ10;
+                log.TMHEDTT2037DEC = Rs4222v3Items[45].YSZ10;
+                log.TMHEDTT2038DEC = Rs4222v3Items[46].YSZ10;
+                log.TMHEDTT2039DEC = Rs4222v3Items[47].YSZ10;
+                log.TMHEDTT2040DEC = Rs4222v3Items[48].YSZ10;
+                log.TMHEDTT2041DEC = Rs4222v3Items[49].YSZ10;
+                log.TMHEDTT2042DEC = Rs4222v3Items[50].YSZ10;
+                log.TMHEDTT2043DEC = Rs4222v3Items[51].YSZ10;
+                log.TMHEDTT2044DEC = Rs4222v3Items[52].YSZ10;
+                log.TMHEDTT2045DEC = Rs4222v3Items[53].YSZ10;
+                log.TMHEDTT2046DEC = Rs4222v3Items[54].YSZ10;
+                log.TMHEDTT2047DEC = Rs4222v3Items[55].YSZ10;
+                log.TMHEDTT2048DEC = Rs4222v3Items[56].YSZ10;
+                log.TMHEDTT2049DEC = Rs4222v3Items[57].YSZ10;
+                log.TMHEDTT2050DEC = Rs4222v3Items[58].YSZ10;
+                log.TMHEDTT2051DEC = Rs4222v3Items[59].YSZ10;
+                log.TMHEDTT2052DEC = Rs4222v3Items[60].YSZ10;
+                log.TMHEDTT2053DEC = Rs4222v3Items[61].YSZ10;
+                log.TMHEDTT2054DEC = Rs4222v3Items[62].YSZ10;
+                log.TMHEDTT2055DEC = Rs4222v3Items[63].YSZ10;
+                log.TMHEDTT2056DEC = Rs4222v3Items[64].YSZ10;
+                log.TMHEDTT2057DEC = Rs4222v3Items[65].YSZ10;
+                log.TMHEDTT2058DEC = Rs4222v3Items[66].YSZ10;
+                log.TMHEDTT2059DEC = Rs4222v3Items[67].YSZ10;
+                log.TMHEDTT2060DEC = Rs4222v3Items[68].YSZ10;
+                log.TMHEDTT2061DEC = Rs4222v3Items[69].YSZ10;
+                log.TMHEDTT2062DEC = Rs4222v3Items[70].YSZ10;
+                log.TMHEDTT2063DEC = Rs4222v3Items[71].YSZ10;
+                log.TMHEDTT2064DEC = Rs4222v3Items[72].YSZ10;
+                log.TMHEDTT2065DEC = Rs4222v3Items[73].YSZ10;
+                log.TMHEDTT2066DEC = Rs4222v3Items[74].YSZ10;
+                log.TMHEDTT2067DEC = Rs4222v3Items[75].YSZ10;
+                log.TMHEDTT2068DEC = Rs4222v3Items[76].YSZ10;
+                log.TMHEDTT2069DEC = Rs4222v3Items[77].YSZ10;
+                log.TMHEDTT2070DEC = Rs4222v3Items[78].YSZ10;
+                log.TMHEDTT2071DEC = Rs4222v3Items[79].YSZ10;
+                log.TMHEDTT2072DEC = Rs4222v3Items[80].YSZ10;
+                log.TMHEDTT2073DEC = Rs4222v3Items[81].YSZ10;
+                log.TMHEDTT2074DEC = Rs4222v3Items[82].YSZ10;
+                log.TMHEDTT2075DEC = Rs4222v3Items[83].YSZ10;
+                log.TMHEDTT2076DEC = Rs4222v3Items[84].YSZ10;
+                log.TMHEDTT2077DEC = Rs4222v3Items[85].YSZ10;
+                log.TMHEDTT2078DEC = Rs4222v3Items[86].YSZ10;
+                log.TMHEDTT2079DEC = Rs4222v3Items[87].YSZ10;
+                log.TMHEDTT2080DEC = Rs4222v3Items[88].YSZ10;
+                log.TMHEDTT2081DEC = Rs4222v3Items[89].YSZ10;
+                log.TMHEDTT2082DEC = Rs4222v3Items[90].YSZ10;
+                log.TMHEDTT2083DEC = Rs4222v3Items[91].YSZ10;
+                log.TMHEDTT2084DEC = Rs4222v3Items[92].YSZ10;
+                log.TMHEDTT2085DEC = Rs4222v3Items[93].YSZ10;
+                log.TMHEDTT2086DEC = Rs4222v3Items[94].YSZ10;
+                log.TMHEDTT2087DEC = Rs4222v3Items[95].YSZ10;
+
+
+
 
                 log.Time = DateTime.Now;
                 _rs422log2v3Service.SaveAsync(log);
@@ -3157,6 +3166,155 @@ class DefaultRs422Service : IRs422Service, IDisposable
                 _rs422log4v3Service.SaveAsync(log);
 
             }
+
+            else if (id == "0522")//C8 工作APIID 查询包1 C8
+            {
+
+
+                Rs4225v3Items = _rs4225v3Service.GetAll(new PetaPoco.Sql("select * from RS422APIDX3V3"));//Rs4224v3 查询包1 C8
+                //获取实时显示C8 
+                var rs4225v3Item = Rs4225v3Items.Last();
+
+                if (binDataString.Length < (rs4225v3Item.bitsLength + rs4225v3Item.bitsStart))
+                {
+                    return;
+                }
+
+                foreach (var item in Rs4225v3Items)
+                {
+                    var a1 = binDataString.Substring(item.bitsStart, item.bitsLength);
+                    var a2 = "";//判断符号位
+                    string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
+                    item.YSZ16 = ysz16;
+
+
+                    var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, a2);
+                    if (item.SFGZ == true)//是否时关注
+                    {
+                        if (item.GZZ != gcz)//根据锁定值来判断
+                        {
+                            item.GCZ = gcz;
+                            item.GCZ2 = 2;
+                        }
+                        else
+                        {
+                            item.GCZ2 = 0;
+                        }
+                    }
+                    else
+                    {
+                        if (item.GCZ != gcz)//根据上一次值来判断
+                        {
+                            item.GCZ = gcz;
+                            item.GCZ2 = 1;
+                        }
+                        else
+                        {
+                            item.GCZ2 = 0;
+                        }
+                    }
+
+                    string cllx = $"{item.CLLX}";
+                    var ysz10 = Convert.ToInt32(a1, 2);
+                    string ysz10dec = "";
+                    if (cllx == "28" || cllx == "27" || cllx == "24" || cllx == "30")
+                    {
+                        ysz10dec = ysz10.ToString();
+                    }
+                    else if (cllx == "21" || cllx == "31" || cllx == "29" || cllx == "211")
+                    {
+                        ysz10dec = $"{gcz}";
+
+                    }
+                    else
+                    {
+                        ysz10dec = ysz10.ToString();
+                    }
+
+
+
+                    item.Time = DateTime.Now;
+
+                }
+                // 批量更新数据库
+                _rs4225v3Service.Update(Rs4225v3Items);
+                //存储历史LOG记录
+
+                Rs422log5v3Entity log = new();
+                log.APID_00CC = Rs4225v3Items[0].GCZ;
+                log.TB001 = Rs4225v3Items[1].GCZ;
+                log.TB002 = Rs4225v3Items[2].GCZ;
+                log.TB003 = Rs4225v3Items[3].GCZ;
+                log.TB004 = Rs4225v3Items[4].GCZ;
+                log.TB005 = Rs4225v3Items[5].GCZ;
+                log.TB006 = Rs4225v3Items[6].GCZ;
+                log.TB007 = Rs4225v3Items[7].GCZ;
+                log.TB008 = Rs4225v3Items[8].GCZ;
+                log.TCT606 = Rs4225v3Items[9].GCZ;
+                log.TCT607 = Rs4225v3Items[10].GCZ;
+                log.TCT608 = Rs4225v3Items[11].GCZ;
+                log.TCT609 = Rs4225v3Items[12].GCZ;
+                log.TCT610 = Rs4225v3Items[13].GCZ;
+                log.TCT611 = Rs4225v3Items[14].GCZ;
+                log.TCT612 = Rs4225v3Items[15].GCZ;
+                log.TCT613 = Rs4225v3Items[16].GCZ;
+                log.TCT614 = Rs4225v3Items[17].GCZ;
+                log.TCT615 = Rs4225v3Items[18].GCZ;
+                log.TCT616 = Rs4225v3Items[19].GCZ;
+                log.TCT617 = Rs4225v3Items[20].GCZ;
+                log.TCT618 = Rs4225v3Items[21].GCZ;
+                log.TCT619 = Rs4225v3Items[22].GCZ;
+                log.TCT620 = Rs4225v3Items[23].GCZ;
+                log.TCT621 = Rs4225v3Items[24].GCZ;
+                log.TCT622 = Rs4225v3Items[25].GCZ;
+                log.TCT623 = Rs4225v3Items[26].GCZ;
+                log.TCT624 = Rs4225v3Items[27].GCZ;
+                log.TCT625 = Rs4225v3Items[28].GCZ;
+                log.TCT626 = Rs4225v3Items[29].GCZ;
+                log.TCT627 = Rs4225v3Items[30].GCZ;
+                log.TCT628 = Rs4225v3Items[31].GCZ;
+                log.TCT629 = Rs4225v3Items[32].GCZ;
+                log.TCT630 = Rs4225v3Items[33].GCZ;
+                log.TCT631 = Rs4225v3Items[34].GCZ;
+                log.TCT632 = Rs4225v3Items[35].GCZ;
+                log.TCT633 = Rs4225v3Items[36].GCZ;
+                log.TCT634 = Rs4225v3Items[37].GCZ;
+                log.TCT635 = Rs4225v3Items[38].GCZ;
+                log.TCT636 = Rs4225v3Items[39].GCZ;
+                log.TCT637 = Rs4225v3Items[40].GCZ;
+                log.TCT638 = Rs4225v3Items[41].GCZ;
+                log.TCT639 = Rs4225v3Items[42].GCZ;
+                log.TCT640 = Rs4225v3Items[43].GCZ;
+                log.TCT641 = Rs4225v3Items[44].GCZ;
+                log.TCT642 = Rs4225v3Items[45].GCZ;
+                log.TCT643 = Rs4225v3Items[46].GCZ;
+
+
+
+
+
+                log.Time = DateTime.Now;
+                _rs422log5v3Service.SaveAsync(log);
+
+            }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
         }
         else if (fsid == "4")

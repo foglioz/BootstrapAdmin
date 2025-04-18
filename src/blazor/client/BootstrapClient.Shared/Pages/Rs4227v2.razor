@@ -265,6 +265,23 @@ else if (_selectedRs422daItem == 4)
                     </Table>
 
                 }
+                 else if (_currentItem?.ID == 24 && _selectedRs422daItem == 3)
+                {
+                    <Table TItem="BootstrapClient.DataAccess.Models.Rs422gddzcszr3v3Entity" IsPagination="false" IsStriped="true" IsBordered="true"
+                           CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" PageItemsSource="new int [] { 300}"
+                           ShowSearch="true" ShowAdvancedSearch="true" IsFixedHeader="false" ShowColumnList="true" class="table-mesh" ShowExtendButtons="true" IsMultipleSelect="true"
+                           ShowToolbar="true" ShowAddButton="true" ShowEditButton="true" ShowDeleteButton="true" OnSaveAsync="OnSaveAsync3v3" OnQueryAsync="@OnQueryAsync3v3" ShowExportButton="true" @ref="TableCangddzcszr3v3">
+                        <CustomerSearchTemplate>
+                            @if (context is Rs422gddzcszr3v3SearchModel searchModel)
+                            {
+                                <Rs422gddzcszr3v3Search @bind-Value="@searchModel"></Rs422gddzcszr3v3Search>
+                            }
+                        </CustomerSearchTemplate>
+
+                    </Table>
+
+                }
+
                  else if (_currentItem?.ID == 8 && _selectedRs422daItem == 2)
                 {
                     <Table TItem="BootstrapClient.DataAccess.Models.Rs422gddzcszr4v2Entity" IsPagination="false" IsStriped="true" IsBordered="true"

@@ -467,8 +467,10 @@ public partial class Rs4227v3
         if (_client != null)
         {
             var data = "EB 90 05 20 C0 00 00 03 03 DA AA AA FC E6";
+            await Task.Delay(100);
             var buffer = MessageHelper.ConvertFromHexString(data);
             await _client.SendAsync(buffer);
+            await Task.Delay(200);
 
             await OnCheck();
         }
@@ -527,6 +529,7 @@ public partial class Rs4227v3
         if (_client != null)
         {
             await _client.SendAsync(MessageHelper.ConvertFromHexString(data));
+            await Task.Delay(500);
             var result = await _client.Receive(i =>
             {
                 return i.Length == 13 ? 13 : -1;
@@ -541,6 +544,7 @@ public partial class Rs4227v3
             _showProgress = true;
             if (result.ElementAt(10) == 0)
             {
+                await Task.Delay(1000);
                 // 开始传输
                 for (var i = 0; i < count;)
                 {
@@ -619,6 +623,8 @@ public partial class Rs4227v3
         if (_client != null)
         {
             await _client.SendAsync(MessageHelper.ConvertFromHexString("EB 90 05 20 C0 00 00 01 01 AA FE 6E"));
+
+
             var result = await _client.Receive(i =>
             {
                 return i.Length == 13 ? 13 : -1;

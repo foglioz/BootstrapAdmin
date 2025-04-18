@@ -448,19 +448,19 @@ public class Canlog1v8Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 保留")]
+    [Display(Name = ">>自锁阀开关序号")]
     [AutoGenerateColumn(Sortable = true)]
     public string? W40_b3 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 高压自锁阀2开 / 关")]
+    [Display(Name = " >> 高压自锁阀1")]
     [AutoGenerateColumn(Sortable = true)]
     public string? W40_b2 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 高压自锁阀1开 / 关")]
+    [Display(Name = " >> 高压自锁阀2")]
     [AutoGenerateColumn(Sortable = true)]
     public string? W40_b1 { get; set; }
     /// <summary>
@@ -538,13 +538,13 @@ public class Canlog1v8Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 保留")]
+    [Display(Name = ">>CAN通道编号")]
     [AutoGenerateColumn(Sortable = true)]
     public string? W42_b1 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 保留")]
+    [Display(Name = " >>双CAN不通讯退出")]
     [AutoGenerateColumn(Sortable = true)]
     public string? W42_b0 { get; set; }
     /// <summary>
@@ -1103,19 +1103,19 @@ public class Canlog1v8Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 保留")]
+    [Display(Name = " >>自锁阀开关序号")]
     [AutoGenerateColumn(Sortable = true)]
     public string? W40_b3DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 高压自锁阀2开 / 关")]
+    [Display(Name = " >> 高压自锁阀1")]
     [AutoGenerateColumn(Sortable = true)]
     public string? W40_b2DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 高压自锁阀1开 / 关")]
+    [Display(Name = " >> 高压自锁阀2")]
     [AutoGenerateColumn(Sortable = true)]
     public string? W40_b1DEC { get; set; }
     /// <summary>
@@ -1193,13 +1193,13 @@ public class Canlog1v8Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 保留")]
+    [Display(Name = " >>CAN通道编号")]
     [AutoGenerateColumn(Sortable = true)]
     public string? W42_b1DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 保留")]
+    [Display(Name = " >>双CAN不通讯退出")]
     [AutoGenerateColumn(Sortable = true)]
     public string? W42_b0DEC { get; set; }
     /// <summary>

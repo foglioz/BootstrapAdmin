@@ -729,7 +729,7 @@ class DefaultCanService : ICanService, IDisposable
 
 
 
-            if (zldhysz == "APID_00FE")//查询包1
+            if (zldhysz == "APID_00F2")//查询包1
             {
                 Can2v8Items = _can2v8Service.GetAll(new PetaPoco.Sql("select * from CANAPIDX1V8"));
                 //获取实时显示C3 
@@ -778,75 +778,107 @@ class DefaultCanService : ICanService, IDisposable
                 //存储历史LOG记录
 
                 Canlog4v8Entity log = new();
-                log.APID_00FE = Can2v8Items[0].GCZ;
+                log.APID_00F2 = Can2v8Items[0].GCZ;
                 log.DataLen = Can2v8Items[1].GCZ;
-                log.TMT = Can2v8Items[2].GCZ;
-                log.D1 = Can2v8Items[3].GCZ;
-                log.D2_1 = Can2v8Items[4].GCZ;
-                log.D2_2 = Can2v8Items[5].GCZ;
-                log.D3 = Can2v8Items[6].GCZ;
-                log.D4 = Can2v8Items[7].GCZ;
-                log.W1W2 = Can2v8Items[8].GCZ;
-                log.W3W4 = Can2v8Items[9].GCZ;
-                log.W5W6 = Can2v8Items[10].GCZ;
-                log.W7W8 = Can2v8Items[11].GCZ;
-                log.W9W10 = Can2v8Items[12].GCZ;
-                log.W11W12 = Can2v8Items[13].GCZ;
-                log.W13W14 = Can2v8Items[14].GCZ;
-                log.W15W16 = Can2v8Items[15].GCZ;
-                log.W17W18 = Can2v8Items[16].GCZ;
-                log.W19W20 = Can2v8Items[17].GCZ;
-                log.W21W22 = Can2v8Items[18].GCZ;
-                log.W23W24 = Can2v8Items[19].GCZ;
-                log.W25W26 = Can2v8Items[20].GCZ;
-                log.W27W28 = Can2v8Items[21].GCZ;
-                log.W29W30 = Can2v8Items[22].GCZ;
-                log.W31W32 = Can2v8Items[23].GCZ;
-                log.W33W34 = Can2v8Items[24].GCZ;
-                log.W35W36 = Can2v8Items[25].GCZ;
-                log.W37W38 = Can2v8Items[26].GCZ;
-                log.W39W40 = Can2v8Items[27].GCZ;
-                log.W41W42 = Can2v8Items[28].GCZ;
-                log.W43W44 = Can2v8Items[29].GCZ;
-                log.W45W46 = Can2v8Items[30].GCZ;
-                log.W47W48 = Can2v8Items[31].GCZ;
-                log.W49W50 = Can2v8Items[32].GCZ;
-                log.W51W52 = Can2v8Items[33].GCZ;
-                log.W53W54 = Can2v8Items[34].GCZ;
-                log.W55W56 = Can2v8Items[35].GCZ;
-                log.W57W58 = Can2v8Items[36].GCZ;
-                log.W59W60 = Can2v8Items[37].GCZ;
-                log.W61W62 = Can2v8Items[38].GCZ;
-                log.W63W64 = Can2v8Items[39].GCZ;
-                log.W65W66 = Can2v8Items[40].GCZ;
-                log.W67W68 = Can2v8Items[41].GCZ;
-                log.W69W70 = Can2v8Items[42].GCZ;
-                log.W71W72 = Can2v8Items[43].GCZ;
-                log.W73W74 = Can2v8Items[44].GCZ;
-                log.W75W76 = Can2v8Items[45].GCZ;
-                log.W77W78 = Can2v8Items[46].GCZ;
-                log.W79W80 = Can2v8Items[47].GCZ;
-                log.W81W82 = Can2v8Items[48].GCZ;
-                log.W83W84 = Can2v8Items[49].GCZ;
-                log.W85W86 = Can2v8Items[50].GCZ;
-                log.W87W88 = Can2v8Items[51].GCZ;
-                log.W89W90 = Can2v8Items[52].GCZ;
-                log.W91W92 = Can2v8Items[53].GCZ;
-                log.W93W94 = Can2v8Items[54].GCZ;
-                log.W95W96 = Can2v8Items[55].GCZ;
-                log.W97W98 = Can2v8Items[56].GCZ;
-                log.W99W100 = Can2v8Items[57].GCZ;
-                log.W101W102 = Can2v8Items[58].GCZ;
-                log.W103W104 = Can2v8Items[59].GCZ;
-                log.W105W106 = Can2v8Items[60].GCZ;
-                log.W107W108 = Can2v8Items[61].GCZ;
-                log.W109W110 = Can2v8Items[62].GCZ;
-                log.W111W112 = Can2v8Items[63].GCZ;
-                log.W113W114 = Can2v8Items[64].GCZ;
-                log.W115W116 = Can2v8Items[65].GCZ;
-                log.W117W118 = Can2v8Items[66].GCZ;
-                log.W119W120 = Can2v8Items[67].GCZ;
-                log.SUM = Can2v8Items[68].GCZ;
+                log.W1W2W3W4 = Can2v8Items[2].GCZ;
+                log.W5W6W7W8 = Can2v8Items[3].GCZ;
+                log.W9W10W11W12 = Can2v8Items[4].GCZ;
+                log.W13W14W15W16 = Can2v8Items[5].GCZ;
+                log.W17W18W19W20 = Can2v8Items[6].GCZ;
+                log.W21W22W23W24 = Can2v8Items[7].GCZ;
+                log.W25W26W27W28 = Can2v8Items[8].GCZ;
+                log.W29W30W31W32 = Can2v8Items[9].GCZ;
+                log.W33W34W35W36 = Can2v8Items[10].GCZ;
+                log.W37W38W39W40 = Can2v8Items[11].GCZ;
+                log.W41W42W43W44 = Can2v8Items[12].GCZ;
+                log.W45W46W47W48 = Can2v8Items[13].GCZ;
+                log.W49W50W51W52 = Can2v8Items[14].GCZ;
+                log.W53W54W55W56 = Can2v8Items[15].GCZ;
+                log.W57W58W59W60 = Can2v8Items[16].GCZ;
+                log.W61W62W63W64 = Can2v8Items[17].GCZ;
+                log.W65W66W67W68 = Can2v8Items[18].GCZ;
+                log.W69W70W71W72 = Can2v8Items[19].GCZ;
+                log.W73W74W75W76 = Can2v8Items[20].GCZ;
+                log.W77W78W79W80 = Can2v8Items[21].GCZ;
+                log.W81W82W83W84 = Can2v8Items[22].GCZ;
+                log.W85W86W87W88 = Can2v8Items[23].GCZ;
+                log.W89W90W91W92 = Can2v8Items[24].GCZ;
+                log.W93W94W95W96 = Can2v8Items[25].GCZ;
+                log.W97W98W99W100 = Can2v8Items[26].GCZ;
+                log.W101W102W103W104 = Can2v8Items[27].GCZ;
+                log.W105W106W107W108 = Can2v8Items[28].GCZ;
+                log.W109W110W111W112 = Can2v8Items[29].GCZ;
+                log.W113W114W115W116 = Can2v8Items[30].GCZ;
+                log.W117W118W119W120 = Can2v8Items[31].GCZ;
+                log.W121W122W123W124 = Can2v8Items[32].GCZ;
+                log.W125W126W127W128 = Can2v8Items[33].GCZ;
+                log.W129W130W131W132 = Can2v8Items[34].GCZ;
+                log.W133W134W135W136 = Can2v8Items[35].GCZ;
+                log.W137W138W139W140 = Can2v8Items[36].GCZ;
+                log.W141W142W143W144 = Can2v8Items[37].GCZ;
+                log.W145W146W147W148 = Can2v8Items[38].GCZ;
+                log.W149W150W151W152 = Can2v8Items[39].GCZ;
+                log.W153W154W155W156 = Can2v8Items[40].GCZ;
+                log.W157W158W159W160 = Can2v8Items[41].GCZ;
+                log.W161W162W163W164 = Can2v8Items[42].GCZ;
+                log.W165W166W167W168 = Can2v8Items[43].GCZ;
+                log.W169W170W171W172 = Can2v8Items[44].GCZ;
+                log.W173W174W175W176 = Can2v8Items[45].GCZ;
+                log.W177W178W179W180 = Can2v8Items[46].GCZ;
+                log.W181W182W183W184 = Can2v8Items[47].GCZ;
+                log.W185W186W187W188 = Can2v8Items[48].GCZ;
+                log.W189W190W191W192 = Can2v8Items[49].GCZ;
+                log.W193W194W195W196 = Can2v8Items[50].GCZ;
+                log.W197W198W199W200 = Can2v8Items[51].GCZ;
+                log.W201W202W203W204 = Can2v8Items[52].GCZ;
+                log.W205W206W207W208 = Can2v8Items[53].GCZ;
+                log.W209W210W211W212 = Can2v8Items[54].GCZ;
+                log.W213W214W215W216 = Can2v8Items[55].GCZ;
+                log.W217W218W219W220 = Can2v8Items[56].GCZ;
+                log.W221W222W223W224 = Can2v8Items[57].GCZ;
+                log.W225W226W227W228 = Can2v8Items[58].GCZ;
+                log.W229W230W231W232 = Can2v8Items[59].GCZ;
+                log.W233W234W235W236 = Can2v8Items[60].GCZ;
+                log.W237W238W239W240 = Can2v8Items[61].GCZ;
+                log.W241W242W243W244 = Can2v8Items[62].GCZ;
+                log.W245W246W247W248 = Can2v8Items[63].GCZ;
+                log.W249W250W251W252 = Can2v8Items[64].GCZ;
+                log.W253W254W255W256 = Can2v8Items[65].GCZ;
+                log.W257W258W259W260 = Can2v8Items[66].GCZ;
+                log.W261W262W263W264 = Can2v8Items[67].GCZ;
+                log.W265W266W267W268 = Can2v8Items[68].GCZ;
+                log.W269W270W271W272 = Can2v8Items[69].GCZ;
+                log.W273W274W275W276 = Can2v8Items[70].GCZ;
+                log.W277W278W279W280 = Can2v8Items[71].GCZ;
+                log.W281W282W283W284 = Can2v8Items[72].GCZ;
+                log.W285W286W287W288 = Can2v8Items[73].GCZ;
+                log.W289W290W291W292 = Can2v8Items[74].GCZ;
+                log.W293W294W295W296 = Can2v8Items[75].GCZ;
+                log.W297W298W299W300 = Can2v8Items[76].GCZ;
+                log.W301W302W303W304 = Can2v8Items[77].GCZ;
+                log.W305W306W307W308 = Can2v8Items[78].GCZ;
+                log.W309W310W311W312 = Can2v8Items[79].GCZ;
+                log.W313W314W315W316 = Can2v8Items[80].GCZ;
+                log.W317W318W319W320 = Can2v8Items[81].GCZ;
+                log.W321W322W323W324 = Can2v8Items[82].GCZ;
+                log.W325W326W327W328 = Can2v8Items[83].GCZ;
+                log.W329W330W331W332 = Can2v8Items[84].GCZ;
+                log.W333W334W335W336 = Can2v8Items[85].GCZ;
+                log.W337W338W339W340 = Can2v8Items[86].GCZ;
+                log.W341W342W343W344 = Can2v8Items[87].GCZ;
+                log.W345W346W347W348 = Can2v8Items[88].GCZ;
+                log.W349W350W351W352 = Can2v8Items[89].GCZ;
+                log.W353W354W355W356 = Can2v8Items[90].GCZ;
+                log.W357W358W359W360 = Can2v8Items[91].GCZ;
+                log.W361W362W363W364 = Can2v8Items[92].GCZ;
+                log.W365W366W367W368 = Can2v8Items[93].GCZ;
+                log.W369W370W371W372 = Can2v8Items[94].GCZ;
+                log.W373W374W375W376 = Can2v8Items[95].GCZ;
+                log.W377W378W379W380 = Can2v8Items[96].GCZ;
+                log.SUM = Can2v8Items[97].GCZ;
+
+
+
 
                 log.Time = DateTime.Now;
                 _canlog4v8Service.SaveAsync(log);
@@ -1063,7 +1095,8 @@ class DefaultCanService : ICanService, IDisposable
                 log.W98W99 = Can8v8Items[56].GCZ;
                 log.W100W101 = Can8v8Items[57].GCZ;
                 log.W102W103 = Can8v8Items[58].GCZ;
-                log.SUM = Can8v8Items[59].GCZ;
+                log.W104W123 = Can8v8Items[59].GCZ;
+                log.SUM = Can8v8Items[60].GCZ;
 
 
 

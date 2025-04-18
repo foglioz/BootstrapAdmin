@@ -49,7 +49,7 @@ public partial class Rs422log1v3
     private Task<QueryData<Rs422log1v3Entity>> OnQueryAsync(QueryPageOptions options)
     {
         // 拼接数据库查询条件
-        var sql = new Sql("SELECT * from RS422APIDQ1V3LOG");
+        var sql = new Sql("SELECT * from RS422APIDQ3LOG");
         foreach (var searchs in options.CustomerSearches)
         {
             var f = searchs.GetFilterConditions();
@@ -96,7 +96,7 @@ public partial class Rs422log1v3
 
     private async Task ExportExcelAsync(ITableExportContext<Rs422log1v3Entity> context)
     {
-        var sql = new Sql(" SELECT * from RS422APIDQ1V3LOG ");
+        var sql = new Sql(" SELECT * from RS422APIDQ3LOG ");
 
         var options = context.BuildQueryPageOptions();
         foreach (var searchs in options.CustomerSearches)
@@ -132,7 +132,7 @@ public partial class Rs422log1v3
             };
             await ToastService.Show(option);
 
-            var ret = await ExcelExport.ExportExcelAsync(data, TableRs422log1v3.Columns, $"RS422APIDQ1V3LOG-{DateTime.Now:yyyyMMddHHmmss}.xlsx");
+            var ret = await ExcelExport.ExportExcelAsync(data, TableRs422log1v3.Columns, $"RS422APIDQ3LOG-{DateTime.Now:yyyyMMddHHmmss}.xlsx");
 
             option = new ToastOption
             {
@@ -152,7 +152,7 @@ public partial class Rs422log1v3
 
 
 
-    private string FileName => $"RS422APIDQ1V3LOG-{DateTime.Now:yyyyMMddHHmmss}.xlsx";
+    private string FileName => $"RS422APIDQ3LOG-{DateTime.Now:yyyyMMddHHmmss}.xlsx";
 
 }
 
