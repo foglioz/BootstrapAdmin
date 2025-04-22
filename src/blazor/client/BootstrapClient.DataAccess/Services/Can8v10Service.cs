@@ -66,25 +66,25 @@ internal class Can8v10Service : ICan8v10
     public void UpdateResetGcz()
     {
         using var db = DBManager.CreateClient();
-        db.Execute("update CANAPIDX2V8 SET GCZ = null, YSZ16 = null, GCZ2 = 0,Time = null  ");
+        db.Execute("update CANAPIDX2V10 SET GCZ = null, YSZ16 = null, GCZ2 = 0,Time = null  ");
     }
 
     public void UpdateResetGzzAll()
     {
         using var db = DBManager.CreateClient();
-        db.Execute("update CANAPIDX2V8 SET GZZ = null, SFGZ = 0,SDTime = null, GCZ2 = 0");
+        db.Execute("update CANAPIDX2V10 SET GZZ = null, SFGZ = 0,SDTime = null, GCZ2 = 0");
     }
 
     public void UpdateGzzAll()
     {
         using var db = DBManager.CreateClient();
-        db.Execute("update CANAPIDX2V8 SET GZZ = GCZ, SFGZ = 1,SDTime = getdate()");
+        db.Execute("update CANAPIDX2V10 SET GZZ = GCZ, SFGZ = 1,SDTime = getdate()");
     }
 
     public void Truncate()
     {
         using var db = DBManager.CreateClient();
-        db.Execute("truncate table CANAPIDX2V8");
+        db.Execute("truncate table CANAPIDX2V10");
     }
 
     public void UpdateGZById(int id, bool val,string gzz)
@@ -93,11 +93,11 @@ internal class Can8v10Service : ICan8v10
 
         if (val == true)
         {
-            db.Execute("update CANAPIDX2V8 SET SFGZ = @1, GZZ=@2,SDTime = getdate() where Id = @0", id, val ? 1 : 0, gzz);
+            db.Execute("update CANAPIDX2V10 SET SFGZ = @1, GZZ=@2,SDTime = getdate() where Id = @0", id, val ? 1 : 0, gzz);
         }
         else
         {
-            db.Execute("update CANAPIDX2V8 SET SFGZ = @1, GZZ= null,SDTime = getdate() where Id = @0", id, val ? 1 : 0 );
+            db.Execute("update CANAPIDX2V10 SET SFGZ = @1, GZZ= null,SDTime = getdate() where Id = @0", id, val ? 1 : 0 );
         }
     }
 
@@ -121,11 +121,11 @@ internal class Can8v10Service : ICan8v10
             if (sfgz == true)
             {
 
-                sqls.Add($"update CANAPIDX2V8 set GCZ = '{item.GCZ}', GCZ2 = '{item.GCZ2}'  , YSZ16 = '{item.YSZ16}', Time='{item.Time:yyy-MM-dd HH:mm:ss}' where Id = {item.ID}");
+                sqls.Add($"update CANAPIDX2V10 set GCZ = '{item.GCZ}', GCZ2 = '{item.GCZ2}'  , YSZ16 = '{item.YSZ16}', Time='{item.Time:yyy-MM-dd HH:mm:ss}' where Id = {item.ID}");
             }
             else
             {
-                sqls.Add($"update CANAPIDX2V8 set GCZ = '{item.GCZ}', GCZ2 = '{item.GCZ2}'  , YSZ16 = '{item.YSZ16}', Time='{item.Time:yyy-MM-dd HH:mm:ss}' where Id = {item.ID}");
+                sqls.Add($"update CANAPIDX2V10 set GCZ = '{item.GCZ}', GCZ2 = '{item.GCZ2}'  , YSZ16 = '{item.YSZ16}', Time='{item.Time:yyy-MM-dd HH:mm:ss}' where Id = {item.ID}");
             }
 
 

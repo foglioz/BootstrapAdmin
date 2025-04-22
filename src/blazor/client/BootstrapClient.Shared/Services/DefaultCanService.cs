@@ -670,6 +670,24 @@ class DefaultCanService : ICanService, IDisposable
                         });
 
                     }
+                    else if (fsid == "10")
+                    {
+
+                        _log1.SaveAsync(new Can11v1Entity()//存储返回数据
+                        {
+                            TIME = DateTime.Now,
+                            YID = item.ID,
+                            ZLDH = item.ZLDH,
+                            ZLMC = item.ZLMC,
+                            CANJK = $"{entry.CANMC} {entry.CANIP}:{entry.CANPORT}",
+                            ZLZB = $"返回指令：",
+                            FHZ = message,
+                            FHCD = item.FHCD,
+                            XYID = item.XYBH,
+                            YHID = $"1"//获取发送用户id
+                        });
+
+                    }
                     else
                     {
                         _log1.SaveAsync(new Can11v1Entity()//存储返回数据
@@ -1725,7 +1743,6 @@ class DefaultCanService : ICanService, IDisposable
                 Canlog5v10Entity log = new();
 
                 log.APID_00F0 = $"F0";
-
                 log.DhDl = Can8v10Items[1].GCZ;
                 log.W0W1 = Can8v10Items[2].GCZ;
                 log.W2W3 = Can8v10Items[3].GCZ;
@@ -1737,56 +1754,64 @@ class DefaultCanService : ICanService, IDisposable
                 log.W14W15 = Can8v10Items[9].GCZ;
                 log.W16 = Can8v10Items[10].GCZ;
                 log.W17W18 = Can8v10Items[11].GCZ;
-                log.W19 = Can8v10Items[12].GCZ;
-                log.W20_b7654 = Can8v10Items[13].GCZ;
-                log.W20_b3 = Can8v10Items[14].GCZ;
-                log.W20_b2 = Can8v10Items[15].GCZ;
-                log.W20_b10 = Can8v10Items[16].GCZ;
-                log.W21 = Can8v10Items[17].GCZ;
-                log.W22W23 = Can8v10Items[18].GCZ;
-                log.W24W25 = Can8v10Items[19].GCZ;
-                log.W26W27 = Can8v10Items[20].GCZ;
-                log.W28W29 = Can8v10Items[21].GCZ;
-                log.W30W31 = Can8v10Items[22].GCZ;
-                log.W32W33 = Can8v10Items[23].GCZ;
-                log.W34W35 = Can8v10Items[24].GCZ;
-                log.W36W37 = Can8v10Items[25].GCZ;
-                log.W38W39W40 = Can8v10Items[26].GCZ;
-                log.W41W42 = Can8v10Items[27].GCZ;
-                log.W43 = Can8v10Items[28].GCZ;
-                log.W44W45W46 = Can8v10Items[29].GCZ;
-                log.W47W48 = Can8v10Items[30].GCZ;
-                log.W49 = Can8v10Items[31].GCZ;
-                log.W50W51W52 = Can8v10Items[32].GCZ;
-                log.W53W54 = Can8v10Items[33].GCZ;
-                log.W55 = Can8v10Items[34].GCZ;
-                log.W56W57W58 = Can8v10Items[35].GCZ;
-                log.W59W60 = Can8v10Items[36].GCZ;
-                log.W61 = Can8v10Items[37].GCZ;
-                log.W62W63W64 = Can8v10Items[38].GCZ;
-                log.W65W66 = Can8v10Items[39].GCZ;
-                log.W67 = Can8v10Items[40].GCZ;
-                log.W68W69W70 = Can8v10Items[41].GCZ;
-                log.W71W72 = Can8v10Items[42].GCZ;
-                log.W73 = Can8v10Items[43].GCZ;
-                log.W74W75W76 = Can8v10Items[44].GCZ;
-                log.W77W78 = Can8v10Items[45].GCZ;
-                log.W79 = Can8v10Items[46].GCZ;
-                log.W80W81W82 = Can8v10Items[47].GCZ;
-                log.W83W84 = Can8v10Items[48].GCZ;
-                log.W85 = Can8v10Items[49].GCZ;
-                log.W86W87 = Can8v10Items[50].GCZ;
-                log.W88W89 = Can8v10Items[51].GCZ;
-                log.W90W91 = Can8v10Items[52].GCZ;
-                log.W92W93 = Can8v10Items[53].GCZ;
-                log.W94W95 = Can8v10Items[54].GCZ;
-                log.W96W97 = Can8v10Items[55].GCZ;
-                log.W98W99 = Can8v10Items[56].GCZ;
-                log.W100W101 = Can8v10Items[57].GCZ;
-                log.W102W103 = Can8v10Items[58].GCZ;
-                log.W104W105 = Can8v10Items[59].GCZ;
-                log.W106W107W108W109W110W111W112W113W114W115W116W117W118W119W120W121W122W123 = Can8v10Items[60].GCZ;
-                log.SUM = Can8v10Items[61].GCZ;
+                log.W19_b7654 = Can8v10Items[12].GCZ;
+                log.W19_b3 = Can8v10Items[13].GCZ;
+                log.W19_b2 = Can8v10Items[14].GCZ;
+                log.W19_b10 = Can8v10Items[15].GCZ;
+                log.W20W21 = Can8v10Items[16].GCZ;
+                log.W22W23 = Can8v10Items[17].GCZ;
+                log.W24W25 = Can8v10Items[18].GCZ;
+                log.W26W27 = Can8v10Items[19].GCZ;
+                log.W28W29 = Can8v10Items[20].GCZ;
+                log.W30W31 = Can8v10Items[21].GCZ;
+                log.W32W33 = Can8v10Items[22].GCZ;
+                log.W34W35 = Can8v10Items[23].GCZ;
+                log.W36W37 = Can8v10Items[24].GCZ;
+                log.W38W39 = Can8v10Items[25].GCZ;
+                log.W40W41 = Can8v10Items[26].GCZ;
+                log.W42W43 = Can8v10Items[27].GCZ;
+                log.W44W45 = Can8v10Items[28].GCZ;
+                log.W46W47 = Can8v10Items[29].GCZ;
+                log.W48W49 = Can8v10Items[30].GCZ;
+                log.W50W51 = Can8v10Items[31].GCZ;
+                log.W52W53 = Can8v10Items[32].GCZ;
+                log.W54W55 = Can8v10Items[33].GCZ;
+                log.W56W57 = Can8v10Items[34].GCZ;
+                log.W58W59 = Can8v10Items[35].GCZ;
+                log.W60W61 = Can8v10Items[36].GCZ;
+                log.W62W63 = Can8v10Items[37].GCZ;
+                log.W64W65 = Can8v10Items[38].GCZ;
+                log.W66W67 = Can8v10Items[39].GCZ;
+                log.W68W69 = Can8v10Items[40].GCZ;
+                log.W70W71 = Can8v10Items[41].GCZ;
+                log.W72W73 = Can8v10Items[42].GCZ;
+                log.W74W75 = Can8v10Items[43].GCZ;
+                log.W76W77 = Can8v10Items[44].GCZ;
+                log.W78W79 = Can8v10Items[45].GCZ;
+                log.W80W81 = Can8v10Items[46].GCZ;
+                log.W82W83 = Can8v10Items[47].GCZ;
+                log.W84W85 = Can8v10Items[48].GCZ;
+                log.W86W87 = Can8v10Items[49].GCZ;
+                log.W88W89 = Can8v10Items[50].GCZ;
+                log.W90W91 = Can8v10Items[51].GCZ;
+                log.W92W93 = Can8v10Items[52].GCZ;
+                log.W94W95 = Can8v10Items[53].GCZ;
+                log.W96W97 = Can8v10Items[54].GCZ;
+                log.W98W99 = Can8v10Items[55].GCZ;
+                log.W100W101 = Can8v10Items[56].GCZ;
+                log.W102W103 = Can8v10Items[57].GCZ;
+                log.W104W105 = Can8v10Items[58].GCZ;
+                log.W106W107 = Can8v10Items[59].GCZ;
+                log.W108W109 = Can8v10Items[60].GCZ;
+                log.W110W111 = Can8v10Items[61].GCZ;
+                log.W112W113 = Can8v10Items[62].GCZ;
+                log.W114W115 = Can8v10Items[63].GCZ;
+                log.W116W117 = Can8v10Items[64].GCZ;
+                log.W118W119 = Can8v10Items[65].GCZ;
+                log.W120W121 = Can8v10Items[66].GCZ;
+                log.W122W123 = Can8v10Items[67].GCZ;
+                log.SUM = Can8v10Items[68].GCZ;
+
 
 
 
@@ -2222,8 +2247,9 @@ class DefaultCanService : ICanService, IDisposable
                     log.TMT016_b1 = Can1v9Items[38].GCZ;
                     log.TMT016_b0 = Can1v9Items[39].GCZ;
                     log.TMT017 = Can1v9Items[40].GCZ;
-                    log.TMT019 = Can1v9Items[41].GCZ;
-                    log.TMT018 = Can1v9Items[42].GCZ;
+                    log.TMT018 = Can1v9Items[41].GCZ;
+                    log.TMT019 = Can1v9Items[42].GCZ;
+
                     log.TMT020_b7 = Can1v9Items[43].GCZ;
                     log.TMT020_b6 = Can1v9Items[44].GCZ;
                     log.TMT020_b5 = Can1v9Items[45].GCZ;
@@ -2320,8 +2346,8 @@ class DefaultCanService : ICanService, IDisposable
                     log.TMT016_b1DEC = Can1v9Items[38].YSZ10;
                     log.TMT016_b0DEC = Can1v9Items[39].YSZ10;
                     log.TMT017DEC = Can1v9Items[40].YSZ10;
-                    log.TMT019DEC = Can1v9Items[41].YSZ10;
-                    log.TMT018DEC = Can1v9Items[42].YSZ10;
+                    log.TMT018DEC = Can1v9Items[41].YSZ10;
+                    log.TMT019DEC = Can1v9Items[42].YSZ10;
                     log.TMT020_b7DEC = Can1v9Items[43].YSZ10;
                     log.TMT020_b6DEC = Can1v9Items[44].YSZ10;
                     log.TMT020_b5DEC = Can1v9Items[45].YSZ10;
