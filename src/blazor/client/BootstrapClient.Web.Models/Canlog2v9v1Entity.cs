@@ -574,6 +574,19 @@ public class Canlog2v9v1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
+    [Display(Name = "软件版本号")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT128 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "校验和")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT133 { get; set; }
+
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
     [Display(Name = "应用过程标识")]
     [AutoGenerateColumn(Sortable = true)]
     public decimal? APID_00C4DEC { get; set; }
@@ -1115,7 +1128,18 @@ public class Canlog2v9v1Entity
 
 
 
-
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "软件版本号")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT128DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "校验和")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMT133DEC { get; set; }
 
 
 

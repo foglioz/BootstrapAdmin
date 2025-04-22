@@ -28,6 +28,12 @@
     <Content Update="Components\Can14v3Search.razor">
       <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
     </Content>
+    <Content Update="Components\Can1v10Search.razor">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+    </Content>
+    <Content Update="Components\Canlog1v10Search.razor">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+    </Content>
     <Content Update="Components\Canlog4v8Search.razor">
       <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
     </Content>
