@@ -392,18 +392,70 @@ public class Canlog5v10Entity
     [Display(Name = "阴极切换累计点火时长")]
     [AutoGenerateColumn(Sortable = true)]
     public string? W104W105 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "备用位")]
+
+   
+/// <summary>
+ /// 获得/设置 Name
+ /// </summary>
+ [Display(Name = "管路排气预处理时间")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W106W107W108W109W110W111W112W113W114W115W116W117W118W119W120W121W122W123 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "校验和")]
+    public string? W106W107 { get; set; }
+
+   /// <summary>
+ /// 获得/设置 Name
+ /// </summary>
+ [Display(Name = "比例阀输出电流上限阈值")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? W108W109 { get; set; }
+/// <summary>
+ /// 获得/设置 Name
+ /// </summary>
+ [Display(Name = "阴极激活 - 点火等待时间")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? W110W111 { get; set; }
+/// <summary>
+ /// 获得/设置 Name
+ /// </summary>
+ [Display(Name = "备用位")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? W112W113 { get; set; }
+/// <summary>
+ /// 获得/设置 Name
+ /// </summary>
+ [Display(Name = "备用位")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? W114W115 { get; set; }
+/// <summary>
+ /// 获得/设置 Name
+ /// </summary>
+ [Display(Name = "备用位")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? W116W117 { get; set; }
+/// <summary>
+ /// 获得/设置 Name
+ /// </summary>
+ [Display(Name = "备用位")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? W118W119 { get; set; }
+/// <summary>
+ /// 获得/设置 Name
+ /// </summary>
+ [Display(Name = "备用位")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? W120W121 { get; set; }
+/// <summary>
+ /// 获得/设置 Name
+ /// </summary>
+ [Display(Name = "备用位")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? W122W123 { get; set; }
+/// <summary>
+ /// 获得/设置 Name
+ /// </summary>
+ [Display(Name = "校验和")]
     [AutoGenerateColumn(Sortable = true)]
     public string? SUM { get; set; }
+
 
 
 

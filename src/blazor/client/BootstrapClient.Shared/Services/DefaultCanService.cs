@@ -1832,8 +1832,17 @@ class DefaultCanService : ICanService, IDisposable
                 log.W100W101 = Can8v10Items[57].GCZ;
                 log.W102W103 = Can8v10Items[58].GCZ;
                 log.W104W105 = Can8v10Items[59].GCZ;
-                log.W106W107W108W109W110W111W112W113W114W115W116W117W118W119W120W121W122W123 = Can8v10Items[60].GCZ;
-                log.SUM = Can8v10Items[61].GCZ;
+                log.W106W107 = Can8v10Items[60].GCZ;
+                log.W108W109 = Can8v10Items[61].GCZ;
+                log.W110W111 = Can8v10Items[62].GCZ;
+                log.W112W113 = Can8v10Items[63].GCZ;
+                log.W114W115 = Can8v10Items[64].GCZ;
+                log.W116W117 = Can8v10Items[65].GCZ;
+                log.W118W119 = Can8v10Items[66].GCZ;
+                log.W120W121 = Can8v10Items[67].GCZ;
+                log.W122W123 = Can8v10Items[68].GCZ;
+                log.SUM = Can8v10Items[69].GCZ;
+
 
 
 
