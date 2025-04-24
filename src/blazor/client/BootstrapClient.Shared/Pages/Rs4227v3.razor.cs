@@ -591,19 +591,19 @@ public partial class Rs4227v3
             //根据返回数据 需要取两位来判断
             var resultString = MessageHelper.ConvertToString(result.ToArray());
             var resultMessage = "";
-            if (resultString.Substring(10, 2) == "00")
+            if (resultString.Substring(20, 2) == "00")
             {
                 // 正常
                 resultMessage = "正常";
                 _updateDone = true;
 
             }
-            else if (resultString.Substring(10, 2) == "11")
+            else if (resultString.Substring(20, 2) == "11")
             {
                 //重构中
                 resultMessage = "重构中";
             }
-            else if (resultString.Substring(10, 2) == "FF")
+            else if (resultString.Substring(20, 2) == "FF")
             {
                 // 异常
                 resultMessage = "异常";
@@ -631,13 +631,13 @@ public partial class Rs4227v3
             });
 
             var resultString = MessageHelper.ConvertToString(result.ToArray());
-            if (resultString.Substring(10, 2) == "00")
+            if (resultString.Substring(20, 2) == "00")
             {
                 // 正常
                 _queryResult = "正常";
                 _checkQuery = true;
             }
-            else if (resultString.Substring(10, 2) == "FF")
+            else if (resultString.Substring(20, 2) == "FF")
             {
                 // 异常
                 _queryResult = "异常";
@@ -819,10 +819,13 @@ public partial class Rs4227v3
                 return i.Length == 13 ? 13 : -1;
             });
 
+
             if (result.ElementAt(10) == 0)
             {
                 // 更新成功
                 ret = true;
+                var resultString = MessageHelper.ConvertToString(result.ToArray());
+                _bundleItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 升级数据包第{countfh} 包    该数据包长度：{countcd}   返回数据：{resultString} 更新成功" });
             }
         }
         return ret;

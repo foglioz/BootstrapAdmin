@@ -47,93 +47,99 @@ public class Canlog5v10Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "流量固定开环输出稳定时间")]
+    [Display(Name = "上注电磁阀开启时间")]
     [AutoGenerateColumn(Sortable = true)]
     public string? W0W1 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "上注阳极开启时间（推力器启动固定时长）")]
+    [Display(Name = "上注阳极开启时间")]
     [AutoGenerateColumn(Sortable = true)]
     public string? W2W3 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "阳极电流闭环前的开环时间")]
+    [Display(Name = "预留")]
     [AutoGenerateColumn(Sortable = true)]
     public string? W4W5 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "上注阴极开启时间（阴极点火加电时间）")]
+    [Display(Name = "上注阴极开启时间")]
     [AutoGenerateColumn(Sortable = true)]
     public string? W6W7 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "阴极激活点火长上限")]
+    [Display(Name = "上注阳极电压档位")]
     [AutoGenerateColumn(Sortable = true)]
     public string? W8W9 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "阳极电流闭环的控制量修正系数")]
+    [Display(Name = "上注点火加热电源最大档位")]
     [AutoGenerateColumn(Sortable = true)]
     public string? W10W11 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "阴极点火成功电流判断成功阈值")]
+    [Display(Name = "上注阴极电流阈值")]
     [AutoGenerateColumn(Sortable = true)]
     public string? W12W13 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "阳极点火成功电流判断成功阈值")]
+    [Display(Name = "上注阳极电流阈值")]
     [AutoGenerateColumn(Sortable = true)]
     public string? W14W15 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "阴极自持使能开关（阴极触持自主关闭）")]
+    [Display(Name = "阴极自持使能开关")]
     [AutoGenerateColumn(Sortable = true)]
     public string? W16 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "阳极电流告警上限（阳极电流上限值）")]
+    [Display(Name = "阳极电流告警上限")]
     [AutoGenerateColumn(Sortable = true)]
     public string? W17W18 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
+    [Display(Name = "阴极自持时间")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? W19 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
     [Display(Name = " >> 预留")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W19_b7654 { get; set; }
+    public string? W20_b7654 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 阳极状态")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W19_b3 { get; set; }
+    public string? W20_b3 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 阴极状态")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W19_b2 { get; set; }
+    public string? W20_b2 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = " >> 加热状态")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W19_b10 { get; set; }
+    public string? W20_b10 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
     [Display(Name = "开环初期阶段流量校正系数")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W20W21 { get; set; }
+    public string? W21 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
@@ -185,193 +191,193 @@ public class Canlog5v10Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "阴极激活1阶段加热时间")]
+    [Display(Name = "加热电压K")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W38W39 { get; set; }
+    public string? W38W39W40 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "阴极激活2阶段加热时间")]
+    [Display(Name = "加热电压B")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W40W41 { get; set; }
+    public string? W41W42 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "阴极激活3阶段加热时间")]
+    [Display(Name = "加热电压B符号位")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W42W43 { get; set; }
+    public string? W43 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "阴极激活4阶段加热时间")]
+    [Display(Name = "加热电流K")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W44W45 { get; set; }
+    public string? W44W45W46 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "阴极激活5阶段加热时间")]
+    [Display(Name = "加热电流B")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W46W47 { get; set; }
+    public string? W47W48 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "阴极激活6阶段加热时间")]
+    [Display(Name = "加热电流B符号位")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W48W49 { get; set; }
+    public string? W49 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "阴极激活1阶段加热电流")]
+    [Display(Name = "阴极电压K")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W50W51 { get; set; }
+    public string? W50W51W52 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "阴极激活2阶段加热电流")]
+    [Display(Name = "阴极电压B")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W52W53 { get; set; }
+    public string? W53W54 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "阴极激活3阶段加热电流")]
+    [Display(Name = "阴极电压B符号位")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W54W55 { get; set; }
+    public string? W55 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "阴极激活4阶段加热电流")]
+    [Display(Name = "阴极电流K")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W56W57 { get; set; }
+    public string? W56W57W58 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "阴极激活5阶段加热电流")]
+    [Display(Name = "阴极电流B")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W58W59 { get; set; }
+    public string? W59W60 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "阴极激活6阶段加热电流")]
+    [Display(Name = "阴极电流B符号位")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W60W61 { get; set; }
+    public string? W61 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "双极减压调整时间")]
+    [Display(Name = "阳极电压K")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W62W63 { get; set; }
+    public string? W62W63W64 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "系统总功率上限")]
+    [Display(Name = "阳极电压B")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W64W65 { get; set; }
+    public string? W65W66 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "阴极点火电压故障电压判据")]
+    [Display(Name = "阳极电压B符号位")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W66W67 { get; set; }
+    public string? W67 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "比例阀控制限幅电流")]
+    [Display(Name = "阳极电流K")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W68W69 { get; set; }
+    public string? W68W69W70 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "目标流量控制误差值")]
+    [Display(Name = "阳极电流B")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W70W71 { get; set; }
+    public string? W71W72 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "励磁电流下限值")]
+    [Display(Name = "阳极电流B符号位")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W72W73 { get; set; }
+    public string? W73 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "阳极点火电流异常下限")]
+    [Display(Name = "高压传感器K")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W74W75 { get; set; }
+    public string? W74W75W76 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "压传失配阈值")]
+    [Display(Name = "高压传感器B")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W76W77 { get; set; }
+    public string? W77W78 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "流量 - 电压标定斜率b")]
+    [Display(Name = "高压传感器B符号位")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W78W79 { get; set; }
+    public string? W79 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "流量 - 电压标定截距a")]
+    [Display(Name = "低压传感器K")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W80W81 { get; set; }
+    public string? W80W81W82 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "阳极电流 - 流量标定斜率b")]
+    [Display(Name = "低压传感器B")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W82W83 { get; set; }
+    public string? W83W84 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "阳极电流 - 流量标定截距a")]
+    [Display(Name = "低压传感器B符号位")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W84W85 { get; set; }
+    public string? W85 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "PID比例常数")]
+    [Display(Name = "加热电源电压")]
     [AutoGenerateColumn(Sortable = true)]
     public string? W86W87 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "PID积分常数")]
+    [Display(Name = "加热电源电流")]
     [AutoGenerateColumn(Sortable = true)]
     public string? W88W89 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "PID微分常数")]
+    [Display(Name = "阴极电源电压")]
     [AutoGenerateColumn(Sortable = true)]
     public string? W90W91 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "PID流量控制死区门限")]
+    [Display(Name = "阴极电源电流")]
     [AutoGenerateColumn(Sortable = true)]
     public string? W92W93 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "ADRC观测器极点配置距离")]
+    [Display(Name = "阳极电源电压")]
     [AutoGenerateColumn(Sortable = true)]
     public string? W94W95 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "ADRC扰动补偿")]
+    [Display(Name = "阳极电源电流")]
     [AutoGenerateColumn(Sortable = true)]
     public string? W96W97 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "PID动态控制误差限幅")]
+    [Display(Name = "高压传感器(压传P1)")]
     [AutoGenerateColumn(Sortable = true)]
     public string? W98W99 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "PID稳态控制误差限幅")]
+    [Display(Name = "低压传感器(压传P2)")]
     [AutoGenerateColumn(Sortable = true)]
     public string? W100W101 { get; set; }
     /// <summary>
@@ -389,57 +395,9 @@ public class Canlog5v10Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "管路排气预处理时间")]
+    [Display(Name = "备用位")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? W106W107 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "比例阀输出电流上限阈值")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W108W109 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "阴极激活 - 点火等待时间")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W110W111 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "阳极点火时长上限")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W112W113 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "二次点火误差时间阈值")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W114W115 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "二次点火最大点火次数值")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W116W117 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "二次点火最大点火次数值")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W118W119 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "阳极流量控制时延周期数")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W120W121 { get; set; }
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "比例阀控制压力稳态误差系数")]
-    [AutoGenerateColumn(Sortable = true)]
-    public string? W122W123 { get; set; }
+    public string? W106W107W108W109W110W111W112W113W114W115W116W117W118W119W120W121W122W123 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>

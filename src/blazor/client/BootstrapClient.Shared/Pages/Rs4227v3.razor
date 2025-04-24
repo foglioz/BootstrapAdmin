@@ -135,6 +135,7 @@
                         <ButtonUpload TValue="string" IsMultiple="true" OnChange="@SaveToFile" OnDelete="@(fileName => Task.FromResult(true))" class="me-3"></ButtonUpload>
                     </div>
                 </GroupBox>
+                 <Console Items="_queryItems1" ShowAutoScroll="true" style="height: 234px; mt-3"></Console>
                 <div class="mt-3">
                     <Button Text="上一步" OnClickWithoutRender="OnClickPrev"></Button>
                     <Button Text="下一步" OnClickWithoutRender="OnClickNext" IsDisabled="@(!CanStep3)"></Button>

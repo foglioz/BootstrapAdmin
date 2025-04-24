@@ -526,31 +526,31 @@ public class Canlog1v10Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 电磁阀1驱动主份 / 备份")]
+    [Display(Name = " >> 电磁阀5使能/屏蔽")]
     [AutoGenerateColumn(Sortable = true)]
     public string? W42_b4 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 电磁阀2驱动主份 / 备份")]
+    [Display(Name = " >> 电磁阀1驱动主份/备份")]
     [AutoGenerateColumn(Sortable = true)]
     public string? W42_b3 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 电磁阀3驱动主份 / 备份")]
+    [Display(Name = " >> 电磁阀2驱动主份/备份")]
     [AutoGenerateColumn(Sortable = true)]
     public string? W42_b2 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> CAN通道编号")]
+    [Display(Name = " >> 电磁阀3驱动主份/备份")]
     [AutoGenerateColumn(Sortable = true)]
     public string? W42_b1 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 双CAN不通讯退出")]
+    [Display(Name = " >> 电磁阀5驱动主份/备份")]
     [AutoGenerateColumn(Sortable = true)]
     public string? W42_b0 { get; set; }
     /// <summary>
@@ -1186,31 +1186,31 @@ public class Canlog1v10Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 电磁阀1驱动主份 / 备份")]
+    [Display(Name = " >> 电磁阀5使能/屏蔽")]
     [AutoGenerateColumn(Sortable = true)]
     public string? W42_b4DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 电磁阀2驱动主份 / 备份")]
+    [Display(Name = " >> 电磁阀1驱动主份/备份")]
     [AutoGenerateColumn(Sortable = true)]
     public string? W42_b3DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 电磁阀3驱动主份 / 备份")]
+    [Display(Name = " >> 电磁阀2驱动主份/备份")]
     [AutoGenerateColumn(Sortable = true)]
     public string? W42_b2DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> CAN通道编号")]
+    [Display(Name = " >> 电磁阀3驱动主份/备份")]
     [AutoGenerateColumn(Sortable = true)]
     public string? W42_b1DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = " >> 双CAN不通讯退出")]
+    [Display(Name = ">> 电磁阀5驱动主份/备份")]
     [AutoGenerateColumn(Sortable = true)]
     public string? W42_b0DEC { get; set; }
     /// <summary>
