@@ -209,6 +209,11 @@ public class Rs4229v1Entity
     [AutoGenerateColumn(Sortable = true)]
     public string? RS422MODE { get; set; }
 
-
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "通讯协议编号")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? XYBH { get; set; }
 
 }

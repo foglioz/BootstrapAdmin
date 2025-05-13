@@ -146,7 +146,12 @@ public class Rs4229v1SearchModel : ITableSearchModel
     [Display(Name = "是否收藏")]
     [AutoGenerateColumn(Sortable = true)]
     public bool SFSC { get; set; }
-
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "协议编号")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? XYBH { get; set; }
 
 
 
@@ -187,7 +192,10 @@ public class Rs4229v1SearchModel : ITableSearchModel
         {
             ret.Add(new SearchFilterAction(nameof(Rs4229v1Entity.TypeD), TypeD));
         }
-
+        if (!string.IsNullOrEmpty(XYBH))
+        {
+            ret.Add(new SearchFilterAction(nameof(Can4v1Entity.XYBH), XYBH));
+        }
 
         return ret;
     }
@@ -203,7 +211,7 @@ public class Rs4229v1SearchModel : ITableSearchModel
         ZLMC = null;
         TypeH = null;
         TypeD = null;
-
+        XYBH = null;
 
     }
 }

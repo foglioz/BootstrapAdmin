@@ -31,165 +31,165 @@ public class Rs422log3v4Entity
     [AutoGenerateColumn(Sortable = true)]
     public DateTime Time { get; set; }
     /// <summary>
-  /// 获得/设置 Name
-  /// </summary>
-  [Display(Name = "应用过程标识")]
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "应用过程标识")]
     [AutoGenerateColumn(Sortable = true)]
     public string? APID_00C3 { get; set; }
-/// <summary>
-  /// 获得/设置 Name
-  /// </summary>
-  [Display(Name = "标识符")]
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "标识符")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TB001 { get; set; }
-/// <summary>
-  /// 获得/设置 Name
-  /// </summary>
-  [Display(Name = "版本号")]
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "版本号")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TB002 { get; set; }
-/// <summary>
-  /// 获得/设置 Name
-  /// </summary>
-  [Display(Name = "类型")]
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "类型")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TB003 { get; set; }
-/// <summary>
-  /// 获得/设置 Name
-  /// </summary>
-  [Display(Name = "副导头标识")]
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "副导头标识")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TB004 { get; set; }
-/// <summary>
-  /// 获得/设置 Name
-  /// </summary>
-  [Display(Name = "应用过程标识（APID）")]
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "应用过程标识（APID）")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TB005 { get; set; }
-/// <summary>
-  /// 获得/设置 Name
-  /// </summary>
-  [Display(Name = "分组标志")]
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "分组标志")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TB006 { get; set; }
-/// <summary>
-  /// 获得/设置 Name
-  /// </summary>
-  [Display(Name = "源包序列计数")]
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "源包序列计数")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TB007 { get; set; }
-/// <summary>
-  /// 获得/设置 Name
-  /// </summary>
-  [Display(Name = "数据域长度")]
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "数据域长度")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TB008 { get; set; }
-/// <summary>
-  /// 获得/设置 Name
-  /// </summary>
-  [Display(Name = "压传前后两拍超差门限")]
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "压传前后两拍超差门限")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT301 { get; set; }
-/// <summary>
-  /// 获得/设置 Name
-  /// </summary>
-  [Display(Name = "阳极电流前后两拍的电流超差极限值")]
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "阳极电流前后两拍的电流超差极限值")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT302 { get; set; }
-/// <summary>
-  /// 获得/设置 Name
-  /// </summary>
-  [Display(Name = "阳极稳态电压加载节拍数")]
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "阳极稳态电压加载节拍数")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT303 { get; set; }
-/// <summary>
-  /// 获得/设置 Name
-  /// </summary>
-  [Display(Name = "比例阀流量调节时间系数")]
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "比例阀流量调节时间系数")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT304 { get; set; }
-/// <summary>
-  /// 获得/设置 Name
-  /// </summary>
-  [Display(Name = "压传常值故障诊断时间限")]
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "压传常值故障诊断时间限")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT305 { get; set; }
-/// <summary>
-  /// 获得/设置 Name
-  /// </summary>
-  [Display(Name = "励磁电流误差阈值")]
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "励磁电流误差阈值")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT306 { get; set; }
-/// <summary>
-  /// 获得/设置 Name
-  /// </summary>
-  [Display(Name = "比例阀控制电流上限阈值")]
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "比例阀控制电流上限阈值")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT307 { get; set; }
-/// <summary>
-  /// 获得/设置 Name
-  /// </summary>
-  [Display(Name = "主阴极默认支路")]
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "主阴极默认支路")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT308 { get; set; }
-/// <summary>
-  /// 获得/设置 Name
-  /// </summary>
-  [Display(Name = "比例阀输出控制电流与回采电流误差系数")]
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "比例阀输出控制电流与回采电流误差系数")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT309 { get; set; }
-/// <summary>
-  /// 获得/设置 Name
-  /// </summary>
-  [Display(Name = "压力传感器最大测量范围")]
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "压力传感器最大测量范围")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT310 { get; set; }
-/// <summary>
-  /// 获得/设置 Name
-  /// </summary>
-  [Display(Name = "压力测量误差阈值")]
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "压力测量误差阈值")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT311 { get; set; }
-/// <summary>
-  /// 获得/设置 Name
-  /// </summary>
-  [Display(Name = "心跳信号周期时间(整秒)")]
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "心跳信号周期时间(整秒)")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT312 { get; set; }
-/// <summary>
-  /// 获得/设置 Name
-  /// </summary>
-  [Display(Name = "备阴极默认支路")]
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "备阴极默认支路")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT313 { get; set; }
-/// <summary>
-  /// 获得/设置 Name
-  /// </summary>
-  [Display(Name = "阳极电流变化率预警值")]
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "阳极电流变化率预警值")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT314 { get; set; }
-/// <summary>
-  /// 获得/设置 Name
-  /// </summary>
-  [Display(Name = "保留")]
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "比例阀开环控制电流")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT315 { get; set; }
-/// <summary>
-  /// 获得/设置 Name
-  /// </summary>
-  [Display(Name = "保留")]
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "保留")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT316 { get; set; }
-/// <summary>
-  /// 获得/设置 Name
-  /// </summary>
-  [Display(Name = "保留")]
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "保留")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT317 { get; set; }
-/// <summary>
-  /// 获得/设置 Name
-  /// </summary>
-  [Display(Name = "校验和")]
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "校验和")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT318 { get; set; }
 

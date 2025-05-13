@@ -1,34 +1,17 @@
 ﻿@using BootstrapClient.Web.Core
 @using BootstrapClient.Web.Shared.Components
 @page "/Can4v1"
-@inject IStringLocalizer<Can4v1> Localizer
 
-
-<Table TItem="BootstrapClient.DataAccess.Models.Can4v1Entity" IsPagination="true"  IsStriped="true" IsBordered="true" AutoRefreshInterval="2000" IsAutoRefresh="true"
-       CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" IsExtendButtonsInRowHeader="true" PageItemsSource="new int [] { 20,80,100,150 }"
-       ShowSearch="true" ShowAdvancedSearch="true" IsFixedHeader="true" ShowColumnList="true"  ShowExtendButtons="true" IsMultipleSelect="true"
-       ShowToolbar="true" ShowAddButton="true" ShowEditButton="true" ShowDeleteButton="true" OnDeleteAsync="OnDeleteAsync" OnSaveAsync="OnSaveAsync" OnQueryAsync="@OnQueryAsync" ShowExportButton="true" @ref="TableCan4v1">
+<Table TItem="BootstrapClient.DataAccess.Models.Can4v1Entity" IsPagination="true" IsStriped="true" IsBordered="true"
+       CustomerSearchModel="@CustomerSearchModel" AutoGenerateColumns="true" PageItemsSource="new int [] { 20, 40, 80,1000,20000,30000,40000}"
+       ShowSearch="true" ShowAdvancedSearch="true" IsFixedHeader="false" ShowColumnList="true" class="table-mesh" ShowExtendButtons="true" IsMultipleSelect="true"
+       ShowToolbar="true" ShowAddButton="true" ShowEditButton="true" ShowDeleteButton="true" OnSaveAsync="OnSaveAsync" OnQueryAsync="@OnQueryAsync" ShowExportButton="true" @ref="TableCan4v1">
     <CustomerSearchTemplate>
         @if (context is Can4v1SearchModel searchModel)
         {
             <Can4v1Search @bind-Value="@searchModel"></Can4v1Search>
         }
     </CustomerSearchTemplate>
-    <TableColumns>
-
-
-
-        <TableColumn @bind-Field="@context.ID" Visible="true" Text=@Localizer["TatelText1"]>
-        </TableColumn>
-        <TableColumn @bind-Field="@context.ZLDH" Visible="true" Text=@Localizer["TatelText2"]>
-        </TableColumn>
-     
-
-
-
-    </TableColumns>
-
-
     <ExportButtonDropdownTemplate>
         <DownloadDropdown Context="context" ExportExcelAsync="ExportExcelAsync" DownloadFileName="@FileName" />
     </ExportButtonDropdownTemplate>

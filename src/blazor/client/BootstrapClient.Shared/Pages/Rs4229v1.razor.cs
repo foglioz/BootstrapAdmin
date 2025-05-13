@@ -2,7 +2,6 @@
 // Licensed under the LGPL License, Version 3.0. See License.txt in the project root for license information.
 // Website: https://admin.blazor.zone
 
-using BootstrapBlazor.Components;
 using BootstrapClient.DataAccess.Models;
 using BootstrapClient.Web.Core;
 using PetaPoco;
@@ -21,6 +20,9 @@ public partial class Rs4229v1
     [NotNull]
     private ToastService? ToastService { get; set; }
 
+
+
+
     [Inject]
     [NotNull]
     private DownloadService? DownloadService { get; set; }
@@ -37,12 +39,6 @@ public partial class Rs4229v1
     [NotNull]
     private Table<Rs4229v1Entity>? TableRs4229v1 { get; set; }
 
-    private List<Rs4229v1Entity> _items = new();
-
-
-
-
-
     private Task<bool> OnSaveAsync(Rs4229v1Entity itema, ItemChangedType itemChangedType)
     {
         var ret = Rs4229v1Service.SaveAsync(itema);
@@ -53,7 +49,7 @@ public partial class Rs4229v1
     private Task<QueryData<Rs4229v1Entity>> OnQueryAsync(QueryPageOptions options)
     {
         // 拼接数据库查询条件
-        var sql = new Sql("SELECT * from Rs422ZLPZ");
+        var sql = new Sql("SELECT * from RS422ZLPZ");
         foreach (var searchs in options.CustomerSearches)
         {
             var f = searchs.GetFilterConditions();
@@ -92,44 +88,35 @@ public partial class Rs4229v1
         return Task.FromResult(ret);
     }
 
-    private Task ExportExcelAsync()
-    {
-        return Task.CompletedTask;
-    }
+
 
 
     private async Task ExportExcelAsync(ITableExportContext<Rs4229v1Entity> context)
     {
-        var sql = new Sql(" SELECT * from Rs422ZLPZ ");
+        var sql = new Sql(" SELECT * from RS422ZLPZ ");
 
         var options = context.BuildQueryPageOptions();
         foreach (var searchs in options.CustomerSearches)
         {
-            var filter = searchs.GetFilterConditions();
-            if (filter.Filters != null)
+            var f = searchs.GetFilterConditions();
+            if (f.FilterAction == FilterAction.GreaterThanOrEqual)
             {
-                foreach (var f in filter.Filters)
-                {
-                    if (f.FilterAction == FilterAction.GreaterThanOrEqual)
-                    {
-                        sql.Where($"{f.FieldKey} >= @0", f.FieldValue);
-                    }
-                    else if (f.FilterAction == FilterAction.Contains)
-                    {
-                        sql.Where($"{f.FieldKey} like @0", $"%{f.FieldValue}%");
-                    }
-                    else if (f.FilterAction == FilterAction.LessThanOrEqual)
-                    {
-                        sql.Where($"{f.FieldKey} <= @0", f.FieldValue);
-                    }
-                    else
-                    {
-                        sql.Where($"{f.FieldKey} = @0", f.FieldValue);
-                    }
-                }
+                sql.Where($"{f.FieldKey} >= @0", f.FieldValue);
+            }
+            else if (f.FilterAction == FilterAction.Contains)
+            {
+                sql.Where($"{f.FieldKey} like @0", $"%{f.FieldValue}%");
+            }
+            else if (f.FilterAction == FilterAction.LessThanOrEqual)
+            {
+                sql.Where($"{f.FieldKey} <= @0", f.FieldValue);
+            }
+            else
+            {
+                sql.Where($"{f.FieldKey} = @0", f.FieldValue);
             }
         }
-
+        sql.OrderBy($"ID ASC");
         var data = Rs4229v1Service.GetAll(sql);
         if (data != null)
         {
@@ -142,7 +129,7 @@ public partial class Rs4229v1
             };
             await ToastService.Show(option);
 
-            var ret = await ExcelExport.ExportAsync(data, TableRs4229v1.Columns, $"Rs422ZLPZ-{DateTime.Now:yyyyMMddHHmmss}.xlsx");
+            var ret = await ExcelExport.ExportExcelAsync(data, TableRs4229v1.Columns, $"RS422ZLPZ-{DateTime.Now:yyyyMMddHHmmss}.xlsx");
 
             option = new ToastOption
             {
@@ -160,37 +147,9 @@ public partial class Rs4229v1
 
 
 
-    private Task<bool> OnDeleteAsync(IEnumerable<Rs4229v1Entity> items)
-    {
-        var ret = Rs4229v1Service.DeleteAsync(items);
-        return Task.FromResult(ret);
-    }
 
 
-    private async Task ExportCsvAsync()
-    {
-        if (Data != null)
-        {
-            using var stream = new MemoryStream();
-            //await stream.WriteAsync(Encoding.GetEncoding("GB2312").GetBytes("序号 ,HZX工单号,真芯工单号,真芯单别,金蝶工单状态,真芯产品编码,真芯产品名称,HZX过站名称,HZX过站顺序,真芯采购单号,真芯工单数量,真芯采购数量,金蝶良品数,金蝶不良品数,金蝶良品率,金蝶不良品率,HZX实际投产数,HZX实际工单良品数,HZX实际工单良品率,HZX实际投产数ID,HZX实际投良品ID\r\n"));
-            foreach (var item in Data)
-
-
-            {
-                //await stream.WriteAsync(Encoding.GetEncoding("GB2312").GetBytes($" {item.ID},{item.HZXOrderNO},{item.SUB11},{item.SUB3},{item.FSTATUS},{item.ItemCode},{item.ItemName},{item.Station},{item.SXH},{item.CGDH1},{item.JHGDSL},{item.CGSL},{item.JDHGS},{item.JDBHGS},{item.JDHGRKLPL},{item.JDBHGRKLPL},{item.TCS},{item.GDLPS},{item.HZXHGL},{item.YGDIDTCS},{item.YGDIDLPS}\r\n"));
-            }
-            stream.Position = 0;
-            await DownloadService.DownloadFromStreamAsync($"Rs422ZLPZ-{DateTime.Now:yyyyMMddHHmmss}.csv", stream);
-            await ToastService.Information("文件下载", "下载成功");
-            stream.Close();
-        }
-        else
-        {
-            await ToastService.Information("文件下载", "请先查询数据");
-        }
-    }
-    private string FileName => $"Rs422ZLPZ-{DateTime.Now:yyyyMMddHHmmss}.xlsx";
-    private string FileNamecsv => $"Rs422ZLPZ-{DateTime.Now:yyyyMMddHHmmss}.csv";
+    private string FileName => $"RS422ZLPZ-{DateTime.Now:yyyyMMddHHmmss}.xlsx";
 
 }
 
