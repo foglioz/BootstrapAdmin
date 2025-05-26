@@ -290,6 +290,12 @@ public class Canlog1v9v1Entity
     [Display(Name = "触持电压")]
     [AutoGenerateColumn(Sortable = true)]
     public decimal? TMT018 { get; set; }
+
+
+
+
+
+
     /// <summary>
     /// 获得/设置 Name
     /// </summary>

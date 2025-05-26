@@ -1366,7 +1366,18 @@ public partial class Rs4222v3v1 : IDisposable
         }
 
 
+        else if (lname == "TMHEDTT2088DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH}&{Entity.CSMC}",
 
+                Data = data.Select(i => (object)i.TMHEDTT2088DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
 
 
 

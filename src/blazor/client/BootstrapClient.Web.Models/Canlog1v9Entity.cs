@@ -24,7 +24,6 @@ public class Canlog1v9Entity
     [AutoGenerateColumn(Sortable = true)]
     public string? ID { get; set; }
 
-
     /// <summary>
     /// 获得/设置 Name
     /// </summary>

@@ -30,6 +30,11 @@ public interface ICanlog1v9
     /// <param name="item"></param>
     /// <returns></returns>
     bool SaveAsync(Canlog1v9Entity item);
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <returns></returns>
+    bool DeleteAll();
 
 
 
@@ -43,7 +48,8 @@ public interface ICanlog1v9
     /// 
     /// </summary>
     /// <param name="count"></param>
-    /// <param name="itemslog1"></param>
+    /// <param name="items1v9"></param>
     /// <returns></returns>
-    bool TryTake(int count, out List<Canlog1v9Entity> itemslog1);
+    bool TryTake(int count, out List<Canlog1v9Entity> items1v9);
+
 }

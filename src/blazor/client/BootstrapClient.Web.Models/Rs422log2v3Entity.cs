@@ -598,15 +598,23 @@ public class Rs422log2v3Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "保留")]
+    [Display(Name = "标定是否允许")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMHEDTT2086 { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "校验和")]
+    [Display(Name = "保留")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMHEDTT2087 { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "校验和")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMHEDTT2088 { get; set; }
+
+
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
@@ -1174,15 +1182,21 @@ public class Rs422log2v3Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "保留")]
+    [Display(Name = "标定是否允许")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMHEDTT2086DEC { get; set; }
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "校验和")]
+    [Display(Name = "保留")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMHEDTT2087DEC { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
+    [Display(Name = "校验和")]
+    [AutoGenerateColumn(Sortable = true)]
+    public string? TMHEDTT2088DEC { get; set; }
 
 
 

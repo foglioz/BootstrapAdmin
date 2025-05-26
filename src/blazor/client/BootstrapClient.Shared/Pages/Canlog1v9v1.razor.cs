@@ -71,10 +71,10 @@ public partial class Canlog1v9v1
                 sql.Where($"{f.FieldKey} = @0", f.FieldValue);
             }
         }
+
         if (!string.IsNullOrEmpty(options.SortName))
         {
-            //sql.OrderBy($"{options.SortName} {options.SortOrder} ");
-            sql.OrderBy($"TIME ASC");
+            sql.OrderBy($"{options.SortName} {options.SortOrder}");
         }
         var items = Canlog1v9v1Service.GetItemsByPageIndex(options.PageIndex, options.PageItems, sql);
 
@@ -121,12 +121,8 @@ public partial class Canlog1v9v1
                 sql.Where($"{f.FieldKey} = @0", f.FieldValue);
             }
         }
-        if (!string.IsNullOrEmpty(options.SortName))
-        {
-            //sql.OrderBy($"{options.SortName} {options.SortOrder} ");
-            sql.OrderBy($"TIME ASC");
-        }
         sql.OrderBy($"TIME ASC");
+
         var data = Canlog1v9v1Service.GetAll(sql);
         if (data != null)
         {
@@ -139,7 +135,7 @@ public partial class Canlog1v9v1
             };
             await ToastService.Show(option);
 
-            var ret = await ExcelExport.ExportExcelAsync(data, TableCanlog1v9v1.Columns, $"CANAPIDQ9LOG-{DateTime.Now:yyyyMMddHHmmss}.xlsx");
+            var ret = await ExcelExport.ExportExcelAsync(data, TableCanlog1v9v1.Columns, $"CANAPIDQ5LOG-{DateTime.Now:yyyyMMddHHmmss}.xlsx");
 
             option = new ToastOption
             {
@@ -154,6 +150,8 @@ public partial class Canlog1v9v1
             await ToastService.Information("文件下载", "请先查询数据");
         }
     }
+
+
 
 
 

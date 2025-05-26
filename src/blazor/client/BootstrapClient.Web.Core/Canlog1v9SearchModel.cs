@@ -28,16 +28,19 @@ public class Canlog1v9SearchModel : ITableSearchModel
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "时间戳")]
+    [Display(Name = "应用过程标识")]
     [AutoGenerateColumn(Sortable = true)]
-    public DateTime TIME { get; set; }
+    public string? APID_00C0 { get; set; }
+
 
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "应用过程标识")]
+    [Display(Name = "时间戳")]
     [AutoGenerateColumn(Sortable = true)]
-    public string? APID_00C0 { get; set; }
+    public DateTimeRangeValue Time { get; set; }
+
+
 
 
 
@@ -58,13 +61,23 @@ public class Canlog1v9SearchModel : ITableSearchModel
     {
         var ret = new List<IFilterAction>();
 
-        if (!string.IsNullOrEmpty(APID_00C0))
+
+
+        if (!string.IsNullOrEmpty(ID))
         {
-            ret.Add(new SearchFilterAction(nameof(Canlog1v9Entity.APID_00C0), APID_00C0));
+            ret.Add(new SearchFilterAction(nameof(Canlog1v9Entity.ID), ID));
         }
 
 
+        if (Time.Start > DateTime.MinValue)
+        {
+            ret.Add(new SearchFilterAction(nameof(Canlog1v9Entity.Time), Time.Start, FilterAction.GreaterThanOrEqual));
+        }
 
+        if (Time.End > DateTime.MinValue)
+        {
+            ret.Add(new SearchFilterAction(nameof(Canlog1v9Entity.Time), Time.End, FilterAction.LessThanOrEqual));
+        }
 
         return ret;
     }
@@ -75,9 +88,14 @@ public class Canlog1v9SearchModel : ITableSearchModel
     /// <exception cref="NotImplementedException"></exception>
     public void Reset()
     {
+        ID = null;
 
-        APID_00C0 = null;
 
+        Time = new DateTimeRangeValue
+        {
+            Start = DateTime.Now.AddDays(-1),
+            End = DateTime.Now
+        };
 
 
     }

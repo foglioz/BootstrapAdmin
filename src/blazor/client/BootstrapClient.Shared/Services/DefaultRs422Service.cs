@@ -2864,6 +2864,7 @@ class DefaultRs422Service : IRs422Service, IDisposable
                 log.TMHEDTT2085 = Rs4222v3Items[93].GCZ;
                 log.TMHEDTT2086 = Rs4222v3Items[94].GCZ;
                 log.TMHEDTT2087 = Rs4222v3Items[95].GCZ;
+                log.TMHEDTT2088 = Rs4222v3Items[96].GCZ;
 
                 log.APID_00C1DEC = Rs4222v3Items[0].YSZ10;
                 log.TB001DEC = Rs4222v3Items[1].YSZ10;
@@ -2961,7 +2962,7 @@ class DefaultRs422Service : IRs422Service, IDisposable
                 log.TMHEDTT2085DEC = Rs4222v3Items[93].YSZ10;
                 log.TMHEDTT2086DEC = Rs4222v3Items[94].YSZ10;
                 log.TMHEDTT2087DEC = Rs4222v3Items[95].YSZ10;
-
+                log.TMHEDTT2088DEC = Rs4222v3Items[96].YSZ10;
 
 
 

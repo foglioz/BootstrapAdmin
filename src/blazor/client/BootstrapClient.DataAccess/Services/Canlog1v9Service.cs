@@ -16,7 +16,6 @@ internal class Canlog1v9Service : ICanlog1v9
     /// 
     /// </summary>
     private readonly BlockingCollection<Canlog1v9Entity> _logQueue = new(new ConcurrentQueue<Canlog1v9Entity>());
-
     /// <summary>
     /// 
     /// </summary>
@@ -52,36 +51,42 @@ internal class Canlog1v9Service : ICanlog1v9
         using var db = DBManager.CreateClient();
         return db.Fetch<Canlog1v9Entity>(sql);
     }
-
+    public bool DeleteAll()
+    {
+        using var db = DBManager.CreateClient();
+        db.Execute("TRUNCATE TABLE CANAPIDQ9LOG");
+        return true;
+    }
     public bool SaveAsync(Canlog1v9Entity item)
     {
-        return _logQueue.TryAdd(item);
+        using var db = DBManager.CreateClient();
+        db.Save(item);
+        return true;
     }
 
-    public bool TryTake(int count, out List<Canlog1v9Entity> itemslog1)
+    public bool TryTake(int count, out List<Canlog1v9Entity> itemslog1v9)
     {
-        itemslog1 = [];
-        while (itemslog1.Count < count)
+        itemslog1v9 = [];
+        while (itemslog1v9.Count < count)
         {
             if (_logQueue.TryTake(out var item))
             {
-                itemslog1.Add(item);
+                itemslog1v9.Add(item);
             }
             else
             {
                 break;
             }
         }
-        return itemslog1.Count > 0;
+        return itemslog1v9.Count > 0;
     }
-
 
     public bool SaveAsync1(Canlog1v9Entity items)
     {
-        
+
 
         using var db = DBManager.CreateClient();
-        db.Save(items);       
+        db.Save(items);
         return true;
     }
 

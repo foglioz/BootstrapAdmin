@@ -2278,8 +2278,8 @@ class DefaultCanService : ICanService, IDisposable
                     log.TMT016_b1 = Can1v9Items[38].GCZ;
                     log.TMT016_b0 = Can1v9Items[39].GCZ;
                     log.TMT017 = Can1v9Items[40].GCZ;
-                    log.TMT018 = Can1v9Items[41].GCZ;
-                    log.TMT019 = Can1v9Items[42].GCZ;
+                    log.TMT019 = Can1v9Items[41].GCZ;
+                    log.TMT018 = Can1v9Items[42].GCZ;
 
                     log.TMT020_b7 = Can1v9Items[43].GCZ;
                     log.TMT020_b6 = Can1v9Items[44].GCZ;
@@ -2377,8 +2377,8 @@ class DefaultCanService : ICanService, IDisposable
                     log.TMT016_b1DEC = Can1v9Items[38].YSZ10;
                     log.TMT016_b0DEC = Can1v9Items[39].YSZ10;
                     log.TMT017DEC = Can1v9Items[40].YSZ10;
-                    log.TMT018DEC = Can1v9Items[41].YSZ10;
-                    log.TMT019DEC = Can1v9Items[42].YSZ10;
+                    log.TMT019DEC = Can1v9Items[41].YSZ10;
+                    log.TMT018DEC = Can1v9Items[42].YSZ10;
                     log.TMT020_b7DEC = Can1v9Items[43].YSZ10;
                     log.TMT020_b6DEC = Can1v9Items[44].YSZ10;
                     log.TMT020_b5DEC = Can1v9Items[45].YSZ10;
