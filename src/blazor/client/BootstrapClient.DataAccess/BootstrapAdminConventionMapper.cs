@@ -186,6 +186,7 @@ class BootstrapAdminConventionMapper : ConventionMapper
             "Can12v8Entity" => "CANAPIDX4V8",
             "Can12v9Entity" => "CANAPIDX4V9",
             "Can12v10Entity" => "CANAPIDX4V10",
+            "Can12v11Entity" => "CANAPIDX4V11",
 
             "Can13v9Entity" => "CANAPIDX5V9",
 
@@ -210,7 +211,7 @@ class BootstrapAdminConventionMapper : ConventionMapper
             "Canlog1v9v1Entity" => "CANAPIDQ9LOG",
             "Canlog1v10Entity" => "CANAPIDQ10LOG",
             "Canlog1v10v1Entity" => "CANAPIDQ10LOG",
-
+            "Canlog1v11Entity" => "CANAPIDQ11LOG",
 
             "Canlog2Entity" => "CANAPIDSLOG",
             "Canlog2v1v1Entity" => "CANAPIDSLOG",
@@ -350,6 +351,7 @@ class BootstrapAdminConventionMapper : ConventionMapper
             "Cangddzcszrbt1v6Entity" => "CANGDDZCSZRBT6",
             "Cangddzcszrbt1v7Entity" => "CANGDDZCSZRBT7",
             "Cangddzcszrbt1v9Entity" => "CANGDDZCSZRBT9",
+            "Cangddzcszrbt1v11Entity" => "CANGDDZCSZRBT11",
 
 
             "Rs422gzpz1Entity" => "RS422GZPZ",
@@ -385,6 +387,7 @@ class BootstrapAdminConventionMapper : ConventionMapper
             "Rs4227v2Entity" => "RS422GDDZCSZRCD",
             "Rs4227v3Entity" => "RS422GDDZCSZRCD",
             "Rs4227v4Entity" => "RS422GDDZCSZRCD",
+            "Rs4227v5Entity" => "RS422GDDZCSZRCD",
 
             "Rs4229v1Entity" => "RS422ZLPZ",
             "Rs42211v1Entity" => "RS422LOG",

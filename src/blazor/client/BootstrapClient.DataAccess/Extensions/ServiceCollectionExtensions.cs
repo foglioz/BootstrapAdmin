@@ -195,6 +195,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<ICan12v9, Can12v9Service>();//CAN遥测查询4
         services.AddSingleton<ICan13v9, Can13v9Service>();//CANIIR滤波系数查询包
         services.AddSingleton<ICan12v10, Can12v10Service>();//CAN遥测查询4
+        services.AddSingleton<ICan12v11, Can12v11Service>();//CAN遥测查询4
 
         services.AddSingleton<ICan14v3, Can14v3Service>();//CE遥测查询包
 
@@ -217,6 +218,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<ICanlog1v9v1, Canlog1v9v1Service>();
         services.AddSingleton<ICanlog1v10, Canlog1v10Service>();
         services.AddSingleton<ICanlog1v10v1, Canlog1v10v1Service>();
+        services.AddSingleton<ICanlog1v11, Canlog1v11Service>();
 
 
         services.AddSingleton<ICanlog2, Canlog2Service>();
@@ -362,6 +364,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<ICangddzcszrbt1v6, Cangddzcszrbt1v6Service>();
         services.AddSingleton<ICangddzcszrbt1v7, Cangddzcszrbt1v7Service>();
         services.AddSingleton<ICangddzcszrbt1v9, Cangddzcszrbt1v9Service>();
+        services.AddSingleton<ICangddzcszrbt1v11, Cangddzcszrbt1v11Service>();
 
 
         services.AddSingleton<IRs422gzpz1, Rs422gzpz1Service>();
@@ -403,6 +406,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IRs4227v2, Rs4227v2Service>();
         services.AddSingleton<IRs4227v3, Rs4227v3Service>();
         services.AddSingleton<IRs4227v4, Rs4227v4Service>();
+        services.AddSingleton<IRs4227v5, Rs4227v5Service>();
 
 
         services.AddSingleton<IRs4229v1, Rs4229v1Service>();

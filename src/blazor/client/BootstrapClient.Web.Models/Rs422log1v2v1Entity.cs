@@ -299,7 +299,7 @@ public class Rs422log1v2v1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "支路与阴极组合不匹配")]
+    [Display(Name = "触持电源有效性标志")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT041 { get; set; }
     /// <summary>
@@ -431,7 +431,7 @@ public class Rs422log1v2v1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "电磁阀12V供电接通状态")]
+    [Display(Name = "黑盒使能/屏蔽")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT063 { get; set; }
     /// <summary>
@@ -575,7 +575,7 @@ public class Rs422log1v2v1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "保留")]
+    [Display(Name = "支路与阴极组合不匹配")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT087 { get; set; }
     /// <summary>
@@ -593,7 +593,7 @@ public class Rs422log1v2v1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "保留")]
+    [Display(Name = "PPCU母线过流")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TMT090 { get; set; }
     /// <summary>
@@ -881,7 +881,7 @@ public class Rs422log1v2v1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "支路与阴极组合不匹配")]
+    [Display(Name = "触持电源有效性标志")]
     [AutoGenerateColumn(Sortable = true)]
     public decimal? TMT041DEC { get; set; }
     /// <summary>
@@ -1013,7 +1013,7 @@ public class Rs422log1v2v1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "电磁阀12V供电接通状态")]
+    [Display(Name = "黑盒使能/屏蔽")]
     [AutoGenerateColumn(Sortable = true)]
     public decimal? TMT063DEC { get; set; }
     /// <summary>
@@ -1157,7 +1157,7 @@ public class Rs422log1v2v1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "保留")]
+    [Display(Name = "支路与阴极组合不匹配")]
     [AutoGenerateColumn(Sortable = true)]
     public decimal? TMT087DEC { get; set; }
     /// <summary>
@@ -1175,7 +1175,7 @@ public class Rs422log1v2v1Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
-    [Display(Name = "保留")]
+    [Display(Name = "PPCU母线过流")]
     [AutoGenerateColumn(Sortable = true)]
     public decimal? TMT090DEC { get; set; }
     /// <summary>

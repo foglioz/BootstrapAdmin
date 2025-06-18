@@ -521,6 +521,33 @@ public partial class Can3v1
                 //_value = message + " " + sumstring[0].ToUpper() + " " + sumstring[1].ToUpper();
                 _value = message;
             }
+            else if (xybh == "11")
+            {
+                var message = _currentItem.ZLCD + " 00 00 " + _currentItem.CANID + " " + _currentItem.ZLDM;
+
+                if (!string.IsNullOrEmpty(_currentItem.ZLSJ))
+                {
+                    message = $"{message} {_currentItem.ZLSJ}";
+                }
+
+                if (int.TryParse(_currentItem.ZLCD, out var length) && length < 8)
+                {
+                    var padding = new List<string>();
+                    for (int i = 0; i < 8 - length; i++)
+                    {
+                        padding.Add("00");
+                    }
+                    message = $"{message} {string.Join(" ", padding)}";
+                }
+
+                List<string> stringarry2 = MessageHelper.SplitHexString(message.Replace(" ", ""), 4);
+
+
+
+
+
+                _value = message;
+            }
             else
             {
                 var message = _currentItem.ZLCD + " 00 00 " + _currentItem.CANID + " " + _currentItem.ZLDM;
@@ -914,7 +941,24 @@ public partial class Can3v1
                     //_value = message + " " + sumstring[0].ToUpper() + " " + sumstring[1].ToUpper();
                     _value = message;
                 }
+                else if (xybh == "11")
+                {
+                    var ljcs = Convert.ToString(_currentItem.ZLLJCS, 16).PadLeft(3, '0');
+                    List<string> segs = MessageHelper.SplitHexString($"{_currentItem.ZLBBS}{ljcs}", 2);
+                    ljcs = string.Join(" ", segs);
+                    var message = "08" + " 00 00 " + _currentItem.CANFHID1 + " " + _currentItem.ZLFHZCD + " " + _currentItem.APID + " " + ljcs + " " + _currentItem.ZLBCD + " 08" + " 00 00 " + _currentItem.CANFHID3 + " " + _currentItem.ZLDM + " " + zlsj;
+                    //需要检验的字符串
+                    var messagejyh = _currentItem.APID + " " + ljcs + " " + _currentItem.ZLBCD + " " + _currentItem.ZLDM + " " + zlsj;
 
+                    // 计算 messagejyh 的 CRC16 值
+                    var data = MessageHelper.ConvertFromHexString(messagejyh);
+                    var crc = MessageHelper.CRC16(data, data.Length);
+
+                    // 10 进制 crc 转换成 hex 字符串
+                    var sum = string.Join(" ", MessageHelper.SplitHexString(crc.ToString("X2"), 2));
+
+                    _value = message + " " + sum;
+                }
 
 
                 else

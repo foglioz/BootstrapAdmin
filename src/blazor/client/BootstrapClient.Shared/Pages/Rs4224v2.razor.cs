@@ -261,8 +261,8 @@ public partial class Rs4224v2
                             var topdata = fhzall[0..11];
                             var len = fhzall[11..17];
                             var appid = fhzall[18..23];
-                            var data = fhzall[23..630];
-                            var jyh = fhzall[630..];
+                            var data = fhzall[23..635];
+                            var jyh = fhzall[635..];
                             ////根据分组继续拆分
 
                             message += $"<div class=\"msg-send\">包主导头：{topdata}  </div>  <div class=\"msg-send\"> 包数据位长度：{len}</div> <div class=\"msg-send\"> 数据包标识：{appid}</div>   <div class=\"msg-send\">  数据位：{data} </div>   <div class=\"msg-send\"> 包校验和：{jyh} </div>";

@@ -1,0 +1,86 @@
+﻿.main {
+    display: flex;
+}
+
+.main-left {
+    width: 512px;
+}
+
+    .main-left ::deep .card-body {
+        height: calc(100vh - 202px);
+        overflow: auto;
+    }
+
+.main-right {
+    margin-left: .5rem;
+    flex: 1;
+}
+
+    .main-right ::deep .btn {
+        white-space: nowrap;
+    }
+
+    .main-right ::deep .console {
+        flex: 1;
+    }
+
+    .main-right ::deep .console-window {
+        height: 234px;
+    }
+
+.can-item {
+    cursor: pointer;
+    border-radius: var(--bs-border-radius);
+    padding: 4px 12px;
+    display: flex;
+    align-items: center;
+}
+
+    .can-item.active {
+        background-color: #409eff;
+    }
+
+    .can-item:hover {
+        background-color: #409eff;
+    }
+
+    .can-item:not(:first-child) {
+        margin-top: .125rem;
+    }
+
+    .can-item .can-item-title {
+        white-space: nowrap;
+        flex-basis: 90px;
+    }
+
+    .can-item .can-item-zl {
+        white-space: nowrap;
+        flex: 1;
+    }
+
+    .can-item ::deep .light {
+        --bb-light-width: 6px;
+    }
+
+    .can-item > i {
+        margin-right: .5rem;
+    }
+
+.form-label {
+    --bb-row-label-width: 180px;
+}
+
+.row-online ::deep .form-label,
+.row-online ::deep [data-bs-toggle="tooltip"] {
+    padding: 0;
+    width: auto;
+    margin-right: 1rem;
+}
+
+.row-online.form-inline ::deep .form-label + * {
+    flex: 0;
+}
+
+::deep .step-body {
+    margin-top: 1rem;
+}
