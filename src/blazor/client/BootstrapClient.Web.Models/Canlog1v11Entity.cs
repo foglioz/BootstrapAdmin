@@ -26,6 +26,12 @@ public class Canlog1v11Entity
     /// <summary>
     /// 获得/设置 Name
     /// </summary>
+    [Display(Name = "时间戳")]
+    [AutoGenerateColumn(Sortable = true)]
+    public DateTime Time { get; set; }
+    /// <summary>
+    /// 获得/设置 Name
+    /// </summary>
     [Display(Name = "应用过程标识")]
     [AutoGenerateColumn(Sortable = true)]
     public string? TAPID_0100 { get; set; }
@@ -927,12 +933,7 @@ public class Canlog1v11Entity
 
 
 
-    /// <summary>
-    /// 获得/设置 Name
-    /// </summary>
-    [Display(Name = "时间戳")]
-    [AutoGenerateColumn(Sortable = true)]
-    public DateTime Time { get; set; }
+
 
 
 }

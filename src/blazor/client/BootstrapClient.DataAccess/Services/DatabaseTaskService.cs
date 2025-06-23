@@ -20,7 +20,7 @@ class DatabaseTaskService(IDBManager dbManager, ICan11v1 can11V1, ICanlog1 canlo
     ICanlog1v8 canlog1v8,
     ICanlog1v10 canlog1v10,
     ICanlog1v11 canlog1v11,
-
+     ICanlog2v11 canlog2v11,
 
     ICanyjdhsjlog canyjdhsjlog
 
@@ -105,6 +105,11 @@ class DatabaseTaskService(IDBManager dbManager, ICan11v1 can11V1, ICanlog1 canlo
                 {
                     using var db = dbManager.CreateClient();
                     db.InsertBatch(items1v11);
+                }
+                else if (canlog2v11.TryTake(10, out List<Canlog2v11Entity> items2v11))
+                {
+                    using var db = dbManager.CreateClient();
+                    db.InsertBatch(items2v11);
                 }
 
                 await Task.Delay(1000, cancellationToken);

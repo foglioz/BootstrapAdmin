@@ -134,6 +134,7 @@ class BootstrapAdminConventionMapper : ConventionMapper
             "Can3v1Entity" => "CANZLPZ",
             "Can3v2Entity" => "CANGDDZCSZRCD",
             "Can3v3Entity" => "CANGDDZCSZRCD",
+            "Can3v4Entity" => "CANGDDZCSZRCD",
             "Canlanpz1Entity" => "CANLANPZ",
             "Can4v1Entity" => "CANZLPZ",
             "Can5v1Entity" => "CANSJZ2",
@@ -223,6 +224,7 @@ class BootstrapAdminConventionMapper : ConventionMapper
             "Canlog2v7v1Entity" => "CANAPIDS7LOG",
             "Canlog2v9Entity" => "CANAPIDS9LOG",
             "Canlog2v9v1Entity" => "CANAPIDS9LOG",
+            "Canlog2v11Entity" => "CANAPIDS11LOG",
 
             "Canlog3Entity" => "CANAPIDPQLOG",
             "Canlog3v2Entity" => "CANAPIDPQ2LOG",
@@ -239,6 +241,7 @@ class BootstrapAdminConventionMapper : ConventionMapper
             "Canlog4v8Entity" => "CANAPIDX1V8LOG",
             "Canlog4v9Entity" => "CANAPIDX1V9LOG",
             "Canlog4v10Entity" => "CANAPIDX1V10LOG",
+            "Canlog4v11Entity" => "CANAPIDX1V11LOG",
 
             "Canlog5Entity" => "CANAPIDX2LOG",
             "Canlog5v2Entity" => "CANAPIDX2V2LOG",
@@ -260,6 +263,8 @@ class BootstrapAdminConventionMapper : ConventionMapper
             "Canlog7v8Entity" => "CANAPIDX4V8LOG",
             "Canlog7v9Entity" => "CANZE9LOG",
             "Canlog7v10Entity" => "CANAPIDX4V10LOG",
+            "Canlog7v11Entity" => "CANAPIDX4V11LOG",
+
 
             "Canlog8Entity" => "CANAPIDX4LOG",
             "Canlog8v7Entity" => "CANAPIDX4V7LOG",
@@ -340,6 +345,17 @@ class BootstrapAdminConventionMapper : ConventionMapper
             "Cangddzcszr7v9Entity" => "CANGDDZCSZR7V9",
             "Cangddzcszr8v9Entity" => "CANGDDZCSZR8V9",
             "Cangddzcszr9v9Entity" => "CANGDDZCSZR9V9",
+
+            "Cangddzcszr1v11Entity" => "CANGDDZCSZR1V11",
+            "Cangddzcszr2v11Entity" => "CANGDDZCSZR2V11",
+            "Cangddzcszr3v11Entity" => "CANGDDZCSZR3V11",
+            "Cangddzcszr4v11Entity" => "CANGDDZCSZR4V11",
+            "Cangddzcszr5v11Entity" => "CANGDDZCSZR5V11",
+            "Cangddzcszr6v11Entity" => "CANGDDZCSZR6V11",
+            "Cangddzcszr7v11Entity" => "CANGDDZCSZR7V11",
+            "Cangddzcszr8v11Entity" => "CANGDDZCSZR8V11",
+            "Cangddzcszr9v11Entity" => "CANGDDZCSZR9V11",
+
 
 
             "Cangddzcszrcd1Entity" => "CANGDDZCSZRCD",
