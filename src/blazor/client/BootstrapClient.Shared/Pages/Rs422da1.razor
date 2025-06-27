@@ -23,6 +23,11 @@
                 <ButtonUpload TValue="string" DisplayText="上传" ShowUploadFileList="false" Size="Size.ExtraSmall" OnChange="@(f => OnUploadFile(f, v.Row))"></ButtonUpload>
             </Template>
         </TableColumn>
+        <TableColumn @bind-Field="context.XYYXX">
+            <Template Context="v">
+                <Switch Value="v.Value" OnValueChanged="val => OnUpdateValue(v.Row, val)"></Switch>
+            </Template>
+        </TableColumn>
     </TableColumns>
     <ExportButtonDropdownTemplate>
         <DownloadDropdown Context="context" ExportExcelAsync="ExportExcelAsync" DownloadFileName="@FileName" />

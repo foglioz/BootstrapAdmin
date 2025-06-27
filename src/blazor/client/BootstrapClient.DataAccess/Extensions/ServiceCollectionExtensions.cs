@@ -260,6 +260,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<ICanlog5v8, Canlog5v8Service>();
         services.AddSingleton<ICanlog5v9, Canlog5v9Service>();
         services.AddSingleton<ICanlog5v10, Canlog5v10Service>();
+        services.AddSingleton<ICanlog5v11, Canlog5v11Service>();
 
         services.AddSingleton<ICanlog6v5, Canlog6v5Service>();
         services.AddSingleton<ICanlog7, Canlog7Service>();

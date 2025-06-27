@@ -19,7 +19,7 @@ public partial class Can1v11v1 : IDisposable
     private CancellationTokenSource? _cancellationTokenSource;
 
     [Inject, NotNull]
-    private ICanlog1v5v1? Log { get; set; }
+    private ICanlog1v11? Log { get; set; }
 
     private List<SelectedItem> Items { get; } = new List<SelectedItem>
     {
@@ -37,7 +37,7 @@ public partial class Can1v11v1 : IDisposable
     /// 
     /// </summary>
     [Parameter, NotNull]
-    public Can1v5Entity? Entity { get; set; }
+    public Can1v11Entity? Entity { get; set; }
 
     private DateTime StartTime { get; set; } = DateTime.Now;
 
@@ -197,7 +197,7 @@ public partial class Can1v11v1 : IDisposable
     private Task<ChartDataSource> OnInit1()
     {
         var ds = new ChartDataSource();
-        var sql = new Sql("select * from CANAPIDQ5LOG where [time] between @0 and @1 order by [time]", StartTime.ToString("yyyy-MM-dd HH:mm:ss"), EndTime.ToString("yyyy-MM-dd HH:mm:ss"));
+        var sql = new Sql("select * from CANAPIDQ11LOG where [time] between @0 and @1 order by [time]", StartTime.ToString("yyyy-MM-dd HH:mm:ss"), EndTime.ToString("yyyy-MM-dd HH:mm:ss"));
 
         var data = Log.GetAll(sql);
 
@@ -208,60 +208,110 @@ public partial class Can1v11v1 : IDisposable
         ds.Options.ShowYScales = true;
         ds.Labels = data.Select(i => i.Time.ToString("yyyy-MM-dd HH:mm:ss"));
         var lname = $"{Entity.CSDH}DEC";
-        if (lname == "APID_00C0DEC")
+        if (lname == "APID_0100DEC")
         {
             ds.Data.Add(new ChartDataset()
             {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+                Label = $"TMT007 阴极加热电流",
 
-                Data = data.Select(i => (object)i.APID_00C0DEC),
+                Data = data.Select(i => (object)i.TMT007DEC),
                 PointRadius = 1,
                 BorderWidth = 1,
                 ShowPointStyle = false
             });
-        }
-        else if (lname == "FRA_LEN_00C0DEC")
-        {
             ds.Data.Add(new ChartDataset()
             {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+                Label = $"TMT005 触持输出电流",
 
-                Data = data.Select(i => (object)i.FRA_LEN_00C0DEC),
+                Data = data.Select(i => (object)i.TMT005DEC),
                 PointRadius = 1,
                 BorderWidth = 1,
                 ShowPointStyle = false
             });
-        }
-        else if (lname == "SCNT_00C0DEC")
-        {
             ds.Data.Add(new ChartDataset()
             {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+                Label = $"TMT004 阳极电源输出电流",
 
-                Data = data.Select(i => (object)i.SCNT_00C0DEC),
+                Data = data.Select(i => (object)i.TMT004DEC),
                 PointRadius = 1,
                 BorderWidth = 1,
                 ShowPointStyle = false
             });
-        }
-        else if (lname == "LEN_00C0DEC")
-        {
             ds.Data.Add(new ChartDataset()
             {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+                Label = $"TMT008 阳极励磁电流",
 
-                Data = data.Select(i => (object)i.LEN_00C0DEC),
+                Data = data.Select(i => (object)i.TMT008DEC),
                 PointRadius = 1,
                 BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
 
+        else if (lname == "FRA_LEN_0100DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH} &{Entity.CSMC}",
+                Data = data.Select(i => (object)i.FRA_LEN_0100DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "TAPID_0100DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.TAPID_0100DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "SCNTC_0100DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.SCNTC_0100DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "SCNT_0100DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.SCNT_0100DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "LEN_0100DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.LEN_0100DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
         else if (lname == "TMT001DEC")
         {
             ds.Data.Add(new ChartDataset()
             {
-                Label = $"{Entity.CSDH} &{Entity.CSMC} ",
+                Label = $"{Entity.CSDH}&{Entity.CSMC}",
 
                 Data = data.Select(i => (object)i.TMT001DEC),
                 PointRadius = 1,
@@ -1085,18 +1135,7 @@ public partial class Can1v11v1 : IDisposable
                 ShowPointStyle = false
             });
         }
-        else if (lname == "TMT070DEC")
-        {
-            ds.Data.Add(new ChartDataset()
-            {
-                Label = $"{Entity.CSDH}&{Entity.CSMC}",
 
-                Data = data.Select(i => (object)i.TMT070DEC),
-                PointRadius = 1,
-                BorderWidth = 1,
-                ShowPointStyle = false
-            });
-        }
 
 
 

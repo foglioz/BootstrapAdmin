@@ -176,6 +176,15 @@ public partial class Rs422da1
         return Task.CompletedTask;
     }
 
+
+
+    private Task OnUpdateValue(Rs422da1Entity row, bool v)
+    {
+        row.XYYXX = v;
+        Rs422da1Service.Save(row);
+        return Task.CompletedTask;
+    }
+
     [Inject]
     [NotNull]
     private NavigationManager? NavigationManager { get; set; }

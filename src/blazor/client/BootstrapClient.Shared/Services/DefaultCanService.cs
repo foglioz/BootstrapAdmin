@@ -143,6 +143,7 @@ class DefaultCanService : ICanService, IDisposable
     private readonly ICanlog5v8 _canlog5v8Service;
     private readonly ICanlog5v9 _canlog5v9Service;
     private readonly ICanlog5v10 _canlog5v10Service;
+    private readonly ICanlog5v11 _canlog5v11Service;
 
     private readonly ICanlog6v5 _canlog6v5Service;
     private readonly ICanlog7 _canlog7Service;
@@ -234,7 +235,7 @@ class DefaultCanService : ICanService, IDisposable
 
     private readonly DefaultGZService<Can1v3Entity> _gzService;
 
-    public DefaultCanService(ICan11v1 log, ICanyjdhsjlog canyjdhsjlogService, ICan1v1 can1v1Service, ICan1v2 can1v2Service, ICan1v3 can1v3Service, ICan1v4 can1v4Service, ICan1v5 can1v5Service, ICan1v6 can1v6Service, ICan1v7 can1v7Service, ICan1v8 can1v8Service, ICan1v9 can1v9Service, ICan1v10 can1v10Service, ICan1v11 can1v11Service, ICangzpz1 gzService, ICan6v1 can6v1Service, ICan6v3 can6v3Service, ICan6v5 can6v5Service, ICan6v7 can6v7Service, ICan6v9 can6v9Service, ICan6v11 can6v11Service, ICan7v1 can7v1Service, ICan7v2 can7v2Service, ICan7v3 can7v3Service, ICan7v5 can7v5Service, ICan7v9 can7v9Service, ICan2v1 can2v1Service, ICan2v2 can2v2Service, ICan2v3 can2v3Service, ICan2v4 can2v4Service, ICan2v5 can2v5Service, ICan2v6 can2v6Service, ICan2v7 can2v7Service, ICan2v8 can2v8Service, ICan2v9 can2v9Service, ICan2v10 can2v10Service, ICan2v11 can2v11Service, ICan8v1 can8v1Service, ICan8v2 can8v2Service, ICan8v3 can8v3Service, ICan8v5 can8v5Service, ICan8v6 can8v6Service, ICan8v7 can8v7Service, ICan8v8 can8v8Service, ICan8v9 can8v9Service, ICan8v10 can8v10Service, ICan8v11 can8v11Service, ICan9v1 can9v1Service, ICan9v2 can9v2Service, ICan9v5 can9v5Service, ICan10v1 can10v1Service, ICan10v9 can10v9Service, ICan12v1 can12v1Service, ICan12v2 can12v2Service, ICan12v5 can12v5Service, ICan12v6 can12v6Service, ICan12v7 can12v7Service, ICan12v8 can12v8Service, ICan12v9 can12v9Service, ICan12v10 can12v10Service, ICan12v11 can12v11Service, ICan13v9 can13v9Service, ICan14v3 can14v3Service, ICanlog1 canlog1Service, ICanlog1v2 canlog1v2Service, ICanlog1v3 canlog1v3Service, ICanlog1v4 canlog1v4Service, ICanlog1v5 canlog1v5Service, ICanlog1v6 canlog1v6Service, ICanlog1v7 canlog1v7Service, ICanlog1v8 canlog1v8Service, ICanlog1v9 canlog1v9Service, ICanlog1v10 canlog1v10Service, ICanlog1v11 canlog1v11Service, ICanlog2 canlog2Service, ICanlog2v3 canlog2v3Service, ICanlog2v4 canlog2v4Service, ICanlog2v5 canlog2v5Service, ICanlog2v7 canlog2v7Service, ICanlog2v9 canlog2v9Service, ICanlog2v11 canlog2v11Service, ICanlog3 canlog3Service, ICanlog3v2 canlog3v2Service, ICanlog3v3 canlog3v3Service, ICanlog3v5 canlog3v5Service, ICanlog3v9 canlog3v9Service, ICanlog4 canlog4Service, ICanlog4v2 canlog4v2Service, ICanlog4v3 canlog4v3Service, ICanlog4v5 canlog4v5Service, ICanlog4v6 canlog4v6Service, ICanlog4v7 canlog4v7Service, ICanlog4v8 canlog4v8Service, ICanlog4v9 canlog4v9Service, ICanlog4v10 canlog4v10Service, ICanlog4v11 canlog4v11Service, ICanlog5 canlog5Service, ICanlog5v2 canlog5v2Service, ICanlog5v3 canlog5v3Service, ICanlog5v5 canlog5v5Service, ICanlog5v6 canlog5v6Service, ICanlog5v7 canlog5v7Service, ICanlog5v8 canlog5v8Service, ICanlog5v9 canlog5v9Service, ICanlog5v10 canlog5v10Service, ICanlog6v5 canlog6v5Service, ICanlog7 canlog7Service, ICanlog7v2 canlog7v2Service, ICanlog7v5 canlog7v5Service, ICanlog7v6 canlog7v6Service, ICanlog7v8 canlog7v8Service, ICanlog7v9 canlog7v9Service, ICanlog7v10 canlog7v10Service, ICanlog7v11 canlog7v11Service, ICanlog8 canlog8Service, ICanlog8v7 canlog8v7Service, ICanlog8v9 canlog8v9Service, ICanlog9v9 canlog9v9Service, ILogger<DefaultCanService> logger, DefaultGZService<Can1v3Entity> gz2Service)
+    public DefaultCanService(ICan11v1 log, ICanyjdhsjlog canyjdhsjlogService, ICan1v1 can1v1Service, ICan1v2 can1v2Service, ICan1v3 can1v3Service, ICan1v4 can1v4Service, ICan1v5 can1v5Service, ICan1v6 can1v6Service, ICan1v7 can1v7Service, ICan1v8 can1v8Service, ICan1v9 can1v9Service, ICan1v10 can1v10Service, ICan1v11 can1v11Service, ICangzpz1 gzService, ICan6v1 can6v1Service, ICan6v3 can6v3Service, ICan6v5 can6v5Service, ICan6v7 can6v7Service, ICan6v9 can6v9Service, ICan6v11 can6v11Service, ICan7v1 can7v1Service, ICan7v2 can7v2Service, ICan7v3 can7v3Service, ICan7v5 can7v5Service, ICan7v9 can7v9Service, ICan2v1 can2v1Service, ICan2v2 can2v2Service, ICan2v3 can2v3Service, ICan2v4 can2v4Service, ICan2v5 can2v5Service, ICan2v6 can2v6Service, ICan2v7 can2v7Service, ICan2v8 can2v8Service, ICan2v9 can2v9Service, ICan2v10 can2v10Service, ICan2v11 can2v11Service, ICan8v1 can8v1Service, ICan8v2 can8v2Service, ICan8v3 can8v3Service, ICan8v5 can8v5Service, ICan8v6 can8v6Service, ICan8v7 can8v7Service, ICan8v8 can8v8Service, ICan8v9 can8v9Service, ICan8v10 can8v10Service, ICan8v11 can8v11Service, ICan9v1 can9v1Service, ICan9v2 can9v2Service, ICan9v5 can9v5Service, ICan10v1 can10v1Service, ICan10v9 can10v9Service, ICan12v1 can12v1Service, ICan12v2 can12v2Service, ICan12v5 can12v5Service, ICan12v6 can12v6Service, ICan12v7 can12v7Service, ICan12v8 can12v8Service, ICan12v9 can12v9Service, ICan12v10 can12v10Service, ICan12v11 can12v11Service, ICan13v9 can13v9Service, ICan14v3 can14v3Service, ICanlog1 canlog1Service, ICanlog1v2 canlog1v2Service, ICanlog1v3 canlog1v3Service, ICanlog1v4 canlog1v4Service, ICanlog1v5 canlog1v5Service, ICanlog1v6 canlog1v6Service, ICanlog1v7 canlog1v7Service, ICanlog1v8 canlog1v8Service, ICanlog1v9 canlog1v9Service, ICanlog1v10 canlog1v10Service, ICanlog1v11 canlog1v11Service, ICanlog2 canlog2Service, ICanlog2v3 canlog2v3Service, ICanlog2v4 canlog2v4Service, ICanlog2v5 canlog2v5Service, ICanlog2v7 canlog2v7Service, ICanlog2v9 canlog2v9Service, ICanlog2v11 canlog2v11Service, ICanlog3 canlog3Service, ICanlog3v2 canlog3v2Service, ICanlog3v3 canlog3v3Service, ICanlog3v5 canlog3v5Service, ICanlog3v9 canlog3v9Service, ICanlog4 canlog4Service, ICanlog4v2 canlog4v2Service, ICanlog4v3 canlog4v3Service, ICanlog4v5 canlog4v5Service, ICanlog4v6 canlog4v6Service, ICanlog4v7 canlog4v7Service, ICanlog4v8 canlog4v8Service, ICanlog4v9 canlog4v9Service, ICanlog4v10 canlog4v10Service, ICanlog4v11 canlog4v11Service, ICanlog5 canlog5Service, ICanlog5v2 canlog5v2Service, ICanlog5v3 canlog5v3Service, ICanlog5v5 canlog5v5Service, ICanlog5v6 canlog5v6Service, ICanlog5v7 canlog5v7Service, ICanlog5v8 canlog5v8Service, ICanlog5v9 canlog5v9Service, ICanlog5v10 canlog5v10Service, ICanlog5v11 canlog5v11Service, ICanlog6v5 canlog6v5Service, ICanlog7 canlog7Service, ICanlog7v2 canlog7v2Service, ICanlog7v5 canlog7v5Service, ICanlog7v6 canlog7v6Service, ICanlog7v8 canlog7v8Service, ICanlog7v9 canlog7v9Service, ICanlog7v10 canlog7v10Service, ICanlog7v11 canlog7v11Service, ICanlog8 canlog8Service, ICanlog8v7 canlog8v7Service, ICanlog8v9 canlog8v9Service, ICanlog9v9 canlog9v9Service, ILogger<DefaultCanService> logger, DefaultGZService<Can1v3Entity> gz2Service)
     {
         _logger = logger;
         _log1 = log;
@@ -350,6 +351,7 @@ class DefaultCanService : ICanService, IDisposable
         _canlog5v8Service = canlog5v8Service;
         _canlog5v9Service = canlog5v9Service;
         _canlog5v10Service = canlog5v10Service;
+        _canlog5v11Service = canlog5v11Service;
 
         _canlog6v5Service = canlog6v5Service;
         _canlog7Service = canlog7Service;
@@ -5078,85 +5080,114 @@ class DefaultCanService : ICanService, IDisposable
 
                     ////存储历史LOG记录
 
-                    //Canlog5v7Entity log = new();
+                    Canlog5v11Entity log = new();
 
-                    //log.APID_0004 = Can8v7Items[0].GCZ;
-                    //log.D1 = Can8v7Items[1].GCZ;
-                    //log.D2 = Can8v7Items[2].GCZ;
-                    //log.D3 = Can8v7Items[3].GCZ;
-                    //log.D4_1 = Can8v7Items[4].GCZ;
-                    //log.D4_2 = Can8v7Items[5].GCZ;
-                    //log.D4_3 = Can8v7Items[6].GCZ;
-                    //log.D4_4 = Can8v7Items[7].GCZ;
-                    //log.D4_5 = Can8v7Items[8].GCZ;
-                    //log.D4_6 = Can8v7Items[9].GCZ;
-                    //log.D4_7 = Can8v7Items[10].GCZ;
-                    //log.D4_8 = Can8v7Items[11].GCZ;
-                    //log.D4_9 = Can8v7Items[12].GCZ;
-                    //log.D4_10 = Can8v7Items[13].GCZ;
-                    //log.D4_11 = Can8v7Items[14].GCZ;
-                    //log.D4_12 = Can8v7Items[15].GCZ;
-                    //log.D4_13 = Can8v7Items[16].GCZ;
-                    //log.D4_14 = Can8v7Items[17].GCZ;
-                    //log.D4_15 = Can8v7Items[18].GCZ;
-                    //log.D4_16 = Can8v7Items[19].GCZ;
-                    //log.D4_17 = Can8v7Items[20].GCZ;
-                    //log.D4_18 = Can8v7Items[21].GCZ;
-                    //log.D4_19 = Can8v7Items[22].GCZ;
-                    //log.D4_20 = Can8v7Items[23].GCZ;
-                    //log.D4_21 = Can8v7Items[24].GCZ;
-                    //log.D4_22 = Can8v7Items[25].GCZ;
-                    //log.D4_23 = Can8v7Items[26].GCZ;
-                    //log.D4_24 = Can8v7Items[27].GCZ;
-                    //log.D4_25 = Can8v7Items[28].GCZ;
-                    //log.D4_26 = Can8v7Items[29].GCZ;
-                    //log.D4_27 = Can8v7Items[30].GCZ;
-                    //log.D4_28 = Can8v7Items[31].GCZ;
-                    //log.D4_29 = Can8v7Items[32].GCZ;
-                    //log.D4_30 = Can8v7Items[33].GCZ;
-                    //log.D4_31 = Can8v7Items[34].GCZ;
-                    //log.D4_32 = Can8v7Items[35].GCZ;
-                    //log.D4_33 = Can8v7Items[36].GCZ;
-                    //log.D4_34 = Can8v7Items[37].GCZ;
-                    //log.D4_35 = Can8v7Items[38].GCZ;
-                    //log.D4_36 = Can8v7Items[39].GCZ;
-                    //log.D4_37 = Can8v7Items[40].GCZ;
-                    //log.D4_38 = Can8v7Items[41].GCZ;
-                    //log.D4_39 = Can8v7Items[42].GCZ;
-                    //log.D4_40 = Can8v7Items[43].GCZ;
-                    //log.D4_41 = Can8v7Items[44].GCZ;
-                    //log.D4_42 = Can8v7Items[45].GCZ;
-                    //log.D4_43 = Can8v7Items[46].GCZ;
-                    //log.D4_44 = Can8v7Items[47].GCZ;
-                    //log.D4_45 = Can8v7Items[48].GCZ;
-                    //log.D4_46 = Can8v7Items[49].GCZ;
-                    //log.D4_47 = Can8v7Items[50].GCZ;
-                    //log.D4_48 = Can8v7Items[51].GCZ;
-                    //log.D4_49 = Can8v7Items[52].GCZ;
-                    //log.D4_50 = Can8v7Items[53].GCZ;
-                    //log.D4_51 = Can8v7Items[54].GCZ;
-                    //log.D4_52 = Can8v7Items[55].GCZ;
-                    //log.D4_53 = Can8v7Items[56].GCZ;
-                    //log.D4_54 = Can8v7Items[57].GCZ;
-                    //log.D4_55 = Can8v7Items[58].GCZ;
-                    //log.D4_56 = Can8v7Items[59].GCZ;
-                    //log.D4_57 = Can8v7Items[60].GCZ;
-                    //log.D4_58 = Can8v7Items[61].GCZ;
-                    //log.D4_59 = Can8v7Items[62].GCZ;
-                    //log.D4_60 = Can8v7Items[63].GCZ;
-                    //log.D4_61 = Can8v7Items[64].GCZ;
-                    //log.D4_62 = Can8v7Items[65].GCZ;
-                    //log.D4_63 = Can8v7Items[66].GCZ;
-                    //log.D4_64 = Can8v7Items[67].GCZ;
-                    //log.D4_65 = Can8v7Items[68].GCZ;
-                    //log.D4_66 = Can8v7Items[69].GCZ;
-                    //log.D5 = Can8v7Items[70].GCZ;
+                    log.APID_0108 = Can8v11Items[2].GCZ;
+                    log.FRA_LEN_0108 = Can8v11Items[1].GCZ;
+                    log.TAPID_0108 = Can8v11Items[2].GCZ;
+                    log.SCNTC_0108 = Can8v11Items[3].GCZ;
+                    log.SCNT_0108 = Can8v11Items[4].GCZ;
+                    log.LEN_0108 = Can8v11Items[5].GCZ;
+                    log.TMT501 = Can8v11Items[6].GCZ;
+                    log.TMT502 = Can8v11Items[7].GCZ;
+                    log.TMT503 = Can8v11Items[8].GCZ;
+                    log.TMT504 = Can8v11Items[9].GCZ;
+                    log.TMT505 = Can8v11Items[10].GCZ;
+                    log.TMT506 = Can8v11Items[11].GCZ;
+                    log.TMT507 = Can8v11Items[12].GCZ;
+                    log.TMT508 = Can8v11Items[13].GCZ;
+                    log.TMT509 = Can8v11Items[14].GCZ;
+                    log.TMT510 = Can8v11Items[15].GCZ;
+                    log.TMT511 = Can8v11Items[16].GCZ;
+                    log.TMT512 = Can8v11Items[17].GCZ;
+                    log.TMT513 = Can8v11Items[18].GCZ;
+                    log.TMT514 = Can8v11Items[19].GCZ;
+                    log.TMT515 = Can8v11Items[20].GCZ;
+                    log.TMT516 = Can8v11Items[21].GCZ;
+                    log.TMT517 = Can8v11Items[22].GCZ;
+                    log.TMT518 = Can8v11Items[23].GCZ;
+                    log.TMT519 = Can8v11Items[24].GCZ;
+                    log.TMT520 = Can8v11Items[25].GCZ;
+                    log.TMT521 = Can8v11Items[26].GCZ;
+                    log.TMT522 = Can8v11Items[27].GCZ;
+                    log.TMT523 = Can8v11Items[28].GCZ;
+                    log.TMT524 = Can8v11Items[29].GCZ;
+                    log.TMT525 = Can8v11Items[30].GCZ;
+                    log.TMT526 = Can8v11Items[31].GCZ;
+                    log.TMT527 = Can8v11Items[32].GCZ;
+                    log.TMT528 = Can8v11Items[33].GCZ;
+                    log.TMT529 = Can8v11Items[34].GCZ;
+                    log.TMT530 = Can8v11Items[35].GCZ;
+                    log.TMT531 = Can8v11Items[36].GCZ;
+                    log.TMT532 = Can8v11Items[37].GCZ;
+                    log.TMT533 = Can8v11Items[38].GCZ;
+                    log.TMT534 = Can8v11Items[39].GCZ;
+                    log.TMT535 = Can8v11Items[40].GCZ;
+                    log.TMT536 = Can8v11Items[41].GCZ;
+                    log.TMT537 = Can8v11Items[42].GCZ;
+                    log.TMT538 = Can8v11Items[43].GCZ;
+                    log.TMT539 = Can8v11Items[44].GCZ;
+                    log.TMT540 = Can8v11Items[45].GCZ;
+                    log.TMT541 = Can8v11Items[46].GCZ;
+                    log.TMT542 = Can8v11Items[47].GCZ;
+                    log.TMT543 = Can8v11Items[48].GCZ;
+                    log.TMT544 = Can8v11Items[49].GCZ;
+                    log.TMT545 = Can8v11Items[50].GCZ;
+                    log.TMT546 = Can8v11Items[51].GCZ;
+                    log.TMT547 = Can8v11Items[52].GCZ;
+                    log.TMT548 = Can8v11Items[53].GCZ;
+                    log.TMT549 = Can8v11Items[54].GCZ;
+                    log.TMT550 = Can8v11Items[55].GCZ;
+                    log.TMT551 = Can8v11Items[56].GCZ;
+                    log.TMT552 = Can8v11Items[57].GCZ;
+                    log.TMT553 = Can8v11Items[58].GCZ;
+                    log.TMT554 = Can8v11Items[59].GCZ;
+                    log.TMT555 = Can8v11Items[60].GCZ;
+                    log.TMT556 = Can8v11Items[61].GCZ;
+                    log.TMT557 = Can8v11Items[62].GCZ;
+                    log.TMT558 = Can8v11Items[63].GCZ;
+                    log.TMT559 = Can8v11Items[64].GCZ;
+                    log.TMT560 = Can8v11Items[65].GCZ;
+                    log.TMT561 = Can8v11Items[66].GCZ;
+                    log.TMT562 = Can8v11Items[67].GCZ;
+                    log.TMT563 = Can8v11Items[68].GCZ;
+                    log.TMT564 = Can8v11Items[69].GCZ;
+                    log.TMT565 = Can8v11Items[70].GCZ;
+                    log.TMT566 = Can8v11Items[71].GCZ;
+                    log.TMT567 = Can8v11Items[72].GCZ;
+                    log.TMT568 = Can8v11Items[73].GCZ;
+                    log.TMT569 = Can8v11Items[74].GCZ;
+                    log.TMT570 = Can8v11Items[75].GCZ;
+                    log.TMT571 = Can8v11Items[76].GCZ;
+                    log.TMT572 = Can8v11Items[77].GCZ;
+                    log.TMT573 = Can8v11Items[78].GCZ;
+                    log.TMT574 = Can8v11Items[79].GCZ;
+                    log.TMT575 = Can8v11Items[80].GCZ;
+                    log.TMT576 = Can8v11Items[81].GCZ;
+                    log.TMT577 = Can8v11Items[82].GCZ;
+                    log.TMT578 = Can8v11Items[83].GCZ;
+                    log.TMT579 = Can8v11Items[84].GCZ;
+                    log.TMT580 = Can8v11Items[85].GCZ;
+                    log.TMT581 = Can8v11Items[86].GCZ;
+                    log.TMT582 = Can8v11Items[87].GCZ;
+                    log.TMT583 = Can8v11Items[88].GCZ;
+                    log.TMT584 = Can8v11Items[89].GCZ;
+                    log.TMT585 = Can8v11Items[90].GCZ;
+                    log.TMT586 = Can8v11Items[91].GCZ;
+                    log.TMT587 = Can8v11Items[92].GCZ;
+                    log.TMT588 = Can8v11Items[93].GCZ;
+                    log.TMT589 = Can8v11Items[94].GCZ;
+                    log.TMT590 = Can8v11Items[95].GCZ;
+                    log.TMT591 = Can8v11Items[96].GCZ;
+                    log.TMT592 = Can8v11Items[97].GCZ;
+                    log.TMT593 = Can8v11Items[98].GCZ;
 
 
 
 
-                    //log.Time = DateTime.Now;
-                    //_canlog5v7Service.SaveAsync(log);
+
+                    log.Time = DateTime.Now;
+                    _canlog5v11Service.SaveAsync(log);
                 }
                 else if (apidysz == "010A")
                 {
@@ -10105,6 +10136,18 @@ class DefaultCanService : ICanService, IDisposable
             {
 
                 var item = _gzItems.Find(i => i.GZDH == ysz10 && i.XYBH == "5");
+
+
+                if (item != null)//根据GZDH 参数 对应名称
+                {
+                    gcz = item.GZMC;//工字模式名称
+                }
+
+            }
+            else if (xyid == "11")
+            {
+
+                var item = _gzItems.Find(i => i.GZDH == ysz10 && i.XYBH == "11");
 
 
                 if (item != null)//根据GZDH 参数 对应名称

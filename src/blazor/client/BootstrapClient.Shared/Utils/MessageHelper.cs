@@ -27,7 +27,7 @@ public static class MessageHelper
     public static string ConvertToHexString(byte[] bytes) => string.Join(" ", bytes.Select(i => i.ToString("X2")));
 
     /// <summary>
-    /// 将 16 进制字符串转化为数组
+    /// 将 16 进制不带空格字符串转化为数组
     /// </summary>
     /// <param name="originalString"></param>
     /// <returns></returns>

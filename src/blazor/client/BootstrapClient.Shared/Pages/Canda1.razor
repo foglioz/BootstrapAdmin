@@ -38,10 +38,12 @@
         <TableColumn @bind-Field="@context.XYMS" Text=@Localizer["TatelText6"]>
         </TableColumn>
         <TableColumn @bind-Field="@context.TIME" Text=@Localizer["TatelText7"]>
+        </TableColumn>  
+        <TableColumn @bind-Field="context.XYYXX" Text=@Localizer["TatelText8"]>
+            <Template Context="v">
+                <Switch Value="v.Value" OnValueChanged="val => OnUpdateValue(v.Row, val)"></Switch>
+            </Template>
         </TableColumn>
-        <TableColumn @bind-Field="@context.XYYXX" Text=@Localizer["TatelText8"]>
-        </TableColumn>
-       
     </TableColumns>
     <ExportButtonDropdownTemplate>
         <DownloadDropdown Context="context" ExportExcelAsync="ExportExcelAsync" DownloadFileName="@FileName" />

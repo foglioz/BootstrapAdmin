@@ -4,10 +4,8 @@
 
 using BootstrapClient.DataAccess.Models;
 using BootstrapClient.Web.Core;
-using PetaPoco;
-using static System.Runtime.InteropServices.JavaScript.JSType;
-using System.Reflection.Emit;
 using BootstrapClient.Web.Shared.Messages;
+using PetaPoco;
 
 namespace BootstrapClient.Web.Shared.Pages;
 
@@ -21,13 +19,13 @@ public partial class Can6v11v1 : IDisposable
     private CancellationTokenSource? _cancellationTokenSource;
 
     [Inject, NotNull]
-    private ICanlog2v5v1? Log { get; set; }
+    private ICanlog2v11? Log { get; set; }
 
     /// <summary>
     /// 
     /// </summary>
     [Parameter, NotNull]
-    public Can6v5Entity? Entity { get; set; }
+    public Can6v11Entity? Entity { get; set; }
     private List<SelectedItem> Items { get; } = new List<SelectedItem>
     {
         new("query", "历史查询模式"),
@@ -197,7 +195,7 @@ public partial class Can6v11v1 : IDisposable
     private Task<ChartDataSource> OnInit1()
     {
         var ds = new ChartDataSource();
-        var sql = new Sql("select * from CANAPIDS5LOG where [time] between @0 and @1 order by [time]", StartTime.ToString("yyyy-MM-dd HH:mm:ss"), EndTime.ToString("yyyy-MM-dd HH:mm:ss"));
+        var sql = new Sql("select * from CANAPIDS11LOG where [time] between @0 and @1 order by [time]", StartTime.ToString("yyyy-MM-dd HH:mm:ss"), EndTime.ToString("yyyy-MM-dd HH:mm:ss"));
 
         var data = Log.GetAll(sql);
 
@@ -208,62 +206,75 @@ public partial class Can6v11v1 : IDisposable
         ds.Options.ShowYScales = true;
         ds.Labels = data.Select(i => i.Time.ToString("yyyy-MM-dd HH:mm:ss"));
         var lname = $"{Entity.CSDH}DEC";
-        if (lname == "APID_00C4DEC")
+        if (lname == "APID_0104DEC")
         {
             ds.Data.Add(new ChartDataset()
             {
                 Label = $"{Entity.CSDH}&{Entity.CSMC}",
 
-                Data = data.Select(i => (object)i.APID_00C4DEC),
+                Data = data.Select(i => (object)i.APID_0104DEC),
                 PointRadius = 1,
                 BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
 
-        else if (lname == "FRA_LEN_00C4DEC")
+
+        else if (lname == "FRA_LEN_0104DEC")
         {
             ds.Data.Add(new ChartDataset()
             {
                 Label = $"{Entity.CSDH} &{Entity.CSMC}",
 
-                Data = data.Select(i => (object)i.FRA_LEN_00C4DEC),
+                Data = data.Select(i => (object)i.FRA_LEN_0104DEC),
                 PointRadius = 1,
                 BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
-        else if (lname == "APID_00C4DEC")
+        else if (lname == "TAPID_0104DEC")
         {
             ds.Data.Add(new ChartDataset()
             {
                 Label = $"{Entity.CSDH}&{Entity.CSMC}",
 
-                Data = data.Select(i => (object)i.APID_00C4DEC),
+                Data = data.Select(i => (object)i.TAPID_0104DEC),
                 PointRadius = 1,
                 BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
-        else if (lname == "SCNT_00C4DEC")
+        else if (lname == "SCNTC_0104DEC")
         {
             ds.Data.Add(new ChartDataset()
             {
                 Label = $"{Entity.CSDH}&{Entity.CSMC}",
 
-                Data = data.Select(i => (object)i.SCNT_00C4DEC),
+                Data = data.Select(i => (object)i.SCNTC_0104DEC),
                 PointRadius = 1,
                 BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
-        else if (lname == "LEN_00C4DEC")
+        else if (lname == "SCNT_0104DEC")
         {
             ds.Data.Add(new ChartDataset()
             {
                 Label = $"{Entity.CSDH}&{Entity.CSMC}",
 
-                Data = data.Select(i => (object)i.LEN_00C4DEC),
+                Data = data.Select(i => (object)i.SCNT_0104DEC),
+                PointRadius = 1,
+                BorderWidth = 1,
+                ShowPointStyle = false
+            });
+        }
+        else if (lname == "LEN_0104DEC")
+        {
+            ds.Data.Add(new ChartDataset()
+            {
+                Label = $"{Entity.CSDH}&{Entity.CSMC}",
+
+                Data = data.Select(i => (object)i.LEN_0104DEC),
                 PointRadius = 1,
                 BorderWidth = 1,
                 ShowPointStyle = false
@@ -341,26 +352,25 @@ public partial class Can6v11v1 : IDisposable
                 ShowPointStyle = false
             });
         }
-        else if (lname == "TMT107_0DEC")
+        else if (lname == "TMT107ADEC")
         {
             ds.Data.Add(new ChartDataset()
             {
                 Label = $"{Entity.CSDH}&{Entity.CSMC}",
 
-                Data = data.Select(i => (object)i.TMT107_0DEC),
+                Data = data.Select(i => (object)i.TMT107ADEC),
                 PointRadius = 1,
                 BorderWidth = 1,
                 ShowPointStyle = false
             });
         }
-
-        else if (lname == "TMT107DEC")
+        else if (lname == "TMT107BDEC")
         {
             ds.Data.Add(new ChartDataset()
             {
                 Label = $"{Entity.CSDH}&{Entity.CSMC}",
 
-                Data = data.Select(i => (object)i.TMT107DEC),
+                Data = data.Select(i => (object)i.TMT107BDEC),
                 PointRadius = 1,
                 BorderWidth = 1,
                 ShowPointStyle = false
@@ -1098,8 +1108,6 @@ public partial class Can6v11v1 : IDisposable
                 ShowPointStyle = false
             });
         }
-
-
 
 
 

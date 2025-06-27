@@ -37,6 +37,9 @@
     <Content Update="Components\Canlog4v8Search.razor">
       <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
     </Content>
+    <Content Update="Components\Canlog5v11Search.razor">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+    </Content>
     <Content Update="Components\Rs4225v3Search.razor">
       <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
     </Content>

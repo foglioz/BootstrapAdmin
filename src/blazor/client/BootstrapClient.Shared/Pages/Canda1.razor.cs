@@ -176,6 +176,14 @@ public partial class Canda1
         return Task.CompletedTask;
     }
 
+    private Task OnUpdateValue(Canda1Entity row, bool v)
+    {
+        row.XYYXX = v;
+        Canda1Service.Save(row);
+        return Task.CompletedTask;
+    }
+
+
     [Inject]
     [NotNull]
     private NavigationManager? NavigationManager { get; set; }
