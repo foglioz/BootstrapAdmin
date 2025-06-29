@@ -570,7 +570,7 @@ public partial class Rs4227v5
         if (_client != null)
         {
             await _client.SendAsync(MessageHelper.ConvertFromHexString(data));
-            await Task.Delay(500);
+            await Task.Delay(800);
             var result = await _client.Receive(i =>
             {
                 return i.Length == 8 ? 8 : -1;
@@ -661,24 +661,27 @@ public partial class Rs4227v5
     {
         if (_client != null)
         {
-            await _client.SendAsync(MessageHelper.ConvertFromHexString("EB 90 05 20 C0 00 00 01 01 AA FE 6E"));
-            var data = $"EB 90 05 20 C0 00 00 01 01 AA FE 6E";
+            await _client.SendAsync(MessageHelper.ConvertFromHexString("EB 90 EB 90 10 06 00 A2 AA AA AA AA 60"));
+            var data = $"EB 90 EB 90 10 06 00 A2 AA AA AA AA 60";
             _queryItems2.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 发送数据：{data} " });
 
             var result = await _client.Receive(i =>
             {
-                return i.Length == 13 ? 13 : -1;
+                return i.Length == 8 ? 8 : -1;
             });
 
             var resultString = MessageHelper.ConvertToString(result.ToArray());
-            if (resultString.Substring(20, 2) == "00")
+            var binDataString = MessageHelper.ConvertToHexString(result.ToArray());
+            var apidysz = binDataString.Substring(18, 2);
+
+            if (apidysz == "AA")
             {
                 // 正常
                 _queryResult = "正常";
                 _checkQuery = true;
 
             }
-            else if (resultString.Substring(20, 2) == "FF")
+            else if (apidysz == "BB")
             {
                 // 异常
                 _queryResult = "异常";
@@ -692,20 +695,20 @@ public partial class Rs4227v5
     {
         if (_client != null)
         {
-            await _client.SendAsync(MessageHelper.ConvertFromHexString("EB 90 EB 90 20 02 00 CE F0"));
+            await _client.SendAsync(MessageHelper.ConvertFromHexString("EB 90 EB 90 10 06 00 62 00 00 AA AA CC"));
 
-            var data = $"EB 90 EB 90 20 02 00 CE F0";
+            var data = $"EB 90 EB 90 10 06 00 62 00 00 AA AA CC";
             _queryItems1.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 发送数据：{data} " });
             _queryItems2.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 发送数据：{data} " });
 
-            var result = await _client.Receive(i =>
-            {
-                return i.Length == 8 ? 8 : -1;
-            });
+            //var result = await _client.Receive(i =>
+            //{
+            //    return i.Length == 8 ? 8 : -1;
+            //});
 
-            var resultString = MessageHelper.ConvertToString(result.ToArray());
-            var binString = MessageHelper.ConvertToBinString(result.ToArray());
-            var binString2 = MessageHelper.ConvertToString(result.ToArray());
+            //var resultString = MessageHelper.ConvertToString(result.ToArray());
+            //var binString = MessageHelper.ConvertToBinString(result.ToArray());
+            //var binString2 = MessageHelper.ConvertToString(result.ToArray());
 
             //if (resultString.Substring(10, 2) == "00")
             //{
@@ -719,7 +722,7 @@ public partial class Rs4227v5
             //    _queryResult = "异常";
             //}
             //StateHasChanged();
-            _queryItems1.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 返回数据：{binString2}  指令是否正确： " });
+            //_queryItems1.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 返回数据：{binString2}  指令是否正确： " });
 
         }
     }
@@ -783,13 +786,13 @@ public partial class Rs4227v5
     {
         if (_client != null)
         {
-            await _client.SendAsync(MessageHelper.ConvertFromHexString("EB 90 05 20 C0 00 00 01 00 5A FE BF"));
+            await _client.SendAsync(MessageHelper.ConvertFromHexString("EB 90 EB 90 20 02 00 C0 E2"));
 
-            _queryItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 发送数据：EB 90 05 20 C0 00 00 01 00 5A FE BF" });
+            _queryItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 发送数据：EB 90 EB 90 20 02 00 C0 E2" });
             var result = await _client.Receive(i =>
             {
-                _queryItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 返回数据长度：46" });
-                return i.Length == 46 ? 46 : -1;
+                _queryItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 返回数据长度：69" });
+                return i.Length == 69 ? 69 : -1;
 
             });
             var resultString = MessageHelper.ConvertToString(result.ToArray());
@@ -801,12 +804,12 @@ public partial class Rs4227v5
     {
         if (_client != null)
         {
-            await _client.SendAsync(MessageHelper.ConvertFromHexString("EB 90 05 20 C0 00 00 02 00 AA 51 FE 1D"));
-            _queryItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 发送数据：EB 90 05 20 C0 00 00 02 00 AA 51 FE 1D" });
+            await _client.SendAsync(MessageHelper.ConvertFromHexString("EB 90 EB 90 20 02 00 C4 E6"));
+            _queryItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 发送数据：EB 90 EB 90 20 02 00 C4 E6" });
             var result = await _client.Receive(i =>
             {
-                _queryItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 返回数据长度：78" });
-                return i.Length == 78 ? 78 : -1;
+                _queryItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 返回数据长度：57" });
+                return i.Length == 57 ? 57 : -1;
             });
             var resultString = MessageHelper.ConvertToString(result.ToArray());
             _queryItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 返回数据：{resultString}" });
@@ -817,18 +820,35 @@ public partial class Rs4227v5
     {
         if (_client != null)
         {
-            await _client.SendAsync(MessageHelper.ConvertFromHexString("EB 90 05 20 C0 00 00 02 03 10 01 FF 04"));
-            _queryItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 发送数据：EB 90 05 20 C0 00 00 02 03 10 01 FF 04" });
+            await _client.SendAsync(MessageHelper.ConvertFromHexString("EB 90 EB 90 20 02 00 C3 E5"));
+            _queryItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 发送数据：EB 90 EB 90 20 02 00 C3 E5" });
             var result = await _client.Receive(i =>
             {
-                _queryItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 返回数据长度：404" });
-                return i.Length == 404 ? 404 : -1;
+                _queryItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 返回数据长度：41" });
+                return i.Length == 41 ? 41 : -1;
             });
             var resultString = MessageHelper.ConvertToString(result.ToArray());
             _queryItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 返回数据：{resultString}" });
             StateHasChanged();
         }
     }
+    private async Task OnQuery4()
+    {
+        if (_client != null)
+        {
+            await _client.SendAsync(MessageHelper.ConvertFromHexString("EB 90 EB 90 20 02 00 C8 EA"));
+            _queryItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 发送数据：EB 90 EB 90 20 02 00 C8 EA" });
+            var result = await _client.Receive(i =>
+            {
+                _queryItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 返回数据长度：213" });
+                return i.Length == 213 ? 213 : -1;
+            });
+            var resultString = MessageHelper.ConvertToString(result.ToArray());
+            _queryItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 返回数据：{resultString}" });
+            StateHasChanged();
+        }
+    }
+
     private async Task<bool> ExceuteUpdate(int index)
     {
         var ret = false;
@@ -840,8 +860,9 @@ public partial class Rs4227v5
             double countcd = 0;
             int yjssj10 = 0;
 
-            if (countfh == count)
+            if (countfh == count + 1)
             {
+                //countcd = Math.Floor(_binData.Count / 256d) * 256;
                 countcd = _binData.Count - (Math.Floor(_binData.Count / 256.0) * 256.0);
             }
             else
@@ -900,7 +921,7 @@ public partial class Rs4227v5
 
             var data = flagbt + message + " " + sumstring[0].ToUpper();
 
-            _bundleItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 升级数据包第{countfh} 包    该数据包长度：{256}  数据源码：{data}" });
+            _bundleItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 共计总包数 {count} 包  升级数据包第{countfh} 包    该数据包长度：{256}  数据源码：{data}" });
             await _client.SendAsync(MessageHelper.ConvertFromHexString(data));
             var result = await _client.Receive(i =>
             {
@@ -917,7 +938,7 @@ public partial class Rs4227v5
                 await Task.Delay(600);
                 ret = true;
                 var resultString = MessageHelper.ConvertToHexString(result.ToArray());
-                _bundleItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 升级数据包第{countfh} 包    该数据包长度：{256}   返回数据：{resultString} 更新成功" });
+                _bundleItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 共计总包数 {count} 包   升级数据包第{countfh} 包    该数据包长度：{256}   返回数据：{resultString} 更新成功" });
                 //await Task.Delay(5000);
 
                 //发送CE请求包
@@ -935,9 +956,18 @@ public partial class Rs4227v5
                 var me2 = yjssj.Replace(" ", "");
                 //通过遥测CE包 查询目前已经成功的数据包，第几个了。
                 yjssj10 = Convert.ToInt32(me2, 16);
-                _bundleItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 接收返回指令：{binDataString1}  目前已接收包数：{yjssj10}" });
 
-
+                // 如果 yjssj10 不等于 index +1 就是发送失败，需要重发
+                if (yjssj10 == index + 1)
+                {
+                    _bundleItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 接收返回指令：{binDataString1}  目前已接收包数：{yjssj10}" });
+                }
+                else
+                {
+                    // 重发
+                    _bundleItems.Add(new ConsoleMessageItem() { Message = $"{DateTime.Now:HH:mm:ss} 共计总包数 {count} 包  重发数据包第：{yjssj10}包" });
+                    await ExceuteUpdate(index - 1);
+                }
 
             }
 
