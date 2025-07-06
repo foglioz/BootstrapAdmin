@@ -25,6 +25,9 @@
 
 
   <ItemGroup>
+    <Content Update="Components\Can13v11Search.razor">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+    </Content>
     <Content Update="Components\Can14v3Search.razor">
       <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
     </Content>

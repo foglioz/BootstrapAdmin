@@ -267,6 +267,8 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<ICanlog5v11, Canlog5v11Service>();
 
         services.AddSingleton<ICanlog6v5, Canlog6v5Service>();
+        services.AddSingleton<ICanlog6v11, Canlog6v11Service>();
+
         services.AddSingleton<ICanlog7, Canlog7Service>();
         services.AddSingleton<ICanlog7v2, Canlog7v2Service>();
         services.AddSingleton<ICanlog7v5, Canlog7v5Service>();
@@ -281,6 +283,11 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<ICanlog8v7, Canlog8v7Service>();
         services.AddSingleton<ICanlog8v9, Canlog8v9Service>();
         services.AddSingleton<ICanlog9v9, Canlog9v9Service>();
+
+
+        services.AddSingleton<ICanlog13v11, Canlog13v11Service>();//OBC LOG
+
+
 
         services.AddSingleton<ICangzpz1, Cangzpz1Service>();
         services.AddSingleton<ICanda1, Canda1Service>();//can通信协议档案
