@@ -105,6 +105,13 @@
             </StepItem>
             <StepItem Text="第二步" Title="加载BIN文件">
                 <div class="row form-inline g-3">
+                    <div class="col-12">
+                        <label class="form-label">跳转 App 区</label>
+                        <div class="d-flex align-items-center">
+                        <Button Text="跳转 App 区" OnClick="OnQuery"></Button>
+                        <div class="ms-3">@_queryResult</div>
+                        </div>
+                    </div>
                     <div class="row-12">
                         <label class="form-label">检查是否可以更新</label>
                         <div class="d-flex align-items-center">
@@ -113,14 +120,17 @@
                         </div>
                     </div>
                     <div class="row-12">
-                        <label class="form-label">允许软件更新使能</label>
+                        <label class="form-label">允许软件更新上注</label>
                         <div class="d-flex align-items-center">
-                            <Button Text="允许软件更新使能" OnClick="OnUpdate"></Button>
+                            <Button Text="允许软件更新上注" OnClick="OnUpdate"></Button>
                         </div>
                     </div>
                     <div class="row-12">
-                    <div class="col-12">
-                        <Button Text="更新使能" OnClick="OnUpdateEnable"></Button>
+                   
+                            <label class="form-label">允许软件更新使能</label>
+                            <div class="d-flex align-items-center">
+                                <Button Text="软件更新使能" OnClick="OnUpdateEnable"></Button>
+                        
                     </div>
                     </div>
                     <div class="row-12">

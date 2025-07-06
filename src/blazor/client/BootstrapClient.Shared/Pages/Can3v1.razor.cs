@@ -943,6 +943,14 @@ public partial class Can3v1
                 }
                 else if (xybh == "11")
                 {
+
+
+                    if (!zlsj.Contains(' ') && int.TryParse(zlsj, out var d))
+                    {
+                        zlsj = d.ToString("X2");
+                    }
+                    zlsj = string.Join(' ', MessageHelper.SplitHexString(zlsj.Replace(" ", "").PadLeft(8, '0'), 2));
+
                     var ljcs = Convert.ToString(_currentItem.ZLLJCS, 16).PadLeft(3, '0');
                     List<string> segs = MessageHelper.SplitHexString($"{_currentItem.ZLBBS}{ljcs}", 2);
                     ljcs = string.Join(" ", segs);

@@ -198,6 +198,10 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<ICan12v10, Can12v10Service>();//CAN遥测查询4
         services.AddSingleton<ICan12v11, Can12v11Service>();//CAN遥测查询4
 
+        services.AddSingleton<ICan13v11, Can13v11Service>();//OBC
+
+
+
         services.AddSingleton<ICan14v3, Can14v3Service>();//CE遥测查询包
 
         services.AddSingleton<ICanlog1, Canlog1Service>();
