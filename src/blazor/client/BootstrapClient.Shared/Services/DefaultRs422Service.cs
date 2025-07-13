@@ -6,7 +6,6 @@ using BootstrapClient.DataAccess.Models;
 using BootstrapClient.Web.Core;
 using BootstrapClient.Web.Shared.Utils;
 using Microsoft.Extensions.Logging;
-using PetaPoco;
 using System.Collections.Concurrent;
 using System.Text;
 
@@ -4389,6 +4388,83 @@ class DefaultRs422Service : IRs422Service, IDisposable
         }
 
 
+    }
+
+    private void UnpackageMessage2(string message)
+    {
+        // 先解析数据包，再解包
+        // 转换 2 进制
+        var data = new StringBuilder();
+        for (int i = 0; i < message.Length; i += 2)
+        {
+            var segs = message.Substring(i, 2);
+            var segString = segs[0..];
+
+            for (int index = 0; index < segString.Length; index += 2)
+            {
+                data.Append(Convert.ToString(Convert.ToInt32(segString.Substring(index, 2), 16), 2).PadLeft(8, '0'));
+            }
+        }
+        var id = message[4..8];
+        var binDataString = data.ToString();
+        Rs4223v2Items = _rs4223v2Service.GetAll(new PetaPoco.Sql("select * from RS422APIDX1V2"));//Rs4223v2 查询包1 C3
+                                                                                                 //获取实时显示C1 
+        var rs4223v2Item = Rs4223v2Items.Last();
+        if (binDataString.Length < (rs4223v2Item.bitsLength + rs4223v2Item.bitsStart))
+        {
+            return;
+        }
+        foreach (var item in Rs4223v2Items)
+        {
+            var a1 = binDataString.Substring(item.bitsStart, item.bitsLength);
+            var a2 = "";//判断符号位
+            string ysz16 = Convert.ToInt32(a1, 2).ToString("X");
+            item.YSZ16 = ysz16;
+            var gcz = CalcGCZ(item.CLLX, a1, item.CLBF, item.state_info, a2);
+            if (item.SFGZ == true)//是否时关注
+            {
+                if (item.GZZ != gcz)//根据锁定值来判断
+                {
+                    item.GCZ = gcz;
+                    item.GCZ2 = 2;
+                }
+                else
+                {
+                    item.GCZ2 = 0;
+                }
+            }
+            else
+            {
+                if (item.GCZ != gcz)//根据上一次值来判断
+                {
+                    item.GCZ = gcz;
+                    item.GCZ2 = 1;
+                }
+                else
+                {
+                    item.GCZ2 = 0;
+                }
+            }
+            string cllx = $"{item.CLLX}";
+            var ysz10 = Convert.ToInt32(a1, 2);
+            string ysz10dec = "";
+            if (cllx == "28" || cllx == "27" || cllx == "24" || cllx == "30")
+            {
+                ysz10dec = ysz10.ToString();
+            }
+            else if (cllx == "21" || cllx == "31" || cllx == "29" || cllx == "211")
+            {
+                ysz10dec = $"{gcz}";
+
+            }
+            else
+            {
+                ysz10dec = ysz10.ToString();
+            }
+            item.Time = DateTime.Now;
+        }
+        // 批量更新数据库
+        _rs4223v2Service.Update(Rs4223v2Items);
     }
 
     private string CalcGCZ(int cllx, string a1, string clbf, string state_info, string a2)

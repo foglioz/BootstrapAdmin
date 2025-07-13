@@ -445,10 +445,24 @@ public partial class Rs4223v2
     }
     private string FileName => $"RS422APIDX1V2-{DateTime.Now:yyyyMMddHHmmss}.xlsx";
 
+    [Inject, NotNull]
+    private DialogService? DialogService { get; set; }
+
+    private async Task OnDebug()
+    {
+        await DialogService.Show(new DialogOption()
+        {
+            Title = "源码编译",
+            ShowFooter = false,
+            IsScrolling = true,
+            Component = BootstrapDynamicComponent.CreateComponent<Rs4223v2Dialog>(new Dictionary<string, object?> {
+                { nameof(Rs4223v2Dialog.OnDataAsync),  new Func<string, Task>(ProcessData) }
+            })
+        });
+    }
+
+    private Task ProcessData(string data)
+    {
+        return Task.CompletedTask;
+    }
 }
-
-
-
-
-
-

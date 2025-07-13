@@ -1,0 +1,31 @@
+﻿<div class="">
+    <div class="debug-body">
+        <div class="row g-3">
+            <div class="col-12">
+                <Textarea rows="10" ShowLabel="true" DisplayText="数据" @bind-Value="_value"></Textarea>
+            </div>
+        </div>
+    </div>
+    <div class="form-footer">
+        <DialogCloseButton></DialogCloseButton>
+        <DialogSaveButton Text="编译" OnSaveAsync="OnSaveAsync"></DialogSaveButton>
+    </div>
+</div>
+
+@code {
+    private string? _value;
+
+    [Parameter]
+    public Func<string, Task>? OnDataAsync { get; set; }
+
+    private async Task<bool> OnSaveAsync()
+    {
+        if (OnDataAsync != null)
+        {
+            var value = _value ?? "";
+            value = value.Replace(" ", "");
+            await OnDataAsync(value);
+        }
+        return true;
+    }
+}
